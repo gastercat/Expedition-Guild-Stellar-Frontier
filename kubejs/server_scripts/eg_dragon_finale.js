@@ -2,8 +2,11 @@
 //
 // When the first invader of wave 8 (or later) spawns, one adult fire dragon
 // (Ice and Fire CE, stage 4) is summoned above it. It fights with its own AI;
-// it is not part of the invasion. One dragon per invasion: the flag resets
-// when an invader from an earlier wave appears, which means a new invasion.
+// it is not part of the invasion. One dragon per invasion. The flag resets
+// when a player opens an idle Nexus (block state lit=false), which is how a
+// new invasion is started, or when an invader from an earlier wave appears.
+// Waves alone are not enough: jumping straight to wave 8 with
+// /invasion set never spawns an earlier wave (confirmed in game 2026-11-30).
 //
 // Sources: Invasion-Mod (Fork) 4.6.0 writes invmodWaveNumber into the mob's
 // Forge persistent data before adding it to the world
@@ -73,6 +76,21 @@ function onInvader(entity) {
   // summon a moment later, outside the entity-join event
   server.scheduleInTicks(20, () => summonDragon(server, dimension, x, y, z))
 }
+
+// BlockEvents.rightClicked and block.properties from kubejs-forge-2001.6.5
+// (BlockRightClickedEventJS, level/BlockContainerJS#getProperties).
+BlockEvents.rightClicked('invmod:nexus_core', event => {
+  try {
+    if (String(event.block.properties.lit) !== 'false') return
+    const flags = event.server.persistentData
+    if (flags.getBoolean(DRAGON_FLAG)) {
+      flags.putBoolean(DRAGON_FLAG, false)
+      console.info('[Expedition Guild] Idle Nexus opened: dragon can be summoned again')
+    }
+  } catch (e) {
+    console.error(`[Expedition Guild] Nexus check error: ${e}`)
+  }
+})
 
 EntityEvents.spawned(event => {
   try {
