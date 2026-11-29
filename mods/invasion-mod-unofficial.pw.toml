@@ -1,0 +1,13 @@
+name = "Invasion-Mod (Fork)"
+filename = "invasion-4.6.0-1.20.1forge-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/nW2PxIx4/versions/TMuOuXns/invasion-4.6.0-1.20.1forge-neoforge.jar"
+hash-format = "sha512"
+hash = "784d41a68b9f6ba1bf8be7f7708447a82649e71802fdb96955fefa13cb338c0a9f54f916c298f396b288300bb80c322ddfd218d274383186c558df99edf581b3"
+
+[update]
+[update.modrinth]
+mod-id = "nW2PxIx4"
+version = "TMuOuXns"

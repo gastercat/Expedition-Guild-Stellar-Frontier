@@ -7,12 +7,12 @@
 	order_index: 4
 	quest_links: [ ]
 	quests: [{
-		description: ["公會公告：本章是守城系統的任務層占位。Defend Your Base / The Hordes / Wave Defense 尚未安裝；公會核心耐久、Guild Threat、自動觸發入侵、龍災襲城、砲台與 Create Big Cannons 尚未實作。本章只做 E 級防線演習。"]
+		dependencies: ["3C00000000000001"]
+		description: ["Naga 倒下的消息傳開了，附近的怪物開始盯上公會。與其等牠們半夜來敲門，公會決定自己挑時間、挑地點：蓋一座 Nexus，讓牠們一波一波衝過來，然後守住它。這一章就這麼一件事，但不簡單。"]
 		icon: "minecraft:white_banner"
 		id: "4A00000000000001"
 		rewards: [{
-			count: 1
-			id: "4A00000000000002"
+			id: "EE00000000000401"
 			item: "minecraft:white_banner"
 			type: "item"
 		}, {
@@ -22,219 +22,229 @@
 			type: "command"
 		}]
 		tasks: [{
-			id: "4A00000000000003"
-			title: "閱讀第一次守城演習公告"
+			id: "EE00000000000402"
+			title: "讀完公告"
 			type: "checkmark"
 		}]
-		title: "公會公告：第一次守城演習占位"
+		title: "公告：守城演習"
 		x: 0.0d
 		y: 0.0d
 	}, {
 		dependencies: ["4A00000000000001"]
-		description: ["工程部任務：準備正門、牆線、通道與觀察點的材料標準。這不是自動守城系統，只是公會本部的 E 級防線材料檢查。"]
+		description: ["入侵的怪會挖牆、架梯子、搭橋，工兵最煩。木頭牆撐不了多久，石材耐挖得多，所以這次的牆請用石頭蓋。梯子留給自己人上牆頂用。"]
 		icon: "minecraft:stone_bricks"
 		id: "618D2C3970690F6B"
 		rewards: [{
-			count: 16
-			id: "6C1B9DE338AB650C"
+			count: 32
+			id: "EE00000000000403"
 			item: "minecraft:stone_bricks"
-			type: "item"
-		}, {
-			count: 4
-			id: "4A00000000000004"
-			item: "minecraft:ladder"
 			type: "item"
 		}]
 		tasks: [{
-			count: 16
-			id: "42F23DD3410C6CF3"
+			count: 32
+			id: "EE00000000000404"
 			item: "minecraft:stone_bricks"
-			title: "準備防線磚材"
+			title: "準備 32 塊石磚"
+			type: "item"
+		}, {
+			count: 64
+			id: "EE00000000000405"
+			item: "minecraft:cobblestone"
+			title: "準備 64 塊圓石"
 			type: "item"
 		}, {
 			count: 8
-			id: "4A00000000000005"
-			item: "minecraft:iron_bars"
-			title: "準備觀察柵欄"
-			type: "item"
-		}, {
-			count: 8
-			id: "4A00000000000006"
-			item: "minecraft:oak_fence"
-			title: "準備臨時圍欄"
-			type: "item"
-		}, {
-			count: 4
-			id: "4A00000000000007"
+			id: "EE00000000000406"
 			item: "minecraft:ladder"
-			title: "準備牆線通道梯"
+			title: "準備 8 個梯子"
 			type: "item"
 		}]
-		title: "工程部：防線材料檢查"
+		title: "工程部：築牆"
 		x: 1.5d
-		y: 0.0d
-	}, {
-		dependencies: ["4A00000000000001"]
-		description: ["Gunner 占位：暫用弓箭火力點做遠程防守演習。槍械、砲台、防空系統與 Create Big Cannons 尚未實作。"]
-		icon: "minecraft:arrow"
-		id: "4E34859F2D912802"
-		rewards: [{
-			count: 16
-			id: "4A00000000000008"
-			item: "minecraft:arrow"
-			type: "item"
-		}]
-		tasks: [{
-			count: 16
-			id: "788318B47C08D9B0"
-			item: "minecraft:arrow"
-			title: "準備遠程火力箭矢"
-			type: "item"
-		}, {
-			count: 2
-			id: "4A00000000000009"
-			item: "minecraft:string"
-			title: "準備弓弦備料"
-			type: "item"
-		}]
-		title: "Gunner：遠程火力點占位"
-		x: 3.0d
 		y: -1.2d
 	}, {
 		dependencies: ["4A00000000000001"]
-		description: ["Vanguard 占位：前鋒負責正門攔截與近戰防線。這是守城演習，不是正式守城事件，也不會自動觸發入侵。"]
+		description: ["怪物會往 Nexus 擠，前鋒就站在牠們跟 Nexus 中間。被圍住的時候荊棘吊墜特別好用，誰靠過來誰就跟著痛。"]
 		icon: "minecraft:shield"
 		id: "03A37245E774227B"
 		rewards: [{
-			count: 2
-			id: "4A0000000000000A"
+			count: 4
+			id: "EE00000000000407"
 			item: "minecraft:iron_ingot"
 			type: "item"
 		}]
 		tasks: [{
-			id: "71D7B77F45B5E152"
+			id: "EE00000000000408"
 			item: "minecraft:shield"
-			title: "準備正門攔截盾牌"
+			title: "帶上一面盾牌"
 			type: "item"
 		}]
-		title: "Vanguard：正門攔截點占位"
+		title: "前鋒：守門"
+		x: 3.0d
+		y: -1.2d
+	}, {
+		dependencies: ["4A00000000000001"]
+		description: ["守城是銃士最好賺的一天。找個高處站好，怪一出現就打。子彈要事先做：10 銅錠加 2 火藥，彈藥組裝台可以做 50 發 9mm。把材料帶來給工程部看看，公會先補你一盒。"]
+		icon: "tacz:ammo_box"
+		id: "4E34859F2D912802"
+		rewards: [{
+			count: 30
+			id: "EE00000000000409"
+			item: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:9mm"
+				}
+			}
+			type: "item"
+		}]
+		tasks: [{
+			count: 10
+			id: "EE0000000000040A"
+			item: "minecraft:copper_ingot"
+			title: "帶來 10 個銅錠"
+			type: "item"
+		}, {
+			count: 2
+			id: "EE0000000000040B"
+			item: "minecraft:gunpowder"
+			title: "帶來 2 個火藥"
+			type: "item"
+		}]
+		title: "銃士：火力點"
 		x: 3.0d
 		y: 0.0d
 	}, {
 		dependencies: ["4A00000000000001"]
-		description: ["Arcanist 占位：魔法與異常監測系統未實作。先用照明、標記與異常紀錄做控場占位，減少夜間與視線死角風險。"]
-		icon: "minecraft:torch"
+		description: ["一波接一波的時候，最先倒的通常是前鋒。奧術師站在牆後，遲緩拖住衝最快的怪，治療留給前線。公會另外補兩瓶治療藥水，關鍵時刻再喝。"]
+		icon: "irons_spellbooks:copper_spell_book"
 		id: "74D4D89529B627C7"
 		rewards: [{
-			count: 8
-			id: "4A0000000000000B"
-			item: "minecraft:torch"
-			type: "item"
-		}, {
-			count: 4
-			id: "4A0000000000000C"
-			item: "minecraft:paper"
+			count: 2
+			id: "EE0000000000040C"
+			item: {
+				Count: 1
+				id: "minecraft:potion"
+				tag: {
+					Potion: "minecraft:healing"
+				}
+			}
 			type: "item"
 		}]
 		tasks: [{
-			count: 16
-			id: "52AD16CD90414E5A"
-			item: "minecraft:torch"
-			title: "準備防線照明"
-			type: "item"
-		}, {
-			count: 4
-			id: "4A0000000000000D"
-			item: "minecraft:paper"
-			title: "準備異常監測紀錄"
-			type: "item"
-		}, {
-			id: "4A0000000000000E"
-			item: "minecraft:item_frame"
-			title: "準備防線標記框"
+			id: "EE0000000000040D"
+			item: "irons_spellbooks:copper_spell_book"
+			title: "帶上法術書"
 			type: "item"
 		}]
-		title: "Arcanist：控場 / 照明 / 異常監測占位"
+		title: "奧術師：後援"
 		x: 3.0d
 		y: 1.2d
 	}, {
+		dependencies: ["03A37245E774227B", "4E34859F2D912802", "74D4D89529B627C7"]
+		dependency_requirement: "one_completed"
+		description: ["隊上只要有人完成一項職業準備，這一則就能打勾。"]
+		icon: "minecraft:target"
+		id: "EE00000000000420"
+		tasks: [{
+			id: "EE0000000000040E"
+			title: "確認就位"
+			type: "checkmark"
+		}]
+		title: "職業就位"
+		x: 4.5d
+		y: 0.0d
+	}, {
 		dependencies: ["4A00000000000001"]
-		description: ["補給部任務：守城前要先能吃、能照明、能集合。熱食、燃料、火把與營火是防線能持續運作的最低標準。"]
+		description: ["入侵不會等你回家吃飯。熱食、火把和營火都先擺在牆後面，誰餓了就自己拿。"]
 		icon: "minecraft:campfire"
 		id: "63D174E951A08B2D"
 		rewards: [{
-			count: 4
-			id: "482939BC40315A95"
+			count: 8
+			id: "EE0000000000040F"
 			item: "minecraft:cooked_beef"
 			type: "item"
 		}, {
-			count: 4
-			id: "4A0000000000000F"
+			count: 8
+			id: "EE00000000000410"
 			item: "minecraft:coal"
 			type: "item"
 		}]
 		tasks: [{
 			count: 6
-			id: "29B7CA1B4C4C8F95"
+			id: "EE00000000000411"
 			item: "minecraft:bread"
-			title: "準備守城麵包"
+			title: "準備 6 個麵包"
 			type: "item"
 		}, {
-			count: 4
-			id: "4A00000000000010"
-			item: "minecraft:cooked_beef"
-			title: "準備守城熱食"
-			type: "item"
-		}, {
-			count: 16
-			id: "4A00000000000011"
+			count: 32
+			id: "EE00000000000412"
 			item: "minecraft:torch"
-			title: "準備守城火把"
+			title: "準備 32 支火把"
 			type: "item"
 		}, {
-			id: "4A00000000000012"
+			id: "EE00000000000413"
 			item: "minecraft:campfire"
-			title: "準備集合營火"
+			title: "準備一個營火"
 			type: "item"
 		}]
-		title: "補給部：守城熱食與火把"
-		x: 4.5d
-		y: 0.0d
+		title: "補給部：長夜補給"
+		x: 1.5d
+		y: 1.2d
 	}, {
-		dependencies: ["618D2C3970690F6B", "4E34859F2D912802", "03A37245E774227B", "74D4D89529B627C7", "63D174E951A08B2D"]
-		description: ["E 級防線驗收：工程材料、遠程火力點、正門攔截、異常監測與補給完成。這只是守城占位；後續才會接守城波次、Guild Threat、公會核心耐久、砲台與龍災。"]
+		dependencies: ["618D2C3970690F6B", "EE00000000000420", "63D174E951A08B2D"]
+		description: ["牆蓋好了、人站好了、飯也有了。最後一步是決定 Nexus 放哪：放在牆的正中間，讓怪物非得穿過防線才碰得到它。"]
 		icon: "minecraft:item_frame"
 		id: "1C818FBB695A7FB4"
 		rewards: [{
-			count: 1
-			id: "4A00000000000013"
-			item: "minecraft:item_frame"
-			type: "item"
-		}, {
-			count: 1
-			id: "4A00000000000014"
-			item: "minecraft:emerald"
-			type: "item"
-		}, {
-			count: 4
-			id: "4A00000000000015"
-			item: "create:shaft"
+			count: 2
+			id: "EE00000000000414"
+			item: "minecraft:obsidian"
 			type: "item"
 		}]
 		tasks: [{
-			id: "6E7AB2057D398C0F"
-			title: "完成 E 級防線驗收"
+			id: "EE00000000000415"
+			title: "確認防線"
 			type: "checkmark"
 		}]
-		title: "公會：E 級防線驗收"
+		title: "防線就緒"
 		x: 6.0d
 		y: 0.0d
 	}, {
 		dependencies: ["1C818FBB695A7FB4"]
-		description: ["公會第一次守城演習 MVP：提交少量守城補給，並擊退演習來襲目標。這是 FTB Quests item / kill task 驗證與公會防線完成 gate，不代表完整 wave system、Guild Threat、Dragon Disaster、raid 或 invasion system 已實作。"]
-		icon: "minecraft:shield"
+		description: ["Nexus 核心的做法：先用鑽石、青金石和紅石做一顆相位水晶，再加上紅石和黑曜石。做好後放在防線中央，右鍵打開，把公會發的催化劑放進去，入侵就會開始。開始之後就停不下來了，準備好再放。"]
+		icon: "invmod:nexus_core"
+		id: "EE00000000000421"
+		rewards: [{
+			id: "EE00000000000416"
+			item: "invmod:nexus_catalyst"
+			type: "item"
+		}]
+		tasks: [{
+			id: "EE00000000000417"
+			item: "invmod:nexus_core"
+			title: "做出 Nexus 核心"
+			type: "item"
+		}]
+		title: "點亮 Nexus"
+		x: 7.5d
+		y: 0.0d
+	}, {
+		dependencies: ["EE00000000000421"]
+		description: ["每守住一波，Nexus 就會吐出裂隙通量。帶 8 個回來，公會就承認你們守住了。多出來的通量自己留著，可以拿去換資源。"]
+		icon: "invmod:rift_flux"
 		id: "4D00000000000001"
 		rewards: [{
+			count: 4
+			id: "EE00000000000418"
+			item: "minecraft:emerald"
+			type: "item"
+		}, {
+			id: "EE00000000000419"
+			item: "minecraft:diamond"
+			type: "item"
+		}, {
 			auto: "disabled"
 			command: "gamestage add @s eg.chapter.4.first_defense"
 			id: "4C00000000000002"
@@ -242,38 +252,14 @@
 		}]
 		tasks: [{
 			count: 8
-			id: "4D00000000000002"
-			item: "minecraft:torch"
-			title: "提交演習防線火把"
+			id: "EE0000000000041A"
+			item: "invmod:rift_flux"
+			title: "帶回 8 個裂隙通量"
 			type: "item"
-		}, {
-			count: 3
-			id: "4D00000000000003"
-			item: "minecraft:bread"
-			title: "提交演習補給麵包"
-			type: "item"
-		}, {
-			count: 8
-			id: "4D00000000000004"
-			item: "minecraft:arrow"
-			title: "提交演習防線箭矢"
-			type: "item"
-		}, {
-			entity: "minecraft:zombie"
-			id: "4D00000000000005"
-			title: "擊退演習來襲 Zombie"
-			type: "kill"
-			value: 3L
-		}, {
-			entity: "minecraft:skeleton"
-			id: "4D00000000000006"
-			title: "擊退演習來襲 Skeleton"
-			type: "kill"
-			value: 2L
 		}]
-		title: "公會：第一次守城演習完成確認"
-		x: 7.5d
+		title: "守住 Nexus"
+		x: 9.0d
 		y: 0.0d
 	}]
-	title: "【預告】第 4 章：第一次守城演習"
+	title: "第 4 章：守城演習"
 }
