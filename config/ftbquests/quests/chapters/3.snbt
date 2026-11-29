@@ -82,6 +82,30 @@
 		y: 0.0d
 	}, {
 		dependencies: ["3A00000000000001"]
+		description: ["Naga 會纏人，也會撞人。奧術師站在前鋒後面，用糾纏根鬚定住牠，前鋒血少了就補一口。記得把捲軸先裝進書裡，打到一半才翻背包會來不及。"]
+		icon: "irons_spellbooks:copper_spell_book"
+		id: "3A0000000000000D"
+		rewards: [{
+			count: 2
+			id: "3A0000000000000E"
+			item: "irons_spellbooks:common_ink"
+			type: "item"
+		}, {
+			id: "3A0000000000000F"
+			item: "irons_spellbooks:uncommon_ink"
+			type: "item"
+		}]
+		tasks: [{
+			id: "3A00000000000010"
+			item: "irons_spellbooks:copper_spell_book"
+			title: "帶上法術書"
+			type: "item"
+		}]
+		title: "奧術演習：定住牠"
+		x: 1.5d
+		y: 1.2d
+	}, {
+		dependencies: ["3A00000000000001"]
 		description: ["討伐不只是衝進去打，還要想好怎麼回來。補給箱、照明、回程的食物和燃料，出發前就準備好。"]
 		icon: "minecraft:chest"
 		id: "6482124F53E14EF8"
@@ -129,7 +153,7 @@
 		x: 3.0d
 		y: 0.0d
 	}, {
-		dependencies: ["3A00000000000004", "3A00000000000008"]
+		dependencies: ["3A00000000000004", "3A00000000000008", "3A0000000000000D"]
 		dependency_requirement: "one_completed"
 		description: ["隊上只要有人完成一項職業演習，這一則就能打勾。"]
 		icon: "minecraft:target"

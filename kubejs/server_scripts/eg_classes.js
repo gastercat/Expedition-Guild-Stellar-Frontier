@@ -1,6 +1,7 @@
 // Expedition Guild: class bonuses and mutual exclusion
 //
-// - Chapter 1 quest rewards grant eg.class.vanguard or eg.class.gunner.
+// - Chapter 1 quest rewards grant eg.class.vanguard, eg.class.gunner or
+//   eg.class.arcanist.
 // - This script keeps a player in at most one class: gaining a class stage
 //   removes the other class stage.
 // - It applies each class's attribute bonuses and re-applies them on login,
@@ -21,7 +22,7 @@
 // in game it applied nothing (no modifiers in the player data), so it was
 // replaced with modifyAttribute.
 
-const CLASS_STAGES = ['eg.class.vanguard', 'eg.class.gunner']
+const CLASS_STAGES = ['eg.class.vanguard', 'eg.class.gunner', 'eg.class.arcanist']
 
 // Each entry: { attribute: '<attribute id>', amount: <number>, operation: 'addition' | 'multiply_base' | 'multiply_total' }
 // 'addition' adds a flat amount (max_health is in half-hearts: 2 = one heart).
@@ -39,6 +40,15 @@ const CLASS_BONUSES = {
   // multiplier in eg_gunner_arrows.js.
   'eg.class.gunner': [
     { attribute: 'minecraft:generic.movement_speed', amount: 0.08, operation: 'multiply_base' }
+  ],
+  // Arcanist casts more often, not harder: more mana and faster mana regen, no
+  // spell_power, so stronger spells found later do not get multiplied on top.
+  // Iron's Spells base values: max_mana 100, mana_regen 1.0. Attribute ids are
+  // registered in io/redspace/ironsspellbooks/api/registry/AttributeRegistry
+  // (irons_spellbooks-1.20.1-3.16.4).
+  'eg.class.arcanist': [
+    { attribute: 'irons_spellbooks:max_mana', amount: 100, operation: 'addition' },
+    { attribute: 'irons_spellbooks:mana_regen', amount: 0.25, operation: 'multiply_base' }
   ]
 }
 

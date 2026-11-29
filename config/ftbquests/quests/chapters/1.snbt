@@ -287,6 +287,65 @@
 		x: 3.0d
 		y: 2.4d
 	}, {
+		dependencies: ["1A00000000000001"]
+		description: ["奧術師的工作是讓大家活著回來，順便讓敵人動不了。登記後法力上限與法力恢復提升，再配一本初學者日誌、三張法術捲軸（治療、糾纏根鬚、魔法飛彈）和一個試驗假人。捲軸要自己在法術抄寫台裝進書裡。墨水只發到卓越，更強的法術公會之後再談。每人只能登記一個職業，改領另一個會換職業。"]
+		icon: "irons_spellbooks:copper_spell_book"
+		id: "1A0000000000000F"
+		rewards: [{
+			id: "1A00000000000010"
+			item: "irons_spellbooks:copper_spell_book"
+			type: "item"
+		}, {
+			id: "1A00000000000011"
+			item: "dummmmmmy:target_dummy"
+			type: "item"
+		}, {
+			auto: "disabled"
+			command: "createScroll irons_spellbooks:heal 1"
+			id: "EE00000000000108"
+			type: "command"
+		}, {
+			auto: "disabled"
+			command: "createScroll irons_spellbooks:root 1"
+			id: "EE00000000000109"
+			type: "command"
+		}, {
+			auto: "disabled"
+			command: "createScroll irons_spellbooks:magic_missile 1"
+			id: "EE0000000000010A"
+			type: "command"
+		}, {
+			auto: "disabled"
+			command: "gamestage remove @s eg.class.vanguard"
+			id: "1C00000000000007"
+			type: "command"
+		}, {
+			auto: "disabled"
+			command: "gamestage remove @s eg.class.gunner"
+			id: "1C00000000000008"
+			type: "command"
+		}, {
+			auto: "disabled"
+			command: "gamestage add @s eg.class.arcanist"
+			id: "1C00000000000009"
+			type: "command"
+		}]
+		tasks: [{
+			id: "1A00000000000012"
+			item: "minecraft:book"
+			title: "帶來一本書"
+			type: "item"
+		}, {
+			count: 4
+			id: "1D00000000000009"
+			item: "minecraft:lapis_lazuli"
+			title: "備好青金石"
+			type: "item"
+		}]
+		title: "登記：Arcanist"
+		x: 3.0d
+		y: 3.6d
+	}, {
 		dependencies: ["31550D7DB56FA83C"]
 		description: ["遠征隊最常見的危機不是怪物，是出發前發現沒人帶火把。把食物、燃料和照明收進公共箱子。"]
 		icon: "minecraft:bread"
@@ -325,9 +384,9 @@
 		x: 6.0d
 		y: 2.4d
 	}, {
-		dependencies: ["1A00000000000006", "1A0000000000000A"]
+		dependencies: ["1A00000000000006", "1A0000000000000A", "1A0000000000000F"]
 		dependency_requirement: "one_completed"
-		description: ["隊上只要有人完成 Vanguard 或 Gunner 登記，這一則就能打勾。不過每個人還是要自己去領一個職業。"]
+		description: ["隊上只要有人完成 Vanguard、Gunner 或 Arcanist 登記，這一則就能打勾。不過每個人還是要自己去領一個職業。"]
 		icon: "minecraft:writable_book"
 		id: "EE00000000000101"
 		tasks: [{

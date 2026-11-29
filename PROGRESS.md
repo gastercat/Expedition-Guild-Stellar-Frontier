@@ -20,7 +20,7 @@
 
 以下系統只存在於設計文件，遊戲中還沒有：
 
-- Arcanist：暫時移出，等加入法術 mod 再回來。Vanguard／Gunner 目前只有起始裝備與被動加成，還沒有技能。
+- 三職業目前只有起始裝備與被動加成，還沒有職業技能。Arcanist 的法術來自 Iron's Spells，屬於 mod 本身的內容，不是公會的職業技能。
 - Ch4–11：只有任務層骨架，章節標題標示【預告】。
 - 真正的 Boss 戰、Guild Threat、Dragon Disaster、wave／raid 系統。
 - 職業技能、裝備鎖、職業融合。
