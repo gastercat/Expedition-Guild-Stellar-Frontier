@@ -4,7 +4,7 @@
 
 ## 目前版本
 
-- `v0.8.1-friends-feedback-test`（GitHub pre-release，commit `e12bca1`）。
+- `v0.8.2-vertical-slice`（GitHub pre-release，commit `da696eb`，2026-11-29 發佈，runtime 測試 `PARTIAL`）。
 - 技術基線：Minecraft `1.20.1`、Forge `47.4.10`、Java `17`、Create `1.20.1-6.0.8`、Ad Astra `1.20.1-1.15.20`。
 - Pack CI 在 `main` 上通過。CI 通過只代表 dedicated server 能啟動。
 
