@@ -201,6 +201,11 @@ hash = "4d5aefab5b2b6d16b0e54fb85efc9c96f7cc9bb2c7d97286a9b9ecad9f539f02"
 metafile = true
 
 [[files]]
+file = "mods/invasion-mod-unofficial.pw.toml"
+hash = "91ec56b8deff154b2efc8e62392adafd0c7d6222b4f49cee0d84ca9c6a45eb86"
+metafile = true
+
+[[files]]
 file = "mods/irons-lib.pw.toml"
 hash = "6dce06d5283be9d59bdcf6fc23f219f4e6692423d323169f15ad0847997ee4ef"
 metafile = true
