@@ -10,7 +10,7 @@ hash = "3c01003c8c5f1f2257bf177fc040d0486d8994fdf62f8921a7969b5700f4bbc9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "a3878d51a12a84e67c106b461a14d118829f1a0e2f4d4a8eadd3cd26f5f499f4"
+hash = "81aad3f4418e263cd8a7961fc091a3625c407fae4f998f7eb1460365a05a6200"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -67,6 +67,10 @@ hash = "b9604b4fcf2aa97c2c3c3f137a7b7c148b9eaef127d7164ed5cdc1da7ea4bd7f"
 [[files]]
 file = "kubejs/server_scripts/eg_stages.js"
 hash = "e4c839ec9ce84475bee61cef53e3e3e1b3cfe5cb387559501c1a7b99e90d0578"
+
+[[files]]
+file = "kubejs/server_scripts/eg_tacz_gates.js"
+hash = "56872bfaf5715bc50bbc4b0a8637549a11fe5fa4690005cf54e194421ea33e71"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"
@@ -321,6 +325,11 @@ metafile = true
 [[files]]
 file = "mods/the-twilight-forest.pw.toml"
 hash = "d1f859de9867b7433305aef1631aa22a436a4c3924474a21c0a22ab5f2093c04"
+metafile = true
+
+[[files]]
+file = "mods/timeless-and-classics-zero.pw.toml"
+hash = "849e15667d1d13988f773ceae2cc9ba8e090381d45a3815f42366b50e8258c06"
 metafile = true
 
 [[files]]
