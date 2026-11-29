@@ -82,7 +82,7 @@ TaCZ 槍的 NBT 鍵：`GunId`（例如 `"tacz:glock_17"`）、`GunFireMode`（`F
 
 ## FTB Quests 選擇獎勵（內嵌 reward table）
 
-`type: "choice"` 讓玩家從清單挑一個。清單用 `table_data` 直接寫在 reward 裡，不需要另外的 `reward_tables/` 檔案；`table_id` 在 ftb-quests-forge-2001.4.22 是以 long 讀取，不要用。來源：jar 內 `quest/reward/RandomReward#readData`（`table_id`／`table_data`）與 `quest/loot/RewardTable#readData`（`rewards`、選填 `weight`）。2026-11-29 第一次用在 Ch1 Vanguard 登記，待遊戲內確認。
+`type: "choice"` 讓玩家從清單挑一個。清單用 `table_data` 直接寫在 reward 裡，不需要另外的 `reward_tables/` 檔案；`table_id` 在 ftb-quests-forge-2001.4.22 是以 long 讀取，不要用。來源：jar 內 `quest/reward/RandomReward#readData`（`table_id`／`table_data`）與 `quest/loot/RewardTable#readData`（`rewards`、選填 `weight`）。2026-11-29 在 Ch1 Vanguard 登記遊戲內確認：領取時出現選擇畫面，只拿到選的那一項。
 
 ```snbt
 {
