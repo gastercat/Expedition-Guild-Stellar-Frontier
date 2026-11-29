@@ -58,7 +58,8 @@ function nexusPos(server, fallback) {
 // and survives Ice and Fire resetting the base value when it recalculates.
 function raiseHealth(entity) {
   const server = entity.getServer()
-  const uuid = String(entity.getStringUUID())
+  // KubeJS renames vanilla getStringUUID to getStringUuid
+  const uuid = String(entity.getStringUuid())
   const extra = DRAGON_HEALTH - entity.getMaxHealth()
   entity.addTag(HEALTH_TAG)
   if (extra <= 0) return
