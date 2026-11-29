@@ -4,6 +4,7 @@ Full release notes are listed newest to oldest.
 
 | Version | Notes | Summary |
 |---|---|---|
+| v0.8.2 Vertical Slice | [v0.8.2-vertical-slice.md](v0.8.2-vertical-slice.md) | GitHub pre-release：Ch0–3 垂直切片，Vanguard／Gunner 兩職業、Naga 作為第一個 Boss、Ch0–3 任務文案改寫、試驗假人。Runtime 測試 PARTIAL。 |
 | v0.8.1 Friends Feedback Test | [v0.8.1-friends-feedback-test.md](v0.8.1-friends-feedback-test.md) | GitHub pre-release for Chapter 0 guild onboarding, Chapter 1 Create / Ad Astra / class preview polish, and low-risk early reward tuning. |
 | v0.7.5-alpha | [v0.7.5-alpha.md](v0.7.5-alpha.md) | Chapter 7 astral license preapproval MVP gate using guild paperwork, supplies, launch site, and Create material tasks. |
 | v0.7.4-alpha | [v0.7.4-alpha.md](v0.7.4-alpha.md) | Chapter 6 mid gear certification MVP gate using gear submissions and a small combat check; no real equipment lock. |
