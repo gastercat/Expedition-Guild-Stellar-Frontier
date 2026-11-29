@@ -4,7 +4,7 @@ This changelog is a short project overview. Full release notes are organized in 
 
 ## Unreleased
 
-- 新增公會總部城堡藍圖 `schematics/eg_guild_hq.nbt`（Create 藍圖，45×53×46，約 12,200 個方塊），由 `scripts/build_hq.py` 依 `docs/design/BUILD_STYLE.md` 產生。風格依 Project Maintainer 的 White Castle 分析而來：白色系分層、尖塔、中央主塔最高的高度階層、雕刻牆面。包含中空城牆與突堞、四座轉角塔、雙塔城門樓、中庭 Nexus 廣場、三層樓主堡與鐘樓主塔。產生器會自動檢查屋頂破洞、樓梯、Nexus 位置，以及四項品味指標。尚未接進任務。
+- 新增公會總部城堡藍圖 `schematics/eg_guild_hq.nbt`（Create 藍圖，63×48×64），由 `scripts/build_hq.py` 依 `docs/design/BUILD_STYLE.md` 產生，並依 Project Maintainer 的遊戲內回饋修改：只用石磚、安山岩、圓石、深板岩、雲杉與燈籠；不用倒放的樓梯、屋頂不疊樓梯；平頂轉角塔；55×55 的中庭（石磚 90%、安山岩 10%）；城門與主堡大門是 3×3 開口；每座塔樓一樓可從中庭進入；以中軸左右對稱；範圍內的空格寫成空氣，放置時會清掉原地的水與地形。產生器會自動檢查這些規則。尚未接進任務。
 - 新增 IceAndFire Community Edition（含前置 Jupiter、Uranus），作為 v1.0.0 結局的龍。龍穴與其他危險結構只在離出生點 2000 格外生成（預設 1000），避免前期在本部附近遇到龍；龍的破壞方塊與結構生成率維持預設。
 - Vanguard 武器特色：Ch1 登記獎勵改為從 Simply Swords 鐵長劍、鐵巨錘、鐵戟三選一（FTB Quests 選擇獎勵），Ch3 前鋒演習多一條 Artifacts 荊棘吊墜（受到攻擊時反傷）。
 - 新增 Iron's Spells 'n Spellbooks（含前置 Iron's Lib、playerAnimator），Arcanist 回到 Ch1 職業登記：登記後最大法力 +100、法力恢復 +25%，獎勵是初學者日誌、治療／遲緩／魔法飛彈三張捲軸與試驗假人。Ch3 加回奧術演習。稀有以上墨水的釀造配方移除，避免太早抄寫高階法術。
