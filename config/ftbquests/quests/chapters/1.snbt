@@ -174,7 +174,7 @@
 		y: -0.6d
 	}, {
 		dependencies: ["1A00000000000001"]
-		description: ["前鋒的工作是挨打，而且要挨得很穩。登記後血量、護甲與擊退抗性提升，再配一把長劍和胸甲。每人只能登記一個職業，改領另一個會換職業。"]
+		description: ["前鋒的工作是挨打，而且要挨得很穩。登記後血量、護甲與擊退抗性提升，再配一把長劍、胸甲和一個試驗假人，在本部擺好，先砍它練手感。每人只能登記一個職業，改領另一個會換職業。"]
 		icon: "minecraft:shield"
 		id: "1A00000000000006"
 		rewards: [{
@@ -184,6 +184,10 @@
 		}, {
 			id: "1A00000000000008"
 			item: "minecraft:iron_chestplate"
+			type: "item"
+		}, {
+			id: "EE00000000000104"
+			item: "dummmmmmy:target_dummy"
 			type: "item"
 		}, {
 			auto: "disabled"
@@ -212,7 +216,7 @@
 		y: 1.2d
 	}, {
 		dependencies: ["1A00000000000001"]
-		description: ["銃士的工作是讓敵人碰不到你，碰不到前鋒更好。登記後箭矢傷害與移動速度提升，再配一把十字弓和 32 支箭。每人只能登記一個職業，改領另一個會換職業。"]
+		description: ["銃士的工作是讓敵人碰不到你，碰不到前鋒更好。登記後箭矢傷害與移動速度提升，再配一把十字弓、32 支箭和一個試驗假人。假人會老實報出每一箭的傷害，比隊友的「好像有變痛」可靠。每人只能登記一個職業，改領另一個會換職業。"]
 		icon: "minecraft:bow"
 		id: "1A0000000000000A"
 		rewards: [{
@@ -223,6 +227,10 @@
 			count: 32
 			id: "1A0000000000000C"
 			item: "minecraft:arrow"
+			type: "item"
+		}, {
+			id: "EE00000000000105"
+			item: "dummmmmmy:target_dummy"
 			type: "item"
 		}, {
 			auto: "disabled"
