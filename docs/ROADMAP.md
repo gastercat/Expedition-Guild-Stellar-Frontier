@@ -12,9 +12,10 @@ the expedition guild campaign.
 
 ## Current baseline
 
-- 目前 release 為 `v0.8.1-friends-feedback-test`（GitHub pre-release），正在收集朋友回饋；目前狀態與允許的任務以 [`PROGRESS.md`](../PROGRESS.md) 為準。
+- 目前 release 為 `v0.8.2-vertical-slice`（GitHub pre-release，runtime 測試 `PARTIAL`）；目前狀態與允許的任務以 [`PROGRESS.md`](../PROGRESS.md) 為準。
 - v0.7.x 建立了 Chapter 0-11 gate skeleton、FTB Quests MVP gates、GameStages reward checks 與繁中玩家文件；v0.8.x 加入朋友預覽內容並 polish Chapter 0／1。
 - 2026-11-29 決定：方向改為「先讓 Ch0–3 一個晚上玩得完」，再擴充職業。下一個 release 是 `v0.8.2`（Ch0–3 垂直切片給朋友玩），之後直接進 `v0.9.0`；原本 v0.8.x 的 Lightweight Guild Systems 延後。
+- 2026-11-29 決定：`v0.8.2` 是最後一個朋友測試版，之後直接開發到正式版 `v1.0.0`。`v0.9.0` 只當開發里程碑，不另外發佈。正式版前保留一次 RC 外部測試，見 v1.0.0 段落。
 - Release notes are stored in `docs/releases/`.
 
 ## v0.8.0 Friends Content Preview
@@ -42,7 +43,7 @@ Design intent:
 
 - 目標：一群朋友在一個晚上從出生點玩到擊敗 Naga。
 - 內容：Vanguard／Gunner 兩職業（起始裝備、被動加成、Gunner 箭矢傷害 ×1.25）、Naga 作為第一個 Boss、Ch0–3 任務文案改寫、試驗假人（MmmMmmMmmMmm）、Ch4–11 標為【預告】。
-- 發佈後收集朋友回饋，重點是節奏、職業手感與 Naga 難度。
+- 已於 2026-11-29 發佈，之後不再收集朋友回饋；本版未涵蓋的多人、Windows 與完整路線測試改到 v1.0.0 RC。
 
 ## Deferred: Lightweight Guild Systems（原 v0.8.x）
 
@@ -63,7 +64,7 @@ MVP rule:
 
 ## v0.9.0 Class Identity Expansion
 
-下一個目標（v0.8.2 之後直接開始）。三個職業都能玩之後才發佈 v0.9.0。
+下一個開發里程碑（v0.8.2 之後直接開始）。三個職業都能玩就算達成，不另外發佈。
 
 預計分成三個 PR：
 
@@ -102,6 +103,12 @@ Arcanist／Iron's Spells & Spellbooks：
 - Forbidden & Arcanus 是之後禁忌材料／儀式風格的候選。若之後整合，優先以 Create 半加工作為前置條件，同時保留 F&A 的儀式特色。
 
 ## v1.0.0 Campaign Coherence
+
+發佈前先出一個 RC（例如 `v1.0.0-rc1`），完成以下外部測試後才發正式版：
+
+- 至少 2 人連線遊玩，驗證多人同步、FTB Teams／FTB Chunks 與 Simple Voice Chat（`SERVER_TEST_PROTOCOL.md` Stage 3）。
+- 至少一台 Windows 電腦，最好是內顯筆電，確認 `EGSF-v0.8.1-Render-Native-Crash` 是否重現（Stage 4）。
+- 從出生點照任務路線打完 Naga，不使用指令召喚。
 
 Planned direction:
 
