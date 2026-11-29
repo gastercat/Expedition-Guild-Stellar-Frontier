@@ -64,7 +64,7 @@ MVP rule:
 
 ## v0.9.0 Class Identity Expansion
 
-下一個開發里程碑（v0.8.2 之後直接開始）。三個職業都能玩就算達成，不另外發佈。
+2026-11-29 達成（#41 TaCZ、#43 Iron's Spells、#44 Vanguard 武器選擇與荊棘吊墜），不另外發佈。
 
 預計分成三個 PR：
 
@@ -103,6 +103,34 @@ Arcanist／Iron's Spells & Spellbooks：
 - Forbidden & Arcanus 是之後禁忌材料／儀式風格的候選。若之後整合，優先以 Create 半加工作為前置條件，同時保留 F&A 的儀式特色。
 
 ## v1.0.0 Campaign Coherence
+
+2026-11-29 決定的範圍：v1.0.0 是「Ch0–5 小而完整」的戰役，以 Ice and Fire 的龍作為結局。Ch6–11（中階裝備、Ad Astra 星界遠征、職業融合、終局與後終局）留到 1.0 之後，維持【預告】。
+
+戰役節奏：
+
+| 章節 | v1.0.0 內容 | Boss |
+| --- | --- | --- |
+| Ch0–3 | 已完成的垂直切片：入會、三職業登記、Create 基礎後勤、討伐 Naga | Twilight Forest 的 Naga |
+| Ch4 守城 | 由骨架做成可遊玩內容，讓 Gunner 的守城定位有舞台 | 待定，從 pack 內各 mod 的 Boss 挑選 |
+| Ch5 災變與龍 | 由「災變前兆」改為 v1.0.0 的結局章節，最後討伐一條龍 | Ice and Fire 的龍 |
+
+Boss 來源：Ch3 之後各章混用不同 mod 的 Boss，每個 Boss 加入前先確認生成方式、難度與是否有 `forge:bosses` 標籤。
+
+龍的來源：使用 IceAndFire Community Edition（`iceandfire-ce`，Modrinth 最新 1.20.1 Forge 版 `1.2.7`，2026-07-18，release，LGPL-3.0，必要相依 Jupiter 與 Uranus）。原版 Ice and Fire 在 1.20.1 只有 2024-08 的 `2.1.13-beta-5`，已停止更新，不使用。
+
+加入 Ice and Fire CE 時要先處理：
+
+- 龍穴與龍會自然生成，成年火龍會燒毀方塊。要用設定降低生成率或避開玩家據點，讓玩家在 Ch5 才有準備地遇到龍。
+- 龍的實體與 AI 很重，可能加重 `EGSF-v0.8.1-Render-Native-Crash` 的風險，RC 的 Windows 測試要特別注意。
+- 它也會加入海妖、蛇髮女妖、獨眼巨人等生物與結構，可以作為 Ch4 的 Boss 候選，但也會讓前期世界更危險。
+
+預計的 PR 順序：
+
+1. 規劃文件（本段）。
+2. 加入 Ice and Fire CE 與相依，調整龍的生成設定，測新世界效能與出生點附近的威脅。
+3. Ch4 守城：可遊玩內容與 Boss。
+4. Ch5 災變與龍：結局章節。
+5. `v1.0.0-rc1`：外部測試，通過後發正式版。
 
 發佈前先出一個 RC（例如 `v1.0.0-rc1`），完成以下外部測試後才發正式版：
 
