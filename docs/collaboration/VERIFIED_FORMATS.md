@@ -46,7 +46,52 @@ rewards: [{
 }
 ```
 
-除非另外核准，只使用已知可用的原版生物。
+除非另外核准，只使用已知可用的原版生物。模組生物目前驗證過 `twilightforest:naga`（Ch3，2026-11-29）。
+
+## FTB Quests 依賴：任一完成即可
+
+2026-11-29 在 Ch1、Ch3 遊戲內確認（ftb-quests-forge-2001.4.22）。依賴清單中任一 quest 完成就解鎖：
+
+```snbt
+{
+  dependencies: ["1A00000000000006", "1A0000000000000A"]
+  dependency_requirement: "one_completed"
+}
+```
+
+## FTB Quests 帶 NBT 的物品獎勵
+
+2026-11-29 在 Ch1 Gunner 登記獎勵遊戲內確認。`item` 寫成 compound，`count` 寫在 reward 上：
+
+```snbt
+{
+  count: 60
+  id: "EE00000000000107"
+  item: {
+    Count: 1
+    id: "tacz:ammo"
+    tag: {
+      AmmoId: "tacz:9mm"
+    }
+  }
+  type: "item"
+}
+```
+
+TaCZ 槍的 NBT 鍵：`GunId`（例如 `"tacz:glock_17"`）、`GunFireMode`（`FireMode` enum 名稱，例如 `"SEMI"`，要是該槍 `fire_mode` 有列出的模式）、`GunCurrentAmmoCount`。鍵名取自 jar 內 `com/tacz/guns/api/item/nbt/GunItemDataAccessor`、`AmmoItemDataAccessor`。
+
+## KubeJS 移除配方
+
+2026-11-29 遊戲內確認（kubejs-forge-2001.6.5）。用配方 ID 移除：
+
+```js
+ServerEvents.recipes(event => {
+  event.remove({ id: 'tacz:gun_smith_table' })
+})
+```
+
+確認方法：`latest.log` 的 KubeJS 行會寫 `Added 0 recipes, removed 1 recipes, ... with 0 failed recipes`。配方 ID 是 jar 內 `data/<namespace>/recipes/<path>.json` 的路徑。
+
 
 ## 已驗證的實例（v0.7.x）
 
@@ -66,7 +111,7 @@ rewards: [{
 
 - **Server script**（例如 `PlayerEvents`、`GameStageEvents` 的 handler）：Mojang 名稱可以用（`player.getMaxHealth()` 正常），SRG 名稱反而找不到（`m_21233_` 丟出 `Cannot find function`）。
 - **Startup script 的 `ForgeEvents.onEvent`**：`DamageSource` 上的原版方法全部找不到，Mojang 名稱和 SRG 名稱都一樣（`getEntity`／`m_7639_`／`getMsgId`／`m_19385_` 都是 `undefined`）。只有 `String(source)` 可以用，輸出 `DamageSource (<msgId>)`，例如 `DamageSource (inWall)`。
-- KubeJS 的 `EntityEvents.hurt` 只能讀傷害（`getDamage()`），不能改。要調整武器傷害，改在 server script 的 `EntityEvents.spawned` 裡處理投射物本身（例如 `arrow.setBaseDamage()`），並用 `entity.persistentData` 做標記，避免 chunk 重新載入時重複套用（這個做法待遊戲內確認）。
+- KubeJS 的 `EntityEvents.hurt` 只能讀傷害（`getDamage()`），不能改。要調整武器傷害，改在 server script 的 `EntityEvents.spawned` 裡處理投射物本身（例如 `arrow.setBaseDamage()`），並用 `entity.persistentData` 做標記，避免 chunk 重新載入時重複套用（2026-11-29 遊戲內確認，`kubejs/server_scripts/eg_gunner_arrows.js`）。
 - 在 Forge event listener 裡沒有被攔下的例外，會讓 server 直接 crash；KubeJS 自己的事件只會寫 log。
 - Rhino：在重複呼叫的箭頭函式裡，`try` 區塊中宣告的 `const` 會丟出 `redeclaration of var`。把邏輯放進一般函式，`try/catch` 只包住呼叫。
 - 用 `server.runCommandSilent('attribute ... modifier add ...')` 加屬性，遊戲裡沒有任何效果（玩家資料裡沒有 modifier）。改用 KubeJS 的 `player.modifyAttribute(attributeId, id, amount, operation)`／`player.removeAttribute(attributeId, id)`；`operation` 用小寫的 enum 名稱：`addition`、`multiply_base`、`multiply_total`。
