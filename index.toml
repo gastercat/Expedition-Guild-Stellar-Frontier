@@ -86,7 +86,7 @@ hash = "b0b4f978dd3e0fd862c7ebaad90a747e4e1814405646f262848860e568bdbb69"
 
 [[files]]
 file = "kubejs/server_scripts/eg_dragon_finale.js"
-hash = "9b8aa3adcb561475a7aa8356d2d53c8a15f1100de7efe3881683fcd7d906fe47"
+hash = "f4675c97532fa0983c45dbbb764030f985e252b406d19b3ec68d93eade8cbee1"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gunner_arrows.js"

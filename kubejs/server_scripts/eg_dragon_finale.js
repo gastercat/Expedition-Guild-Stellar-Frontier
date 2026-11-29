@@ -7,21 +7,32 @@
 //
 // Sources: Invasion-Mod (Fork) 4.6.0 writes invmodWaveNumber into the mob's
 // Forge persistent data before adding it to the world
-// (com/invasion/nexus/spawns/IMWaveSpawner). Ice and Fire CE 1.2.7 stores a
-// dragon's age as AgeTicks (24000 per day; EntityDragonBase), stage 4 is
-// 75-99 days. EntityEvents.spawned, server.persistentData and
-// server.scheduleInTicks from kubejs-forge-2001.6.5. First use of
-// getPersistentData() and of this summon command: confirm in game.
+// (com/invasion/nexus/spawns/IMWaveSpawner). Forge saves that data under
+// "ForgeData" in the entity NBT, which KubeJS exposes as entity.nbt
+// (core/EntityKJS kjs$getNbt).
+//
+// Do NOT use entity.getPersistentData() for this: KubeJS remaps that name to
+// its own persistent data (core/WithPersistentData kjs$getPersistentData is
+// @RemapForJS("getPersistentData")), so Forge data written by mods is not
+// there. Confirmed in game on 2026-11-30: with getPersistentData() no invader
+// ever had a wave number.
+//
+// Ice and Fire CE 1.2.7 stores a dragon's age as AgeTicks (24000 per day;
+// EntityDragonBase), stage 4 is 75-99 days. EntityEvents.spawned,
+// server.persistentData and server.scheduleInTicks from kubejs-forge-2001.6.5.
 
 const DRAGON_WAVE = 8
 const DRAGON_AGE_TICKS = 80 * 24000 // 80 days, stage 4
 const DRAGON_HEIGHT = 30 // blocks above the invader
 const DRAGON_FLAG = 'egDragonSummoned'
+let loggedWave = 0       // log each new wave number once, for testing
+let loggedUntagged = false
 
 function waveOf(entity) {
-  if (typeof entity.getPersistentData !== 'function') return 0
-  const data = entity.getPersistentData()
-  return data.contains('invmodWaveNumber') ? data.getInt('invmodWaveNumber') : 0
+  const nbt = entity.nbt
+  if (!nbt || !nbt.contains('ForgeData')) return 0
+  const forge = nbt.getCompound('ForgeData')
+  return forge.contains('invmodWaveNumber') ? forge.getInt('invmodWaveNumber') : 0
 }
 
 function summonDragon(server, dimension, x, y, z) {
@@ -36,7 +47,18 @@ function summonDragon(server, dimension, x, y, z) {
 
 function onInvader(entity) {
   const wave = waveOf(entity)
-  if (wave <= 0) return
+  if (wave <= 0) {
+    // an invmod mob without a wave number would mean the tag is read wrong
+    if (!loggedUntagged && String(entity.type).startsWith('invmod:')) {
+      loggedUntagged = true
+      console.warn(`[Expedition Guild] ${entity.type} spawned without a readable invmodWaveNumber`)
+    }
+    return
+  }
+  if (wave !== loggedWave) {
+    loggedWave = wave
+    console.info(`[Expedition Guild] Invasion wave ${wave} seen (${entity.type})`)
+  }
   const server = entity.getServer()
   const flags = server.persistentData
   if (wave < DRAGON_WAVE) {
