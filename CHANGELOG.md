@@ -4,6 +4,7 @@ This changelog is a short project overview. Full release notes are organized in 
 
 ## Unreleased
 
+- 新增 Invasion-Mod (Fork)，作為 Ch4 守城的核心玩法：放置 Nexus 核心並放入催化劑後，怪物會一波波進攻 Nexus。Ch4 改寫為可遊玩的「第 4 章：守城演習」（移除【預告】）：擊敗 Naga 後解鎖，築石牆、三職業守城準備、補給，最後點亮 Nexus 並帶回 8 個裂隙通量。修補 fork 內 1.21 格式的方塊標籤與 5 個掉落表。
 - 新增 IceAndFire Community Edition（含前置 Jupiter、Uranus），作為 v1.0.0 結局的龍。龍穴與其他危險結構只在離出生點 2000 格外生成（預設 1000），避免前期在本部附近遇到龍；龍的破壞方塊與結構生成率維持預設。
 - Vanguard 武器特色：Ch1 登記獎勵改為從 Simply Swords 鐵長劍、鐵巨錘、鐵戟三選一（FTB Quests 選擇獎勵），Ch3 前鋒演習多一條 Artifacts 荊棘吊墜（受到攻擊時反傷）。
 - 新增 Iron's Spells 'n Spellbooks（含前置 Iron's Lib、playerAnimator），Arcanist 回到 Ch1 職業登記：登記後最大法力 +100、法力恢復 +25%，獎勵是初學者日誌、治療／遲緩／魔法飛彈三張捲軸與試驗假人。Ch3 加回奧術演習。稀有以上墨水的釀造配方移除，避免太早抄寫高階法術。
