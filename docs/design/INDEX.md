@@ -22,6 +22,7 @@ Phase 1 與 Phase 2 建立了初始 corpus 結構。Phase 3A-3F 完成第一輪�
 - `03_EGSF_Class_Progression_Calamity_Layer.md` - Vanguard / 前鋒、Gunner / 銃士、Arcanist / 奧術師、公會階級、職業配置指引、Boss Gate（Boss 關卡門檻）、類 Calamity 進度設計，以及未來 v0.9.x 職業定位擴展參考。
 - `04_EGSF_System_Integration.md` - Create guild engineering、storage/logistics、公會兵裝進化、龍災、公會核心、rarity presentation、endgame/godforging，以及星界後勤。
 - `05_EGSF_Mod_Integration_Scope_Review.md` - mod 候選評估層、Inventory-first（現況盤點優先）、Experience-filter（體驗篩選），以及已接受方向 / 候選 / 延後 / 拒絕的 direction rules。
+- `BUILD_STYLE.md` - 公會建築設計語言：把建築社群的通用做法（調色盤、深度、骨架、屋頂、比例）整理成規則，供 `scripts/build_hq.py` 用程式產生 Create 藍圖。
 - `06_EGSF_RPG_Server_Archaeology.md` - 將 RPG server archaeology 轉譯成可重用的 EG:SF 設計原則，而不是複製舊系統。
 - `07_EGSF_Friends_Content_Preview.md` - v0.8.x 朋友內容預覽 / content visibility layer，不是完整 class 或 endgame 系統。
 - `08_EGSF_Astral_Infusion_Design.md` - 星界灌注（Astral Infusion）機制提案，定義武器記憶系統「Astral-Witnessed」稱號的觸發方式。狀態為 proposed draft，第 9 節決策已拍板，技術可行性與材料尚待驗證。
