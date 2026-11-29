@@ -10,9 +10,9 @@
 
 ## 目前目標
 
-- 收集 v0.8.1 的朋友回饋：早期任務與獎勵手感、Create 與 Ad Astra 的伏筆是否清楚。目前還沒有任何回饋紀錄。
-- Ch0–3 垂直切片：一群朋友在一個晚上從出生點玩到擊敗 Naga。等 Yoi 與朋友實際遊玩確認，尤其是 Naga 會不會閃退。
-- 下一步：改寫任務書文案（不再像規格書），之後另開 PR 讓 Gunner 改用 TaCZ。
+- 發佈 `v0.8.2`：Ch0–3 垂直切片已在 `main`（兩職業、Naga、任務文案、試驗假人），Yoi 單人測試過職業加成、Gunner 箭矢加成與 Naga 討伐。發佈後請朋友實際玩一個晚上，收集節奏、職業手感與 Naga 難度的回饋。目前還沒有任何朋友回饋紀錄。
+- 接著開始 `v0.9.0` Class Identity Expansion：TaCZ 給 Gunner、Iron's Spells 給 Arcanist、Vanguard 武器特色，各一個 PR。三職業都能玩才發佈 v0.9.0。
+- 原 v0.8.x 的 Lightweight Guild Systems 延後，見 [`ROADMAP.md`](docs/ROADMAP.md)。
 
 ## 尚未實作
 

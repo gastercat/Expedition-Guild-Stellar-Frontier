@@ -14,6 +14,7 @@ the expedition guild campaign.
 
 - 目前 release 為 `v0.8.1-friends-feedback-test`（GitHub pre-release），正在收集朋友回饋；目前狀態與允許的任務以 [`PROGRESS.md`](../PROGRESS.md) 為準。
 - v0.7.x 建立了 Chapter 0-11 gate skeleton、FTB Quests MVP gates、GameStages reward checks 與繁中玩家文件；v0.8.x 加入朋友預覽內容並 polish Chapter 0／1。
+- 2026-11-29 決定：方向改為「先讓 Ch0–3 一個晚上玩得完」，再擴充職業。下一個 release 是 `v0.8.2`（Ch0–3 垂直切片給朋友玩），之後直接進 `v0.9.0`；原本 v0.8.x 的 Lightweight Guild Systems 延後。
 - Release notes are stored in `docs/releases/`.
 
 ## v0.8.0 Friends Content Preview
@@ -37,7 +38,16 @@ Design intent:
 - Start with low-risk mod install verification, JEI scan, FTB Quest
   introductions, and player-facing documentation.
 
-## v0.8.x Lightweight Guild Systems
+## v0.8.2 Ch0–3 Vertical Slice
+
+- 目標：一群朋友在一個晚上從出生點玩到擊敗 Naga。
+- 內容：Vanguard／Gunner 兩職業（起始裝備、被動加成、Gunner 箭矢傷害 ×1.25）、Naga 作為第一個 Boss、Ch0–3 任務文案改寫、試驗假人（MmmMmmMmmMmm）、Ch4–11 標為【預告】。
+- 發佈後收集朋友回饋，重點是節奏、職業手感與 Naga 難度。
+
+## Deferred: Lightweight Guild Systems（原 v0.8.x）
+
+2026-11-29 延後：垂直切片取代了這一批的目標，等 v0.9.0 之後再評估要不要做。
+
 
 - Guild Research Codex
 - Guild Logistics Facilities
@@ -52,6 +62,14 @@ MVP rule:
 - 之後接在 Chapter 1 公會據點／早期進度附近，不另開新章節；第一版 MVP 不使用 KubeJS、GameStages、配方或 loot 變更，也不加新 mod，不動 Chapter 3／4／5／9／10／11（移自舊版 `SKILL.md` 的 v0.8.x Backlog）。
 
 ## v0.9.0 Class Identity Expansion
+
+下一個目標（v0.8.2 之後直接開始）。三個職業都能玩之後才發佈 v0.9.0。
+
+預計分成三個 PR：
+
+1. TaCZ 給 Gunner：決定子彈來源；Gunner 目前的傷害加成作用在箭上（`kubejs/server_scripts/eg_gunner_arrows.js`），子彈不會套用，要另外處理。重新評估 Naga 難度。
+2. Iron's Spells & Spellbooks 給 Arcanist：Arcanist 回到 Ch1 職業登記與 Ch3 演習。
+3. Vanguard 武器特色：先用任務與獎勵表現。
 
 Planned direction:
 
