@@ -58,15 +58,15 @@ hash = "0fef376c367cb165e7b886c03ada2a3d32abee8abce89b7bf351edd0d6e196aa"
 
 [[files]]
 file = "kubejs/server_scripts/eg_classes.js"
-hash = "ddd7f692f8e8ba19abf7cff70e50a9d63865fe6dc81083af08ad04c28d7e4afd"
+hash = "bab6f966c7e9f635138ad84562a4f8281266e61512152fcce4cb5de903d28874"
+
+[[files]]
+file = "kubejs/server_scripts/eg_gunner_arrows.js"
+hash = "b9604b4fcf2aa97c2c3c3f137a7b7c148b9eaef127d7164ed5cdc1da7ea4bd7f"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stages.js"
 hash = "e4c839ec9ce84475bee61cef53e3e3e1b3cfe5cb387559501c1a7b99e90d0578"
-
-[[files]]
-file = "kubejs/startup_scripts/eg_gunner_damage.js"
-hash = "d796094675524d3dd298ba325988209b0827cc8db975fd39822633548a1a387a"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"
