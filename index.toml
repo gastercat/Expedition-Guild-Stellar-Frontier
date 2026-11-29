@@ -34,7 +34,7 @@ hash = "e7ba76d3a8d595d7d073c0db31858c007b8ad0098efd9761cc3e29657b533296"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "1dac687a17b3610ed488e4353e7f5b94cf0f25bf14657e12cd8cdf7cf54c7448"
+hash = "712fa8d35389b9f5564be1b6064f9f77b5d231238b8ba55b76d9568e6869556f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -83,6 +83,10 @@ hash = "d4da9386fa89b2745b93c8ba1b257c52e4bc27a297679a0412a95b82be090ff2"
 [[files]]
 file = "kubejs/server_scripts/eg_classes.js"
 hash = "b0b4f978dd3e0fd862c7ebaad90a747e4e1814405646f262848860e568bdbb69"
+
+[[files]]
+file = "kubejs/server_scripts/eg_dragon_finale.js"
+hash = "9b8aa3adcb561475a7aa8356d2d53c8a15f1100de7efe3881683fcd7d906fe47"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gunner_arrows.js"
