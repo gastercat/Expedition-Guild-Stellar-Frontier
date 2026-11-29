@@ -1,6 +1,6 @@
 name = "Expedition Guild Stellar Frontier"
 author = "gastercat"
-version = "0.8.1"
+version = "0.8.2"
 pack-format = "packwiz:1.1.0"
 
 [index]

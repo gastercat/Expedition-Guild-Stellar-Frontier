@@ -4,6 +4,10 @@ This changelog is a short project overview. Full release notes are organized in 
 
 ## Unreleased
 
+## v0.8.2 Vertical Slice
+
+GitHub pre-release。重點：Ch0–3 垂直切片，讓一群朋友在一個晚上從出生點玩到擊敗 Naga。
+
 - 新增 MmmMmmMmmMmm（Target Dummy）與前置 Moonlight Lib。Ch1 的 Vanguard 與 Gunner 登記獎勵各多一個試驗假人，玩家可以直接看到傷害數字與 DPS。
 - 改寫 Ch0–3 全部 43 則任務的標題、描述與小任務標題：改用公會職員對玩家說話的口吻，移除「占位」「尚未實作」等開發者用語，遊戲資訊（任務條件、獎勵、傳送門做法、職業加成）不變。
 - Ch0–3 垂直切片：兩職業（Vanguard／Gunner）登記後取得起始裝備與被動加成（`kubejs/server_scripts/eg_classes.js`、`kubejs/server_scripts/eg_gunner_arrows.js`），職業互斥由 KubeJS 保證；第一個 Boss 改為 Twilight Forest 的 Naga，公會發給開傳送門用的鑽石；Arcanist 暫時移出；Ch4–11 標題加上【預告】。修正 Ch1 驗收要求三職業全部完成、Ch3 與 Ch7 共用 quest ID 的問題。
