@@ -86,7 +86,7 @@ hash = "b0b4f978dd3e0fd862c7ebaad90a747e4e1814405646f262848860e568bdbb69"
 
 [[files]]
 file = "kubejs/server_scripts/eg_dragon_finale.js"
-hash = "ccb7095da95558c0dbcf9802a6a564433fd64e3b4f940332e727654c4f9f6751"
+hash = "ac0988d02413bf0034de26a885532c56d5c3b4c391f5a96e70b315028662257f"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gunner_arrows.js"
@@ -126,6 +126,11 @@ metafile = true
 [[files]]
 file = "mods/artifacts.pw.toml"
 hash = "2de33e7d757cfa1108b05247cb59f6db2f08000af824da328322d78cdb7c4c4d"
+metafile = true
+
+[[files]]
+file = "mods/attributefix.pw.toml"
+hash = "1af0f2515f459bc59ac0f489ef94bf2d6e0453e57831d5711c64da695929bde9"
 metafile = true
 
 [[files]]
