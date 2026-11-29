@@ -61,12 +61,36 @@ file = "config/iceandfire/iaf-common.json"
 hash = "28813a5419099d951714eebf6a27cdc6d7d726b4b2fc27437ae6696970516740"
 
 [[files]]
+file = "kubejs/data/invmod/loot_tables/entities/bug_clawer.json"
+hash = "aa20fb6c399af8ea7559d545f30bf232cd75e938ab821fde227f951da13bb07b"
+
+[[files]]
+file = "kubejs/data/invmod/loot_tables/entities/charger_zombie.json"
+hash = "14fb800baa2417021811d2026778f850ce3157329971e201c6bdda7ded39a4d7"
+
+[[files]]
+file = "kubejs/data/invmod/loot_tables/entities/flying_creeper.json"
+hash = "9bca42e60db8b6feb066c4f96c2d143cfc8396856256040f9dd9d0504e6851fe"
+
+[[files]]
+file = "kubejs/data/invmod/loot_tables/entities/frost_skeleton_t2.json"
+hash = "ba06acfb77f0a886d148a28da70a864791c0a8303b0a06bc31c4bf0533302ec4"
+
+[[files]]
+file = "kubejs/data/invmod/loot_tables/entities/wither_skeleton_builder.json"
+hash = "d4da9386fa89b2745b93c8ba1b257c52e4bc27a297679a0412a95b82be090ff2"
+
+[[files]]
 file = "kubejs/server_scripts/eg_classes.js"
 hash = "b0b4f978dd3e0fd862c7ebaad90a747e4e1814405646f262848860e568bdbb69"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gunner_arrows.js"
 hash = "b9604b4fcf2aa97c2c3c3f137a7b7c148b9eaef127d7164ed5cdc1da7ea4bd7f"
+
+[[files]]
+file = "kubejs/server_scripts/eg_invasion_compat.js"
+hash = "e5ed995ea7cec30026553b15889c7fd65edf4052bac9337635c0615aafb57fde"
 
 [[files]]
 file = "kubejs/server_scripts/eg_iss_gates.js"
