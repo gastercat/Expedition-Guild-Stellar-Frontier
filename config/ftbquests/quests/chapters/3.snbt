@@ -82,7 +82,7 @@
 		y: 0.0d
 	}, {
 		dependencies: ["3A00000000000001"]
-		description: ["Naga 會纏人，也會撞人。奧術師站在前鋒後面，用糾纏根鬚定住牠，前鋒血少了就補一口。記得把捲軸先裝進書裡，打到一半才翻背包會來不及。"]
+		description: ["Naga 會纏人，也會撞人。奧術師站在前鋒後面，用遲緩拖慢牠，前鋒血少了就補一口。Boss 不吃定身，別白費法力去纏牠。記得把捲軸先裝進書裡，打到一半才翻背包會來不及。"]
 		icon: "irons_spellbooks:copper_spell_book"
 		id: "3A0000000000000D"
 		rewards: [{
@@ -101,7 +101,7 @@
 			title: "帶上法術書"
 			type: "item"
 		}]
-		title: "奧術演習：定住牠"
+		title: "奧術演習：拖慢牠"
 		x: 1.5d
 		y: 1.2d
 	}, {
