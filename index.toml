@@ -10,7 +10,7 @@ hash = "3c01003c8c5f1f2257bf177fc040d0486d8994fdf62f8921a7969b5700f4bbc9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "cefe335f1b5ccd3697f114d9a51101f9a1896b775a30e4196b63b81974e2728e"
+hash = "a3878d51a12a84e67c106b461a14d118829f1a0e2f4d4a8eadd3cd26f5f499f4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -254,8 +254,18 @@ hash = "eb6a1c1455632c6ea1ab12259d7082a19400be018eae95e44150a9f8fed330eb"
 metafile = true
 
 [[files]]
+file = "mods/mmmmmmmmmmmm.pw.toml"
+hash = "9a6966a29c97847b774ea2c5e859a0f037d07dc62da6ba46e05de443cfbd7e79"
+metafile = true
+
+[[files]]
 file = "mods/modernfix.pw.toml"
 hash = "fc70f2509f3a5d82504637fe781c30d10de0dec31e73a2a0245cf90532879969"
+metafile = true
+
+[[files]]
+file = "mods/moonlight.pw.toml"
+hash = "0b3e34715f20c9f0d6d19aa043c3a53c5d3bc70a977da2fdf1651bf5c9b72fb3"
 metafile = true
 
 [[files]]
