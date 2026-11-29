@@ -4,6 +4,7 @@ This changelog is a short project overview. Full release notes are organized in 
 
 ## Unreleased
 
+- 新增 IceAndFire Community Edition（含前置 Jupiter、Uranus），作為 v1.0.0 結局的龍。龍穴與其他危險結構只在離出生點 2000 格外生成（預設 1000），避免前期在本部附近遇到龍；龍的破壞方塊與結構生成率維持預設。
 - Vanguard 武器特色：Ch1 登記獎勵改為從 Simply Swords 鐵長劍、鐵巨錘、鐵戟三選一（FTB Quests 選擇獎勵），Ch3 前鋒演習多一條 Artifacts 荊棘吊墜（受到攻擊時反傷）。
 - 新增 Iron's Spells 'n Spellbooks（含前置 Iron's Lib、playerAnimator），Arcanist 回到 Ch1 職業登記：登記後最大法力 +100、法力恢復 +25%，獎勵是初學者日誌、治療／遲緩／魔法飛彈三張捲軸與試驗假人。Ch3 加回奧術演習。稀有以上墨水的釀造配方移除，避免太早抄寫高階法術。
 - 新增 TaCZ 作為 Gunner 的槍械基礎。Ch1 Gunner 登記獎勵多一把格洛克 17 與 60 發 9mm 手槍彈，弓箭保留當備用；槍匠工作台的合成配方移除，避免 Ch1 就做出全部槍械，彈藥在彈藥組裝台自行製作。

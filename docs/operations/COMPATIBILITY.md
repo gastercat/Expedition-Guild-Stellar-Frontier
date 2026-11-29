@@ -115,6 +115,7 @@
 - 既有專案紀錄描述了較早的 Lootr、Simply Swords 與 Artifacts 測試，但安裝狀態本身不會把那些結果延伸到所有目前組態。
 - Dungeon Crawl、Twilight Forest 與 Terramity 為 `CURRENTLY_INSTALLED`，並在 v0.8.1 RC smoke-test 紀錄中另行標記為 `TESTED`。
 
+- IceAndFire Community Edition（`IceAndFireCE-1.2.7-1.20.1-forge.jar`，LGPL-3.0）與前置 Jupiter（`jupiter-2.3.7-1.20.1-forge.jar`）、Uranus（`uranus-2.2.6-bugfix.2-1.20.1-forge.jar`，需求 Architectury `>=9.2.14`，pack 內為 `9.2.14`）為 `CURRENTLY_INSTALLED`。設定檔 `config/iceandfire/iaf-common.json` 只覆寫 `worldgen.dangerousDistanceLimit` 為 2000（預設 1000）：龍穴、龍巢與其他危險結構不會在出生點約 2000 格內生成。2026-11-29 遊戲內確認：設定 2000 時 `/locate` 找到 1945 格的冰龍巢，改成 5000 時最近的龍巢移到 5000 格外，表示限制有作用；`/locate` 量的是結構 chunk 與玩家位置，Ice and Fire 檢查的是偏移後的生成點與世界出生點，所以界線有幾十格誤差。龍的破壞方塊（`dragon.griefing`）與各結構生成率維持預設。
 - Iron's Spells 'n Spellbooks（`irons_spellbooks-1.20.1-3.16.4.jar`，All Rights Reserved）與前置 Iron's Lib（`irons_lib-1.20.1-2.4.0.jar`）、playerAnimator（`player-animation-lib-forge-1.0.2-rc1+1.20.jar`）為 `CURRENTLY_INSTALLED`；Curios 與 GeckoLib 已在 pack 內且版本符合需求。煉藥釜的稀有、史詩、傳說墨水釀造配方由 `kubejs/server_scripts/eg_iss_gates.js` 移除。原版寶箱的法術捲軸掉落維持 mod 預設。
 - TaCZ（Timeless and Classics Zero，`tacz-forge-1.20.1-1.2.0-hotfix.jar`，GPL-3.0）為 `CURRENTLY_INSTALLED`，沒有必要相依。槍匠工作台的合成配方由 `kubejs/server_scripts/eg_tacz_gates.js` 移除，槍只從任務取得；彈藥組裝台與配件工作台維持可合成。Gunner 的箭矢加成不會套用到子彈。
 - MmmMmmMmmMmm（Target Dummy，`dummmmmmy-1.20-2.0.12-forge.jar`）與前置 Moonlight Lib（`moonlight-1.20-2.16.39-forge.jar`，需求 `>=1.20-2.16.19`）為 `CURRENTLY_INSTALLED`。試驗假人是 Ch1 職業登記獎勵，用來確認職業加成與武器傷害；本身不產生 loot，也不影響進度。

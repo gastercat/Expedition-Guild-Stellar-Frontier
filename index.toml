@@ -57,6 +57,10 @@ file = "config/ftbquests/quests/data.snbt"
 hash = "0fef376c367cb165e7b886c03ada2a3d32abee8abce89b7bf351edd0d6e196aa"
 
 [[files]]
+file = "config/iceandfire/iaf-common.json"
+hash = "28813a5419099d951714eebf6a27cdc6d7d726b4b2fc27437ae6696970516740"
+
+[[files]]
 file = "kubejs/server_scripts/eg_classes.js"
 hash = "b0b4f978dd3e0fd862c7ebaad90a747e4e1814405646f262848860e568bdbb69"
 
@@ -192,6 +196,11 @@ hash = "7ffae05c3b8101588b231db8116c34b36a77a0c6e6d7e6af867ae1c5b47e4d10"
 metafile = true
 
 [[files]]
+file = "mods/iceandfire-ce.pw.toml"
+hash = "4d5aefab5b2b6d16b0e54fb85efc9c96f7cc9bb2c7d97286a9b9ecad9f539f02"
+metafile = true
+
+[[files]]
 file = "mods/irons-lib.pw.toml"
 hash = "6dce06d5283be9d59bdcf6fc23f219f4e6692423d323169f15ad0847997ee4ef"
 metafile = true
@@ -214,6 +223,11 @@ metafile = true
 [[files]]
 file = "mods/jei.pw.toml"
 hash = "db5b0e49607113eb8740838753460e6d2f8c718828fcc52b9fefd13adc4e4cae"
+metafile = true
+
+[[files]]
+file = "mods/jupiter.pw.toml"
+hash = "4c8cf40be3dc27a873a88ab75f231bddc8cf52e13d2c6be3ef2b44486aa9c059"
 metafile = true
 
 [[files]]
@@ -349,6 +363,11 @@ metafile = true
 [[files]]
 file = "mods/timeless-and-classics-zero.pw.toml"
 hash = "849e15667d1d13988f773ceae2cc9ba8e090381d45a3815f42366b50e8258c06"
+metafile = true
+
+[[files]]
+file = "mods/uranus.pw.toml"
+hash = "a7bf7c45c0a8ef540c80e9e9458b06d00fea031162e5fb97cc074a94f36f8102"
 metafile = true
 
 [[files]]
