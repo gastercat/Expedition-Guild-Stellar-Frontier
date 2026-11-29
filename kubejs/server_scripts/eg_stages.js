@@ -11,8 +11,7 @@
 //   chapter, class, and gate stages. Quest files write the stage ids as literal
 //   strings and do not read EG_STAGES, so renaming a value here changes nothing in game.
 // - Class mutual exclusion and class bonuses are enforced by eg_classes.js
-//   (Vanguard and Gunner only). Arcanist is not playable yet; its stage is kept
-//   here as a name for later.
+//   (Vanguard, Gunner and Arcanist).
 // - The hybrid class and system stages below are names only; no quest grants them yet.
 // - Equipment locks, Boss Gate checks, siege triggers, and damage changes are not implemented here.
 //

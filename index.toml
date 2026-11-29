@@ -10,7 +10,7 @@ hash = "3c01003c8c5f1f2257bf177fc040d0486d8994fdf62f8921a7969b5700f4bbc9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "81aad3f4418e263cd8a7961fc091a3625c407fae4f998f7eb1460365a05a6200"
+hash = "621ba668357fbeb61ccba27050c6d85804ae2258429ce597ea80fca0d141748a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -26,7 +26,7 @@ hash = "515e3005090cd09c268544595dabc5904bcbb43327f40e7e9163b3daf6423372"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "887c388e14c1368965e0254e6c96a76f6b1e76da68061af4983a69bced19f466"
+hash = "a7d32a390ddc21407527225ae815298973a03d416af2a42bbdd6f72e86caf070"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
@@ -58,15 +58,19 @@ hash = "0fef376c367cb165e7b886c03ada2a3d32abee8abce89b7bf351edd0d6e196aa"
 
 [[files]]
 file = "kubejs/server_scripts/eg_classes.js"
-hash = "bab6f966c7e9f635138ad84562a4f8281266e61512152fcce4cb5de903d28874"
+hash = "b0b4f978dd3e0fd862c7ebaad90a747e4e1814405646f262848860e568bdbb69"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gunner_arrows.js"
 hash = "b9604b4fcf2aa97c2c3c3f137a7b7c148b9eaef127d7164ed5cdc1da7ea4bd7f"
 
 [[files]]
+file = "kubejs/server_scripts/eg_iss_gates.js"
+hash = "bc65040e482264dd28675a70c5b5fa50c95afe2320b2c85cb10c333b37cd6ba3"
+
+[[files]]
 file = "kubejs/server_scripts/eg_stages.js"
-hash = "e4c839ec9ce84475bee61cef53e3e3e1b3cfe5cb387559501c1a7b99e90d0578"
+hash = "ab8e65c6227f0f0e79a62fc5baff742db473f93796a774c4757ef3e12e5a1430"
 
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_gates.js"
@@ -188,6 +192,16 @@ hash = "7ffae05c3b8101588b231db8116c34b36a77a0c6e6d7e6af867ae1c5b47e4d10"
 metafile = true
 
 [[files]]
+file = "mods/irons-lib.pw.toml"
+hash = "6dce06d5283be9d59bdcf6fc23f219f4e6692423d323169f15ad0847997ee4ef"
+metafile = true
+
+[[files]]
+file = "mods/irons-spells-n-spellbooks.pw.toml"
+hash = "6fc7f6ca09b034c81402321a7d8439e4233741d3d04673060e9ab15ca715f668"
+metafile = true
+
+[[files]]
 file = "mods/item-filters.pw.toml"
 hash = "ff92eddb2bf6f1afe9fa7fc73d63ea9419e0cff77fbd4fd2936b51525fe9340c"
 metafile = true
@@ -275,6 +289,11 @@ metafile = true
 [[files]]
 file = "mods/patchouli.pw.toml"
 hash = "2242b76f7c4ee6d7f396a2d1380bee615d78408d00bff5cca38e4df777b18dc5"
+metafile = true
+
+[[files]]
+file = "mods/playeranimator.pw.toml"
+hash = "765987a78e5d8c782d0da2de99998b43b5907d6c41347d3804045ad109e4a586"
 metafile = true
 
 [[files]]
