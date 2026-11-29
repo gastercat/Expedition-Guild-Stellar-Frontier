@@ -384,3 +384,7 @@ metafile = true
 file = "mods/xaeros-world-map.pw.toml"
 hash = "a6c4f857d620b6cefac579b443435020801befa64a7e6a356a8cf9520572f986"
 metafile = true
+
+[[files]]
+file = "schematics/eg_guild_hq.nbt"
+hash = "298571154f0d5bef72abb492da826a3b3faa5e3c0dd841fdac06f8a0d76183bd"
