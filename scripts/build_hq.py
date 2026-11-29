@@ -109,6 +109,8 @@ NEXUS = (GATE_X, 0, 46)
 # ------------------------------------------------------------ block helpers
 
 W = {}  # {(x, y, z): (name, props)}
+INTERIORS = []  # boxes inside buildings; empty cells there are written as air
+MAX_FILE_BYTES = 256 * 1024  # Create's default schematic upload limit (server config)
 
 
 def put(x, y, z, name, **props):
@@ -242,6 +244,7 @@ def tower_body(cx, cz, half, top, floors, ladder, windows):
     for f in floors:
         fill(x0 + 1, f, z0 + 1, x1 - 1, f, z1 - 1, "spruce_planks")
     fill(x0 + 1, top, z0 + 1, x1 - 1, top, z1 - 1, "stone_bricks")
+    INTERIORS.append((x0 + 1, 1, z0 + 1, x1 - 1, top - 1, z1 - 1))
     lx, lz, lf = ladder
     for y in range(1, top + 1):
         put(lx, y, lz, "ladder", facing=lf, waterlogged="false")
@@ -306,6 +309,7 @@ def main_tower():
             finial(x, top + 2, z, 2)
     # belfry: 5x5 inside the parapet, open arches, flush band, 5x5 spire
     bx0, bz0, bx1, bz1 = cx - 2, cz - 2, cx + 2, cz + 2
+    INTERIORS.append((bx0 + 1, top + 1, bz0 + 1, bx1 - 1, top + 6, bz1 - 1))
     for x, z in ring(bx0, bz0, bx1, bz1):
         for y in range(top + 1, top + 8):
             wall_block(x, y, z)
@@ -364,6 +368,7 @@ def gatehouse():
             for y in range(0, WALK + 1):
                 wall_block(x, y, z)
     clear(GATE_X - 1, 1, S - T, GATE_X + 1, 3, S - 1)
+    INTERIORS.append((GATE_X - 1, 1, S - T, GATE_X + 1, 3, S - 1))
     for x in range(GATE_X - 1, GATE_X + 2):
         for z in range(S - T, S):
             put(x, 0, z, "stone_bricks")
@@ -385,6 +390,7 @@ def keep():
     for f in KEEP_FLOORS:
         fill(x0 + 1, f, z0 + 1, x1 - 1, f, z1 - 1, "spruce_planks")
     fill(x0 + 1, KEEP_TOP, z0 + 1, x1 - 1, KEEP_TOP, z1 - 1, "spruce_planks")
+    INTERIORS.append((x0 + 1, 1, z0 + 1, x1 - 1, KEEP_TOP - 1, z1 - 1))
     # upright stair string course at the upper floor lines
     for f in KEEP_FLOORS[1:]:
         for x, z in ring(x0, z0, x1, z1):
@@ -592,6 +598,7 @@ def check():
 
 def build():
     W.clear()
+    INTERIORS.clear()
     curtain_walls()
     for cx in (2, S - 3):
         for cz in (2, S - 3):
@@ -604,24 +611,29 @@ def build():
     problems, sym, floor_share = check()
     mn = [min(p[i] for p in W) for i in range(3)]
     shifted = {(x - mn[0], y - mn[1], z - mn[2]): v for (x, y, z), v in W.items()}
+    interior_air = set()
+    for bx0, by0, bz0, bx1, by1, bz1 in INTERIORS:
+        for x in range(bx0, bx1 + 1):
+            for y in range(by0, by1 + 1):
+                for z in range(bz0, bz1 + 1):
+                    if (x, y, z) not in W:
+                        interior_air.add((x - mn[0], y - mn[1], z - mn[2]))
     metrics = taste(shifted)
+    metrics["interior_air_cells"] = len(interior_air)
     metrics["mirror_symmetry"] = sym
     metrics["courtyard_stone_brick_share"] = floor_share
     if metrics["skyline_sd"] < 8:
         problems.append(f"taste: skyline_sd {metrics['skyline_sd']} (target >= 8)")
-    return shifted, problems, mn, metrics
+    return shifted, problems, mn, metrics, interior_air
 
 
-def with_air(blocks):
-    """Every empty cell in the bounding box becomes explicit air, so placing the schematic
-    clears water and terrain inside the castle (BUILD_STYLE 13, last note)."""
-    size = [max(p[i] for p in blocks) + 1 for i in range(3)]
+def with_air(blocks, cells):
+    """Write air only inside the buildings, so placing the schematic clears water and
+    terrain there. Writing air for the whole bounding box made the file 529 KB, over
+    Create's 256 KB schematic limit."""
     out = dict(blocks)
-    for x in range(size[0]):
-        for y in range(size[1]):
-            for z in range(size[2]):
-                if (x, y, z) not in out:
-                    out[(x, y, z)] = ("minecraft:air", {})
+    for pos in cells:
+        out[pos] = ("minecraft:air", {})
     return out
 
 # --------------------------------------------------------------- preview
@@ -670,11 +682,15 @@ def preview(blocks, path, flip=False, cut=None, s=6):
 
 
 def main():
-    blocks, problems, mn, metrics = build()
+    blocks, problems, mn, metrics, interior_air = build()
     here = os.path.dirname(os.path.abspath(__file__))
     out = os.path.join(here, "..", "schematics", "eg_guild_hq.nbt")
-    size, n, p = write_structure(out, with_air(blocks))
-    print(f"wrote {os.path.normpath(out)}: size {size}, {len(blocks)} blocks + air ({n} entries), {p} palette entries")
+    size, n, p = write_structure(out, with_air(blocks, interior_air))
+    nbytes = os.path.getsize(out)
+    print(f"wrote {os.path.normpath(out)}: size {size}, {len(blocks)} blocks + {len(interior_air)} interior air, "
+          f"{p} palette entries, {nbytes / 1024:.0f} KB")
+    if nbytes > MAX_FILE_BYTES:
+        problems.append(f"file is {nbytes / 1024:.0f} KB, over Create's {MAX_FILE_BYTES // 1024} KB schematic limit")
     print("metrics:", ", ".join(f"{k}={v}" for k, v in metrics.items()))
     for line in problems[:40]:
         print("CHECK:", line)
