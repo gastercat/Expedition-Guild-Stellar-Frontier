@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generate the Expedition Guild headquarters castle as a Create schematic.
+"""Generate the Expedition Guild headquarters (white fairy-tale castle) as a Create schematic.
 
 Output: schematics/eg_guild_hq.nbt, a gzipped vanilla structure NBT, which is
 what Create's Schematic Table and Schematicannon read. The design follows
-docs/design/BUILD_STYLE.md (sections 10 and 11 are the castle rules).
+docs/design/BUILD_STYLE.md (sections 10-12; section 12 is the taste target).
 
 Usage (from the repo root):
     python3 scripts/build_hq.py                     # write the schematic and run checks
@@ -145,28 +145,99 @@ def masonry(x, y, z):
 OPP = {"north": "south", "south": "north", "east": "west", "west": "east"}
 
 # ------------------------------------------------------------------ design
+#
+# White fairy-tale guild castle (BUILD_STYLE.md section 12):
+# tall and slender, spires everywhere, one dominant central spire, layered
+# near-white stone with grey trim, carved wall surfaces, birch wood.
 
-S = 33              # curtain wall square: x, z in 0..32
+S = 41              # curtain wall square: x, z in 0..40
 T = 3               # wall thickness
-WALK = 7            # wall top block; players walk at y = 8
-TOWER = 7           # corner tower footprint
-TOWER_TOP = 12      # tower platform block
-GATE_X = S // 2     # 16, gate centre
-KEEP = (9, 6, 23, 16)   # keep x0, z0, x1, z1 (15 x 11)
-KEEP_F2 = 6         # keep second floor block
-KEEP_TOP = 11       # keep wall top / roof start
-NEXUS = (GATE_X, 0, 24)
+WALK = 9            # wall top block; players walk at y = 10
+GATE_X = S // 2     # 20
+KEEP = (12, 13, 28, 23)          # keep x0, z0, x1, z1 (17 x 11), centred on GATE_X
+KEEP_FLOORS = (0, 5, 10)         # floor block layers
+KEEP_TOP = 15                    # keep wall top; the roof starts above
+MAIN = (GATE_X, 9)               # main spire tower centre, behind the keep
+NEXUS = (GATE_X, 0, 31)
 
 
-def crenellate(cells, y, outward):
-    """Parapet ring at y and merlons at y + 1 on every other cell.
+def tone(x, y, z):
+    """Layered near-white wall: mostly quartz bricks, some smooth quartz and calcite."""
+    r = rng.random()
+    put(x, y, z, "quartz_bricks" if r < 0.45 else "smooth_quartz" if r < 0.75 else "calcite")
 
-    cells: list of (x, z) along the outer edge, in walking order.
-    """
-    for i, (x, z) in enumerate(cells):
-        masonry(x, y, z)
-        if i % 2 == 0:
-            masonry(x, y + 1, z)
+
+def base(x, y, z):
+    put(x, y, z, "polished_diorite" if rng.random() < 0.7 else "diorite")
+
+
+def wall_block(x, y, z):
+    """Grey plinth for the bottom two courses, white above."""
+    (base if y <= 1 else tone)(x, y, z)
+
+
+def band(x, y, z):
+    put(x, y, z, "polished_diorite")
+
+
+def outward(x, z, x0, z0, x1, z1):
+    """Facing that points away from a rectangle's centre for an edge cell."""
+    if z == z0:
+        return "north", 0, -1
+    if z == z1:
+        return "south", 0, 1
+    if x == x0:
+        return "west", -1, 0
+    return "east", 1, 0
+
+
+def window(x, y_lo, z, facing, ox, oz, tall=2, shutters=False):
+    """White glass in the wall plane with a stair hood, a slab sill and shutters."""
+    for y in range(y_lo, y_lo + tall):
+        put(x, y, z, "white_stained_glass")
+    stairs(x + ox, y_lo + tall, z + oz, "diorite_stairs", OPP[facing], "top")
+    slab(x + ox, y_lo - 1, z + oz, "smooth_quartz_slab", "top")
+    # slim colonnettes either side of the window (or birch shutters if asked for)
+    side = (1, 0) if oz else (0, 1)
+    for sgn in (-1, 1):
+        sx, sz = x + ox + sgn * side[0], z + oz + sgn * side[1]
+        for y in range(y_lo, y_lo + tall):
+            if (sx, y, sz) in W:
+                continue
+            if shutters:
+                put(sx, y, sz, "birch_trapdoor", facing=facing, half="bottom", open="true",
+                    powered="false", waterlogged="false")
+            else:
+                put(sx, y, sz, "diorite_wall")
+
+
+def pyramid_spire(cx, cz, half, y0, needle=3, rise=3):
+    """Tall square spire: each ring is `rise` layers of stairs (ribbed), hollow inside."""
+    y = y0
+    for h in range(half, 0, -1):
+        for layer in range(rise):
+            for x, z in ring(cx - h, cz - h, cx + h, cz + h):
+                if x in (cx - h, cx + h) and z in (cz - h, cz + h):
+                    if layer < rise - 1:
+                        put(x, y, z, "polished_diorite")
+                    else:
+                        slab(x, y, z, "diorite_slab")
+                    continue
+                f, _, _ = outward(x, z, cx - h, cz - h, cx + h, cz + h)
+                stairs(x, y, z, "smooth_quartz_stairs", OPP[f])
+            if h == 1:
+                put(cx, y, cz, "smooth_quartz")
+            y += 1
+    for i in range(needle):
+        put(cx, y + i, cz, "quartz_pillar", axis="y")
+    put(cx, y + needle, cz, "end_rod", facing="up")
+    return y + needle
+
+
+def pinnacle(x, y, z, h=2):
+    for i in range(h):
+        put(x, y + i, z, "diorite_wall")
+    put(x, y + h, z, "end_rod", facing="up")
 
 
 def ring(x0, z0, x1, z1):
@@ -178,241 +249,319 @@ def ring(x0, z0, x1, z1):
     return cells
 
 
-def curtain_walls():
-    # foundation course one block wider than the walls
-    for x, z in ring(-1, -1, S, S):
-        put(x, 0, z, "mossy_cobblestone" if rng.random() < 0.3 else "cobblestone")
-    for x in range(S):
-        for z in range(S):
-            if x < T or z < T or x >= S - T or z >= S - T:
-                for y in range(0, WALK + 1):
-                    masonry(x, y, z)
-    # walkway surface and the parapet on the outer edge
-    crenellate(ring(0, 0, S - 1, S - 1), WALK + 1, True)
-    # inner edge: a low rail of stone brick walls keeps people off the courtyard drop
-    for x, z in ring(T - 1, T - 1, S - T, S - T):
-        put(x, WALK + 1, z, "stone_brick_wall")
-
-
-def tower(cx, cz):
-    """Square corner tower centred on (cx, cz), hollow, with an overhanging top."""
-    h = TOWER // 2
-    x0, z0, x1, z1 = cx - h, cz - h, cx + h, cz + h
-    clear(x0, 1, z0, x1, TOWER_TOP + 3, z1)
+def tower(cx, cz, half, top, spire_half, floors, windows_at, faces=("s", "w", "e")):
+    """Square hollow tower with banded walls, carved windows, a corbelled parapet and a spire."""
+    x0, z0, x1, z1 = cx - half, cz - half, cx + half, cz + half
+    clear(x0, 1, z0, x1, top + 2, z1)
     for x, z in ring(x0, z0, x1, z1):
-        for y in range(0, TOWER_TOP + 1):
-            masonry(x, y, z)
-    fill(x0 + 1, 0, z0 + 1, x1 - 1, 0, z1 - 1, "cobblestone")
-    # floors: one level with the wall walk, one at the top platform
-    fill(x0 + 1, WALK, z0 + 1, x1 - 1, WALK, z1 - 1, "spruce_planks")
-    fill(x0 + 1, TOWER_TOP, z0 + 1, x1 - 1, TOWER_TOP, z1 - 1, "stone_bricks")
-    # ladder up the inside of the north wall to the top platform
-    for y in range(WALK + 1, TOWER_TOP + 1):
+        for y in range(0, top + 1):
+            wall_block(x, y, z)
+        for y in range(5, top - 2, 5):
+            band(x, y, z)
+            if x in (x0, x1) and z in (z0, z1):
+                continue
+            f, ox, oz = outward(x, z, x0, z0, x1, z1)
+            if (x + ox, y, z + oz) not in W:
+                stairs(x + ox, y, z + oz, "diorite_stairs", OPP[f])
+    for f in floors:
+        fill(x0 + 1, f, z0 + 1, x1 - 1, f, z1 - 1, "birch_planks")
+    # ladder on the inside of the north face, through every floor
+    for y in range(1, top + 1):
         put(cx, y, z0 + 1, "ladder", facing="south", waterlogged="false")
-    air(cx, WALK, z0 + 1)
-    for y in range(1, WALK + 1):
-        put(cx, y, z0 + 1, "ladder", facing="south", waterlogged="false")
-    air(cx, TOWER_TOP, z0 + 1)
-    put(cx, TOWER_TOP, z0 + 1, "ladder", facing="south", waterlogged="false")
-    # corbels and an overhanging crenellated top
+    # carved windows on the faces that are not the ladder face
+    face_cells = {"s": (cx, z1), "w": (x0, cz), "e": (x1, cz)}
+    for y_lo in windows_at:
+        for key in faces:
+            x, z = face_cells[key]
+            f, ox, oz = outward(x, z, x0, z0, x1, z1)
+            window(x, y_lo, z, f, ox, oz)
+    # a door onto the wall walk on every face that has a walk outside it
+    for x, z in ((cx, z0), (cx, z1), (x0, cz), (x1, cz)):
+        _, ox, oz = outward(x, z, x0, z0, x1, z1)
+        nx, nz = x + ox, z + oz
+        on_curtain = nx < T or nz < T or nx >= S - T or nz >= S - T
+        if on_curtain and 0 <= nx < S and 0 <= nz < S and (nx, WALK, nz) in W:
+            air(x, WALK + 1, z)
+            air(x, WALK + 2, z)
+            if W.get((nx, WALK + 1, nz), ("",))[0].endswith("diorite_wall"):
+                air(nx, WALK + 1, nz)
+    # corbels, an overhanging white parapet ring and a diorite wall railing
     for x, z in ring(x0, z0, x1, z1):
         if x in (x0, x1) and z in (z0, z1):
             continue
-        facing = "south" if z == z0 else "north" if z == z1 else "east" if x == x0 else "west"
-        ox = -1 if x == x0 else 1 if x == x1 else 0
-        oz = -1 if z == z0 else 1 if z == z1 else 0
-        stairs(x + ox, TOWER_TOP - 1, z + oz, "stone_brick_stairs", facing, "top")
+        f, ox, oz = outward(x, z, x0, z0, x1, z1)
+        stairs(x + ox, top - 1, z + oz, "diorite_stairs", OPP[f], "top")
     for x, z in ring(x0 - 1, z0 - 1, x1 + 1, z1 + 1):
-        masonry(x, TOWER_TOP, z)
-    crenellate(ring(x0 - 1, z0 - 1, x1 + 1, z1 + 1), TOWER_TOP + 1, True)
-    # arrow slits in the middle of each face, low and high
-    for y in (3, 4, 9, 10):
-        for x, z in ((cx, z0), (cx, z1), (x0, cz), (x1, cz)):
-            if (x, z) == (cx, z0) and y >= WALK:
-                continue  # ladder wall
-            air(x, y, z)
-    # doors from the wall walk into the tower
-    for x, z in ((cx, z1), (x1, cz), (cx, z0), (x0, cz)):
-        if 0 < x < S - 1 and 0 < z < S - 1:
-            air(x, WALK + 1, z)
-            air(x, WALK + 2, z)
+        band(x, top, z)
+    fill(x0, top, z0, x1, top, z1, "smooth_quartz")
+    for i, (x, z) in enumerate(ring(x0 - 1, z0 - 1, x1 + 1, z1 + 1)):
+        put(x, top + 1, z, "diorite_wall")
+    for x in (x0 - 1, x1 + 1):
+        for z in (z0 - 1, z1 + 1):
+            pinnacle(x, top + 1, z, 2)
+    return pyramid_spire(cx, cz, spire_half, top + 1)
+
+
+def curtain_walls():
+    for x, z in ring(-1, -1, S, S):
+        base(x, 0, z)
+    # hollow walls: outer face, inner face, floor and walkway, with a gallery inside
+    for x in range(S):
+        for z in range(S):
+            d = min(x, z, S - 1 - x, S - 1 - z)   # distance from the outer face
+            if d >= T:
+                continue
+            for y in range(0, WALK + 1):
+                if d in (0, T - 1) or y in (0, WALK):
+                    wall_block(x, y, z)
+    for x, z in ring(0, 0, S - 1, S - 1):
+        band(x, 5, z)
+        if x in (0, S - 1) and z in (0, S - 1):
+            continue
+        f, ox, oz = outward(x, z, 0, 0, S - 1, S - 1)
+        stairs(x + ox, 5, z + oz, "diorite_stairs", OPP[f])
+    # buttresses every 6 blocks on the outer face, stepping back near the top
+    for x, z in ring(0, 0, S - 1, S - 1):
+        if (x + z) % 6 != 3 or (x in (0, S - 1) and z in (0, S - 1)):
+            continue
+        f, ox, oz = outward(x, z, 0, 0, S - 1, S - 1)
+        for y in range(0, WALK - 2):
+            wall_block(x + ox, y, z + oz)
+        stairs(x + ox, WALK - 2, z + oz, "diorite_stairs", OPP[f])
+    # machicolations: a continuous row of corbels under an overhanging parapet
+    for x, z in ring(0, 0, S - 1, S - 1):
+        if x in (0, S - 1) and z in (0, S - 1):
+            continue
+        f, ox, oz = outward(x, z, 0, 0, S - 1, S - 1)
+        stairs(x + ox, WALK - 1, z + oz, "diorite_stairs", OPP[f], "top")
+        band(x + ox, WALK, z + oz)
+    for x, z in ring(-1, -1, S, S):  # fill the parapet base at the four corners
+        if (x, WALK, z) not in W:
+            band(x, WALK, z)
+    for i, (x, z) in enumerate(ring(-1, -1, S, S)):
+        tone(x, WALK + 1, z)
+        if i % 2 == 0:
+            put(x, WALK + 2, z, "diorite_wall")
+    for x, z in ring(T - 1, T - 1, S - T, S - T):
+        put(x, WALK + 1, z, "diorite_wall")
 
 
 def gatehouse():
     gx = GATE_X
-    top = TOWER_TOP + 2   # taller than the corner towers so the gate is the focal point
-    # two flanking towers, 5 wide, standing 2 blocks proud of the wall
+    tips = []
     for tx in (gx - 4, gx + 4):
-        x0, x1, z0, z1 = tx - 2, tx + 2, S - 3, S + 1
-        clear(x0, 1, z0, x1, top + 3, z1)
-        for x, z in ring(x0, z0, x1, z1):
-            for y in range(0, top + 1):
-                masonry(x, y, z)
-        fill(x0 + 1, 0, z0 + 1, x1 - 1, 0, z1 - 1, "cobblestone")
-        fill(x0 + 1, WALK, z0 + 1, x1 - 1, WALK, z1 - 1, "spruce_planks")
-        fill(x0 + 1, top, z0 + 1, x1 - 1, top, z1 - 1, "stone_bricks")
-        # corbelled, overhanging crenellated top like the corner towers
-        for x, z in ring(x0, z0, x1, z1):
-            if x in (x0, x1) and z in (z0, z1):
-                continue
-            facing = "south" if z == z0 else "north" if z == z1 else "east" if x == x0 else "west"
-            ox = -1 if x == x0 else 1 if x == x1 else 0
-            oz = -1 if z == z0 else 1 if z == z1 else 0
-            stairs(x + ox, top - 1, z + oz, "stone_brick_stairs", facing, "top")
-        for x, z in ring(x0 - 1, z0 - 1, x1 + 1, z1 + 1):
-            masonry(x, top, z)
-        crenellate(ring(x0 - 1, z0 - 1, x1 + 1, z1 + 1), top + 1, True)
-        for y in (3, 4, 10, 11):
-            air(tx, y, z1)
-        air(tx, WALK + 1, z0)
-        air(tx, WALK + 2, z0)
-        for y in range(WALK + 1, top + 1):
-            put(tx, y, z0 + 1, "ladder", facing="south", waterlogged="false")
-        air(tx, top, z0 + 1)
-        put(tx, top, z0 + 1, "ladder", facing="south", waterlogged="false")
-    # wall section above the gate between the towers
+        tips.append(tower(tx, S - 1, 2, 22, 2, floors=(WALK,), windows_at=(13, 18)))
     for x in range(gx - 1, gx + 2):
-        for z in range(S - 3, S + 2):
+        for z in range(S - 3, S + 1):
             for y in range(0, WALK + 1):
-                masonry(x, y, z)
-        crenellate([(x, S + 1)], WALK + 1, True)
-    crenellate([(gx - 1, S + 1), (gx, S + 1), (gx + 1, S + 1)], WALK + 1, True)
-    # gate passage 3 wide, 5 tall, all the way through
-    clear(gx - 1, 1, S - 3, gx + 1, 5, S + 1)
-    fill(gx - 1, 0, S - 3, gx + 1, 0, S + 1, "stone_bricks")
-    # raised portcullis at the top of the passage and an arch lintel
+                wall_block(x, y, z)
+        tone(x, WALK + 1, S)
+        put(x, WALK + 2, S, "diorite_wall")
+    # pointed arch passage 3 wide, 6 tall
+    clear(gx - 1, 1, S - 3, gx + 1, 5, S)
     for x in range(gx - 1, gx + 2):
-        put(x, 5, S, "iron_bars")
-    stairs(gx - 1, 5, S + 1, "stone_brick_stairs", "east", "top")
-    stairs(gx + 1, 5, S + 1, "stone_brick_stairs", "west", "top")
-    # banners flanking the gate
+        for z in range(S - 3, S + 1):
+            band(x, 0, z)
+    for z in (S - 3, S):
+        stairs(gx - 1, 5, z, "diorite_stairs", "east", "top")
+        stairs(gx + 1, 5, z, "diorite_stairs", "west", "top")
+        air(gx, 5, z)
+    for x in range(gx - 1, gx + 2):
+        put(x, 4, S - 1, "iron_bars")
     for x in (gx - 2, gx + 2):
-        put(x, 6, S + 2, "blue_wall_banner", facing="south")
+        put(x, 7, S + 2, "white_wall_banner", facing="south")
+    return tips
 
 
 def keep():
     x0, z0, x1, z1 = KEEP
     door_x = (x0 + x1) // 2
-    # walls
     for x, z in ring(x0, z0, x1, z1):
         for y in range(0, KEEP_TOP + 1):
-            masonry(x, y, z)
-    # corner quoins in polished andesite give the keep a crisp outline
-    for x in (x0, x1):
-        for z in (z0, z1):
-            for y in range(3, KEEP_TOP + 1):
-                put(x, y, z, "polished_andesite")
-    # floors
-    fill(x0 + 1, 0, z0 + 1, x1 - 1, 0, z1 - 1, "spruce_planks")
-    fill(x0 + 1, KEEP_F2, z0 + 1, x1 - 1, KEEP_F2, z1 - 1, "spruce_planks")
-    # windows in the wall plane, two tall, one every 3 blocks, with stone sills outside
-    for y_lo in (2, KEEP_F2 + 2):
-        for x in range(x0 + 2, x1 - 1, 3):
-            for z, out in ((z0, -1), (z1, 1)):
-                if z == z1 and abs(x - door_x) <= 1 and y_lo == 2:
+            wall_block(x, y, z)
+        for f in KEEP_FLOORS[1:]:
+            band(x, f, z)
+    # quartz pilasters at the corners and between window bays, capped with stairs
+    for x, z in ring(x0, z0, x1, z1):
+        corner = x in (x0, x1) and z in (z0, z1)
+        bay = (z in (z0, z1) and (x - x0) % 4 == 0) or (x in (x0, x1) and (z - z0) % 5 == 0)
+        if not (corner or bay) or (z == z1 and abs(x - door_x) <= 3) or (z == z0 and abs(x - MAIN[0]) <= 4):
+            continue
+        f, ox, oz = outward(x, z, x0, z0, x1, z1)
+        if corner:
+            for y in range(2, KEEP_TOP + 1):
+                put(x, y, z, "quartz_pillar", axis="y")
+            continue
+        for y in range(2, KEEP_TOP):
+            put(x + ox, y, z + oz, "quartz_pillar", axis="y")
+        stairs(x + ox, KEEP_TOP, z + oz, "diorite_stairs", OPP[f])
+    for f in KEEP_FLOORS[1:]:
+        for x, z in ring(x0, z0, x1, z1):
+            if x in (x0, x1) and z in (z0, z1):
+                continue
+            fc, ox, oz = outward(x, z, x0, z0, x1, z1)
+            if (x + ox, f, z + oz) not in W:
+                stairs(x + ox, f, z + oz, "diorite_stairs", OPP[fc])
+    for f in KEEP_FLOORS:
+        fill(x0 + 1, f, z0 + 1, x1 - 1, f, z1 - 1, "birch_planks")
+    # carved windows between the pilasters on every floor
+    for f in KEEP_FLOORS:
+        for x in range(x0 + 2, x1 - 1, 4):
+            for z in (z0, z1):
+                if z == z1 and f == 0 and abs(x - door_x) <= 2:
                     continue
-                for y in (y_lo, y_lo + 1):
-                    put(x, y, z, "glass_pane")
-                slab(x, y_lo - 1, z + out, "stone_brick_slab", "top")
-        for z in range(z0 + 3, z1 - 1, 4):
-            for x, out in ((x0, -1), (x1, 1)):
-                for y in (y_lo, y_lo + 1):
-                    put(x, y, z, "glass_pane")
-    # front door with steps and an arch
+                if z == z0 and abs(x - MAIN[0]) <= 3:
+                    continue
+                fc, ox, oz = outward(x, z, x0, z0, x1, z1)
+                window(x, f + 2, z, fc, ox, oz)
+        for z in range(z0 + 2, z1 - 1, 5):
+            for x in (x0, x1):
+                fc, ox, oz = outward(x, z, x0, z0, x1, z1)
+                window(x, f + 2, z, fc, ox, oz)
+    # grand door: centred birch door with glass side lights under a pointed arch, banners either side
     for y in (1, 2):
         air(door_x, y, z1)
-    put(door_x, 1, z1, "spruce_door", facing="north", half="lower", hinge="left", open="false", powered="false")
-    put(door_x, 2, z1, "spruce_door", facing="north", half="upper", hinge="left", open="false", powered="false")
-    stairs(door_x - 1, 3, z1 + 1, "stone_brick_stairs", "east", "top")
-    stairs(door_x + 1, 3, z1 + 1, "stone_brick_stairs", "west", "top")
-    put(door_x, 3, z1 + 1, "stone_bricks")
-    for x in (door_x - 2, door_x + 2):
-        put(x, 4, z1 + 1, "blue_wall_banner", facing="south")
-    # gabled roof along x, with a 1-block overhang all round
+    put(door_x, 1, z1, "birch_door", facing="north", half="lower", hinge="left", open="false", powered="false")
+    put(door_x, 2, z1, "birch_door", facing="north", half="upper", hinge="left", open="false", powered="false")
+    put(door_x, 3, z1, "white_stained_glass")
+    for x in (door_x - 1, door_x + 1):
+        for y in (1, 2, 3):
+            put(x, y, z1, "white_stained_glass")
+    stairs(door_x - 1, 4, z1 + 1, "diorite_stairs", "east", "top")
+    stairs(door_x + 1, 4, z1 + 1, "diorite_stairs", "west", "top")
+    band(door_x, 4, z1 + 1)
+    pinnacle(door_x, 5, z1 + 1, 1)
+    for x in (door_x - 3, door_x + 3):
+        put(x, 4, z1 + 1, "white_wall_banner", facing="south")
+    for x in range(door_x - 1, door_x + 2):
+        stairs(x, 0, z1 + 1, "diorite_stairs", "north")
+    # steep 2:1 roof along x, white with a grey ridge
     zf, zb = z1 + 1, z0 - 1
     ridge_z = (z0 + z1) // 2
     half = zf - ridge_z
+    y = KEEP_TOP
     for k in range(half):
-        y = KEEP_TOP + 1 + k
         for x in range(x0 - 1, x1 + 2):
-            stairs(x, y, zf - k, "deepslate_tile_stairs", "north")
-            stairs(x, y, zb + k, "deepslate_tile_stairs", "south")
+            for dy in (1, 2):
+                stairs(x, y + 2 * k + dy, zf - k, "smooth_quartz_stairs", "north")
+                stairs(x, y + 2 * k + dy, zb + k, "smooth_quartz_stairs", "south")
+    ridge_y = y + 2 * half + 1
     for x in range(x0 - 1, x1 + 2):
-        stairs(x, KEEP_TOP, zf, "deepslate_tile_stairs", "south", "top")
-        stairs(x, KEEP_TOP, zb, "deepslate_tile_stairs", "north", "top")
-        put(x, KEEP_TOP + half, ridge_z, "deepslate_tiles")
-        slab(x, KEEP_TOP + half + 1, ridge_z, "deepslate_tile_slab")
-    # gable ends in stone, filling every cell under the roof
+        put(x, ridge_y - 1, ridge_z, "smooth_quartz")
+        put(x, ridge_y, ridge_z, "polished_diorite")
+        slab(x, ridge_y + 1, ridge_z, "diorite_slab")
+        stairs(x, y, zf, "diorite_stairs", "south", "top")
+        stairs(x, y, zb, "diorite_stairs", "north", "top")
+    # gable ends: white infill under the roof, a rose window, a pinnacle on the apex
     for gx in (x0, x1):
         for k in range(half):
-            y = KEEP_TOP + 1 + k
-            for z in range(zb + k + 1, zf - k):
-                masonry(gx, y, z)
-        put(gx, KEEP_TOP + 3, ridge_z, "glass_pane")
-        put(gx, KEEP_TOP + 4, ridge_z, "glass_pane")
-    # staircase to the second floor along the west wall, rising north;
-    # it must reach the floor block layer (see BUILD_STYLE 11)
+            for yy in (y + 2 * k + 1, y + 2 * k + 2):
+                for z in range(zb + k + 1, zf - k):
+                    tone(gx, yy, z)
+        for yy in (y + 4, y + 5):
+            put(gx, yy, ridge_z, "white_stained_glass")
+        pinnacle(gx, ridge_y + 1, ridge_z, 2)
+    # corner turrets: 3x3 pinnacle towers with small spires, rising above the eaves
+    for cx in (x0, x1):
+        for cz in (z0, z1):
+            for xx in range(cx - 1, cx + 2):
+                for zz in range(cz - 1, cz + 2):
+                    for yy in range(KEEP_TOP - 4, KEEP_TOP + 6):
+                        tone(xx, yy, zz)
+            for xx, zz in ring(cx - 1, cz - 1, cx + 1, cz + 1):
+                band(xx, KEEP_TOP + 5, zz)
+            pyramid_spire(cx, cz, 1, KEEP_TOP + 6, needle=2)
+    # interior: staircases along the west wall between every pair of floors
     sx = x0 + 1
-    for i in range(KEEP_F2):
-        y = 1 + i
-        z = z1 - 2 - i
-        stairs(sx, y, z, "spruce_stairs", "north")
-        stairs(sx + 1, y, z, "spruce_stairs", "north")
-        for yy in range(y + 1, y + 4):
-            if yy >= KEEP_F2:
-                air(sx, yy, z)
-                air(sx + 1, yy, z)
-    # interior: guild counter, notice lectern, storage, lighting
-    for x in range(door_x - 3, door_x + 4):
-        put(x, 1, z0 + 3, "spruce_planks")
-        slab(x, 2, z0 + 3, "spruce_slab")
+    for lo, hi in zip(KEEP_FLOORS, KEEP_FLOORS[1:]):
+        steps = hi - lo
+        for i in range(steps):
+            yy = lo + 1 + i
+            zz = z1 - 2 - i
+            stairs(sx, yy, zz, "birch_stairs", "north")
+            stairs(sx + 1, yy, zz, "birch_stairs", "north")
+            # headroom: clear the upper floor above the steps where a player's head would hit it
+            for h in (yy + 1, yy + 2):
+                if h == hi:
+                    air(sx, h, zz)
+                    air(sx + 1, h, zz)
+    # guild hall furniture and lighting
+    for x in range(door_x - 3, door_x + 5):
+        put(x, 1, z0 + 3, "birch_planks")
+        slab(x, 2, z0 + 3, "smooth_quartz_slab")
     put(door_x, 1, z0 + 5, "lectern", facing="south", has_book="false", powered="false")
     for z in range(z0 + 1, z1 - 1, 2):
         put(x1 - 1, 1, z, "barrel", facing="west", open="false")
         put(x1 - 1, 1, z + 1, "chest", facing="west", type="single", waterlogged="false")
-    for x in range(x0 + 4, x1 - 2, 4):
-        put(x, KEEP_F2 - 1, ridge_z, "chain", axis="y", waterlogged="false")
-        put(x, KEEP_F2 - 2, ridge_z, "lantern", hanging="true", waterlogged="false")
-    # upstairs: hanging lanterns from the roof underside need a block above, so use floor lanterns on posts
-    for x in range(x0 + 4, x1 - 2, 4):
-        put(x, KEEP_F2 + 1, ridge_z, "spruce_fence")
-        put(x, KEEP_F2 + 2, ridge_z, "lantern", hanging="false", waterlogged="false")
+    for f, ceil in zip(KEEP_FLOORS, KEEP_FLOORS[1:] + (KEEP_TOP,)):
+        for x in range(x0 + 4, x1 - 2, 4):
+            put(x, ceil - 1, ridge_z, "chain", axis="y", waterlogged="false")
+            put(x, ceil - 2, ridge_z, "lantern", hanging="true", waterlogged="false")
 
 
-def stair_to_walk(xs, z, facing):
-    """Courtyard stair against the inner face of a wall up to the wall walk."""
-    for i, x in enumerate(xs):
-        y = 1 + i
-        stairs(x, y, z, "stone_brick_stairs", facing)
-        for yy in range(0, y):
-            masonry(x, yy, z)
-    # opening in the inner rail where the stair arrives
-    air(xs[-1], WALK + 1, z - 1 if z < S // 2 else z + 1)
+def main_spire():
+    """The tallest tower: 7x7 to 30, a 5x5 belfry to 36, then the spire."""
+    cx, cz = MAIN
+    tower(cx, cz, 3, 33, 3, floors=(WALK, 21), windows_at=(4, 13, 24), faces=("w", "e"))
+    # belfry tier on top of the platform, set in by one
+    x0, z0, x1, z1 = cx - 2, cz - 2, cx + 2, cz + 2
+    clear(x0, 34, z0, x1, 44, z1)
+    for x, z in ring(x0, z0, x1, z1):
+        for y in range(34, 41):
+            tone(x, y, z)
+    for y in (35, 36, 37, 38):
+        for x, z in ((cx, z0), (cx, z1), (x0, cz), (x1, cz)):
+            put(x, y, z, "white_stained_glass")
+    for x, z in ring(x0, z0, x1, z1):
+        band(x, 40, z)
+    for x in (x0, x1):
+        for z in (z0, z1):
+            pinnacle(x, 41, z, 3)
+    tip = pyramid_spire(cx, cz, 2, 41, needle=5)
+    # doorway from the keep's back wall into the tower
+    kx0, kz0, kx1, kz1 = KEEP
+    for y in (1, 2):
+        air(cx, y, cz + 3)
+        air(cx, y, kz0)
+    return tip
 
 
 def courtyard():
-    # ground: packed gravel with a stone brick road from gate to keep
     for x in range(T, S - T):
         for z in range(T, S - T):
             if (x, 0, z) not in W:
-                put(x, 0, z, "gravel" if rng.random() < 0.5 else "coarse_dirt")
+                r = rng.random()
+                put(x, 0, z, "smooth_stone" if r < 0.5 else "polished_andesite" if r < 0.8 else "andesite")
     for z in range(KEEP[3] + 1, S - T):
-        for x in range(GATE_X - 1, GATE_X + 2):
-            put(x, 0, z, "stone_bricks" if rng.random() > 0.15 else "cracked_stone_bricks")
-    # Nexus plaza: chiseled ring around the spot where the guild places the Nexus
+        for x in range(GATE_X - 1, GATE_X + 3):
+            put(x, 0, z, "polished_diorite")
     nx, _, nz = NEXUS
     for x in range(nx - 2, nx + 3):
         for z in range(nz - 2, nz + 3):
             edge = abs(x - nx) == 2 or abs(z - nz) == 2
-            put(x, 0, z, "chiseled_stone_bricks" if edge else "polished_andesite")
-    # lantern posts along the road
+            put(x, 0, z, "chiseled_quartz_block" if edge else "smooth_quartz")
     for z in (KEEP[3] + 3, nz + 4):
-        for x in (GATE_X - 3, GATE_X + 3):
-            put(x, 1, z, "spruce_fence")
+        for x in (GATE_X - 3, GATE_X + 4):
+            put(x, 1, z, "birch_fence")
             put(x, 2, z, "lantern", hanging="false", waterlogged="false")
     # stairs up to the wall walk inside the front wall, both sides of the gate
-    stair_to_walk(list(range(GATE_X - 6, GATE_X - 6 - WALK, -1)), S - T - 1, "west")
-    stair_to_walk(list(range(GATE_X + 6, GATE_X + 6 + WALK)), S - T - 1, "east")
+    for xs, facing in ((range(GATE_X - 6, GATE_X - 6 - WALK, -1), "west"),
+                       (range(GATE_X + 6, GATE_X + 6 + WALK), "east")):
+        xs = list(xs)
+        for i, x in enumerate(xs):
+            stairs(x, 1 + i, S - T - 1, "smooth_quartz_stairs", facing)
+            base(x, 0, S - T - 1)
+            for yy in range(1, 1 + i):
+                tone(x, yy, S - T - 1)
+        air(xs[-1], WALK + 1, S - T)
+
+
+def corner_towers():
+    tips = []
+    for cx in (2, S - 3):
+        for cz in (2, S - 3):
+            tips.append(tower(cx, cz, 3, 15, 2, floors=(WALK,), windows_at=(3, 12)))
+    return tips
 
 
 # ------------------------------------------------- connection post-processing
@@ -456,48 +605,77 @@ def connect():
 
 # --------------------------------------------------------------- checks
 
-def check():
-    """Catch the first version's mistakes automatically (BUILD_STYLE section 11)."""
+SHAPE = ("stairs", "slab", "_wall", "trapdoor", "button", "fence", "pane", "bars", "end_rod",
+         "chain", "lantern", "torch", "banner", "ladder", "door")
+
+TARGETS = {  # BUILD_STYLE.md section 12
+    "height_over_width": (">=", 0.9),
+    "skyline_sd": (">=", 8.0),
+    "shape_block_ratio": (">=", 0.25),
+    "top3_share": ("<=", 0.65),
+}
+
+
+def taste(blocks):
+    """The four metrics measured on the Project Maintainer's White Castle."""
+    import collections
+    import statistics
+    size = [max(p[i] for p in blocks) + 1 for i in range(3)]
+    top = collections.defaultdict(int)
+    names = []
+    for (x, y, z), (n, _) in blocks.items():
+        if y > 0:
+            top[(x, z)] = max(top[(x, z)], y)
+            names.append(n.split(":")[1])
+    counts = collections.Counter(names)
+    return {
+        "height_over_width": round(size[1] / max(size[0], size[2]), 2),
+        "skyline_sd": round(statistics.pstdev(top.values()), 1),
+        "shape_block_ratio": round(sum(1 for n in names if any(k in n for k in SHAPE)) / len(names), 2),
+        "top3_share": round(sum(k for _, k in counts.most_common(3)) / len(names), 2),
+    }
+
+
+def check(blocks):
+    """Functional checks (BUILD_STYLE section 11) plus the taste targets (section 12)."""
     problems = []
     x0, z0, x1, z1 = KEEP
-    # 1. every column inside the keep has a roof above the top floor
     for x in range(x0, x1 + 1):
         for z in range(z0, z1 + 1):
-            if not any(W.get((x, y, z)) for y in range(KEEP_TOP, KEEP_TOP + 12)):
+            if not any(W.get((x, y, z)) for y in range(KEEP_TOP, KEEP_TOP + 30)):
                 problems.append(f"keep roof hole at x={x} z={z}")
-    # 2. the keep staircase reaches the second floor block layer
-    top_step = W.get((x0 + 1, KEEP_F2, z1 - 2 - (KEEP_F2 - 1)))
-    if not top_step or "stairs" not in top_step[0]:
-        problems.append("keep staircase does not reach the second floor")
-    # 3. glass panes and bars sit in a wall plane: at least two opposite sides connect
+    for lo, hi in zip(KEEP_FLOORS, KEEP_FLOORS[1:]):
+        step = W.get((x0 + 1, hi, z1 - 2 - (hi - lo - 1)))
+        if not step or "stairs" not in step[0]:
+            problems.append(f"keep staircase from y={lo} does not reach the floor at y={hi}")
     for (x, y, z), (name, props) in W.items():
         if name.endswith(("glass_pane", "iron_bars")):
-            ns = props["north"] == "true" and props["south"] == "true"
-            ew = props["east"] == "true" and props["west"] == "true"
-            if not (ns or ew):
+            if not ((props["north"] == props["south"] == "true") or (props["east"] == props["west"] == "true")):
                 problems.append(f"floating pane at {x},{y},{z}")
-    # 4. the Nexus plaza is open to the sky
     nx, _, nz = NEXUS
-    if any(W.get((nx, y, nz)) for y in range(1, 30)):
+    if any(W.get((nx, y, nz)) for y in range(1, 60)):
         problems.append("Nexus spot is covered")
-    return problems
+    metrics = taste(blocks)
+    for k, (op, target) in TARGETS.items():
+        ok = metrics[k] >= target if op == ">=" else metrics[k] <= target
+        if not ok:
+            problems.append(f"taste: {k} = {metrics[k]} (target {op} {target})")
+    return problems, metrics
 
 
 def build():
     W.clear()
     curtain_walls()
-    h = TOWER // 2
-    for cx in (h - 1, S - h):
-        for cz in (h - 1, S - h):
-            tower(cx, cz)
+    corner_towers()
     gatehouse()
     keep()
+    main_spire()
     courtyard()
     connect()
-    problems = check()
     mn = [min(p[i] for p in W) for i in range(3)]
     shifted = {(x - mn[0], y - mn[1], z - mn[2]): v for (x, y, z), v in W.items()}
-    return shifted, problems, mn
+    problems, metrics = check(shifted)
+    return shifted, problems, mn, metrics
 
 
 # --------------------------------------------------------------- preview
@@ -514,6 +692,13 @@ COLORS = {
     "lantern": (230, 180, 80), "chain": (60, 64, 72), "barrel": (120, 86, 50), "chest": (150, 108, 50),
     "lectern": (150, 116, 70), "blue_wall_banner": (50, 80, 170), "gravel": (128, 122, 118),
     "coarse_dirt": (112, 84, 60),
+    "quartz_bricks": (234, 229, 221), "smooth_quartz": (236, 231, 223), "smooth_quartz_stairs": (236, 231, 223),
+    "smooth_quartz_slab": (236, 231, 223), "calcite": (222, 223, 218), "polished_diorite": (196, 196, 198),
+    "diorite": (188, 188, 190), "diorite_stairs": (188, 188, 190), "diorite_slab": (188, 188, 190),
+    "diorite_wall": (182, 182, 184), "quartz_pillar": (236, 230, 222), "end_rod": (250, 250, 240),
+    "white_stained_glass": (230, 236, 240), "birch_planks": (214, 200, 150), "birch_trapdoor": (210, 196, 146),
+    "birch_door": (210, 196, 146), "birch_stairs": (214, 200, 150), "birch_fence": (214, 200, 150),
+    "white_wall_banner": (245, 245, 245), "smooth_stone": (160, 160, 160), "chiseled_quartz_block": (232, 226, 218),
 }
 
 
@@ -550,21 +735,22 @@ def preview(blocks, path, flip=False, cut=None, s=8):
 
 
 def main():
-    blocks, problems, mn = build()
+    blocks, problems, mn, metrics = build()
     here = os.path.dirname(os.path.abspath(__file__))
     out = os.path.join(here, "..", "schematics", "eg_guild_hq.nbt")
     size, n, p = write_structure(out, blocks)
     print(f"wrote {os.path.normpath(out)}: size {size}, {n} blocks, {p} palette entries")
+    print("taste:", ", ".join(f"{k}={v}" for k, v in metrics.items()))
     for line in problems:
         print("CHECK:", line)
     print("checks:", "OK" if not problems else f"{len(problems)} problem(s)")
     if "--preview" in sys.argv:
         d = sys.argv[sys.argv.index("--preview") + 1]
         os.makedirs(d, exist_ok=True)
-        preview(blocks, os.path.join(d, "castle_front_left.png"))
-        preview(blocks, os.path.join(d, "castle_front_right.png"), flip=True)
+        preview(blocks, os.path.join(d, "castle_front_left.png"), s=6)
+        preview(blocks, os.path.join(d, "castle_front_right.png"), flip=True, s=6)
         keep_mid = (KEEP[1] + KEEP[3]) // 2 - mn[2]
-        preview(blocks, os.path.join(d, "castle_cutaway.png"), cut=(2, keep_mid), s=10)
+        preview(blocks, os.path.join(d, "castle_cutaway.png"), cut=(2, keep_mid), s=7)
         print("previews in", d)
     return 1 if problems else 0
 
