@@ -1,0 +1,5 @@
+{
+  "worldgen": {
+    "dangerousDistanceLimit": 2000.0
+  }
+}
