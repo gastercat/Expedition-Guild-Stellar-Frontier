@@ -114,6 +114,20 @@ TaCZ 槍的 NBT 鍵：`GunId`（例如 `"tacz:glock_17"`）、`GunFireMode`（`F
 
 `createScroll <spell> <level>` 把捲軸給執行指令的玩家（jar 內 `io/redspace/ironsspellbooks/command/CreateScrollCommand`）。
 
+## Jupiter 設定檔（Ice and Fire CE）
+
+2026-11-29 遊戲內確認：Jupiter 的 JSON 設定只寫要覆寫的項目即可，其他維持預設。格式是 `{"<group>": {"<key>": <value>}}`，group 與 key 取自 mod 的設定類別（例如 `IafCommonConfig$WorldGenConfig`）。
+
+```json
+{
+  "worldgen": {
+    "dangerousDistanceLimit": 2000.0
+  }
+}
+```
+
+確認方法：遊戲內「模組 → 設定」畫面顯示的值。檔案沒被改寫不代表設定生效；Jupiter 解析失敗時會用預設值整份覆寫檔案。
+
 ## KubeJS 移除配方
 
 2026-11-29 遊戲內確認（kubejs-forge-2001.6.5）。用配方 ID 移除：
