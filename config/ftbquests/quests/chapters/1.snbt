@@ -174,13 +174,28 @@
 		y: -0.6d
 	}, {
 		dependencies: ["1A00000000000001"]
-		description: ["前鋒的工作是挨打，而且要挨得很穩。登記後血量、護甲與擊退抗性提升，再配一把長劍、胸甲和一個試驗假人，在本部擺好，先砍它練手感。每人只能登記一個職業，改領另一個會換職業。"]
+		description: ["前鋒的工作是挨打，而且要挨得很穩。登記後血量、護甲與擊退抗性提升，鍛造部準備了三把武器讓你挑一把：鐵長劍出手快、鐵巨錘一下比一下重、鐵戟搆得最遠。再配一件胸甲和一個試驗假人，三把都可以先砍砍看假人再決定，不過只能領一把。每人只能登記一個職業，改領另一個會換職業。"]
 		icon: "minecraft:shield"
 		id: "1A00000000000006"
 		rewards: [{
 			id: "1A00000000000007"
-			item: "simplyswords:iron_longsword"
-			type: "item"
+			table_data: {
+				rewards: [{
+					id: "EE0000000000010B"
+					item: "simplyswords:iron_longsword"
+					type: "item"
+				}, {
+					id: "EE0000000000010C"
+					item: "simplyswords:iron_greathammer"
+					type: "item"
+				}, {
+					id: "EE0000000000010D"
+					item: "simplyswords:iron_halberd"
+					type: "item"
+				}]
+			}
+			title: "挑一把前鋒武器"
+			type: "choice"
 		}, {
 			id: "1A00000000000008"
 			item: "minecraft:iron_chestplate"

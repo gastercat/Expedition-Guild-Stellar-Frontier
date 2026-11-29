@@ -26,7 +26,7 @@
 		y: 0.0d
 	}, {
 		dependencies: ["3A00000000000001"]
-		description: ["Naga 會衝撞、會纏人。前鋒要站在最前面吸引牠，讓銃士有機會從側面出手。"]
+		description: ["Naga 會衝撞、會纏人。前鋒要站在最前面吸引牠，讓銃士和奧術師有機會出手。完成演習的前鋒會拿到一條荊棘吊墜，戴上之後誰打你誰就跟著痛，挨打也算在輸出。"]
 		icon: "minecraft:shield"
 		id: "3A00000000000004"
 		rewards: [{
@@ -38,6 +38,10 @@
 			count: 2
 			id: "3A00000000000006"
 			item: "minecraft:leather"
+			type: "item"
+		}, {
+			id: "EE00000000000308"
+			item: "artifacts:thorn_pendant"
 			type: "item"
 		}]
 		tasks: [{
