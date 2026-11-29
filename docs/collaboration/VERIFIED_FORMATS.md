@@ -80,6 +80,40 @@ rewards: [{
 
 TaCZ 槍的 NBT 鍵：`GunId`（例如 `"tacz:glock_17"`）、`GunFireMode`（`FireMode` enum 名稱，例如 `"SEMI"`，要是該槍 `fire_mode` 有列出的模式）、`GunCurrentAmmoCount`。鍵名取自 jar 內 `com/tacz/guns/api/item/nbt/GunItemDataAccessor`、`AmmoItemDataAccessor`。
 
+## FTB Quests 選擇獎勵（內嵌 reward table）
+
+`type: "choice"` 讓玩家從清單挑一個。清單用 `table_data` 直接寫在 reward 裡，不需要另外的 `reward_tables/` 檔案；`table_id` 在 ftb-quests-forge-2001.4.22 是以 long 讀取，不要用。來源：jar 內 `quest/reward/RandomReward#readData`（`table_id`／`table_data`）與 `quest/loot/RewardTable#readData`（`rewards`、選填 `weight`）。2026-11-29 第一次用在 Ch1 Vanguard 登記，待遊戲內確認。
+
+```snbt
+{
+  id: "1A00000000000007"
+  table_data: {
+    rewards: [{
+      id: "EE0000000000010B"
+      item: "simplyswords:iron_longsword"
+      type: "item"
+    }]
+  }
+  title: "挑一把前鋒武器"
+  type: "choice"
+}
+```
+
+## FTB Quests 指令獎勵發放 mod 物品
+
+2026-11-29 在 Ch1 Arcanist 登記遊戲內確認：結構複雜的物品可以改用 mod 自己的指令產生，避免手寫 NBT。例如 Iron's Spells 的捲軸：
+
+```snbt
+{
+  auto: "disabled"
+  command: "createScroll irons_spellbooks:slow 1"
+  id: "EE00000000000109"
+  type: "command"
+}
+```
+
+`createScroll <spell> <level>` 把捲軸給執行指令的玩家（jar 內 `io/redspace/ironsspellbooks/command/CreateScrollCommand`）。
+
 ## KubeJS 移除配方
 
 2026-11-29 遊戲內確認（kubejs-forge-2001.6.5）。用配方 ID 移除：
@@ -90,7 +124,7 @@ ServerEvents.recipes(event => {
 })
 ```
 
-確認方法：`latest.log` 的 KubeJS 行會寫 `Added 0 recipes, removed 1 recipes, ... with 0 failed recipes`。配方 ID 是 jar 內 `data/<namespace>/recipes/<path>.json` 的路徑。
+mod 自訂的配方類型也適用，例如 Iron's Spells 的煉藥釜（`irons_spellbooks:alchemist_cauldron/brew_rare_ink`，2026-11-29 確認）。確認方法：`latest.log` 的 KubeJS 行會寫 `Added 0 recipes, removed 1 recipes, ... with 0 failed recipes`。配方 ID 是 jar 內 `data/<namespace>/recipes/<path>.json` 的路徑。
 
 
 ## 已驗證的實例（v0.7.x）
