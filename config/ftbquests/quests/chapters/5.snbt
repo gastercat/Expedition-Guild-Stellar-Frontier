@@ -7,249 +7,171 @@
 	order_index: 5
 	quest_links: [ ]
 	quests: [{
-		description: ["公會公告：第一次守城演習後，公會開始監測異常。這是災變系統的任務層占位，不是真正事件系統。Born in Chaos 尚未安裝，Terramity、Enigmatic Legacy、Twilight Forest、Ice and Fire 龍災尚未接入；Guild Threat 目前只是文字概念，怪物池升級、自動事件觸發、KubeJS / GameStages 威脅鎖尚未實作。"]
-		icon: "minecraft:paper"
+		dependencies: ["4D00000000000001"]
+		description: ["守住 Nexus 的消息傳得太遠了。探險部回報：北方天邊連續幾晚泛著紅光，牧場的牛整圈消失。公會判斷是火龍，而且牠已經注意到我們。與其被突襲，不如把牠引到我們挑好的戰場。"]
+		icon: "iceandfire:fire_dragon_heart"
 		id: "5A00000000000001"
 		rewards: [{
-			count: 4
-			id: "5A00000000000002"
-			item: "minecraft:paper"
-			type: "item"
-		}]
-		tasks: [{
-			id: "5A00000000000003"
-			title: "閱讀災變前兆公告"
-			type: "checkmark"
-		}]
-		title: "公會公告：災變前兆"
-		x: 0.0d
-		y: 0.0d
-	}, {
-		dependencies: ["5A00000000000001"]
-		description: ["探險部任務：標記異常地點、洞穴入口與怪物密度變化。不要使用任何未安裝災變模組物品；目前只建立調查流程與地圖紀錄。"]
-		icon: "minecraft:compass"
-		id: "611F9BF133449581"
-		rewards: [{
-			count: 8
-			id: "5A00000000000004"
-			item: "minecraft:torch"
-			type: "item"
-		}, {
-			count: 1
-			id: "5A00000000000005"
-			item: "minecraft:compass"
-			type: "item"
-		}]
-		tasks: [{
-			id: "0077A783CF2A4B90"
-			item: "minecraft:compass"
-			title: "準備異常調查羅盤"
-			type: "item"
-		}, {
-			count: 8
-			id: "5A00000000000006"
-			item: "minecraft:torch"
-			title: "準備調查照明"
-			type: "item"
-		}, {
-			count: 4
-			id: "5A00000000000007"
-			item: "minecraft:paper"
-			title: "準備異常足跡紀錄"
-			type: "item"
-		}]
-		title: "探險部：異常足跡調查"
-		x: 1.5d
-		y: -1.2d
-	}, {
-		dependencies: ["5A00000000000001"]
-		description: ["奧術院占位：Enigmatic Legacy 與禁忌神器系統尚未接入。本任務只建立異常紀錄流程，不發放任何禁忌、神器或遺物物品。"]
-		icon: "minecraft:item_frame"
-		id: "404FB0539DF1497E"
-		rewards: [{
-			count: 4
-			id: "5A00000000000008"
-			item: "minecraft:paper"
-			type: "item"
-		}, {
-			count: 1
-			id: "5A00000000000009"
-			item: "minecraft:item_frame"
-			type: "item"
-		}]
-		tasks: [{
-			count: 4
-			id: "46F84E66D29F8E50"
-			item: "minecraft:paper"
-			title: "準備禁忌殘響紀錄"
-			type: "item"
-		}, {
-			id: "5A0000000000000A"
-			item: "minecraft:item_frame"
-			title: "準備異常樣本標記"
-			type: "item"
-		}]
-		title: "奧術院：禁忌殘響紀錄占位"
-		x: 1.5d
-		y: 0.0d
-	}, {
-		dependencies: ["5A00000000000001"]
-		description: ["軍械部任務：威脅提升後，需要更穩定的備戰物資。這不是高階武器線，只是箭矢、弦、皮革與少量鐵的備戰標準。"]
-		icon: "minecraft:arrow"
-		id: "15163220533E1798"
-		rewards: [{
-			count: 16
-			id: "5A0000000000000B"
-			item: "minecraft:arrow"
-			type: "item"
-		}, {
-			count: 2
-			id: "5A0000000000000C"
-			item: "minecraft:string"
-			type: "item"
-		}, {
-			count: 2
-			id: "5A0000000000000D"
-			item: "minecraft:leather"
-			type: "item"
-		}]
-		tasks: [{
-			count: 16
-			id: "14E998A1A560E377"
-			item: "minecraft:arrow"
-			title: "準備威脅升級箭矢"
-			type: "item"
-		}, {
-			count: 2
-			id: "5A0000000000000E"
-			item: "minecraft:string"
-			title: "準備弦材"
-			type: "item"
-		}, {
-			count: 2
-			id: "5A0000000000000F"
-			item: "minecraft:leather"
-			title: "準備護具皮革"
-			type: "item"
-		}, {
-			count: 2
-			id: "5A00000000000010"
-			item: "minecraft:iron_ingot"
-			title: "準備少量備戰鐵材"
-			type: "item"
-		}]
-		title: "軍械部：威脅升級備戰"
-		x: 1.5d
-		y: 1.2d
-	}, {
-		dependencies: ["611F9BF133449581", "404FB0539DF1497E", "15163220533E1798"]
-		description: ["Guild Threat / 公會威脅值目前未實作。未來來源可能包含 Boss、守城、火箭、龍鋼、禁忌神器、Avaritia 材料與太空電梯；未來影響可能包含怪物池升級、守城波次、Boss 額外階段、龍災提前與星界入侵。現在這只是設計公告。"]
-		icon: "minecraft:white_banner"
-		id: "77AF87B38C8FDB01"
-		rewards: [{
-			count: 1
-			id: "5A00000000000011"
-			item: "minecraft:white_banner"
-			type: "item"
-		}]
-		tasks: [{
-			id: "77021D40DF10B5FD"
-			title: "閱讀 Guild Threat 占位說明"
-			type: "checkmark"
-		}]
-		title: "公會：Guild Threat 占位說明"
-		x: 3.0d
-		y: 0.0d
-	}, {
-		dependencies: ["77AF87B38C8FDB01"]
-		description: ["公會災變前兆調查 MVP：回收少量異常樣本，擊退少量異常目標，並整理成初步報告。這是 FTB Quests item / kill task 驗證與災變前兆回報 gate，不代表 Guild Threat、Dragon Disaster、raid / wave / invasion system、mob escalation 或 KubeJS scheduled event 已實作。"]
-		icon: "minecraft:spider_eye"
-		id: "5D00000000000001"
-		rewards: [{
-			auto: "disabled"
-			command: "gamestage add @s eg.chapter.5.calamity_foreshadowing"
-			id: "5C00000000000001"
-			type: "command"
-		}, {
 			auto: "disabled"
 			command: "gamestage add @s eg.gate.calamity_reported"
 			id: "5C00000000000002"
 			type: "command"
 		}]
 		tasks: [{
-			count: 3
-			id: "5D00000000000002"
-			item: "minecraft:rotten_flesh"
-			title: "提交腐化樣本"
-			type: "item"
-		}, {
-			count: 3
-			id: "5D00000000000003"
-			item: "minecraft:bone"
-			title: "提交異常骨質樣本"
-			type: "item"
-		}, {
-			id: "5D00000000000004"
-			item: "minecraft:spider_eye"
-			title: "提交毒性樣本"
-			type: "item"
-		}, {
-			count: 4
-			id: "5D00000000000005"
-			item: "minecraft:paper"
-			title: "整理前兆調查紀錄"
-			type: "item"
-		}, {
-			entity: "minecraft:zombie"
-			id: "5D00000000000006"
-			title: "擊退異常 Zombie"
-			type: "kill"
-			value: 3L
-		}, {
-			entity: "minecraft:skeleton"
-			id: "5D00000000000007"
-			title: "擊退異常 Skeleton"
-			type: "kill"
-			value: 2L
-		}, {
-			entity: "minecraft:spider"
-			id: "5D00000000000008"
-			title: "擊退異常 Spider"
-			type: "kill"
-			value: 2L
+			id: "EE00000000000501"
+			title: "讀完公告"
+			type: "checkmark"
 		}]
-		title: "公會：災變前兆調查完成確認"
-		x: 4.5d
-		y: -1.2d
+		title: "公告：天邊的紅光"
+		x: 0.0d
+		y: 0.0d
 	}, {
-		dependencies: ["5D00000000000001"]
-		description: ["災變前兆報告：已提交。這只是任務層占位；後續才會接 Born in Chaos、Terramity、Twilight Forest、Ice and Fire 與 Guild Threat 系統。玩家越強，世界越開始反擊，目前只是戰役敘事占位。"]
-		icon: "minecraft:item_frame"
-		id: "222D5CC7873F2922"
+		dependencies: ["5A00000000000001"]
+		description: ["火龍會噴火、會飛，碰到牠才開始找弓就太晚了。盾牌、弓箭和子彈都要備好，遠程是主力。公會補你們兩瓶抗火藥水，再發一份催化劑；三個部門都準備好了再拿去用。"]
+		icon: "minecraft:shield"
+		id: "611F9BF133449581"
 		rewards: [{
-			count: 1
-			id: "5A00000000000012"
-			item: "minecraft:emerald"
-			type: "item"
-		}, {
-			count: 1
-			id: "5A00000000000013"
-			item: "minecraft:item_frame"
-			type: "item"
-		}, {
 			count: 2
-			id: "5A00000000000014"
-			item: "minecraft:cooked_beef"
+			id: "EE00000000000502"
+			item: {
+				Count: 1
+				id: "minecraft:potion"
+				tag: {
+					Potion: "minecraft:long_fire_resistance"
+				}
+			}
+			type: "item"
+		}, {
+			id: "EE00000000000503"
+			item: "invmod:nexus_catalyst"
 			type: "item"
 		}]
 		tasks: [{
-			id: "75529821E582193E"
-			title: "提交災變前兆報告"
+			id: "EE00000000000504"
+			item: "minecraft:shield"
+			title: "帶上一面盾牌"
+			type: "item"
+		}, {
+			count: 64
+			id: "EE00000000000505"
+			item: "minecraft:arrow"
+			title: "備好 64 支箭"
+			type: "item"
+		}]
+		title: "軍械部：屠龍備戰"
+		x: 1.5d
+		y: -1.2d
+	}, {
+		dependencies: ["5A00000000000001"]
+		description: ["城堡的雲杉地板很怕火。工程部要求每人手邊有水桶，再備一批石材隨時補牆。燒掉的地板之後再修，人燒掉就沒了。"]
+		icon: "minecraft:water_bucket"
+		id: "15163220533E1798"
+		rewards: [{
+			id: "EE00000000000506"
+			item: "minecraft:water_bucket"
+			type: "item"
+		}]
+		tasks: [{
+			id: "EE00000000000507"
+			item: "minecraft:water_bucket"
+			title: "帶一桶水"
+			type: "item"
+		}, {
+			count: 64
+			id: "EE00000000000508"
+			item: "minecraft:cobblestone"
+			title: "備好 64 塊圓石"
+			type: "item"
+		}]
+		title: "工程部：防火預備"
+		x: 1.5d
+		y: 0.0d
+	}, {
+		dependencies: ["5A00000000000001"]
+		description: ["這一戰可能打很久。熱食要夠，金蘋果留給快倒的人。"]
+		icon: "minecraft:golden_apple"
+		id: "404FB0539DF1497E"
+		rewards: [{
+			count: 3
+			id: "EE00000000000509"
+			item: "minecraft:golden_apple"
+			type: "item"
+		}]
+		tasks: [{
+			count: 16
+			id: "EE0000000000050A"
+			item: "minecraft:cooked_beef"
+			title: "準備 16 塊熟牛肉"
+			type: "item"
+		}]
+		title: "補給部：決戰糧食"
+		x: 1.5d
+		y: 1.2d
+	}, {
+		dependencies: ["611F9BF133449581", "15163220533E1798", "404FB0539DF1497E"]
+		description: ["回到 Nexus，開一場新的入侵。撐到第八波時，火龍就會現身。牠不歸入侵軍指揮，會直接找人下手，所以別讓所有人擠在 Nexus 旁邊。催化劑在軍械部領。"]
+		icon: "invmod:nexus_core"
+		id: "77AF87B38C8FDB01"
+		tasks: [{
+			id: "EE0000000000050B"
+			title: "龍出現了"
 			type: "checkmark"
 		}]
-		title: "公會：災變前兆報告提交"
-		x: 4.5d
+		title: "第八波：龍降臨"
+		x: 3.5d
+		y: 0.0d
+	}, {
+		dependencies: ["77AF87B38C8FDB01"]
+		description: ["打倒火龍後，對著屍體右鍵解剖，龍心才拿得到。把它帶回公會，這是整個戰役最貴重的戰利品。"]
+		icon: "iceandfire:fire_dragon_heart"
+		id: "222D5CC7873F2922"
+		rewards: [{
+			count: 4
+			id: "EE0000000000050C"
+			item: "minecraft:diamond"
+			type: "item"
+		}, {
+			count: 16
+			id: "EE0000000000050D"
+			item: "minecraft:emerald"
+			type: "item"
+		}]
+		tasks: [{
+			id: "EE0000000000050E"
+			item: "iceandfire:fire_dragon_heart"
+			title: "帶回火龍心"
+			type: "item"
+		}]
+		title: "屠龍：帶回龍心"
+		x: 5.0d
+		y: 0.0d
+	}, {
+		dependencies: ["222D5CC7873F2922"]
+		description: ["你們從一塊空地蓋起本部，訓練、討伐 Naga、守住 Nexus，最後把火龍的心帶了回來。這份紀錄會一直留在公會的牆上。星界的事，之後再說。"]
+		icon: "minecraft:nether_star"
+		id: "5D00000000000001"
+		rewards: [{
+			id: "EE0000000000050F"
+			item: "minecraft:enchanted_golden_apple"
+			type: "item"
+		}, {
+			id: "EE00000000000510"
+			item: "minecraft:white_banner"
+			type: "item"
+		}, {
+			auto: "disabled"
+			command: "gamestage add @s eg.chapter.5.calamity_foreshadowing"
+			id: "5C00000000000001"
+			type: "command"
+		}]
+		tasks: [{
+			id: "EE00000000000511"
+			title: "寫進公會紀錄"
+			type: "checkmark"
+		}]
+		title: "終章：遠征公會"
+		x: 6.5d
 		y: 0.0d
 	}]
-	title: "【預告】第 5 章：災變前兆"
+	title: "第 5 章：災變與龍"
 }

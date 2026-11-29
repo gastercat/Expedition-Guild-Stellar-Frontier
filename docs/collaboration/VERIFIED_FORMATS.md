@@ -164,6 +164,9 @@ mod 自訂的配方類型也適用，例如 Iron's Spells 的煉藥釜（`irons_
 - Rhino：在重複呼叫的箭頭函式裡，`try` 區塊中宣告的 `const` 會丟出 `redeclaration of var`。把邏輯放進一般函式，`try/catch` 只包住呼叫。
 - 用 `server.runCommandSilent('attribute ... modifier add ...')` 加屬性，遊戲裡沒有任何效果（玩家資料裡沒有 modifier）。改用 KubeJS 的 `player.modifyAttribute(attributeId, id, amount, operation)`／`player.removeAttribute(attributeId, id)`；`operation` 用小寫的 enum 名稱：`addition`、`multiply_base`、`multiply_total`。
 
+- KubeJS 改了部分實體方法名稱（`EntityMixin` 的 `@RemapForJS`），用原版名稱會丟 `Cannot find function`：`getStringUUID` → `getStringUuid`、`getUUID` → `getUuid`、Forge 的 `getPersistentData` → `getForgePersistentData`、`getType` 另有 KubeJS 版本（回傳字串 ID）。`addTag`、`getTags`、`getHealth`、`getMaxHealth` 沒有改名。2026-11-30 遊戲內確認 `getStringUUID` 不存在。
+- `entity.getPersistentData()` 拿到的是 **KubeJS 自己的資料**，不是 Forge 的 persistent data：KubeJS 用 `@RemapForJS("getPersistentData")` 蓋掉了這個名字（`core/WithPersistentData`）。要讀其他 mod 寫在 Forge persistent data 的值，從實體 NBT 讀：`entity.nbt.getCompound('ForgeData')`（`core/EntityKJS#kjs$getNbt`）。2026-11-30 遊戲內確認：原本的寫法讀不到 Invasion 的 `invmodWaveNumber`，也沒有任何錯誤。
+
 規則：
 
 - 優先使用 KubeJS 自己的方法（`stages`、`getProfile()`、`getServer()`、`isPlayer()`、`modifyAttribute`）。

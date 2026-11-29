@@ -1,0 +1,161 @@
+// Expedition Guild: Chapter 5 finale, a fire dragon during the Nexus siege
+//
+// When the first invader of wave 8 (or later) spawns, one adult fire dragon
+// (Ice and Fire CE, stage 4) is summoned above it. It fights with its own AI;
+// it is not part of the invasion. One dragon per invasion. The flag resets
+// when a player opens an idle Nexus (block state lit=false), which is how a
+// new invasion is started, or when an invader from an earlier wave appears.
+// Waves alone are not enough: jumping straight to wave 8 with
+// /invasion set never spawns an earlier wave (confirmed in game 2026-11-30).
+//
+// Sources: Invasion-Mod (Fork) 4.6.0 writes invmodWaveNumber into the mob's
+// Forge persistent data before adding it to the world
+// (com/invasion/nexus/spawns/IMWaveSpawner). Forge saves that data under
+// "ForgeData" in the entity NBT, which KubeJS exposes as entity.nbt
+// (core/EntityKJS kjs$getNbt).
+//
+// The dragon's home is set to the Nexus the players opened, so when no player
+// is around it flies back and circles the Nexus (it does not damage the Nexus'
+// health: only invaders can). Its health is raised to DRAGON_HEALTH, which
+// needs AttributeFix (vanilla caps max health at 1024).
+//
+// Do NOT use entity.getPersistentData() for this: KubeJS remaps that name to
+// its own persistent data (core/WithPersistentData kjs$getPersistentData is
+// @RemapForJS("getPersistentData")), so Forge data written by mods is not
+// there. Confirmed in game on 2026-11-30: with getPersistentData() no invader
+// ever had a wave number.
+//
+// Ice and Fire CE 1.2.7 stores a dragon's age as AgeTicks (24000 per day;
+// EntityDragonBase), stage 4 is 75-99 days. EntityEvents.spawned,
+// server.persistentData and server.scheduleInTicks from kubejs-forge-2001.6.5.
+
+const DRAGON_WAVE = 8
+const DRAGON_AGE_TICKS = 80 * 24000 // 80 days, stage 4
+const DRAGON_HEIGHT = 20 // blocks above the highest block at the invader's column
+const DRAGON_FLAG = 'egDragonSummoned'
+const DRAGON_HEALTH = 3000
+const DRAGON_TAG = 'eg_finale_dragon'   // summoned by this script
+const HEALTH_TAG = 'eg_finale_health'   // health already raised
+const HEALTH_UUID = '6f4a1c2e-8b7d-4e5a-9c3f-2d1b0a9e8f77'
+let loggedWave = 0       // log each new wave number once, for testing
+let loggedUntagged = false
+
+function waveOf(entity) {
+  const nbt = entity.nbt
+  if (!nbt || !nbt.contains('ForgeData')) return 0
+  const forge = nbt.getCompound('ForgeData')
+  return forge.contains('invmodWaveNumber') ? forge.getInt('invmodWaveNumber') : 0
+}
+
+// The Nexus a player last opened; the dragon's home and arrival point.
+function nexusPos(server, fallback) {
+  const data = server.persistentData
+  if (!data.contains('egNexusX')) return fallback
+  return { x: data.getInt('egNexusX'), y: data.getInt('egNexusY'), z: data.getInt('egNexusZ') }
+}
+
+// Permanent attribute modifier through commands: it is saved with the dragon
+// and survives Ice and Fire resetting the base value when it recalculates.
+function raiseHealth(entity) {
+  const server = entity.getServer()
+  // KubeJS renames vanilla getStringUUID to getStringUuid
+  const uuid = String(entity.getStringUuid())
+  const extra = DRAGON_HEALTH - entity.getMaxHealth()
+  entity.addTag(HEALTH_TAG)
+  if (extra <= 0) return
+  server.runCommand(`attribute ${uuid} minecraft:generic.max_health modifier add ${HEALTH_UUID} eg_dragon_health ${extra.toFixed(1)} add`)
+  server.runCommand(`data modify entity ${uuid} Health set value ${DRAGON_HEALTH}.0f`)
+  server.scheduleInTicks(5, () => {
+    console.info(`[Expedition Guild] Dragon health: ${entity.getHealth()} / ${entity.getMaxHealth()}`)
+  })
+}
+
+function summonDragon(server, dimension, home) {
+  // "positioned over" (vanilla 1.19.4+) moves to the top of the column, so the
+  // dragon never appears inside a building (it got stuck in one in testing).
+  // HasHomePosition/HomeArea* are read by Ice and Fire's EntityDragonBase.
+  const nbt = `{AgeTicks:${DRAGON_AGE_TICKS},PersistenceRequired:1b,Tags:["${DRAGON_TAG}"],` +
+    `HasHomePosition:1b,HomeAreaX:${home.x},HomeAreaY:${home.y + 10},HomeAreaZ:${home.z}}`
+  const command = `execute in ${dimension} positioned ${home.x}.5 ${home.y} ${home.z}.5 ` +
+    `positioned over motion_blocking run summon iceandfire:fire_dragon ~ ~${DRAGON_HEIGHT} ~ ${nbt}`
+  // runCommand (not Silent) so a failing summon shows up in the log
+  server.runCommand(command)
+  server.tell('§c[公會警報] 天空暗下來了。火龍朝 Nexus 飛來，守住它！')
+  console.info(`[Expedition Guild] Dragon summoned: ${command}`)
+}
+
+function onInvader(entity) {
+  const wave = waveOf(entity)
+  if (wave <= 0) {
+    // an invmod mob without a wave number would mean the tag is read wrong
+    if (!loggedUntagged && String(entity.type).startsWith('invmod:')) {
+      loggedUntagged = true
+      console.warn(`[Expedition Guild] ${entity.type} spawned without a readable invmodWaveNumber`)
+    }
+    return
+  }
+  if (wave !== loggedWave) {
+    loggedWave = wave
+    console.info(`[Expedition Guild] Invasion wave ${wave} seen (${entity.type})`)
+  }
+  const server = entity.getServer()
+  const flags = server.persistentData
+  if (wave < DRAGON_WAVE) {
+    if (flags.getBoolean(DRAGON_FLAG)) flags.putBoolean(DRAGON_FLAG, false)
+    return
+  }
+  if (flags.getBoolean(DRAGON_FLAG)) return
+  flags.putBoolean(DRAGON_FLAG, true)
+
+  const dimension = String(entity.level.dimension)
+  const invader = { x: Math.floor(entity.getX()), y: Math.floor(entity.getY()), z: Math.floor(entity.getZ()) }
+  const home = nexusPos(server, invader)
+  // summon a moment later, outside the entity-join event
+  server.scheduleInTicks(20, () => summonDragon(server, dimension, home))
+}
+
+// Rhino pitfall (VERIFIED_FORMATS.md): a const declared inside a try block of a
+// repeatedly called arrow function throws "redeclaration of var". The handlers
+// below only wrap a call; all logic lives in plain functions.
+
+// BlockEvents.rightClicked and block.properties from kubejs-forge-2001.6.5
+// (BlockRightClickedEventJS, level/BlockContainerJS#getProperties).
+function onNexusOpened(event) {
+  const flags = event.server.persistentData
+  const pos = event.block.pos
+  flags.putInt('egNexusX', pos.x)
+  flags.putInt('egNexusY', pos.y)
+  flags.putInt('egNexusZ', pos.z)
+  if (String(event.block.properties.lit) !== 'false') return
+  if (flags.getBoolean(DRAGON_FLAG)) {
+    flags.putBoolean(DRAGON_FLAG, false)
+    console.info('[Expedition Guild] Idle Nexus opened: dragon can be summoned again')
+  }
+}
+
+function onLivingSpawned(entity) {
+  if (!entity.isLiving()) return
+  if (String(entity.type) !== 'iceandfire:fire_dragon') {
+    onInvader(entity)
+    return
+  }
+  if (entity.getTags().contains(DRAGON_TAG) && !entity.getTags().contains(HEALTH_TAG)) {
+    entity.getServer().scheduleInTicks(20, () => raiseHealth(entity))
+  }
+}
+
+BlockEvents.rightClicked('invmod:nexus_core', event => {
+  try {
+    onNexusOpened(event)
+  } catch (e) {
+    console.error(`[Expedition Guild] Nexus check error: ${e}`)
+  }
+})
+
+EntityEvents.spawned(event => {
+  try {
+    onLivingSpawned(event.entity)
+  } catch (e) {
+    console.error(`[Expedition Guild] Dragon finale error: ${e}`)
+  }
+})

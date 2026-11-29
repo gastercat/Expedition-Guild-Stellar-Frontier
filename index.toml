@@ -34,7 +34,7 @@ hash = "e7ba76d3a8d595d7d073c0db31858c007b8ad0098efd9761cc3e29657b533296"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "1dac687a17b3610ed488e4353e7f5b94cf0f25bf14657e12cd8cdf7cf54c7448"
+hash = "712fa8d35389b9f5564be1b6064f9f77b5d231238b8ba55b76d9568e6869556f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -85,6 +85,10 @@ file = "kubejs/server_scripts/eg_classes.js"
 hash = "b0b4f978dd3e0fd862c7ebaad90a747e4e1814405646f262848860e568bdbb69"
 
 [[files]]
+file = "kubejs/server_scripts/eg_dragon_finale.js"
+hash = "787e5c2d04fd25488b282f5d57db4dce7554f3d618b508c45c8f94ba9231d404"
+
+[[files]]
 file = "kubejs/server_scripts/eg_gunner_arrows.js"
 hash = "b9604b4fcf2aa97c2c3c3f137a7b7c148b9eaef127d7164ed5cdc1da7ea4bd7f"
 
@@ -122,6 +126,11 @@ metafile = true
 [[files]]
 file = "mods/artifacts.pw.toml"
 hash = "2de33e7d757cfa1108b05247cb59f6db2f08000af824da328322d78cdb7c4c4d"
+metafile = true
+
+[[files]]
+file = "mods/attributefix.pw.toml"
+hash = "1af0f2515f459bc59ac0f489ef94bf2d6e0453e57831d5711c64da695929bde9"
 metafile = true
 
 [[files]]
