@@ -26,7 +26,7 @@
 
 const DRAGON_WAVE = 8
 const DRAGON_AGE_TICKS = 80 * 24000 // 80 days, stage 4
-const DRAGON_HEIGHT = 30 // blocks above the invader
+const DRAGON_HEIGHT = 20 // blocks above the highest block at the invader's column
 const DRAGON_FLAG = 'egDragonSummoned'
 let loggedWave = 0       // log each new wave number once, for testing
 let loggedUntagged = false
@@ -39,8 +39,10 @@ function waveOf(entity) {
 }
 
 function summonDragon(server, dimension, x, y, z) {
-  const command = `execute in ${dimension} run summon iceandfire:fire_dragon ` +
-    `${x.toFixed(1)} ${(y + DRAGON_HEIGHT).toFixed(1)} ${z.toFixed(1)} ` +
+  // "positioned over" (vanilla 1.19.4+) moves to the top of the column, so the
+  // dragon never appears inside a building (it got stuck in one in testing).
+  const command = `execute in ${dimension} positioned ${x.toFixed(1)} ${y.toFixed(1)} ${z.toFixed(1)} ` +
+    `positioned over motion_blocking run summon iceandfire:fire_dragon ~ ~${DRAGON_HEIGHT} ~ ` +
     `{AgeTicks:${DRAGON_AGE_TICKS},PersistenceRequired:1b}`
   // runCommand (not Silent) so a failing summon shows up in the log
   server.runCommand(command)
