@@ -6,8 +6,7 @@
 // - It applies each class's attribute bonuses and re-applies them on login,
 //   respawn and every class change. The modifiers are transient (not saved),
 //   so re-applying is what keeps them.
-// - The Gunner arrow-damage bonus lives in startup_scripts/eg_gunner_damage.js,
-//   because Forge events can only be hooked from startup scripts.
+// - The Gunner arrow-damage bonus lives in eg_gunner_arrows.js.
 //
 // Sources for the syntax used here (kubejs-forge-2001.6.5):
 // - player.stages delegates to GameStages (integration/forge/gamestages/GameStagesWrapper).
@@ -37,7 +36,7 @@ const CLASS_BONUSES = {
     { attribute: 'minecraft:generic.knockback_resistance', amount: 0.3, operation: 'addition' }
   ],
   // Gunner keeps distance: a small speed bonus. Damage comes from the arrow
-  // multiplier in startup_scripts/eg_gunner_damage.js.
+  // multiplier in eg_gunner_arrows.js.
   'eg.class.gunner': [
     { attribute: 'minecraft:generic.movement_speed', amount: 0.08, operation: 'multiply_base' }
   ]
