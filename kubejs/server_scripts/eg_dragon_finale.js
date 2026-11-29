@@ -113,20 +113,39 @@ function onInvader(entity) {
   server.scheduleInTicks(20, () => summonDragon(server, dimension, home))
 }
 
+// Rhino pitfall (VERIFIED_FORMATS.md): a const declared inside a try block of a
+// repeatedly called arrow function throws "redeclaration of var". The handlers
+// below only wrap a call; all logic lives in plain functions.
+
 // BlockEvents.rightClicked and block.properties from kubejs-forge-2001.6.5
 // (BlockRightClickedEventJS, level/BlockContainerJS#getProperties).
+function onNexusOpened(event) {
+  const flags = event.server.persistentData
+  const pos = event.block.pos
+  flags.putInt('egNexusX', pos.x)
+  flags.putInt('egNexusY', pos.y)
+  flags.putInt('egNexusZ', pos.z)
+  if (String(event.block.properties.lit) !== 'false') return
+  if (flags.getBoolean(DRAGON_FLAG)) {
+    flags.putBoolean(DRAGON_FLAG, false)
+    console.info('[Expedition Guild] Idle Nexus opened: dragon can be summoned again')
+  }
+}
+
+function onLivingSpawned(entity) {
+  if (!entity.isLiving()) return
+  if (String(entity.type) !== 'iceandfire:fire_dragon') {
+    onInvader(entity)
+    return
+  }
+  if (entity.getTags().contains(DRAGON_TAG) && !entity.getTags().contains(HEALTH_TAG)) {
+    entity.getServer().scheduleInTicks(20, () => raiseHealth(entity))
+  }
+}
+
 BlockEvents.rightClicked('invmod:nexus_core', event => {
   try {
-    const flags = event.server.persistentData
-    const pos = event.block.pos
-    flags.putInt('egNexusX', pos.x)
-    flags.putInt('egNexusY', pos.y)
-    flags.putInt('egNexusZ', pos.z)
-    if (String(event.block.properties.lit) !== 'false') return
-    if (flags.getBoolean(DRAGON_FLAG)) {
-      flags.putBoolean(DRAGON_FLAG, false)
-      console.info('[Expedition Guild] Idle Nexus opened: dragon can be summoned again')
-    }
+    onNexusOpened(event)
   } catch (e) {
     console.error(`[Expedition Guild] Nexus check error: ${e}`)
   }
@@ -134,16 +153,7 @@ BlockEvents.rightClicked('invmod:nexus_core', event => {
 
 EntityEvents.spawned(event => {
   try {
-    const entity = event.entity
-    if (!entity.isLiving()) return
-    if (String(entity.type) === 'iceandfire:fire_dragon') {
-      const tags = entity.getTags()
-      if (tags.contains(DRAGON_TAG) && !tags.contains(HEALTH_TAG)) {
-        entity.getServer().scheduleInTicks(20, () => raiseHealth(entity))
-      }
-      return
-    }
-    onInvader(entity)
+    onLivingSpawned(event.entity)
   } catch (e) {
     console.error(`[Expedition Guild] Dragon finale error: ${e}`)
   }
