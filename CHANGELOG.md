@@ -4,6 +4,7 @@ This changelog is a short project overview. Full release notes are organized in 
 
 ## Unreleased
 
+- 新增 TaCZ 作為 Gunner 的槍械基礎。Ch1 Gunner 登記獎勵多一把格洛克 17 與 60 發 9mm 手槍彈，弓箭保留當備用；槍匠工作台的合成配方移除，避免 Ch1 就做出全部槍械，彈藥在彈藥組裝台自行製作。
 ## v0.8.2 Vertical Slice
 
 GitHub pre-release。重點：Ch0–3 垂直切片，讓一群朋友在一個晚上從出生點玩到擊敗 Naga。

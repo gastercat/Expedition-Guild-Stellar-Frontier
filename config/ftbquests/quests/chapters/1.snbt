@@ -216,7 +216,7 @@
 		y: 1.2d
 	}, {
 		dependencies: ["1A00000000000001"]
-		description: ["銃士的工作是讓敵人碰不到你，碰不到前鋒更好。登記後箭矢傷害與移動速度提升，再配一把十字弓、32 支箭和一個試驗假人。假人會老實報出每一箭的傷害，比隊友的「好像有變痛」可靠。每人只能登記一個職業，改領另一個會換職業。"]
+		description: ["銃士的工作是讓敵人碰不到你，碰不到前鋒更好。登記後箭矢傷害與移動速度提升，再配一把格洛克 17、60 發 9mm 手槍彈、一把十字弓、32 支箭和一個試驗假人。子彈打完就到彈藥組裝台自己做，槍匠工作台暫時不對外開放，公會的槍要一把一把發。弓箭留著當備用，箭矢加成照樣有效。每人只能登記一個職業，改領另一個會換職業。"]
 		icon: "minecraft:bow"
 		id: "1A0000000000000A"
 		rewards: [{
@@ -231,6 +231,29 @@
 		}, {
 			id: "EE00000000000105"
 			item: "dummmmmmy:target_dummy"
+			type: "item"
+		}, {
+			id: "EE00000000000106"
+			item: {
+				Count: 1
+				id: "tacz:modern_kinetic_gun"
+				tag: {
+					GunCurrentAmmoCount: 0
+					GunFireMode: "SEMI"
+					GunId: "tacz:glock_17"
+				}
+			}
+			type: "item"
+		}, {
+			count: 60
+			id: "EE00000000000107"
+			item: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:9mm"
+				}
+			}
 			type: "item"
 		}, {
 			auto: "disabled"

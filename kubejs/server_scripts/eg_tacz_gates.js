@@ -1,0 +1,23 @@
+// Expedition Guild: TaCZ progression gates
+//
+// TaCZ's default gun pack lets the Gun Smith Table craft about 70 guns, RPG-7
+// and Minigun included, from iron and a few other materials. Unlocked in
+// Chapter 1, that would skip the whole Boss Gate progression.
+//
+// For now:
+// - The Gun Smith Table cannot be crafted, so guns only come from quests.
+//   Gunner registration (Chapter 1) gives a Glock 17. Later chapters will hand
+//   out the table or specific guns as rewards, one tier at a time.
+// - The Ammo Workbench and Attachment Workbench stay craftable, so Gunners
+//   make their own ammo (for example 10 copper + 2 gunpowder -> 50 rounds of
+//   9mm).
+//
+// Sources: the recipe id tacz:gun_smith_table is data/tacz/recipes/
+// gun_smith_table.json in tacz-forge-1.20.1-1.2.0-hotfix.jar. ServerEvents.recipes
+// and event.remove({ id }) come from kubejs-forge-2001.6.5 (RecipesEventJS,
+// recipe/filter/IDFilter). First use in this repo: confirm in game that JEI
+// shows no crafting recipe for the table.
+
+ServerEvents.recipes(event => {
+  event.remove({ id: 'tacz:gun_smith_table' })
+})

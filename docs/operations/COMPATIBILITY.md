@@ -115,6 +115,7 @@
 - 既有專案紀錄描述了較早的 Lootr、Simply Swords 與 Artifacts 測試，但安裝狀態本身不會把那些結果延伸到所有目前組態。
 - Dungeon Crawl、Twilight Forest 與 Terramity 為 `CURRENTLY_INSTALLED`，並在 v0.8.1 RC smoke-test 紀錄中另行標記為 `TESTED`。
 
+- TaCZ（Timeless and Classics Zero，`tacz-forge-1.20.1-1.2.0-hotfix.jar`，GPL-3.0）為 `CURRENTLY_INSTALLED`，沒有必要相依。槍匠工作台的合成配方由 `kubejs/server_scripts/eg_tacz_gates.js` 移除，槍只從任務取得；彈藥組裝台與配件工作台維持可合成。Gunner 的箭矢加成不會套用到子彈。
 - MmmMmmMmmMmm（Target Dummy，`dummmmmmy-1.20-2.0.12-forge.jar`）與前置 Moonlight Lib（`moonlight-1.20-2.16.39-forge.jar`，需求 `>=1.20-2.16.19`）為 `CURRENTLY_INSTALLED`。試驗假人是 Ch1 職業登記獎勵，用來確認職業加成與武器傷害；本身不產生 loot，也不影響進度。
 
 這是預覽相容性（preview compatibility），不是最終平衡或完整整合。Better Combat 與 Touhou Little Maid 不存在於目前 metadata，且在目前專案狀態下維持 `DEFERRED`。
