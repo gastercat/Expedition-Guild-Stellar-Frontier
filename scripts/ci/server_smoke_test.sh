@@ -76,7 +76,8 @@ UNIX_ARGS="libraries/net/minecraftforge/forge/$FORGE_ID/unix_args.txt"
 
 # 2. Server-side mods and overrides from packwiz metadata
 log "Starting packwiz serve on port $PACKWIZ_PORT"
-(cd "$REPO_DIR" && "$PACKWIZ" serve --refresh=false --port "$PACKWIZ_PORT" > "$WORK_DIR/packwiz-serve.out" 2>&1) &
+# exec so that $! is packwiz itself and cleanup_serve stops it, not just the subshell
+(cd "$REPO_DIR" && exec "$PACKWIZ" serve --refresh=false --port "$PACKWIZ_PORT" > "$WORK_DIR/packwiz-serve.out" 2>&1) &
 SERVE_PID=$!
 cleanup_serve() {
   kill "$SERVE_PID" 2>/dev/null || true
