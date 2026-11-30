@@ -1,0 +1,68 @@
+---
+name: kubejs
+description: 撰寫或修改 EG:SF 的 KubeJS script（`kubejs/server_scripts/`、`kubejs/startup_scripts/`、`kubejs/data/`）時使用：查語法來源、避開已知的 Rhino／KubeJS 陷阱、在本機 dedicated server 驗證 script 能載入，最後整理給 Project Maintainer 的遊戲內測試步驟。
+---
+
+# /kubejs
+
+撰寫 KubeJS script 的操作步驟。規則以 [`AGENTS.md`](../../../AGENTS.md) 為準，已驗證的語法與陷阱以 [`VERIFIED_FORMATS.md`](../../../docs/collaboration/VERIFIED_FORMATS.md) 為準；本 skill 不重複列出那些內容，只說明什麼時候去查。
+
+版本基線：`kubejs-forge-2001.6.5`、`rhino-forge-2001.2.3`。升級 KubeJS 後，下面提到的陷阱都要重新確認。
+
+## 1. 先決定放在哪裡
+
+- 優先用 **server script**（`kubejs/server_scripts/`）：Mojang 方法名稱可以用，改完可以 `/reload`。
+- 只有註冊物品、方塊或監聽 server script 沒有的 Forge 事件時，才用 **startup script** 的 `ForgeEvents`。改完要重開遊戲，handler 一律包 `try/catch`，沒攔下的例外會讓 server crash。
+- 只是修 mod 的 data（loot table、tag、配方 JSON），放 `kubejs/data/<namespace>/...`，不用寫 script。
+- 檔名用 `eg_<主題>.js`。同一個主題的規則集中在同一個檔案。
+
+## 2. 找語法來源（寫之前）
+
+依序查，找到就停：
+
+1. `VERIFIED_FORMATS.md` 的「KubeJS」各節，特別是「KubeJS 呼叫原版方法的陷阱」。
+2. `kubejs/server_scripts/` 裡已經在用的寫法。
+3. mod jar 本身。從 Prism instance 的 `mods/` 解出 class，用 `javap -c -p` 看方法名稱、NBT key、設定鍵與預設值。不要憑印象或其他版本的 wiki 猜名稱。
+4. KubeJS 原始碼（`2001.6.5` 對應的 tag）。看到 `@RemapForJS` 就表示原版名稱在 JS 裡會改掉。
+
+在檔案開頭的註解寫下來源：用到的事件、方法、NBT key 分別來自哪個 class，以及哪些已在遊戲內確認（附日期）。可以參考 `eg_dragon_finale.js` 和 `eg_gunner_arrows.js` 的開頭。
+
+## 3. 寫的時候逐項對照
+
+- handler 只呼叫一般函式，邏輯放在函式裡。`try/catch` 只包住呼叫，不要在重複執行的箭頭函式的 `try` 區塊裡宣告 `const`。
+- 跑指令用 `server.runCommand`，不要用 `runCommandSilent`。後者會把失敗藏起來。
+- 加屬性用 `modifyAttribute`，不要用 `attribute` 指令。
+- 實體方法名稱與 persistent data 的陷阱，對照 `VERIFIED_FORMATS.md`（例如 `getStringUuid`、`entity.nbt.getCompound('ForgeData')`）。
+- 會重複觸發的事件（例如 `EntityEvents.spawned` 在 chunk 重新載入時會再觸發），用 `persistentData` 或 tag 做「已處理」標記。
+- 數值放在檔案頂端的常數（例如 `DRAGON_HEALTH`），方便之後平衡。
+- 第一次觸發時寫一行 `console.info`，測試時可以在 log 裡確認 script 真的有跑。只寫一次，不要每 tick 寫。
+
+## 4. 本機驗證 script 能載入
+
+用 CI 同一支 script，在 scratchpad 起一個 dedicated server：
+
+```bash
+JAVA="<Java 17 路徑>" WORK_DIR="<scratchpad>/egsf-server" PACKWIZ_PORT=8765 scripts/ci/server_smoke_test.sh
+```
+
+- 預設的 port 8080 在本機常被其他程式占用。這時 packwiz-installer 會連到別的程式，出現 `pack.toml` 404，所以本機一律指定 `PACKWIZ_PORT`。結束後用 `lsof -nP -iTCP:<port> -sTCP:LISTEN` 確認沒有殘留的 `packwiz serve`，有的話關掉。
+- Java 必須是 17。本機預設的 `java` 可能是更新的版本，可以用 Prism 內建的 `java-runtime-gamma`，或 `/usr/libexec/java_home -v 17`。
+- 第一次要下載 Forge 和所有 mod，需要幾分鐘，請放到背景執行。
+- Script 會檢查 crash report，並 grep `logs/kubejs/startup.log`、`logs/kubejs/server.log` 的錯誤。失敗時把錯誤行貼回對話。
+- 移除配方時，看 `latest.log` 的 KubeJS 那一行，例如 `removed N recipes`，確認數量跟預期一樣。
+
+**這一步只證明 script 能載入、沒有語法錯誤**，不代表行為正確。像遊戲事件有沒有觸發、數值對不對、玩家看得到什麼，都要靠下一步。
+
+## 5. 交給 Project Maintainer 遊戲內測試
+
+在 PR 說明裡寫一份短的測試步驟，讓 Yoi 照著做：
+
+- 怎麼觸發，例如要下哪些指令。盡量提供可以直接跳到測試點的指令，例如 `/gamestage add`、`/invasion set`、`/summon`。
+- 預期看到什麼，以及 log 裡應該出現哪一行 `console.info`。
+- 改 server script 後用 `/reload` 重新載入；改 startup script 要重開遊戲。
+
+## 6. PR 與之後
+
+- PR 說明列出第一次使用的語法和來源（`AGENTS.md` 規則 3）。
+- 回報時照實區分：哪些通過本機 smoke test、哪些還沒在遊戲內確認。
+- Yoi 在遊戲內確認後，把新語法或新踩到的陷阱補進 `VERIFIED_FORMATS.md`，附日期與確認方法。
