@@ -14,6 +14,7 @@ Expedition Guild: Stellar Frontier（遠征公會：星界邊境）是 Minecraft
 
 | 要做的事 | 再讀 |
 | --- | --- |
+| 新章節、職業、Boss、事件或玩法系統 | [`docs/design/INDEX.md`](docs/design/INDEX.md) 的「應該使用哪個檔案」，再讀對應的設計文件。實作與設計不同時，在 PR 說明理由 |
 | Quest、KubeJS、GameStages、config | [`VERIFIED_FORMATS.md`](docs/collaboration/VERIFIED_FORMATS.md) |
 | 新增、移除或升級 mod | [`COMPATIBILITY.md`](docs/operations/COMPATIBILITY.md) |
 | Server／runtime 測試 | [`SERVER_TEST_PROTOCOL.md`](docs/operations/SERVER_TEST_PROTOCOL.md) |
