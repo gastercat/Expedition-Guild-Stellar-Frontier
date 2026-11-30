@@ -1,5 +1,14 @@
 {
+  "dragon": {
+    "griefing": false
+  },
   "worldgen": {
-    "dangerousDistanceLimit": 2000.0
+    "dangerousDistanceLimit": 2000.0,
+    "generateFireDragonCaveChance": 0.0,
+    "generateFireDragonRoostChance": 0.0,
+    "generateIceDragonCaveChance": 0.0,
+    "generateIceDragonRoostChance": 0.0,
+    "generateLightningDragonCaveChance": 0.0,
+    "generateLightningDragonRoostChance": 0.0
   }
 }

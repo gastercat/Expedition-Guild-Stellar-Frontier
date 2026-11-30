@@ -58,7 +58,7 @@ hash = "0fef376c367cb165e7b886c03ada2a3d32abee8abce89b7bf351edd0d6e196aa"
 
 [[files]]
 file = "config/iceandfire/iaf-common.json"
-hash = "28813a5419099d951714eebf6a27cdc6d7d726b4b2fc27437ae6696970516740"
+hash = "04e0a40313d2daaf9116a6ef7b4241d8833c96fccc64eefbb23ddbb4c184ada0"
 
 [[files]]
 file = "kubejs/data/invmod/loot_tables/entities/bug_clawer.json"
