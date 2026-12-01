@@ -1,0 +1,87 @@
+---
+name: add-mod
+description: 新增、移除或升級 EG:SF 的 mod（`mods/*.pw.toml`）時使用：先確認 mod 在公會主線的角色與重疊，查 1.20.1 Forge 版本、前置與授權，用 packwiz 加入，更新 COMPATIBILITY 與 CHANGELOG，最後在本機啟動 server 並整理 client 測試步驟。
+---
+
+# /add-mod
+
+新增、移除或升級 mod 的操作步驟。規則以 [`AGENTS.md`](../../../AGENTS.md) 為準，相容性政策與目前狀態以 [`COMPATIBILITY.md`](../../../docs/operations/COMPATIBILITY.md) 為準，評估標準以 [`05_EGSF_Mod_Integration_Scope_Review.md`](../../../docs/design/05_EGSF_Mod_Integration_Scope_Review.md) 為準。
+
+目前安裝了哪些 mod、版本是什麼，一律看 `pack.toml`、`index.toml` 與 `mods/*.pw.toml`，不要從文件摘要推斷。
+
+## 1. 先問角色，再找 mod
+
+在 PR 說明（或對話）先回答 `05` §2 的問題：
+
+- 它服務哪一章，或公會主線的哪一段？
+- 改善哪一種玩家體驗？支撐哪個職業、公會功能或關卡？
+- 跟已安裝的系統重疊嗎？用 `ls mods/` 和 `COMPATIBILITY.md` 的「已知核心系統」確認。
+- 需要另外做任務、config、KubeJS、掉落表、配方或平衡嗎？
+- 會不會踩到 `05` §4 列出的風險，例如讓一個職業壓過其他職業、跳過 Boss Gate、讓 Create 或 Ad Astra 變得沒用？
+
+答不出明確角色的 mod 先不裝，向 Yoi 回報並建議放進 backlog。`05` §6 已經拒絕或延後的 mod，除非 Yoi 明說要重新評估，否則不加。
+
+## 2. 選版本
+
+- 必須是 Minecraft `1.20.1`、Forge 版本，而且要相容 `pack.toml` 的 Forge 版本。
+- 優先選 Modrinth；只在 CurseForge 上的 mod，確認作者有開放第三方下載。沒開放的話，`.mrpack` 會缺檔案。
+- 同一個 mod 有多個 fork 或分支（例如原版和 Community Edition）時，比較最後更新日期、issue 狀態，以及 1.20.1 版是不是 beta，在 PR 寫下為什麼選這個。
+- 確認授權：packwiz 只記錄下載連結，不會重新散布 jar。但 mod 的資源（藍圖、結構、材質）如果要複製進 repo，必須有允許散布的授權。
+
+## 3. 查前置與版本需求
+
+下載 jar 到 scratchpad，讀 `META-INF/mods.toml`：
+
+```bash
+unzip -p <jar> META-INF/mods.toml
+```
+
+- 每個 `mandatory=true` 的依賴都要在 pack 裡，而且版本落在 `versionRange` 內。例如 Uranus 需要 Architectury `>=9.2.14`。
+- 看 `side`：只在 client 用的 mod（畫面、音效、小地圖）設 `side = "client"`，只在 server 用的設 `"server"`，其他設 `"both"`。
+- 有 mixin 或改動渲染的 mod，在 PR 標記為 client 端高風險，這類 mod 最容易造成 Windows 內顯的閃退。
+
+## 4. 用 packwiz 加入
+
+```bash
+packwiz modrinth add <slug 或網址> --version-id <version id>
+```
+
+- 用 `--version-id` 鎖定版本，不要讓它自動挑最新版。
+- 不要加 `-y`：它會自動接受搜尋結果和前置的預設選項，可能挑到錯的 mod。packwiz 問要不要一起加前置時，逐一確認前置的版本也符合第 3 步的需求。
+- 加完檢查新的 `.pw.toml`：`filename`、`side`、`[update]` 都要正確。
+- 移除用 `packwiz remove <name>`，並且搜尋 repo 裡還有沒有用到這個 mod 的地方：
+
+```bash
+grep -rn "<namespace>:" config kubejs
+```
+
+- 升級時，在 PR 寫出舊版本和新版本，並讀過這段期間的 changelog，找有沒有改到設定鍵、物品 ID 或配方。
+
+## 5. Config
+
+- 只覆寫需要改的設定鍵。Jupiter 之類的 config 只要寫要改的項目即可，見 `VERIFIED_FORMATS.md`。
+- 鍵名、型別與預設值從 jar 內的 config class 確認（`javap -c -p`），不要用其他版本的 wiki。
+- 改完 `mods/` 或 `config/` 後跑 `packwiz refresh`，並一起 commit `index.toml`。`pack.toml` 只會跟著變 index hash，不要動 `version`。
+
+## 6. 文件
+
+- `COMPATIBILITY.md`：在對應分類加一條，寫明 jar 檔名、授權、前置、狀態標籤（新加的 mod 是 `CURRENTLY_INSTALLED`，還不是 `TESTED`），以及每個覆寫的設定、原本的預設值和理由。設定跟設計文件不同時，也要寫出來。
+- `CHANGELOG.md` 的 `Unreleased`：一兩句話，從玩家的角度說明它帶來什麼。
+- 移除 mod 時，把 `COMPATIBILITY.md` 那一條改掉，並寫出移除理由。
+
+## 7. 驗證
+
+- 跑 `scripts/` 的檢查，特別是 `check_duplicate_mods.py`。
+- 照 `/kubejs` skill 第 4 步在本機啟動 dedicated server。要指定 Java 17 和 `PACKWIZ_PORT`。
+- 在 server log 搜尋新 mod 的 namespace，找 `ERROR`、缺少的 tag 或 loot table。舊版格式的 data 可以用 `kubejs/data/` 修補，Invasion-Mod (Fork) 就是這樣處理的。
+- Dedicated server 只會載入 `side = "both"` 和 `"server"` 的 mod，**client mod 和渲染問題在這一步完全看不到**。
+
+## 8. 交給 Project Maintainer 測試
+
+- 測試前，用 `packwiz modrinth export` 從要測的 commit 匯出 `.mrpack` 到 repo 根目錄給 Yoi（`.gitignore` 已排除 `*.mrpack`）。
+- 在 PR 說明寫 client 測試步驟：進入新世界、打開 mod 的主要內容（指令、物品、結構），以及要特別注意的地方，例如渲染、Windows 內顯、多人連線。
+- 回報時照實區分：哪些通過本機 server 啟動、哪些只能在 client 確認。
+
+## 9. 一次一批
+
+一個 PR 只加一個 mod 和它的前置。多個 mod 一起加時，出問題很難知道是哪一個造成的，也不容易回滾。
