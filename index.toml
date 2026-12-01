@@ -10,7 +10,7 @@ hash = "3c01003c8c5f1f2257bf177fc040d0486d8994fdf62f8921a7969b5700f4bbc9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "a95cfd21accf56c17402c4c595f4adfa809b0ec0310221143c405fc34d2fbba2"
+hash = "8e18d1c16a97e15f8716f5952c75a4b18023d6f223403b8daeb719c3af9b7205"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -107,6 +107,10 @@ hash = "ab8e65c6227f0f0e79a62fc5baff742db473f93796a774c4757ef3e12e5a1430"
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_gates.js"
 hash = "56872bfaf5715bc50bbc4b0a8637549a11fe5fa4690005cf54e194421ea33e71"
+
+[[files]]
+file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
+hash = "92a6fa1b33faee44557e58bdc7e9ca3f21ffae68eadfdb0b3f09db7dd539c7c0"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"
