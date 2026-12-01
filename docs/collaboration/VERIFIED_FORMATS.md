@@ -210,6 +210,7 @@ mod 自訂的配方類型也適用，例如 Iron's Spells 的煉藥釜（`irons_
 - `ItemEvents.rightClicked('minecraft:goat_horn', event => ...)`：第一個參數可以指定物品 ID，只監聽這個物品（`ItemEvents.RIGHT_CLICKED` 帶 `SUPPORTS_ITEM`）。`event.getEntity()` 是玩家，`event.getItem()` 是手上的 `ItemStack`。物品在冷卻中時，這個事件不會觸發。
 - `player.level.getEntitiesWithin(player.getBoundingBox().inflate(半徑))`：取範圍內的實體，回傳 `EntityArrayList`，可以直接 `forEach`。
 - `entity.isMonster()`：生物分類是 `MONSTER` 才回傳 `true`。鐵魔像（`MISC`）、村民、被馴服的動物都是 `false`，適合拿來當「只影響敵人」的白名單。
-- `mob.setTarget(player)` 可以改變怪物的攻擊目標，但被別人打到後 `HurtByTargetGoal` 會把目標換掉，所以要在持續時間內用 `scheduleInTicks` 定期重設。Ice and Fire CE 的 `iceandfire:fire_dragon` 被設定目標後，2 秒後目標仍然是該玩家。
+- `mob.setTarget(player)` 可以改變怪物的攻擊目標，但被別人打到後 `HurtByTargetGoal` 會立刻把目標換掉。2026-12-02 `/smoke` 實測：每 20 tick 用 `scheduleInTicks` 重設一次不夠，殭屍被鐵魔像打到後會在兩個目標之間來回擺頭。要用 `ServerEvents.tick` 每個 tick 檢查並重設（`kubejs/server_scripts/eg_vanguard_war_cry.js`）；2026-12-02 單人世界確認：被鐵魔像攻擊的怪會一直鎖定 Vanguard，不再轉頭。Ice and Fire CE 的 `iceandfire:fire_dragon` 被設定目標後會鎖定該玩家，但不會因此降落，會從空中噴火。
+- 驗證「目標有沒有被搶走」時，檢查要在重設之前、同一個 tick 裡做。在重設之後檢查（或排在跟重設同一個 tick），永遠只會看到剛設好的目標。
 - 原版的 `InstrumentItem.use`（山羊角）在事件之後才設定自己的冷卻（140 tick），所以自訂冷卻要用 `scheduleInTicks(1, () => player.getCooldowns().addCooldown(item, ticks))` 晚 1 tick 再設，才不會被蓋掉。
 - 判斷兩個實體是不是同一個，比對 `String(entity.getStringUuid())`。用這種比法已經確認可以正確判斷（debug log 的 `held`）。用 `===` 直接比對 Java 物件沒有測過，因為 Rhino 可能會把 Java 物件另外包一層，所以先避開。
