@@ -114,6 +114,7 @@
 
 - Lootr、Simply Swords、Artifacts 與 Curios API 為 `CURRENTLY_INSTALLED`。
 - 既有專案紀錄描述了較早的 Lootr、Simply Swords 與 Artifacts 測試，但安裝狀態本身不會把那些結果延伸到所有目前組態。
+- Better Combat（`bettercombat-forge-1.9.0+1.20.1.jar`，All Rights Reserved，經 Modrinth 下載；需求 playerAnimator `>=1`、Cloth Config `>=11.0.0`，pack 內為 `1.0.2-rc1+1.20` 與 `11.1.136`）為 `CURRENTLY_INSTALLED`。Vanguard 前期成長路線的一部分：近戰武器改成有動作的連擊，揮砍可以同時打中多個目標。Simply Swords（443 個）、Iron's Spells（20 個）、Terramity（25 個）與 Farmer's Delight（2 個）的 jar 內附 `weapon_attributes`；其他近戰武器由 Better Combat 依物品 ID 的關鍵字（`sword`、`halberd`、`staff` 等）套用預設動作。TaCZ 的槍不會被套用。server 與 client 都要裝。改動玩家動畫與攻擊輸入，屬於 client 端高風險。沒有覆寫設定。
 - Dungeon Crawl、Twilight Forest 與 Terramity 為 `CURRENTLY_INSTALLED`，並在 v0.8.1 RC smoke-test 紀錄中另行標記為 `TESTED`。
 
 - Invasion-Mod (Fork)（`invasion-4.6.0-1.20.1forge-neoforge.jar`，mod ID `invmod`，GPL-3.0）為 `CURRENTLY_INSTALLED`，沒有必要相依；選用相依（Tiny Skeletons、Mutant Monsters、Variants & Ventures、AttributeFix、Friends & Foes）都沒有安裝。用 Nexus 核心（`invmod:nexus_core`）與催化劑啟動一波波入侵，作為 Ch4 守城的核心玩法。風險：Modrinth 下載量約 2,100，作者說明移植時使用 AI 工具，版本更新頻繁，多人與 dedicated server 穩定性要另外測。入侵怪物會破壞方塊。`invmod:rift_flux` 可以合成鑽石等資源，Ch4 設計時要注意經濟影響。 這個 fork 有幾份 1.21 格式的資料，在 1.20.1 讀不到：`kubejs/server_scripts/eg_invasion_compat.js` 補上 `c:stones`／`c:cobblestones` 方塊標籤，讓 `invmod:solid_construction_materials` 等標籤能載入；`kubejs/data/invmod/loot_tables/entities/` 覆寫 5 個掉落表（`value` 改為 `name`）。PvP 用的 `invmod:versus_catalyst` 配方同樣讀不到，沒有修，戰役用不到。
