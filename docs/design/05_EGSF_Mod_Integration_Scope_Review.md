@@ -107,7 +107,7 @@ Deferred or rejected directions can change only after explicit review.
 
 Examples:
 
-- Create 6.x: do not use; Create should remain 1.20.1-0.5.1.j unless a future full migration is explicitly planned.
+- Create 版本：v0.8.x 已整包遷移到 Create 6.x（2026-07-08，與 Ad Astra `1.15.20` 一起升級），不要降回 `0.5.1j`。目前版本以 packwiz metadata 為準，遷移原因見 `docs/operations/COMPATIBILITY.md` 的「Create／Ad Astra 歷史相容性紀錄」。
 - Fabric / NeoForge / Minecraft 1.21.x versions: do not use for this pack baseline.
 - Mekanism / MekaSuit: rejected for current direction because it risks turning EG:SF into a large tech pack.
 - AE2 and large AE2 addon stacks: rejected/deferred; avoid overlapping digital storage complexity.
