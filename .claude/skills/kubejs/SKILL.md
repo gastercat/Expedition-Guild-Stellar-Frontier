@@ -46,7 +46,7 @@ JAVA="<Java 17 路徑>" WORK_DIR="<scratchpad>/egsf-server" PACKWIZ_PORT=8765 sc
 ```
 
 - 預設的 port 8080 在本機常被其他程式占用。這時 packwiz-installer 會連到別的程式，出現 `pack.toml` 404，所以本機一律指定 `PACKWIZ_PORT`。結束後用 `lsof -nP -iTCP:<port> -sTCP:LISTEN` 確認沒有殘留的 `packwiz serve`，有的話關掉。
-- Java 必須是 17。本機預設的 `java` 可能是更新的版本，可以用 Prism 內建的 `java-runtime-gamma`，或 `/usr/libexec/java_home -v 17`。
+- Java 必須是 17。本機預設的 `java` 可能是更新的版本，請用 Prism 內建的 `java-runtime-gamma`（`~/Library/Application Support/PrismLauncher/java/java-runtime-gamma/jre.bundle/Contents/Home/bin/java`）。不要用 `/usr/libexec/java_home -v 17`：沒有安裝 Java 17 時，它不會報錯，而是直接回傳最新版的 JDK。執行前先用 `"$JAVA" -version` 確認版本，smoke test 的 log 開頭也會印出實際用到的 Java 版本。
 - 第一次要下載 Forge 和所有 mod，需要幾分鐘，請放到背景執行。
 - Script 會檢查 crash report，並 grep `logs/kubejs/startup.log`、`logs/kubejs/server.log` 的錯誤。失敗時把錯誤行貼回對話。
 - 移除配方時，看 `latest.log` 的 KubeJS 那一行，例如 `removed N recipes`，確認數量跟預期一樣。

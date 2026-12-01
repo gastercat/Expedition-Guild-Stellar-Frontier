@@ -43,10 +43,15 @@ unzip -p <jar> META-INF/mods.toml
 ## 4. 用 packwiz 加入
 
 ```bash
-packwiz modrinth add <slug 或網址> --version-id <version id>
+packwiz modrinth add --project-id <slug 或 project id> --version-id <version id>
 ```
 
-- 用 `--version-id` 鎖定版本，不要讓它自動挑最新版。
+- 用 `--version-id` 鎖定版本，不要讓它自動挑最新版。指定 `--version-id` 時，slug 要放在 `--project-id`，不能當位置參數，否則 packwiz 會失敗。
+- 符合 1.20.1 Forge 的 version id 可以從 Modrinth API 查：
+
+```bash
+curl -s -G "https://api.modrinth.com/v2/project/<slug>/version" --data-urlencode 'game_versions=["1.20.1"]' --data-urlencode 'loaders=["forge"]'
+```
 - 不要加 `-y`：它會自動接受搜尋結果和前置的預設選項，可能挑到錯的 mod。packwiz 問要不要一起加前置時，逐一確認前置的版本也符合第 3 步的需求。
 - 加完檢查新的 `.pw.toml`：`filename`、`side`、`[update]` 都要正確。
 - 移除用 `packwiz remove <name>`，並且搜尋 repo 裡還有沒有用到這個 mod 的地方：
