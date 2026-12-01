@@ -65,6 +65,7 @@
 - FTB Chunks
 - FTB Library
 - Architectury API
+- Legendary Tooltips（`LegendaryTooltips-1.20.1-forge-1.4.5.jar`，CC BY-NC-ND 4.0）與前置 Iceberg（`Iceberg-1.20.1-forge-1.1.25.jar`，需求 `>=1.1.13`）、Prism（`Prism-1.20.1-forge-1.0.5.jar`，需求 `>=1.0.3`）為 `CURRENTLY_INSTALLED`。依物品稀有度幫 tooltip 加上邊框，讓 Boss 掉落與進化武器看起來更特別。三個都設 `side = "client"`，dedicated server 不會載入，所以 CI 的 server smoke test 看不到它們的問題。改動 tooltip 渲染，屬於 client 端高風險，需要在 Windows 內顯確認。沒有覆寫設定。
 
 ### Create 後勤
 
