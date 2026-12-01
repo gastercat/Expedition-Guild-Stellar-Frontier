@@ -80,6 +80,35 @@ rewards: [{
 
 TaCZ 槍的 NBT 鍵：`GunId`（例如 `"tacz:glock_17"`）、`GunFireMode`（`FireMode` enum 名稱，例如 `"SEMI"`，要是該槍 `fire_mode` 有列出的模式）、`GunCurrentAmmoCount`。鍵名取自 jar 內 `com/tacz/guns/api/item/nbt/GunItemDataAccessor`、`AmmoItemDataAccessor`。
 
+## FTB Quests 獎勵武器帶固定攻擊屬性
+
+2026-12-02 在 Ch3、Ch4 的 Vanguard 進化任務遊戲內確認：六把 Simply Swords 武器的 tooltip 與試驗假人都顯示任務設定的數值，而不是 mod 預設值。在帶 NBT 的物品獎勵（見上一節）的 `tag` 裡寫 `AttributeModifiers`：
+
+```snbt
+tag: {
+  AttributeModifiers: [{
+    Amount: 8.38d
+    AttributeName: "minecraft:generic.attack_damage"
+    Name: "eg_evolution_damage"
+    Operation: 0
+    Slot: "mainhand"
+    UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
+  }, {
+    Amount: -2.40d
+    AttributeName: "minecraft:generic.attack_speed"
+    Name: "eg_evolution_speed"
+    Operation: 0
+    Slot: "mainhand"
+    UUID: [I;-98353636,1098926181,-1340359474,-1752847197]
+  }]
+}
+```
+
+- NBT 的 `AttributeModifiers` 會**整個取代**物品原本的屬性，所以傷害和攻速都要寫。
+- `Amount` 是相對玩家基礎值的加值：顯示的傷害 = 1 + Amount，顯示的攻速 = 4 + Amount。
+- UUID 用原版武器的 `BASE_ATTACK_DAMAGE_UUID`（`CB3F55D3-645C-4F38-A497-9C13A33DB5CF`）與 `BASE_ATTACK_SPEED_UUID`（`FA233E1C-4180-4865-B01B-BCCE9785ACA3`），tooltip 才會照原版主手屬性的綠字格式顯示。
+- 物品任務要消耗交出的物品時，寫 `consume_items: true`，因為 pack 的 `data.snbt` 預設 `default_consume_items: false`（`ftb-quests-forge-2001.4.22` 的 `ItemTask#readData` 用 `Tristate.read` 讀取）。這一條的來源是 jar；2026-12-02 的測試沒有特別確認舊武器有被收走。
+
 ## FTB Quests 選擇獎勵（內嵌 reward table）
 
 `type: "choice"` 讓玩家從清單挑一個。清單用 `table_data` 直接寫在 reward 裡，不需要另外的 `reward_tables/` 檔案；`table_id` 在 ftb-quests-forge-2001.4.22 是以 long 讀取，不要用。來源：jar 內 `quest/reward/RandomReward#readData`（`table_id`／`table_data`）與 `quest/loot/RewardTable#readData`（`rewards`、選填 `weight`）。2026-11-29 在 Ch1 Vanguard 登記遊戲內確認：領取時出現選擇畫面，只拿到選的那一項。

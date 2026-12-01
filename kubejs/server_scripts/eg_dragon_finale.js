@@ -18,6 +18,7 @@
 // is around it flies back and circles the Nexus (it does not damage the Nexus'
 // health: only invaders can). Its health is raised to DRAGON_HEALTH, which
 // needs AttributeFix (vanilla caps max health at 1024).
+// Confirmed in game on 2026-12-02: the dragon spawns with 10000 health.
 //
 // Do NOT use entity.getPersistentData() for this: KubeJS remaps that name to
 // its own persistent data (core/WithPersistentData kjs$getPersistentData is
