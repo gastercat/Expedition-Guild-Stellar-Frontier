@@ -4,6 +4,7 @@ This changelog is a short project overview. Full release notes are organized in 
 
 ## Unreleased
 
+- 新增 Better Combat：近戰武器改成有動作的連擊，揮砍可以同時打中多個敵人，Vanguard 守城時更像前排。Simply Swords 的武器都有專屬動作。
 - Ch5 改寫為 v1.0.0 結局「第 5 章：災變與龍」（移除【預告】）：守住 Nexus 後解鎖，屠龍備戰、防火與糧食準備，Nexus 入侵第 8 波時由 KubeJS（`kubejs/server_scripts/eg_dragon_finale.js`）召喚一條第 4 階段、3000 生命值的火龍（新增 AttributeFix 解除原版上限），龍會以 Nexus 上空為巢穴、附近有玩家時優先攻擊玩家，帶回龍心後完成終章。
 - 新增公會總部城堡藍圖 `schematics/eg_guild_hq.nbt`（Create 藍圖，63×48×64），由 `scripts/build_hq.py` 依 `docs/design/BUILD_STYLE.md` 產生，並依 Project Maintainer 的遊戲內回饋修改：只用石磚、安山岩、圓石、深板岩、雲杉與燈籠；不用倒放的樓梯、屋頂不疊樓梯；平頂轉角塔；55×55 的中庭（石磚 90%、安山岩 10%）；城門與主堡大門是 3×3 開口；每座塔樓一樓可從中庭進入；以中軸左右對稱；建築內部的空格寫成空氣，放置時會清掉主堡與塔樓裡原地的水與地形；藍圖約 55 KB，在 Create 預設的 256 KB 上限內。產生器會自動檢查這些規則與檔案大小。尚未接進任務。
 - 新增 Invasion-Mod (Fork)，作為 Ch4 守城的核心玩法：放置 Nexus 核心並放入催化劑後，怪物會一波波進攻 Nexus。Ch4 改寫為可遊玩的「第 4 章：守城演習」（移除【預告】）：擊敗 Naga 後解鎖，築石牆、三職業守城準備、補給，最後點亮 Nexus 並帶回 8 個裂隙通量。修補 fork 內 1.21 格式的方塊標籤與 5 個掉落表。
