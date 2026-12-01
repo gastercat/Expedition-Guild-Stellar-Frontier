@@ -4,6 +4,7 @@ This changelog is a short project overview. Full release notes are organized in 
 
 ## Unreleased
 
+- 三職業武器進化：擊敗 Naga 後，Vanguard 可以交出 Ch1 的鐵武器和 4 片 Naga 鱗片，換第二階的 Simply Swords 獨特武器；守住 Nexus 後再交出它和 4 個裂隙通量，換第三階（長劍 → 正義遺劍 → 日炎、巨錘 → 爐火巨錘 → 聚魂、戟 → 冰語 → 穿芯）。三條線同一階的面板 DPS 相同。Arcanist 也用同樣的材料換新法術捲軸（Ch3 火牆術、召喚惱鬼、治愈之環；Ch4 雷鳴長槍、刺骨寒風、神聖守護；Ch5 雷暴）。Simply Swords 的獨特武器改成只從任務取得，不再隨機掉落。Ch5 火龍的生命值從 3000 提高到 10000。
 - 更新 Xaero's Minimap（26.6.0）與 World Map（1.47.0）：Waystones 的傳送石會自動出現在地圖路標上，也修正了幾個地圖渲染與切換維度時的閃退。
 - Vanguard 新增戰吼（`kubejs/server_scripts/eg_vanguard_war_cry.js`）：Ch1 登記獎勵多一支戰號角（山羊角），Vanguard 吹響時半徑 8 格內的怪物（含 Boss 與 Ch5 的龍）會鎖定 Vanguard 6 秒，Vanguard 同時獲得抗性 I，冷卻 20 秒。只有怪物類生物會被拉，鐵魔像、村民與寵物不受影響。
 - 新增 Better Combat：近戰武器改成有動作的連擊，揮砍可以同時打中多個敵人，Vanguard 守城時更像前排。Simply Swords 的武器都有專屬動作。

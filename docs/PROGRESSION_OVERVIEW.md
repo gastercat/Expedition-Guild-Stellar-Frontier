@@ -22,9 +22,9 @@
 | 0 | 第 0 章：遠征啟程 | 報到，認識 JEI、Jade、地圖、Waystones、FTB Teams／Chunks、Simple Voice Chat | 提交火把與麵包 | 第一晚補給；stage `eg.guild.joined`、`eg.chapter.0.handbook` | 可遊玩 |
 | 1 | 第 1 章：職業訓練場 | 選址蓋本部、公共箱、登記隊伍與區塊、放本部 Waystone，**三選一登記職業** | 「本部驗收：E 級」 | 職業起始裝備（見下節）；stage `eg.chapter.1.class_training` | 可遊玩 |
 | 2 | 第 2 章：討伐前準備 | 工程部做出第一條 Create 加工線（安山合金 → 傳動軸、齒輪、水車 → 壓力機 → 鐵板），鍛造、炊事、探險三部門備料 | 四個部門的任務都完成 | 鐵、銅、紅石等基礎材料；stage `eg.chapter.2.boss_prep`、`eg.gate.first_hunt_ready` | 可遊玩 |
-| 3 | 第 3 章：第一討伐令 | 三職業各自演習、準備撤退補給，公會發鑽石讓隊伍開暮色森林傳送門 | 擊殺 Twilight Forest 的 Naga | Vanguard 演習的荊棘吊墜、金蘋果；stage `eg.chapter.3.first_hunt` | 可遊玩 |
-| 4 | 第 4 章：守城演習 | 築石牆、三職業守城準備、長夜補給，用公會發的催化劑點亮 Invasion-Mod 的 Nexus | 交回 8 個 `invmod:rift_flux` | 鑽石、綠寶石；stage `eg.chapter.4.first_defense` | 可遊玩 |
-| 5 | 第 5 章：災變與龍 | 屠龍備戰（盾、箭、抗火藥水）、防火與決戰糧食，再開一次 Nexus 入侵；第 8 波時 KubeJS 召喚一條第 4 階段、3000 生命值的火龍，龍以 Nexus 為巢 | 交回 `iceandfire:fire_dragon_heart` | 附魔金蘋果、公會旗幟；stage `eg.chapter.5.calamity_foreshadowing` | 可遊玩（結局） |
+| 3 | 第 3 章：第一討伐令 | 三職業各自演習、準備撤退補給，公會發鑽石讓隊伍開暮色森林傳送門 | 擊殺 Twilight Forest 的 Naga | Vanguard 演習的荊棘吊墜、金蘋果；擊敗 Naga 後可用 Naga 鱗片換第二階武器與法術捲軸（見「三職業」）；stage `eg.chapter.3.first_hunt` | 可遊玩 |
+| 4 | 第 4 章：守城演習 | 築石牆、三職業守城準備、長夜補給，用公會發的催化劑點亮 Invasion-Mod 的 Nexus | 交回 8 個 `invmod:rift_flux` | 鑽石、綠寶石；守住後可用裂隙通量換第三階武器與法術捲軸；stage `eg.chapter.4.first_defense` | 可遊玩 |
+| 5 | 第 5 章：災變與龍 | 屠龍備戰（盾、箭、抗火藥水）、防火與決戰糧食，再開一次 Nexus 入侵；第 8 波時 KubeJS 召喚一條第 4 階段、10000 生命值的火龍，龍以 Nexus 為巢 | 交回 `iceandfire:fire_dragon_heart` | 附魔金蘋果、公會旗幟；stage `eg.chapter.5.calamity_foreshadowing` | 可遊玩（結局） |
 
 補充：
 
@@ -39,11 +39,11 @@ Ch1 從三個職業中登記一個。登記會移除另外兩個職業的 stage�
 
 | 職業 | 登記要交 | 登記獎勵 | 被動加成 | 後續 |
 | --- | --- | --- | --- | --- |
-| Vanguard（前鋒） | 盾牌 | Simply Swords 鐵長劍、鐵巨錘、鐵戟三選一，鐵胸甲、試驗假人 | 最大生命 +6、護甲 +4、擊退抗性 +0.3 | Ch3 演習拿 Artifacts 荊棘吊墜 |
+| Vanguard（前鋒） | 盾牌 | Simply Swords 鐵長劍、鐵巨錘、鐵戟三選一，鐵胸甲、戰號角（山羊角）、試驗假人 | 最大生命 +6、護甲 +4、擊退抗性 +0.3 | 戰吼：吹戰號角讓 8 格內的怪物鎖定自己 6 秒並獲得抗性 I，冷卻 20 秒（`eg_vanguard_war_cry.js`）。Ch3 演習拿 Artifacts 荊棘吊墜。武器進化（交出舊武器，面板 DPS Ch3 階 15、Ch4 階 22）：長劍 → 正義遺劍 → 日炎；巨錘 → 爐火巨錘 → 聚魂；戟 → 冰語 → 穿芯 |
 | Gunner（銃士） | 弓與箭 | TaCZ 格洛克 17 與 60 發 9mm、十字弓與箭、試驗假人 | 移動速度 +8%；射出的箭基礎傷害 ×1.25（`eg_gunner_arrows.js`） | 槍匠工作台的配方已移除，槍只從任務取得；彈藥在彈藥組裝台自己做 |
-| Arcanist（奧術師） | 書與青金石 | Iron's Spells 初學者日誌，治療、遲緩、魔法飛彈捲軸，試驗假人 | 最大法力 +100、法力恢復 +25% | 稀有以上墨水的釀造配方已移除 |
+| Arcanist（奧術師） | 書與青金石 | Iron's Spells 初學者日誌，治療、遲緩、魔法飛彈捲軸，試驗假人 | 最大法力 +100、法力恢復 +25% | 稀有以上墨水的釀造配方已移除。Ch3 擊敗 Naga 後換火牆術、召喚惱鬼、治愈之環；Ch4 守住 Nexus 後換雷鳴長槍、刺骨寒風、神聖守護；Ch5 用卓越墨水換雷暴 |
 
-職業目前只有起始裝備與被動加成，**沒有職業技能**。Arcanist 的法術是 Iron's Spells 本身的內容。
+Vanguard 有一個職業技能（戰吼），Gunner 和 Arcanist 目前只有起始裝備與被動加成。Arcanist 的法術是 Iron's Spells 本身的內容。進化任務沒有限制職業，任何人交得出材料都能領；Simply Swords 的獨特武器不會隨機掉落，只從進化任務取得。
 
 ## 章節解鎖
 
@@ -73,6 +73,6 @@ Ch1–3 要不要改成依序解鎖，還沒決定。
 
 - **Guild Tier**（`03` §3）：公會共同的進度階級。目前只有 Ch1「本部驗收：E 級」這個名字，沒有階級系統。
 - **Class Setup 簡報**（`03` §4）：每個大階段告訴三職業各自該準備什麼。Ch3、Ch4 有三職業分開的準備任務，Ch2、Ch5 沒有。
-- **職業技能、裝備鎖、轉職與融合職業**（`03` §5–6）。
+- **職業技能、裝備鎖、轉職與融合職業**（`03` §5–6）：目前只有 Vanguard 的戰吼；進化任務也沒有限制職業。
 - **龍災的分段戰鬥**（`04` §5）：設計是警告 → 準備 → 波次 → 空戰 → 破甲 → 元素盾 → 核心階段。目前是第 8 波召喚一條龍，由龍自己的 AI 戰鬥。
 - **公會總部藍圖**：`schematics/eg_guild_hq.nbt` 已經有了，但還沒接進任何任務。
