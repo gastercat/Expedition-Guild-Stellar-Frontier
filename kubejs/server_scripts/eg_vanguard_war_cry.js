@@ -21,7 +21,9 @@
 //   140 ticks for goat horns) after this event, so ours is set one tick later
 //   to override it.
 // - getStringUuid: KubeJS rename of getStringUUID (VERIFIED_FORMATS.md).
-// Not yet confirmed in game.
+// Confirmed in game on 2026-12-02 with WAR_CRY_DEBUG: the iron golem was
+// skipped, and a summoned iceandfire:fire_dragon was taunted and still
+// targeted the Vanguard 2 seconds later ("held").
 
 const WAR_CRY_ITEM = 'minecraft:goat_horn'
 const WAR_CRY_STAGE = 'eg.class.vanguard'
@@ -36,7 +38,7 @@ const TAUNT_EXTRA_TYPES = ['iceandfire:fire_dragon']
 // Testing aid: log every war cry and, DEBUG_CHECK_TICKS later, whether each
 // taunted mob still targets the Vanguard ("held") or its AI replaced the
 // target ("lost"). Set to false once the taunt is confirmed in game.
-const WAR_CRY_DEBUG = true
+const WAR_CRY_DEBUG = false
 const DEBUG_CHECK_TICKS = 40
 let warCryLogged = false
 
