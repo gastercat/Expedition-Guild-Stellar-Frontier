@@ -45,6 +45,20 @@ Do Not Use For: Immediate v0.8.x implementation, current installed mod list, act
   - If undertuned, players avoid melee entirely.
 - Future mod directions may include Better Combat, Simply Swords, Celestisynth, Apotheosis, Lukas' Weapon Leveling, and Cataclysm drops.
 
+#### Vanguard 成長路線（2026-12-01 Project Maintainer 決定）
+
+| 階段 | 章節 | 武器來源 | 狀態 |
+| --- | --- | --- | --- |
+| 前期 | Ch1–5 | Simply Swords 的獨特武器，搭配 Better Combat 的連擊動作 | 已安裝；Ch3、Ch4 的進化武器還沒挑 |
+| 中期 | Ch6 | L_Ender's Cataclysm 的重盾與戰鎚 | 未安裝 |
+| 後期 | Ch9–10 | Celestisynth；配方要放入中期武器 | 未安裝 |
+| 大後期 | Ch11 | Re:Avaritia；要集齊多把天神劍的技能核心才能合成 | 未安裝 |
+
+- `v1.0.0`（Ch0–5）只用到前期。
+- 職業技能：戰吼（吹響山羊角，拉住附近怪物的仇恨並獲得抗性），見 `kubejs/server_scripts/eg_vanguard_war_cry.js`。之後可以隨階段強化戰吼的範圍或冷卻。
+- 每人 DPS 目標：Ch1 10、Ch3 15、Ch4 22、Ch5 30。Ch5 的龍目標血量 10000，3 人大約打 13 分鐘。
+- 不採用：Tetra（跟 Simply Swords 重疊）、Marium's Soulslike Weaponry、Epic Fight（跟 Better Combat 互斥）。見 `05` §12。
+
 ### Gunner / 銃士
 
 - Role: ranged safety, siege firepower, wave clearing, anti-air, ammo management, and attachment management.

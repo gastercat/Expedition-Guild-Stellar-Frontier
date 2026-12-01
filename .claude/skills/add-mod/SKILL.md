@@ -19,7 +19,7 @@ description: 新增、移除或升級 EG:SF 的 mod（`mods/*.pw.toml`）時使�
 - 需要另外做任務、config、KubeJS、掉落表、配方或平衡嗎？
 - 會不會踩到 `05` §4 列出的風險，例如讓一個職業壓過其他職業、跳過 Boss Gate、讓 Create 或 Ad Astra 變得沒用？
 
-答不出明確角色的 mod 先不裝，向 Yoi 回報並建議放進 backlog。`05` §6 已經拒絕或延後的 mod，除非 Yoi 明說要重新評估，否則不加。
+答不出明確角色的 mod 先不裝，向 Yoi 回報並建議放進 backlog。`05` §6 與 §12 已經拒絕或延後的 mod，除非 Yoi 明說要重新評估，否則不加。§12 也列了 Yoi 提出的候選 mod 和版本資訊，提案前先查。
 
 ## 2. 選版本
 

@@ -33,9 +33,9 @@ Phase 1 與 Phase 2 建立了初始 corpus 結構。Phase 3A-3F 完成第一輪�
 
 - 專案 identity、原始概念與技術 baseline：`01_EGSF_Genesis_Design.md`
 - 玩家體感、onboarding、rewards，以及安全實作框架：`02_EGSF_Direction_Reframe_Player_Feel.md`
-- 職業角色、公會階級、職業配置指引、Boss Gate（Boss 關卡門檻）、轉職 / 副職 / 融合職業方向：`03_EGSF_Class_Progression_Calamity_Layer.md`
+- 職業角色、公會階級、職業配置指引、Boss Gate（Boss 關卡門檻）、轉職 / 副職 / 融合職業方向：`03_EGSF_Class_Progression_Calamity_Layer.md`。Vanguard 四階武器路線在 Vanguard 段落
 - Create 後勤、龍災、公會核心、godforging、大型系統與星界後勤：`04_EGSF_System_Integration.md`
-- mod add/remove decisions、候選分類與 scope review：`05_EGSF_Mod_Integration_Scope_Review.md`
+- mod add/remove decisions、候選分類與 scope review：`05_EGSF_Mod_Integration_Scope_Review.md`。Project Maintainer 提出的候選 mod、已拒絕與延後的 mod 記在 §12，提案新 mod 前先查這一節
 - 舊 RPG server inspiration，以及可重用的 progression / loot / armory 原則：`06_EGSF_RPG_Server_Archaeology.md`
 - v0.8.x 面向朋友體驗的 content preview decisions：`07_EGSF_Friends_Content_Preview.md`
 - 星界灌注、Astral-Witnessed 稱號，以及 Ad Astra 進度線上的武器紀念機制：`08_EGSF_Astral_Infusion_Design.md`。這份提案依賴的武器記憶系統、`#egsf:trackable_weapons` tag 與 Bossbane 稱號目前都尚未實作，材料來源 Celestisynth 也還沒加入模組包，安裝狀態以 `docs/operations/COMPATIBILITY.md` 與 packwiz metadata 為準。
