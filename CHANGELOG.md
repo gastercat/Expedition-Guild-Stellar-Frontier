@@ -4,6 +4,7 @@ This changelog is a short project overview. Full release notes are organized in 
 
 ## Unreleased
 
+- 更新 Xaero's Minimap（26.6.0）與 World Map（1.47.0）：Waystones 的傳送石會自動出現在地圖路標上，也修正了幾個地圖渲染與切換維度時的閃退。
 - Vanguard 新增戰吼（`kubejs/server_scripts/eg_vanguard_war_cry.js`）：Ch1 登記獎勵多一支戰號角（山羊角），Vanguard 吹響時半徑 8 格內的怪物（含 Boss 與 Ch5 的龍）會鎖定 Vanguard 6 秒，Vanguard 同時獲得抗性 I，冷卻 20 秒。只有怪物類生物會被拉，鐵魔像、村民與寵物不受影響。
 - 新增 Better Combat：近戰武器改成有動作的連擊，揮砍可以同時打中多個敵人，Vanguard 守城時更像前排。Simply Swords 的武器都有專屬動作。
 - 新增 Legendary Tooltips（含前置 Iceberg、Prism）：稀有、史詩等級的物品 tooltip 會有特別的邊框，Boss 掉落和之後的進化武器一眼就看得出來。只裝在 client。
