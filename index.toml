@@ -26,15 +26,15 @@ hash = "515e3005090cd09c268544595dabc5904bcbb43327f40e7e9163b3daf6423372"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "681296a6394e770a59d782ea4f480cb3cc71602488cfa3ea2f1c82b30ecbd5f8"
+hash = "6cc3b34600465880eff0966d006fac49a83d7ec059a91f505e0c3db083e4a19d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "e7ba76d3a8d595d7d073c0db31858c007b8ad0098efd9761cc3e29657b533296"
+hash = "57938ae2a527ef1666555d8246af59b05750205f42f9523f4a21da10be5a819c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "712fa8d35389b9f5564be1b6064f9f77b5d231238b8ba55b76d9568e6869556f"
+hash = "76255be6086fb321c04ff3c26bd57019ce0088e1a9142f86a7a42411e59ebe1f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -59,6 +59,10 @@ hash = "0fef376c367cb165e7b886c03ada2a3d32abee8abce89b7bf351edd0d6e196aa"
 [[files]]
 file = "config/iceandfire/iaf-common.json"
 hash = "04e0a40313d2daaf9116a6ef7b4241d8833c96fccc64eefbb23ddbb4c184ada0"
+
+[[files]]
+file = "config/simplyswords_main/loot.json5"
+hash = "6f17d47f31dd2aa872096f296d1d4086fdce2a04981349d94c7e8f743d2b7209"
 
 [[files]]
 file = "kubejs/data/invmod/loot_tables/entities/bug_clawer.json"
@@ -86,7 +90,7 @@ hash = "b0b4f978dd3e0fd862c7ebaad90a747e4e1814405646f262848860e568bdbb69"
 
 [[files]]
 file = "kubejs/server_scripts/eg_dragon_finale.js"
-hash = "787e5c2d04fd25488b282f5d57db4dce7554f3d618b508c45c8f94ba9231d404"
+hash = "5dd500362991ad82f2928eb8ab5a3ca175b1a12178b86bfa82b7f74679711b67"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gunner_arrows.js"
@@ -99,6 +103,10 @@ hash = "e5ed995ea7cec30026553b15889c7fd65edf4052bac9337635c0615aafb57fde"
 [[files]]
 file = "kubejs/server_scripts/eg_iss_gates.js"
 hash = "bc65040e482264dd28675a70c5b5fa50c95afe2320b2c85cb10c333b37cd6ba3"
+
+[[files]]
+file = "kubejs/server_scripts/eg_simplyswords_gates.js"
+hash = "68439acc461e3260e90038b0752802efe886de50d3f60a4287fffc421f0a69cb"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stages.js"

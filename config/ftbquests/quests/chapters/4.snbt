@@ -260,6 +260,179 @@
 		title: "守住 Nexus"
 		x: 9.0d
 		y: 0.0d
+	}, {
+		dependencies: ["4D00000000000001"]
+		description: ["守城那一夜，正義遺劍終於醒了。用裂隙通量把它燒透，就是日炎。交出正義遺劍和 4 個裂隙通量，換一把日炎（Sunfire）。技能會插下一面戰旗，燒傷附近的敵人，也幫範圍內的隊友回血、加力量。打龍的時候，站在旗子旁邊。"]
+		icon: "simplyswords:sunfire"
+		id: "4A00000000000020"
+		rewards: [{
+			id: "EE00000000000432"
+			item: {
+				Count: 1
+				id: "simplyswords:sunfire"
+				tag: {
+					AttributeModifiers: [{
+						Amount: 12.75d
+						AttributeName: "minecraft:generic.attack_damage"
+						Name: "eg_evolution_damage"
+						Operation: 0
+						Slot: "mainhand"
+						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
+					}, {
+						Amount: -2.40d
+						AttributeName: "minecraft:generic.attack_speed"
+						Name: "eg_evolution_speed"
+						Operation: 0
+						Slot: "mainhand"
+						UUID: [I;-98353636,1098926181,-1340359474,-1752847197]
+					}]
+				}
+			}
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			id: "EE00000000000430"
+			item: "simplyswords:righteous_relic"
+			title: "交出正義遺劍"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 4
+			id: "EE00000000000431"
+			item: "invmod:rift_flux"
+			title: "交出 4 個裂隙通量"
+			type: "item"
+		}]
+		title: "遺兵覺醒：日炎"
+		x: 10.5d
+		y: -1.8d
+	}, {
+		dependencies: ["4D00000000000001"]
+		description: ["入侵軍死了那麼多，靈魂總得有地方去。交出爐火巨錘和 4 個裂隙通量，換一把聚魂（Soulkeeper）。打中敵人時有機會吸收周圍的靈魂，讓你變得更硬；技能把靈魂放出去，回你的血，再讓附近的敵人打得更慢。"]
+		icon: "simplyswords:soulkeeper"
+		id: "4A00000000000021"
+		rewards: [{
+			id: "EE00000000000435"
+			item: {
+				Count: 1
+				id: "simplyswords:soulkeeper"
+				tag: {
+					AttributeModifiers: [{
+						Amount: 19.00d
+						AttributeName: "minecraft:generic.attack_damage"
+						Name: "eg_evolution_damage"
+						Operation: 0
+						Slot: "mainhand"
+						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
+					}, {
+						Amount: -2.90d
+						AttributeName: "minecraft:generic.attack_speed"
+						Name: "eg_evolution_speed"
+						Operation: 0
+						Slot: "mainhand"
+						UUID: [I;-98353636,1098926181,-1340359474,-1752847197]
+					}]
+				}
+			}
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			id: "EE00000000000433"
+			item: "simplyswords:hearthflame"
+			title: "交出爐火巨錘"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 4
+			id: "EE00000000000434"
+			item: "invmod:rift_flux"
+			title: "交出 4 個裂隙通量"
+			type: "item"
+		}]
+		title: "遺兵覺醒：聚魂"
+		x: 10.5d
+		y: -0.6d
+	}, {
+		dependencies: ["4D00000000000001"]
+		description: ["冰語守城很好用，但龍不怕冷。鍛造部建議換一把貼身用的。交出冰語和 4 個裂隙通量，換一把穿芯（Wickpiercer）。它是三叉戟，搆得沒有戟遠，但技能點燃後攻速大增，每一擊打兩下。"]
+		icon: "simplyswords:wickpiercer"
+		id: "4A00000000000022"
+		rewards: [{
+			id: "EE00000000000438"
+			item: {
+				Count: 1
+				id: "simplyswords:wickpiercer"
+				tag: {
+					AttributeModifiers: [{
+						Amount: 10.58d
+						AttributeName: "minecraft:generic.attack_damage"
+						Name: "eg_evolution_damage"
+						Operation: 0
+						Slot: "mainhand"
+						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
+					}, {
+						Amount: -2.10d
+						AttributeName: "minecraft:generic.attack_speed"
+						Name: "eg_evolution_speed"
+						Operation: 0
+						Slot: "mainhand"
+						UUID: [I;-98353636,1098926181,-1340359474,-1752847197]
+					}]
+				}
+			}
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			id: "EE00000000000436"
+			item: "simplyswords:icewhisper"
+			title: "交出冰語"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 4
+			id: "EE00000000000437"
+			item: "invmod:rift_flux"
+			title: "交出 4 個裂隙通量"
+			type: "item"
+		}]
+		title: "遺兵覺醒：穿芯"
+		x: 10.5d
+		y: 0.6d
+	}, {
+		dependencies: ["4D00000000000001"]
+		description: ["奧術院第二堂課，學費改收裂隙通量。交出 4 個裂隙通量，領三張捲軸：雷鳴長槍打遠、刺骨寒風打近、神聖守護保命。抄進法術書，龍來之前多練幾次。"]
+		icon: "irons_spellbooks:scroll"
+		id: "4A00000000000023"
+		rewards: [{
+			auto: "disabled"
+			command: "createScroll irons_spellbooks:lightning_lance 1"
+			id: "EE0000000000043A"
+			type: "command"
+		}, {
+			auto: "disabled"
+			command: "createScroll irons_spellbooks:cone_of_cold 1"
+			id: "EE0000000000043B"
+			type: "command"
+		}, {
+			auto: "disabled"
+			command: "createScroll irons_spellbooks:fortify 1"
+			id: "EE0000000000043C"
+			type: "command"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 4
+			id: "EE00000000000439"
+			item: "invmod:rift_flux"
+			title: "交出 4 個裂隙通量"
+			type: "item"
+		}]
+		title: "法器調律：第二課"
+		x: 10.5d
+		y: 1.8d
 	}]
 	title: "第 4 章：守城演習"
 }

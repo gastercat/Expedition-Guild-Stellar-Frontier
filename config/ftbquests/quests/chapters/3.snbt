@@ -230,6 +230,179 @@
 		title: "討伐：Naga"
 		x: 6.0d
 		y: 0.0d
+	}, {
+		dependencies: ["3C00000000000001"]
+		description: ["Naga 的鱗片磨成粉，抹在你那把鐵長劍上，鍛造部說它會想起自己原本是什麼。交出鐵長劍和 4 片 Naga 鱗片（Naga Scale），換一把正義遺劍（Righteous Relic）。出手一樣快，但每一下都比以前重；它還在沉睡，下一場硬仗也許會叫醒它。"]
+		icon: "simplyswords:righteous_relic"
+		id: "3A00000000000020"
+		rewards: [{
+			id: "EE00000000000322"
+			item: {
+				Count: 1
+				id: "simplyswords:righteous_relic"
+				tag: {
+					AttributeModifiers: [{
+						Amount: 8.38d
+						AttributeName: "minecraft:generic.attack_damage"
+						Name: "eg_evolution_damage"
+						Operation: 0
+						Slot: "mainhand"
+						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
+					}, {
+						Amount: -2.40d
+						AttributeName: "minecraft:generic.attack_speed"
+						Name: "eg_evolution_speed"
+						Operation: 0
+						Slot: "mainhand"
+						UUID: [I;-98353636,1098926181,-1340359474,-1752847197]
+					}]
+				}
+			}
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			id: "EE00000000000320"
+			item: "simplyswords:iron_longsword"
+			title: "交出鐵長劍"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 4
+			id: "EE00000000000321"
+			item: "twilightforest:naga_scale"
+			title: "交出 4 片 Naga 鱗片"
+			type: "item"
+		}]
+		title: "遺兵覺醒：長劍"
+		x: 7.5d
+		y: -1.8d
+	}, {
+		dependencies: ["3C00000000000001"]
+		description: ["鐵巨錘砸 Naga 砸到變形了，鍛造部乾脆幫你重鑄一把會燒的。交出鐵巨錘和 4 片 Naga 鱗片（Naga Scale），換一把爐火巨錘（Hearthflame）。按技能鍵會燒掉自己一點血換來抗性，順便把周圍的怪拉過來，跟戰號角一起用剛剛好。"]
+		icon: "simplyswords:hearthflame"
+		id: "3A00000000000021"
+		rewards: [{
+			id: "EE00000000000325"
+			item: {
+				Count: 1
+				id: "simplyswords:hearthflame"
+				tag: {
+					AttributeModifiers: [{
+						Amount: 17.75d
+						AttributeName: "minecraft:generic.attack_damage"
+						Name: "eg_evolution_damage"
+						Operation: 0
+						Slot: "mainhand"
+						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
+					}, {
+						Amount: -3.20d
+						AttributeName: "minecraft:generic.attack_speed"
+						Name: "eg_evolution_speed"
+						Operation: 0
+						Slot: "mainhand"
+						UUID: [I;-98353636,1098926181,-1340359474,-1752847197]
+					}]
+				}
+			}
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			id: "EE00000000000323"
+			item: "simplyswords:iron_greathammer"
+			title: "交出鐵巨錘"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 4
+			id: "EE00000000000324"
+			item: "twilightforest:naga_scale"
+			title: "交出 4 片 Naga 鱗片"
+			type: "item"
+		}]
+		title: "遺兵覺醒：巨錘"
+		x: 7.5d
+		y: -0.6d
+	}, {
+		dependencies: ["3C00000000000001"]
+		description: ["戟搆得遠，是好事；能讓怪走不過來，是更好的事。交出鐵戟和 4 片 Naga 鱗片（Naga Scale），換一把冰語（Icewhisper）。拿在手上，身邊的怪會自己變慢；技能會召來一場暴風雪，代價是你會餓得比較快。"]
+		icon: "simplyswords:icewhisper"
+		id: "3A00000000000022"
+		rewards: [{
+			id: "EE00000000000328"
+			item: {
+				Count: 1
+				id: "simplyswords:icewhisper"
+				tag: {
+					AttributeModifiers: [{
+						Amount: 10.54d
+						AttributeName: "minecraft:generic.attack_damage"
+						Name: "eg_evolution_damage"
+						Operation: 0
+						Slot: "mainhand"
+						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
+					}, {
+						Amount: -2.70d
+						AttributeName: "minecraft:generic.attack_speed"
+						Name: "eg_evolution_speed"
+						Operation: 0
+						Slot: "mainhand"
+						UUID: [I;-98353636,1098926181,-1340359474,-1752847197]
+					}]
+				}
+			}
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			id: "EE00000000000326"
+			item: "simplyswords:iron_halberd"
+			title: "交出鐵戟"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 4
+			id: "EE00000000000327"
+			item: "twilightforest:naga_scale"
+			title: "交出 4 片 Naga 鱗片"
+			type: "item"
+		}]
+		title: "遺兵覺醒：戟"
+		x: 7.5d
+		y: 0.6d
+	}, {
+		dependencies: ["3C00000000000001"]
+		description: ["奧術院開新課了，學費是 Naga 的鱗片，牠的皮聽說特別會導魔力。交出 4 片 Naga 鱗片（Naga Scale），領三張捲軸：火牆術擋路、召喚惱鬼幫你打、治愈之環救隊友。抄進法術書就是你的了。"]
+		icon: "irons_spellbooks:scroll"
+		id: "3A00000000000023"
+		rewards: [{
+			auto: "disabled"
+			command: "createScroll irons_spellbooks:wall_of_fire 1"
+			id: "EE0000000000032A"
+			type: "command"
+		}, {
+			auto: "disabled"
+			command: "createScroll irons_spellbooks:summon_vex 1"
+			id: "EE0000000000032B"
+			type: "command"
+		}, {
+			auto: "disabled"
+			command: "createScroll irons_spellbooks:healing_circle 1"
+			id: "EE0000000000032C"
+			type: "command"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 4
+			id: "EE00000000000329"
+			item: "twilightforest:naga_scale"
+			title: "交出 4 片 Naga 鱗片"
+			type: "item"
+		}]
+		title: "法器調律：第一課"
+		x: 7.5d
+		y: 1.8d
 	}]
 	title: "第 3 章：第一討伐令"
 }

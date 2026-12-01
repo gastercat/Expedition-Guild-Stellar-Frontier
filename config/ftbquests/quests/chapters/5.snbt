@@ -172,6 +172,28 @@
 		title: "終章：遠征公會"
 		x: 6.5d
 		y: 0.0d
+	}, {
+		dependencies: ["5A00000000000001"]
+		description: ["火龍在天上飛，瞄準很難。奧術院的答案是：不要瞄準。交出 2 瓶卓越墨水，領一張雷暴捲軸。施放後以你為中心召來雷暴，每 2 秒自動劈向附近的敵人，龍也一樣。"]
+		icon: "irons_spellbooks:scroll"
+		id: "5A00000000000020"
+		rewards: [{
+			auto: "disabled"
+			command: "createScroll irons_spellbooks:thunderstorm 1"
+			id: "EE00000000000521"
+			type: "command"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 2
+			id: "EE00000000000520"
+			item: "irons_spellbooks:uncommon_ink"
+			title: "交出 2 瓶卓越墨水"
+			type: "item"
+		}]
+		title: "奧術院：雷暴"
+		x: 1.5d
+		y: 2.4d
 	}]
 	title: "第 5 章：災變與龍"
 }

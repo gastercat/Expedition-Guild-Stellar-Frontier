@@ -18,6 +18,7 @@
 // is around it flies back and circles the Nexus (it does not damage the Nexus'
 // health: only invaders can). Its health is raised to DRAGON_HEALTH, which
 // needs AttributeFix (vanilla caps max health at 1024).
+// Confirmed in game on 2026-12-02: the dragon spawns with 10000 health.
 //
 // Do NOT use entity.getPersistentData() for this: KubeJS remaps that name to
 // its own persistent data (core/WithPersistentData kjs$getPersistentData is
@@ -33,7 +34,7 @@ const DRAGON_WAVE = 8
 const DRAGON_AGE_TICKS = 80 * 24000 // 80 days, stage 4
 const DRAGON_HEIGHT = 20 // blocks above the highest block at the invader's column
 const DRAGON_FLAG = 'egDragonSummoned'
-const DRAGON_HEALTH = 3000
+const DRAGON_HEALTH = 10000
 const DRAGON_TAG = 'eg_finale_dragon'   // summoned by this script
 const HEALTH_TAG = 'eg_finale_health'   // health already raised
 const HEALTH_UUID = '6f4a1c2e-8b7d-4e5a-9c3f-2d1b0a9e8f77'
