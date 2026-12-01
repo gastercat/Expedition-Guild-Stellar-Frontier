@@ -110,7 +110,7 @@ hash = "56872bfaf5715bc50bbc4b0a8637549a11fe5fa4690005cf54e194421ea33e71"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
-hash = "92a6fa1b33faee44557e58bdc7e9ca3f21ffae68eadfdb0b3f09db7dd539c7c0"
+hash = "883b1afa0826d7460fb48b2a39b39a117682e8a4feae917261ee3a4ad6df39f0"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"

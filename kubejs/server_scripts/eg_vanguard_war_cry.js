@@ -33,7 +33,29 @@ const RESISTANCE_AMPLIFIER = 0  // 0 = Resistance I (-20% damage)
 // Hostile mobs whose mob category may not be MONSTER, so isMonster() could
 // miss them. Bosses take the taunt on purpose: Vanguard holds the boss.
 const TAUNT_EXTRA_TYPES = ['iceandfire:fire_dragon']
+// Testing aid: log every war cry and, DEBUG_CHECK_TICKS later, whether each
+// taunted mob still targets the Vanguard ("held") or its AI replaced the
+// target ("lost"). Set to false once the taunt is confirmed in game.
+const WAR_CRY_DEBUG = true
+const DEBUG_CHECK_TICKS = 40
 let warCryLogged = false
+
+function describeTarget(target) {
+  if (!target) return 'none'
+  if (target.isPlayer()) return String(target.getProfile().getName())
+  return String(target.getType())
+}
+
+function debugCheckTarget(mob, playerUuid) {
+  if (!mob.isAlive()) {
+    console.info(`[Expedition Guild] War cry check: ${mob.getType()} -> dead`)
+    return
+  }
+  const target = mob.getTarget()
+  // Compare UUID strings: Rhino wraps Java objects, so === is unreliable.
+  const held = target && String(target.getStringUuid()) === playerUuid
+  console.info(`[Expedition Guild] War cry check: ${mob.getType()} -> target=${describeTarget(target)} (${held ? 'held' : 'lost'})`)
+}
 
 // Decides whether one entity in range gets taunted.
 // mob: any entity inside the box (players included); player: the Vanguard.
@@ -62,15 +84,25 @@ function warCry(player, item) {
   const server = player.getServer()
   const box = player.getBoundingBox().inflate(TAUNT_RADIUS)
   const durationTicks = TAUNT_SECONDS * 20
-  let count = 0
+  const uuid = String(player.getStringUuid())
+  const taunted = []
+  const skipped = []
   player.level.getEntitiesWithin(box).forEach(mob => {
-    if (!shouldTaunt(mob, player)) return
+    if (!shouldTaunt(mob, player)) {
+      if (WAR_CRY_DEBUG && !mob.isPlayer() && mob.isLiving()) skipped.push(String(mob.getType()))
+      return
+    }
     mob.setTarget(player)
     holdTarget(mob, player, durationTicks)
-    count++
+    taunted.push(mob)
   })
+  const count = taunted.length
 
-  const uuid = String(player.getStringUuid())
+  if (WAR_CRY_DEBUG) {
+    console.info(`[Expedition Guild] War cry: taunted [${taunted.map(m => String(m.getType())).join(', ')}], skipped [${skipped.join(', ')}]`)
+    server.scheduleInTicks(DEBUG_CHECK_TICKS, () => taunted.forEach(mob => debugCheckTarget(mob, uuid)))
+  }
+
   server.runCommand(`effect give ${uuid} minecraft:resistance ${TAUNT_SECONDS} ${RESISTANCE_AMPLIFIER}`)
   server.runCommand(`title ${uuid} actionbar {"text":"戰吼！吸引了 ${count} 個敵人","color":"gold"}`)
   server.scheduleInTicks(1, () => player.getCooldowns().addCooldown(item, COOLDOWN_TICKS))
