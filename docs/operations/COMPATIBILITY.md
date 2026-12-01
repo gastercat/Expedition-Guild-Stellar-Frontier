@@ -56,8 +56,7 @@
 - JEI
 - Jade
 - AppleSkin
-- Xaero's Minimap
-- Xaero's World Map
+- Xaero's Minimap（`xaerominimap-forge-1.20.1-26.6.0.jar`）與 Xaero's World Map（`xaeroworldmap-forge-1.20.1-1.47.0.jar`）為 `CURRENTLY_INSTALLED`，All Rights Reserved（packwiz 只記錄下載連結）。2026-12-02 從 CurseForge 的 Minimap `25.3.13`／World Map `1.40.16` 一起升級並改為 Modrinth 來源：World Map `1.47.0` 只要有裝 Minimap，就要求 Minimap `>=26.4.0`，Minimap `26.6.0` 也要求 World Map `>=1.44.0`，所以兩個必須同時升級。必要前置 XaeroLib `1.7.3` 已用 jar-in-jar 包在兩個 jar 裡，不另外安裝。作者 changelog 在這段期間沒有改設定鍵或地圖存檔格式；Minimap `26.2.0` 起內建 Waystones 支援，會自動把傳送石加成路標。有改動渲染，屬於 client 端高風險。沒有覆寫設定。
 - Waystones
 - Balm
 - Simple Voice Chat

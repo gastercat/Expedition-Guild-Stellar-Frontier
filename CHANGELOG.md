@@ -4,6 +4,7 @@ This changelog is a short project overview. Full release notes are organized in 
 
 ## Unreleased
 
+- 更新 Xaero's Minimap（26.6.0）與 World Map（1.47.0）：Waystones 的傳送石會自動出現在地圖路標上，也修正了幾個地圖渲染與切換維度時的閃退。
 - 新增 Better Combat：近戰武器改成有動作的連擊，揮砍可以同時打中多個敵人，Vanguard 守城時更像前排。Simply Swords 的武器都有專屬動作。
 - 新增 Legendary Tooltips（含前置 Iceberg、Prism）：稀有、史詩等級的物品 tooltip 會有特別的邊框，Boss 掉落和之後的進化武器一眼就看得出來。只裝在 client。
 - Ch5 改寫為 v1.0.0 結局「第 5 章：災變與龍」（移除【預告】）：守住 Nexus 後解鎖，屠龍備戰、防火與糧食準備，Nexus 入侵第 8 波時由 KubeJS（`kubejs/server_scripts/eg_dragon_finale.js`）召喚一條第 4 階段、3000 生命值的火龍（新增 AttributeFix 解除原版上限），龍會以 Nexus 上空為巢穴、附近有玩家時優先攻擊玩家，帶回龍心後完成終章。
