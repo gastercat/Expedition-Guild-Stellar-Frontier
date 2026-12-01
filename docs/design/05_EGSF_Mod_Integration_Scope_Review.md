@@ -189,8 +189,24 @@ Do not convert deferred items into implementation tasks without a new review.
 | Epic Fight 與它的附加 mod（例如 Epic Fight Skill - Iron's Spells） | 拒絕 | 跟 Better Combat 都會接管近戰動畫與戰鬥系統，只能二選一；已選 Better Combat |
 | Aggro mod（Aggro Doll 等） | 拒絕 | 改用 KubeJS 戰吼（`kubejs/server_scripts/eg_vanguard_war_cry.js`），跟職業 stage 綁在一起 |
 | Create Big Cannons | 延後 | 等 `v1.0.0-rc1` 測完再加，先強化三職業 |
-| Apotheosis | 評估中 | 詞綴不會套用到 TaCZ 的槍，加入會讓 Gunner 吃虧；另外要確認 Apothic Attributes 能不能跟 AttributeFix 並存 |
+| Apotheosis | 評估中，建議 1.0 之後 | 本體的詞綴不會套用到 TaCZ 的槍。Apotheosis Modern Ragnarok: Zero 可以補上，而且 `8.0.0`（2026-11-07）已支援 TaCZ `1.2.0`、搭配 Apotheosis `7.4.8`，但它可能只在 CurseForge，要確認第三方下載。Apotheosis 會改整包的掉落、附魔與生怪籠，影響很大。還要確認 Apothic Attributes 能不能跟 AttributeFix 並存。設計對話的決定是「Apotheosis 附屬只加 1 個」，這一個就是 Modern Ragnarok |
 | Cataclysm、Celestisynth、Re:Avaritia | 方向已定 | Vanguard 中期、後期、大後期的武器來源，見 `03` 的 Vanguard 成長路線 |
+| Yes Steve Model | 拒絕 | 官方說明不支援 macOS，會變成玩家進伺服器的門檻。玩家外觀改用 Customizable Player Models（可選）或職業裝備、飾品處理 |
+| Mahou Tsukai、Malum、Eidolon、Hexerei | 暫不加入 | 魔法 mod 太多會讓 Arcanist 變成全能職業，也會讓任務與玩家理解負擔爆炸。Mahou Tsukai 最多放後終局 |
+| Mystical Agradditions | 暫不加入 | 會讓 Mystical Agriculture 種出關卡材料 |
+| Valkyrien Skies、Eureka | 第一版不加 | 飛艇可能搬走整座基地，也太早提供飛行 |
+| MineColonies | 延後 | 第一版先不做公會城市化；Modrinth 上也沒有 1.20.1 Forge 版 |
+| Farmer's Delight 附加 mod | 只選 3 個 | 避免大量 Delight 附加 mod；候選見 §12.4 |
+
+#### 已取代的決定
+
+下面是設計對話裡做過、但後來被實作推翻的決定。保留在這裡，避免有人讀到舊對話後又照做。
+
+| 舊決定 | 現況 | 原因 |
+| --- | --- | --- |
+| Create 鎖在 `1.20.1-0.5.1.j` 並 pin，不使用 Create 6 | 已整包遷移到 Create 6.x | 2026-07-08 跟 Ad Astra `1.15.20` 一起升級；不要降回去，見 §6 與 `COMPATIBILITY.md` |
+| 守城用 Defend Your Base、The Hordes、Wave Defense、Base Raid + Illager Invasion | 改用 Invasion-Mod (Fork) | Ch4 守城以 Nexus 波次為核心，已實作 |
+| TaCZ 在 v0.8.2、Iron's Spells 在 v0.8.1 做技術測試 | 兩者都已在 `v0.9.0` 成為 Gunner、Arcanist 的基礎 | 時程已完成 |
 
 工具類（不是 mod，記錄評估結果）：`dcd887/mc-modpack-mcp`、`dcd887/minecraft-mcp-server`、`justinscott12/modrinth-mcp`、`chouzz/minecraft-mod-dev`、`OGMatrix/mcmodding-mcp`、`Riloox/minecraft-mod-builder`、`cuspymd/mcp-server-mod` 都不採用。它們大多針對 Fabric/NeoForge 的 mod 開發或較新的 Minecraft 版本；產生 SNBT/KubeJS 的工具沒有語法來源，違反 `AGENTS.md` 規則 3；repo 已有 `/quest`、`/kubejs`、`/smoke` 處理同樣的事。
 
@@ -222,6 +238,71 @@ Do not convert deferred items into implementation tasks without a new review.
 | SlashBlade: Resharped | `1.9.6x`（CurseForge） | 拔刀劍 | 待討論 | 有自己的一套近戰系統，可能跟 Better Combat 或 Vanguard 四階路線衝突 |
 | Refined Storage | `1.12.4`（Modrinth，2023-11） | 數位倉儲 | 1.0 後 | 已有 Sophisticated Storage；§6 為了避免數位倉儲重疊而拒絕 AE2 |
 
+### 12.4 設計對話裡的其他候選
+
+Project Maintainer 在 ChatGPT 的設計對話中討論過下面這些 mod，2026-12-02 整理進來。「定位」是當時討論出的角色，不代表已核准。版本欄寫「CurseForge？」的，是 Modrinth 上找不到 1.20.1 Forge 版，安裝前要確認來源與第三方下載。
+
+**裝備成長與職業**
+
+| Mod | 1.20.1 Forge 版本 | 定位 | 注意事項 |
+| --- | --- | --- | --- |
+| Lukas' Weapon Leveling | `3.2.0`（Modrinth） | 武器與盔甲的使用熟練度 | 中期成長系統 |
+| TACZ Weapon Leveling Updated | CurseForge？ | 讓 TaCZ 的槍也吃 Weapon Leveling | 依賴上一列 |
+| Apotheosis Modern Ragnarok: Zero | `8.0.0`（CurseForge？） | 讓 TaCZ 的槍吃 Apotheosis 詞條與寶石 | 見 §12.1 的 Apotheosis |
+| Epic Knights | `10.15`（Modrinth） | Vanguard 的盔甲、盾牌與武器 | 可選；跟 Simply Swords 部分重疊 |
+| Silent Gear | `3.6.7`（Modrinth） | 公會制式裝備、工程製裝、副武器，零件綁 Create 加工 | 不能取代 Simply Swords 或 Celestisynth 成為最強近戰 |
+| Allthemodium | `3.0.1`（Modrinth） | 只當材料：Celestisynth 終局基底、太空電梯框架、神格化兵裝材料 | 不開它的工具與武器線；礦不能隨便挖 |
+| L2 Artifacts | `2.4.28`（Modrinth） | 職業 Build 與 Boss 掉落遺物，Ch3 起分章節開放 | 已有 Artifacts；Curios 槽位要分階段開（前期 2–3，終局最多約 8） |
+| Enigmatic Legacy | `2.30.1`（Modrinth，2024-08） | 禁忌遺物、終局神秘線 | `09` Seven Curses 提案的前提；不能前期亂掉落 |
+| Relics | `0.8.0.13`（Modrinth） | 遺物 | 跟 Artifacts、L2 Artifacts 重疊，三選一或二選一 |
+| Item Borders | `1.2.2`（Modrinth，2024-11） | 物品欄格子依稀有度顯示外框，搭配已安裝的 Legendary Tooltips | client-only；只給主武器、Boss 掉落、進化武器、神器 |
+| Customizable Player Models | `0.6.27a`（Modrinth） | Yes Steve Model 的替代 | 可選，不放主包 |
+| Cosmetic Armor Reworked | CurseForge？ | 職業外觀 | |
+| Origins | `1.10.0.9`（Modrinth，2024-05） | 職業被動能力外殼 | 不能當職業系統的真相來源；職業以 GameStages 為準 |
+| Palladium | `4.5.10`（Modrinth） | 主動技能、終局技能、連攜技 | 已有 KubeJS 戰吼的做法，先比較兩者 |
+| Pufferfish's Skills | CurseForge？ | 技能樹 | 可選 |
+| ItemStages | `8.0.3`（Modrinth） | 高階裝備依職業鎖定 | 跟 GameStages 同作者 |
+| In Control | `9.5.1`（Modrinth） | 依進度調整怪物生成，可用於 Guild Threat | |
+
+**魔法**
+
+| Mod | 1.20.1 Forge 版本 | 定位 | 注意事項 |
+| --- | --- | --- | --- |
+| Alshanex's Familiars | CurseForge？ | Arcanist 使魔，補前期弱感 | 對話建議的第一個魔法擴充 |
+| T.O Magic 'n Extras、Geomancy+ | CurseForge？ | Iron's Spells 擴充，二選一 | |
+| Ars Nouveau | `4.12.7`（Modrinth） | 魔法工程、自訂法術、儀式 | 1.0 之後；太早加會讓 Arcanist 變全能 |
+| Ars Elemental | CurseForge？ | Ars 的元素分化 | 依賴 Ars Nouveau |
+| Ars 'n Spells | `3.3.5`（Modrinth） | Ars Nouveau 與 Iron's Spells 的橋接 | 依賴兩者 |
+| Occultism | `1.158.0`（Modrinth） | 黑魔法、召喚、儀式支線 | 1.0 之後 |
+| Forbidden & Arcanus | `2.2.6`（Modrinth，2024-03） | 禁忌材料、高階兵裝核心 | 1.0 之後；Create 只做半加工，保留它自己的儀式與鍛造 |
+
+**據點、倉儲與防禦**
+
+| Mod | 1.20.1 Forge 版本 | 定位 | 注意事項 |
+| --- | --- | --- | --- |
+| Tom's Simple Storage | `1.7.1`（Modrinth） | 前中期的簡易倉儲終端 | 後期再接 Refined Storage；不要同時加 AE2 |
+| Storage Drawers | `12.15.1`（Modrinth） | 實體倉儲 | 跟已安裝的 Sophisticated Storage 重疊 |
+| Create: Enhanced Schematicannon | `1.0.3`（Modrinth） | 星界前哨站藍圖部署 | 只部署副據點，不搬主基地、公會核心與大工廠 |
+| Prefab、Capsule | `1.10.0.2`、`8.0.251`（Modrinth） | 小型據點與補給部署 | 同上 |
+| Structurize | CurseForge？ | 開發者與管理員的藍圖工具 | 不給玩家用 |
+| Silence's Turrets、Warlery's HQ、Advanced Tower Defense | Silence's Turrets：CurseForge？；另外兩個未查 | 守城砲台 | 砲台強在守城，不能秒殺單體 Boss；要吃彈藥與維修 |
+| Create Crafts & Additions | `1.3.3`（Modrinth） | Create 電力 | |
+| Create Slice & Dice | `3.6.0`（Modrinth） | Create 自動料理 | 可接 Farmer's Delight 補給 |
+
+**後勤、探索與生活**
+
+| Mod | 1.20.1 Forge 版本 | 定位 | 注意事項 |
+| --- | --- | --- | --- |
+| Delightful Creators | `1.1.9`（Modrinth） | Create 料理整合 | Delight 附加 mod 候選（只選 3 個） |
+| Soldier's Delight | `1.2`（Modrinth） | 守城軍糧 | 同上 |
+| Rationcraft | `1.3.7`（Modrinth） | 遠征口糧 | 同上 |
+| Ars Delight（Ars Nouveau's Flavors & Delight） | `1.2.2`（Modrinth） | 魔法料理 | 同上；依賴 Ars Nouveau |
+| Aquamirae | `7.1.14`（Modrinth） | 冰海支線，可接冰龍鋼與魔法 | 尚未定案 |
+| Blue Skies | `1.3.31`（Modrinth，2024-01） | 維度支線 | 第一版暫緩 |
+| Ad Astra 結構附加 mod（例如 Ad Astra: More Structures） | `1.0.2`（Modrinth） | 星球探索內容 | 設計對話決定加入；要確認對應的 Ad Astra 版本 |
+| Terralith、Towns and Towers、When Dungeons Arise | 有 1.20.1 Forge 版（Modrinth） | 世界生成與結構 | 世界生成 mod 一定要開新世界測試 |
+| Supplementaries、Chipped | 有 1.20.1 Forge 版（Modrinth） | 建築與生活 | |
+
 ### 12.3 範圍提醒
 
 這份清單加上已安裝的 63 個 mod，數量已經接近 kitchen-sink pack，而 EG:SF 的主角是戰役結構（`AGENTS.md`）。建議依下面的原則挑選：
@@ -229,4 +310,6 @@ Do not convert deferred items into implementation tasks without a new review.
 - **Boss 與怪物：** Mowzie's Mobs、Meet Your Fight、Bosses of Mass Destruction、Cataclysm、Born in Chaos、Mutant Monsters、The Graveyard、Goety 的數量比 Ch6–11 的章節還多。每一章先決定需要哪一隻 Boss，再挑 mod，不要整個 mod 一起加。
 - **交通：** Paragliders、Small Ships、Immersive Aircraft、Tempad、Steam 'n' Rails 要排成分級（例如滑翔 → 船 → 火車 → 飛機 → 傳送），每一級綁一個章節門檻。
 - **近戰：** SlashBlade 要先決定它跟 Vanguard 四階路線的關係，再決定要不要加。
+- **遺物與倉儲：** Artifacts（已安裝）、L2 Artifacts、Relics、Enigmatic Legacy 都是飾品或遺物；Sophisticated Storage（已安裝）、Tom's Simple Storage、Storage Drawers、Refined Storage 都是倉儲。同類只挑真的有不同定位的。
+- **魔法：** 設計對話建議的順序是 Familiars → T.O Magic 或 Geomancy+ 二選一 → 1.0 之後再考慮 Ars Nouveau、Occultism、Forbidden & Arcanus。
 - 一次一批，依 §10 分開高風險的組合。
