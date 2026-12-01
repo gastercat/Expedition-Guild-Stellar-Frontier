@@ -2,17 +2,21 @@
 //
 // A Vanguard (eg.class.vanguard) who blows a goat horn pulls the aggro of
 // nearby hostile mobs for TAUNT_SECONDS and gains Resistance for the same time.
-// The goat horn is the Vanguard's war horn from the Ch1 registration quest;
-// any goat horn works, but only a Vanguard taunts with it.
+// Taunted mobs glow for the same time so the whole team can see them. The goat
+// horn is the Vanguard's war horn from the Ch1 registration quest; any goat horn
+// works, but only a Vanguard taunts with it.
 //
 // Vanilla has no threat table: a mob keeps a single target, and
-// HurtByTargetGoal switches it to whoever hit the mob last. So the taunt sets
-// the target again every REFRESH_TICKS until it runs out, instead of once.
+// HurtByTargetGoal switches it to whoever hit the mob last. Re-applying the
+// target every 20 ticks was not enough: in game (2026-12-02) zombies hit by an
+// iron golem turned to it and swung back and forth. So every taunted mob is
+// kept in activeTaunts and its target is set back to the Vanguard every tick.
 //
 // Sources (kubejs-forge-2001.6.5-build.26, read with javap):
 // - ItemEvents.rightClicked -> item/ItemClickedEventJS (getEntity, getHand,
 //   getItem). Forge's RightClickItem fires after the vanilla cooldown check in
 //   ServerPlayerGameMode.useItem, so a horn on cooldown never reaches here.
+// - ServerEvents.tick -> bindings/event/ServerEvents "tick" (once per server tick).
 // - level.getEntitiesWithin(AABB) -> core/LevelKJS kjs$getEntitiesWithin,
 //   returns EntityArrayList (a java.util.ArrayList).
 // - getBoundingBox().inflate, Mob.setTarget/getTarget, getCooldowns().addCooldown
@@ -21,43 +25,28 @@
 //   140 ticks for goat horns) after this event, so ours is set one tick later
 //   to override it.
 // - getStringUuid: KubeJS rename of getStringUUID (VERIFIED_FORMATS.md).
-// Confirmed in game on 2026-12-02 with WAR_CRY_DEBUG: the iron golem was
-// skipped, and a summoned iceandfire:fire_dragon was taunted and still
-// targeted the Vanguard 2 seconds later ("held").
+// Confirmed in game on 2026-12-02: iron golems and horses are skipped; zombies,
+// spiders, creepers, skeletons and iceandfire:fire_dragon are taunted. A taunted
+// dragon targets the Vanguard but keeps flying and breathes fire from the air.
 
 const WAR_CRY_ITEM = 'minecraft:goat_horn'
 const WAR_CRY_STAGE = 'eg.class.vanguard'
 const TAUNT_RADIUS = 8          // blocks, horizontal and vertical
 const TAUNT_SECONDS = 6
-const REFRESH_TICKS = 20        // re-apply the target this often
 const COOLDOWN_TICKS = 20 * 20  // 20 seconds
 const RESISTANCE_AMPLIFIER = 0  // 0 = Resistance I (-20% damage)
 // Hostile mobs whose mob category may not be MONSTER, so isMonster() could
 // miss them. Bosses take the taunt on purpose: Vanguard holds the boss.
 const TAUNT_EXTRA_TYPES = ['iceandfire:fire_dragon']
-// Testing aid: log every war cry and, DEBUG_CHECK_TICKS later, whether each
-// taunted mob still targets the Vanguard ("held") or its AI replaced the
-// target ("lost"). Set to false once the taunt is confirmed in game.
+// Testing aid: log each war cry and, when each taunt ends, how many ticks
+// another entity held the mob's target before it was set back. The check runs
+// before the re-target in the same tick, so it sees what the mob's AI did.
 const WAR_CRY_DEBUG = false
-const DEBUG_CHECK_TICKS = 40
 let warCryLogged = false
 
-function describeTarget(target) {
-  if (!target) return 'none'
-  if (target.isPlayer()) return String(target.getProfile().getName())
-  return String(target.getType())
-}
-
-function debugCheckTarget(mob, playerUuid) {
-  if (!mob.isAlive()) {
-    console.info(`[Expedition Guild] War cry check: ${mob.getType()} -> dead`)
-    return
-  }
-  const target = mob.getTarget()
-  // Compare UUID strings: Rhino wraps Java objects, so === is unreliable.
-  const held = target && String(target.getStringUuid()) === playerUuid
-  console.info(`[Expedition Guild] War cry check: ${mob.getType()} -> target=${describeTarget(target)} (${held ? 'held' : 'lost'})`)
-}
+// { mob, player, playerUuid, ticksLeft, stolen, total } per taunted mob.
+// Lives in memory only: /reload or a restart drops running taunts.
+let activeTaunts = []
 
 // Decides whether one entity in range gets taunted.
 // mob: any entity inside the box (players included); player: the Vanguard.
@@ -72,12 +61,46 @@ function shouldTaunt(mob, player) {
   return TAUNT_EXTRA_TYPES.includes(String(mob.getType()))
 }
 
-function holdTarget(mob, player, remaining) {
-  if (remaining <= 0) return
-  if (!mob.isAlive() || !player.isAlive()) return
-  // Always set it: Rhino wraps Java objects, so comparing with !== is unreliable.
+// Compare UUID strings: Rhino wraps Java objects, so === is unreliable.
+function targetsPlayer(mob, playerUuid) {
+  const target = mob.getTarget()
+  return !!target && String(target.getStringUuid()) === playerUuid
+}
+
+function startTaunt(mob, player, playerUuid) {
+  const mobUuid = String(mob.getStringUuid())
+  // A second war cry on the same mob restarts its timer instead of stacking.
+  activeTaunts = activeTaunts.filter(t => String(t.mob.getStringUuid()) !== mobUuid)
+  activeTaunts.push({ mob: mob, player: player, playerUuid: playerUuid, ticksLeft: TAUNT_SECONDS * 20, stolen: 0, total: 0 })
   mob.setTarget(player)
-  mob.getServer().scheduleInTicks(REFRESH_TICKS, () => holdTarget(mob, player, remaining - REFRESH_TICKS))
+  mob.getServer().runCommand(`effect give ${mobUuid} minecraft:glowing ${TAUNT_SECONDS} 0 true`)
+}
+
+function endTaunt(taunt) {
+  if (!WAR_CRY_DEBUG) return
+  console.info(`[Expedition Guild] War cry result: ${taunt.mob.getType()} target taken by others for ${taunt.stolen} of ${taunt.total} ticks`)
+}
+
+// Returns true while the taunt should keep running.
+function holdTaunt(taunt) {
+  if (taunt.ticksLeft <= 0 || !taunt.mob.isAlive() || !taunt.player.isAlive()) return false
+  taunt.ticksLeft--
+  taunt.total++
+  if (!targetsPlayer(taunt.mob, taunt.playerUuid)) {
+    taunt.stolen++
+    taunt.mob.setTarget(taunt.player)
+  }
+  return true
+}
+
+function tickTaunts() {
+  if (activeTaunts.length === 0) return
+  const running = []
+  activeTaunts.forEach(t => {
+    if (holdTaunt(t)) running.push(t)
+    else endTaunt(t)
+  })
+  activeTaunts = running
 }
 
 function warCry(player, item) {
@@ -85,7 +108,6 @@ function warCry(player, item) {
 
   const server = player.getServer()
   const box = player.getBoundingBox().inflate(TAUNT_RADIUS)
-  const durationTicks = TAUNT_SECONDS * 20
   const uuid = String(player.getStringUuid())
   const taunted = []
   const skipped = []
@@ -94,15 +116,13 @@ function warCry(player, item) {
       if (WAR_CRY_DEBUG && !mob.isPlayer() && mob.isLiving()) skipped.push(String(mob.getType()))
       return
     }
-    mob.setTarget(player)
-    holdTarget(mob, player, durationTicks)
-    taunted.push(mob)
+    startTaunt(mob, player, uuid)
+    taunted.push(String(mob.getType()))
   })
   const count = taunted.length
 
   if (WAR_CRY_DEBUG) {
-    console.info(`[Expedition Guild] War cry: taunted [${taunted.map(m => String(m.getType())).join(', ')}], skipped [${skipped.join(', ')}]`)
-    server.scheduleInTicks(DEBUG_CHECK_TICKS, () => taunted.forEach(mob => debugCheckTarget(mob, uuid)))
+    console.info(`[Expedition Guild] War cry: taunted [${taunted.join(', ')}], skipped [${skipped.join(', ')}]`)
   }
 
   server.runCommand(`effect give ${uuid} minecraft:resistance ${TAUNT_SECONDS} ${RESISTANCE_AMPLIFIER}`)
@@ -130,4 +150,15 @@ function onWarHorn(event) {
   }
 }
 
+function onServerTick() {
+  try {
+    tickTaunts()
+  } catch (e) {
+    // One bad entry must not keep failing every tick.
+    activeTaunts = []
+    console.error(`[Expedition Guild] War cry hold failed, taunts cleared: ${e}`)
+  }
+}
+
 ItemEvents.rightClicked(WAR_CRY_ITEM, event => onWarHorn(event))
+ServerEvents.tick(event => onServerTick())
