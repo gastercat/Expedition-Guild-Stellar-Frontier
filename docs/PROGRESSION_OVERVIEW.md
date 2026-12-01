@@ -1,74 +1,78 @@
 # Progression Overview / 進度總覽
 
-這份文件整理 Expedition Guild: Stellar Frontier 目前 FTB Quests（任務書 / 公會任務）的 Chapter 0-11 主線結構。
+這份文件整理 Expedition Guild: Stellar Frontier 目前 FTB Quests 主線的實際內容：每一章玩家要做什麼、怎麼完成、拿到什麼、解鎖什麼。
 
-內容根據目前可讀取的 `config/ftbquests/quests/chapters/` 章節檔與可見的 GameStages（進度標記 / 解鎖階段）command reward 整理。這份文件只做說明，不修改任務資料。
+- 內容依 `config/ftbquests/quests/chapters/*.snbt` 與 `kubejs/server_scripts/` 整理，最後核對：2026-12-01。
+- 任務檔與 KubeJS 才是實作真相；這份文件和它們不一致時，以任務檔為準，並更新這份文件。
+- 設計方向見 [`docs/design/INDEX.md`](design/INDEX.md)。設計文件寫的不等於已實作。
 
-## Reading Status Labels / 狀態標籤怎麼看
+## 狀態
 
-| Label | 中文 | 意思 |
-|---|---|---|
-| Implemented | 已實作 | Repo 目前有任務、metadata 或明確內容支撐這段流程。 |
-| MVP Gate | 最小可行門檻 | 已有最低限度完成門檻，常見是 FTB Quests item task、kill task 與 GameStages reward。 |
-| Framework | 框架 | 章節、stage 名稱或方向已存在，但完整玩法尚未自動化。 |
-| Placeholder | 佔位內容 | 任務文字明確保留未來內容位置，不代表完整系統已完成。 |
-| Planned | 計畫中 | 目前文件或任務文字有提到，但仍是未來方向。 |
-| Not implemented | 未實作 | 目前 metadata 或文件顯示該系統不存在或尚未啟用。 |
+| 狀態 | 意思 |
+| --- | --- |
+| 可遊玩 | 任務、獎勵與需要的 mod／KubeJS 都已就位，可以從頭玩到完成。不代表已通過 runtime 測試，測試狀態見 [`PROGRESS.md`](../PROGRESS.md)。 |
+| 預告 | 章節標題標示【預告】，只有任務層骨架（說明、少量提交任務、stage 獎勵），沒有對應的玩法。 |
 
-## Chapter Table / 章節表
+`v1.0.0` 的範圍是 Ch0–5，Ch6–11 留到 1.0 之後。
 
-| Chapter | Current role / 目前定位 | Player experience / 玩家體驗 | Gate / stage notes | Status |
-|---|---|---|---|---|
-| Chapter 0: `第 0 章：遠征啟程` | 新手導引與 handbook（操作手冊）。 | 打開 FTB Quests，學會使用 JEI、Jade、地圖、Waystones（傳送石）、FTB Teams/Chunks、Simple Voice Chat，並準備起始補給。 | 目前可見任務獎勵會授予 `eg.guild.joined` 與 `eg.chapter.0.handbook`。 | Implemented / 已實作導引框架。 |
-| Chapter 1: `第 1 章：三職業訓練場` | 公會基地建立與職業方向試訓。 | 選基地、建立公共箱、登記隊伍與區塊、設返航點，嘗試 Vanguard/Gunner/Arcanist 方向任務，補齊基礎物資。 | 可見 reward 會 add/remove `eg.class.vanguard`、`eg.class.gunner`、`eg.class.arcanist`，並授予 `eg.chapter.1.class_training`。 | Implemented / 已有職業 stage 基礎；不是完整技能樹。 |
-| Chapter 2: `第 2 章：第一個 Boss 前準備` | Create 後勤與討伐前準備。 | 建立安山合金、傳動軸、齒輪、水車、壓力機、鐵板等基礎 Create 後勤，同時準備食物、箭矢、盾牌與偵查紀錄。 | 目前可見會授予 `eg.chapter.2.boss_prep` 與 `eg.gate.first_hunt_ready`。 | Framework / 準備框架；真正 Boss Gate 強制仍在逐步硬化。 |
-| Chapter 3: `第 3 章：第一討伐令` | 第一討伐 MVP。 | 做 Vanguard/Gunner/Arcanist 作戰演習，準備補給，最後完成 Blaze 擊殺任務。 | 第一討伐完成任務可見授予 `eg.chapter.3.first_hunt`。 | MVP Gate / 最小可行門檻；不是完整 Boss chain。 |
-| Chapter 4: `第 4 章：第一次守城演習` | 第一次守城 MVP。 | 準備防線材料、遠程補給、前排盾牌、照明與食物，完成 vanilla mob 防守任務。 | 目前可見授予 `eg.gate.first_defense_ready` 與 `eg.chapter.4.first_defense`。 | MVP Gate / 最小可行門檻；不是完整 wave、raid 或 invasion 系統。 |
-| Chapter 5: `第 5 章：災變前兆` | 災變前兆 MVP。 | 收集調查樣本、擊退少量 vanilla mobs、閱讀 Guild Threat（公會威脅）方向說明，提交調查報告。 | 目前可見授予 `eg.chapter.5.calamity_foreshadowing` 與 `eg.gate.calamity_reported`。 | MVP Gate + Framework / 門檻加框架；Guild Threat 與災變系統尚未完整實作。 |
-| Chapter 6: `第 6 章：中階職業裝備` | 中階裝備與職業裝備方向。 | 閱讀未來裝備方向，準備 Vanguard/Gunner/Arcanist 升階材料、武器記憶與神器規範素材。 | 目前可見授予 `eg.chapter.6.mid_gear` 與 `eg.gate.mid_gear_certified`。 | Framework / Placeholder；真裝備系統與裝備鎖尚未完成。 |
-| Chapter 7: `第 7 章：星界遠征準備` | Ad Astra（星界遠征模組）準備。 | 整理材料分艙、Create 加工計畫、食物、照明、發射場與遠征目標。 | 目前可見授予 `eg.chapter.7.astral_prep` 與 `eg.gate.astral_license_preapproved`。 | Framework / 已有 Ad Astra 主軸；完整星界 gate 自動化尚未確認完成。 |
-| Chapter 8: `第 8 章：月球 / 火星前哨站` | 星界前哨站評級方向。 | 建立降落點、短期生存、樣本箱與 B 級加工前哨規劃。 | 目前可見授予 `eg.chapter.8.outpost_rating`。 | Framework；A/S 級殖民與星界兵站仍是 Placeholder。 |
-| Chapter 9: `第 9 章：跨職業融合` | 融合職業方向。 | 閱讀 Spellblade、Arcane Ballistics、Assault Vanguard、星界灌注與三職業連攜方向。 | 目前可見授予 `eg.chapter.9.hybridization` 與 `eg.gate.fusion_certified`。 | Placeholder / Planned；融合職業尚未完整實作。 |
-| Chapter 10: `第 10 章：終局災厄` | 終局災厄方向。 | 閱讀禁忌研究、終局星界兵站、星界重炮、兆級數字顯示與終局 gate 佔位。 | 目前可見授予 `eg.chapter.10.endgame_calamity` 與 `eg.gate.endgame_preapproved`。 | Placeholder / Planned endgame；不是已完成終局系統。 |
-| Chapter 11: `第 11 章：後終局挑戰` | 後終局檔案與未來挑戰方向。 | 閱讀神格化兵裝、太空電梯、星界兵站網、後終局龍災、稱號收藏與重複挑戰方向。 | 目前可見授予 `eg.chapter.11.postgame` 與 `eg.gate.postgame_archived`。 | Placeholder / postgame framework；目前作為後終局方向檔案。 |
+## v1.0.0 主線：Ch0–5
 
-## Main Arcs / 主線段落
+| 章 | 標題 | 玩家做什麼 | 完成條件 | 主要獎勵 | 狀態 |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 第 0 章：遠征啟程 | 報到，認識 JEI、Jade、地圖、Waystones、FTB Teams／Chunks、Simple Voice Chat | 提交火把與麵包 | 第一晚補給；stage `eg.guild.joined`、`eg.chapter.0.handbook` | 可遊玩 |
+| 1 | 第 1 章：職業訓練場 | 選址蓋本部、公共箱、登記隊伍與區塊、放本部 Waystone，**三選一登記職業** | 「本部驗收：E 級」 | 職業起始裝備（見下節）；stage `eg.chapter.1.class_training` | 可遊玩 |
+| 2 | 第 2 章：討伐前準備 | 工程部做出第一條 Create 加工線（安山合金 → 傳動軸、齒輪、水車 → 壓力機 → 鐵板），鍛造、炊事、探險三部門備料 | 四個部門的任務都完成 | 鐵、銅、紅石等基礎材料；stage `eg.chapter.2.boss_prep`、`eg.gate.first_hunt_ready` | 可遊玩 |
+| 3 | 第 3 章：第一討伐令 | 三職業各自演習、準備撤退補給，公會發鑽石讓隊伍開暮色森林傳送門 | 擊殺 Twilight Forest 的 Naga | Vanguard 演習的荊棘吊墜、金蘋果；stage `eg.chapter.3.first_hunt` | 可遊玩 |
+| 4 | 第 4 章：守城演習 | 築石牆、三職業守城準備、長夜補給，用公會發的催化劑點亮 Invasion-Mod 的 Nexus | 交回 8 個 `invmod:rift_flux` | 鑽石、綠寶石；stage `eg.chapter.4.first_defense` | 可遊玩 |
+| 5 | 第 5 章：災變與龍 | 屠龍備戰（盾、箭、抗火藥水）、防火與決戰糧食，再開一次 Nexus 入侵；第 8 波時 KubeJS 召喚一條第 4 階段、3000 生命值的火龍，龍以 Nexus 為巢 | 交回 `iceandfire:fire_dragon_heart` | 附魔金蘋果、公會旗幟；stage `eg.chapter.5.calamity_foreshadowing` | 可遊玩（結局） |
 
-### Onboarding / Handbook / 新手導引
+補充：
 
-Chapter 0 教玩家使用這包真正需要的工具：FTB Quests、JEI、Jade、地圖、Waystones、FTB Teams/Chunks 與 Simple Voice Chat。這是避免玩家只照原版生存節奏玩的第一道導引。
+- Ch3 的鑽石是刻意的例外：開暮色森林傳送門就是那一章的目標。
+- Ch4 的公告任務一開始就發放 `eg.gate.first_defense_ready`；Ch5 的公告任務發放 `eg.gate.calamity_reported`。
+- Ch5 完成時發放的 stage 沿用 `eg_stages.js` 的舊名 `eg.chapter.5.calamity_foreshadowing`（災變前兆），名稱跟現在的結局內容不一致。
+- 龍的實作見 `kubejs/server_scripts/eg_dragon_finale.js`。自然生成的龍穴、龍巢與龍的破壞方塊都已關閉（`config/iceandfire/iaf-common.json`），世界上唯一的龍就是這一條。
 
-### Early Survival And Guild Setup / 初期生存與公會建立
+## 三職業
 
-Chapter 1 把初期生存轉成公會共同建設。重點不是只做工具，而是公共箱、隊伍、標記基地、返航點、食物、照明與第一個職業方向。
+Ch1 從三個職業中登記一個。登記會移除另外兩個職業的 stage，所以同時只能有一個職業（`kubejs/server_scripts/eg_classes.js`）。被動加成在登入時重新套用。
 
-### Create Logistics / Create 後勤線
+| 職業 | 登記要交 | 登記獎勵 | 被動加成 | 後續 |
+| --- | --- | --- | --- | --- |
+| Vanguard（前鋒） | 盾牌 | Simply Swords 鐵長劍、鐵巨錘、鐵戟三選一，鐵胸甲、試驗假人 | 最大生命 +6、護甲 +4、擊退抗性 +0.3 | Ch3 演習拿 Artifacts 荊棘吊墜 |
+| Gunner（銃士） | 弓與箭 | TaCZ 格洛克 17 與 60 發 9mm、十字弓與箭、試驗假人 | 移動速度 +8%；射出的箭基礎傷害 ×1.25（`eg_gunner_arrows.js`） | 槍匠工作台的配方已移除，槍只從任務取得；彈藥在彈藥組裝台自己做 |
+| Arcanist（奧術師） | 書與青金石 | Iron's Spells 初學者日誌，治療、遲緩、魔法飛彈捲軸，試驗假人 | 最大法力 +100、法力恢復 +25% | 稀有以上墨水的釀造配方已移除 |
 
-Chapter 2 開始 Create（後勤與自動化模組）支援線。目前 Create 的定位是穩定加工、可重複補給、支援戰鬥與後續星界準備，不是唯一主線。
+職業目前只有起始裝備與被動加成，**沒有職業技能**。Arcanist 的法術是 Iron's Spells 本身的內容。
 
-### Hunt, Defense, And Calamity MVP Gates / 討伐、守城與災變前兆 MVP
+## 章節解鎖
 
-Chapters 3、4、5 目前提供可測的 MVP 進度檢查：
+- Ch0–3：每章的第一個任務**沒有**依賴前一章，開新世界就能看到並開始 Ch0–3 的任何一章。章內任務照順序解鎖。
+- Ch4：第一個任務依賴 Ch3 擊敗 Naga。
+- Ch5：第一個任務依賴 Ch4 守住 Nexus。
+- Ch6–11：沒有依賴 Ch5。
 
-- Chapter 3：透過 Blaze kill task 完成第一討伐。
-- Chapter 4：透過物資提交加 zombie/skeleton kill tasks 完成第一次守城演習。
-- Chapter 5：透過樣本提交加 zombie/skeleton/spider kill tasks 完成災變前兆調查。
+Ch1–3 要不要改成依序解鎖，還沒決定。
 
-這些不是完整 Boss、wave、raid、Guild Threat 或 Dragon Disaster 系統。
+## Ch6–11：預告
 
-### Ad Astra / Space Preparation / 星界遠征準備
+這幾章只有說明文字與少量提交任務，完成後發放 stage，但沒有對應的玩法、Boss 或系統。
 
-Chapters 7、8 將戰役推向 Ad Astra。現在重點是準備：材料分艙、發射規劃、前哨標準、返航路線與 Create 支援後勤。
+| 章 | 標題 | 預告的方向 | 發放的 stage |
+| --- | --- | --- | --- |
+| 6 | 【預告】第 6 章：中階職業裝備 | 三職業升階材料、武器記憶、神器規範 | `eg.chapter.6.mid_gear`、`eg.gate.mid_gear_certified` |
+| 7 | 【預告】第 7 章：星界遠征準備 | Ad Astra 發射準備、材料分艙、Create 加工計畫 | `eg.chapter.7.astral_prep`、`eg.gate.astral_license_preapproved` |
+| 8 | 【預告】第 8 章：月球 / 火星前哨站 | 降落點、短期生存、前哨站評級 | `eg.chapter.8.outpost_rating` |
+| 9 | 【預告】第 9 章：跨職業融合 | Spellblade、Arcane Ballistics 等融合職業、星界灌注 | `eg.chapter.9.hybridization`、`eg.gate.fusion_certified` |
+| 10 | 【預告】第 10 章：終局災厄 | 禁忌研究、星界兵站、終局 gate | `eg.chapter.10.endgame_calamity`、`eg.gate.endgame_preapproved` |
+| 11 | 【預告】第 11 章：後終局挑戰 | 神格化兵裝、太空電梯、稱號收藏、重複挑戰 | `eg.chapter.11.postgame`、`eg.gate.postgame_archived` |
 
-### Future Expansion / Postgame Archive / 未來擴充與後終局檔案
+## 設計有、實作還沒有
 
-Chapters 9、10、11 目前多半是 Framework 與 Placeholder，保留融合職業、終局災厄、神格化裝備、星界兵站與後終局挑戰方向。
+以下是設計文件提過、但 Ch0–5 目前沒有的東西，避免把設計當成已實作：
 
-## Current Progression Philosophy / 目前進度設計哲學
-
-- FTB Quests 負責教玩家現在該做什麼，並標記戰役里程碑。
-- GameStages 記錄玩家或隊伍的進度狀態。
-- Create 支援後勤與準備，不是唯一主線。
-- Ad Astra 將探索擴展到星界遠征。
-- 戰鬥、Boss、職業、loot 與災變系統仍在逐步硬化。
-- Alpha 文件要誠實：MVP 與 Placeholder 章節有方向價值，但不是已完成系統。
+- **Guild Tier**（`03` §3）：公會共同的進度階級。目前只有 Ch1「本部驗收：E 級」這個名字，沒有階級系統。
+- **Class Setup 簡報**（`03` §4）：每個大階段告訴三職業各自該準備什麼。Ch3、Ch4 有三職業分開的準備任務，Ch2、Ch5 沒有。
+- **職業技能、裝備鎖、轉職與融合職業**（`03` §5–6）。
+- **龍災的分段戰鬥**（`04` §5）：設計是警告 → 準備 → 波次 → 空戰 → 破甲 → 元素盾 → 核心階段。目前是第 8 波召喚一條龍，由龍自己的 AI 戰鬥。
+- **公會總部藍圖**：`schematics/eg_guild_hq.nbt` 已經有了，但還沒接進任何任務。
