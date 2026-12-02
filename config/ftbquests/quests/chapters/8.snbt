@@ -4,7 +4,7 @@
 	filename: "8"
 	group: ""
 	id: "4B61A8F2D0E41793"
-	order_index: 8
+	order_index: 9
 	quest_links: [ ]
 	quests: [{
 		description: ["公會公告：本章用 FTB Quests 文字與任務結算建立星界前哨站評級占位。E / D / C / B 是本輪 MVP 目標；A 級殖民與 S 級星界兵站是後續占位。完整評級系統、太空電梯與星界兵站網尚未實作。"]

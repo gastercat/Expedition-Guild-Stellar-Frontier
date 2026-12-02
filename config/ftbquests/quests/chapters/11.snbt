@@ -4,7 +4,7 @@
 	filename: "11"
 	group: ""
 	id: "6B3D5A904C1E782F"
-	order_index: 11
+	order_index: 12
 	quest_links: [ ]
 	quests: [{
 		description: ["公會公告：本章是後終局挑戰、收藏、稱號與重複挑戰的任務層占位。Avaritia 神格化兵裝、三線融合終局職業、太空電梯、星界兵站網、後終局龍災、武器記憶完成神格化、公會稱號系統、收藏系統、重複挑戰系統、戰利品獨立顯示系統、Loot Integrations 與 KubeJS / GameStages 後終局鎖尚未實作。本章不假裝後終局系統已完成。"]

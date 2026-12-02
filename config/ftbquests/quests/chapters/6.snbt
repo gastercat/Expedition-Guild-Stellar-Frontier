@@ -4,7 +4,7 @@
 	filename: "6"
 	group: ""
 	id: "0AA82927A228187F"
-	order_index: 6
+	order_index: 7
 	quest_links: [ ]
 	quests: [{
 		description: ["公會公告：本章是中階職業裝備方向占位，不代表任何裝備模組已加入。Simply Swords、Silent Gear、Apotheosis、Artifacts / L2 Artifacts、SlashBlade、Terramity 中階 Boss、武器記憶、Legendary Tooltips / Item Borders、稀有度外框與職業裝備鎖尚未實作。本章不發放神器、Boss 裝備或高階材料。"]

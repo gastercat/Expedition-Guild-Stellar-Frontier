@@ -4,7 +4,7 @@
 	filename: "4"
 	group: ""
 	id: "6762BE44D3AF2A8C"
-	order_index: 4
+	order_index: 5
 	quest_links: [ ]
 	quests: [{
 		dependencies: ["3C00000000000001"]

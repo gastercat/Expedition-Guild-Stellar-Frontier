@@ -4,7 +4,7 @@
 	filename: "10"
 	group: ""
 	id: "6C05E35F9122A48B"
-	order_index: 10
+	order_index: 11
 	quest_links: [ ]
 	quests: [{
 		description: ["公會公告：本章是終局災厄與神格化前壓力的任務層占位。Cataclysm Boss、Terramity 災厄 Boss、Allthemodium / Vibranium / Unobtainium、Avaritia / Re:Avaritia、Tempad、星界重炮、兆級顯示、禁忌研究債務、終局 Gate 與 KubeJS / GameStages 終局鎖尚未實作。本章不假裝終局 Boss、終局材料或終局 Gate 已完成。"]

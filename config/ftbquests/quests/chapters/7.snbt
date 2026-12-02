@@ -4,7 +4,7 @@
 	filename: "7"
 	group: ""
 	id: "33E064378887DC57"
-	order_index: 7
+	order_index: 8
 	quest_links: [ ]
 	quests: [{
 		description: ["星界局公告：本章是公會星界遠征準備，不是普通大型科技線。Create 在這裡負責火箭後勤與材料加工；本輪不會送火箭本體、太空服整套或氧氣設備成品。KubeJS / GameStages Gate、完整前哨站評級、太空電梯與星界兵站網尚未實作。"]

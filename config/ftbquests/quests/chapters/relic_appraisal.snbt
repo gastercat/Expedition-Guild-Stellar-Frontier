@@ -1,0 +1,198 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "relic_appraisal"
+	group: ""
+	icon: "twilightforest:naga_trophy"
+	id: "6F00000000000001"
+	order_index: 4
+	quest_links: [ ]
+	quests: [{
+		description: ["暮色森林的 Boss 倒下時，會留下一座戰利品頭像（Trophy）。鑑定師說上面附著舊時代的魔力，一座頭像可以換一次飾品抽獎：Naga 和 Lich 抽基本池，更強的 Boss 抽進階池。同一隻 Boss 打幾次就能換幾次。抽到的飾品戴在飾品欄，背包介面旁邊的按鈕可以打開。"]
+		icon: "minecraft:item_frame"
+		id: "7E00000000000001"
+		rewards: [{
+			count: 2
+			id: "7F00000000000002"
+			item: "minecraft:item_frame"
+			type: "item"
+		}]
+		tasks: [{
+			id: "7F00000000000001"
+			title: "聽完鑑定師的說明"
+			type: "checkmark"
+		}]
+		title: "遺物鑑定所"
+		x: 0.0d
+		y: 0.0d
+	}, {
+		can_repeat: true
+		dependencies: ["7E00000000000001"]
+		description: ["Naga 的頭像，鱗片的光澤還在。鑑定師看了一眼就說：「基本池，下一位。」"]
+		icon: "twilightforest:naga_trophy"
+		id: "7E00000000000010"
+		rewards: [{
+			id: "7F00000000000030"
+			table_id: 7998392938210001057L
+			type: "random"
+		}]
+		tasks: [{
+			consume_items: true
+			id: "7F00000000000010"
+			item: "twilightforest:naga_trophy"
+			title: "交出 Naga 頭像"
+			type: "item"
+		}]
+		title: "鑑定：Naga"
+		x: 1.5d
+		y: -1.0d
+	}, {
+		can_repeat: true
+		dependencies: ["7E00000000000001"]
+		description: ["Lich 的頭像摸起來冷冰冰的。鑑定師戴上手套才肯收，換一次基本池。"]
+		icon: "twilightforest:lich_trophy"
+		id: "7E00000000000011"
+		rewards: [{
+			id: "7F00000000000031"
+			table_id: 7998392938210001057L
+			type: "random"
+		}]
+		tasks: [{
+			consume_items: true
+			id: "7F00000000000011"
+			item: "twilightforest:lich_trophy"
+			title: "交出 Lich 頭像"
+			type: "item"
+		}]
+		title: "鑑定：Lich"
+		x: 3.0d
+		y: -1.0d
+	}, {
+		can_repeat: true
+		dependencies: ["7E00000000000001"]
+		description: ["迷宮最深處的牛頭蘑菇人。頭像上還沾著燉菜的味道，換一次進階池。"]
+		icon: "twilightforest:minoshroom_trophy"
+		id: "7E00000000000012"
+		rewards: [{
+			id: "7F00000000000032"
+			table_id: 7998392938210001058L
+			type: "random"
+		}]
+		tasks: [{
+			consume_items: true
+			id: "7F00000000000012"
+			item: "twilightforest:minoshroom_trophy"
+			title: "交出 Minoshroom 頭像"
+			type: "item"
+		}]
+		title: "鑑定：Minoshroom"
+		x: 1.5d
+		y: 1.0d
+	}, {
+		can_repeat: true
+		dependencies: ["7E00000000000001"]
+		description: ["幽靈騎士的頭像在要塞最裡面的寶箱。整隊騎士打下來不容易，換一次進階池。"]
+		icon: "twilightforest:knight_phantom_trophy"
+		id: "7E00000000000013"
+		rewards: [{
+			id: "7F00000000000033"
+			table_id: 7998392938210001058L
+			type: "random"
+		}]
+		tasks: [{
+			consume_items: true
+			id: "7F00000000000013"
+			item: "twilightforest:knight_phantom_trophy"
+			title: "交出 Knight Phantom 頭像"
+			type: "item"
+		}]
+		title: "鑑定：Knight Phantom"
+		x: 3.0d
+		y: 1.0d
+	}, {
+		can_repeat: true
+		dependencies: ["7E00000000000001"]
+		description: ["九頭蛇的頭像只有一顆頭，鑑定師說這樣比較好收納。換一次進階池。"]
+		icon: "twilightforest:hydra_trophy"
+		id: "7E00000000000014"
+		rewards: [{
+			id: "7F00000000000034"
+			table_id: 7998392938210001058L
+			type: "random"
+		}]
+		tasks: [{
+			consume_items: true
+			id: "7F00000000000014"
+			item: "twilightforest:hydra_trophy"
+			title: "交出 Hydra 頭像"
+			type: "item"
+		}]
+		title: "鑑定：Hydra"
+		x: 4.5d
+		y: 1.0d
+	}, {
+		can_repeat: true
+		dependencies: ["7E00000000000001"]
+		description: ["暗塔頂端那隻哭個不停的巨大惡魂。頭像在牠倒下後的寶箱裡，換一次進階池。"]
+		icon: "twilightforest:ur_ghast_trophy"
+		id: "7E00000000000015"
+		rewards: [{
+			id: "7F00000000000035"
+			table_id: 7998392938210001058L
+			type: "random"
+		}]
+		tasks: [{
+			consume_items: true
+			id: "7F00000000000015"
+			item: "twilightforest:ur_ghast_trophy"
+			title: "交出 Ur-Ghast 頭像"
+			type: "item"
+		}]
+		title: "鑑定：Ur-Ghast"
+		x: 6.0d
+		y: 1.0d
+	}, {
+		can_repeat: true
+		dependencies: ["7E00000000000001"]
+		description: ["雪怪首領的頭像，毛還沒乾。換一次進階池。"]
+		icon: "twilightforest:alpha_yeti_trophy"
+		id: "7E00000000000016"
+		rewards: [{
+			id: "7F00000000000036"
+			table_id: 7998392938210001058L
+			type: "random"
+		}]
+		tasks: [{
+			consume_items: true
+			id: "7F00000000000016"
+			item: "twilightforest:alpha_yeti_trophy"
+			title: "交出 Alpha Yeti 頭像"
+			type: "item"
+		}]
+		title: "鑑定：Alpha Yeti"
+		x: 7.5d
+		y: 1.0d
+	}, {
+		can_repeat: true
+		dependencies: ["7E00000000000001"]
+		description: ["冰雪女王的頭像，放在櫃台上整間鑑定所都變冷了。換一次進階池。"]
+		icon: "twilightforest:snow_queen_trophy"
+		id: "7E00000000000017"
+		rewards: [{
+			id: "7F00000000000037"
+			table_id: 7998392938210001058L
+			type: "random"
+		}]
+		tasks: [{
+			consume_items: true
+			id: "7F00000000000017"
+			item: "twilightforest:snow_queen_trophy"
+			title: "交出 Snow Queen 頭像"
+			type: "item"
+		}]
+		title: "鑑定：Snow Queen"
+		x: 9.0d
+		y: 1.0d
+	}]
+	title: "遺物鑑定所"
+}
