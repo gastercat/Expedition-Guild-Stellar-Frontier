@@ -403,6 +403,86 @@
 		title: "法器調律：第一課"
 		x: 7.5d
 		y: 1.8d
+	}, {
+		dependencies: ["3C00000000000001"]
+		description: ["軍械部也開課了，學費一樣是 Naga 的鱗片。交出 4 片 Naga 鱗片（Naga Scale），領一本空尖彈 II，再從淬毒、輕量化、照明挑一本。附魔書要在鐵砧上跟槍合在一起，槍不能直接放上附魔台。寶箱撿到的槍械附魔書會被公會回收，只有這裡發的才算數。"]
+		icon: "tacz:ammo_box"
+		id: "3A00000000000024"
+		rewards: [{
+			id: "EE00000000000340"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "enchanted_arsenal:hollow_point"
+						lvl: 2s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			type: "item"
+		}, {
+			id: "EE00000000000341"
+			table_data: {
+				rewards: [{
+					id: "EE00000000000342"
+					item: {
+						Count: 1
+						id: "minecraft:enchanted_book"
+						tag: {
+							StoredEnchantments: [{
+								id: "enchanted_arsenal:poison_tipped"
+								lvl: 1s
+							}]
+							egsf_guild_issued: 1b
+						}
+					}
+					type: "item"
+				}, {
+					id: "EE00000000000343"
+					item: {
+						Count: 1
+						id: "minecraft:enchanted_book"
+						tag: {
+							StoredEnchantments: [{
+								id: "enchanted_arsenal:lightweight"
+								lvl: 1s
+							}]
+							egsf_guild_issued: 1b
+						}
+					}
+					type: "item"
+				}, {
+					id: "EE00000000000344"
+					item: {
+						Count: 1
+						id: "minecraft:enchanted_book"
+						tag: {
+							StoredEnchantments: [{
+								id: "enchanted_arsenal:illuminating"
+								lvl: 1s
+							}]
+							egsf_guild_issued: 1b
+						}
+					}
+					type: "item"
+				}]
+			}
+			title: "挑一本特色附魔書"
+			type: "choice"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 4
+			id: "EE00000000000345"
+			item: "twilightforest:naga_scale"
+			title: "交出 4 片 Naga 鱗片"
+			type: "item"
+		}]
+		title: "軍械改裝：第一課"
+		x: 7.5d
+		y: 3.0d
 	}]
 	title: "第 3 章：第一討伐令"
 }

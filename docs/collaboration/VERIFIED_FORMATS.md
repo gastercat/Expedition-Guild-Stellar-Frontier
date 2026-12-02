@@ -291,3 +291,42 @@ ServerEvents.recipes(event => {
 - 驗證「目標有沒有被搶走」時，檢查要在重設之前、同一個 tick 裡做。在重設之後檢查（或排在跟重設同一個 tick），永遠只會看到剛設好的目標。
 - 原版的 `InstrumentItem.use`（山羊角）在事件之後才設定自己的冷卻（140 tick），所以自訂冷卻要用 `scheduleInTicks(1, () => player.getCooldowns().addCooldown(item, ticks))` 晚 1 tick 再設，才不會被蓋掉。
 - 判斷兩個實體是不是同一個，比對 `String(entity.getStringUuid())`。用這種比法已經確認可以正確判斷（debug log 的 `held`）。用 `===` 直接比對 Java 物件沒有測過，因為 Rhino 可能會把 Java 物件另外包一層，所以先避開。
+
+## KubeJS 檢查玩家背包裡的物品（`PlayerEvents.inventoryChanged`）
+
+2026-12-02 `/smoke` 遊戲內確認（kubejs-forge-2001.6.5，`kubejs/server_scripts/eg_gun_enchant_gates.js`）：物品進到玩家背包的任何一格時觸發，可以用來擋住各種來源（寶箱、釣魚、村民交易、附魔台）的物品，不用一條條管道分開處理。
+
+```js
+PlayerEvents.inventoryChanged(event => {
+  const item = event.item
+  if (String(item.id) !== 'minecraft:enchanted_book') return
+  const replacement = item.copy()
+  // ...修改 replacement 的 NBT...
+  event.player.inventoryMenu.getSlot(event.slot).set(replacement)
+  event.player.tell('§7[公會] ……')
+})
+```
+
+- **`event.slot` 是 InventoryMenu 的格子編號，不是 Inventory 的編號**（快捷欄第一格在 Inventory 是 0，在 menu 是 36）。`KubeJSInventoryListener#slotChanged` 直接把 menu 編號傳下去（bytecode 確認）。所以要用 `player.inventoryMenu.getSlot(slot).set(stack)` 替換，不要用 `player.inventory.setItem(slot, ...)`，否則會蓋掉別格的物品。2026-12-02 在快捷欄與背包上排各測一次，都改到正確的格子，隔壁格的物品沒被動到。
+- `Slot.set` 會同步到 client，也會讓同一格再觸發一次事件。替換後的物品要讓檢查直接 return，才不會無限循環。
+- 只會在玩家自己的背包格觸發；物品還在箱子裡時不會。
+- 修改附魔書：`item.copy()` 後用 `nbt.getList('StoredEnchantments', 10)` 取得清單，從後往前 `remove(i)`。
+- `player.tell('...')` 可以送訊息給單一玩家（`§7` 顏色碼有效）。
+
+## FTB Quests 任務發的附魔書
+
+2026-12-02 遊戲內確認：用「帶 NBT 的物品獎勵」發 `minecraft:enchanted_book`，附魔寫在 `StoredEnchantments`，等級用 short（`2s`）。可以另外加自訂鍵當標記（這裡是 `egsf_guild_issued: 1b`），讓 KubeJS 分辨「任務發的」與「其他來源」；FTB Quests 存檔時會保留自訂鍵，鐵砧把書合到槍上也正常。
+
+```snbt
+item: {
+	Count: 1
+	id: "minecraft:enchanted_book"
+	tag: {
+		StoredEnchantments: [{
+			id: "enchanted_arsenal:hollow_point"
+			lvl: 2s
+		}]
+		egsf_guild_issued: 1b
+	}
+}
+```

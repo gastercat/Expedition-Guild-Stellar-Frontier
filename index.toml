@@ -30,11 +30,11 @@ hash = "c1e009f2220cc24cb70685d40066d105699b858af3ab5a9a6003e61eeddf2626"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "6cc3b34600465880eff0966d006fac49a83d7ec059a91f505e0c3db083e4a19d"
+hash = "4e12042b22e2a9a7716c6bc22f44d5e9886e7170ff5764faff4d4f6e676dd5cd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "4dbfdf5a5c08bee82b8c4d79ea6f58809a8ce751b2ae351634cf677c578444cd"
+hash = "25662cf4504d5299f5433ad66866fb05803c7930f03194e25effe0f6db2506d7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
@@ -115,6 +115,10 @@ hash = "a1420449074a988dcae50a29e4688e39476d78f2b17328127c9688161070ecc2"
 [[files]]
 file = "kubejs/server_scripts/eg_dragon_finale.js"
 hash = "5dd500362991ad82f2928eb8ab5a3ca175b1a12178b86bfa82b7f74679711b67"
+
+[[files]]
+file = "kubejs/server_scripts/eg_gun_enchant_gates.js"
+hash = "32da02c6c5a739d5d6c9672ef87ff9ec5fc4c3bea9091a122603b41b3d6878f9"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gunner_arrows.js"
@@ -227,6 +231,11 @@ metafile = true
 [[files]]
 file = "mods/embeddium.pw.toml"
 hash = "5ec0c37f3f4ad07a40c10376668bca80334ddb7ad2bab06eb4de8f7aac339c8e"
+metafile = true
+
+[[files]]
+file = "mods/enchanted-arsenal.pw.toml"
+hash = "c478ba740218e68222019013989751bd018b844b9352870d57d25679f7e7b73f"
 metafile = true
 
 [[files]]
