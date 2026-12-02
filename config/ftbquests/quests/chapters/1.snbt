@@ -29,6 +29,11 @@
 		description: ["挑一塊靠水、夠大、大家都找得到的地方。之後工坊、觀測台，甚至火箭發射場都會蓋在這附近，別選懸崖邊。"]
 		icon: "minecraft:campfire"
 		id: "1314AE296D46DF4A"
+		rewards: [{
+			id: "1F00000000000001"
+			type: "xp_levels"
+			xp_levels: 1
+		}]
 		tasks: [{
 			id: "24DA4480F69D6FC3"
 			title: "選定本部位置"
@@ -43,24 +48,14 @@
 		icon: "minecraft:crafting_table"
 		id: "76102167B0AA9E42"
 		rewards: [{
-			count: 8
-			id: "7B60397D82B4B829"
-			item: "minecraft:stick"
-			type: "item"
-		}, {
 			count: 4
-			id: "1A00000000000004"
-			item: "minecraft:torch"
+			id: "1F00000000000002"
+			item: "minecraft:iron_ingot"
 			type: "item"
 		}, {
 			count: 8
-			id: "1D00000000000001"
-			item: "minecraft:andesite"
-			type: "item"
-		}, {
-			count: 1
-			id: "1D00000000000002"
-			item: "minecraft:copper_ingot"
+			id: "1F00000000000003"
+			item: "minecraft:coal"
 			type: "item"
 		}]
 		tasks: [{
@@ -78,19 +73,8 @@
 		icon: "minecraft:chest"
 		id: "31550D7DB56FA83C"
 		rewards: [{
-			count: 8
-			id: "5A561450696C9248"
-			item: "minecraft:torch"
-			type: "item"
-		}, {
-			count: 1
-			id: "1A00000000000005"
-			item: "minecraft:chest"
-			type: "item"
-		}, {
-			count: 6
-			id: "1D00000000000003"
-			item: "minecraft:iron_nugget"
+			id: "1F00000000000004"
+			item: "sophisticatedstorage:chest"
 			type: "item"
 		}]
 		tasks: [{
@@ -108,6 +92,11 @@
 		description: ["建立或加入公會隊伍，任務、地盤和分工才會算在同一本名冊上。一個人玩的話，直接打勾就好。"]
 		icon: "minecraft:white_banner"
 		id: "74B35743C8533C9A"
+		rewards: [{
+			id: "1F00000000000005"
+			type: "xp_levels"
+			xp_levels: 1
+		}]
 		tasks: [{
 			id: "74FD55C2D7D5BFC7"
 			title: "登記名冊"
@@ -121,6 +110,11 @@
 		description: ["用 FTB Chunks 把本部的核心區塊圈起來，這是公會最基本的保護範圍。先圈本部就好，不用把整座山都包下來。"]
 		icon: "minecraft:filled_map"
 		id: "6062AE3F3B9229B3"
+		rewards: [{
+			id: "1F00000000000006"
+			type: "xp_levels"
+			xp_levels: 1
+		}]
 		tasks: [{
 			id: "6EB1C9641D311109"
 			title: "圈下核心區塊"
@@ -134,6 +128,16 @@
 		description: ["在本部放一塊 Waystone，讓迷路的隊友有地方回來。名字取清楚，順便記在地圖上。"]
 		icon: "waystones:waystone"
 		id: "63CCDEBF567E4DB9"
+		rewards: [{
+			count: 2
+			id: "1F00000000000007"
+			item: "waystones:warp_scroll"
+			type: "item"
+		}, {
+			id: "1F00000000000008"
+			type: "xp_levels"
+			xp_levels: 1
+		}]
 		tasks: [{
 			id: "7A1426E0C7BA53E2"
 			item: "waystones:waystone"
@@ -149,19 +153,8 @@
 		icon: "minecraft:filled_map"
 		id: "63D58DCC408EB890"
 		rewards: [{
-			count: 4
-			id: "49C7539E27312F07"
-			item: "minecraft:bread"
-			type: "item"
-		}, {
-			count: 4
-			id: "1D00000000000004"
-			item: "minecraft:paper"
-			type: "item"
-		}, {
-			count: 4
-			id: "1D00000000000005"
-			item: "minecraft:glass"
+			id: "1F00000000000009"
+			item: "sophisticatedbackpacks:tool_swapper_upgrade"
 			type: "item"
 		}]
 		tasks: [{
@@ -376,14 +369,8 @@
 		icon: "minecraft:bread"
 		id: "1A00000000000015"
 		rewards: [{
-			count: 2
-			id: "1A00000000000016"
-			item: "minecraft:cooked_beef"
-			type: "item"
-		}, {
-			count: 8
-			id: "1A00000000000017"
-			item: "minecraft:torch"
+			id: "1F0000000000000A"
+			item: "farmersdelight:skillet"
 			type: "item"
 		}]
 		tasks: [{
@@ -425,17 +412,16 @@
 	}, {
 		dependencies: ["63D58DCC408EB890", "EE00000000000101", "1A00000000000015"]
 		description: ["集合點、公共箱子、返航點、職業和補給都到位了。恭喜，公會正式發給你們 E 級本部許可，雖然 E 是最低的那一級。"]
-		icon: "minecraft:item_frame"
+		icon: "minecraft:bell"
 		id: "1A0000000000001B"
 		rewards: [{
-			count: 1
-			id: "1A0000000000001C"
-			item: "minecraft:item_frame"
-			type: "item"
+			id: "1F0000000000000B"
+			type: "xp_levels"
+			xp_levels: 3
 		}, {
-			count: 1
-			id: "1A0000000000001D"
-			item: "minecraft:emerald"
+			count: 2
+			id: "1F0000000000000C"
+			item: "farmersdelight:beef_stew"
 			type: "item"
 		}, {
 			auto: "disabled"

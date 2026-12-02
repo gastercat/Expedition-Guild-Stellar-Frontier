@@ -11,8 +11,12 @@
 		icon: "minecraft:compass"
 		id: "5323818AFD57B584"
 		rewards: [{
+			id: "0F00000000000001"
+			item: "sophisticatedbackpacks:backpack"
+			type: "item"
+		}, {
 			count: 4
-			id: "6E241B9821950B40"
+			id: "0F00000000000002"
 			item: "minecraft:bread"
 			type: "item"
 		}]
@@ -30,15 +34,9 @@
 		icon: "minecraft:book"
 		id: "4C2B2C99F742D0A1"
 		rewards: [{
-			count: 8
-			id: "0B00000000000001"
-			item: "minecraft:andesite"
-			type: "item"
-		}, {
-			count: 2
-			id: "0B00000000000002"
-			item: "minecraft:copper_ingot"
-			type: "item"
+			id: "0F00000000000003"
+			type: "xp_levels"
+			xp_levels: 1
 		}]
 		tasks: [{
 			id: "09F25811DB8318D4"
@@ -54,14 +52,12 @@
 		icon: "minecraft:spyglass"
 		id: "2F9C47CC7893F1E8"
 		rewards: [{
-			count: 4
-			id: "0B00000000000003"
-			item: "minecraft:torch"
+			id: "0F00000000000004"
+			item: "minecraft:stone_pickaxe"
 			type: "item"
 		}, {
-			count: 2
-			id: "0B00000000000004"
-			item: "minecraft:stick"
+			id: "0F00000000000005"
+			item: "minecraft:stone_axe"
 			type: "item"
 		}]
 		tasks: [{
@@ -78,14 +74,13 @@
 		icon: "minecraft:map"
 		id: "7D17E7834C36E91D"
 		rewards: [{
-			count: 4
-			id: "0B00000000000005"
-			item: "minecraft:oak_sign"
+			id: "0F00000000000006"
+			item: "minecraft:spyglass"
 			type: "item"
 		}, {
-			count: 1
-			id: "0B00000000000006"
-			item: "minecraft:white_banner"
+			count: 8
+			id: "0F00000000000007"
+			item: "minecraft:torch"
 			type: "item"
 		}]
 		tasks: [{
@@ -102,13 +97,13 @@
 		icon: "minecraft:writable_book"
 		id: "6A5D13B0E91C4F27"
 		rewards: [{
-			count: 1
-			id: "0B00000000000007"
-			item: "minecraft:chest"
+			count: 4
+			id: "0F00000000000008"
+			item: "minecraft:iron_ingot"
 			type: "item"
 		}, {
-			count: 8
-			id: "0B00000000000008"
+			count: 4
+			id: "0F00000000000009"
 			item: "minecraft:bread"
 			type: "item"
 		}, {
@@ -131,14 +126,9 @@
 		icon: "waystones:waystone"
 		id: "1C7E9A42D0B5F836"
 		rewards: [{
-			count: 4
-			id: "0B00000000000009"
-			item: "minecraft:stone_bricks"
-			type: "item"
-		}, {
 			count: 2
-			id: "0B0000000000000A"
-			item: "minecraft:oak_sign"
+			id: "0F0000000000000A"
+			item: "waystones:return_scroll"
 			type: "item"
 		}]
 		tasks: [{
@@ -155,14 +145,9 @@
 		icon: "minecraft:white_banner"
 		id: "2D4B8F03A6C9175E"
 		rewards: [{
-			count: 1
-			id: "0B0000000000000B"
-			item: "minecraft:barrel"
-			type: "item"
-		}, {
-			count: 4
-			id: "0B0000000000000C"
-			item: "minecraft:coal"
+			count: 2
+			id: "0F0000000000000B"
+			item: "minecraft:chest"
 			type: "item"
 		}]
 		tasks: [{
@@ -179,15 +164,9 @@
 		icon: "minecraft:note_block"
 		id: "55E2A7F64C9130BD"
 		rewards: [{
-			count: 4
-			id: "0B0000000000000D"
-			item: "minecraft:paper"
-			type: "item"
-		}, {
-			count: 2
-			id: "0B0000000000000E"
-			item: "minecraft:apple"
-			type: "item"
+			id: "0F0000000000000C"
+			type: "xp_levels"
+			xp_levels: 1
 		}]
 		tasks: [{
 			id: "638D2F1A0B4C75E9"
@@ -203,14 +182,13 @@
 		icon: "minecraft:anvil"
 		id: "7290E4C35B8A16FD"
 		rewards: [{
-			count: 2
-			id: "0B0000000000000F"
-			item: "minecraft:iron_ingot"
+			id: "0F0000000000000D"
+			item: "minecraft:furnace"
 			type: "item"
 		}, {
-			count: 4
-			id: "0B00000000000010"
-			item: "minecraft:copper_ingot"
+			count: 8
+			id: "0F0000000000000E"
+			item: "minecraft:coal"
 			type: "item"
 		}]
 		tasks: [{
@@ -227,24 +205,18 @@
 		icon: "minecraft:torch"
 		id: "32D617E88A77E20B"
 		rewards: [{
-			count: 12
-			id: "24E46F47B9D2F0A0"
+			id: "0F0000000000000F"
+			item: "minecraft:white_bed"
+			type: "item"
+		}, {
+			count: 6
+			id: "0F00000000000010"
+			item: "minecraft:cooked_beef"
+			type: "item"
+		}, {
+			count: 16
+			id: "0F00000000000011"
 			item: "minecraft:torch"
-			type: "item"
-		}, {
-			count: 2
-			id: "6043F1F08E922D7A"
-			item: "minecraft:apple"
-			type: "item"
-		}, {
-			count: 1
-			id: "0B00000000000011"
-			item: "minecraft:white_banner"
-			type: "item"
-		}, {
-			count: 2
-			id: "0B00000000000012"
-			item: "minecraft:oak_sign"
 			type: "item"
 		}, {
 			auto: "disabled"
