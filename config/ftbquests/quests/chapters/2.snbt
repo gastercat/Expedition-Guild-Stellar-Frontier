@@ -421,6 +421,51 @@
 		title: "補給線驗收"
 		x: 12.0d
 		y: -1.6d
+	}, {
+		dependencies: ["2A00000000000008"]
+		description: ["軍械部也盯上你的壓力機了：鐵板拿來做槍管剛剛好。交出 4 片鐵板，換一把 MP5A5 衝鋒槍。它跟格洛克一樣吃 9mm，不用多備一種子彈，但打得快、吃得也快，彈藥組裝台記得多開幾輪。"]
+		icon: "create:iron_sheet"
+		id: "2A00000000000031"
+		rewards: [{
+			id: "2A00000000000034"
+			item: {
+				Count: 1
+				id: "tacz:modern_kinetic_gun"
+				tag: {
+					GunCurrentAmmoCount: 0
+					GunFireMode: "AUTO"
+					GunId: "tacz:hk_mp5a5"
+				}
+			}
+			type: "item"
+		}, {
+			count: 60
+			id: "2A00000000000035"
+			item: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:9mm"
+				}
+			}
+			type: "item"
+		}]
+		tasks: [{
+			id: "2A00000000000032"
+			stage: "eg.class.gunner"
+			title: "公會認證：銃士"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			count: 4
+			id: "2A00000000000033"
+			item: "create:iron_sheet"
+			title: "交出 4 片鐵板"
+			type: "item"
+		}]
+		title: "軍械部：衝鋒槍"
+		x: 9.0d
+		y: 1.2d
 	}]
 	title: "第 2 章：討伐前準備"
 }

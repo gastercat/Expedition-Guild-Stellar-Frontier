@@ -357,7 +357,7 @@
 		y: 3.6d
 	}, {
 		dependencies: ["5A00000000000001"]
-		description: ["格洛克 17 打不穿龍鱗。軍械部開放三把長槍給銃士挑：SVD 狙擊槍（7.62x54，單發最高、最適合對空）、SKS Tactical（7.62x39，半自動精準步槍）、M16A4（5.56，三連發）。交出 6 個裂隙通量換一把。子彈在彈藥組裝台做，這三種彈殼也能用 Ch4 的子彈線壓。"]
+		description: ["手槍跟三連發打不穿龍鱗。軍械部開放三把長槍給銃士挑：SVD 狙擊槍（7.62x54，單發最高、最適合對空）、SKS Tactical（7.62x39，射得快、彈匣小）、SCAR Mk 20（.308，介於兩者之間）。三把都是一扣一發，全自動的長槍等公會升級再說。交出 6 個裂隙通量換一把。子彈在彈藥組裝台做，這三種彈殼也能用 Ch4 的子彈線壓。"]
 		icon: "tacz:ammo_box"
 		id: "5A00000000000024"
 		rewards: [{
@@ -394,8 +394,8 @@
 						id: "tacz:modern_kinetic_gun"
 						tag: {
 							GunCurrentAmmoCount: 0
-							GunFireMode: "BURST"
-							GunId: "tacz:m16a4"
+							GunFireMode: "SEMI"
+							GunId: "tacz:scar_mk20"
 						}
 					}
 					type: "item"
