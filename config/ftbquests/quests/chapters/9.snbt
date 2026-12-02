@@ -4,7 +4,7 @@
 	filename: "9"
 	group: ""
 	id: "24BE8A17D9130F6C"
-	order_index: 10
+	order_index: 9
 	quest_links: [ ]
 	quests: [{
 		description: ["公會公告：本章是融合職業與三線連攜的任務層占位。Spellblade、Arcane Ballistics、Assault Vanguard 真職業尚未實作；Palladium / Pufferfish's Skills 主動技能尚未接入；三職業連攜技、職業裝備鎖、星界灌注、龍鋼與 KubeJS / GameStages 融合 Gate 尚未實作。本章只建立方向認證，不假裝真技能或真融合兵裝已完成。"]

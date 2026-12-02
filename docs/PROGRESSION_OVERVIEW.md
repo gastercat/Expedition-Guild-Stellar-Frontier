@@ -33,9 +33,9 @@
 - Ch5 完成時發放的 stage 沿用 `eg_stages.js` 的舊名 `eg.chapter.5.calamity_foreshadowing`（災變前兆），名稱跟現在的結局內容不一致。
 - 龍的實作見 `kubejs/server_scripts/eg_dragon_finale.js`。自然生成的龍穴、龍巢與龍的破壞方塊都已關閉（`config/iceandfire/iaf-common.json`），世界上唯一的龍就是這一條。
 
-## 遺物鑑定所（不編號章節）
+## 遺物鑑定所（「公會設施」群組）
 
-排在 Ch3 和 Ch4 之間（`chapters/relic_appraisal.snbt`）。暮色森林 8 隻 Boss 的戰利品頭像（Trophy），各可以換一次 Artifacts 飾品抽獎，任務可以重複完成，交出的頭像會被收走。
+放在主線章節下面的「公會設施」群組（`chapters/relic_appraisal.snbt`、`chapter_groups.snbt`），開新世界就看得到。暮色森林 8 隻 Boss 的戰利品頭像（Trophy），各可以換一次 Artifacts 飾品抽獎，任務可以重複完成，交出的頭像會被收走。
 
 | 獎池 | Boss | 內容 |
 | --- | --- | --- |

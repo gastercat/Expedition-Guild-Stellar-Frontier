@@ -2,10 +2,10 @@
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "relic_appraisal"
-	group: ""
+	group: "6F00000000000002"
 	icon: "twilightforest:naga_trophy"
 	id: "6F00000000000001"
-	order_index: 4
+	order_index: 0
 	quest_links: [ ]
 	quests: [{
 		description: ["暮色森林的 Boss 倒下時，會留下一座戰利品頭像（Trophy）。鑑定師說上面附著舊時代的魔力，一座頭像可以換一次飾品抽獎：Naga 和 Lich 抽基本池，更強的 Boss 抽進階池。同一隻 Boss 打幾次就能換幾次。抽到的飾品戴在飾品欄，背包介面旁邊的按鈕可以打開。"]
