@@ -522,6 +522,86 @@
 		title: "法器調律：第二課"
 		x: 10.5d
 		y: 1.8d
+	}, {
+		dependencies: ["4D00000000000001"]
+		description: ["軍械部第二堂課，學費改收裂隙通量。交出 4 個裂隙通量，領一本穿甲 III，再從燃燒彈、震撼彈、重裝 II 挑一本。穿甲會削掉目標的護甲，打龍之前記得先合到槍上。"]
+		icon: "tacz:ammo_box"
+		id: "4A00000000000024"
+		rewards: [{
+			id: "EE00000000000450"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "enchanted_arsenal:armour_piercing"
+						lvl: 3s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			type: "item"
+		}, {
+			id: "EE00000000000451"
+			table_data: {
+				rewards: [{
+					id: "EE00000000000452"
+					item: {
+						Count: 1
+						id: "minecraft:enchanted_book"
+						tag: {
+							StoredEnchantments: [{
+								id: "enchanted_arsenal:enflamed"
+								lvl: 1s
+							}]
+							egsf_guild_issued: 1b
+						}
+					}
+					type: "item"
+				}, {
+					id: "EE00000000000453"
+					item: {
+						Count: 1
+						id: "minecraft:enchanted_book"
+						tag: {
+							StoredEnchantments: [{
+								id: "enchanted_arsenal:shell_shock"
+								lvl: 1s
+							}]
+							egsf_guild_issued: 1b
+						}
+					}
+					type: "item"
+				}, {
+					id: "EE00000000000454"
+					item: {
+						Count: 1
+						id: "minecraft:enchanted_book"
+						tag: {
+							StoredEnchantments: [{
+								id: "enchanted_arsenal:juggernaught"
+								lvl: 2s
+							}]
+							egsf_guild_issued: 1b
+						}
+					}
+					type: "item"
+				}]
+			}
+			title: "挑一本特色附魔書"
+			type: "choice"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 4
+			id: "EE00000000000455"
+			item: "invmod:rift_flux"
+			title: "交出 4 個裂隙通量"
+			type: "item"
+		}]
+		title: "軍械改裝：第二課"
+		x: 10.5d
+		y: 3.0d
 	}]
 	title: "第 4 章：守城演習"
 }
