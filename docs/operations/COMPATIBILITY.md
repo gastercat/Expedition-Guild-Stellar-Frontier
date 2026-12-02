@@ -61,6 +61,7 @@
 - Balm
 - Simple Voice Chat
 - FTB Teams
+- FTB Ultimine（`ftb-ultimine-forge-2001.1.8.jar`，All Rights Reserved，經 CurseForge 下載，project／file `386134`／`7880472`；需求 Architectury `>=9.2.14`、FTB Library `>=2001.2.1`，pack 內為 `9.2.14`、`2001.2.12`）為 `CURRENTLY_INSTALLED`。連鎖挖礦：按住連鎖鍵（預設 `` ` ``）挖礦、砍樹，也能一次收成作物、犁田、剝樹皮。2026-12-02 生存試玩回饋後加入。沒有覆寫設定：預設一次最多 64 格、每格消耗飢餓值（`exhaustion_per_block` 20）、不消耗經驗、不需要工具。設定在 `world/serverconfig/ftbultimine-server.snbt`，要改預設值時放 `defaultconfigs/ftbultimine/`；上限也可以用實體屬性 `ftbultimine:max_blocks_modifier` 個別調整。
 - FTB Chunks
 - FTB Library
 - Architectury API
