@@ -10,11 +10,11 @@ hash = "ac1a59b0e5a659aa8eb531834e2f6a813e87b86eb511f6d148df6c3c8d3a23d7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/0.snbt"
-hash = "3c01003c8c5f1f2257bf177fc040d0486d8994fdf62f8921a7969b5700f4bbc9"
+hash = "f4c3c6f71f31a1328e2c0e222c440dab05e17808e530d1728c05b41692ad8ee6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "8e18d1c16a97e15f8716f5952c75a4b18023d6f223403b8daeb719c3af9b7205"
+hash = "3a730101d72cd6e40fc804778e69242284ddd0701cae6f2f1323e7203c6a8db0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -26,11 +26,11 @@ hash = "b5dfadd1c98f7b588e6e9d5267c135df0a43c7aa3420cfe66e98d9d1f8ddd767"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/2.snbt"
-hash = "c1e009f2220cc24cb70685d40066d105699b858af3ab5a9a6003e61eeddf2626"
+hash = "b031745419c8ab11e5789aab205272c405d877018b59f463fc8b35f43c725235"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "4e12042b22e2a9a7716c6bc22f44d5e9886e7170ff5764faff4d4f6e676dd5cd"
+hash = "380cd20fd55b69cc01df68e086934f81d72d2094983c3f59fda9ea926c27f140"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"

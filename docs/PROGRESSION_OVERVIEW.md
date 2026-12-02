@@ -19,10 +19,10 @@
 
 | 章 | 標題 | 玩家做什麼 | 完成條件 | 主要獎勵 | 狀態 |
 | --- | --- | --- | --- | --- | --- |
-| 0 | 第 0 章：遠征啟程 | 報到，認識 JEI、Jade、地圖、Waystones、FTB Teams／Chunks、Simple Voice Chat | 提交火把與麵包 | 第一晚補給；stage `eg.guild.joined`、`eg.chapter.0.handbook` | 可遊玩 |
-| 1 | 第 1 章：職業訓練場 | 選址蓋本部、公共箱、登記隊伍與區塊、放本部 Waystone，**三選一登記職業** | 「本部驗收：E 級」 | 職業起始裝備（見下節）；stage `eg.chapter.1.class_training` | 可遊玩 |
-| 2 | 第 2 章：討伐前準備 | 工程部做出第一條 Create 加工線（安山合金 → 傳動軸、齒輪、水車 → 壓力機 → 鐵板），鍛造、炊事、探險三部門備料；支線「後勤部」用機械攪拌器拌出普通墨水（`eg_create_supply.js`）與麵團 | 四個部門的任務都完成（後勤部支線不在其中） | 鐵、銅、紅石等基礎材料；後勤部驗收給工程師護目鏡與扳手；stage `eg.chapter.2.boss_prep`、`eg.gate.first_hunt_ready` | 可遊玩 |
-| 3 | 第 3 章：第一討伐令 | 三職業各自演習、準備撤退補給，公會發鑽石讓隊伍開暮色森林傳送門 | 擊殺 Twilight Forest 的 Naga | Vanguard 演習的荊棘吊墜、金蘋果；擊敗 Naga 後可用 Naga 鱗片換第二階武器與法術捲軸（見「三職業」）；stage `eg.chapter.3.first_hunt` | 可遊玩 |
+| 0 | 第 0 章：遠征啟程 | 報到，認識 JEI、Jade、地圖、Waystones、FTB Teams／Chunks、Simple Voice Chat | 提交火把與麵包 | 皮革背包、石製工具、望遠鏡、回城卷軸、床與熟食等開局用品，教學任務給經驗；stage `eg.guild.joined`、`eg.chapter.0.handbook` | 可遊玩 |
+| 1 | 第 1 章：職業訓練場 | 選址蓋本部、公共箱、登記隊伍與區塊、放本部 Waystone，**三選一登記職業** | 「本部驗收：E 級」 | 職業起始裝備（見下節）；Sophisticated Storage 箱子、傳送卷軸、背包工具替換升級、Farmer's Delight 煎鍋與燉牛肉、經驗；stage `eg.chapter.1.class_training` | 可遊玩 |
+| 2 | 第 2 章：討伐前準備 | 工程部做出第一條 Create 加工線（安山合金 → 傳動軸、齒輪、水車 → 壓力機 → 鐵板），鍛造、炊事、探險三部門備料；支線「後勤部」用機械攪拌器拌出普通墨水（`eg_create_supply.js`）與麵團 | 四個部門的任務都完成（後勤部支線不在其中） | 鐵、銅、紅石等基礎材料；鍛造部給鐵砧、炊事部給 Farmer's Delight 烹飪鍋、探險部給背包鐵製堆疊升級，四個部門都點頭了給 2 個金蘋果與經驗；後勤部驗收給工程師護目鏡與扳手；stage `eg.chapter.2.boss_prep`、`eg.gate.first_hunt_ready` | 可遊玩 |
+| 3 | 第 3 章：第一討伐令 | 三職業各自演習、準備撤退補給（回城卷軸），公會發鑽石讓隊伍開暮色森林傳送門；進入暮色森林拿魔法地圖，再找到 Naga 庭院（FTB Quests 的 `dimension`、`structure` 任務） | 擊殺 Twilight Forest 的 Naga | 前鋒演習給鑽石胸甲與鑽石武器三選一、銃士演習給 9mm、奧術演習給鐵法術書；金蘋果；擊敗 Naga 後可用 Naga 鱗片換第二階武器與法術捲軸（見「三職業」）；stage `eg.chapter.3.first_hunt` | 可遊玩 |
 | 4 | 第 4 章：守城演習 | 築石牆、三職業守城準備、長夜補給，用公會發的催化劑點亮 Invasion-Mod 的 Nexus；支線「子彈線」用公會發的烈焰使者燃燒室做黃銅，再用 Create: TaCZ Automation 壓 9mm 彈殼 | 交回 8 個 `invmod:rift_flux`（子彈線支線不在其中） | 鑽石、綠寶石；子彈線給 1 座烈焰使者燃燒室、1 個 9mm 彈殼樣品與 60 發 9mm；守住後可用裂隙通量換第三階武器與法術捲軸；stage `eg.chapter.4.first_defense` | 可遊玩 |
 | 5 | 第 5 章：災變與龍 | 屠龍備戰（盾、箭、抗火藥水）、防火與決戰糧食，再開一次 Nexus 入侵；第 8 波時 KubeJS 召喚一條第 4 階段、10000 生命值的火龍，龍以 Nexus 為巢 | 交回 `iceandfire:fire_dragon_heart` | 附魔金蘋果、公會旗幟；stage `eg.chapter.5.calamity_foreshadowing` | 可遊玩（結局） |
 
@@ -51,7 +51,7 @@ Ch1 從三個職業中登記一個。登記會移除另外兩個職業的 stage�
 
 | 職業 | 登記要交 | 登記獎勵 | 被動加成 | 後續 |
 | --- | --- | --- | --- | --- |
-| Vanguard（前鋒） | 盾牌 | Simply Swords 鐵長劍、鐵巨錘、鐵戟三選一，鐵胸甲、戰號角（山羊角）、試驗假人 | 最大生命 +6、護甲 +4、擊退抗性 +0.3 | 戰吼：吹戰號角讓 8 格內的怪物鎖定自己 6 秒（被拉的怪會發光）並獲得抗性 I，冷卻 20 秒（`eg_vanguard_war_cry.js`）。Ch3 演習拿 Artifacts 荊棘吊墜。武器進化（交出舊武器，面板 DPS Ch3 階 15、Ch4 階 22）：長劍 → 正義遺劍 → 日炎；巨錘 → 爐火巨錘 → 聚魂；戟 → 冰語 → 穿芯 |
+| Vanguard（前鋒） | 盾牌 | Simply Swords 鐵長劍、鐵巨錘、鐵戟三選一，鐵胸甲、戰號角（山羊角）、試驗假人 | 最大生命 +6、護甲 +4、擊退抗性 +0.3 | 戰吼：吹戰號角讓 8 格內的怪物鎖定自己 6 秒（被拉的怪會發光）並獲得抗性 I，冷卻 20 秒（`eg_vanguard_war_cry.js`）。Ch3 演習拿鑽石胸甲，並從鑽石長劍、巨錘、戟三選一（只比鐵的多 1 點傷害，打完 Naga 的進化武器仍然更強）。武器進化（交出舊武器，面板 DPS Ch3 階 15、Ch4 階 22）：長劍 → 正義遺劍 → 日炎；巨錘 → 爐火巨錘 → 聚魂；戟 → 冰語 → 穿芯 |
 | Gunner（銃士） | 弓與箭 | TaCZ 格洛克 17 與 60 發 9mm、十字弓與箭、試驗假人 | 移動速度 +8%；射出的箭基礎傷害 ×1.25（`eg_gunner_arrows.js`） | 槍匠工作台的配方已移除，槍只從任務取得；彈藥在彈藥組裝台自己做。Enchanted Arsenal 的槍械附魔書只從任務取得（`eg_gun_enchant_gates.js` 會回收其他來源的書，保留同一本書上的原版附魔），用鐵砧合到槍上：Ch3「軍械改裝：第一課」交 4 片 Naga 鱗片，給空尖彈 II，再從淬毒、輕量化 I、照明三選一；Ch4「軍械改裝：第二課」交 4 個裂隙通量，給穿甲 III，再從燃燒彈、震撼彈、重裝 II 三選一 |
 | Arcanist（奧術師） | 書與青金石 | Iron's Spells 初學者日誌，治療、遲緩、魔法飛彈捲軸，試驗假人 | 最大法力 +100、法力恢復 +25% | 稀有以上墨水的釀造配方已移除。Ch3 擊敗 Naga 後換火牆術、召喚惱鬼、治愈之環；Ch4 守住 Nexus 後換雷鳴長槍、刺骨寒風、神聖守護；Ch5 用卓越墨水換雷暴 |
 

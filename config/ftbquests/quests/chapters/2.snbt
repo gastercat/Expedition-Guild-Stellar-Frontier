@@ -213,19 +213,8 @@
 		icon: "minecraft:shield"
 		id: "2A0000000000000C"
 		rewards: [{
-			count: 16
-			id: "2A0000000000000D"
-			item: "minecraft:arrow"
-			type: "item"
-		}, {
-			count: 2
-			id: "2A0000000000000E"
-			item: "minecraft:leather"
-			type: "item"
-		}, {
-			count: 2
-			id: "2A0000000000000F"
-			item: "minecraft:iron_ingot"
+			id: "2E00000000000001"
+			item: "minecraft:anvil"
 			type: "item"
 		}]
 		tasks: [{
@@ -249,14 +238,8 @@
 		icon: "minecraft:cooked_beef"
 		id: "2A00000000000012"
 		rewards: [{
-			count: 4
-			id: "2A00000000000013"
-			item: "minecraft:cooked_beef"
-			type: "item"
-		}, {
-			count: 8
-			id: "2A00000000000014"
-			item: "minecraft:torch"
+			id: "2E00000000000002"
+			item: "farmersdelight:cooking_pot"
 			type: "item"
 		}]
 		tasks: [{
@@ -287,14 +270,8 @@
 		icon: "minecraft:paper"
 		id: "2A00000000000018"
 		rewards: [{
-			count: 4
-			id: "2A00000000000019"
-			item: "minecraft:paper"
-			type: "item"
-		}, {
-			count: 8
-			id: "2A0000000000001A"
-			item: "minecraft:torch"
+			id: "2E00000000000003"
+			item: "sophisticatedbackpacks:stack_upgrade_tier_1"
 			type: "item"
 		}]
 		tasks: [{
@@ -315,18 +292,17 @@
 	}, {
 		dependencies: ["2A00000000000008", "2A0000000000000C", "2A00000000000012", "2A00000000000018"]
 		description: ["工程、鍛造、炊事、探險都簽名了。討伐部收下了你們的申請，下一站是暮色森林。"]
-		icon: "minecraft:item_frame"
+		icon: "minecraft:golden_apple"
 		id: "2A0000000000001D"
 		rewards: [{
-			count: 1
-			id: "2A0000000000001E"
-			item: "minecraft:item_frame"
+			count: 2
+			id: "2E00000000000004"
+			item: "minecraft:golden_apple"
 			type: "item"
 		}, {
-			count: 1
-			id: "2A0000000000001F"
-			item: "minecraft:emerald"
-			type: "item"
+			id: "2E00000000000005"
+			type: "xp_levels"
+			xp_levels: 3
 		}, {
 			auto: "disabled"
 			command: "gamestage add @s eg.chapter.2.boss_prep"

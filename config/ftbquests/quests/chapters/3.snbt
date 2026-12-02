@@ -26,22 +26,31 @@
 		y: 0.0d
 	}, {
 		dependencies: ["3A00000000000001"]
-		description: ["Naga 會衝撞、會纏人。前鋒要站在最前面吸引牠，讓銃士和奧術師有機會出手。完成演習的前鋒會拿到一條荊棘吊墜，戴上之後誰打你誰就跟著痛，挨打也算在輸出。"]
+		description: ["Naga 會衝撞、會纏人。前鋒要站在最前面吸引牠，讓銃士和奧術師有機會出手。鍛造部替完成演習的前鋒換上鑽石胸甲，再從長劍、巨錘、戟挑一把鑽石武器。打完 Naga，記得用 Ch1 那把鐵武器去換遺兵。"]
 		icon: "minecraft:shield"
 		id: "3A00000000000004"
 		rewards: [{
-			count: 2
-			id: "3A00000000000005"
-			item: "minecraft:iron_ingot"
-			type: "item"
+			id: "3E00000000000001"
+			table_data: {
+				rewards: [{
+					id: "3E00000000000002"
+					item: "simplyswords:diamond_longsword"
+					type: "item"
+				}, {
+					id: "3E00000000000003"
+					item: "simplyswords:diamond_greathammer"
+					type: "item"
+				}, {
+					id: "3E00000000000004"
+					item: "simplyswords:diamond_halberd"
+					type: "item"
+				}]
+			}
+			title: "挑一把鑽石武器"
+			type: "choice"
 		}, {
-			count: 2
-			id: "3A00000000000006"
-			item: "minecraft:leather"
-			type: "item"
-		}, {
-			id: "EE00000000000308"
-			item: "artifacts:thorn_pendant"
+			id: "3E00000000000005"
+			item: "minecraft:diamond_chestplate"
 			type: "item"
 		}]
 		tasks: [{
@@ -55,30 +64,25 @@
 		y: -1.2d
 	}, {
 		dependencies: ["3A00000000000001"]
-		description: ["Naga 很快，身體又長。保持距離、箭帶足，從前鋒的側面射牠。"]
+		description: ["Naga 很快，身體又長。保持距離，從前鋒的側面開槍，別跟前鋒搶同一條線。帶著你的槍來報到，軍械部再補你兩盒 9mm。"]
 		icon: "minecraft:bow"
 		id: "3A00000000000008"
 		rewards: [{
-			count: 16
-			id: "3A00000000000009"
-			item: "minecraft:arrow"
-			type: "item"
-		}, {
-			count: 2
-			id: "3A0000000000000A"
-			item: "minecraft:string"
+			count: 60
+			id: "3E00000000000006"
+			item: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:9mm"
+				}
+			}
 			type: "item"
 		}]
 		tasks: [{
-			id: "3A0000000000000B"
-			item: "minecraft:bow"
-			title: "帶上一把弓"
-			type: "item"
-		}, {
-			count: 16
-			id: "3A0000000000000C"
-			item: "minecraft:arrow"
-			title: "帶上 16 支箭"
+			id: "3E00000000000007"
+			item: "tacz:modern_kinetic_gun"
+			title: "帶上你的槍"
 			type: "item"
 		}]
 		title: "銃士演習：拉開距離"
@@ -90,13 +94,8 @@
 		icon: "irons_spellbooks:copper_spell_book"
 		id: "3A0000000000000D"
 		rewards: [{
-			count: 2
-			id: "3A0000000000000E"
-			item: "irons_spellbooks:common_ink"
-			type: "item"
-		}, {
-			id: "3A0000000000000F"
-			item: "irons_spellbooks:uncommon_ink"
+			id: "3E00000000000008"
+			item: "irons_spellbooks:iron_spell_book"
 			type: "item"
 		}]
 		tasks: [{
@@ -110,23 +109,13 @@
 		y: 1.2d
 	}, {
 		dependencies: ["3A00000000000001"]
-		description: ["討伐不只是衝進去打，還要想好怎麼回來。補給箱、照明、回程的食物和燃料，出發前就準備好。"]
+		description: ["討伐不只是衝進去打，還要想好怎麼回來。補給箱、照明、回程的食物和燃料，出發前就準備好。工程部另外發三張回城卷軸：情況不對就撕一張，直接回到你綁定的 Waystone。"]
 		icon: "minecraft:chest"
 		id: "6482124F53E14EF8"
 		rewards: [{
-			count: 8
-			id: "3A00000000000013"
-			item: "minecraft:torch"
-			type: "item"
-		}, {
-			count: 4
-			id: "3A00000000000014"
-			item: "minecraft:coal"
-			type: "item"
-		}, {
-			count: 4
-			id: "3A00000000000015"
-			item: "minecraft:bread"
+			count: 3
+			id: "3E00000000000009"
+			item: "waystones:return_scroll"
 			type: "item"
 		}]
 		tasks: [{
@@ -173,21 +162,10 @@
 	}, {
 		dependencies: ["EE00000000000301", "6482124F53E14EF8"]
 		description: ["這顆鑽石是門票。挖一個 2×2 的水池，四周種滿花，把鑽石丟進水裡，傳送門就會打開。"]
-		icon: "minecraft:item_frame"
+		icon: "minecraft:diamond"
 		id: "EE00000000000306"
 		rewards: [{
-			count: 1
-			id: "3A00000000000019"
-			item: "minecraft:item_frame"
-			type: "item"
-		}, {
-			count: 1
-			id: "3A0000000000001A"
-			item: "minecraft:emerald"
-			type: "item"
-		}, {
-			count: 1
-			id: "EE00000000000303"
+			id: "3E0000000000000A"
 			item: "minecraft:diamond"
 			type: "item"
 		}]
@@ -201,6 +179,51 @@
 		y: 0.0d
 	}, {
 		dependencies: ["EE00000000000306"]
+		description: ["把鑽石丟進花圍起來的水池，站進傳送門就會到暮色森林。第一次進去先別亂跑：探險部發的魔法地圖拿在手上按右鍵，會畫出附近的結構，Naga 住的樹籬庭院也在上面。"]
+		icon: "twilightforest:magic_map"
+		id: "3E0000000000000B"
+		rewards: [{
+			id: "3E0000000000000C"
+			item: "twilightforest:magic_map"
+			type: "item"
+		}]
+		tasks: [{
+			dimension: "twilightforest:twilight_forest"
+			id: "3E0000000000000D"
+			title: "進入暮色森林"
+			type: "dimension"
+		}]
+		title: "穿過傳送門"
+		x: 6.0d
+		y: 0.0d
+	}, {
+		dependencies: ["3E0000000000000B"]
+		description: ["Naga 的庭院是一圈長滿樹籬的石磚廣場，牠就盤在裡面。走進庭院就算找到了。開打前先分好工：前鋒吹戰號角把牠拉住，銃士躲在庭院邊緣的石柱後面開槍，奧術師用遲緩拖慢牠、前鋒血少了就補。真的打不過就撕回城卷軸，別硬撐。"]
+		icon: "minecraft:mossy_stone_bricks"
+		id: "3E0000000000000E"
+		rewards: [{
+			count: 2
+			id: "3E0000000000000F"
+			item: {
+				Count: 1
+				id: "minecraft:potion"
+				tag: {
+					Potion: "minecraft:healing"
+				}
+			}
+			type: "item"
+		}]
+		tasks: [{
+			id: "3E00000000000010"
+			structure: "twilightforest:naga_courtyard"
+			title: "走進 Naga 庭院"
+			type: "structure"
+		}]
+		title: "找到 Naga 庭院"
+		x: 7.5d
+		y: 0.0d
+	}, {
+		dependencies: ["3E0000000000000E"]
 		description: ["前鋒頂住牠的衝撞，銃士從側面射。只要隊上有人給出最後一擊，整隊都算完成，回來記得領賞。"]
 		icon: "twilightforest:naga_scale"
 		id: "3C00000000000001"
@@ -228,7 +251,7 @@
 			value: 1L
 		}]
 		title: "討伐：Naga"
-		x: 6.0d
+		x: 9.0d
 		y: 0.0d
 	}, {
 		dependencies: ["3C00000000000001"]
@@ -275,7 +298,7 @@
 			type: "item"
 		}]
 		title: "遺兵覺醒：長劍"
-		x: 7.5d
+		x: 10.5d
 		y: -1.8d
 	}, {
 		dependencies: ["3C00000000000001"]
@@ -322,7 +345,7 @@
 			type: "item"
 		}]
 		title: "遺兵覺醒：巨錘"
-		x: 7.5d
+		x: 10.5d
 		y: -0.6d
 	}, {
 		dependencies: ["3C00000000000001"]
@@ -369,7 +392,7 @@
 			type: "item"
 		}]
 		title: "遺兵覺醒：戟"
-		x: 7.5d
+		x: 10.5d
 		y: 0.6d
 	}, {
 		dependencies: ["3C00000000000001"]
@@ -401,7 +424,7 @@
 			type: "item"
 		}]
 		title: "法器調律：第一課"
-		x: 7.5d
+		x: 10.5d
 		y: 1.8d
 	}, {
 		dependencies: ["3C00000000000001"]
@@ -481,7 +504,7 @@
 			type: "item"
 		}]
 		title: "軍械改裝：第一課"
-		x: 7.5d
+		x: 10.5d
 		y: 3.0d
 	}]
 	title: "第 3 章：第一討伐令"
