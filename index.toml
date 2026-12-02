@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/enigmaticlegacy-common.omniconf"
+hash = "67efa242ff4abe76fccb57d09c301dc4db0adc7171486571acbb30965ef5456c"
+
+[[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
 hash = "ac1a59b0e5a659aa8eb531834e2f6a813e87b86eb511f6d148df6c3c8d3a23d7"
 
@@ -54,7 +58,7 @@ hash = "21ca16659acb64f1a7b3375f36879586892a15c2688ede6f721667ca66eaeeae"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
-hash = "d68bb589ff4f3895a3d9a4b761bea4d0361042de8ef3ef8d0ce8bf04732f241a"
+hash = "0ed8b4bad624f2165ebceee113e121b0d18e86254786dc96470fe4bf8844d130"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -67,6 +71,10 @@ hash = "39300dbff0ec2506f8f9d11dc4b0a6ed202a94bc6bb03247111cab3c1eeb6715"
 [[files]]
 file = "config/ftbquests/quests/reward_tables/6f000000000000a2.snbt"
 hash = "07923613d04463d2a03849da80fcb575fff6824cfa4c8e5844fc12aaf4124f9d"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/6f000000000000a3.snbt"
+hash = "d83f51d03f5f579dc6c93702f369cb5d6e0b923494715b1d5e7413df31a23c1b"
 
 [[files]]
 file = "config/iceandfire/iaf-common.json"
@@ -219,6 +227,11 @@ metafile = true
 [[files]]
 file = "mods/embeddium.pw.toml"
 hash = "5ec0c37f3f4ad07a40c10376668bca80334ddb7ad2bab06eb4de8f7aac339c8e"
+metafile = true
+
+[[files]]
+file = "mods/enigmatic-legacy.pw.toml"
+hash = "2b70464ccf07cddc2faf109091244e5541e03f7b1dc52e0685f9c03e846259f9"
 metafile = true
 
 [[files]]

@@ -4,6 +4,7 @@ This changelog is a short project overview. Full release notes are organized in 
 
 ## Unreleased
 
+- 新增 Enigmatic Legacy，作為遺物鑑定所的第三個獎池「秘藏池」：Alpha Yeti、Snow Queen 的頭像改抽秘藏池，有魔像之心、天使之祝等 5 顆法術石，以及神秘護身符、磁力之戒、永恆智慧卷軸等 13 種遺物。Enigmatic Legacy 的出生贈送、寶箱掉落與合成配方全部關閉，這些遺物只有鑑定所換得到。
 - 新增章節「遺物鑑定所」（放在主線下面的「公會設施」群組）：暮色森林 Boss 掉的戰利品頭像，一座可以換一次 Artifacts 飾品抽獎，同一隻 Boss 打幾次就能換幾次。Naga、Lich 抽基本池（生活與探索飾品），其餘 6 隻 Boss 抽進階池（二段跳、生命水晶、吸血手套等戰鬥與機動飾品）。打完 Naga 之後，繼續探索暮色森林有了明確的理由。
 - 新增 Create: TaCZ Automation，Ch4 多一條「子彈線」支線（不擋 Nexus 的關卡）：公會發一座裝好烈焰使者的燃燒室，讓隊伍不用先去下界也能拌出黃銅；黃銅粒用機械衝壓機壓成 9mm 彈殼，6 個彈殼加 1 小撮火藥就是 6 發子彈，比彈藥組裝台省銅。想蓋更多燃燒室，照原版去下界抓烈焰使者。這個 mod 不會做出槍，槍仍然只從任務取得。
 - Ch2 新增「後勤部」補給線支線（不擋暮色森林的關卡）：做出機械攪拌器和工作盆後，可以用 Create 拌出 Iron's Spells 的普通墨水（黑色染料、玻璃瓶、1 顆青金石、2 個紅石，`kubejs/server_scripts/eg_create_supply.js`），讓 Arcanist 第一次有穩定的墨水來源；也可以用石磨和攪拌器量產麵團。驗收後拿到工程師護目鏡和扳手。
