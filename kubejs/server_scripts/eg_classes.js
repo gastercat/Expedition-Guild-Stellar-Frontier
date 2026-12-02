@@ -8,6 +8,8 @@
 //   respawn and every class change. The modifiers are transient (not saved),
 //   so re-applying is what keeps them.
 // - The Gunner arrow-damage bonus lives in eg_gunner_arrows.js.
+// - It mirrors each class stage to a vanilla entity tag (see mirrorClassTag)
+//   so FTB Quests can lock class-only quests with a gamestage task.
 //
 // Sources for the syntax used here (kubejs-forge-2001.6.5):
 // - player.stages delegates to GameStages (integration/forge/gamestages/GameStagesWrapper).
@@ -64,10 +66,25 @@ function syncClassBonuses(player) {
   }
 }
 
+// FTB Quests' gamestage task does not read GameStages in this pack: without
+// FTB XMod Compat, FTB Library's StageHelper falls back to
+// EntityTagStageProvider, which checks the player's vanilla entity tags
+// (Player#getTags, the /tag command). So each class stage is mirrored to an
+// entity tag of the same name, and class-only quests can use a gamestage task.
+// Source: dev/ftb/mods/ftblibrary/integration/stages/EntityTagStageProvider in
+// ftb-library-forge-2001.2.12.jar (bytecode). getTags / addTag / removeTag are
+// Mojang names, fine in server scripts.
+function mirrorClassTag(player, stage, active) {
+  const has = player.getTags().contains(stage)
+  if (active && !has) player.addTag(stage)
+  if (!active && has) player.removeTag(stage)
+}
+
 function applyClassBonuses(player) {
   const applied = []
   CLASS_STAGES.forEach(stage => {
     const active = player.stages.has(stage)
+    mirrorClassTag(player, stage, active)
     const bonuses = CLASS_BONUSES[stage] || []
     bonuses.forEach(bonus => {
       const id = modifierId(stage, bonus.attribute)

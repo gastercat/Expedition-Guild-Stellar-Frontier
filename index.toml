@@ -30,15 +30,15 @@ hash = "b031745419c8ab11e5789aab205272c405d877018b59f463fc8b35f43c725235"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "380cd20fd55b69cc01df68e086934f81d72d2094983c3f59fda9ea926c27f140"
+hash = "fc008e6aa9848afab0ef6942d925912cb27ce74deae88f691a885705d68e730a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "25662cf4504d5299f5433ad66866fb05803c7930f03194e25effe0f6db2506d7"
+hash = "9776133eae199b56edc8b9ed6241863e40894d1f8e2e7bb3010d9c225c075a58"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "76255be6086fb321c04ff3c26bd57019ce0088e1a9142f86a7a42411e59ebe1f"
+hash = "f094f88f98eace2854117702ff1a2e7f795a0244e66ae2da8e012d26c81c6de2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -46,7 +46,7 @@ hash = "f42e77e67158f7f29f645dd5b8d2e570b5ce68f338b35a0a478720ed2ed24098"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
-hash = "69ede1bb17364837126e3df4983bdbd4646f7d674ac48b5cab124e964738ff5c"
+hash = "47ae67e5d1bff73273224e14a8262dffc35b9ded70a2bd841b6481426addd41c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/8.snbt"
@@ -106,7 +106,7 @@ hash = "d4da9386fa89b2745b93c8ba1b257c52e4bc27a297679a0412a95b82be090ff2"
 
 [[files]]
 file = "kubejs/server_scripts/eg_classes.js"
-hash = "b0b4f978dd3e0fd862c7ebaad90a747e4e1814405646f262848860e568bdbb69"
+hash = "ba0e2bdbc9237dfa16de950efbcc3a56bf5d8d693c9595092f7df8b10ceed8cd"
 
 [[files]]
 file = "kubejs/server_scripts/eg_create_supply.js"
@@ -138,7 +138,7 @@ hash = "68439acc461e3260e90038b0752802efe886de50d3f60a4287fffc421f0a69cb"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stages.js"
-hash = "ab8e65c6227f0f0e79a62fc5baff742db473f93796a774c4757ef3e12e5a1430"
+hash = "3100791f8facf701aba5858879189f68992ec9160f37f8f4d363931cd370feb2"
 
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_gates.js"
@@ -147,6 +147,10 @@ hash = "56872bfaf5715bc50bbc4b0a8637549a11fe5fa4690005cf54e194421ea33e71"
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
 hash = "99a19724cc86e9703abae0c4421dbbb24b75c408f493a26bd6c67bbf33f55765"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_dimension_gates.js"
+hash = "5254c342dd986bf68e9a47e13e12a2d562a9208d5f5ad27f4b312b7e7938a3f6"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"

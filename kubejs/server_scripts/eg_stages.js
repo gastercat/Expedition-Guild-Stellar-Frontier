@@ -13,6 +13,13 @@
 // - Class mutual exclusion and class bonuses are enforced by eg_classes.js
 //   (Vanguard, Gunner and Arcanist).
 // - The hybrid class and system stages below are names only; no quest grants them yet.
+// - Stages that are actually checked (2026-12-02):
+//   - eg.class.*: class bonuses and the class mirror tags (eg_classes.js), the war
+//     cry (eg_vanguard_war_cry.js), the Gunner arrow bonus (eg_gunner_arrows.js),
+//     and the gamestage task on class-only quests in Chapters 3-5.
+//   - eg.gate.first_hunt_ready and eg.gate.astral_license_preapproved: dimension
+//     gates in kubejs/startup_scripts/eg_dimension_gates.js.
+//   - The other chapter and gate stages are still only granted, not checked.
 // - Equipment locks, Boss Gate checks, siege triggers, and damage changes are not implemented here.
 //
 // Naming rules:

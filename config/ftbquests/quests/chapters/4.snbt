@@ -163,6 +163,11 @@
 			type: "item"
 		}]
 		tasks: [{
+			id: "4F00000000000001"
+			stage: "eg.class.vanguard"
+			title: "公會認證：前鋒"
+			type: "gamestage"
+		}, {
 			id: "EE00000000000408"
 			item: "minecraft:shield"
 			title: "帶上一面盾牌"
@@ -189,6 +194,11 @@
 			type: "item"
 		}]
 		tasks: [{
+			id: "4F00000000000005"
+			stage: "eg.class.gunner"
+			title: "公會認證：銃士"
+			type: "gamestage"
+		}, {
 			count: 10
 			id: "EE0000000000040A"
 			item: "minecraft:copper_ingot"
@@ -222,6 +232,11 @@
 			type: "item"
 		}]
 		tasks: [{
+			id: "4F00000000000007"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
 			id: "EE0000000000040D"
 			item: "irons_spellbooks:copper_spell_book"
 			title: "帶上法術書"
@@ -380,6 +395,11 @@
 			type: "item"
 		}]
 		tasks: [{
+			id: "4F00000000000002"
+			stage: "eg.class.vanguard"
+			title: "公會認證：前鋒"
+			type: "gamestage"
+		}, {
 			consume_items: true
 			id: "EE00000000000430"
 			item: "simplyswords:righteous_relic"
@@ -427,6 +447,11 @@
 			type: "item"
 		}]
 		tasks: [{
+			id: "4F00000000000003"
+			stage: "eg.class.vanguard"
+			title: "公會認證：前鋒"
+			type: "gamestage"
+		}, {
 			consume_items: true
 			id: "EE00000000000433"
 			item: "simplyswords:hearthflame"
@@ -474,6 +499,11 @@
 			type: "item"
 		}]
 		tasks: [{
+			id: "4F00000000000004"
+			stage: "eg.class.vanguard"
+			title: "公會認證：前鋒"
+			type: "gamestage"
+		}, {
 			consume_items: true
 			id: "EE00000000000436"
 			item: "simplyswords:icewhisper"
@@ -512,6 +542,11 @@
 			type: "command"
 		}]
 		tasks: [{
+			id: "4F00000000000008"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
 			consume_items: true
 			count: 4
 			id: "EE00000000000439"
@@ -592,6 +627,11 @@
 			type: "choice"
 		}]
 		tasks: [{
+			id: "4F00000000000006"
+			stage: "eg.class.gunner"
+			title: "公會認證：銃士"
+			type: "gamestage"
+		}, {
 			consume_items: true
 			count: 4
 			id: "EE00000000000455"
