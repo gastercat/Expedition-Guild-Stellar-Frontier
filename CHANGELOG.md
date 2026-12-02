@@ -4,6 +4,7 @@ This changelog is a short project overview. Full release notes are organized in 
 
 ## Unreleased
 
+- Ch2 新增「後勤部」補給線支線（不擋暮色森林的關卡）：做出機械攪拌器和工作盆後，可以用 Create 拌出 Iron's Spells 的普通墨水（黑色染料、玻璃瓶、1 顆青金石、2 個紅石，`kubejs/server_scripts/eg_create_supply.js`），讓 Arcanist 第一次有穩定的墨水來源；也可以用石磨和攪拌器量產麵團。驗收後拿到工程師護目鏡和扳手。
 - 戰吼修正：被嘲諷的怪會發光 6 秒，隊友看得到哪些怪在追 Vanguard；仇恨改成每個 tick 維持，隊友打同一隻怪時，怪不會再轉頭離開 Vanguard。
 - 三職業武器進化：擊敗 Naga 後，Vanguard 可以交出 Ch1 的鐵武器和 4 片 Naga 鱗片，換第二階的 Simply Swords 獨特武器；守住 Nexus 後再交出它和 4 個裂隙通量，換第三階（長劍 → 正義遺劍 → 日炎、巨錘 → 爐火巨錘 → 聚魂、戟 → 冰語 → 穿芯）。三條線同一階的面板 DPS 相同。Arcanist 也用同樣的材料換新法術捲軸（Ch3 火牆術、召喚惱鬼、治愈之環；Ch4 雷鳴長槍、刺骨寒風、神聖守護；Ch5 雷暴）。Simply Swords 的獨特武器改成只從任務取得，不再隨機掉落。Ch5 火龍的生命值從 3000 提高到 10000。
 - 更新 Xaero's Minimap（26.6.0）與 World Map（1.47.0）：Waystones 的傳送石會自動出現在地圖路標上，也修正了幾個地圖渲染與切換維度時的閃退。

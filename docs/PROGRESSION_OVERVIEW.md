@@ -21,7 +21,7 @@
 | --- | --- | --- | --- | --- | --- |
 | 0 | 第 0 章：遠征啟程 | 報到，認識 JEI、Jade、地圖、Waystones、FTB Teams／Chunks、Simple Voice Chat | 提交火把與麵包 | 第一晚補給；stage `eg.guild.joined`、`eg.chapter.0.handbook` | 可遊玩 |
 | 1 | 第 1 章：職業訓練場 | 選址蓋本部、公共箱、登記隊伍與區塊、放本部 Waystone，**三選一登記職業** | 「本部驗收：E 級」 | 職業起始裝備（見下節）；stage `eg.chapter.1.class_training` | 可遊玩 |
-| 2 | 第 2 章：討伐前準備 | 工程部做出第一條 Create 加工線（安山合金 → 傳動軸、齒輪、水車 → 壓力機 → 鐵板），鍛造、炊事、探險三部門備料 | 四個部門的任務都完成 | 鐵、銅、紅石等基礎材料；stage `eg.chapter.2.boss_prep`、`eg.gate.first_hunt_ready` | 可遊玩 |
+| 2 | 第 2 章：討伐前準備 | 工程部做出第一條 Create 加工線（安山合金 → 傳動軸、齒輪、水車 → 壓力機 → 鐵板），鍛造、炊事、探險三部門備料；支線「後勤部」用機械攪拌器拌出普通墨水（`eg_create_supply.js`）與麵團 | 四個部門的任務都完成（後勤部支線不在其中） | 鐵、銅、紅石等基礎材料；後勤部驗收給工程師護目鏡與扳手；stage `eg.chapter.2.boss_prep`、`eg.gate.first_hunt_ready` | 可遊玩 |
 | 3 | 第 3 章：第一討伐令 | 三職業各自演習、準備撤退補給，公會發鑽石讓隊伍開暮色森林傳送門 | 擊殺 Twilight Forest 的 Naga | Vanguard 演習的荊棘吊墜、金蘋果；擊敗 Naga 後可用 Naga 鱗片換第二階武器與法術捲軸（見「三職業」）；stage `eg.chapter.3.first_hunt` | 可遊玩 |
 | 4 | 第 4 章：守城演習 | 築石牆、三職業守城準備、長夜補給，用公會發的催化劑點亮 Invasion-Mod 的 Nexus | 交回 8 個 `invmod:rift_flux` | 鑽石、綠寶石；守住後可用裂隙通量換第三階武器與法術捲軸；stage `eg.chapter.4.first_defense` | 可遊玩 |
 | 5 | 第 5 章：災變與龍 | 屠龍備戰（盾、箭、抗火藥水）、防火與決戰糧食，再開一次 Nexus 入侵；第 8 波時 KubeJS 召喚一條第 4 階段、10000 生命值的火龍，龍以 Nexus 為巢 | 交回 `iceandfire:fire_dragon_heart` | 附魔金蘋果、公會旗幟；stage `eg.chapter.5.calamity_foreshadowing` | 可遊玩（結局） |

@@ -346,6 +346,105 @@
 		title: "四個部門都點頭了"
 		x: 12.0d
 		y: 1.6d
+	}, {
+		dependencies: ["53EDAF1D0D56C217"]
+		description: ["壓力機負責壓，攪拌器負責拌。後勤部要一台機械攪拌器架在工作盆上面，三個職業的補給都要從這裡出來。記得接上水車的動力，不轉的攪拌器只是裝飾品。"]
+		icon: "create:mechanical_mixer"
+		id: "2A00000000000021"
+		rewards: [{
+			count: 4
+			id: "2A00000000000024"
+			item: "minecraft:lapis_lazuli"
+			type: "item"
+		}, {
+			count: 8
+			id: "2A00000000000025"
+			item: "minecraft:redstone"
+			type: "item"
+		}]
+		tasks: [{
+			id: "2A00000000000022"
+			item: "create:mechanical_mixer"
+			title: "做出機械攪拌器"
+			type: "item"
+		}, {
+			id: "2A00000000000023"
+			item: "create:basin"
+			title: "做出工作盆"
+			type: "item"
+		}]
+		title: "後勤部：攪拌器"
+		x: 9.0d
+		y: -1.6d
+	}, {
+		dependencies: ["2A00000000000021"]
+		description: ["把黑色染料、玻璃瓶、一顆青金石和兩個紅石丟進工作盆，攪拌器就會拌出一瓶普通墨水。奧術師拿去捲軸撰寫台寫捲軸，從此不用再拆舊捲軸湊墨水了。"]
+		icon: "irons_spellbooks:common_ink"
+		id: "2A00000000000026"
+		rewards: [{
+			count: 6
+			id: "2A00000000000028"
+			item: "minecraft:paper"
+			type: "item"
+		}]
+		tasks: [{
+			count: 2
+			id: "2A00000000000027"
+			item: "irons_spellbooks:common_ink"
+			title: "拌出 2 瓶普通墨水"
+			type: "item"
+		}]
+		title: "後勤部：普通墨水"
+		x: 10.5d
+		y: -2.4d
+	}, {
+		dependencies: ["2A00000000000021"]
+		description: ["前鋒站在最前面，肚子也餓得最快。小麥丟進石磨磨成小麥粉，再跟一桶水一起倒進工作盆，攪拌器就會拌出麵團。拿去烤一烤，就是量產的遠征便當。"]
+		icon: "create:dough"
+		id: "2A00000000000029"
+		rewards: [{
+			count: 6
+			id: "2A0000000000002C"
+			item: "minecraft:bread"
+			type: "item"
+		}]
+		tasks: [{
+			id: "2A0000000000002A"
+			item: "create:millstone"
+			title: "做出石磨"
+			type: "item"
+		}, {
+			count: 4
+			id: "2A0000000000002B"
+			item: "create:dough"
+			title: "拌出 4 個麵團"
+			type: "item"
+		}]
+		title: "後勤部：麵團量產"
+		x: 10.5d
+		y: -0.8d
+	}, {
+		dependencies: ["2A00000000000026", "2A00000000000029"]
+		description: ["墨水和便當都能自己生產了。工程部長把備用的護目鏡和扳手交給你，戴上護目鏡就看得到每台機器吃多少應力。銃士先別急，等你們從下界帶回烈焰人、做得出黃銅，這條線就能開始做子彈。"]
+		icon: "create:goggles"
+		id: "2A0000000000002D"
+		rewards: [{
+			id: "2A0000000000002F"
+			item: "create:goggles"
+			type: "item"
+		}, {
+			id: "2A00000000000030"
+			item: "create:wrench"
+			type: "item"
+		}]
+		tasks: [{
+			id: "2A0000000000002E"
+			title: "通過補給線驗收"
+			type: "checkmark"
+		}]
+		title: "補給線驗收"
+		x: 12.0d
+		y: -1.6d
 	}]
 	title: "第 2 章：討伐前準備"
 }
