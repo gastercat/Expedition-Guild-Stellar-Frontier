@@ -31,6 +31,95 @@
 		y: 0.0d
 	}, {
 		dependencies: ["4A00000000000001"]
+		description: ["要做黃銅，攪拌器底下得有火。公會從倉庫翻出一座已經裝好烈焰使者的燃燒室，先借你們用。想多蓋幾座，就得自己去下界抓烈焰使者：拿空的燃燒室對牠按右鍵，牠就會乖乖住進去。"]
+		icon: "create:blaze_burner"
+		id: "4A00000000000030"
+		rewards: [{
+			id: "EE0000000000043E"
+			item: "create:blaze_burner"
+			type: "item"
+		}]
+		tasks: [{
+			id: "EE0000000000043D"
+			title: "領取燃燒室"
+			type: "checkmark"
+		}]
+		title: "工程部：燃燒室"
+		x: 1.5d
+		y: 3.0d
+	}, {
+		dependencies: ["4A00000000000030"]
+		description: ["燃燒室放在工作盆底下、餵一點燃料，上面架機械攪拌器，丟進銅錠和鋅錠就能拌出黃銅。鋅礦在地底，長得跟銅礦有點像，挖的時候看仔細。工程部會附上一個 9mm 彈殼當樣品，下一步用得到。"]
+		icon: "create:brass_ingot"
+		id: "4A00000000000031"
+		rewards: [{
+			count: 8
+			id: "EE00000000000440"
+			item: "minecraft:copper_ingot"
+			type: "item"
+		}, {
+			id: "EE00000000000445"
+			item: "createtaczauto:casing_9mm"
+			type: "item"
+		}]
+		tasks: [{
+			count: 4
+			id: "EE0000000000043F"
+			item: "create:brass_ingot"
+			title: "拌出 4 個黃銅錠"
+			type: "item"
+		}]
+		title: "工程部：黃銅"
+		x: 3.0d
+		y: 3.0d
+	}, {
+		dependencies: ["4A00000000000031"]
+		description: ["黃銅錠拆成黃銅粒，丟進機械衝壓機底下的工作盆，就會壓成彈殼。彈殼有十幾種口徑，記得先把樣品放進工作盆的過濾格，不然壓出來的是哪一種全看運氣。"]
+		icon: "createtaczauto:casing_9mm"
+		id: "4A00000000000032"
+		rewards: [{
+			count: 4
+			id: "EE00000000000442"
+			item: "minecraft:gunpowder"
+			type: "item"
+		}]
+		tasks: [{
+			count: 12
+			id: "EE00000000000441"
+			item: "createtaczauto:casing_9mm"
+			title: "壓出 12 個 9mm 彈殼"
+			type: "item"
+		}]
+		title: "後勤部：9mm 彈殼"
+		x: 4.5d
+		y: 3.0d
+	}, {
+		dependencies: ["4A00000000000032"]
+		description: ["一個火藥可以拆成九小撮。六個彈殼加一小撮火藥，就是六發 9mm。手動合成也行，用機械合成器排好就能全自動。從今天起，銃士的子彈由公會工廠供應。"]
+		icon: "tacz:ammo_box"
+		id: "4A00000000000033"
+		rewards: [{
+			count: 60
+			id: "EE00000000000444"
+			item: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:9mm"
+				}
+			}
+			type: "item"
+		}]
+		tasks: [{
+			id: "EE00000000000443"
+			title: "通過子彈線驗收"
+			type: "checkmark"
+		}]
+		title: "後勤部：子彈線驗收"
+		x: 6.0d
+		y: 3.0d
+	}, {
+		dependencies: ["4A00000000000001"]
 		description: ["入侵的怪會挖牆、架梯子、搭橋，工兵最煩。木頭牆撐不了多久，石材耐挖得多，所以這次的牆請用石頭蓋。梯子留給自己人上牆頂用。"]
 		icon: "minecraft:stone_bricks"
 		id: "618D2C3970690F6B"
@@ -84,7 +173,7 @@
 		y: -1.2d
 	}, {
 		dependencies: ["4A00000000000001"]
-		description: ["守城是銃士最好賺的一天。找個高處站好，怪一出現就打。子彈要事先做：10 銅錠加 2 火藥，彈藥組裝台可以做 50 發 9mm。把材料帶來給工程部看看，公會先補你一盒。"]
+		description: ["守城是銃士最好賺的一天。找個高處站好，怪一出現就打。子彈要事先做：10 銅錠加 2 火藥，彈藥組裝台可以做 50 發 9mm。工程部的子彈線蓋好以後，用 Create 壓彈殼更省銅。把材料帶來給工程部看看，公會先補你一盒。"]
 		icon: "tacz:ammo_box"
 		id: "4E34859F2D912802"
 		rewards: [{

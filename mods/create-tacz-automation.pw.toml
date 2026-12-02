@@ -1,0 +1,13 @@
+name = "Create: TaCZ Automation"
+filename = "createtaczauto-1.4.8-forge-1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/ODSZapix/versions/3MDrzPVe/createtaczauto-1.4.8-forge-1.20.1.jar"
+hash-format = "sha512"
+hash = "42fca84dfe23223991430fe749a2a51fbabe8545df20957146c86dae27a7c471e0e17369e42a513615e63ec621d2bbada0a2bf826e0ee4237c49fd175bacae4e"
+
+[update]
+[update.modrinth]
+mod-id = "ODSZapix"
+version = "3MDrzPVe"

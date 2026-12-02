@@ -25,8 +25,43 @@
 // reports "Added 1 recipes" with 0 failed, and that JEI shows the recipe under
 // the Mechanical Mixer.
 
+// Gunner ammo (Chapter 4): Create: TaCZ Automation presses brass nuggets into
+// casings and turns 6 casings + 1 tiny gunpowder pile into 6 rounds. The
+// emxarms recipes make ammo for a gun pack this pack does not have, and they
+// have no load condition, so they would show up in JEI as tacz:ammo with an
+// AmmoId nobody defines. They are removed here, ammo and casings.
+//
+// Not removed, because they carry a forge:mod_loaded condition and never load
+// without their mod: fibers (ray_gun_ammo) and lradd (arrow, flintlock_bullet,
+// fusion_cell, nails, two_mmec). The lradd ones switch on by themselves once
+// LesRaisins Tactical Equipment is added with the CIBR gun pack.
+// pile_to_pinch and pinch_to_pile_recipe use a Create Big Cannons item; until
+// CBC is added they are parse warnings in the log, as is the mod's own broken
+// large_gunpowder_recipe_2 (invalid JSON). All three are harmless.
+//
+// Source: recipe ids are the file paths under data/createtaczauto/recipes/ in
+// createtaczauto-1.4.8-forge-1.20.1.jar. Removal by id is verified in
+// docs/collaboration/VERIFIED_FORMATS.md.
+const UNUSED_AMMO_RECIPES = [
+  'createtaczauto:bullet_1045x_103_recipe',
+  'createtaczauto:bullet_339x_57fmj_recipe',
+  'createtaczauto:bullet_339x_57x_recipe',
+  'createtaczauto:bullet_410x_57_ap_recipe',
+  'createtaczauto:bulletx_16he_1_recipe',
+  'createtaczauto:bulletx_16he_recipe',
+  'createtaczauto:bulletx_16sg_recipe',
+  'createtaczauto:casing_1045x_103_recipe',
+  'createtaczauto:casing_339x_57fmj_recipe',
+  'createtaczauto:casing_339x_57x_recipe',
+  'createtaczauto:casing_410x_57_ap_recipe',
+  'createtaczauto:casing_x_16he_1_recipe',
+  'createtaczauto:casing_x_16sg_recipe',
+  'createtaczauto:casingx_16he_recipe'
+]
+
 ServerEvents.recipes(event => {
   addCommonInkMixing(event)
+  UNUSED_AMMO_RECIPES.forEach(id => event.remove({ id: id }))
 })
 
 function addCommonInkMixing(event) {
