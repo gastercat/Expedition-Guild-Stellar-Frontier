@@ -69,10 +69,41 @@
 		y: -1.2d
 	}, {
 		dependencies: ["3A00000000000001"]
-		description: ["Naga 很快，身體又長。保持距離，從前鋒的側面開槍，別跟前鋒搶同一條線。帶著你的槍來報到，軍械部再補你兩盒 9mm。"]
+		description: ["Naga 很快，身體又長。保持距離，從前鋒的側面開槍，別跟前鋒搶同一條線。帶著你的槍來報到，軍械部讓你挑一把副武器：M870 霰彈槍（一發 9 顆彈丸，Naga 衝過來時近距離轟牠），或 M1911 手槍（一發的傷害快是格洛克的兩倍）。M870 吃 12 鉛徑霰彈（15 銅錠、6 火藥、18 鐵粒做 18 發），M1911 吃 .45 ACP（10 銅錠、2 火藥做 30 發），都在彈藥組裝台做。另外再補你兩盒 9mm。"]
 		icon: "minecraft:bow"
 		id: "3A00000000000008"
 		rewards: [{
+			id: "3E00000000000011"
+			table_data: {
+				rewards: [{
+					id: "3E00000000000012"
+					item: {
+						Count: 1
+						id: "tacz:modern_kinetic_gun"
+						tag: {
+							GunCurrentAmmoCount: 0
+							GunFireMode: "SEMI"
+							GunId: "tacz:m870"
+						}
+					}
+					type: "item"
+				}, {
+					id: "3E00000000000013"
+					item: {
+						Count: 1
+						id: "tacz:modern_kinetic_gun"
+						tag: {
+							GunCurrentAmmoCount: 0
+							GunFireMode: "SEMI"
+							GunId: "tacz:m1911"
+						}
+					}
+					type: "item"
+				}]
+			}
+			title: "挑一把副武器"
+			type: "choice"
+		}, {
 			count: 60
 			id: "3E00000000000006"
 			item: {

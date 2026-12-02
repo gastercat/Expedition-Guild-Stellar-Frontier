@@ -178,10 +178,22 @@
 		y: -1.2d
 	}, {
 		dependencies: ["4A00000000000001"]
-		description: ["守城是銃士最好賺的一天。找個高處站好，怪一出現就打。子彈要事先做：10 銅錠加 2 火藥，彈藥組裝台可以做 50 發 9mm。工程部的子彈線蓋好以後，用 Create 壓彈殼更省銅。把材料帶來給工程部看看，公會先補你一盒。"]
+		description: ["守城是銃士最好賺的一天。找個高處站好，怪一出現就打。把子彈材料帶來給工程部看看，軍械部就配你一把 M16A4，三連發，一扣三發剛好清掉擠在牆下的怪。它吃 5.56 步槍彈：彈藥組裝台用 15 銅錠加 3 火藥做 45 發。工程部的子彈線蓋好以後，用 Create 壓彈殼更省銅。另外先補你一盒 9mm。"]
 		icon: "tacz:ammo_box"
 		id: "4E34859F2D912802"
 		rewards: [{
+			id: "EE00000000000456"
+			item: {
+				Count: 1
+				id: "tacz:modern_kinetic_gun"
+				tag: {
+					GunCurrentAmmoCount: 0
+					GunFireMode: "BURST"
+					GunId: "tacz:m16a4"
+				}
+			}
+			type: "item"
+		}, {
 			count: 30
 			id: "EE00000000000409"
 			item: {
