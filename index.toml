@@ -146,7 +146,7 @@ hash = "56872bfaf5715bc50bbc4b0a8637549a11fe5fa4690005cf54e194421ea33e71"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
-hash = "2b3b915dc2835015c275c8b4e73f096b9d79ad47553bf6d9bf5e42f67efc89ff"
+hash = "d64375647adeccc2052943deeec6221ab52b2bb1e10669fd885e9b2255fd95da"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dimension_gates.js"

@@ -157,7 +157,12 @@ function warCry(player, item) {
   }
 
   server.runCommand(`effect give ${uuid} minecraft:resistance ${TAUNT_SECONDS} ${RESISTANCE_AMPLIFIER}`)
-  server.runCommand(`title ${uuid} actionbar {"text":"戰吼！吸引了 ${count} 個敵人","color":"gold"}`)
+  // /title only takes a player selector; a bare UUID is parsed as a generic
+  // entity selector and refused ("Only players may be affected by this
+  // command"), so the action bar never showed before 2026-12-03 (/smoke on
+  // #78). runCommand returns that error to the caller without logging it.
+  // The player name is a player selector.
+  server.runCommand(`title ${player.getProfile().getName()} actionbar {"text":"戰吼！吸引了 ${count} 個敵人","color":"gold"}`)
   server.scheduleInTicks(1, () => player.getCooldowns().addCooldown(item, COOLDOWN_TICKS))
 
   if (!warCryLogged) {
