@@ -322,24 +322,24 @@
 		y: -1.8d
 	}, {
 		dependencies: ["3C00000000000001"]
-		description: ["鐵巨錘砸 Naga 砸到變形了，鍛造部乾脆幫你重鑄一把會燒的。交出鐵巨錘和 4 片 Naga 鱗片（Naga Scale），換一把爐火巨錘（Hearthflame）。按技能鍵會燒掉自己一點血換來抗性，順便把周圍的怪拉過來，跟戰號角一起用剛剛好。"]
-		icon: "simplyswords:hearthflame"
+		description: ["鐵巨錘砸 Naga 砸到變形了，鍛造部乾脆幫你重鑄一把會吸魂的。交出鐵巨錘和 4 片 Naga 鱗片（Naga Scale），換一把聚魂（Soulkeeper）。打中敵人時有機會吸收周圍的靈魂，讓你變得更硬；技能把靈魂放出去，回你的血，再讓附近的敵人打得更慢。"]
+		icon: "simplyswords:soulkeeper"
 		id: "3A00000000000021"
 		rewards: [{
 			id: "EE00000000000325"
 			item: {
 				Count: 1
-				id: "simplyswords:hearthflame"
+				id: "simplyswords:soulkeeper"
 				tag: {
 					AttributeModifiers: [{
-						Amount: 17.75d
+						Amount: 12.64d
 						AttributeName: "minecraft:generic.attack_damage"
 						Name: "eg_evolution_damage"
 						Operation: 0
 						Slot: "mainhand"
 						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
 					}, {
-						Amount: -3.20d
+						Amount: -2.90d
 						AttributeName: "minecraft:generic.attack_speed"
 						Name: "eg_evolution_speed"
 						Operation: 0
@@ -374,24 +374,24 @@
 		y: -0.6d
 	}, {
 		dependencies: ["3C00000000000001"]
-		description: ["戟搆得遠，是好事；能讓怪走不過來，是更好的事。交出鐵戟和 4 片 Naga 鱗片（Naga Scale），換一把冰語（Icewhisper）。拿在手上，身邊的怪會自己變慢；技能會召來一場暴風雪，代價是你會餓得比較快。"]
-		icon: "simplyswords:icewhisper"
+		description: ["戟搆得遠，是好事；能把怪拖到你面前，是更好的事。交出鐵戟和 4 片 Naga 鱗片（Naga Scale），換一把魂焰（Soul Pyre）。技能會跟目標交換位置、把牠凍住，你則獲得急迫和抗性；到位後點燃附近的敵人、把牠們拉過來，幾秒後再換一次位置。"]
+		icon: "simplyswords:soulpyre"
 		id: "3A00000000000022"
 		rewards: [{
 			id: "EE00000000000328"
 			item: {
 				Count: 1
-				id: "simplyswords:icewhisper"
+				id: "simplyswords:soulpyre"
 				tag: {
 					AttributeModifiers: [{
-						Amount: 10.54d
+						Amount: 11.50d
 						AttributeName: "minecraft:generic.attack_damage"
 						Name: "eg_evolution_damage"
 						Operation: 0
 						Slot: "mainhand"
 						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
 					}, {
-						Amount: -2.70d
+						Amount: -2.80d
 						AttributeName: "minecraft:generic.attack_speed"
 						Name: "eg_evolution_speed"
 						Operation: 0

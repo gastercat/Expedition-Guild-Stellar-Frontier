@@ -30,15 +30,15 @@ hash = "b031745419c8ab11e5789aab205272c405d877018b59f463fc8b35f43c725235"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "fc008e6aa9848afab0ef6942d925912cb27ce74deae88f691a885705d68e730a"
+hash = "efd74e40983f3c171b703415d64d444fc5ba9ee894d739b55d6a5dec52fd224c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "9776133eae199b56edc8b9ed6241863e40894d1f8e2e7bb3010d9c225c075a58"
+hash = "10d1c64659fcacc9af32c044019324986cf1de4af607ea85735677393d663833"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "f094f88f98eace2854117702ff1a2e7f795a0244e66ae2da8e012d26c81c6de2"
+hash = "f93b2b381e3a7308b7b199e31fcaaee9ed721b3620ce4e7a84ea38326a78f7e9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -134,7 +134,7 @@ hash = "bc65040e482264dd28675a70c5b5fa50c95afe2320b2c85cb10c333b37cd6ba3"
 
 [[files]]
 file = "kubejs/server_scripts/eg_simplyswords_gates.js"
-hash = "68439acc461e3260e90038b0752802efe886de50d3f60a4287fffc421f0a69cb"
+hash = "ec825f28dc780dbcd0ef8f4c54cee47668aedd002d7bbc47852c721fa2fdb2f6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stages.js"
@@ -146,7 +146,7 @@ hash = "56872bfaf5715bc50bbc4b0a8637549a11fe5fa4690005cf54e194421ea33e71"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
-hash = "99a19724cc86e9703abae0c4421dbbb24b75c408f493a26bd6c67bbf33f55765"
+hash = "d64375647adeccc2052943deeec6221ab52b2bb1e10669fd885e9b2255fd95da"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dimension_gates.js"

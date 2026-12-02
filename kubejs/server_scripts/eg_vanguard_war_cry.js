@@ -28,6 +28,19 @@
 // Confirmed in game on 2026-12-02: iron golems and horses are skipped; zombies,
 // spiders, creepers, skeletons and iceandfire:fire_dragon are taunted. A taunted
 // dragon targets the Vanguard but keeps flying and breathes fire from the air.
+//
+// Forced landing (Chapter 5, decided 2026-12-02): a taunted dragon is grounded
+// for the whole taunt, so the team gets a window to hit it. Every tick the
+// taunt holds, groundFlyer sets flying and hovering to false.
+// EntityDragonBase#move (m_6478_) calls setNoGravity(isHovering() ||
+// isFlying()), so with both false the dragon's own physics turns gravity on and
+// it falls; pushing its position would just be undone by its flight AI.
+// EntityDragonBase does not override fall damage, so the fall costs it vanilla
+// fall damage, which is small next to its 10000 health.
+// Sources: setFlying / setHovering / isFlying / isHovering are public on
+// com.iafenvoy.iceandfire.entity.EntityDragonBase in IceAndFireCE-1.2.7
+// (javap). Not yet confirmed in game: whether its flight AI fights the landing
+// (jitter) and how fast it comes down.
 
 const WAR_CRY_ITEM = 'minecraft:goat_horn'
 const WAR_CRY_STAGE = 'eg.class.vanguard'
@@ -38,6 +51,9 @@ const RESISTANCE_AMPLIFIER = 0  // 0 = Resistance I (-20% damage)
 // Hostile mobs whose mob category may not be MONSTER, so isMonster() could
 // miss them. Bosses take the taunt on purpose: Vanguard holds the boss.
 const TAUNT_EXTRA_TYPES = ['iceandfire:fire_dragon']
+// Dragons fly well out of the normal 8-block reach, so the extra types above
+// are pulled from a larger box.
+const DRAGON_TAUNT_RADIUS = 24
 // Testing aid: log each war cry and, when each taunt ends, how many ticks
 // another entity held the mob's target before it was set back. The check runs
 // before the re-target in the same tick, so it sees what the mob's AI did.
@@ -81,6 +97,14 @@ function endTaunt(taunt) {
   console.info(`[Expedition Guild] War cry result: ${taunt.mob.getType()} target taken by others for ${taunt.stolen} of ${taunt.total} ticks`)
 }
 
+// Keeps a taunted flyer on the ground. Only Ice and Fire dragons have these
+// setters; other mobs are left alone.
+function groundFlyer(mob) {
+  if (typeof mob.setFlying !== 'function' || typeof mob.setHovering !== 'function') return
+  mob.setFlying(false)
+  mob.setHovering(false)
+}
+
 // Returns true while the taunt should keep running.
 function holdTaunt(taunt) {
   if (taunt.ticksLeft <= 0 || !taunt.mob.isAlive() || !taunt.player.isAlive()) return false
@@ -90,6 +114,7 @@ function holdTaunt(taunt) {
     taunt.stolen++
     taunt.mob.setTarget(taunt.player)
   }
+  groundFlyer(taunt.mob)
   return true
 }
 
@@ -107,18 +132,24 @@ function warCry(player, item) {
   if (!player.stages.has(WAR_CRY_STAGE)) return
 
   const server = player.getServer()
-  const box = player.getBoundingBox().inflate(TAUNT_RADIUS)
   const uuid = String(player.getStringUuid())
   const taunted = []
+  const tauntedUuids = []
   const skipped = []
-  player.level.getEntitiesWithin(box).forEach(mob => {
+  const tryTaunt = (mob, onlyExtraTypes) => {
+    const mobUuid = String(mob.getStringUuid())
+    if (tauntedUuids.includes(mobUuid)) return
+    if (onlyExtraTypes && !TAUNT_EXTRA_TYPES.includes(String(mob.getType()))) return
     if (!shouldTaunt(mob, player)) {
-      if (WAR_CRY_DEBUG && !mob.isPlayer() && mob.isLiving()) skipped.push(String(mob.getType()))
+      if (WAR_CRY_DEBUG && !onlyExtraTypes && !mob.isPlayer() && mob.isLiving()) skipped.push(String(mob.getType()))
       return
     }
     startTaunt(mob, player, uuid)
+    tauntedUuids.push(mobUuid)
     taunted.push(String(mob.getType()))
-  })
+  }
+  player.level.getEntitiesWithin(player.getBoundingBox().inflate(TAUNT_RADIUS)).forEach(mob => tryTaunt(mob, false))
+  player.level.getEntitiesWithin(player.getBoundingBox().inflate(DRAGON_TAUNT_RADIUS)).forEach(mob => tryTaunt(mob, true))
   const count = taunted.length
 
   if (WAR_CRY_DEBUG) {
@@ -126,7 +157,12 @@ function warCry(player, item) {
   }
 
   server.runCommand(`effect give ${uuid} minecraft:resistance ${TAUNT_SECONDS} ${RESISTANCE_AMPLIFIER}`)
-  server.runCommand(`title ${uuid} actionbar {"text":"戰吼！吸引了 ${count} 個敵人","color":"gold"}`)
+  // /title only takes a player selector; a bare UUID is parsed as a generic
+  // entity selector and refused ("Only players may be affected by this
+  // command"), so the action bar never showed before 2026-12-03 (/smoke on
+  // #78). runCommand returns that error to the caller without logging it.
+  // The player name is a player selector.
+  server.runCommand(`title ${player.getProfile().getName()} actionbar {"text":"戰吼！吸引了 ${count} 個敵人","color":"gold"}`)
   server.scheduleInTicks(1, () => player.getCooldowns().addCooldown(item, COOLDOWN_TICKS))
 
   if (!warCryLogged) {

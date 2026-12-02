@@ -233,7 +233,7 @@ Mitigation:
 
 龍災的三種事件：火龍襲城（近戰破甲、城牆壓力）、冰龍封境（魔法控場、凍結補給）、雷龍空襲（槍械對空、遠距威脅）。
 
-現況：Ch5 結局在 Invasion 第 8 波時用 KubeJS 召喚一條第 4 階段的火龍（`kubejs/server_scripts/eg_dragon_finale.js`）；龍不破壞方塊、不自然生成（`config/iceandfire/iaf-common.json`）。冰龍、雷龍與龍鋼研究還沒做。
+現況：Ch5 結局在 Invasion 第 8 波時用 KubeJS 召喚一條第 4 階段的火龍（`kubejs/server_scripts/eg_dragon_finale.js`）；龍不破壞方塊、不自然生成（`config/iceandfire/iaf-common.json`）。冰龍、雷龍與龍鋼研究還沒做。2026-12-02 決定、2026-12-03 實作：Ch5 由前鋒的戰吼負責「落地破甲」階段，被嘲諷的龍在 6 秒內每個 tick 被設成不在飛行，自己的物理會打開重力落地，全隊趁這段時間集火；其他龍災階段（元素盾、核心）仍未實作。
 
 ### 13.4 大數字顯示
 
