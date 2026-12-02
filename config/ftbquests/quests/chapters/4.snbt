@@ -418,24 +418,24 @@
 		y: -1.8d
 	}, {
 		dependencies: ["4D00000000000001"]
-		description: ["入侵軍死了那麼多，靈魂總得有地方去。交出爐火巨錘和 4 個裂隙通量，換一把聚魂（Soulkeeper）。打中敵人時有機會吸收周圍的靈魂，讓你變得更硬；技能把靈魂放出去，回你的血，再讓附近的敵人打得更慢。"]
-		icon: "simplyswords:soulkeeper"
+		description: ["入侵軍死了那麼多，聚魂也吸飽了。鍛造部把它換成一把會自己回血的重錘。交出聚魂和 4 個裂隙通量，換一把蜂巢之心（Hiveheart）。打中時會放出一隻憤怒的蜜蜂去叮目標；技能讓蜂群改做蜂蜜，持續幫你回血。守城要撐整晚，就靠它。"]
+		icon: "simplyswords:hiveheart"
 		id: "4A00000000000021"
 		rewards: [{
 			id: "EE00000000000435"
 			item: {
 				Count: 1
-				id: "simplyswords:soulkeeper"
+				id: "simplyswords:hiveheart"
 				tag: {
 					AttributeModifiers: [{
-						Amount: 19.00d
+						Amount: 21.00d
 						AttributeName: "minecraft:generic.attack_damage"
 						Name: "eg_evolution_damage"
 						Operation: 0
 						Slot: "mainhand"
 						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
 					}, {
-						Amount: -2.90d
+						Amount: -3.00d
 						AttributeName: "minecraft:generic.attack_speed"
 						Name: "eg_evolution_speed"
 						Operation: 0
@@ -454,8 +454,8 @@
 		}, {
 			consume_items: true
 			id: "EE00000000000433"
-			item: "simplyswords:hearthflame"
-			title: "交出爐火巨錘"
+			item: "simplyswords:soulkeeper"
+			title: "交出聚魂"
 			type: "item"
 		}, {
 			consume_items: true
@@ -465,29 +465,29 @@
 			title: "交出 4 個裂隙通量"
 			type: "item"
 		}]
-		title: "遺兵覺醒：聚魂"
+		title: "遺兵覺醒：蜂巢之心"
 		x: 10.5d
 		y: -0.6d
 	}, {
 		dependencies: ["4D00000000000001"]
-		description: ["冰語守城很好用，但龍不怕冷。鍛造部建議換一把貼身用的。交出冰語和 4 個裂隙通量，換一把穿芯（Wickpiercer）。它是三叉戟，搆得沒有戟遠，但技能點燃後攻速大增，每一擊打兩下。"]
-		icon: "simplyswords:wickpiercer"
+		description: ["魂焰把怪拉過來，冰語讓牠們走不掉。交出魂焰和 4 個裂隙通量，換一把冰語（Icewhisper）。拿在手上，身邊的怪會自己變慢；技能會召來一場暴風雪，代價是你會餓得比較快。守城的時候，城門前就是它的地盤。"]
+		icon: "simplyswords:icewhisper"
 		id: "4A00000000000022"
 		rewards: [{
 			id: "EE00000000000438"
 			item: {
 				Count: 1
-				id: "simplyswords:wickpiercer"
+				id: "simplyswords:icewhisper"
 				tag: {
 					AttributeModifiers: [{
-						Amount: 10.58d
+						Amount: 15.92d
 						AttributeName: "minecraft:generic.attack_damage"
 						Name: "eg_evolution_damage"
 						Operation: 0
 						Slot: "mainhand"
 						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
 					}, {
-						Amount: -2.10d
+						Amount: -2.70d
 						AttributeName: "minecraft:generic.attack_speed"
 						Name: "eg_evolution_speed"
 						Operation: 0
@@ -506,8 +506,8 @@
 		}, {
 			consume_items: true
 			id: "EE00000000000436"
-			item: "simplyswords:icewhisper"
-			title: "交出冰語"
+			item: "simplyswords:soulpyre"
+			title: "交出魂焰"
 			type: "item"
 		}, {
 			consume_items: true
@@ -517,7 +517,7 @@
 			title: "交出 4 個裂隙通量"
 			type: "item"
 		}]
-		title: "遺兵覺醒：穿芯"
+		title: "遺兵覺醒：冰語"
 		x: 10.5d
 		y: 0.6d
 	}, {

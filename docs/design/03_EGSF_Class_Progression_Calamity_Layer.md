@@ -49,13 +49,13 @@ Do Not Use For: Immediate v0.8.x implementation, current installed mod list, act
 
 | 階段 | 章節 | 武器來源 | 狀態 |
 | --- | --- | --- | --- |
-| 前期 | Ch1–5 | Simply Swords 的獨特武器，搭配 Better Combat 的連擊動作。2026-12-02 選定：長劍 → 正義遺劍 → 日炎；巨錘 → 爐火巨錘 → 聚魂；戟 → 冰語 → 穿芯。擊敗該章 Boss 後交出舊武器與材料進化，三條線同一階面板 DPS 相同 | 已實作進化任務（Ch3、Ch4） |
+| 前期 | Ch1–5 | Simply Swords 的獨特武器，搭配 Better Combat 的連擊動作。2026-12-03 Project Maintainer 與朋友討論後定案（Ch3 → Ch4 → Ch5）：長劍 → 正義遺劍 → 日炎 → 覺醒巫妖劍；巨錘 → 聚魂 → 蜂巢之心 → 爐火巨錘；戟 → 魂焰（Soul Pyre）→ 冰語 → 雷霆烙印。（2026-12-02 原本是巨錘 → 爐火巨錘 → 聚魂、戟 → 冰語 → 穿芯。）擊敗該章 Boss 後交出舊武器與材料進化，三條線同一階面板 DPS 相同 | 已實作進化任務（Ch3、Ch4、Ch5） |
 | 中期 | Ch6 | L_Ender's Cataclysm 的重盾與戰鎚 | 未安裝 |
 | 後期 | Ch9–10 | Celestisynth；配方要放入中期武器 | 未安裝 |
 | 大後期 | Ch11 | Re:Avaritia；要集齊多把天神劍的技能核心才能合成 | 未安裝 |
 
 - `v1.0.0`（Ch0–5）只用到前期。
-- 職業技能：戰吼（吹響山羊角，拉住附近怪物的仇恨並獲得抗性），見 `kubejs/server_scripts/eg_vanguard_war_cry.js`。之後可以隨階段強化戰吼的範圍或冷卻。
+- 職業技能：戰吼（吹響山羊角，拉住附近怪物的仇恨並獲得抗性），見 `kubejs/server_scripts/eg_vanguard_war_cry.js`。2026-12-03 起被拉住的 Ice and Fire 龍會在嘲諷期間被強制降落，龍的拉怪範圍是 24 格（一般怪物 8 格）。之後可以隨階段強化戰吼的範圍或冷卻。
 - 每人 DPS 目標：Ch1 10、Ch3 15、Ch4 22、Ch5 30。Ch5 的龍目標血量 10000，3 人大約打 13 分鐘。
 - 不採用：Tetra（跟 Simply Swords 重疊）、Marium's Soulslike Weaponry、Epic Fight（跟 Better Combat 互斥）。見 `05` §12。
 

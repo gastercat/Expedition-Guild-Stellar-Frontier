@@ -27,7 +27,7 @@
 		y: 0.0d
 	}, {
 		dependencies: ["5A00000000000001"]
-		description: ["火龍會噴火、會飛，碰到牠才開始找弓就太晚了。盾牌、弓箭和子彈都要備好，遠程是主力。公會補你們兩瓶抗火藥水，再發一份催化劑；三個部門都準備好了再拿去用。"]
+		description: ["火龍會噴火、會飛，碰到牠才開始找弓就太晚了。盾牌、弓箭和子彈都要備好。打法是這樣：前鋒在龍靠近時吹戰號角，被拉住的龍會被硬拖到地上 6 秒，全隊趁這段時間集火；龍又飛起來時，換銃士和奧術師從遠處打。公會補你們兩瓶抗火藥水，再發一份催化劑；三個部門都準備好了再拿去用。"]
 		icon: "minecraft:shield"
 		id: "611F9BF133449581"
 		rewards: [{
@@ -109,7 +109,7 @@
 		y: 1.2d
 	}, {
 		dependencies: ["611F9BF133449581", "15163220533E1798", "404FB0539DF1497E"]
-		description: ["回到 Nexus，開一場新的入侵。撐到第八波時，火龍就會現身。牠不歸入侵軍指揮，會直接找人下手，所以別讓所有人擠在 Nexus 旁邊。催化劑在軍械部領。"]
+		description: ["回到 Nexus，開一場新的入侵。撐到第八波時，火龍就會現身。牠不歸入侵軍指揮，會直接找人下手，所以別讓所有人擠在 Nexus 旁邊。前鋒的戰號角對龍的範圍比較大（24 格），龍一俯衝就吹。催化劑在軍械部領。"]
 		icon: "invmod:nexus_core"
 		id: "77AF87B38C8FDB01"
 		tasks: [{
@@ -198,6 +198,227 @@
 		}]
 		title: "奧術院：雷暴"
 		x: 1.5d
+		y: 2.4d
+	}, {
+		dependencies: ["5A00000000000001"]
+		description: ["日炎燒得動入侵軍，燒不動火龍。鍛造部說最後一階要換一把會自己找目標的。交出日炎和 6 個裂隙通量，換一把覺醒巫妖劍（Awakened Lichblade）。它是雙手大劍，身邊繞著一圈受折磨的靈魂，持續傷害附近的敵人；技能派靈魂去打遠處的目標，龍飛在天上也追得到，靈魂回來時還會給你吸收護盾。"]
+		icon: "simplyswords:awakened_lichblade"
+		id: "5A00000000000021"
+		rewards: [{
+			id: "5F00000000000002"
+			item: {
+				Count: 1
+				id: "simplyswords:awakened_lichblade"
+				tag: {
+					AttributeModifiers: [{
+						Amount: 24.00d
+						AttributeName: "minecraft:generic.attack_damage"
+						Name: "eg_evolution_damage"
+						Operation: 0
+						Slot: "mainhand"
+						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
+					}, {
+						Amount: -2.80d
+						AttributeName: "minecraft:generic.attack_speed"
+						Name: "eg_evolution_speed"
+						Operation: 0
+						Slot: "mainhand"
+						UUID: [I;-98353636,1098926181,-1340359474,-1752847197]
+					}]
+				}
+			}
+			type: "item"
+		}]
+		tasks: [{
+			id: "5F00000000000003"
+			stage: "eg.class.vanguard"
+			title: "公會認證：前鋒"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			id: "5F00000000000004"
+			item: "simplyswords:sunfire"
+			title: "交出日炎"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 6
+			id: "5F00000000000005"
+			item: "invmod:rift_flux"
+			title: "交出 6 個裂隙通量"
+			type: "item"
+		}]
+		title: "遺兵覺醒：覺醒巫妖劍"
+		x: 0.0d
+		y: 3.6d
+	}, {
+		dependencies: ["5A00000000000001"]
+		description: ["蜂巢之心治得了傷，敲不破龍鱗。最後一階，鍛造部把爐火巨錘燒到最燙。交出蜂巢之心和 6 個裂隙通量，換一把爐火巨錘（Hearthflame）。每一擊都很慢、很重，龍被戰吼拉下來的那幾秒就是它的回合。技能燒掉自己一點血換來抗性，順便把周圍的怪拉過來。火龍不怕燒，但怕鎚子。"]
+		icon: "simplyswords:hearthflame"
+		id: "5A00000000000022"
+		rewards: [{
+			id: "5F00000000000006"
+			item: {
+				Count: 1
+				id: "simplyswords:hearthflame"
+				tag: {
+					AttributeModifiers: [{
+						Amount: 36.50d
+						AttributeName: "minecraft:generic.attack_damage"
+						Name: "eg_evolution_damage"
+						Operation: 0
+						Slot: "mainhand"
+						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
+					}, {
+						Amount: -3.20d
+						AttributeName: "minecraft:generic.attack_speed"
+						Name: "eg_evolution_speed"
+						Operation: 0
+						Slot: "mainhand"
+						UUID: [I;-98353636,1098926181,-1340359474,-1752847197]
+					}]
+				}
+			}
+			type: "item"
+		}]
+		tasks: [{
+			id: "5F00000000000007"
+			stage: "eg.class.vanguard"
+			title: "公會認證：前鋒"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			id: "5F00000000000008"
+			item: "simplyswords:hiveheart"
+			title: "交出蜂巢之心"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 6
+			id: "5F00000000000009"
+			item: "invmod:rift_flux"
+			title: "交出 6 個裂隙通量"
+			type: "item"
+		}]
+		title: "遺兵覺醒：爐火巨錘"
+		x: 1.5d
+		y: 3.6d
+	}, {
+		dependencies: ["5A00000000000001"]
+		description: ["冰語拖得住入侵軍，拖不住會飛的東西。換一把會打雷的。交出冰語和 6 個裂隙通量，換一把雷霆烙印（Thunderbrand）。技能先蓄力打一圈範圍傷害，蓄滿後往前衝刺，路上的敵人吃到巨大傷害；打中時還有機率重置冷卻。"]
+		icon: "simplyswords:thunderbrand"
+		id: "5A00000000000023"
+		rewards: [{
+			id: "5F0000000000000A"
+			item: {
+				Count: 1
+				id: "simplyswords:thunderbrand"
+				tag: {
+					AttributeModifiers: [{
+						Amount: 22.08d
+						AttributeName: "minecraft:generic.attack_damage"
+						Name: "eg_evolution_damage"
+						Operation: 0
+						Slot: "mainhand"
+						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
+					}, {
+						Amount: -2.70d
+						AttributeName: "minecraft:generic.attack_speed"
+						Name: "eg_evolution_speed"
+						Operation: 0
+						Slot: "mainhand"
+						UUID: [I;-98353636,1098926181,-1340359474,-1752847197]
+					}]
+				}
+			}
+			type: "item"
+		}]
+		tasks: [{
+			id: "5F0000000000000B"
+			stage: "eg.class.vanguard"
+			title: "公會認證：前鋒"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			id: "5F0000000000000C"
+			item: "simplyswords:icewhisper"
+			title: "交出冰語"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 6
+			id: "5F0000000000000D"
+			item: "invmod:rift_flux"
+			title: "交出 6 個裂隙通量"
+			type: "item"
+		}]
+		title: "遺兵覺醒：雷霆烙印"
+		x: 3.0d
+		y: 3.6d
+	}, {
+		dependencies: ["5A00000000000001"]
+		description: ["格洛克 17 打不穿龍鱗。軍械部開放三把長槍給銃士挑：SVD 狙擊槍（7.62x54，單發最高、最適合對空）、SKS Tactical（7.62x39，半自動精準步槍）、M16A4（5.56，三連發）。交出 6 個裂隙通量換一把。子彈在彈藥組裝台做，這三種彈殼也能用 Ch4 的子彈線壓。"]
+		icon: "tacz:ammo_box"
+		id: "5A00000000000024"
+		rewards: [{
+			id: "5F0000000000000E"
+			table_data: {
+				rewards: [{
+					id: "5F0000000000000F"
+					item: {
+						Count: 1
+						id: "tacz:modern_kinetic_gun"
+						tag: {
+							GunCurrentAmmoCount: 0
+							GunFireMode: "SEMI"
+							GunId: "tacz:svd"
+						}
+					}
+					type: "item"
+				}, {
+					id: "5F00000000000010"
+					item: {
+						Count: 1
+						id: "tacz:modern_kinetic_gun"
+						tag: {
+							GunCurrentAmmoCount: 0
+							GunFireMode: "SEMI"
+							GunId: "tacz:sks_tactical"
+						}
+					}
+					type: "item"
+				}, {
+					id: "5F00000000000011"
+					item: {
+						Count: 1
+						id: "tacz:modern_kinetic_gun"
+						tag: {
+							GunCurrentAmmoCount: 0
+							GunFireMode: "BURST"
+							GunId: "tacz:m16a4"
+						}
+					}
+					type: "item"
+				}]
+			}
+			title: "挑一把屠龍槍械"
+			type: "choice"
+		}]
+		tasks: [{
+			id: "5F00000000000012"
+			stage: "eg.class.gunner"
+			title: "公會認證：銃士"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			count: 6
+			id: "5F00000000000013"
+			item: "invmod:rift_flux"
+			title: "交出 6 個裂隙通量"
+			type: "item"
+		}]
+		title: "軍械部：屠龍槍械"
+		x: 3.0d
 		y: 2.4d
 	}]
 	title: "第 5 章：災變與龍"
