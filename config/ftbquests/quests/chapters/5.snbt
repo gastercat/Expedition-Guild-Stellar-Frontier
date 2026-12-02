@@ -184,6 +184,11 @@
 			type: "command"
 		}]
 		tasks: [{
+			id: "5F00000000000001"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
 			consume_items: true
 			count: 2
 			id: "EE00000000000520"

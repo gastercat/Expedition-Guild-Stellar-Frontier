@@ -64,6 +64,13 @@ Vanguard 有一個職業技能（戰吼），Gunner 和 Arcanist 目前只有起
 - Ch5：第一個任務依賴 Ch4 守住 Nexus。
 - Ch6–11：沒有依賴 Ch5。
 
+**維度門檻**（`kubejs/startup_scripts/eg_dimension_gates.js`）：
+
+- 進入暮色森林需要 `eg.gate.first_hunt_ready`，也就是領過 Ch2「四個部門都點頭了」的獎勵。Ch3 的任務雖然一開始就看得到，但沒完成 Ch2 開不了傳送門。
+- 進入 Ad Astra 的任何星球或軌道需要 `eg.gate.astral_license_preapproved`。目前沒有任務發這個 stage（Ch7 預告章節原本會發，已拿掉），所以 v1.0.0 不能上太空。
+
+**職業限定任務**：三職業的演習（Ch3）、守城準備（Ch4）、遺兵覺醒、法器調律、軍械改裝與奧術院：雷暴，都多了一個 FTB Quests 的 `gamestage` 條件，只有對應職業能完成。「演習完成」與「職業就位」是任一完成即可，單人不會卡住。`eg_classes.js` 會把職業 stage 同步成同名的實體標籤，因為 FTB Quests 的 `gamestage` 任務在這個 pack 讀的是實體標籤。
+
 Ch1–3 要不要改成依序解鎖，還沒決定。
 
 ## Ch6–11：預告
@@ -73,7 +80,7 @@ Ch1–3 要不要改成依序解鎖，還沒決定。
 | 章 | 標題 | 預告的方向 | 發放的 stage |
 | --- | --- | --- | --- |
 | 6 | 【預告】第 6 章：中階職業裝備 | 三職業升階材料、武器記憶、神器規範 | `eg.chapter.6.mid_gear`、`eg.gate.mid_gear_certified` |
-| 7 | 【預告】第 7 章：星界遠征準備 | Ad Astra 發射準備、材料分艙、Create 加工計畫 | `eg.chapter.7.astral_prep`、`eg.gate.astral_license_preapproved` |
+| 7 | 【預告】第 7 章：星界遠征準備 | Ad Astra 發射準備、材料分艙、Create 加工計畫 | `eg.chapter.7.astral_prep`（`eg.gate.astral_license_preapproved` 留給正式的 Ch7，預告章節不再發） |
 | 8 | 【預告】第 8 章：月球 / 火星前哨站 | 降落點、短期生存、前哨站評級 | `eg.chapter.8.outpost_rating` |
 | 9 | 【預告】第 9 章：跨職業融合 | Spellblade、Arcane Ballistics 等融合職業、星界灌注 | `eg.chapter.9.hybridization`、`eg.gate.fusion_certified` |
 | 10 | 【預告】第 10 章：終局災厄 | 禁忌研究、星界兵站、終局 gate | `eg.chapter.10.endgame_calamity`、`eg.gate.endgame_preapproved` |

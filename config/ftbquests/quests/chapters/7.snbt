@@ -209,11 +209,6 @@
 			command: "gamestage add @s eg.chapter.7.astral_prep"
 			id: "7C00000000000001"
 			type: "command"
-		}, {
-			auto: "disabled"
-			command: "gamestage add @s eg.gate.astral_license_preapproved"
-			id: "7C00000000000002"
-			type: "command"
 		}]
 		tasks: [{
 			count: 4

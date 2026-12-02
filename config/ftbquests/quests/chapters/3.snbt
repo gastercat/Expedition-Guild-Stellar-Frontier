@@ -54,6 +54,11 @@
 			type: "item"
 		}]
 		tasks: [{
+			id: "3F00000000000001"
+			stage: "eg.class.vanguard"
+			title: "公會認證：前鋒"
+			type: "gamestage"
+		}, {
 			id: "3A00000000000007"
 			item: "minecraft:shield"
 			title: "帶上一面盾牌"
@@ -80,6 +85,11 @@
 			type: "item"
 		}]
 		tasks: [{
+			id: "3F00000000000005"
+			stage: "eg.class.gunner"
+			title: "公會認證：銃士"
+			type: "gamestage"
+		}, {
 			id: "3E00000000000007"
 			item: "tacz:modern_kinetic_gun"
 			title: "帶上你的槍"
@@ -99,6 +109,11 @@
 			type: "item"
 		}]
 		tasks: [{
+			id: "3F00000000000007"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
 			id: "3A00000000000010"
 			item: "irons_spellbooks:copper_spell_book"
 			title: "帶上法術書"
@@ -161,7 +176,7 @@
 		y: -0.6d
 	}, {
 		dependencies: ["EE00000000000301", "6482124F53E14EF8"]
-		description: ["這顆鑽石是門票。挖一個 2×2 的水池，四周種滿花，把鑽石丟進水裡，傳送門就會打開。"]
+		description: ["這顆鑽石是門票。挖一個 2×2 的水池，四周種滿花，把鑽石丟進水裡，傳送門就會打開。傳送門只放行領過第 2 章「四個部門都點頭了」獎勵的人，還沒領的先回去簽完。"]
 		icon: "minecraft:diamond"
 		id: "EE00000000000306"
 		rewards: [{
@@ -284,6 +299,11 @@
 			type: "item"
 		}]
 		tasks: [{
+			id: "3F00000000000002"
+			stage: "eg.class.vanguard"
+			title: "公會認證：前鋒"
+			type: "gamestage"
+		}, {
 			consume_items: true
 			id: "EE00000000000320"
 			item: "simplyswords:iron_longsword"
@@ -331,6 +351,11 @@
 			type: "item"
 		}]
 		tasks: [{
+			id: "3F00000000000003"
+			stage: "eg.class.vanguard"
+			title: "公會認證：前鋒"
+			type: "gamestage"
+		}, {
 			consume_items: true
 			id: "EE00000000000323"
 			item: "simplyswords:iron_greathammer"
@@ -378,6 +403,11 @@
 			type: "item"
 		}]
 		tasks: [{
+			id: "3F00000000000004"
+			stage: "eg.class.vanguard"
+			title: "公會認證：前鋒"
+			type: "gamestage"
+		}, {
 			consume_items: true
 			id: "EE00000000000326"
 			item: "simplyswords:iron_halberd"
@@ -416,6 +446,11 @@
 			type: "command"
 		}]
 		tasks: [{
+			id: "3F00000000000008"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
 			consume_items: true
 			count: 4
 			id: "EE00000000000329"
@@ -496,6 +531,11 @@
 			type: "choice"
 		}]
 		tasks: [{
+			id: "3F00000000000006"
+			stage: "eg.class.gunner"
+			title: "公會認證：銃士"
+			type: "gamestage"
+		}, {
 			consume_items: true
 			count: 4
 			id: "EE00000000000345"
