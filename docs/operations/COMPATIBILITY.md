@@ -73,6 +73,7 @@
 - Modrinth project／version：`LNytGWDc`／`8amzvn9x`
 - 目前 metadata 中沒有明示的 `pin` 欄位。
 - 測試狀態：v0.8.1 RC smoke-test 紀錄中為 `TESTED`。
+- Create: TaCZ Automation（`createtaczauto-1.4.8-forge-1.20.1.jar`，All Rights Reserved，作者允許 CurseForge／Modrinth 模組包使用，經 Modrinth 下載，project／version `ODSZapix`／`3MDrzPVe`）為 `CURRENTLY_INSTALLED`。CurseForge 上有 1.5.0，但 Modrinth 的 1.20.1 Forge 最新版是 1.4.8。Ch4 子彈線用它把黃銅粒壓成彈殼，6 個彈殼加 1 小撮火藥合成 6 發子彈；**沒有任何配方會產出槍**，所以不會繞過 `eg_tacz_gates.js`。`mods.toml` 只宣告依賴 `minecraft`，Create 與 TaCZ 由 pack 自己保證。jar 只註冊物品，沒有 mixin。17 種彈殼都由黃銅粒壓成，靠工作盆的過濾格選口徑（`BasinRecipe` 用 `basin.getFilter().test(產出)` 過濾，bytecode 確認）。`kubejs/server_scripts/eg_create_supply.js` 移除 `emxarms` 槍包的 14 條配方（子彈與彈殼），因為它們沒有載入條件，會在 JEI 做出無效的子彈。`fibers` 與 `lradd` 的配方帶 `forge:mod_loaded` 條件，沒裝對應 mod 就不會載入，不用刪；`lradd` 的會在之後加 CIBR 槍包與 LesRaisins 時自動生效。server log 會留 3 條無害的警告：`pile_to_pinch`、`pinch_to_pile_recipe` 用到 Create Big Cannons 的物品（加 CBC 後就會正常），`large_gunpowder_recipe_2` 是 mod 本身 JSON 寫錯。沒有覆寫設定。
 
 ### 太空探索
 

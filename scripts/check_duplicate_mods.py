@@ -41,11 +41,19 @@ FORBIDDEN_HINTS = [
 ]
 
 
+def matches_hint(stem: str, hint: str) -> bool:
+    """hint 要是完整的詞：前後是開頭、結尾、`-`、`_` 或版本數字。
+
+    單純的子字串比對會把 createtaczauto 這類 Create addon 當成 Create 本體。
+    """
+    return re.search(rf"(?:^|[-_]){re.escape(hint)}(?:$|[-_]|\d)", stem) is not None
+
+
 def canonical_name(filename: str) -> str:
     lower = filename.lower()
     stem = re.sub(r"\.jar$", "", lower)
     for canonical, hints in KNOWN_MODS.items():
-        if any(hint in stem for hint in hints):
+        if any(matches_hint(stem, hint) for hint in hints):
             return canonical
     stem = re.sub(r"[-_]?mc?1\.20\.1", "", stem)
     stem = re.sub(r"[-_]?forge", "", stem)

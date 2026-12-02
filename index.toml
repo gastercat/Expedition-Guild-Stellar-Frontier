@@ -30,7 +30,7 @@ hash = "6cc3b34600465880eff0966d006fac49a83d7ec059a91f505e0c3db083e4a19d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "57938ae2a527ef1666555d8246af59b05750205f42f9523f4a21da10be5a819c"
+hash = "7a54991cb44c10d9a7b4c5d363ed47fa0524bb573ed53e932ce44956beed7f01"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
@@ -90,7 +90,7 @@ hash = "b0b4f978dd3e0fd862c7ebaad90a747e4e1814405646f262848860e568bdbb69"
 
 [[files]]
 file = "kubejs/server_scripts/eg_create_supply.js"
-hash = "5a96da7079f624d4afc33877352dc54c15dc74bc0402671e028b66409c4c58f4"
+hash = "a1420449074a988dcae50a29e4688e39476d78f2b17328127c9688161070ecc2"
 
 [[files]]
 file = "kubejs/server_scripts/eg_dragon_finale.js"
@@ -182,6 +182,11 @@ metafile = true
 [[files]]
 file = "mods/clumps.pw.toml"
 hash = "903352ffbd84d4b95fed905893f4715d9c3f88ec9fff6fb06f6e359e0b839dc3"
+metafile = true
+
+[[files]]
+file = "mods/create-tacz-automation.pw.toml"
+hash = "ede39a5a2d5c7b934069ff3bbf322e10ea0ba95c4a55bf2e4b4b899ad243068c"
 metafile = true
 
 [[files]]
