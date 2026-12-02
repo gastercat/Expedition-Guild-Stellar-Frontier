@@ -111,7 +111,7 @@ tag: {
 
 ## FTB Quests 選擇獎勵（內嵌 reward table）
 
-`type: "choice"` 讓玩家從清單挑一個。清單用 `table_data` 直接寫在 reward 裡，不需要另外的 `reward_tables/` 檔案；`table_id` 在 ftb-quests-forge-2001.4.22 是以 long 讀取，不要用。來源：jar 內 `quest/reward/RandomReward#readData`（`table_id`／`table_data`）與 `quest/loot/RewardTable#readData`（`rewards`、選填 `weight`）。2026-11-29 在 Ch1 Vanguard 登記遊戲內確認：領取時出現選擇畫面，只拿到選的那一項。
+`type: "choice"` 讓玩家從清單挑一個。清單用 `table_data` 直接寫在 reward 裡，不需要另外的 `reward_tables/` 檔案。要讓多個任務共用同一張表，見下一節的 `table_id`。來源：jar 內 `quest/reward/RandomReward#readData`（`table_id`／`table_data`）與 `quest/loot/RewardTable#readData`（`rewards`、選填 `weight`）。2026-11-29 在 Ch1 Vanguard 登記遊戲內確認：領取時出現選擇畫面，只拿到選的那一項。
 
 ```snbt
 {
@@ -125,6 +125,59 @@ tag: {
   }
   title: "挑一把前鋒武器"
   type: "choice"
+}
+```
+
+## FTB Quests 隨機獎勵與共用 reward table
+
+2026-12-02 在「遺物鑑定所」遊戲內確認（ftb-quests-forge-2001.4.22）：交出頭像後從共用的表抽 1 個飾品；`can_repeat: true` 的任務領完獎勵會重置，可以再交一次。
+
+表放在 `config/ftbquests/quests/reward_tables/<id 小寫>.snbt`。這是 FTB Quests 自己存檔的寫法（dedicated server 載入再存回後內容完全不變），`type` 省略時就是 `item`，`weight` 預設 1：
+
+```snbt
+{
+	id: "6F000000000000A1"
+	loot_size: 1
+	order_index: 0
+	rewards: [
+		{ item: "artifacts:anglers_hat" }
+		{ item: "artifacts:whoopee_cushion", weight: 0.5f }
+	]
+	title: "遺物鑑定所：基本池"
+}
+```
+
+任務用 `type: "random"` 加 `table_id` 引用。`table_id` 是表的 16 位 hex ID 轉成十進位的 long（`6F000000000000A1` → `7998392938210001057L`）。表的 ID 要選 `8000000000000000` 以下，不然轉成 long 會變負數：
+
+```snbt
+{
+	can_repeat: true
+	rewards: [{
+		id: "7F00000000000030"
+		table_id: 7998392938210001057L
+		type: "random"
+	}]
+	tasks: [{
+		consume_items: true
+		id: "7F00000000000010"
+		item: "twilightforest:naga_trophy"
+		type: "item"
+	}]
+}
+```
+
+來源：jar 內 `quest/loot/RewardTable#readData`（`rewards`、`weight`、`loot_size`）、`quest/reward/RandomReward#readData`（`table_id`）、`quest/Quest`（`can_repeat`）。檢查方法：server `latest.log` 的 `Loaded ... N reward tables`。
+
+## FTB Quests 章節群組
+
+`config/ftbquests/quests/chapter_groups.snbt` 列出群組，章節的 `group` 填群組 ID；`group: ""` 的章節在最上面（主線），群組在下面。群組只有 `id` 與 `title`（jar 內 `quest/ChapterGroup`）。2026-12-02 依 Yoi 回饋把「遺物鑑定所」移進「公會設施」群組；群組的顯示還沒在遊戲內確認。
+
+```snbt
+{
+	chapter_groups: [{
+		id: "6F00000000000002"
+		title: "公會設施"
+	}]
 }
 ```
 
@@ -168,6 +221,30 @@ ServerEvents.recipes(event => {
 ```
 
 mod 自訂的配方類型也適用，例如 Iron's Spells 的煉藥釜（`irons_spellbooks:alchemist_cauldron/brew_rare_ink`，2026-11-29 確認）。確認方法：`latest.log` 的 KubeJS 行會寫 `Added 0 recipes, removed 1 recipes, ... with 0 failed recipes`。配方 ID 是 jar 內 `data/<namespace>/recipes/<path>.json` 的路徑。
+
+- 帶 `conditions: [{type: "forge:mod_loaded", ...}]` 的配方，對應 mod 沒裝時根本不會載入，`event.remove` 也就刪不到（不會報錯，只是 `removed` 的數字少一）。刪之前先看配方 JSON 有沒有 `conditions`。2026-12-02 在 `createtaczauto:ray_gun_ammo` 上確認。
+
+## KubeJS 新增其他 mod 的配方（`event.custom`）
+
+2026-12-02 遊戲內確認（kubejs-forge-2001.6.5）：pack 沒有 KubeJS 的 Create addon，所以用核心的 `event.custom` 直接寫 Create 的配方 JSON。鍵名照抄 mod jar 內同類型的配方（這裡是 `create-1.20.1-6.0.8.jar` 的 `data/create/recipes/mixing/dough_by_mixing.json`）。`.id()` 給配方固定的 ID。
+
+```js
+ServerEvents.recipes(event => {
+  event.custom({
+    type: 'create:mixing',
+    ingredients: [
+      { tag: 'forge:dyes/black' },
+      { item: 'minecraft:glass_bottle' },
+      { item: 'minecraft:lapis_lazuli' },
+      { item: 'minecraft:redstone' },
+      { item: 'minecraft:redstone' }
+    ],
+    results: [{ item: 'irons_spellbooks:common_ink', count: 1 }]
+  }).id('egsf:mixing/common_ink')
+})
+```
+
+確認方法：`latest.log` 的 KubeJS 行 `Added 1 recipes`，JEI 在機械攪拌器底下看得到配方，實際拌得出成品。
 
 
 ## 已驗證的實例（v0.7.x）

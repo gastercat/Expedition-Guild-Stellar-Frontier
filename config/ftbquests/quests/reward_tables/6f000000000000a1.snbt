@@ -1,0 +1,36 @@
+{
+	id: "6F000000000000A1"
+	loot_size: 1
+	order_index: 0
+	rewards: [
+		{ item: "artifacts:anglers_hat" }
+		{ item: "artifacts:antidote_vessel" }
+		{ item: "artifacts:aqua_dashers" }
+		{ item: "artifacts:bunny_hoppers" }
+		{ item: "artifacts:cowboy_hat" }
+		{ item: "artifacts:digging_claws" }
+		{ item: "artifacts:flippers" }
+		{ item: "artifacts:golden_hook" }
+		{ item: "artifacts:kitty_slippers" }
+		{ item: "artifacts:lucky_scarf" }
+		{ item: "artifacts:night_vision_goggles" }
+		{ item: "artifacts:novelty_drinking_hat" }
+		{ item: "artifacts:plastic_drinking_hat" }
+		{ item: "artifacts:obsidian_skull" }
+		{ item: "artifacts:onion_ring" }
+		{ item: "artifacts:panic_necklace" }
+		{ item: "artifacts:pickaxe_heater" }
+		{ item: "artifacts:pocket_piston" }
+		{ item: "artifacts:rooted_boots" }
+		{ item: "artifacts:snorkel" }
+		{ item: "artifacts:snowshoes" }
+		{ item: "artifacts:steadfast_spikes" }
+		{ item: "artifacts:superstitious_hat" }
+		{ item: "artifacts:thorn_pendant" }
+		{ item: "artifacts:umbrella" }
+		{ item: "artifacts:universal_attractor" }
+		{ item: "artifacts:villager_hat" }
+		{ item: "artifacts:whoopee_cushion", weight: 0.5f }
+	]
+	title: "遺物鑑定所：基本池"
+}

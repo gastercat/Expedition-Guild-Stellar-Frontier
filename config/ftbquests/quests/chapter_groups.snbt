@@ -1,3 +1,6 @@
 {
-	chapter_groups: [ ]
+	chapter_groups: [{
+		id: "6F00000000000002"
+		title: "公會設施"
+	}]
 }

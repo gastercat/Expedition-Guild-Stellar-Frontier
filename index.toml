@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
-hash = "e57d8311aec9f524911ed1313cabf138bb7fa5a2d3ba985a00a2a267ff35ef78"
+hash = "ac1a59b0e5a659aa8eb531834e2f6a813e87b86eb511f6d148df6c3c8d3a23d7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/0.snbt"
@@ -53,8 +53,20 @@ file = "config/ftbquests/quests/chapters/9.snbt"
 hash = "21ca16659acb64f1a7b3375f36879586892a15c2688ede6f721667ca66eaeeae"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
+hash = "d68bb589ff4f3895a3d9a4b761bea4d0361042de8ef3ef8d0ce8bf04732f241a"
+
+[[files]]
 file = "config/ftbquests/quests/data.snbt"
 hash = "0fef376c367cb165e7b886c03ada2a3d32abee8abce89b7bf351edd0d6e196aa"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/6f000000000000a1.snbt"
+hash = "39300dbff0ec2506f8f9d11dc4b0a6ed202a94bc6bb03247111cab3c1eeb6715"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/6f000000000000a2.snbt"
+hash = "07923613d04463d2a03849da80fcb575fff6824cfa4c8e5844fc12aaf4124f9d"
 
 [[files]]
 file = "config/iceandfire/iaf-common.json"

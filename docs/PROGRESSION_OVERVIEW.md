@@ -33,6 +33,17 @@
 - Ch5 完成時發放的 stage 沿用 `eg_stages.js` 的舊名 `eg.chapter.5.calamity_foreshadowing`（災變前兆），名稱跟現在的結局內容不一致。
 - 龍的實作見 `kubejs/server_scripts/eg_dragon_finale.js`。自然生成的龍穴、龍巢與龍的破壞方塊都已關閉（`config/iceandfire/iaf-common.json`），世界上唯一的龍就是這一條。
 
+## 遺物鑑定所（「公會設施」群組）
+
+放在主線章節下面的「公會設施」群組（`chapters/relic_appraisal.snbt`、`chapter_groups.snbt`），開新世界就看得到。暮色森林 8 隻 Boss 的戰利品頭像（Trophy），各可以換一次 Artifacts 飾品抽獎，任務可以重複完成，交出的頭像會被收走。
+
+| 獎池 | Boss | 內容 |
+| --- | --- | --- |
+| 基本池（`reward_tables/6f000000000000a1.snbt`） | Naga、Lich | 28 種生活、探索與輕度戰鬥飾品；整蠱坐墊權重 0.5，當作「銘謝惠顧」 |
+| 進階池（`reward_tables/6f000000000000a2.snbt`） | Minoshroom、Knight Phantom、Hydra、Ur-Ghast、Alpha Yeti、Snow Queen | 12 種直接影響戰鬥或機動的飾品，例如雲朵瓶、生命水晶、吸血手套、隱身圍巾 |
+
+刻意不放進獎池：永恆牛排、持久牛肉（無限食物會讓炊事部與麵團線失去意義）、下沉護符（沒用）、寶箱怪生怪蛋（不是飾品）。之後加 Enigmatic Legacy、Celestial Artifacts 時，另開更高一階的獎池。
+
 ## 三職業
 
 Ch1 從三個職業中登記一個。登記會移除另外兩個職業的 stage，所以同時只能有一個職業（`kubejs/server_scripts/eg_classes.js`）。被動加成在登入時重新套用。
