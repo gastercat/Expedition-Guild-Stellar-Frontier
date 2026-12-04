@@ -249,6 +249,20 @@ ServerEvents.recipes(event => {
 
 確認方法：`latest.log` 的 KubeJS 行 `Added 1 recipes`，JEI 在機械攪拌器底下看得到配方，實際拌得出成品。
 
+## KubeJS 覆蓋其他 mod 的 client 資源（`kubejs/assets`）
+
+2026-12-04 遊戲內確認（kubejs-forge-2001.6.5，#96）：`kubejs/assets/<namespace>/<路徑>` 會被當成資源包載入，而且優先於 mod jar 自己的 assets，所以放同路徑的檔案就能取代 mod 的材質、模型或 shader，不用另外裝資源包 mod。來源是 KubeJS 的 `client/KubeJSResourcePackFinder`、`GeneratedClientResourcePack`。
+
+```text
+kubejs/assets/twilightforest/shaders/core/aurora/aurora.fsh
+```
+
+確認方法：Twilight Forest 4.3.2508 原本的 `aurora.fsh` 會讓 Intel 內顯驅動（Windows、Iris Xe、`32.0.101.7088`／`7092`）在啟動時崩潰（`igxelpicd64.dll`，`glLinkProgram`）。放入改過的副本後，同一台電腦、同一個驅動可以正常進遊戲。
+
+- 這個資料夾也會跟著 `packwiz refresh` 進 `index.toml`，client 和 server 都會裝，server 只是用不到。
+- 覆蓋的是 mod 某個版本的檔案。升級那個 mod 時要重新比對原檔，上游改過就要重做或刪掉這份覆蓋。
+- 複製 mod 的檔案前先確認授權允許修改後散布，並在檔頭註明來源與修改內容。
+
 
 ## 已驗證的實例（v0.7.x）
 
