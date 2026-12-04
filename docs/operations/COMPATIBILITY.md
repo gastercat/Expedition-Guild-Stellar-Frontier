@@ -52,6 +52,8 @@
 - Clumps
 - spark（`spark-1.10.53-forge.jar`，GPL-3.0-only，Modrinth `l6YH9Als`／`4FXHDE9F`）為 `CURRENTLY_INSTALLED`。效能 profiler，本身不優化任何東西，用來判斷卡頓在 server（`/spark tps`）還是 client，以及卡在哪個 mod（`/spark profiler`）。`profiler stop` 會把報告上傳到 spark 的公開網站。沒有前置，`side = "both"`，兩端都能分析。沒有覆寫設定。
 - Chunky（`Chunky-1.3.146.jar`，GPL-3.0-only，Modrinth `fALzjamp`／`4FTDk9wv`）為 `CURRENTLY_INSTALLED`。預先生成地圖，開服前用 `chunky spawn`、`chunky radius`、`chunky start` 把出生點附近生成好，多人跑圖時 server 比較不會卡。只有指令，不影響玩法。沒有前置。Modrinth 標成 client 與 server 都可選，設 `side = "both"`，單人遊戲也能用。沒有覆寫設定。
+- ImmediatelyFast（`ImmediatelyFast-Forge-1.5.5+1.20.4.jar`，LGPL-3.0-or-later，Modrinth `5ZwdcRci`／`rvsLEEZU`）為 `CURRENTLY_INSTALLED`。把文字、HUD、地圖這類 immediate mode 渲染合併成較少的 draw call。檔名寫 1.20.4，但 `mods.toml` 的 Minecraft 範圍是 `[1.20,1.20.4]`，Modrinth 也標了 1.20.1。沒有前置，`side = "client"`。39 個 mixin 都在改渲染，屬於 client 端高風險，需要在 Windows 內顯確認。沒有覆寫設定。
+- Gnetum（`gnetum-2.5.2+1.20.1-forge.jar`，LGPL-3.0-only，Modrinth `7MoE34WK`／`hAhtTdKX`）為 `CURRENTLY_INSTALLED`。把 HUD 先畫進 framebuffer，再分散到好幾個 frame 更新，降低每個 frame 畫 HUD 的成本。作者在 Modrinth 頁面註明 1.20.1 和 ImmediatelyFast 完全相容而且推薦一起用。沒有前置，`clientSideOnly=true`，`side = "client"`。13 個 mixin 改 HUD 渲染，屬於 client 端高風險：HUD 會比畫面晚幾個 frame 更新，如果看到 HUD 閃爍、殘影或某個 mod 的 HUD 不見，先移除 Gnetum 再測。沒有覆寫設定。
 
 ### 工具／地圖／多人
 
