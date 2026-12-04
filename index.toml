@@ -81,6 +81,10 @@ file = "config/iceandfire/iaf-common.json"
 hash = "04e0a40313d2daaf9116a6ef7b4241d8833c96fccc64eefbb23ddbb4c184ada0"
 
 [[files]]
+file = "config/immersive_armors.json"
+hash = "ea926568a30cc4c97dd9d88861997d6cc7fe7d52bae9488024b54c21c8242157"
+
+[[files]]
 file = "config/simplyswords_main/loot.json5"
 hash = "6f17d47f31dd2aa872096f296d1d4086fdce2a04981349d94c7e8f743d2b7209"
 
@@ -106,7 +110,7 @@ hash = "d4da9386fa89b2745b93c8ba1b257c52e4bc27a297679a0412a95b82be090ff2"
 
 [[files]]
 file = "kubejs/server_scripts/eg_armor_gates.js"
-hash = "57fa2d73477e4644396a30572ec8011140d5ba5b1f81a16d460994cb5a4184e8"
+hash = "dbe235f833ce2407b70d008f1ff0028f43fec0d049f0a99de11a4a8985157499"
 
 [[files]]
 file = "kubejs/server_scripts/eg_classes.js"
@@ -309,6 +313,11 @@ metafile = true
 [[files]]
 file = "mods/iceberg.pw.toml"
 hash = "c1d1a0476c58e3c011de6f750f48eb4f48493a1b9cef7bd59c008e87e0c0984c"
+metafile = true
+
+[[files]]
+file = "mods/immersive-armors.pw.toml"
+hash = "46bb5b122ff57e653e0f2f56932f6b07b6881052eddc5a80d708bc698f29d153"
 metafile = true
 
 [[files]]
