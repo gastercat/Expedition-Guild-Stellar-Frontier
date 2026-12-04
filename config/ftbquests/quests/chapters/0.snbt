@@ -242,6 +242,42 @@
 		title: "第一晚的補給"
 		x: 3.0d
 		y: 0.0d
+	}, {
+		can_repeat: true
+		dependencies: ["6A5D13B0E91C4F27"]
+		description: ["遠征的人總會死幾次，問題是死了以後東西還在不在。預設是墓碑：死掉的地方會立一塊墓碑，背包和飾品欄都收在裡面，身上會多一張「死亡資訊」寫著墓碑在哪。回去把墓碑敲掉，東西會自動放回背包；隊友也能幫你敲，東西會掉在地上。覺得跑屍太累，可以替全公會保死亡險，死了東西直接留在身上。", "注意：這是整個伺服器共用的設定，誰改都算全公會的。先在隊伍裡講好再改，改了之後全服會收到公告。打勾後在獎勵裡選，之後想換回來就再交一次。"]
+		icon: "gravestone:gravestone"
+		id: "0B00000000000001"
+		rewards: [{
+			id: "0B00000000000003"
+			table_data: {
+				rewards: [{
+					auto: "disabled"
+					command: "function egsf:death/keep_on"
+					elevate_perms: true
+					id: "0B00000000000004"
+					title: "保險：死了不掉東西"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:death/keep_off"
+					elevate_perms: true
+					id: "0B00000000000005"
+					title: "不保：死了用墓碑"
+					type: "command"
+				}]
+			}
+			title: "全公會的死亡規則"
+			type: "choice"
+		}]
+		tasks: [{
+			id: "0B00000000000002"
+			title: "隊伍講好了"
+			type: "checkmark"
+		}]
+		title: "公會死亡保險"
+		x: 3.0d
+		y: -2.4d
 	}]
 	title: "第 0 章：遠征啟程"
 }
