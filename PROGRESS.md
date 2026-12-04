@@ -18,7 +18,10 @@
 
 ## 已合併、尚未在遊戲內測試
 
-下面這些 PR 只確認過 dedicated server 能啟動。發 `v1.0.0-rc1` 前要在遊戲內測一輪，測試步驟在各 PR 的說明裡。測試前先從最新的 `main` 匯出 `.mrpack`。
+下面這些 PR 只確認過 dedicated server 能啟動。發 `v1.0.0-rc1` 前要在遊戲內測一輪，測試步驟在各 PR 的說明裡。
+
+- 測試前先從最新的 `main` 匯出 `.mrpack`，網路慢時用 `/offline` skill 同時做一份離線版。
+- 至少有一輪要用**非 OP 帳號**測：#89 之後所有 command reward 都靠 `elevate_perms` 執行，單人開作弊或 OP 帳號測不出問題。
 
 - #74 Ch0–3 獎勵重整與通往 Naga 的引導任務。
 - #75 FTB Ultimine。
@@ -29,10 +32,26 @@
 - #83 Gunner 低仇恨（需要 Gunner 與 Vanguard 兩人測試）。
 - #84 Ch1 公會總部藍圖、建材訂單與藍圖加農炮 5 倍速（要用新世界測）。
 - #85 隱藏 Ch6–11 預告章節。
+- #87 Ch4 入侵第五波由死者之王領軍；#92 死者之王再帶 3 隻 Creeper Artillery 砲兵。
+- #88 結局「終章：遠征公會」的標題與全伺服器公告。
+- #89 所有 command reward 加上 `elevate_perms`（非 OP 玩家才拿得到 stage、法術捲軸）。
+- #90 起始裝備每人一份、Ch1 付費轉職（試用期免費一次，之後 8 個裂隙通量）。
+- #91 GraveStone 墓碑（含 Curios 飾品欄）與 Ch0「公會死亡保險」`keepInventory` 切換。
 
 ## TODO
 
 - **按鍵衝突**（2026-12-02 生存試玩回饋）：Project Maintainer 在遊戲內把按鍵設定好後，提供該 instance 的 `options.txt`，再由 Agent 整理成整合包的預設按鍵。直接把 `options.txt` 放進包裡會在每次更新時洗掉玩家自己的畫面與音量設定，所以要用只在第一次啟動套用的方式（例如 Default Options 這類 mod），加入前照 `/add-mod` 評估。FTB Ultimine 的連鎖鍵預設是 `` ` ``，也要一起檢查。
+
+## 測完再決定
+
+這些在 PR 裡刻意沒處理，等 rc1 前的遊戲內測試結果再決定：
+
+- **防具數值**：LesRaisins Defender（24 護甲／10 韌性）是 pack 裡最強的防具，可能要調。用 `kubejs/data/lrarmor/armor_data/` 或 Immersive Armors 的 `overwriteValues`。
+- **LesRaisins 的裝飾套裝**（FBI／ATF／IRS／DEA／Joker）用了真實機構名稱，目前可以合成。要不要從 JEI 隱藏？
+- **Steampunk 套裝**（二段跳、無摔落傷害）已鎖成任務限定，但還沒有任務發。可以放進遺物鑑定所的獎勵池。
+- **死者之王的掉落**：原版掉落表有死靈之書法術書和鮮血法杖，對 Ch4 的奧術師可能太早。
+- **Ch4 會不會遇到龍**：Ch5 的龍在第八波出現，沒有章節限制。Ch4 為了湊裂隙通量打到第八波時也會出現。
+- **死者之王與砲兵的難度**：太難可以調 `eg_ch4_dead_king.js` 的 `DK_GUNNERS`。
 
 ## 尚未實作
 
