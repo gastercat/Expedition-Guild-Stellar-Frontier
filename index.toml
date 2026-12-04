@@ -26,19 +26,19 @@ hash = "b5dfadd1c98f7b588e6e9d5267c135df0a43c7aa3420cfe66e98d9d1f8ddd767"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/2.snbt"
-hash = "db28a08da8c4f6f03849a3f5f1a6af3aaefbb2969f488ec205e209c2430884af"
+hash = "9ad8a7fe9f9277d6b80e5352569ada1d6de0e6ff6233ba640e164b128f08fcf8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "7538750ff0a16d4f2888e5d64b4f2a9f7dd35ed43262a4fc755209ba686361e9"
+hash = "ecac0cf1923e975526edf6274514e97d8102bb98920752cf6c213c834c5bd6e8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "8b510a94ee0e3bbec9f543957207570756963a16d79f2d035d79b488bf407a78"
+hash = "65a37ba13ced65f2052f15ad6118cd603c634455cf15887af37318607798c14e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "df93220e49cb30ecc202f87b646cf968da8cd3fa584e2b8432b0fbccd7c1f960"
+hash = "0e749de32a9295a0e89be3ce2c3f7c20e3cc0d9be78351fc74f7ebabeb0e83f4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -87,6 +87,18 @@ hash = "ea926568a30cc4c97dd9d88861997d6cc7fe7d52bae9488024b54c21c8242157"
 [[files]]
 file = "config/simplyswords_main/loot.json5"
 hash = "6f17d47f31dd2aa872096f296d1d4086fdce2a04981349d94c7e8f743d2b7209"
+
+[[files]]
+file = "kubejs/data/egsf/functions/armor/cryomancer.mcfunction"
+hash = "971f819c7faa2e5c846be70ab9f5a2eb8c716d4ba67bd0bd0b21f9347694f776"
+
+[[files]]
+file = "kubejs/data/egsf/functions/armor/electromancer.mcfunction"
+hash = "ab780531f7705670278439e624112e16e8c96c8e60a1739180efe9cd283f2544"
+
+[[files]]
+file = "kubejs/data/egsf/functions/armor/pyromancer.mcfunction"
+hash = "f8a50977e47752e5d51435f4c6e7757a026aed3c1009876e25af983ea90fc916"
 
 [[files]]
 file = "kubejs/data/invmod/loot_tables/entities/bug_clawer.json"

@@ -466,6 +466,120 @@
 		title: "軍械部：衝鋒槍"
 		x: 9.0d
 		y: 1.2d
+	}, {
+		dependencies: ["2A0000000000000C"]
+		description: ["鍛造部說前鋒現在穿的是「會壓壞自己的鐵罐頭」，替你訂做了一整套戰士甲。血越少打得越痛，斧頭也特別順手。交 8 個鐵錠當訂金。"]
+		icon: "immersive_armors:warrior_chestplate"
+		id: "2A00000000000036"
+		rewards: [{
+			id: "2A00000000000039"
+			item: "immersive_armors:warrior_helmet"
+			type: "item"
+		}, {
+			id: "2A0000000000003A"
+			item: "immersive_armors:warrior_chestplate"
+			type: "item"
+		}, {
+			id: "2A0000000000003B"
+			item: "immersive_armors:warrior_leggings"
+			type: "item"
+		}, {
+			id: "2A0000000000003C"
+			item: "immersive_armors:warrior_boots"
+			type: "item"
+		}]
+		tasks: [{
+			id: "2A00000000000037"
+			stage: "eg.class.vanguard"
+			title: "公會認證：前鋒"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			count: 8
+			id: "2A00000000000038"
+			item: "minecraft:iron_ingot"
+			title: "交出 8 個鐵錠"
+			type: "item"
+		}]
+		title: "鍛造部：戰士甲"
+		x: 6.0d
+		y: 2.0d
+	}, {
+		dependencies: ["2A0000000000000C"]
+		description: ["銃士要的不是硬，是跑得快。鍛造部縫了一套偵察服，穿滿 4 件跑速明顯變快，拉開距離、換位置都輕鬆。交 8 張皮革當布料。"]
+		icon: "lrarmor:scout_chestplate"
+		id: "2A0000000000003D"
+		rewards: [{
+			id: "2A00000000000040"
+			item: "lrarmor:scout_helmet"
+			type: "item"
+		}, {
+			id: "2A00000000000041"
+			item: "lrarmor:scout_chestplate"
+			type: "item"
+		}, {
+			id: "2A00000000000042"
+			item: "lrarmor:scout_leggings"
+			type: "item"
+		}, {
+			id: "2A00000000000043"
+			item: "lrarmor:scout_boots"
+			type: "item"
+		}]
+		tasks: [{
+			id: "2A0000000000003E"
+			stage: "eg.class.gunner"
+			title: "公會認證：銃士"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			count: 8
+			id: "2A0000000000003F"
+			item: "minecraft:leather"
+			title: "交出 8 張皮革"
+			type: "item"
+		}]
+		title: "鍛造部：偵察服"
+		x: 6.0d
+		y: 3.2d
+	}, {
+		dependencies: ["2A0000000000000C"]
+		description: ["奧術師總不能穿著鐵甲唸咒。鍛造部跟奧術院借了版型，做了一套流浪法師袍，穿上之後法力比較夠用。交 8 顆青金石，算是給奧術院的謝禮。"]
+		icon: "irons_spellbooks:wandering_magician_chestplate"
+		id: "2A00000000000044"
+		rewards: [{
+			id: "2A00000000000047"
+			item: "irons_spellbooks:wandering_magician_helmet"
+			type: "item"
+		}, {
+			id: "2A00000000000048"
+			item: "irons_spellbooks:wandering_magician_chestplate"
+			type: "item"
+		}, {
+			id: "2A00000000000049"
+			item: "irons_spellbooks:wandering_magician_leggings"
+			type: "item"
+		}, {
+			id: "2A0000000000004A"
+			item: "irons_spellbooks:wandering_magician_boots"
+			type: "item"
+		}]
+		tasks: [{
+			id: "2A00000000000045"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			count: 8
+			id: "2A00000000000046"
+			item: "minecraft:lapis_lazuli"
+			title: "交出 8 顆青金石"
+			type: "item"
+		}]
+		title: "鍛造部：法師袍"
+		x: 6.0d
+		y: 4.4d
 	}]
 	title: "第 2 章：討伐前準備"
 }

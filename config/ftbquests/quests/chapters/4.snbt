@@ -153,13 +153,29 @@
 		y: -1.2d
 	}, {
 		dependencies: ["4A00000000000001"]
-		description: ["怪物會往 Nexus 擠，前鋒就站在牠們跟 Nexus 中間。被圍住的時候荊棘吊墜特別好用，誰靠過來誰就跟著痛。"]
+		description: ["怪物會往 Nexus 擠，前鋒就站在牠們跟 Nexus 中間。鍛造部發一整套海晶甲：被圍住的時候，誰打你誰就跟著痛，一群怪擠在門口反而是好事。"]
 		icon: "minecraft:shield"
 		id: "03A37245E774227B"
 		rewards: [{
 			count: 4
 			id: "EE00000000000407"
 			item: "minecraft:iron_ingot"
+			type: "item"
+		}, {
+			id: "EE00000000000457"
+			item: "immersive_armors:prismarine_helmet"
+			type: "item"
+		}, {
+			id: "EE00000000000458"
+			item: "immersive_armors:prismarine_chestplate"
+			type: "item"
+		}, {
+			id: "EE00000000000459"
+			item: "immersive_armors:prismarine_leggings"
+			type: "item"
+		}, {
+			id: "EE0000000000045A"
+			item: "immersive_armors:prismarine_boots"
 			type: "item"
 		}]
 		tasks: [{
@@ -178,7 +194,7 @@
 		y: -1.2d
 	}, {
 		dependencies: ["4A00000000000001"]
-		description: ["守城是銃士最好賺的一天。找個高處站好，怪一出現就打。把子彈材料帶來給工程部看看，軍械部就配你一把 M16A4，三連發，一扣三發剛好清掉擠在牆下的怪。它吃 5.56 步槍彈：彈藥組裝台用 15 銅錠加 3 火藥做 45 發。工程部的子彈線蓋好以後，用 Create 壓彈殼更省銅。另外先補你一盒 9mm。"]
+		description: ["守城是銃士最好賺的一天。找個高處站好，怪一出現就打。把子彈材料帶來給工程部看看，軍械部就配你一把 M16A4，三連發，一扣三發剛好清掉擠在牆下的怪。再配一套醫護服：快撐不住的時候會自己打一針，守一整晚也不怕。它吃 5.56 步槍彈：彈藥組裝台用 15 銅錠加 3 火藥做 45 發。工程部的子彈線蓋好以後，用 Create 壓彈殼更省銅。另外先補你一盒 9mm。"]
 		icon: "tacz:ammo_box"
 		id: "4E34859F2D912802"
 		rewards: [{
@@ -204,6 +220,22 @@
 				}
 			}
 			type: "item"
+		}, {
+			id: "EE0000000000045B"
+			item: "lrarmor:medical_helmet"
+			type: "item"
+		}, {
+			id: "EE0000000000045C"
+			item: "lrarmor:medical_chestplate"
+			type: "item"
+		}, {
+			id: "EE0000000000045D"
+			item: "lrarmor:medical_leggings"
+			type: "item"
+		}, {
+			id: "EE0000000000045E"
+			item: "lrarmor:medical_boots"
+			type: "item"
 		}]
 		tasks: [{
 			id: "4F00000000000005"
@@ -228,7 +260,7 @@
 		y: 0.0d
 	}, {
 		dependencies: ["4A00000000000001"]
-		description: ["一波接一波的時候，最先倒的通常是前鋒。奧術師站在牆後，遲緩拖住衝最快的怪，治療留給前線。公會另外補兩瓶治療藥水，關鍵時刻再喝。"]
+		description: ["一波接一波的時候，最先倒的通常是前鋒。奧術師站在牆後，遲緩拖住衝最快的怪，治療留給前線。公會另外補兩瓶治療藥水，關鍵時刻再喝。奧術院也讓你挑一套元素法袍：火系、冰系或雷系，穿上之後那一系的法術更強。"]
 		icon: "irons_spellbooks:copper_spell_book"
 		id: "74D4D89529B627C7"
 		rewards: [{
@@ -242,6 +274,31 @@
 				}
 			}
 			type: "item"
+		}, {
+			id: "EE0000000000045F"
+			table_data: {
+				rewards: [{
+					auto: "disabled"
+					command: "function egsf:armor/pyromancer"
+					id: "EE00000000000460"
+					title: "火系法袍（整套）"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:armor/cryomancer"
+					id: "EE00000000000461"
+					title: "冰系法袍（整套）"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:armor/electromancer"
+					id: "EE00000000000462"
+					title: "雷系法袍（整套）"
+					type: "command"
+				}]
+			}
+			title: "挑一套元素法袍"
+			type: "choice"
 		}]
 		tasks: [{
 			id: "4F00000000000007"

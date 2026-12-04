@@ -420,6 +420,120 @@
 		title: "軍械部：屠龍槍械"
 		x: 3.0d
 		y: 2.4d
+	}, {
+		dependencies: ["5A00000000000001"]
+		description: ["龍爪一下就能拍掉半條命，前鋒需要一次「這下沒打到」。鍛造部的壓箱寶神聖甲：每分鐘會完整擋下一次攻擊，留給龍撲下來的那一刻。交 4 個裂隙通量。"]
+		icon: "immersive_armors:divine_chestplate"
+		id: "5A00000000000025"
+		rewards: [{
+			id: "5F00000000000016"
+			item: "immersive_armors:divine_helmet"
+			type: "item"
+		}, {
+			id: "5F00000000000017"
+			item: "immersive_armors:divine_chestplate"
+			type: "item"
+		}, {
+			id: "5F00000000000018"
+			item: "immersive_armors:divine_leggings"
+			type: "item"
+		}, {
+			id: "5F00000000000019"
+			item: "immersive_armors:divine_boots"
+			type: "item"
+		}]
+		tasks: [{
+			id: "5F00000000000014"
+			stage: "eg.class.vanguard"
+			title: "公會認證：前鋒"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			count: 4
+			id: "5F00000000000015"
+			item: "invmod:rift_flux"
+			title: "交出 4 個裂隙通量"
+			type: "item"
+		}]
+		title: "鍛造部：屠龍神聖甲"
+		x: 4.5d
+		y: 3.6d
+	}, {
+		dependencies: ["5A00000000000001"]
+		description: ["對空射擊的時候躲不了龍息，那就穿厚一點。軍械部最硬的一套防禦服，穿滿 4 件受到的傷害再打八五折，只是跑得慢一些。交 4 個裂隙通量。"]
+		icon: "lrarmor:defender_chestplate"
+		id: "5A00000000000026"
+		rewards: [{
+			id: "5F0000000000001C"
+			item: "lrarmor:defender_helmet"
+			type: "item"
+		}, {
+			id: "5F0000000000001D"
+			item: "lrarmor:defender_chestplate"
+			type: "item"
+		}, {
+			id: "5F0000000000001E"
+			item: "lrarmor:defender_leggings"
+			type: "item"
+		}, {
+			id: "5F0000000000001F"
+			item: "lrarmor:defender_boots"
+			type: "item"
+		}]
+		tasks: [{
+			id: "5F0000000000001A"
+			stage: "eg.class.gunner"
+			title: "公會認證：銃士"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			count: 4
+			id: "5F0000000000001B"
+			item: "invmod:rift_flux"
+			title: "交出 4 個裂隙通量"
+			type: "item"
+		}]
+		title: "軍械部：屠龍防禦服"
+		x: 4.5d
+		y: 2.4d
+	}, {
+		dependencies: ["5A00000000000001"]
+		description: ["雷暴要配雷系法袍才夠看。奧術院把壓箱的雷系法袍拿出來了，穿上之後雷系法術更強。交 4 個裂隙通量。"]
+		icon: "irons_spellbooks:electromancer_chestplate"
+		id: "5A00000000000027"
+		rewards: [{
+			id: "5F00000000000022"
+			item: "irons_spellbooks:electromancer_helmet"
+			type: "item"
+		}, {
+			id: "5F00000000000023"
+			item: "irons_spellbooks:electromancer_chestplate"
+			type: "item"
+		}, {
+			id: "5F00000000000024"
+			item: "irons_spellbooks:electromancer_leggings"
+			type: "item"
+		}, {
+			id: "5F00000000000025"
+			item: "irons_spellbooks:electromancer_boots"
+			type: "item"
+		}]
+		tasks: [{
+			id: "5F00000000000020"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			count: 4
+			id: "5F00000000000021"
+			item: "invmod:rift_flux"
+			title: "交出 4 個裂隙通量"
+			type: "item"
+		}]
+		title: "奧術院：雷系法袍"
+		x: 0.0d
+		y: 2.4d
 	}]
 	title: "第 5 章：災變與龍"
 }
