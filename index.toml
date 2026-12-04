@@ -34,7 +34,7 @@ hash = "64a6791439ec23e87e7fb5cad31b5cd8414ba5d2b2efc7c9ee18ff7dc38a2220"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "d58113dd90f35ae01f8e03740290efbf89508205ea7ff12a2aa8e8935672fd6d"
+hash = "e6496733dec7f31cf52e5ac7f74279157436eb237ddf3f9573f919910c78f23a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
@@ -186,7 +186,7 @@ hash = "dbe235f833ce2407b70d008f1ff0028f43fec0d049f0a99de11a4a8985157499"
 
 [[files]]
 file = "kubejs/server_scripts/eg_ch4_dead_king.js"
-hash = "0c201dff4881a874078c573dd49a7c3166bea99c8aa5ee0ed065747854706dd5"
+hash = "7e85de9f936161a60aa84112a98c9bf464852f5ffba12cfe14c84502a8f35207"
 
 [[files]]
 file = "kubejs/server_scripts/eg_classes.js"
@@ -317,6 +317,11 @@ metafile = true
 [[files]]
 file = "mods/create.pw.toml"
 hash = "fb5c251cf4997fa65ca043bab7c9ecbd02e108031584a3e26276b77d212de23c"
+metafile = true
+
+[[files]]
+file = "mods/creeper-artillery.pw.toml"
+hash = "63c4152cba4ee2c5deaa31e61b5148723940091129ae0cc5f7685b899ff2ad73"
 metafile = true
 
 [[files]]
