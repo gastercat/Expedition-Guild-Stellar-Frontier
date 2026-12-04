@@ -57,7 +57,7 @@ Expedition Guild: Stellar Frontier 是 Minecraft `1.20.1` Forge 的多人戰役�
 - 有沒有 crash report、`latest.log` 或截圖。
 - 如果是平衡問題，請描述具體情境，例如「太難」「太拖」「不知道下一步要做什麼」。
 
-回報格式見 [`docs/testing/TESTING_GUIDE.md`](docs/testing/TESTING_GUIDE.md)。
+RC 測試的檢查重點與回報格式見 [`docs/testing/TESTING_GUIDE.md`](docs/testing/TESTING_GUIDE.md)。
 
 ## 參與開發
 
