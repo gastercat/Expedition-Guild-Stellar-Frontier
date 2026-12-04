@@ -21,6 +21,7 @@ packwiz mr export -y -o <repo 根目錄>/EGSF-<描述>-<short-sha>.mrpack < /dev
 
 - 用 `unzip -l` 確認這次改過的檔案（`kubejs/`、任務章節、config）都在 `overrides/` 裡。
 - 告訴 Yoi 檔案位置和包含的 commit，請 Yoi 匯入 Prism Launcher。
+- Yoi 網路慢，照 [`/offline`](../offline/SKILL.md) 同時做一份離線版。
 - `*.mrpack` 已被 `.gitignore` 和 `.packwizignore` 排除。
 
 ## 2. 安裝 server
