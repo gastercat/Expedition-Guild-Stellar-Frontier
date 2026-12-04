@@ -43,7 +43,7 @@
 - 龍災的完整分段（元素盾、核心階段）、冰龍與雷龍、龍鋼研究（`04` §5、§13.3）。
 - 公會核心等級與守城失敗後果、合約板與部門聲望、Guild Threat、Forbidden Debt（`04` §8、§13.6–13.7）。
 - 大數字顯示、背包格子的稀有度外框（Item Borders）（`04` §13.4–13.5）。
-- Ch6–11（目前是【預告】）。延後到 Ch6 之後的 mod：Celestial Artifacts（Ch6）、Fallout Gunpack（Ch7–8）、Create Big Cannons（rc1 之後）。
+- Ch6–11（目前是【預告】，v1.0.0 在任務書中隱藏）。延後到 Ch6 之後的 mod：Celestial Artifacts（Ch6）、Fallout Gunpack（Ch7–8）、Create Big Cannons（rc1 之後）。
 - 設計提案 `08`（Astral Infusion）與 `09`（Seven Curses Backlash）。
 
 ## 已知問題
