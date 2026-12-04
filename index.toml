@@ -14,7 +14,7 @@ hash = "7dcb4b2b870bdbfd36f71e0b7789336d982b54bd64879df91f1560875c51ee65"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "ebc6ba6a53f2053a944b751ae50cc1c31211c9c62185b070542b9f2177b13d00"
+hash = "a8c8551d9f3740c7babfde4a1cb27c73f64bae51d946fc8bffe924e48782c5f8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -30,7 +30,7 @@ hash = "cf265256f004e7efcc8224378f49f5b6e07b1bc3b9d3edd888cb4ee4d7588f2a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "316c7707f01b6eebc15fd785c498c3b24b34e3ada64f422ae2f3abe4282efe11"
+hash = "64a6791439ec23e87e7fb5cad31b5cd8414ba5d2b2efc7c9ee18ff7dc38a2220"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
@@ -105,6 +105,50 @@ file = "kubejs/data/egsf/functions/armor/pyromancer.mcfunction"
 hash = "f8a50977e47752e5d51435f4c6e7757a026aed3c1009876e25af983ea90fc916"
 
 [[files]]
+file = "kubejs/data/egsf/functions/class/grant/arcanist.mcfunction"
+hash = "cafe02f25d1507b415b081e4ca5c99702215927e98121655046eb972ab11faac"
+
+[[files]]
+file = "kubejs/data/egsf/functions/class/grant/gunner.mcfunction"
+hash = "be0e39a2da6a1269976daf75b3a38fe843fb7a8ad036a24d46c4ee117b3653ba"
+
+[[files]]
+file = "kubejs/data/egsf/functions/class/grant/vanguard.mcfunction"
+hash = "5fc0b04e23b0d14289ccf5ef3fa1f6cce152134d4a5bb3574f25713f3caa8088"
+
+[[files]]
+file = "kubejs/data/egsf/functions/class/register/arcanist.mcfunction"
+hash = "9034e31b68d1152590f1eb88192f09cb985afaa874440a78897da7ce599f4dfe"
+
+[[files]]
+file = "kubejs/data/egsf/functions/class/register/gunner.mcfunction"
+hash = "8ddbf1affeec75af8f9aca2246dcf8cea8a5e058699b87a5ab690026ac79e694"
+
+[[files]]
+file = "kubejs/data/egsf/functions/class/register/vanguard.mcfunction"
+hash = "1a3712f6b84de32dc4d7911c93518f2092b92d5228bb5817686eef702ae3c2e5"
+
+[[files]]
+file = "kubejs/data/egsf/functions/class/switch/arcanist.mcfunction"
+hash = "d555d0f3e11e6590c4ae548ced1a831de5c247a35b0c7954190582294d534ef7"
+
+[[files]]
+file = "kubejs/data/egsf/functions/class/switch/gunner.mcfunction"
+hash = "b59e325757a10e0e23eb74d89e4178481c9721da5acbc93a0417508ba04acdd6"
+
+[[files]]
+file = "kubejs/data/egsf/functions/class/switch/pay.mcfunction"
+hash = "fcfde35bc0eb6e15438d2941f374a57c74c33252dc46c15d5c83e14fef74fc05"
+
+[[files]]
+file = "kubejs/data/egsf/functions/class/switch/vanguard.mcfunction"
+hash = "c96fa82cc878c87597749e424608af8527b03ffa689422cb8b2f90b555efea38"
+
+[[files]]
+file = "kubejs/data/egsf/functions/load.mcfunction"
+hash = "e1d43dd1122dd468ff764fddd7852fa12524a9fdb9c0e978a3da2c90e84f1936"
+
+[[files]]
 file = "kubejs/data/invmod/loot_tables/entities/bug_clawer.json"
 hash = "aa20fb6c399af8ea7559d545f30bf232cd75e938ab821fde227f951da13bb07b"
 
@@ -123,6 +167,10 @@ hash = "ba06acfb77f0a886d148a28da70a864791c0a8303b0a06bc31c4bf0533302ec4"
 [[files]]
 file = "kubejs/data/invmod/loot_tables/entities/wither_skeleton_builder.json"
 hash = "d4da9386fa89b2745b93c8ba1b257c52e4bc27a297679a0412a95b82be090ff2"
+
+[[files]]
+file = "kubejs/data/minecraft/tags/functions/load.json"
+hash = "e924e07b8b1d852a5aed5c77d4ba9e268ce5223b01be118625c2453fd7021235"
 
 [[files]]
 file = "kubejs/server_scripts/eg_armor_gates.js"

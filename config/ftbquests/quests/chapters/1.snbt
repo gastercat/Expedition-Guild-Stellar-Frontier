@@ -167,61 +167,12 @@
 		y: -0.6d
 	}, {
 		dependencies: ["1A00000000000001"]
-		description: ["前鋒的工作是挨打，而且要挨得很穩。登記後血量、護甲與擊退抗性提升，鍛造部準備了三把武器讓你挑一把：鐵長劍出手快、鐵巨錘一下比一下重、鐵戟搆得最遠。再配一件胸甲、一支戰號角和一個試驗假人，三把都可以先砍砍看假人再決定，不過只能領一把。戰號角是前鋒的戰吼：吹下去，附近的怪會全部轉頭來找你，你也會硬上幾秒。吹完要喘 20 秒才能再吹。每人只能登記一個職業，改領另一個會換職業。"]
+		description: ["前鋒的工作是挨打，而且要挨得很穩。登記後血量、護甲與擊退抗性提升，登記當下配一件胸甲、一支戰號角和一個試驗假人，接著到「鍛造部：前鋒武器」挑一把武器。戰號角是前鋒的戰吼：吹下去，附近的怪會全部轉頭來找你，你也會硬上幾秒。吹完要喘 20 秒才能再吹。起始裝備每人只發一次，就是第一次登記的那個職業。之後想換職業，到「轉職申請」付一筆手續費。"]
 		icon: "minecraft:shield"
 		id: "1A00000000000006"
 		rewards: [{
-			id: "1A00000000000007"
-			table_data: {
-				rewards: [{
-					id: "EE0000000000010B"
-					item: "simplyswords:iron_longsword"
-					type: "item"
-				}, {
-					id: "EE0000000000010C"
-					item: "simplyswords:iron_greathammer"
-					type: "item"
-				}, {
-					id: "EE0000000000010D"
-					item: "simplyswords:iron_halberd"
-					type: "item"
-				}]
-			}
-			title: "挑一把前鋒武器"
-			type: "choice"
-		}, {
-			id: "1A00000000000008"
-			item: "minecraft:iron_chestplate"
-			type: "item"
-		}, {
-			id: "EE00000000000104"
-			item: "dummmmmmy:target_dummy"
-			type: "item"
-		}, {
-			id: "EE00000000000512"
-			item: {
-				Count: 1
-				id: "minecraft:goat_horn"
-				tag: {
-					instrument: "minecraft:yell_goat_horn"
-				}
-			}
-			type: "item"
-		}, {
 			auto: "disabled"
-			command: "gamestage remove @s eg.class.gunner"
-			elevate_perms: true
-			id: "1C00000000000001"
-			type: "command"
-		}, {
-			auto: "disabled"
-			command: "gamestage remove @s eg.class.arcanist"
-			elevate_perms: true
-			id: "1C00000000000002"
-			type: "command"
-		}, {
-			auto: "disabled"
-			command: "gamestage add @s eg.class.vanguard"
+			command: "function egsf:class/register/vanguard"
 			elevate_perms: true
 			id: "1C00000000000003"
 			type: "command"
@@ -237,60 +188,12 @@
 		y: 1.2d
 	}, {
 		dependencies: ["1A00000000000001"]
-		description: ["銃士的工作是讓敵人碰不到你，碰不到前鋒更好。登記後箭矢傷害與移動速度提升，再配一把格洛克 17、60 發 9mm 手槍彈、一把十字弓、32 支箭和一個試驗假人。子彈打完就到彈藥組裝台自己做，槍匠工作台暫時不對外開放，公會的槍要一把一把發。弓箭留著當備用，箭矢加成照樣有效。每人只能登記一個職業，改領另一個會換職業。"]
+		description: ["銃士的工作是讓敵人碰不到你，碰不到前鋒更好。登記後箭矢傷害與移動速度提升，再配一把格洛克 17、60 發 9mm 手槍彈、一把十字弓、32 支箭和一個試驗假人。子彈打完就到彈藥組裝台自己做，槍匠工作台暫時不對外開放，公會的槍要一把一把發。弓箭留著當備用，箭矢加成照樣有效。起始裝備每人只發一次，就是第一次登記的那個職業。之後想換職業，到「轉職申請」付一筆手續費。"]
 		icon: "minecraft:bow"
 		id: "1A0000000000000A"
 		rewards: [{
-			id: "1A0000000000000B"
-			item: "minecraft:crossbow"
-			type: "item"
-		}, {
-			count: 32
-			id: "1A0000000000000C"
-			item: "minecraft:arrow"
-			type: "item"
-		}, {
-			id: "EE00000000000105"
-			item: "dummmmmmy:target_dummy"
-			type: "item"
-		}, {
-			id: "EE00000000000106"
-			item: {
-				Count: 1
-				id: "tacz:modern_kinetic_gun"
-				tag: {
-					GunCurrentAmmoCount: 0
-					GunFireMode: "SEMI"
-					GunId: "tacz:glock_17"
-				}
-			}
-			type: "item"
-		}, {
-			count: 60
-			id: "EE00000000000107"
-			item: {
-				Count: 1
-				id: "tacz:ammo"
-				tag: {
-					AmmoId: "tacz:9mm"
-				}
-			}
-			type: "item"
-		}, {
 			auto: "disabled"
-			command: "gamestage remove @s eg.class.vanguard"
-			elevate_perms: true
-			id: "1C00000000000004"
-			type: "command"
-		}, {
-			auto: "disabled"
-			command: "gamestage remove @s eg.class.arcanist"
-			elevate_perms: true
-			id: "1C00000000000005"
-			type: "command"
-		}, {
-			auto: "disabled"
-			command: "gamestage add @s eg.class.gunner"
+			command: "function egsf:class/register/gunner"
 			elevate_perms: true
 			id: "1C00000000000006"
 			type: "command"
@@ -337,50 +240,12 @@
 		y: 3.0d
 	}, {
 		dependencies: ["1A00000000000001"]
-		description: ["奧術師的工作是讓大家活著回來，順便讓敵人慢下來。登記後法力上限與法力恢復提升，再配一本初學者日誌、三張法術捲軸（治療、遲緩、魔法飛彈）和一個試驗假人。捲軸要自己在法術抄寫台裝進書裡。墨水只發到卓越，更強的法術公會之後再談。每人只能登記一個職業，改領另一個會換職業。"]
+		description: ["奧術師的工作是讓大家活著回來，順便讓敵人慢下來。登記後法力上限與法力恢復提升，再配一本初學者日誌、三張法術捲軸（治療、遲緩、魔法飛彈）和一個試驗假人。捲軸要自己在法術抄寫台裝進書裡。墨水只發到卓越，更強的法術公會之後再談。起始裝備每人只發一次，就是第一次登記的那個職業。之後想換職業，到「轉職申請」付一筆手續費。"]
 		icon: "irons_spellbooks:copper_spell_book"
 		id: "1A0000000000000F"
 		rewards: [{
-			id: "1A00000000000010"
-			item: "irons_spellbooks:copper_spell_book"
-			type: "item"
-		}, {
-			id: "1A00000000000011"
-			item: "dummmmmmy:target_dummy"
-			type: "item"
-		}, {
 			auto: "disabled"
-			command: "createScroll irons_spellbooks:heal 1"
-			elevate_perms: true
-			id: "EE00000000000108"
-			type: "command"
-		}, {
-			auto: "disabled"
-			command: "createScroll irons_spellbooks:slow 1"
-			elevate_perms: true
-			id: "EE00000000000109"
-			type: "command"
-		}, {
-			auto: "disabled"
-			command: "createScroll irons_spellbooks:magic_missile 1"
-			elevate_perms: true
-			id: "EE0000000000010A"
-			type: "command"
-		}, {
-			auto: "disabled"
-			command: "gamestage remove @s eg.class.vanguard"
-			elevate_perms: true
-			id: "1C00000000000007"
-			type: "command"
-		}, {
-			auto: "disabled"
-			command: "gamestage remove @s eg.class.gunner"
-			elevate_perms: true
-			id: "1C00000000000008"
-			type: "command"
-		}, {
-			auto: "disabled"
-			command: "gamestage add @s eg.class.arcanist"
+			command: "function egsf:class/register/arcanist"
 			elevate_perms: true
 			id: "1C00000000000009"
 			type: "command"
@@ -568,6 +433,83 @@
 		title: "公會總部落成"
 		x: 6.0d
 		y: -3.0d
+	}, {
+		dependencies: ["1A00000000000006"]
+		description: ["鍛造部準備了三把武器讓你挑一把：鐵長劍出手快、鐵巨錘一下比一下重、鐵戟搆得最遠。三把都可以先拿試驗假人砍砍看再決定，不過只能領一把。只有第一次就登記前鋒的人領得到，轉職過來的請自己打一把。"]
+		icon: "simplyswords:iron_longsword"
+		id: "1A00000000000028"
+		rewards: [{
+			id: "1A00000000000007"
+			table_data: {
+				rewards: [{
+					id: "EE0000000000010B"
+					item: "simplyswords:iron_longsword"
+					type: "item"
+				}, {
+					id: "EE0000000000010C"
+					item: "simplyswords:iron_greathammer"
+					type: "item"
+				}, {
+					id: "EE0000000000010D"
+					item: "simplyswords:iron_halberd"
+					type: "item"
+				}]
+			}
+			title: "挑一把前鋒武器"
+			type: "choice"
+		}]
+		tasks: [{
+			id: "1A00000000000029"
+			stage: "eg.class.first.vanguard"
+			title: "公會認證：前鋒（首次登記）"
+			type: "gamestage"
+		}]
+		title: "鍛造部：前鋒武器"
+		x: 1.5d
+		y: 1.8d
+	}, {
+		can_repeat: true
+		dependencies: ["EE00000000000101"]
+		description: ["選錯職業了？公會可以幫你改登記，但起始裝備不會再發一次。新人試用期：討伐 Naga 之前，每個人可以免費轉一次。過了試用期，每次轉職收 8 個裂隙通量（第 4 章守 Nexus 會掉）。打勾之後在獎勵裡挑新職業，手續費從你自己的背包扣；不夠的話什麼都不會扣，公會會告訴你還缺多少。這張申請可以一直交。"]
+		icon: "minecraft:writable_book"
+		id: "1A0000000000002A"
+		rewards: [{
+			id: "1A0000000000002C"
+			table_data: {
+				rewards: [{
+					auto: "disabled"
+					command: "function egsf:class/switch/vanguard"
+					elevate_perms: true
+					id: "1C0000000000000B"
+					title: "轉職：Vanguard（前鋒）"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:class/switch/gunner"
+					elevate_perms: true
+					id: "1C0000000000000C"
+					title: "轉職：Gunner（銃士）"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:class/switch/arcanist"
+					elevate_perms: true
+					id: "1C0000000000000D"
+					title: "轉職：Arcanist（奧術師）"
+					type: "command"
+				}]
+			}
+			title: "挑一個新職業"
+			type: "choice"
+		}]
+		tasks: [{
+			id: "1A0000000000002B"
+			title: "填好轉職申請"
+			type: "checkmark"
+		}]
+		title: "轉職申請"
+		x: 4.5d
+		y: 3.0d
 	}]
 	title: "第 1 章：職業訓練場"
 }
