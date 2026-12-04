@@ -26,7 +26,7 @@
 		y: 0.0d
 	}, {
 		dependencies: ["3A00000000000001"]
-		description: ["Naga 會衝撞、會纏人。前鋒要站在最前面吸引牠，讓銃士和奧術師有機會出手。鍛造部替完成演習的前鋒換上鑽石胸甲，再從長劍、巨錘、戟挑一把鑽石武器。打完 Naga，記得用 Ch1 那把鐵武器去換遺兵。"]
+		description: ["Naga 會衝撞、會纏人。前鋒要站在最前面吸引牠，讓銃士和奧術師有機會出手。鍛造部替完成演習的前鋒換上一整套重甲：幾乎不會被撞退，代價是走得慢一點，反正前鋒本來就不該跑。再從長劍、巨錘、戟挑一把鑽石武器。打完 Naga，記得用 Ch1 那把鐵武器去換遺兵。"]
 		icon: "minecraft:shield"
 		id: "3A00000000000004"
 		rewards: [{
@@ -50,7 +50,19 @@
 			type: "choice"
 		}, {
 			id: "3E00000000000005"
-			item: "minecraft:diamond_chestplate"
+			item: "immersive_armors:heavy_helmet"
+			type: "item"
+		}, {
+			id: "3E00000000000014"
+			item: "immersive_armors:heavy_chestplate"
+			type: "item"
+		}, {
+			id: "3E00000000000015"
+			item: "immersive_armors:heavy_leggings"
+			type: "item"
+		}, {
+			id: "3E00000000000016"
+			item: "immersive_armors:heavy_boots"
 			type: "item"
 		}]
 		tasks: [{
@@ -69,7 +81,7 @@
 		y: -1.2d
 	}, {
 		dependencies: ["3A00000000000001"]
-		description: ["Naga 很快，身體又長。保持距離，從前鋒的側面開槍，別跟前鋒搶同一條線。帶著你的槍來報到，軍械部讓你挑一把副武器：M870 霰彈槍（一發 9 顆彈丸，Naga 衝過來時近距離轟牠），或 M1911 手槍（一發的傷害快是格洛克的兩倍）。M870 吃 12 鉛徑霰彈（15 銅錠、6 火藥、18 鐵粒做 18 發），M1911 吃 .45 ACP（10 銅錠、2 火藥做 30 發），都在彈藥組裝台做。另外再補你兩盒 9mm。"]
+		description: ["Naga 很快，身體又長。保持距離，從前鋒的側面開槍，別跟前鋒搶同一條線。帶著你的槍來報到，軍械部讓你挑一把副武器：M870 霰彈槍（一發 9 顆彈丸，Naga 衝過來時近距離轟牠），或 M1911 手槍（一發的傷害快是格洛克的兩倍）。M870 吃 12 鉛徑霰彈（15 銅錠、6 火藥、18 鐵粒做 18 發），M1911 吃 .45 ACP（10 銅錠、2 火藥做 30 發），都在彈藥組裝台做。另外再補你兩盒 9mm，和一整套突擊服：穿滿 4 件更耐打，被撞也不太會退。"]
 		icon: "minecraft:bow"
 		id: "3A00000000000008"
 		rewards: [{
@@ -114,6 +126,22 @@
 				}
 			}
 			type: "item"
+		}, {
+			id: "3E00000000000017"
+			item: "lrarmor:attacker_helmet"
+			type: "item"
+		}, {
+			id: "3E00000000000018"
+			item: "lrarmor:attacker_chestplate"
+			type: "item"
+		}, {
+			id: "3E00000000000019"
+			item: "lrarmor:attacker_leggings"
+			type: "item"
+		}, {
+			id: "3E0000000000001A"
+			item: "lrarmor:attacker_boots"
+			type: "item"
 		}]
 		tasks: [{
 			id: "3F00000000000005"
@@ -131,12 +159,28 @@
 		y: 0.0d
 	}, {
 		dependencies: ["3A00000000000001"]
-		description: ["Naga 會纏人，也會撞人。奧術師站在前鋒後面，用遲緩拖慢牠，前鋒血少了就補一口。Boss 不吃定身，別白費法力去纏牠。記得把捲軸先裝進書裡，打到一半才翻背包會來不及。"]
+		description: ["Naga 會纏人，也會撞人。奧術師站在前鋒後面，用遲緩拖慢牠，前鋒血少了就補一口。Boss 不吃定身，別白費法力去纏牠。記得把捲軸先裝進書裡，打到一半才翻背包會來不及。奧術院另外送一套祭司袍，治療的時候會更有力。"]
 		icon: "irons_spellbooks:copper_spell_book"
 		id: "3A0000000000000D"
 		rewards: [{
 			id: "3E00000000000008"
 			item: "irons_spellbooks:iron_spell_book"
+			type: "item"
+		}, {
+			id: "3E0000000000001B"
+			item: "irons_spellbooks:priest_helmet"
+			type: "item"
+		}, {
+			id: "3E0000000000001C"
+			item: "irons_spellbooks:priest_chestplate"
+			type: "item"
+		}, {
+			id: "3E0000000000001D"
+			item: "irons_spellbooks:priest_leggings"
+			type: "item"
+		}, {
+			id: "3E0000000000001E"
+			item: "irons_spellbooks:priest_boots"
 			type: "item"
 		}]
 		tasks: [{
