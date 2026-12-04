@@ -69,7 +69,13 @@ grep -hoE 'gamestage add @s [a-z0-9_.]+' config/ftbquests/quests/chapters/*.snbt
 python3 -c "import re,glob;t=''.join(open(f).read() for f in glob.glob('config/ftbquests/quests/chapters/*.snbt'));ids=set(re.findall(r'\bid: \"([0-9A-F]{16})\"',t));deps={d for b in re.findall(r'dependencies: \[([^\]]*)\]',t) for d in re.findall(r'[0-9A-F]{16}',b)};print(sorted(deps-ids))"
 ```
 
-前兩個指令沒有輸出、第三個印出 `[]`，才算通過。接著跑 `scripts/` 的檢查，再跑 `packwiz refresh`，並一起 commit `index.toml`。
+```bash
+# 每個 command reward 都要有 elevate_perms: true，非 OP 玩家才執行得了（見 VERIFIED_FORMATS.md）
+# Ch6–11 是 1.0 隱藏的預告章節，先排除；重新開放前拿掉最後一個 grep
+grep -A1 'command: "' config/ftbquests/quests/chapters/*.snbt | grep -vE 'command: "|elevate_perms: true|^--$' | grep -vE 'chapters/([6-9]|1[01])\.snbt'
+```
+
+第一、二、四個指令沒有輸出，第三個印出 `[]`，才算通過。接著跑 `scripts/` 的檢查，再跑 `packwiz refresh`，並一起 commit `index.toml`。
 
 有新的 KubeJS 一起改的話，照 `/kubejs` skill 第 4 步在本機啟動 server。FTB Quests 的 SNBT 語法錯誤不一定會讓 server 起不來，所以要 grep `logs/latest.log` 裡 `ftbquests` 的錯誤行。
 

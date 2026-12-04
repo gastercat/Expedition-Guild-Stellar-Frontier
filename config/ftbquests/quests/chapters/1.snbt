@@ -210,16 +210,19 @@
 		}, {
 			auto: "disabled"
 			command: "gamestage remove @s eg.class.gunner"
+			elevate_perms: true
 			id: "1C00000000000001"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "gamestage remove @s eg.class.arcanist"
+			elevate_perms: true
 			id: "1C00000000000002"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "gamestage add @s eg.class.vanguard"
+			elevate_perms: true
 			id: "1C00000000000003"
 			type: "command"
 		}]
@@ -276,16 +279,19 @@
 		}, {
 			auto: "disabled"
 			command: "gamestage remove @s eg.class.vanguard"
+			elevate_perms: true
 			id: "1C00000000000004"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "gamestage remove @s eg.class.arcanist"
+			elevate_perms: true
 			id: "1C00000000000005"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "gamestage add @s eg.class.gunner"
+			elevate_perms: true
 			id: "1C00000000000006"
 			type: "command"
 		}]
@@ -345,31 +351,37 @@
 		}, {
 			auto: "disabled"
 			command: "createScroll irons_spellbooks:heal 1"
+			elevate_perms: true
 			id: "EE00000000000108"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "createScroll irons_spellbooks:slow 1"
+			elevate_perms: true
 			id: "EE00000000000109"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "createScroll irons_spellbooks:magic_missile 1"
+			elevate_perms: true
 			id: "EE0000000000010A"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "gamestage remove @s eg.class.vanguard"
+			elevate_perms: true
 			id: "1C00000000000007"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "gamestage remove @s eg.class.gunner"
+			elevate_perms: true
 			id: "1C00000000000008"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "gamestage add @s eg.class.arcanist"
+			elevate_perms: true
 			id: "1C00000000000009"
 			type: "command"
 		}]
@@ -451,6 +463,7 @@
 		}, {
 			auto: "disabled"
 			command: "gamestage add @s eg.chapter.1.class_training"
+			elevate_perms: true
 			id: "1C0000000000000A"
 			type: "command"
 		}]

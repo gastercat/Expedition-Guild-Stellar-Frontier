@@ -306,11 +306,13 @@
 		}, {
 			auto: "disabled"
 			command: "gamestage add @s eg.chapter.2.boss_prep"
+			elevate_perms: true
 			id: "2C00000000000001"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "gamestage add @s eg.gate.first_hunt_ready"
+			elevate_perms: true
 			id: "2C00000000000002"
 			type: "command"
 		}]
