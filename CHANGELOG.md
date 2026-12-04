@@ -4,6 +4,7 @@ This changelog is a short project overview. Full release notes are organized in 
 
 ## Unreleased
 
+- 修正 Intel 內顯（Iris Xe、UHD）的筆電一啟動就閃退：暮色森林的極光 shader 會讓 Intel 驅動崩潰，現在 pack 內附修正版 shader，不用再降級顯示卡驅動。
 - 結局獎勵升級：「終章：遠征公會」改發每人一面有圖案的「屠龍紀念旗」（原本是白旗幟），並從遺物鑑定所的秘藏池抽一件遺物，附魔金蘋果照舊。打完龍之後，還有鑑定所的獎池可以繼續收集。
 - 死者之王不再單打獨鬥：它現身時會帶三隻苦力怕砲兵（新增 Creeper Artillery），從遠處把會爆炸的苦力怕射進防線。爆炸只傷人，不會炸壞城牆。
 - 死了不會再掉光裝備：新增 GraveStone Mod，死掉的地方會立一塊墓碑，背包和飾品欄都收在裡面，回去敲掉就會放回背包，手上的「死亡資訊」寫著墓碑在哪。不想跑屍的隊伍可以在 Ch0 接「公會死亡保險」，替全伺服器開啟死亡不掉落；想換回墓碑就再交一次。

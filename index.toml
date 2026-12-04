@@ -93,6 +93,10 @@ file = "defaultconfigs/create-server.toml"
 hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
 
 [[files]]
+file = "kubejs/assets/twilightforest/shaders/core/aurora/aurora.fsh"
+hash = "5bc9923f8a40d59414d643b189cace9c44d5521b319f63d80ac0e358002641ac"
+
+[[files]]
 file = "kubejs/data/egsf/functions/armor/cryomancer.mcfunction"
 hash = "971f819c7faa2e5c846be70ab9f5a2eb8c716d4ba67bd0bd0b21f9347694f776"
 
