@@ -8,7 +8,7 @@
 	quest_links: [ ]
 	quests: [{
 		dependencies: ["3C00000000000001"]
-		description: ["Naga 倒下的消息傳開了，附近的怪物開始盯上公會。與其等牠們半夜來敲門，公會決定自己挑時間、挑地點：蓋一座 Nexus，讓牠們一波一波衝過來，然後守住它。這一章就這麼一件事，但不簡單。"]
+		description: ["Naga 倒下的消息傳開了，附近的怪物開始盯上公會。與其等牠們半夜來敲門，公會決定自己挑時間、挑地點：蓋一座 Nexus，讓牠們一波一波衝過來，然後守住它。這一章就這麼一件事，但不簡單：打到第五波，入侵軍的指揮官會親自出場。"]
 		icon: "minecraft:white_banner"
 		id: "4A00000000000001"
 		rewards: [{
@@ -409,7 +409,27 @@
 		y: 0.0d
 	}, {
 		dependencies: ["EE00000000000421"]
-		description: ["每守住一波，Nexus 就會吐出裂隙通量。帶 8 個回來，公會就承認你們守住了。多出來的通量自己留著，可以拿去換資源。"]
+		description: ["入侵打到第五波，帶隊的指揮官就會親自出場：死者之王。它會施法、會叫骷髏幫忙，血也厚得多。前鋒吹戰號角把它拉住，銃士從牆上打，奧術師負責讓前鋒別倒。擊倒它，這場仗才算贏。萬一沒打贏也別慌，再開一場入侵，打到第五波它還會再來。"]
+		icon: "irons_spellbooks:necronomicon_spell_book"
+		id: "4A00000000000040"
+		rewards: [{
+			id: "4A00000000000042"
+			type: "xp_levels"
+			xp_levels: 5
+		}]
+		tasks: [{
+			entity: "irons_spellbooks:dead_king"
+			id: "4A00000000000041"
+			title: "擊敗死者之王"
+			type: "kill"
+			value: 1L
+		}]
+		title: "第五波：死者之王"
+		x: 8.25d
+		y: -1.2d
+	}, {
+		dependencies: ["EE00000000000421", "4A00000000000040"]
+		description: ["每守住一波，Nexus 就會吐出裂隙通量。帶 8 個回來，再加上死者之王倒下的消息，公會就承認你們守住了。多出來的通量自己留著，可以拿去換資源。"]
 		icon: "invmod:rift_flux"
 		id: "4D00000000000001"
 		rewards: [{

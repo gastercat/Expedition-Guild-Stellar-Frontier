@@ -34,7 +34,7 @@ hash = "316c7707f01b6eebc15fd785c498c3b24b34e3ada64f422ae2f3abe4282efe11"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "1b3fc79e5e3ec05b7b1c65fbbdea632e342010ec2a7ff95817a1fcbb58f4b7a9"
+hash = "d58113dd90f35ae01f8e03740290efbf89508205ea7ff12a2aa8e8935672fd6d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
@@ -127,6 +127,10 @@ hash = "d4da9386fa89b2745b93c8ba1b257c52e4bc27a297679a0412a95b82be090ff2"
 [[files]]
 file = "kubejs/server_scripts/eg_armor_gates.js"
 hash = "dbe235f833ce2407b70d008f1ff0028f43fec0d049f0a99de11a4a8985157499"
+
+[[files]]
+file = "kubejs/server_scripts/eg_ch4_dead_king.js"
+hash = "0c201dff4881a874078c573dd49a7c3166bea99c8aa5ee0ed065747854706dd5"
 
 [[files]]
 file = "kubejs/server_scripts/eg_classes.js"

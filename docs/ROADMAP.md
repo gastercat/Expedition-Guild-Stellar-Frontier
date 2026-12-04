@@ -111,7 +111,7 @@ Arcanist／Iron's Spells & Spellbooks：
 | 章節 | v1.0.0 內容 | Boss |
 | --- | --- | --- |
 | Ch0–3 | 已完成的垂直切片：入會、三職業登記、Create 基礎後勤、討伐 Naga | Twilight Forest 的 Naga |
-| Ch4 守城 | 由骨架做成可遊玩內容，讓 Gunner 的守城定位有舞台 | 待定，從 pack 內各 mod 的 Boss 挑選 |
+| Ch4 守城 | 由骨架做成可遊玩內容，讓 Gunner 的守城定位有舞台 | Iron's Spells 的死者之王（2026-12-04 決定，入侵第五波由 KubeJS 召喚）；之後加入 Yoi 自製的 Creeper Artillery 砲兵當它的部隊 |
 | Ch5 災變與龍 | 由「災變前兆」改為 v1.0.0 的結局章節，最後討伐一條龍 | Ice and Fire 的龍 |
 
 Boss 來源：Ch3 之後各章混用不同 mod 的 Boss，每個 Boss 加入前先確認生成方式、難度與是否有 `forge:bosses` 標籤。
