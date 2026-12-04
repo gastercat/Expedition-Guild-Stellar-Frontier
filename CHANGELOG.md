@@ -1,6 +1,6 @@
 # Changelog
 
-This changelog is a short project overview. Full release notes are organized in [docs/releases/INDEX.md](docs/releases/INDEX.md).
+這份 changelog 是唯一的版本紀錄，GitHub Release 的說明直接使用對應版本的段落。
 
 ## Unreleased
 

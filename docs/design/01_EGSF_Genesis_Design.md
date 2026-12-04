@@ -8,7 +8,7 @@ Do Not Use For: 當前 mod inventory、active quest state，或最終當前實�
 
 > Note:
 > 這是一份設計來源文件。它可能描述設計意圖、未來計畫、backlog ideas，或歷史脈絡。
-> 若要確認當前實作狀態，請檢查 docs/PROGRESSION_OVERVIEW.md、docs/releases/、active FTB Quests files、KubeJS，以及 packwiz metadata。
+> 若要確認當前實作狀態，請檢查 docs/PROGRESSION_OVERVIEW.md、CHANGELOG.md、active FTB Quests files、KubeJS，以及 packwiz metadata。
 
 ## 0. 摘要
 
@@ -108,4 +108,4 @@ Do Not Use For: 當前 mod inventory、active quest state，或最終當前實�
 - 當未來 design work 變大或變得分散時，使用此檔保存專案 identity。
 - 用它檢查新想法是否強化 guild campaign、shared infrastructure、role division、exploration 與 space frontier direction。
 - 不要使用此檔驗證 installed mods、active quest state、active GameStages、KubeJS logic，或 packwiz metadata。
-- 若要確認當前實作狀態，請檢查 `docs/PROGRESSION_OVERVIEW.md`、`docs/releases/`、`config/ftbquests/quests/` 底下的 active FTB Quests files、KubeJS files，以及 packwiz metadata。
+- 若要確認當前實作狀態，請檢查 `docs/PROGRESSION_OVERVIEW.md`、`CHANGELOG.md`、`config/ftbquests/quests/` 底下的 active FTB Quests files、KubeJS files，以及 packwiz metadata。

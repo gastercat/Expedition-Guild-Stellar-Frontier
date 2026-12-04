@@ -8,7 +8,7 @@ Do Not Use For: immediate v0.7.4 implementation、current v0.8.0 patch scope，�
 
 > Note:
 > 這是一份設計來源文件。它可能描述設計意圖、未來計畫、backlog ideas，或歷史脈絡。
-> 若要確認當前實作狀態，請檢查 docs/PROGRESSION_OVERVIEW.md、docs/releases/、active FTB Quests files、KubeJS，以及 packwiz metadata。
+> 若要確認當前實作狀態，請檢查 docs/PROGRESSION_OVERVIEW.md、CHANGELOG.md、active FTB Quests files、KubeJS，以及 packwiz metadata。
 
 ## 0. 摘要
 

@@ -8,7 +8,7 @@ Do Not Use For: Current installed mod inventory, compatibility truth, or final m
 
 > Note:
 > This is a design source document. It may describe intent, future plans, backlog ideas, or historical context.
-> For current implementation state, check docs/PROGRESSION_OVERVIEW.md, docs/releases/, active FTB Quests files, KubeJS, and packwiz metadata.
+> For current implementation state, check docs/PROGRESSION_OVERVIEW.md, CHANGELOG.md, active FTB Quests files, KubeJS, and packwiz metadata.
 
 ## 0. Summary
 
@@ -171,7 +171,7 @@ Do not convert deferred items into implementation tasks without a new review.
 
 - Use this file before deciding whether to add a mod.
 - Use it to classify candidates as mainline, side content, preview, backlog, deferred, rejected, or post-endgame only.
-- Use it with `docs/PROGRESSION_OVERVIEW.md`, `docs/operations/COMPATIBILITY.md`, `docs/archive/planning/MODLIST.md`, `docs/releases/`, and packwiz metadata.
+- Use it with `docs/PROGRESSION_OVERVIEW.md`, `docs/operations/COMPATIBILITY.md`, `CHANGELOG.md`, and packwiz metadata.
 - Do not use it as installed-mod truth.
 - Do not use it as a substitute for compatibility checks or release notes.
 

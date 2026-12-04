@@ -12,9 +12,8 @@
 
 - 2026-11-29 決定：`v0.8.2` 之後不再發佈朋友測試版，直接開發到正式版 `v1.0.0`。中間的版本號（例如 `v0.9.0`）只當開發里程碑，不另外發佈。
 - `v0.9.0` Class Identity Expansion 已於 2026-11-29 達成：三職業都能玩（Vanguard 三選一近戰武器與荊棘吊墜、Gunner 格洛克 17、Arcanist 初學者日誌與起始法術）。
-- 目前目標是 `v1.0.0`：Ch0–5 小而完整，以 Ice and Fire CE 的龍作為結局；Ch6–11 留到 1.0 之後。範圍、Boss 來源與 PR 順序見 [`ROADMAP.md`](docs/ROADMAP.md) 的 v1.0.0 段落。
-- 沒有朋友測試，多人連線、Windows 內顯筆電與完整遊玩路線的驗證改到 `v1.0.0-rc1`。
-- 原 v0.8.x 的 Lightweight Guild Systems 延後，見 [`ROADMAP.md`](docs/ROADMAP.md)。
+- 目前目標是 `v1.0.0`：Ch0–5 小而完整，以 Ice and Fire CE 的龍作為結局；Ch6–11 留到 1.0 之後，2026-12-04 起在任務書中隱藏（`always_invisible: true`）。各章 Boss：Ch3 Naga、Ch4 死者之王（帶 3 隻 Creeper Gunner）、Ch5 火龍。每個 Boss 加入前先確認生成方式、難度與是否有 `forge:bosses` 標籤。
+- 正式版前先發 `v1.0.0-rc1` 做外部測試，必測項目（至少 2 人連線、Windows 內顯、不用指令打到 Naga）見 [`TESTING_GUIDE.md`](docs/testing/TESTING_GUIDE.md)。
 
 ## 已合併、尚未在遊戲內測試
 
@@ -74,6 +73,10 @@
 - 大數字顯示、背包格子的稀有度外框（Item Borders）（`04` §13.4–13.5）。
 - Ch6–11（目前是【預告】，v1.0.0 在任務書中隱藏）。延後到 Ch6 之後的 mod：Celestial Artifacts（Ch6）、Fallout Gunpack（Ch7–8）、Create Big Cannons（rc1 之後）。
 - 設計提案 `08`（Astral Infusion）與 `09`（Seven Curses Backlash）。
+- 輕量公會系統（原 v0.8.x，2026-11-29 延後）：公會研究圖鑑、後勤設施、女僕／遺物夥伴、戰利品大廳。第一版只用 FTB Quests 的文字、打勾與交物品任務，接在 Ch1 本部附近，不加 KubeJS、配方或新 mod。
+- Create 後勤全面整合（彈藥、遠征食物與藥品、守城補給、火箭準備、星界前哨）：一次只做一個子系統，各自研究、MVP、測試與平衡。
+- 魔法後端：Botania 延到 v1.0.x 之後；Forbidden & Arcanus 是禁忌材料與儀式的候選，整合時以 Create 半加工當前置。
+- 後終局（神裝、戰利品大廳擴充、紀錄存檔）先只留任務層，Boss Rush、稱號收集、後終局難度縮放都要 Project Maintainer 明確同意才做。
 
 ## 已知問題
 

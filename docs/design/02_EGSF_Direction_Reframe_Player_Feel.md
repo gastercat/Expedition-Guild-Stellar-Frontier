@@ -8,7 +8,7 @@ Do Not Use For: installed mod list、最終 balance values，或 active quest im
 
 > Note:
 > 這是一份設計來源文件。它可能描述設計意圖、未來計畫、backlog ideas，或歷史脈絡。
-> 若要確認當前實作狀態，請檢查 docs/PROGRESSION_OVERVIEW.md、docs/releases/、active FTB Quests files、KubeJS，以及 packwiz metadata。
+> 若要確認當前實作狀態，請檢查 docs/PROGRESSION_OVERVIEW.md、CHANGELOG.md、active FTB Quests files、KubeJS，以及 packwiz metadata。
 
 ## 0. 摘要
 
@@ -114,4 +114,4 @@ Technical installability 是必要條件，但還不夠。內容必須改善 gui
 - 在 changing quests、planning docs、mod lists，或 candidate-mod phases 前，使用此檔作為 decision filter。
 - 用它讓未來 implementation 對齊玩家體感與受控 batching。
 - 不要將此檔視為已安裝模組真相、最終 balance policy，或 active quest implementation detail。
-- 若要確認當前實作狀態，請檢查 `docs/PROGRESSION_OVERVIEW.md`、`docs/releases/`、active FTB Quests files、KubeJS，以及 packwiz metadata。
+- 若要確認當前實作狀態，請檢查 `docs/PROGRESSION_OVERVIEW.md`、`CHANGELOG.md`、active FTB Quests files、KubeJS，以及 packwiz metadata。

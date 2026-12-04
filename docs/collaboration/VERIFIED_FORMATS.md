@@ -274,7 +274,7 @@ kubejs/assets/twilightforest/shaders/core/aurora/aurora.fsh
 | v0.7.2-alpha | 4 | torch／bread／arrow 補給 + zombie／skeleton kill tasks → `eg.chapter.4.first_defense` |
 | v0.7.3-alpha | 5 | rotten_flesh／bone／spider_eye／paper 樣本 + zombie／skeleton／spider kill tasks → `eg.chapter.5.calamity_foreshadowing` → `eg.gate.calamity_reported` |
 
-這些都是 FTB Quests 任務層的 MVP gate，不是 wave、raid、Guild Threat、Dragon Disaster 或裝備鎖系統。各版本的完整說明見 [`docs/releases/`](../releases/INDEX.md)。
+這些都是 FTB Quests 任務層的 MVP gate，不是 wave、raid、Guild Threat、Dragon Disaster 或裝備鎖系統。各版本的說明見 [`CHANGELOG.md`](../../CHANGELOG.md)。
 
 ## KubeJS 呼叫原版方法的陷阱
 

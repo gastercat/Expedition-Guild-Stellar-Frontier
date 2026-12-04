@@ -10,7 +10,7 @@ REQUIRED_FILES = [
     "README.md",
     "PROGRESS.md",
     "docs/operations/COMPATIBILITY.md",
-    "docs/operations/SERVER_TEST_PROTOCOL.md",
+    "docs/testing/TESTING_GUIDE.md",
 ]
 
 REQUIRED_DIRS = [
