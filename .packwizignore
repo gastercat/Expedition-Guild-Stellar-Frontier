@@ -31,3 +31,6 @@ scripts/
 
 # Serena code-analysis tool state (repo tooling, not part of the pack)
 .serena/
+
+# Dedicated server packs built by .claude/skills/server-pack (local test only)
+EGSF-server-*.zip

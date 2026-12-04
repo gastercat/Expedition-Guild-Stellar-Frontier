@@ -25,3 +25,6 @@ __pycache__/
 
 # Claude Code session handoff docs (machine-local; do not commit)
 .claude/handoffs/
+
+# Dedicated server packs built by .claude/skills/server-pack (local test only)
+EGSF-server-*.zip
