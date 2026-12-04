@@ -41,11 +41,13 @@ bash .claude/skills/server-pack/build_server_pack.sh [輸出資料夾，預設 r
 2. 讀過 EULA 後，把 `eula.txt` 改成 `eula=true`。
 3. macOS／Linux 執行 `./run.sh`，Windows 執行 `run.bat`。第一次啟動會產生世界，約 1–2 分鐘。
 4. 開服的人在 server console 打 `op <自己的名字>`。**其他朋友不要給 OP**：command reward 靠 `elevate_perms` 執行，用非 OP 帳號才測得到真實情況。
-5. 朋友從外網連線時，要在路由器開放 TCP `25565`（遊戲）和 UDP `24454`（Simple Voice Chat 語音，`config/voicechat/voicechat-server.properties` 的 `port`），或用 Tailscale、ZeroTier 這類虛擬區網，再把 IP 給朋友。只開 25565 的話，進得了遊戲但聽不到語音。
-6. 朋友用同一個 commit 的 `.mrpack` 匯入 Prism。
+5. 朋友連線前，先在 server console 預先生成出生點附近的地圖（Chunky）：`chunky spawn`、`chunky radius 1000`、`chunky start`，用 `chunky progress` 看進度，跑完再開放朋友進來。多人同時跑圖時，server 就不用一邊生成地形一邊處理戰鬥。
+6. 朋友從外網連線時，要在路由器開放 TCP `25565`（遊戲）和 UDP `24454`（Simple Voice Chat 語音，`config/voicechat/voicechat-server.properties` 的 `port`），或用 Tailscale、ZeroTier 這類虛擬區網，再把 IP 給朋友。只開 25565 的話，進得了遊戲但聽不到語音。
+7. 朋友用同一個 commit 的 `.mrpack` 匯入 Prism。
 
 ## 4. 測試時要注意
 
 - `defaultconfigs/`（例如藍圖加農炮 5 倍速）只會套用到新建的世界。舊世界要改 `world/serverconfig/`。
 - `keepInventory`（Ch0「公會死亡保險」）是整個 server 共用的。
+- 卡頓時先用 spark 判斷是 server 還是 client：`/spark tps` 看 server TPS（20 是滿的）。TPS 正常但畫面卡，是玩家端的 FPS 問題。要找原因時用 `/spark profiler start`，卡頓重現後 `/spark profiler stop`。stop 會把報告**上傳到 spark 的公開網站**並給一個連結，只分享給要看的人。
 - 測完把 server 的 `logs/latest.log`、`crash-reports/` 和 client 的 log 留著，照 `TESTING_GUIDE.md` 的「開服的人要記錄的事」記錄結果。回報時照實區分：哪些只是 server 能啟動，哪些在遊戲內確認過。
