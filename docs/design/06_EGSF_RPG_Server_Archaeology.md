@@ -8,7 +8,7 @@ Do Not Use For: Copying old server systems directly, verifying live server statu
 
 > Note:
 > This is a design source document. It may describe intent, future plans, backlog ideas, or historical context.
-> For current implementation state, check docs/PROGRESSION_OVERVIEW.md, docs/releases/, active FTB Quests files, KubeJS, and packwiz metadata.
+> For current implementation state, check docs/PROGRESSION_OVERVIEW.md, CHANGELOG.md, active FTB Quests files, KubeJS, and packwiz metadata.
 
 ## 0. Summary
 

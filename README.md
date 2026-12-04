@@ -61,15 +61,25 @@ RC 測試的檢查重點與回報格式見 [`docs/testing/TESTING_GUIDE.md`](doc
 
 ## 參與開發
 
-先讀 [`AGENTS.md`](AGENTS.md)（AI Agent 與協作者共用的規則）和 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
+先讀 [`AGENTS.md`](AGENTS.md)（AI Agent 與協作者共用的規則）。歡迎小範圍、可回滾的協作，例如測試回報、文件修正與相容性研究；所有修改都走獨立 branch 與 Pull Request，不直接改 `main`。
 
 | 文件 | 內容 |
 | --- | --- |
-| [`PROGRESS.md`](PROGRESS.md) | 目前版本、目標與待辦 |
-| [`CHANGELOG.md`](CHANGELOG.md) | 版本變更紀錄 |
+| [`PROGRESS.md`](PROGRESS.md) | 目前版本、目標、待辦與 1.0 之後的方向 |
+| [`CHANGELOG.md`](CHANGELOG.md) | 版本變更紀錄，也是 GitHub Release 說明的來源 |
 | [`docs/PROGRESSION_OVERVIEW.md`](docs/PROGRESSION_OVERVIEW.md) | Ch0–5 的任務、獎勵與 stage |
-| [`docs/ROADMAP.md`](docs/ROADMAP.md) | 版本方向 |
-| [`docs/design/INDEX.md`](docs/design/INDEX.md) | 設計來源（不等於已實作） |
 | [`docs/operations/COMPATIBILITY.md`](docs/operations/COMPATIBILITY.md) | 相容性策略與版本鎖定 |
-| [`docs/operations/SERVER_TEST_PROTOCOL.md`](docs/operations/SERVER_TEST_PROTOCOL.md) | Server／runtime 測試程序 |
-| [`docs/releases/INDEX.md`](docs/releases/INDEX.md) | Release notes 索引 |
+| [`docs/collaboration/VERIFIED_FORMATS.md`](docs/collaboration/VERIFIED_FORMATS.md) | 已驗證的 FTB Quests、KubeJS、GameStages 格式 |
+| [`docs/player/PLAYER_GUIDE.md`](docs/player/PLAYER_GUIDE.md)、[`docs/testing/TESTING_GUIDE.md`](docs/testing/TESTING_GUIDE.md) | 玩家指南與測試指南 |
+| [`docs/design/INDEX.md`](docs/design/INDEX.md) | 設計來源（不等於已實作） |
+
+### Repo 結構
+
+| 路徑 | 用途 |
+| --- | --- |
+| `pack.toml`、`index.toml`、`mods/*.pw.toml` | packwiz metadata，是「目前裝了什麼」的唯一依據。`index.toml` 由 `packwiz refresh` 產生；`pack.toml` 的 `version` 只在發佈時修改。 |
+| `config/`、`defaultconfigs/`、`kubejs/`、`schematics/` | 會進入 `.mrpack` 的設定、任務、KubeJS 與藍圖。 |
+| `.packwizignore` | 排除不進 pack 的檔案，根目錄新增檔案前先確認已排除。 |
+| `scripts/` | CI 也會跑的檢查；`scripts/ci/` 是 dedicated server smoke test。 |
+| `.claude/skills/` | Claude Code 的 repo 專用操作步驟（`/release`、`/quest`、`/kubejs`、`/add-mod`、`/smoke`、`/offline`、`/server-pack`）。 |
+| `.github/` | PR template 與 Pack CI。 |

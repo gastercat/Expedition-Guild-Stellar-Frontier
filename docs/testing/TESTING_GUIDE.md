@@ -2,7 +2,7 @@
 
 這份指南給協助測試 Expedition Guild: Stellar Frontier v1.0 RC 的朋友。v1.0 的戰役是第 0 章到第 5 章，玩法說明見[玩家指南](../player/PLAYER_GUIDE.md)。測試不只是找閃退，任務卡住、獎勵拿不到、某樣東西強到可以跳過關卡、多人不同步，或是玩家看不懂下一步要做什麼，都值得回報。
 
-開服的人（Project Maintainer）另外照 [`SERVER_TEST_PROTOCOL.md`](../operations/SERVER_TEST_PROTOCOL.md) 保存 server 端的紀錄，這份指南只寫玩家這一側要做的事。
+前面幾節寫給所有玩家，最後一節「開服的人要記錄的事」寫給 Project Maintainer。
 
 ## 測試前
 
@@ -87,3 +87,21 @@
 - `crash-reports/`：閃退時會產生一個新檔案，附最新的那一個。
 
 看不懂 log 沒關係，附上檔案，再寫出問題大概在什麼時候發生、當時在做什麼，就很有幫助。
+
+## 開服的人要記錄的事
+
+Server pack 的做法見 `/server-pack` skill。開服的人除了自己測試，還要留下能追溯的紀錄，發正式版時才知道哪些真的驗證過：
+
+| 欄位 | 寫什麼 |
+| --- | --- |
+| 版本 | server 資料夾裡 `EGSF-COMMIT.txt` 的完整 commit，不要只寫 `main` 或短 sha。 |
+| 日期與參與者 | 測試日期、時間與參與的玩家。 |
+| 每位玩家的環境 | 作業系統、顯示卡型號與內顯或獨顯、驅動版本，Windows 內顯的那台特別要寫清楚。 |
+| 世界 | 是不是新建的世界。 |
+| 完成的項目 | 「RC 必測」三項與各章檢查重點，哪些做完、哪些沒做。 |
+| log 位置 | server 的 `logs/latest.log`、`crash-reports/`，以及玩家交回來的 client log。 |
+| 判定 | 見下面的規則。 |
+
+判定只有三種。`PASS` 是 RC 必測三項都做完，而且有 log 可以對照；`PARTIAL` 是做了一部分，或少了多人、Windows 其中一項；`UNVERIFIED` 是還沒實際玩過，或缺少必要的 log。CI 通過、server 能啟動、`mods/*.pw.toml` 的版本對得上，都只代表靜態檢查沒問題，不能當成 `PASS`。
+
+如果遇到顯示相關的閃退（例如內顯筆電在暮色森林附近閃退），一次只改一個變因再重試，例如只關掉 Embeddium，或只換到不會經過暮色森林的路線，每一次都保存 `latest.log` 和閃退報告，再比較兩次的差別。同時改好幾個設定，就分不出是哪一個造成的。

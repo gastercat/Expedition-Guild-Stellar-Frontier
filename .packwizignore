@@ -22,7 +22,6 @@ __pycache__/
 # Repo tooling and collaboration files (not part of the pack)
 .github/
 .claude/
-CONTRIBUTING.md
 scripts/
 
 # Repo tooling (not part of the pack)

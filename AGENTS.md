@@ -17,7 +17,7 @@ Expedition Guild: Stellar Frontier（遠征公會：星界邊境）是 Minecraft
 | 新章節、職業、Boss、事件或玩法系統 | [`docs/design/INDEX.md`](docs/design/INDEX.md) 的「應該使用哪個檔案」，再讀對應的設計文件。實作與設計不同時，在 PR 說明理由 |
 | Quest、KubeJS、GameStages、config | [`VERIFIED_FORMATS.md`](docs/collaboration/VERIFIED_FORMATS.md) |
 | 新增、移除或升級 mod | [`COMPATIBILITY.md`](docs/operations/COMPATIBILITY.md) |
-| Server／runtime 測試 | [`SERVER_TEST_PROTOCOL.md`](docs/operations/SERVER_TEST_PROTOCOL.md) |
+| Server／runtime 測試 | [`TESTING_GUIDE.md`](docs/testing/TESTING_GUIDE.md) 的「開服的人要記錄的事」 |
 | 發佈版本 | `/release` skill |
 
 ## 授權
@@ -64,8 +64,5 @@ Minecraft `1.20.1`、Forge `47.4.10`、Java `17`、packwiz。目前安裝的 mod
 | [`CHANGELOG.md`](CHANGELOG.md) | 版本變更紀錄 |
 | [`docs/collaboration/VERIFIED_FORMATS.md`](docs/collaboration/VERIFIED_FORMATS.md) | 已驗證的 GameStages／FTB Quests 格式 |
 | [`docs/operations/COMPATIBILITY.md`](docs/operations/COMPATIBILITY.md) | 相容性策略與版本鎖定 |
-| [`docs/operations/SERVER_TEST_PROTOCOL.md`](docs/operations/SERVER_TEST_PROTOCOL.md) | Server／runtime 測試程序 |
-| [`docs/operations/PROJECT_STRUCTURE.md`](docs/operations/PROJECT_STRUCTURE.md) | 專案結構 |
 | [`docs/PROGRESSION_OVERVIEW.md`](docs/PROGRESSION_OVERVIEW.md) | Chapter 0-11 進度 |
-| [`docs/ROADMAP.md`](docs/ROADMAP.md) | 版本方向 |
 | [`docs/design/INDEX.md`](docs/design/INDEX.md) | 設計來源（不等於已實作） |

@@ -10,7 +10,7 @@ Do Not Use For: 當前實作真相、已核准的實作範圍，或已確認的 
 > 這是一份設計來源文件，內容是提案，第 9 節的決策已拍板，但不代表已核准實作。
 > 本檔依賴的武器記憶系統（含 `#egsf:trackable_weapons` tag 與 Bossbane 等稱號）目前尚未實作，材料來源 Celestisynth 也尚未加入本模組包。
 > 全案八份既有設計文件（01-07 + Hypixel backlog）裡完全沒有定義「星界灌注」，只有 06 號文件把「Astral cores」列為一種可能的材料類型。本檔是從零推導的提案。
-> 若要確認當前實作狀態，請檢查 docs/PROGRESSION_OVERVIEW.md、docs/releases/、active FTB Quests files、KubeJS，以及 packwiz metadata。
+> 若要確認當前實作狀態，請檢查 docs/PROGRESSION_OVERVIEW.md、CHANGELOG.md、active FTB Quests files、KubeJS，以及 packwiz metadata。
 
 ## 0. 摘要
 

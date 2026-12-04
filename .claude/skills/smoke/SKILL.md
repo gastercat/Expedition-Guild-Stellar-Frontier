@@ -1,13 +1,13 @@
 ---
 name: smoke
-description: 和 Project Maintainer 一起做遊戲內 smoke test：匯出 .mrpack 給 client，在本機起一個開著 RCON 的 dedicated server，Yoi 用 client 連進來玩，Agent 用 RCON 下測試指令、即時讀 server log 抓錯誤，最後依 SERVER_TEST_PROTOCOL 整理結果。只在 Project Maintainer 手動呼叫時使用。
+description: 和 Project Maintainer 一起做遊戲內 smoke test：匯出 .mrpack 給 client，在本機起一個開著 RCON 的 dedicated server，Yoi 用 client 連進來玩，Agent 用 RCON 下測試指令、即時讀 server log 抓錯誤，最後依 TESTING_GUIDE「開服的人要記錄的事」整理結果。只在 Project Maintainer 手動呼叫時使用。
 argument-hint: [要測的 branch、PR 或功能]
 disable-model-invocation: true
 ---
 
 # /smoke
 
-和 Yoi 一起做遊戲內 smoke test 的操作步驟。判定規則與必填紀錄以 [`SERVER_TEST_PROTOCOL.md`](../../../docs/operations/SERVER_TEST_PROTOCOL.md) 為準。
+和 Yoi 一起做遊戲內 smoke test 的操作步驟。判定規則與必填紀錄以 [`TESTING_GUIDE.md`](../../../docs/testing/TESTING_GUIDE.md) 的「開服的人要記錄的事」為準。
 
 分工：**Yoi 玩 client，Agent 管 server。** Agent 看得到 server log、能用 RCON 下指令，但看不到 client 畫面。client 端的畫面、渲染、操作手感，都只能由 Yoi 回報；如果 Yoi 有授權 computer use，也可以截圖 Minecraft 視窗來確認。
 
@@ -38,7 +38,7 @@ JAVA="<Java 17 路徑>" WORK_DIR="<scratchpad>/egsf-server" PACKWIZ_PORT=8765 sc
 
 Smoke test 跑完會把 server 關掉。在同一個 `WORK_DIR` 準備互動用的設定：
 
-- 刪掉 `world/`，讓這次測試用全新的世界（`SERVER_TEST_PROTOCOL` 要求用可拋棄的新世界）。
+- 刪掉 `world/`，讓這次測試用全新的世界（測試一律用新世界）。
 - 在 `server.properties` 設定 RCON，每次測試都產生新的密碼。Server 跑過一次後會把檔案改寫成完整版本，裡面已經有 `enable-rcon=false`、`server-ip=`，所以要替換原本的鍵，不能直接附加：
 
 ```bash
@@ -89,7 +89,7 @@ python3 -I .claude/skills/smoke/rcon.py "<WORK_DIR>" list
 
 ## 7. 整理結果
 
-依 `SERVER_TEST_PROTOCOL.md` 的「每次測試必填紀錄」整理，寫在 PR 留言或回覆 Yoi：
+依 `TESTING_GUIDE.md` 的「開服的人要記錄的事」整理，寫在 PR 留言或回覆 Yoi：
 
 - Release identity 用 40 字元的 full commit。
 - 每一步的結果，分成三類：Yoi 在 client 確認的、Agent 從 server log 確認的、沒測到的。

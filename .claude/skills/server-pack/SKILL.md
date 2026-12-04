@@ -6,7 +6,7 @@ argument-hint: [要打包的 branch 或 commit，預設 main]
 
 # /server-pack
 
-把 pack 做成一個解壓就能開的 dedicated server 資料夾。規則以 [`AGENTS.md`](../../../AGENTS.md) 為準，多人測試的判定與紀錄以 [`SERVER_TEST_PROTOCOL.md`](../../../docs/operations/SERVER_TEST_PROTOCOL.md) Stage 3 為準。
+把 pack 做成一個解壓就能開的 dedicated server 資料夾。規則以 [`AGENTS.md`](../../../AGENTS.md) 為準，多人測試的判定與紀錄以 [`TESTING_GUIDE.md`](../../../docs/testing/TESTING_GUIDE.md) 的「開服的人要記錄的事」為準。
 
 **Server pack 只給 Yoi 自己開的測試 server 用。** 裡面有 Forge libraries 和第三方 mod 的 jar，不能上傳到 GitHub、PR 或 Release，也不能公開分享。給玩家的一律是 `.mrpack`。
 
@@ -41,11 +41,11 @@ bash .claude/skills/server-pack/build_server_pack.sh [輸出資料夾，預設 r
 2. 讀過 EULA 後，把 `eula.txt` 改成 `eula=true`。
 3. macOS／Linux 執行 `./run.sh`，Windows 執行 `run.bat`。第一次啟動會產生世界，約 1–2 分鐘。
 4. 開服的人在 server console 打 `op <自己的名字>`。**其他朋友不要給 OP**：command reward 靠 `elevate_perms` 執行，用非 OP 帳號才測得到真實情況。
-5. 朋友從外網連線時，要在路由器開放 TCP `25565`，或用 Tailscale、ZeroTier 這類虛擬區網，再把 IP 給朋友。
+5. 朋友從外網連線時，要在路由器開放 TCP `25565`（遊戲）和 UDP `24454`（Simple Voice Chat 語音，`config/voicechat/voicechat-server.properties` 的 `port`），或用 Tailscale、ZeroTier 這類虛擬區網，再把 IP 給朋友。只開 25565 的話，進得了遊戲但聽不到語音。
 6. 朋友用同一個 commit 的 `.mrpack` 匯入 Prism。
 
 ## 4. 測試時要注意
 
 - `defaultconfigs/`（例如藍圖加農炮 5 倍速）只會套用到新建的世界。舊世界要改 `world/serverconfig/`。
 - `keepInventory`（Ch0「公會死亡保險」）是整個 server 共用的。
-- 測完把 server 的 `logs/latest.log`、`crash-reports/` 和 client 的 log 留著，照 `SERVER_TEST_PROTOCOL.md` 記錄結果。回報時照實區分：哪些只是 server 能啟動，哪些在遊戲內確認過。
+- 測完把 server 的 `logs/latest.log`、`crash-reports/` 和 client 的 log 留著，照 `TESTING_GUIDE.md` 的「開服的人要記錄的事」記錄結果。回報時照實區分：哪些只是 server 能啟動，哪些在遊戲內確認過。
