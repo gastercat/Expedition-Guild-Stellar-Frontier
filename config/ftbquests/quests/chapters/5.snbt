@@ -148,7 +148,7 @@
 		y: 0.0d
 	}, {
 		dependencies: ["222D5CC7873F2922"]
-		description: ["你們從一塊空地蓋起本部，訓練、討伐 Naga、守住 Nexus，最後把火龍的心帶了回來。這份紀錄會一直留在公會的牆上。星界的事，之後再說。"]
+		description: ["你們從一塊空地蓋起本部，訓練、討伐 Naga、守住 Nexus，最後把火龍的心帶了回來。這份紀錄會一直留在公會的牆上。每個人都能領一面屠龍紀念旗，鑑定所也打開了保險櫃，讓你從秘藏池抽一件遺物。星界的事，之後再說。"]
 		icon: "minecraft:nether_star"
 		id: "5D00000000000001"
 		rewards: [{
@@ -157,8 +157,36 @@
 			type: "item"
 		}, {
 			id: "EE00000000000510"
-			item: "minecraft:white_banner"
+			item: {
+				Count: 1
+				id: "minecraft:red_banner"
+				tag: {
+					BlockEntityTag: {
+						Patterns: [{
+							Color: 15
+							Pattern: "gra"
+						}, {
+							Color: 4
+							Pattern: "mr"
+						}, {
+							Color: 14
+							Pattern: "mc"
+						}, {
+							Color: 4
+							Pattern: "bo"
+						}]
+					}
+					display: {
+						Lore: ["{\"text\":\"遠征公會・第一次遠征\",\"color\":\"yellow\",\"italic\":false}", "{\"text\":\"火龍的心掛在公會的牆上\",\"color\":\"gray\",\"italic\":false}"]
+						Name: "{\"text\":\"屠龍紀念旗\",\"color\":\"gold\",\"italic\":false}"
+					}
+				}
+			}
 			type: "item"
+		}, {
+			id: "5C00000000000013"
+			table_id: 7998392938210001059L
+			type: "random"
 		}, {
 			auto: "disabled"
 			command: "gamestage add @s eg.chapter.5.calamity_foreshadowing"
