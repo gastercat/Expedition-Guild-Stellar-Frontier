@@ -145,6 +145,10 @@ file = "kubejs/server_scripts/eg_gunner_arrows.js"
 hash = "b9604b4fcf2aa97c2c3c3f137a7b7c148b9eaef127d7164ed5cdc1da7ea4bd7f"
 
 [[files]]
+file = "kubejs/server_scripts/eg_gunner_threat.js"
+hash = "dd285437d97585d6a40755c42cdeec3ea2b392b7c09885eb1e2d787b0b62b826"
+
+[[files]]
 file = "kubejs/server_scripts/eg_invasion_compat.js"
 hash = "e5ed995ea7cec30026553b15889c7fd65edf4052bac9337635c0615aafb57fde"
 
@@ -171,6 +175,10 @@ hash = "d64375647adeccc2052943deeec6221ab52b2bb1e10669fd885e9b2255fd95da"
 [[files]]
 file = "kubejs/startup_scripts/eg_dimension_gates.js"
 hash = "5254c342dd986bf68e9a47e13e12a2d562a9208d5f5ad27f4b312b7e7938a3f6"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_gunner_stealth.js"
+hash = "7841aeca929ee1adc473f5c04c5f509bade039f0eac2a21083ab6814b4e46bf7"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"
