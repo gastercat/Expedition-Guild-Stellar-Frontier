@@ -1,0 +1,8 @@
+name = "Creeper Artillery"
+filename = "creeper_artillery-0.3.4.jar"
+side = "both"
+
+[download]
+url = "https://github.com/gastercat/creeperartillery/releases/download/v0.3.4-alpha/creeper_artillery-0.3.4.jar"
+hash-format = "sha256"
+hash = "d1b89fd86e3f17be813caf1511ad27beccaa43fb53d92aa31dfbdc33e39bb7a9"

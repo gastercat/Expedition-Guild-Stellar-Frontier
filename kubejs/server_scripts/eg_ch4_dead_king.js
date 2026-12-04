@@ -11,6 +11,10 @@
 // which 守住 Nexus gives. Ch5's invasion (everyone already has the stage)
 // therefore only gets the dragon.
 //
+// The Dead King brings DK_GUNNERS Creeper Gunners (Creeper Artillery, the
+// project maintainer's own mod) as its artillery. They fire carrier payloads at
+// players from 12-50 blocks; mod defaults do not break blocks or set fire.
+//
 // Sources:
 // - Wave number: Invasion-Mod (Fork) 4.6.0 writes invmodWaveNumber into the
 //   mob's Forge persistent data (com/invasion/nexus/spawns/IMWaveSpawner),
@@ -21,6 +25,10 @@
 //   health 500, armor 15, attack damage 10 (DeadKingBoss#prepareAttributes).
 // - level.getEntitiesWithin(box.inflate(r)), entity.isPlayer(), player.stages
 //   as in eg_vanguard_war_cry.js / eg_gunner_threat.js.
+// - creeper_artillery:creeper_gunner, Creeper Artillery 0.3.4-alpha
+//   (registry/CAModEntities, entity/CreeperGunnerEntity: targets players,
+//   config creeper_gunner.break_blocks / set_fire default false). Summoned on a
+//   dedicated server 2026-12-04 without errors.
 // - "positioned over motion_blocking" (vanilla 1.19.4+), as for the dragon.
 //
 // KubeJS server scripts share one scope, so every name here starts with dk /
@@ -31,6 +39,9 @@ const DK_PLAYER_RANGE = 96 // blocks around the invader that count as "at the si
 const DK_DONE_STAGE = 'eg.chapter.4.first_defense'
 const DK_FLAG = 'egDeadKingSummoned'
 const DK_TAG = 'eg_ch4_dead_king'
+const DK_GUNNER_TAG = 'eg_ch4_dead_king_gunner'
+const DK_GUNNERS = 3 // Creeper Gunners escorting the Dead King
+const DK_GUNNER_OFFSETS = [[6, 0], [-6, 0], [0, 6]] // blocks from the Dead King, one per gunner
 let dkLogged = false
 
 function dkWaveOf(entity) {
@@ -55,7 +66,13 @@ function dkSummon(server, dimension, pos) {
     `positioned over motion_blocking run summon irons_spellbooks:dead_king ~ ~ ~ ${nbt}`
   // runCommand (not Silent) so a failing summon shows up in the log
   server.runCommand(command)
-  server.tell('§5[公會警報] 入侵軍的指揮官現身了：死者之王。擊倒它，防線才算守住！')
+  const gunnerNbt = `{PersistenceRequired:1b,Tags:["${DK_GUNNER_TAG}"]}`
+  for (let i = 0; i < DK_GUNNERS; i++) {
+    let offset = DK_GUNNER_OFFSETS[i % DK_GUNNER_OFFSETS.length]
+    server.runCommand(`execute in ${dimension} positioned ${pos.x + offset[0]}.5 ${pos.y} ${pos.z + offset[1]}.5 ` +
+      `positioned over motion_blocking run summon creeper_artillery:creeper_gunner ~ ~ ~ ${gunnerNbt}`)
+  }
+  server.tell('§5[公會警報] 入侵軍的指揮官現身了：死者之王，還帶著苦力怕砲兵。擊倒它，防線才算守住！')
   console.info(`[Expedition Guild] Dead King summoned: ${command}`)
 }
 
