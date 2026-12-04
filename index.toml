@@ -14,7 +14,7 @@ hash = "f4c3c6f71f31a1328e2c0e222c440dab05e17808e530d1728c05b41692ad8ee6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "cf2f76f6523d7030e95cb34b44d7f7a3d3594aeed1eb85ba99a23fc9ed892588"
+hash = "5b4302b90f3eec10b8cc4718d4ccc7f48c4c4c40633909343e9f6a204cea8ded"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -87,6 +87,10 @@ hash = "ea926568a30cc4c97dd9d88861997d6cc7fe7d52bae9488024b54c21c8242157"
 [[files]]
 file = "config/simplyswords_main/loot.json5"
 hash = "6f17d47f31dd2aa872096f296d1d4086fdce2a04981349d94c7e8f743d2b7209"
+
+[[files]]
+file = "defaultconfigs/create-server.toml"
+hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
 
 [[files]]
 file = "kubejs/data/egsf/functions/armor/cryomancer.mcfunction"

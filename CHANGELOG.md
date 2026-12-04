@@ -4,6 +4,7 @@ This changelog is a short project overview. Full release notes are organized in 
 
 ## Unreleased
 
+- 公會總部終於能蓋了。Ch1 新增「工程部：總部藍圖」：做出藍圖桌就領到藍圖加農炮和空白藍圖，選 `eg_guild_hq` 就能讓加農炮自動蓋城堡。總部要的一萬多塊石磚不用自己燒：可重複的「建材訂單」把圓石一換一換成石磚或裂紋石磚。藍圖加農炮改成 5 倍速（每 2 tick 一格，`defaultconfigs/create-server.toml`），整座總部大約 26 分鐘蓋完，只對新建的世界生效。牆被拆了，把藍圖放回原位再跑一次就會補回去。
 - 銃士比較不容易被怪盯上了。職業被動：銃士打中的怪，如果 8 格內有前鋒，有一半機率會改去追前鋒 3 秒。穿滿偵察服或狙擊服時，怪物要靠得更近才會發現你（偵察服 ×0.6、狙擊服 ×0.5，跟潛行同一套機制）。
 - 三職業有了防具線，每章換一整套：前鋒 戰士甲 → 重甲 → 海晶甲 → 神聖甲，銃士 偵察服 → 突擊服 → 醫護服 → 防禦服，奧術師 流浪法師袍 → 祭司袍 → 火／冰／雷系法袍三選一 → 雷系法袍。Ch2、Ch5 各新增三個職業任務，Ch3、Ch4 的職業任務直接多發一套。Ch3 前鋒演習的鑽石胸甲換成重甲。
 - 新增 Immersive Armors：前鋒有更多特色防具，像是重甲（幾乎不會被擊退）、戰士甲（血越少打越痛）、神聖甲（每分鐘擋下一次攻擊），這些只從公會任務拿。木甲、骨甲、法袍、史萊姆甲等便宜的套裝可以直接合成。寶箱和怪物身上不會出現這個 mod 的防具。
@@ -26,7 +27,7 @@ This changelog is a short project overview. Full release notes are organized in 
 - 新增 Better Combat：近戰武器改成有動作的連擊，揮砍可以同時打中多個敵人，Vanguard 守城時更像前排。Simply Swords 的武器都有專屬動作。
 - 新增 Legendary Tooltips（含前置 Iceberg、Prism）：稀有、史詩等級的物品 tooltip 會有特別的邊框，Boss 掉落和之後的進化武器一眼就看得出來。只裝在 client。
 - Ch5 改寫為 v1.0.0 結局「第 5 章：災變與龍」（移除【預告】）：守住 Nexus 後解鎖，屠龍備戰、防火與糧食準備，Nexus 入侵第 8 波時由 KubeJS（`kubejs/server_scripts/eg_dragon_finale.js`）召喚一條第 4 階段、3000 生命值的火龍（新增 AttributeFix 解除原版上限），龍會以 Nexus 上空為巢穴、附近有玩家時優先攻擊玩家，帶回龍心後完成終章。
-- 新增公會總部城堡藍圖 `schematics/eg_guild_hq.nbt`（Create 藍圖，63×48×64），由 `scripts/build_hq.py` 依 `docs/design/BUILD_STYLE.md` 產生，並依 Project Maintainer 的遊戲內回饋修改：只用石磚、安山岩、圓石、深板岩、雲杉與燈籠；不用倒放的樓梯、屋頂不疊樓梯；平頂轉角塔；55×55 的中庭（石磚 90%、安山岩 10%）；城門與主堡大門是 3×3 開口；每座塔樓一樓可從中庭進入；以中軸左右對稱；建築內部的空格寫成空氣，放置時會清掉主堡與塔樓裡原地的水與地形；藍圖約 55 KB，在 Create 預設的 256 KB 上限內。產生器會自動檢查這些規則與檔案大小。尚未接進任務。
+- 新增公會總部城堡藍圖 `schematics/eg_guild_hq.nbt`（Create 藍圖，63×48×64），由 `scripts/build_hq.py` 依 `docs/design/BUILD_STYLE.md` 產生，並依 Project Maintainer 的遊戲內回饋修改：只用石磚、安山岩、圓石、深板岩、雲杉與燈籠；不用倒放的樓梯、屋頂不疊樓梯；平頂轉角塔；55×55 的中庭（石磚 90%、安山岩 10%）；城門與主堡大門是 3×3 開口；每座塔樓一樓可從中庭進入；以中軸左右對稱；建築內部的空格寫成空氣，放置時會清掉主堡與塔樓裡原地的水與地形；藍圖約 55 KB，在 Create 預設的 256 KB 上限內。產生器會自動檢查這些規則與檔案大小。（2026-12-04 接進 Ch1 任務，見上方）
 - 新增 Invasion-Mod (Fork)，作為 Ch4 守城的核心玩法：放置 Nexus 核心並放入催化劑後，怪物會一波波進攻 Nexus。Ch4 改寫為可遊玩的「第 4 章：守城演習」（移除【預告】）：擊敗 Naga 後解鎖，築石牆、三職業守城準備、補給，最後點亮 Nexus 並帶回 8 個裂隙通量。修補 fork 內 1.21 格式的方塊標籤與 5 個掉落表。
 - 新增 IceAndFire Community Edition（含前置 Jupiter、Uranus），作為 v1.0.0 結局的龍。龍穴與其他危險結構只在離出生點 2000 格外生成（預設 1000），避免前期在本部附近遇到龍。依設計文件 04 §5，龍不會破壞方塊，龍穴與龍巢也不會自然生成，世界上唯一的龍是 Ch5 終局召喚的那條。
 - Vanguard 武器特色：Ch1 登記獎勵改為從 Simply Swords 鐵長劍、鐵巨錘、鐵戟三選一（FTB Quests 選擇獎勵），Ch3 前鋒演習多一條 Artifacts 荊棘吊墜（受到攻擊時反傷）。
