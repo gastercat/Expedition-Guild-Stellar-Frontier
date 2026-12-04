@@ -59,7 +59,7 @@
 
 ### v1.0.0 前建議補上（Ch0–5 範圍內）
 
-- **玩家文件過期**：`docs/player/PLAYER_GUIDE.md` 與 `docs/testing/TESTING_GUIDE.md` 還是 v0.8 朋友測試時期的內容，rc1 前要對照 Ch0–5 改寫。
+- **測試指南過期**：`docs/testing/TESTING_GUIDE.md` 還是 v0.8 朋友測試時期的內容，rc1 前要對照 Ch0–5 改寫。玩家指南已在 2026-12-04 改寫。
 
 
 ### 可以先做輕量版
