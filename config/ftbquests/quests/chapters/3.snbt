@@ -330,6 +330,7 @@
 		}, {
 			auto: "disabled"
 			command: "gamestage add @s eg.chapter.3.first_hunt"
+			elevate_perms: true
 			id: "3C00000000000003"
 			type: "command"
 		}]
@@ -507,16 +508,19 @@
 		rewards: [{
 			auto: "disabled"
 			command: "createScroll irons_spellbooks:wall_of_fire 1"
+			elevate_perms: true
 			id: "EE0000000000032A"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "createScroll irons_spellbooks:summon_vex 1"
+			elevate_perms: true
 			id: "EE0000000000032B"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "createScroll irons_spellbooks:healing_circle 1"
+			elevate_perms: true
 			id: "EE0000000000032C"
 			type: "command"
 		}]

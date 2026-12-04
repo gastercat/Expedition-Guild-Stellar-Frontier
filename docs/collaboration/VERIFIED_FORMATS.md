@@ -20,6 +20,7 @@
 rewards: [{
   auto: "disabled"
   command: "gamestage add @s eg.test.ftb_reward"
+  elevate_perms: true
   id: "UNIQUE_ID"
   type: "command"
 }]
@@ -28,6 +29,7 @@ rewards: [{
 規則：
 
 - `command` 不加開頭的斜線。
+- **一律加 `elevate_perms: true`。** FTB Quests 用領獎玩家自己的權限執行指令（`ftb-quests-forge-2001.4.22` 的 `CommandReward#claim` 用 `player.createCommandSourceStack()`，只有 `elevatePerms` 為 true 時才 `withPermission(2)`）。`gamestage`、`function`、`createScroll`、`title`、`tellraw` 都要權限等級 2，所以沒加的話，dedicated server 上的非 OP 玩家領獎時指令會失敗，而且不會報錯。單人世界開了作弊，或用 OP 帳號測試時看不出這個問題。2026-12-04 從 jar 確認，還沒用非 OP 帳號在遊戲內確認。
 - `@s` 會正確指向領取獎勵的玩家。
 - 每個 reward 的 `id` 必須唯一。
 - 一個 quest 可以有多個 command reward。
@@ -189,6 +191,7 @@ tag: {
 {
   auto: "disabled"
   command: "createScroll irons_spellbooks:slow 1"
+  elevate_perms: true
   id: "EE00000000000109"
   type: "command"
 }

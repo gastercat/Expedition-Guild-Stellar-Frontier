@@ -109,6 +109,7 @@
 		}, {
 			auto: "disabled"
 			command: "gamestage add @s eg.guild.joined"
+			elevate_perms: true
 			id: "0A00000000000001"
 			type: "command"
 		}]
@@ -221,6 +222,7 @@
 		}, {
 			auto: "disabled"
 			command: "gamestage add @s eg.chapter.0.handbook"
+			elevate_perms: true
 			id: "0A00000000000002"
 			type: "command"
 		}]

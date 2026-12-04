@@ -18,6 +18,7 @@
 		}, {
 			auto: "disabled"
 			command: "gamestage add @s eg.gate.first_defense_ready"
+			elevate_perms: true
 			id: "4C00000000000001"
 			type: "command"
 		}]
@@ -280,18 +281,21 @@
 				rewards: [{
 					auto: "disabled"
 					command: "function egsf:armor/pyromancer"
+					elevate_perms: true
 					id: "EE00000000000460"
 					title: "火系法袍（整套）"
 					type: "command"
 				}, {
 					auto: "disabled"
 					command: "function egsf:armor/cryomancer"
+					elevate_perms: true
 					id: "EE00000000000461"
 					title: "冰系法袍（整套）"
 					type: "command"
 				}, {
 					auto: "disabled"
 					command: "function egsf:armor/electromancer"
+					elevate_perms: true
 					id: "EE00000000000462"
 					title: "雷系法袍（整套）"
 					type: "command"
@@ -440,6 +444,7 @@
 		}, {
 			auto: "disabled"
 			command: "gamestage add @s eg.chapter.4.first_defense"
+			elevate_perms: true
 			id: "4C00000000000002"
 			type: "command"
 		}]
@@ -617,16 +622,19 @@
 		rewards: [{
 			auto: "disabled"
 			command: "createScroll irons_spellbooks:lightning_lance 1"
+			elevate_perms: true
 			id: "EE0000000000043A"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "createScroll irons_spellbooks:cone_of_cold 1"
+			elevate_perms: true
 			id: "EE0000000000043B"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "createScroll irons_spellbooks:fortify 1"
+			elevate_perms: true
 			id: "EE0000000000043C"
 			type: "command"
 		}]
