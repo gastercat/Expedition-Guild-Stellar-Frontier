@@ -104,7 +104,7 @@ Arcanist／Iron's Spells & Spellbooks：
 
 ## v1.0.0 Campaign Coherence
 
-2026-11-29 決定的範圍：v1.0.0 是「Ch0–5 小而完整」的戰役，以 Ice and Fire 的龍作為結局。Ch6–11（中階裝備、Ad Astra 星界遠征、職業融合、終局與後終局）留到 1.0 之後，維持【預告】。
+2026-11-29 決定的範圍：v1.0.0 是「Ch0–5 小而完整」的戰役，以 Ice and Fire 的龍作為結局。Ch6–11（中階裝備、Ad Astra 星界遠征、職業融合、終局與後終局）留到 1.0 之後。2026-12-04 決定 v1.0.0 先隱藏這六章的【預告】任務（`always_invisible: true`），等內容做出來再重新開放。
 
 戰役節奏：
 
