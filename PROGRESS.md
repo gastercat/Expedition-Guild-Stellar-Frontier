@@ -40,7 +40,6 @@
 
 ### v1.0.0 前建議補上（Ch0–5 範圍內）
 
-- **死亡會掉光裝備**：pack 沒有墓碑或屍體類的 mod，也沒有開 `keepInventory`。打龍時死在岩漿或火裡，任務限定的防具與槍會直接消失。要不要加墓碑 mod，需要 Project Maintainer 決定。
 - **玩家文件過期**：`docs/player/PLAYER_GUIDE.md` 與 `docs/testing/TESTING_GUIDE.md` 還是 v0.8 朋友測試時期的內容，rc1 前要對照 Ch0–5 改寫。
 
 

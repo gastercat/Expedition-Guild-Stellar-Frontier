@@ -10,7 +10,7 @@ hash = "ac1a59b0e5a659aa8eb531834e2f6a813e87b86eb511f6d148df6c3c8d3a23d7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/0.snbt"
-hash = "7dcb4b2b870bdbfd36f71e0b7789336d982b54bd64879df91f1560875c51ee65"
+hash = "041b1a34dc0df7ea8a62738847126858cec7c6b64e2a63cc4612c46525c47fca"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
@@ -145,6 +145,14 @@ file = "kubejs/data/egsf/functions/class/switch/vanguard.mcfunction"
 hash = "c96fa82cc878c87597749e424608af8527b03ffa689422cb8b2f90b555efea38"
 
 [[files]]
+file = "kubejs/data/egsf/functions/death/keep_off.mcfunction"
+hash = "4ec4e31c63b0771c2b6226523a614d8c38d68bc231d46aae028bc4375912fcf0"
+
+[[files]]
+file = "kubejs/data/egsf/functions/death/keep_on.mcfunction"
+hash = "43d600061485c7f7344d6d25b6983c71f5e4fb17d6abb89bd2742dca39e24fd2"
+
+[[files]]
 file = "kubejs/data/egsf/functions/load.mcfunction"
 hash = "e1d43dd1122dd468ff764fddd7852fa12524a9fdb9c0e978a3da2c90e84f1936"
 
@@ -259,6 +267,11 @@ metafile = true
 [[files]]
 file = "mods/attributefix.pw.toml"
 hash = "1af0f2515f459bc59ac0f489ef94bf2d6e0453e57831d5711c64da695929bde9"
+metafile = true
+
+[[files]]
+file = "mods/baguettelib.pw.toml"
+hash = "f9129737a2d0e9c1ae7138ea7dda83847f884173603c855be16d1b10727db137"
 metafile = true
 
 [[files]]
@@ -379,6 +392,16 @@ metafile = true
 [[files]]
 file = "mods/geckolib.pw.toml"
 hash = "7ffae05c3b8101588b231db8116c34b36a77a0c6e6d7e6af867ae1c5b47e4d10"
+metafile = true
+
+[[files]]
+file = "mods/gravestone-mod.pw.toml"
+hash = "df07d5af0d287b944943b65e0b0990dc21fbbad6fee05b9d698a9f62b906ea9c"
+metafile = true
+
+[[files]]
+file = "mods/gravestone-x-curios-api-compat.pw.toml"
+hash = "efdc477b7d20bf78c3837b16459068407b16dd30bf84bc2990660e07dbdaeb7b"
 metafile = true
 
 [[files]]

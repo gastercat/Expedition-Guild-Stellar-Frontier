@@ -58,6 +58,7 @@
 - AppleSkin
 - Xaero's Minimap（`xaerominimap-forge-1.20.1-26.6.0.jar`）與 Xaero's World Map（`xaeroworldmap-forge-1.20.1-1.47.0.jar`）為 `CURRENTLY_INSTALLED`，All Rights Reserved（packwiz 只記錄下載連結）。2026-12-02 從 CurseForge 的 Minimap `25.3.13`／World Map `1.40.16` 一起升級並改為 Modrinth 來源：World Map `1.47.0` 只要有裝 Minimap，就要求 Minimap `>=26.4.0`，Minimap `26.6.0` 也要求 World Map `>=1.44.0`，所以兩個必須同時升級。必要前置 XaeroLib `1.7.3` 已用 jar-in-jar 包在兩個 jar 裡，不另外安裝。作者 changelog 在這段期間沒有改設定鍵或地圖存檔格式；Minimap `26.2.0` 起內建 Waystones 支援，會自動把傳送石加成路標。有改動渲染，屬於 client 端高風險。沒有覆寫設定。
 - Waystones
+- GraveStone Mod（`gravestone-forge-1.20.1-1.0.35.jar`，All Rights Reserved，Modrinth `gravestone-mod`／`q9kZE5Xo`）與 Gravestone x Curios API Compat（`gravestonecurioscompat-1.20.1-Forge-4.2.1.jar`，MIT，`gravestone-x-curios-api-compat`／`7AyO4kKS`）、前置 BaguetteLib（`baguettelib-1.20.1-Forge-2.0.7.jar`，MIT，`baguettelib`／`mq1VyENB`）為 `CURRENTLY_INSTALLED`。Compat 需要 gravestone `[1.0.2,)`、Curios `[1.20.1,)`、BaguetteLib `[1.0.0,)`，pack 內都符合。Modrinth 把 compat 與 BaguetteLib 標成 client unsupported，但單人與區網遊戲的 server 跑在 client 裡，所以兩者都設 `side = "both"`。用途：死亡時背包與 Curios 飾品欄收進墓碑。Gravestone 在 `keepInventory` 開啟時不放墓碑（`DeathEvents` 先檢查 gamerule），所以 Ch0「公會死亡保險」可以讓隊伍選擇：選擇獎勵執行 `egsf:death/keep_on`／`keep_off`，切換 `keepInventory` 並全服公告。沒有覆寫設定，維持 1.0.35 預設：`break_pickup = true`（敲掉墓碑放回背包）、`only_owners_can_break = false`（隊友也能敲）、`sneak_pickup = false`、`spawn_ghost = false`、`enable_obituary = true`。
 - Balm
 - Simple Voice Chat
 - FTB Teams
