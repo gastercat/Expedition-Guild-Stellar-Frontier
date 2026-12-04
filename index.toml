@@ -105,6 +105,10 @@ file = "kubejs/data/invmod/loot_tables/entities/wither_skeleton_builder.json"
 hash = "d4da9386fa89b2745b93c8ba1b257c52e4bc27a297679a0412a95b82be090ff2"
 
 [[files]]
+file = "kubejs/server_scripts/eg_armor_gates.js"
+hash = "57fa2d73477e4644396a30572ec8011140d5ba5b1f81a16d460994cb5a4184e8"
+
+[[files]]
 file = "kubejs/server_scripts/eg_classes.js"
 hash = "ba0e2bdbc9237dfa16de950efbcc3a56bf5d8d693c9595092f7df8b10ceed8cd"
 
@@ -350,6 +354,11 @@ metafile = true
 [[files]]
 file = "mods/legendary-tooltips.pw.toml"
 hash = "bc4c7d42fd94d57b020a43dbb3aa3caaa8395c77bd872f252a8302a39b2256a9"
+metafile = true
+
+[[files]]
+file = "mods/lesraisins-armor.pw.toml"
+hash = "0bcee3e13a03d5a5133270a8b846ecb8737f73a532bbc783c8a18960b8490977"
 metafile = true
 
 [[files]]
