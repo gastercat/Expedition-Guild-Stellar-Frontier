@@ -4,6 +4,7 @@ This changelog is a short project overview. Full release notes are organized in 
 
 ## Unreleased
 
+- 玩家指南改寫成 v1.0 的內容：安裝與連線、Ch0–5 路線、三職業與轉職、遺物鑑定所、墓碑與死亡保險，以及多人遊玩要注意的地方（每人都要領 Ch2 獎勵才能進暮色森林、死亡保險是全服設定）。
 - 修正 Intel 內顯（Iris Xe、UHD）的筆電一啟動就閃退：暮色森林的極光 shader 會讓 Intel 驅動崩潰，現在 pack 內附修正版 shader，不用再降級顯示卡驅動。
 - 結局獎勵升級：「終章：遠征公會」改發每人一面有圖案的「屠龍紀念旗」（原本是白旗幟），並從遺物鑑定所的秘藏池抽一件遺物，附魔金蘋果照舊。打完龍之後，還有鑑定所的獎池可以繼續收集。
 - 死者之王不再單打獨鬥：它現身時會帶三隻苦力怕砲兵（新增 Creeper Artillery），從遠處把會爆炸的苦力怕射進防線。爆炸只傷人，不會炸壞城牆。

@@ -26,7 +26,7 @@ Expedition Guild: Stellar Frontier 是 Minecraft `1.20.1` Forge 的多人戰役�
 | 4 | 守城演習 | 點亮 Nexus，守住一波波入侵 |
 | 5 | 災變與龍 | 屠龍備戰，在第八波入侵時迎戰火龍，帶回龍心 |
 
-每章的完成條件與獎勵見 [`docs/PROGRESSION_OVERVIEW.md`](docs/PROGRESSION_OVERVIEW.md)。
+第一次玩先看 [`docs/player/PLAYER_GUIDE.md`](docs/player/PLAYER_GUIDE.md)。每章的完成條件與獎勵見 [`docs/PROGRESSION_OVERVIEW.md`](docs/PROGRESSION_OVERVIEW.md)。
 
 ## 三職業
 
