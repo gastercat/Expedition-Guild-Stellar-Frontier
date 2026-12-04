@@ -14,11 +14,24 @@
 //   armored_chemical (11) and the cosmetic atf / dea / fbi / irs / joker sets
 //   (7-13, no set bonus).
 //
-// Sources: recipe ids are the file paths under data/lrarmor/recipes/ in the jar
-// (minecraft:crafting_shaped). Armor values come from data/lrarmor/armor_data/
-// <suit>.json; set bonuses from javap of init/ModEffects and handler/SuitHandler.
-// Removal by id is verified in docs/collaboration/VERIFIED_FORMATS.md.
-// Expect 16 removals from this script in latest.log.
+// Immersive Armors (immersive_armors-1.7.3+1.20.1-forge.jar):
+// - Locked: warrior (15 armor, berserk up to +20% damage when hurt, +5% axe
+//   damage), heavy (18 / 4 toughness, 50% knockback reduction), divine (18,
+//   blocks one hit every 60 s), prismarine (20, spikes) and steampunk (14, but
+//   double jump and no fall damage are too strong for early exploration).
+// - Craftable: wooden (7), bone (7), robe (8), wither (11, needs wither
+//   skeleton skulls anyway) and slime (14, bounce back).
+// - config/immersive_armors.json sets lootChance (default 0.025) and
+//   mobEntityUseImmersiveArmorChance (default 0.5) to 0, so locked sets cannot
+//   come from chests or mob drops either.
+//
+// Sources: recipe ids are the file paths under data/lrarmor/recipes/ and
+// data/immersive_armors/recipes/ in the jars (minecraft:crafting_shaped).
+// LesRaisins values come from data/lrarmor/armor_data/<suit>.json and set
+// bonuses from javap of init/ModEffects and handler/SuitHandler. Immersive
+// Armors values come from immersive_armors/Items.java (1.20.1 branch). Removal
+// by id is verified in docs/collaboration/VERIFIED_FORMATS.md.
+// Expect 36 removals from this script in latest.log.
 
 const ARMOR_SLOTS = ['helmet', 'chestplate', 'leggings', 'boots']
 
@@ -26,7 +39,12 @@ const QUEST_ONLY_ARMOR_SETS = [
   'lrarmor:attacker',
   'lrarmor:defender',
   'lrarmor:scout',
-  'lrarmor:medical'
+  'lrarmor:medical',
+  'immersive_armors:warrior',
+  'immersive_armors:heavy',
+  'immersive_armors:divine',
+  'immersive_armors:prismarine',
+  'immersive_armors:steampunk'
 ]
 
 function lockedArmorRecipeIds() {
