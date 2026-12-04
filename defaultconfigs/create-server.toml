@@ -1,0 +1,15 @@
+#EGSF: only the keys the pack changes. Forge copies this file into a new
+#world's serverconfig/ and Create fills every other key with its default.
+#Existing worlds keep their own serverconfig/create-server.toml.
+
+[schematics]
+
+	#.
+	#Schematicannon
+	[schematics.schematicannon]
+		#.
+		#Amount of game ticks between shots of the cannon. Higher => Slower
+		#Range: > 1
+		#EGSF: 10 -> 2 (5x speed). The guild HQ blueprint is about 15,800 blocks:
+		#about 2 h 12 min at the default, about 26 min at 2.
+		schematicannonDelay = 2

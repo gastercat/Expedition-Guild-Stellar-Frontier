@@ -462,6 +462,99 @@
 		title: "本部驗收：E 級"
 		x: 9.0d
 		y: 1.2d
+	}, {
+		dependencies: ["76102167B0AA9E42"]
+		description: ["公會總部的藍圖寄到了，就差一張桌子和一門砲。做一張藍圖桌（上排三個木半磚，下面兩格中間各一個平滑石），工程部就把藍圖加農炮和空白藍圖交給你。空白藍圖放進藍圖桌，選 eg_guild_hq，拿到藍圖後對地面右鍵擺好位置。總部占地 63×64、高 48 格，先清出一塊平地，別蓋在懸崖邊。最後把藍圖放進加農炮，旁邊擺箱子裝建材和火藥，按下開始就會自己蓋。"]
+		icon: "create:schematicannon"
+		id: "1A00000000000020"
+		rewards: [{
+			id: "1F0000000000000D"
+			item: "create:schematicannon"
+			type: "item"
+		}, {
+			count: 2
+			id: "1F0000000000000E"
+			item: "create:empty_schematic"
+			type: "item"
+		}]
+		tasks: [{
+			id: "1A00000000000021"
+			item: "create:schematic_table"
+			title: "做出藍圖桌"
+			type: "item"
+		}]
+		title: "工程部：總部藍圖"
+		x: 3.0d
+		y: -2.4d
+	}, {
+		can_repeat: true
+		dependencies: ["1A00000000000020"]
+		description: ["總部大約要一萬一千塊石磚，一塊一塊燒到天亮也燒不完。把圓石交給工程部，同樣數量的石磚當場送到，燒窯的柴火公會出。這張訂單可以一直下，下到加農炮吃飽為止。石磚樓梯、牆和半磚用切石機自己切；深板岩瓦用切石機直接從深板岩圓石切，不用下訂單。"]
+		icon: "minecraft:stone_bricks"
+		id: "1A00000000000022"
+		rewards: [{
+			count: 1152
+			id: "1F0000000000000F"
+			item: "minecraft:stone_bricks"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 1152
+			id: "1A00000000000023"
+			item: "minecraft:cobblestone"
+			title: "交出 18 組圓石"
+			type: "item"
+		}]
+		title: "建材訂單：石磚"
+		x: 4.5d
+		y: -2.4d
+	}, {
+		can_repeat: true
+		dependencies: ["1A00000000000020"]
+		description: ["城牆要有點歲月感，所以總部大約要五百多塊裂紋石磚。自己做得把石磚再燒一次，太麻煩了，圓石交過來，一換一。一張訂單通常就夠，不夠再下。"]
+		icon: "minecraft:cracked_stone_bricks"
+		id: "1A00000000000024"
+		rewards: [{
+			count: 576
+			id: "1F00000000000010"
+			item: "minecraft:cracked_stone_bricks"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 576
+			id: "1A00000000000025"
+			item: "minecraft:cobblestone"
+			title: "交出 9 組圓石"
+			type: "item"
+		}]
+		title: "建材訂單：裂紋石磚"
+		x: 4.5d
+		y: -3.6d
+	}, {
+		dependencies: ["1A00000000000020"]
+		description: ["其他建材自己準備：圓石約 1300、安山岩約 1100（磨製的用切石機切）、深板岩圓石約 700、雲杉原木約 200、梯子約 140、燈籠 25。火藥大約 40 個，1 個能打 400 格，苦力怕會很樂意幫忙。總部蓋好就打勾。以後被怪物拆了牆，把同一張藍圖放回原位再跑一次加農炮，缺的方塊會自己補回去。"]
+		icon: "minecraft:stone_bricks"
+		id: "1A00000000000026"
+		rewards: [{
+			id: "1F00000000000011"
+			type: "xp_levels"
+			xp_levels: 3
+		}, {
+			count: 16
+			id: "1F00000000000012"
+			item: "minecraft:lantern"
+			type: "item"
+		}]
+		tasks: [{
+			id: "1A00000000000027"
+			title: "總部落成"
+			type: "checkmark"
+		}]
+		title: "公會總部落成"
+		x: 6.0d
+		y: -3.0d
 	}]
 	title: "第 1 章：職業訓練場"
 }

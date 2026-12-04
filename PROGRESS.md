@@ -31,7 +31,6 @@
 - **Class Setup 簡報**（`03` §4）：Ch3、Ch4 有三職業分開的準備任務，Ch2、Ch5 沒有。
 - **Ch4 的 Boss**：`ROADMAP.md` 的 v1.0.0 段落寫「Ch4 守城 Boss 待定」，目前 Ch4 只有 Nexus 的入侵波次，沒有指定 Boss。
 - **職業登記可以無限改領**（`03` §11.2）：改領就換職業，沒有次數或冷卻。1.0 要不要至少限制次數，需要 Project Maintainer 決定。
-- **公會總部藍圖**：`schematics/eg_guild_hq.nbt` 已經有了，還沒接進任何任務。
 
 ### 可以先做輕量版
 
