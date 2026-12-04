@@ -50,6 +50,8 @@
 - FerriteCore
 - Entity Culling
 - Clumps
+- spark（`spark-1.10.53-forge.jar`，GPL-3.0-only，Modrinth `l6YH9Als`／`4FXHDE9F`）為 `CURRENTLY_INSTALLED`。效能 profiler，本身不優化任何東西，用來判斷卡頓在 server（`/spark tps`）還是 client，以及卡在哪個 mod（`/spark profiler`）。`profiler stop` 會把報告上傳到 spark 的公開網站。沒有前置，`side = "both"`，兩端都能分析。沒有覆寫設定。
+- Chunky（`Chunky-1.3.146.jar`，GPL-3.0-only，Modrinth `fALzjamp`／`4FTDk9wv`）為 `CURRENTLY_INSTALLED`。預先生成地圖，開服前用 `chunky spawn`、`chunky radius`、`chunky start` 把出生點附近生成好，多人跑圖時 server 比較不會卡。只有指令，不影響玩法。沒有前置。Modrinth 標成 client 與 server 都可選，設 `side = "both"`，單人遊戲也能用。沒有覆寫設定。
 
 ### 工具／地圖／多人
 
