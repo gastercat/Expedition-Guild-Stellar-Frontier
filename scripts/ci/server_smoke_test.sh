@@ -15,6 +15,9 @@
 #   PACKWIZ_PORT    local port for packwiz serve (default: 8080)
 #   SERVER_MEMORY   max heap for the server (default: 4G)
 #   SMOKE_TIMEOUT   seconds to wait for "Done" (default: 900)
+#   VANILLA_SERVER_JAR  optional verified vanilla server.jar; copied where the
+#                   Forge installer looks for it, so it skips the download
+#                   (useful on slow local networks)
 
 set -euo pipefail
 
@@ -68,6 +71,11 @@ download "https://github.com/packwiz/packwiz-installer-bootstrap/releases/downlo
 download "https://github.com/packwiz/packwiz-installer/releases/download/$PACKWIZ_INSTALLER_VERSION/packwiz-installer.jar" "$INSTALLER_JAR"
 
 # 1. Forge server
+if [[ -n "${VANILLA_SERVER_JAR:-}" ]]; then
+  log "Using vanilla server jar $VANILLA_SERVER_JAR"
+  mkdir -p "$WORK_DIR/libraries/net/minecraft/server/$MC_VERSION"
+  cp "$VANILLA_SERVER_JAR" "$WORK_DIR/libraries/net/minecraft/server/$MC_VERSION/server-$MC_VERSION.jar"
+fi
 log "Installing Forge server"
 (cd "$WORK_DIR" && "$JAVA" -jar "$FORGE_INSTALLER" --installServer . > forge-installer.out 2>&1) \
   || { tail -n 40 "$WORK_DIR/forge-installer.out" >&2; fail "Forge installer failed"; }
