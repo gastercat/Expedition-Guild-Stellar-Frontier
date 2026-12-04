@@ -333,6 +333,12 @@
 			elevate_perms: true
 			id: "3C00000000000003"
 			type: "command"
+		}, {
+			auto: "disabled"
+			command: "tag @s add eg.class.trial_over"
+			elevate_perms: true
+			id: "3C00000000000010"
+			type: "command"
 		}]
 		tasks: [{
 			entity: "twilightforest:naga"
