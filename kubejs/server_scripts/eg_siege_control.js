@@ -2,7 +2,7 @@
 //
 // RC feedback (2026-12-05): an invasion never ends on its own, keeps hitting
 // the Nexus while everyone is away, and nobody far away knows a wave started.
-// Decided 2026-12-06 (docs/design/10_EGSF_Siege_Control_And_Content_Gaps.md
+// Decided 2026-12-06 (closed draft PR #116, design notes
 // §5.3 B, §5.4, §5.5). Once a second this script looks at the active Nexus:
 //
 // - End conditions:

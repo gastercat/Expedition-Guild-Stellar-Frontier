@@ -6,7 +6,7 @@
 //   pool on day one and skip the Chapter 2 preparation.
 // - The Nether needs eg.gate.nether_permit, granted by Chapter 3
 //   "探險部：下界通行證" after the Naga (decided 2026-12-06,
-//   docs/design/10 §2): the Nether is a side trip, not the way to brass.
+//   closed draft PR #116 §2): the Nether is a side trip, not the way to brass.
 // - The End needs eg.chapter.5.calamity_foreshadowing, granted by Chapter 5
 //   "終章：遠征公會": the Ender Dragon and elytra wait until the campaign's
 //   own dragon is down.

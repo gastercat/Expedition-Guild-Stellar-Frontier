@@ -1,9 +1,9 @@
 // Expedition Guild: guild tier difficulty
 //
-// Decided 2026-12-06 (docs/design/10 §1): one difficulty tier per finished
+// Decided 2026-12-06 (closed draft PR #116 §1): one difficulty tier per finished
 // chapter, read from the highest tier among players near a spawning monster.
 // The guild moving up a rank makes the world more dangerous, without
-// Apotheosis (its world tiers only exist in 1.21.1, see docs/design/10 §1).
+// Apotheosis (its world tiers only exist in 1.21.1, see PR #116 §1).
 //
 // Tier = the highest chapter whose completion stage a nearby player has
 // (DIFF_CHAPTER_STAGES). A monster spawning with no player within

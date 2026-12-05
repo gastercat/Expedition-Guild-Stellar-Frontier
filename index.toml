@@ -242,7 +242,7 @@ hash = "2a43f237935eee7718b85ac4794498066f6ddb38cf892374ab70460ee0c16066"
 
 [[files]]
 file = "kubejs/server_scripts/eg_difficulty_tiers.js"
-hash = "a51b35a4d4e96e618466f50c50e9cf071ccc39804864bbb6ef4024c95651e254"
+hash = "6b74eb2efd4bb955c8e2d53310f442672731f19e43fbb4118bbc766eee07f26d"
 
 [[files]]
 file = "kubejs/server_scripts/eg_dragon_finale.js"
@@ -270,7 +270,7 @@ hash = "bc65040e482264dd28675a70c5b5fa50c95afe2320b2c85cb10c333b37cd6ba3"
 
 [[files]]
 file = "kubejs/server_scripts/eg_siege_control.js"
-hash = "eab31356ef2939823b31de89fde9770fb997da9854cd40901893da391571baa7"
+hash = "5e0b97f0ae1e0a65531a9dbfbf2a5b520cc41b7c6fc6d51c86ecb38722c93531"
 
 [[files]]
 file = "kubejs/server_scripts/eg_simplyswords_gates.js"
@@ -294,7 +294,7 @@ hash = "a26c5d847f1bfbde0b79f835a262dc83c5228eb78d42d05439e5d5e9b065eb11"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dimension_gates.js"
-hash = "dc13eeb63ec25c377785edf5eb852015d70d99bdcd107190276061da44210003"
+hash = "ff61f7148c27c11e523dc60edece7c6de3a9ba45f2286757845b5b20f73bda96"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_gunner_stealth.js"
