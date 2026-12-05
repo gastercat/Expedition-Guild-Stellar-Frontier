@@ -17,8 +17,9 @@
 //   - eg.class.*: class bonuses and the class mirror tags (eg_classes.js), the war
 //     cry (eg_vanguard_war_cry.js), the Gunner arrow bonus (eg_gunner_arrows.js),
 //     and the gamestage task on class-only quests in Chapters 3-5.
-//   - eg.gate.first_hunt_ready and eg.gate.astral_license_preapproved: dimension
-//     gates in kubejs/startup_scripts/eg_dimension_gates.js.
+//   - eg.gate.first_hunt_ready, eg.gate.nether_permit,
+//     eg.chapter.5.calamity_foreshadowing and eg.gate.astral_license_preapproved:
+//     dimension gates in kubejs/startup_scripts/eg_dimension_gates.js.
 //   - The other chapter and gate stages are still only granted, not checked.
 // - Equipment locks, Boss Gate checks, siege triggers, and damage changes are not implemented here.
 //
@@ -61,6 +62,7 @@ const EG_STAGES = Object.freeze({
 
   gate: {
     firstHuntReady: 'eg.gate.first_hunt_ready',
+    netherPermit: 'eg.gate.nether_permit',
     firstDefenseReady: 'eg.gate.first_defense_ready',
     calamityReported: 'eg.gate.calamity_reported',
     midGearCertified: 'eg.gate.mid_gear_certified',
