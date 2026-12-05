@@ -66,7 +66,7 @@ hash = "a1dacc98334bdac183ed860ac8ef573a1de7a639d25777938c39d4c3b28260a3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
-hash = "d38a75be62f0f1236b9a4d7fa7ae4438ea016edda5aa09bee6d40c6d4709bf61"
+hash = "e8b2e930f29dc29c1cd1ddcc815a20abb039e648c617b50af6f3f8ab38d27918"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"

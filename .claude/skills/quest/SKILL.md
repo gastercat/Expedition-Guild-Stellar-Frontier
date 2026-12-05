@@ -52,30 +52,15 @@ description: 新增或修改 EG:SF 的 FTB Quests 任務（`config/ftbquests/que
 
 ## 6. 靜態檢查
 
-在 repo 根目錄跑：
+在 repo 根目錄跑（CI 也會跑同一支）：
 
 ```bash
-# ID 定義不可重複（依賴清單裡出現同一個 ID 是正常的，只比對 id: 這一行）
-grep -hoE '^\s*id: "[0-9A-F]{16}"' config/ftbquests/quests/chapters/*.snbt config/ftbquests/quests/data.snbt | tr -d ' \t' | sort | uniq -d
+python3 scripts/check_quests.py
 ```
 
-```bash
-# 每個 GameStage 只能由一個任務發放
-grep -hoE 'gamestage add @s [a-z0-9_.]+' config/ftbquests/quests/chapters/*.snbt | sort | uniq -d
-```
+它檢查 ID 重複、GameStage 重複發放、依賴不存在、command reward 缺 `elevate_perms: true`，以及版面（節點重疊、連線穿過其他節點）。後兩項跳過 1.0 隱藏的 Ch6–11，重新開放那些章節前，從 script 的 `HIDDEN_CHAPTERS` 拿掉。
 
-```bash
-# 依賴必須指向存在的 quest
-python3 -c "import re,glob;t=''.join(open(f).read() for f in glob.glob('config/ftbquests/quests/chapters/*.snbt'));ids=set(re.findall(r'\bid: \"([0-9A-F]{16})\"',t));deps={d for b in re.findall(r'dependencies: \[([^\]]*)\]',t) for d in re.findall(r'[0-9A-F]{16}',b)};print(sorted(deps-ids))"
-```
-
-```bash
-# 每個 command reward 都要有 elevate_perms: true，非 OP 玩家才執行得了（見 VERIFIED_FORMATS.md）
-# Ch6–11 是 1.0 隱藏的預告章節，先排除；重新開放前拿掉最後一個 grep
-grep -A1 'command: "' config/ftbquests/quests/chapters/*.snbt | grep -vE 'command: "|elevate_perms: true|^--$' | grep -vE 'chapters/([6-9]|1[01])\.snbt'
-```
-
-第一、二、四個指令沒有輸出，第三個印出 `[]`，才算通過。接著跑 `scripts/` 的檢查，再跑 `packwiz refresh`，並一起 commit `index.toml`。
+新增任務時先排座標再跑，版面問題照它印出的節點名稱與座標調整。接著跑 `scripts/` 的其他檢查，再跑 `packwiz refresh`，並一起 commit `index.toml`。
 
 有新的 KubeJS 一起改的話，照 `/kubejs` skill 第 4 步在本機啟動 server。FTB Quests 的 SNBT 語法錯誤不一定會讓 server 起不來，所以要 grep `logs/latest.log` 裡 `ftbquests` 的錯誤行。
 
