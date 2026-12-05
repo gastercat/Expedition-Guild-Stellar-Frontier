@@ -202,7 +202,7 @@ hash = "ba0e2bdbc9237dfa16de950efbcc3a56bf5d8d693c9595092f7df8b10ceed8cd"
 
 [[files]]
 file = "kubejs/server_scripts/eg_create_supply.js"
-hash = "a1420449074a988dcae50a29e4688e39476d78f2b17328127c9688161070ecc2"
+hash = "2a43f237935eee7718b85ac4794498066f6ddb38cf892374ab70460ee0c16066"
 
 [[files]]
 file = "kubejs/server_scripts/eg_dragon_finale.js"
