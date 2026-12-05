@@ -2,7 +2,8 @@
 //
 // The guild's Create workshop feeds the three classes. Chapter 2 builds the
 // first supply line out of andesite-tier machines (no brass, so nothing here
-// needs the Nether or a Blaze Burner). Chapter 4 will add the ammo line.
+// needs the Nether or a Blaze Burner). Chapter 4 adds the ammo line and the
+// heated gunpowder mix below.
 //
 // Arcanist ink: Iron's Spells has no way to make ink from scratch. Ink only
 // comes from loot or from dissolving scrolls in the Alchemist Cauldron
@@ -59,10 +60,36 @@ const UNUSED_AMMO_RECIPES = [
   'createtaczauto:casingx_16he_recipe'
 ]
 
+// Gunner gunpowder: TaCZ already has a crafting-table recipe (flint + 2 sugar
+// + 3 charcoal -> 3 gunpowder, data/tacz/recipes/gunpowder.json), but it
+// cannot feed the Chapter 4 ammo line without someone standing at a table.
+// This mixer recipe is the automated version for the Create supply line.
+// heatRequirement: omit for none, 'heated' (Blaze Burner) or 'superheated',
+// as in data/create/recipes/mixing/brass_ingot.json (create-1.20.1-6.0.8.jar).
+
 ServerEvents.recipes(event => {
   addCommonInkMixing(event)
+  addGunpowderMixing(event)
   UNUSED_AMMO_RECIPES.forEach(id => event.remove({ id: id }))
 })
+
+function addGunpowderMixing(event) {
+  event.custom({
+    type: 'create:mixing',
+    // Heated ties it to the Chapter 4 ammo line (Blaze Burner, Nether first).
+    // Better than the table on purpose so the line is worth building:
+    // 4 inputs instead of 6, 4 gunpowder instead of 3. minecraft:coals takes
+    // coal or charcoal.
+    heatRequirement: 'heated',
+    ingredients: [
+      { item: 'minecraft:flint' },
+      { item: 'minecraft:sugar' },
+      { tag: 'minecraft:coals' },
+      { tag: 'minecraft:coals' }
+    ],
+    results: [{ item: 'minecraft:gunpowder', count: 4 }]
+  }).id('egsf:mixing/gunpowder')
+}
 
 function addCommonInkMixing(event) {
   event.custom({
