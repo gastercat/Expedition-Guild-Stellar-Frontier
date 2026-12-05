@@ -115,6 +115,7 @@
 - 狀態：`CURRENTLY_INSTALLED`
 - AppleSkin 與 Farmer's Delight 均存在於目前 metadata。
 - 這項 `metadata` 證據不代表 Farmer's Delight 已通過目前 Release 的 runtime validation 或完成最終食物進度平衡。
+- RightClickHarvest（`rightclickharvest-forge-4.7.2-1.20.1.jar`，MIT，Modrinth `Cnejf5xM`／`TEHCKvbp`）與新前置 JamLib（`jamlib-forge-1.3.6+1.20.1-patch.1.jar`，MIT，`IYY9Siz8`／`PDIowNff`）為 `CURRENTLY_INSTALLED`。右鍵成熟作物直接收成並自動補種。兩者都需要 Forge `[47.4.0,)`、Architectury `[9.2.14,)`，RightClickHarvest 另需 JamLib `[1.3.2+1.20.1,)`，pack 內都符合。Modrinth 把 RightClickHarvest 標成 client unsupported，但單人與區網遊戲的 server 跑在 client 裡，所以設 `side = "both"`；JamLib 本來就是 `both`。packwiz 加前置時會把 Architectury 從 CurseForge 來源改成 Modrinth（同一個 jar），這次沒有採用。沒有覆寫設定，維持 4.7.2 預設：`requireHoe = false`、`harvestInRadius = true`（拿鋤頭會一起收周圍一圈）、`hungerLevel = NONE`、`experienceType = NONE`。FTB Ultimine 也能連鎖收成，兩者不衝突。
 
 ### 戰鬥／RPG
 
