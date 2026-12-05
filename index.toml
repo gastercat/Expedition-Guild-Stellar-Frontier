@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/defaultoptions/keybindings.txt"
+hash = "646338b3d3cc6606ef0da3f8b0f54822bdfe8b186701869d87abdf3c10ce8280"
+
+[[files]]
 file = "config/enigmaticlegacy-common.omniconf"
 hash = "67efa242ff4abe76fccb57d09c301dc4db0adc7171486571acbb30965ef5456c"
 
@@ -289,6 +293,11 @@ hash = "52b4f29eb4a4392ef085617292842dc9fc84d86c318da5ce470b24eab77f6bdc"
 metafile = true
 
 [[files]]
+file = "mods/better-zoom.pw.toml"
+hash = "b3f57ca10d239c8d7ba0ed0531c05679f1b757aed37bc6d281a2b2e7a1eae9a2"
+metafile = true
+
+[[files]]
 file = "mods/bookshelf.pw.toml"
 hash = "49f9d94df22724949d2ce1ae70b73461dfe7d92ce6ad6ceae9739cef0b34a089"
 metafile = true
@@ -341,6 +350,11 @@ metafile = true
 [[files]]
 file = "mods/curios.pw.toml"
 hash = "9eefd607e0d54ec444e798ccdeede1a09a3939440bd1e11c11b84c07a5134be2"
+metafile = true
+
+[[files]]
+file = "mods/default-options.pw.toml"
+hash = "6311134242af3f639923e825caea40821c7e7ee7caadf4105234f5d7fa44ec8b"
 metafile = true
 
 [[files]]
@@ -474,6 +488,11 @@ hash = "8f359d190506a6f824763b8e7c390d9e22204ef11e3ffa5ef980000d17e2c2b6"
 metafile = true
 
 [[files]]
+file = "mods/jamlib.pw.toml"
+hash = "ffbdf92acccc24f374f593369c34595cf6829092d8bf226bc275ee0cd429c84e"
+metafile = true
+
+[[files]]
 file = "mods/jei.pw.toml"
 hash = "db5b0e49607113eb8740838753460e6d2f8c718828fcc52b9fefd13adc4e4cae"
 metafile = true
@@ -591,6 +610,11 @@ metafile = true
 [[files]]
 file = "mods/rhino.pw.toml"
 hash = "ca4411ac6d8a9a892948bb63cd0ba52ae5523ca5e257632d6ae8c933b660c5ee"
+metafile = true
+
+[[files]]
+file = "mods/rightclickharvest.pw.toml"
+hash = "bdb05a37f76cf1f6c808511121620382abff7752ecc1e71c3c851465bf2439ca"
 metafile = true
 
 [[files]]

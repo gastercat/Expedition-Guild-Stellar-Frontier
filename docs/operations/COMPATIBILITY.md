@@ -64,6 +64,8 @@
 - Waystones
 - GraveStone Mod（`gravestone-forge-1.20.1-1.0.35.jar`，All Rights Reserved，Modrinth `gravestone-mod`／`q9kZE5Xo`）與 Gravestone x Curios API Compat（`gravestonecurioscompat-1.20.1-Forge-4.2.1.jar`，MIT，`gravestone-x-curios-api-compat`／`7AyO4kKS`）、前置 BaguetteLib（`baguettelib-1.20.1-Forge-2.0.7.jar`，MIT，`baguettelib`／`mq1VyENB`）為 `CURRENTLY_INSTALLED`。Compat 需要 gravestone `[1.0.2,)`、Curios `[1.20.1,)`、BaguetteLib `[1.0.0,)`，pack 內都符合。Modrinth 把 compat 與 BaguetteLib 標成 client unsupported，但單人與區網遊戲的 server 跑在 client 裡，所以兩者都設 `side = "both"`。用途：死亡時背包與 Curios 飾品欄收進墓碑。Gravestone 在 `keepInventory` 開啟時不放墓碑（`DeathEvents` 先檢查 gamerule），所以 Ch0「公會死亡保險」可以讓隊伍選擇：選擇獎勵執行 `egsf:death/keep_on`／`keep_off`，切換 `keepInventory` 並全服公告。沒有覆寫設定，維持 1.0.35 預設：`break_pickup = true`（敲掉墓碑放回背包）、`only_owners_can_break = false`（隊友也能敲）、`sneak_pickup = false`、`spawn_ghost = false`、`enable_obituary = true`。
 - ClientSort（`clientsort-forge-3.82.2+1.20.1.jar`，Apache-2.0，Modrinth `K0AkAin6`／`QPYhscAG`）為 `CURRENTLY_INSTALLED`。背包與箱子整理：畫面上的按鈕或滑鼠中鍵整理、補滿堆疊、轉移物品。選它而不是 Quark，因為 Quark 1.20.1 只會用到 150 多個模組裡的一兩個。前置 Cloth Config 是可選（`[11,)`，pack 內為 `11.1.136`），用來開設定畫面。Modrinth 標成 server 可選；server 也裝時，整理改由 server 一次完成，不用 client 模擬一連串點擊，多人有延遲時比較不容易出錯，所以設 `side = "both"`。mixin 只改容器畫面與 slot，不動渲染。Sophisticated Backpacks 在背包畫面也用中鍵整理，兩者可能同時觸發，需要在 client 確認。沒有覆寫設定，所有快捷鍵預設都沒綁。
+- Better Zoom（`betterzoom-forge-1.20.1-3.1.1.jar`，MIT，Modrinth `rOY9XqdO`／`fZ9eDToF`）為 `CURRENTLY_INSTALLED`。按住鍵放大視角，放大時可以用滾輪調倍率。沒有前置，`clientSideOnly=true`，`side = "client"`。選它而不是 Just Zoom，因為 Just Zoom 要多裝 Konkrete，授權也是自訂條款。預設按鍵會衝突：放大 `C` 跟 TACZ 趴下、Sophisticated Backpacks 背包互動、Terramity slam 撞在一起，調倍率的數字鍵盤 `+` 跟 Xaero 立刻加路標撞在一起。所以 pack 用 Default Options 改預設：放大改成 `;`，調倍率的兩個鍵解除綁定（滾輪還是可以調）。開放給所有職業會不會削弱銃士瞄準鏡的價值，RC 後再看回饋。沒有覆寫設定。
+- Default Options（`defaultoptions-forge-1.20.1-18.0.5.jar`，All Rights Reserved，packwiz 只記錄下載連結，Modrinth `WEg59z5b`／`AVz3mvZZ`）為 `CURRENTLY_INSTALLED`。讓 pack 自訂 mod 的預設按鍵。前置 Balm `[7.0.0,)`，pack 內為 `7.3.38`。`side = "client"`。預設檔是 `config/defaultoptions/keybindings.txt`，格式和 `options.txt` 一樣是 `key_<名稱>:<按鍵>[:<修飾鍵>]`（`KeyMappingDefaultsHandler` 的正規表示式 `key_([^:]+):([^:]+)(?::(.+))?`）。只會改玩家還停在原本預設的鍵，玩家自己改過的會跳過。目前只放 Better Zoom 的三個鍵；全 pack 的按鍵衝突之後再一起整理。
 - Balm
 - Simple Voice Chat
 - FTB Teams
@@ -114,6 +116,7 @@
 - 狀態：`CURRENTLY_INSTALLED`
 - AppleSkin 與 Farmer's Delight 均存在於目前 metadata。
 - 這項 `metadata` 證據不代表 Farmer's Delight 已通過目前 Release 的 runtime validation 或完成最終食物進度平衡。
+- RightClickHarvest（`rightclickharvest-forge-4.7.2-1.20.1.jar`，MIT，Modrinth `Cnejf5xM`／`TEHCKvbp`）與新前置 JamLib（`jamlib-forge-1.3.6+1.20.1-patch.1.jar`，MIT，`IYY9Siz8`／`PDIowNff`）為 `CURRENTLY_INSTALLED`。右鍵成熟作物直接收成並自動補種。兩者都需要 Forge `[47.4.0,)`、Architectury `[9.2.14,)`，RightClickHarvest 另需 JamLib `[1.3.2+1.20.1,)`，pack 內都符合。Modrinth 把 RightClickHarvest 標成 client unsupported，但單人與區網遊戲的 server 跑在 client 裡，所以設 `side = "both"`；JamLib 本來就是 `both`。packwiz 加前置時會把 Architectury 從 CurseForge 來源改成 Modrinth（同一個 jar），這次沒有採用。沒有覆寫設定，維持 4.7.2 預設：`requireHoe = false`、`harvestInRadius = true`（拿鋤頭會一起收周圍一圈）、`hungerLevel = NONE`、`experienceType = NONE`。FTB Ultimine 也能連鎖收成，兩者不衝突。
 
 ### 戰鬥／RPG
 

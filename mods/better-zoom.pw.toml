@@ -1,0 +1,13 @@
+name = "Better Zoom"
+filename = "betterzoom-forge-1.20.1-3.1.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/rOY9XqdO/versions/fZ9eDToF/betterzoom-forge-1.20.1-3.1.1.jar"
+hash-format = "sha512"
+hash = "b4264fb44450b8b61f7f87a0da95ec0335ccef514cefb55872e8b10edbf1ef81b489c1f793df02fbafbd9e122b3bab53ce2928738ca7fc6aaae844b9fdf14803"
+
+[update]
+[update.modrinth]
+mod-id = "rOY9XqdO"
+version = "fZ9eDToF"
