@@ -183,6 +183,28 @@ tag: {
 }
 ```
 
+## FTB Quests 結構任務（`structure`）
+
+2026-12-06 `/smoke` 遊戲內確認（ftb-quests-forge-2001.4.22，main `24509d0`）：走進結構範圍內，任務自動打勾。`structure` 填結構 ID（不是 tag），Ch3「探險部：地城實習」用的是 Dungeon Crawl 的地城：
+
+```snbt
+tasks: [{
+	id: "3D00000000000007"
+	structure: "dungeoncrawl:dungeon"
+	title: "走進地城"
+	type: "structure"
+}]
+```
+
+測試時可以用 `locate structure <結構 ID>` 找位置，再 `tp` 過去。
+
+## `/ftbquests change_progress` 指定不到 `8000000000000000` 以上的 ID
+
+2026-12-06 `/smoke` 確認：`ftbquests change_progress <玩家> complete 3C00000000000001` 可以用，`… complete EE00000000000301` 回傳 `Invalid Object ID`。原因是 jar 內 `quest/QuestObjectBase#parseCodeString` 用 `Long.parseLong(id, 16)` 解析，這是有正負號的 long，`8000000000000000` 以上會丟例外，例外被吃掉後回傳 0，就找不到物件。任務檔本身照常載入，只是指令指定不到。
+
+- 測試時要跳過這種任務：OP 打開任務書的編輯模式，在任務上按右鍵改進度。
+- 新任務的 ID 選 `8000000000000000` 以下（例如 `3B…`、`4A…`），之後測試才能用指令跳過。
+
 ## FTB Quests 指令獎勵發放 mod 物品
 
 2026-11-29 在 Ch1 Arcanist 登記遊戲內確認：結構複雜的物品可以改用 mod 自己的指令產生，避免手寫 NBT。例如 Iron's Spells 的捲軸：
@@ -288,6 +310,9 @@ kubejs/assets/twilightforest/shaders/core/aurora/aurora.fsh
 - 用 `server.runCommandSilent('attribute ... modifier add ...')` 加屬性，遊戲裡沒有任何效果（玩家資料裡沒有 modifier）。改用 KubeJS 的 `player.modifyAttribute(attributeId, id, amount, operation)`／`player.removeAttribute(attributeId, id)`；`operation` 用小寫的 enum 名稱：`addition`、`multiply_base`、`multiply_total`。
 
 - KubeJS 改了部分實體方法名稱（`EntityMixin` 的 `@RemapForJS`），用原版名稱會丟 `Cannot find function`：`getStringUUID` → `getStringUuid`、`getUUID` → `getUuid`、Forge 的 `getPersistentData` → `getForgePersistentData`、`getType` 另有 KubeJS 版本（回傳字串 ID）。`addTag`、`getTags`、`getHealth`、`getMaxHealth` 沒有改名。2026-11-30 遊戲內確認 `getStringUUID` 不存在。
+- `DamageSource` 在 server script 也被 KubeJS 改了名字（`core/mixin/common/DamageSourceMixin` 的 `@RemapForJS`）：`getEntity` → `getActual`（真正的攻擊者，例如開槍的玩家）、`getDirectEntity` → `getImmediate`（直接打中的東西，例如子彈）、`getMsgId` → `getType`，另外有 `getPlayer()`（攻擊者是玩家才有值）。2026-12-06 `/smoke` 確認原版名稱不存在：`EntityEvents.hurt` 裡 `event.getSource().getEntity()` 丟出 `Cannot find function getEntity in object DamageSource (tacz.bullet)`。`getActual` 等新名稱是從 jar 查到的，用上之後再補遊戲內確認。
+- server script 共用同一個 scope：一支 script 可以呼叫另一支 script 的函式，但只能在事件裡呼叫，不能寫在檔案最上層（載入順序是檔名字母序）。2026-12-06 `/smoke` 確認：`eg_classes.js` 在事件裡呼叫 `eg_difficulty_tiers.js` 的 `diffPlayerTier`，前鋒的段數加成正確（第 5 段：最大生命 41、韌性 5，重連與重生後保留）。
+- Immersive Armors 的防具屬性在建構時就做成不可變的 `ImmutableMultimap`，`ItemEvents.modification` 加不進去。要給穿整套的人加屬性，改成在玩家身上加：每 20 tick 檢查穿著，用 `player.modifyAttribute(..., 'multiply_base')`。2026-12-06 `/smoke` 確認：穿滿戰士甲 `irons_spellbooks:spell_resist` 是 1.1；同一件防具放在 Cosmetic Armor 的裝飾欄不會被算進去（`eg_vanguard_spell_resist.js`）。
 - `entity.getPersistentData()` 拿到的是 **KubeJS 自己的資料**，不是 Forge 的 persistent data：KubeJS 用 `@RemapForJS("getPersistentData")` 蓋掉了這個名字（`core/WithPersistentData`）。要讀其他 mod 寫在 Forge persistent data 的值，從實體 NBT 讀：`entity.nbt.getCompound('ForgeData')`（`core/EntityKJS#kjs$getNbt`）。2026-11-30 遊戲內確認：原本的寫法讀不到 Invasion 的 `invmodWaveNumber`，也沒有任何錯誤。
 
 規則：
@@ -349,3 +374,20 @@ item: {
 	}
 }
 ```
+
+## KubeJS 改原版物品的名稱、稀有度與 tooltip
+
+2026-12-06 `/smoke` 遊戲內確認（kubejs-forge-2001.6.5，前鋒戰號角）：
+
+- **稀有度**（startup script，改完要重開遊戲）：`ItemEvents.modification(event => event.modify('minecraft:goat_horn', item => { item.rarity = 'epic' }))`。名稱顯示成附魔金蘋果那種紫色。
+- **tooltip**（client script）：`ItemEvents.tooltip(event => event.add('minecraft:goat_horn', [Text.darkGray('…').italic(), Text.gold('…'), Text.gray('…')]))`，每個元素一行，接在原本的 tooltip 後面。
+- **名稱**：`kubejs/assets/minecraft/lang/zh_tw.json`、`en_us.json` 放 `{"item.minecraft.goat_horn": "前鋒戰號角"}`，會和原版語言檔合併，只蓋掉這個 key。這只影響 client 顯示，server 的指令回覆仍是原版英文名稱（`Gave 1 [Goat Horn]`）。
+
+## KubeJS 擋玩家進入維度（startup script 的 `ForgeEvents`）
+
+2026-12-06 `/smoke` 遊戲內確認（`kubejs/startup_scripts/eg_dimension_gates.js`）：沒有 `eg.gate.nether_permit` 時走進下界傳送門會被擋下，留在主世界，提示訊息只出現一次；拿到 stage 後進得去，也回得來。
+
+- `ForgeEvents.onEvent('net.minecraftforge.event.entity.EntityTravelToDimensionEvent', event => …)`，`event.setCanceled(true)` 就擋下。
+- 維度 ID 從 `String(event.getDimension())`（`ResourceKey[minecraft:dimension / <id>]`）用正規表示式取出，不依賴 startup script 裡沒有 remap 的方法名稱。
+- 站在傳送門裡每個 tick 都會觸發一次，訊息要自己加冷卻（這裡用每位玩家 5 秒）。
+- handler 一律包 `try/catch`：Forge 事件裡沒攔下的例外會讓 server crash。
