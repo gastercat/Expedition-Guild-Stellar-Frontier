@@ -241,6 +241,10 @@ file = "kubejs/server_scripts/eg_create_supply.js"
 hash = "2a43f237935eee7718b85ac4794498066f6ddb38cf892374ab70460ee0c16066"
 
 [[files]]
+file = "kubejs/server_scripts/eg_difficulty_tiers.js"
+hash = "a51b35a4d4e96e618466f50c50e9cf071ccc39804864bbb6ef4024c95651e254"
+
+[[files]]
 file = "kubejs/server_scripts/eg_dragon_finale.js"
 hash = "5dd500362991ad82f2928eb8ab5a3ca175b1a12178b86bfa82b7f74679711b67"
 
@@ -270,7 +274,7 @@ hash = "ec825f28dc780dbcd0ef8f4c54cee47668aedd002d7bbc47852c721fa2fdb2f6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stages.js"
-hash = "3100791f8facf701aba5858879189f68992ec9160f37f8f4d363931cd370feb2"
+hash = "91d5c1dfa06083435ca1f8a62bbd28b16e853750199b12e1175661f2e2a9efcc"
 
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_gates.js"
