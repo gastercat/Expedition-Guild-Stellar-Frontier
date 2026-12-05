@@ -1,0 +1,46 @@
+{
+  "helmet": {
+    "defense": 1,
+    "toughness": 0,
+    "knockbackResistance": 0,
+    "enchantmentValue": 18,
+    "maxDurability": 165,
+    "sound": "minecraft:item.armor.equip_leather",
+    "repairIngredient": {
+      "item": "minecraft:leather"
+    }
+  },
+  "chestplate": {
+    "defense": 4,
+    "toughness": 0,
+    "knockbackResistance": 0,
+    "enchantmentValue": 15,
+    "maxDurability": 240,
+    "sound": "minecraft:item.armor.equip_iron",
+    "repairIngredient": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "leggings": {
+    "defense": 4,
+    "toughness": 0,
+    "knockbackResistance": 0,
+    "enchantmentValue": 16,
+    "maxDurability": 225,
+    "sound": "minecraft:item.armor.equip_iron",
+    "repairIngredient": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "boots": {
+    "defense": 2,
+    "toughness": 0,
+    "knockbackResistance": 0,
+    "enchantmentValue": 16,
+    "maxDurability": 195,
+    "sound": "minecraft:item.armor.equip_leather",
+    "repairIngredient": {
+      "item": "minecraft:leather"
+    }
+  }
+}

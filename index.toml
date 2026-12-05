@@ -185,6 +185,18 @@ file = "kubejs/data/invmod/loot_tables/entities/wither_skeleton_builder.json"
 hash = "d4da9386fa89b2745b93c8ba1b257c52e4bc27a297679a0412a95b82be090ff2"
 
 [[files]]
+file = "kubejs/data/lrarmor/armor_data/attacker.json"
+hash = "980d38402d3f268df868c29c937ea0215151d9cd0ac0a5c0af5f301a7b07a0a8"
+
+[[files]]
+file = "kubejs/data/lrarmor/armor_data/medical.json"
+hash = "5c254ae355501b6141feb8593ea70b31750726a9a892642b06644bfd7c739dce"
+
+[[files]]
+file = "kubejs/data/lrarmor/armor_data/scout.json"
+hash = "ce193c614c8d4aee6c2d10595297d4eaf92a2170a8e9927e55f9e8c0e35edec7"
+
+[[files]]
 file = "kubejs/data/minecraft/tags/functions/load.json"
 hash = "e924e07b8b1d852a5aed5c77d4ba9e268ce5223b01be118625c2453fd7021235"
 
