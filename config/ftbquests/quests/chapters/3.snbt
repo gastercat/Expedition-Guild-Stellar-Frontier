@@ -631,6 +631,86 @@
 		title: "軍械改裝：第一課"
 		x: 10.5d
 		y: 2.4d
+	}, {
+		dependencies: ["3C00000000000001"]
+		description: ["Naga 倒了，探險部終於肯簽下界通行證。在這之前，下界傳送門會把你擋回來：那邊比暮色森林還凶，公會不想替新人收屍。領了通行證就能進去，記得帶滅火的東西。終界的通行證要等公會打完火龍才會發。"]
+		icon: "minecraft:obsidian"
+		id: "3B00000000000001"
+		rewards: [{
+			auto: "disabled"
+			command: "gamestage add @s eg.gate.nether_permit"
+			elevate_perms: true
+			id: "3D00000000000001"
+			type: "command"
+		}]
+		tasks: [{
+			id: "3D00000000000002"
+			title: "領取下界通行證"
+			type: "checkmark"
+		}]
+		title: "探險部：下界通行證"
+		x: 9.0d
+		y: 1.2d
+	}, {
+		dependencies: ["3B00000000000001"]
+		description: ["可選的出差。工程部的燃燒室永遠不夠用，下界有烈焰人和石英。帶 6 根烈焰棒和 16 個下界石英回來，工程部回送兩個空的烈焰人燃燒室：放在烈焰人生成籠旁邊，對烈焰人右鍵就能把牠裝進去，多蓋幾座加熱攪拌機。"]
+		icon: "minecraft:blaze_rod"
+		id: "3B00000000000002"
+		rewards: [{
+			count: 2
+			id: "3D00000000000005"
+			item: "create:empty_blaze_burner"
+			type: "item"
+		}, {
+			id: "3D00000000000006"
+			type: "xp_levels"
+			xp_levels: 5
+		}]
+		tasks: [{
+			count: 6
+			id: "3D00000000000003"
+			item: "minecraft:blaze_rod"
+			title: "帶回 6 根烈焰棒"
+			type: "item"
+		}, {
+			count: 16
+			id: "3D00000000000004"
+			item: "minecraft:quartz"
+			title: "帶回 16 個下界石英"
+			type: "item"
+		}]
+		title: "探險部：下界勘查"
+		x: 9.0d
+		y: 2.4d
+	}, {
+		dependencies: ["EE00000000000301"]
+		description: ["可選的實習。地底下藏著古老的地城，地面上常常只露出一小座塔或一個入口。走進去練練走位：前鋒開路、銃士顧後面、奧術師看好大家的血。裡面的箱子每個人開都有自己的一份。進到地城裡面就算完成。"]
+		icon: "minecraft:mossy_stone_bricks"
+		id: "3B00000000000003"
+		rewards: [{
+			count: 4
+			id: "3D00000000000008"
+			item: "minecraft:iron_ingot"
+			type: "item"
+		}, {
+			count: 16
+			id: "3D00000000000009"
+			item: "minecraft:torch"
+			type: "item"
+		}, {
+			id: "3D0000000000000A"
+			type: "xp_levels"
+			xp_levels: 3
+		}]
+		tasks: [{
+			id: "3D00000000000007"
+			structure: "dungeoncrawl:dungeon"
+			title: "走進地城"
+			type: "structure"
+		}]
+		title: "探險部：地城實習"
+		x: 3.0d
+		y: 1.5d
 	}]
 	title: "第 3 章：第一討伐令"
 }
