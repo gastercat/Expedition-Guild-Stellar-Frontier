@@ -8,6 +8,8 @@
 //   respawn and every class change. The modifiers are transient (not saved),
 //   so re-applying is what keeps them.
 // - The Gunner arrow-damage bonus lives in eg_gunner_arrows.js.
+// - Vanguard bonuses with perTier grow with the guild tier (see
+//   classGuildTier), and are re-applied when a chapter stage is added.
 // - It mirrors each class stage to a vanilla entity tag (see mirrorClassTag)
 //   so FTB Quests can lock class-only quests with a gamestage task.
 //
@@ -29,13 +31,24 @@ const CLASS_STAGES = ['eg.class.vanguard', 'eg.class.gunner', 'eg.class.arcanist
 // Each entry: { attribute: '<attribute id>', amount: <number>, operation: 'addition' | 'multiply_base' | 'multiply_total' }
 // 'addition' adds a flat amount (max_health is in half-hearts: 2 = one heart).
 // 'multiply_base' adds amount × base value (0.1 = +10%).
+// Optional perTier: added once per guild tier, so the total is
+// amount + perTier × tier (tier 0-5, see classGuildTier).
 const CLASS_BONUSES = {
   // Vanguard holds the front: Naga's charge knocks players back, so knockback
   // resistance matters as much as raw health. No attack bonus; Simply Swords
   // weapons already carry melee damage.
+  //
+  // Per guild tier (Project Maintainer, 2026-12-06, after RC: most Vanguard
+  // weapons are two-handed, so the shield sits unused): +3 max health and +1
+  // armor toughness. Mobs deal x1.10 damage per tier (eg_difficulty_tiers.js,
+  // x1.61 at tier 5); 26 -> 41 health is x1.58, so the hits a Vanguard can
+  // take stay about the same while the other classes feel the world get
+  // harder. Toughness rather than armor: armor is near its cap of 30 in heavy
+  // gear, and toughness is what softens big hits (bosses, dragons).
   'eg.class.vanguard': [
-    { attribute: 'minecraft:generic.max_health', amount: 6, operation: 'addition' },
+    { attribute: 'minecraft:generic.max_health', amount: 6, perTier: 3, operation: 'addition' },
     { attribute: 'minecraft:generic.armor', amount: 4, operation: 'addition' },
+    { attribute: 'minecraft:generic.armor_toughness', amount: 0, perTier: 1, operation: 'addition' },
     { attribute: 'minecraft:generic.knockback_resistance', amount: 0.3, operation: 'addition' }
   ],
   // Gunner keeps distance: a small speed bonus. Damage comes from the arrow
@@ -80,8 +93,17 @@ function mirrorClassTag(player, stage, active) {
   if (!active && has) player.removeTag(stage)
 }
 
+// Guild tier: the highest finished chapter, the same tier the difficulty
+// uses for this player. diffPlayerTier and DIFF_CHAPTER_STAGES live in
+// eg_difficulty_tiers.js; server scripts share one scope, and this only runs
+// from events, after every script has loaded.
+function classGuildTier(player) {
+  return diffPlayerTier(player)
+}
+
 function applyClassBonuses(player) {
   const applied = []
+  const tier = classGuildTier(player)
   CLASS_STAGES.forEach(stage => {
     const active = player.stages.has(stage)
     mirrorClassTag(player, stage, active)
@@ -89,9 +111,10 @@ function applyClassBonuses(player) {
     bonuses.forEach(bonus => {
       const id = modifierId(stage, bonus.attribute)
       player.removeAttribute(bonus.attribute, id)
-      if (active) {
-        player.modifyAttribute(bonus.attribute, id, bonus.amount, bonus.operation)
-        applied.push(`${bonus.attribute} ${bonus.amount}`)
+      const amount = bonus.amount + (bonus.perTier || 0) * tier
+      if (active && amount !== 0) {
+        player.modifyAttribute(bonus.attribute, id, amount, bonus.operation)
+        applied.push(`${bonus.attribute} ${amount}`)
       }
     })
   })
@@ -101,12 +124,17 @@ function applyClassBonuses(player) {
   const maxHealth = player.getMaxHealth()
   if (player.getHealth() > maxHealth) player.setHealth(maxHealth)
 
-  console.info(`[Expedition Guild] Class bonuses synced for ${player.getProfile().getName()}: ${applied.length ? applied.join(', ') : 'none'}`)
+  console.info(`[Expedition Guild] Class bonuses synced for ${player.getProfile().getName()} (guild tier ${tier}): ${applied.length ? applied.join(', ') : 'none'}`)
 }
 
 GameStageEvents.stageAdded(event => {
   const player = event.player
   const added = event.stage
+  if (DIFF_CHAPTER_STAGES.includes(added)) {
+    // A finished chapter raises the guild tier: recompute the per-tier bonuses.
+    player.getServer().scheduleInTicks(1, () => syncClassBonuses(player))
+    return
+  }
   if (!CLASS_STAGES.includes(added)) return
 
   CLASS_STAGES.forEach(stage => {
@@ -117,7 +145,7 @@ GameStageEvents.stageAdded(event => {
 })
 
 GameStageEvents.stageRemoved(event => {
-  if (!CLASS_STAGES.includes(event.stage)) return
+  if (!CLASS_STAGES.includes(event.stage) && !DIFF_CHAPTER_STAGES.includes(event.stage)) return
   const player = event.player
   player.getServer().scheduleInTicks(1, () => syncClassBonuses(player))
 })
