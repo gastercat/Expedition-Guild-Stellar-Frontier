@@ -193,6 +193,72 @@
 		title: "鑑定：Snow Queen"
 		x: 9.0d
 		y: 1.0d
+	}, {
+		can_repeat: true
+		dependencies: ["7E00000000000001"]
+		description: ["地城裡的怪偶爾會掉一團發光的 Lost Soul。鑑定師說這是「別的世界漏進來的東西」，收 4 團換一次基本池。"]
+		icon: "terramity:lost_soul"
+		id: "7E00000000000018"
+		rewards: [{
+			id: "7F00000000000038"
+			table_id: 7998392938210001057L
+			type: "random"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 4
+			id: "7F00000000000039"
+			item: "terramity:lost_soul"
+			title: "交出 4 個 Lost Soul"
+			type: "item"
+		}]
+		title: "鑑定：Lost Soul"
+		x: -1.5d
+		y: -1.2d
+	}, {
+		can_repeat: true
+		dependencies: ["7E00000000000001"]
+		description: ["下界的怪身上會長出黑紅色的 Chthonic Crystal，摸起來是熱的。鑑定師收 4 個換一次基本池。"]
+		icon: "terramity:chthonic_crystal"
+		id: "7E00000000000019"
+		rewards: [{
+			id: "7F0000000000003A"
+			table_id: 7998392938210001057L
+			type: "random"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 4
+			id: "7F0000000000003B"
+			item: "terramity:chthonic_crystal"
+			title: "交出 4 個 Chthonic Crystal"
+			type: "item"
+		}]
+		title: "鑑定：Chthonic Crystal"
+		x: -1.5d
+		y: 0.0d
+	}, {
+		can_repeat: true
+		dependencies: ["7E00000000000001"]
+		description: ["Accursed Soul 是比較凶的怪才會掉的，裡面像有東西在敲。鑑定師收 2 團換一次進階池，收完馬上去洗手。"]
+		icon: "terramity:accursed_soul"
+		id: "7E0000000000001A"
+		rewards: [{
+			id: "7F0000000000003C"
+			table_id: 7998392938210001058L
+			type: "random"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 2
+			id: "7F0000000000003D"
+			item: "terramity:accursed_soul"
+			title: "交出 2 個 Accursed Soul"
+			type: "item"
+		}]
+		title: "鑑定：Accursed Soul"
+		x: -1.5d
+		y: 1.2d
 	}]
 	title: "遺物鑑定所"
 }
