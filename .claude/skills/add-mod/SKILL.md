@@ -65,7 +65,7 @@ grep -rn "<namespace>:" config kubejs
 ## 5. Config
 
 - 只覆寫需要改的設定鍵。Jupiter 之類的 config 只要寫要改的項目即可，見 `VERIFIED_FORMATS.md`。
-- 鍵名、型別與預設值從 jar 內的 config class 確認（`javap -c -p`），不要用其他版本的 wiki。
+- 鍵名、型別與預設值從 jar 內的 config class 確認（`python3 scripts/find_in_jars.py --javap <config class> --mod <mod> --code`；packwiz 加入後才查得到，找不到 jar 時照 script 印出的提示處理），不要用其他版本的 wiki。
 - 改完 `mods/` 或 `config/` 後跑 `packwiz refresh`，並一起 commit `index.toml`。`pack.toml` 只會跟著變 index hash，不要動 `version`。
 
 ## 6. 文件
