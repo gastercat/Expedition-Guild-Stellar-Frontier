@@ -739,6 +739,31 @@
 		title: "軍械改裝：第二課"
 		x: 9.0d
 		y: 2.4d
+	}, {
+		dependencies: ["4A00000000000001"]
+		description: ["可選的討伐令。Naga 倒下以後，暮色森林裡那座高高的巫妖塔就打得開了。塔頂的巫妖會躲在分身後面丟火球，只有本體被打得到：先打掉牠的護盾，再一口氣圍上去。牠會掉幾根法杖和頭像，頭像拿去遺物鑑定所換一次抽獎。公會這邊另外補你們 2 個裂隙通量。"]
+		icon: "twilightforest:lich_trophy"
+		id: "4A00000000000044"
+		rewards: [{
+			count: 2
+			id: "EE00000000000531"
+			item: "invmod:rift_flux"
+			type: "item"
+		}, {
+			id: "EE00000000000532"
+			type: "xp_levels"
+			xp_levels: 5
+		}]
+		tasks: [{
+			entity: "twilightforest:lich"
+			id: "EE00000000000530"
+			title: "擊敗巫妖"
+			type: "kill"
+			value: 1L
+		}]
+		title: "支線討伐：巫妖"
+		x: 0.0d
+		y: -1.2d
 	}]
 	title: "第 4 章：守城演習"
 }
