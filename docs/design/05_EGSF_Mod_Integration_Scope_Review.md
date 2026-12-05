@@ -258,7 +258,7 @@ Project Maintainer 在 ChatGPT 的設計對話中討論過下面這些 mod，202
 | Relics | `0.8.0.13`（Modrinth） | 遺物 | 跟 Artifacts、L2 Artifacts 重疊，三選一或二選一 |
 | Item Borders | `1.2.2`（Modrinth，2024-11） | 物品欄格子依稀有度顯示外框，搭配已安裝的 Legendary Tooltips | client-only；只給主武器、Boss 掉落、進化武器、神器 |
 | Customizable Player Models | `0.6.27a`（Modrinth） | Yes Steve Model 的替代 | 可選，不放主包 |
-| Cosmetic Armor Reworked | CurseForge？ | 職業外觀 | |
+| Cosmetic Armor Reworked | `1.20.1-v1a`（CurseForge 237307） | 職業外觀 | 2026-12-05 已加入；裝飾欄只有外觀、沒有數值，死亡時保留 |
 | Origins | `1.10.0.9`（Modrinth，2024-05） | 職業被動能力外殼 | 不能當職業系統的真相來源；職業以 GameStages 為準 |
 | Palladium | `4.5.10`（Modrinth） | 主動技能、終局技能、連攜技 | 已有 KubeJS 戰吼的做法，先比較兩者 |
 | Pufferfish's Skills | CurseForge？ | 技能樹 | 可選 |
