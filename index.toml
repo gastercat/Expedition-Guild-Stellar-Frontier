@@ -18,7 +18,7 @@ hash = "a457e1f424f26d14b99c4bae9fc8bcc7d8225aaa72fc2d0dfa8c1fbdbd0e0e65"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "9df2cc519b3988b936a4d59776a3b7ed726f844026d14d9f27b4a73a5d643b11"
+hash = "df267653972ab3bc39174fae96c8e29dba2ae2c54eee105f86f62fad93272163"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -101,8 +101,20 @@ file = "defaultconfigs/create-server.toml"
 hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
 
 [[files]]
+file = "kubejs/assets/minecraft/lang/en_us.json"
+hash = "2cc6d7fdd134cc9b1813ce376327fc9f8b039051ad556adb3da315628980a798"
+
+[[files]]
+file = "kubejs/assets/minecraft/lang/zh_tw.json"
+hash = "40a6375c7ececafd6ffcb64de6907887177ca008c51b574ce60147fd7de5f92d"
+
+[[files]]
 file = "kubejs/assets/twilightforest/shaders/core/aurora/aurora.fsh"
 hash = "5bc9923f8a40d59414d643b189cace9c44d5521b319f63d80ac0e358002641ac"
+
+[[files]]
+file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
+hash = "fbc75b96b07d0601c0e0e7f4efcbbd0eb21bd9cb6e1630d4c9c28b679c7c165d"
 
 [[files]]
 file = "kubejs/data/egsf/functions/armor/cryomancer.mcfunction"
@@ -258,7 +270,7 @@ hash = "56872bfaf5715bc50bbc4b0a8637549a11fe5fa4690005cf54e194421ea33e71"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
-hash = "d64375647adeccc2052943deeec6221ab52b2bb1e10669fd885e9b2255fd95da"
+hash = "a26c5d847f1bfbde0b79f835a262dc83c5228eb78d42d05439e5d5e9b065eb11"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dimension_gates.js"
@@ -267,6 +279,10 @@ hash = "5254c342dd986bf68e9a47e13e12a2d562a9208d5f5ad27f4b312b7e7938a3f6"
 [[files]]
 file = "kubejs/startup_scripts/eg_gunner_stealth.js"
 hash = "7841aeca929ee1adc473f5c04c5f509bade039f0eac2a21083ab6814b4e46bf7"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_war_horn.js"
+hash = "e59fa68125890b0e202d63d234fda0fc38e52286960715fbd878052d3c60740a"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"
