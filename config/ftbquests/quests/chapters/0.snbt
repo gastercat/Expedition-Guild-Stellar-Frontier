@@ -45,7 +45,7 @@
 		}]
 		title: "公會資料庫：JEI"
 		x: 1.5d
-		y: -0.8d
+		y: -1.2d
 	}, {
 		dependencies: ["5323818AFD57B584"]
 		description: ["把準心對準任何方塊或生物，Jade 會告訴你它叫什麼、來自哪個模組。拆東西之前先看一眼，可以少挨很多罵。"]
@@ -90,7 +90,7 @@
 		}]
 		title: "畫一張路線圖"
 		x: 1.5d
-		y: 0.8d
+		y: 1.2d
 	}, {
 		dependencies: ["4C2B2C99F742D0A1", "2F9C47CC7893F1E8", "7D17E7834C36E91D"]
 		description: ["公會的出勤習慣：遇到新東西，先查 JEI、再看 Jade、標上地圖，最後回任務書回報。做完這一則，你就是正式成員了。"]
@@ -120,7 +120,7 @@
 		}]
 		title: "公會入職手冊"
 		x: 3.0d
-		y: -1.2d
+		y: 0.0d
 	}, {
 		dependencies: ["6A5D13B0E91C4F27"]
 		description: ["迷路是遠征隊最常見的死因。Waystones 放在安全的地方、取個大家看得懂的名字，別叫它「這裡」。"]
@@ -240,7 +240,7 @@
 			type: "item"
 		}]
 		title: "第一晚的補給"
-		x: 3.0d
+		x: 7.5d
 		y: 0.0d
 	}, {
 		can_repeat: true
@@ -277,7 +277,7 @@
 		}]
 		title: "公會死亡保險"
 		x: 3.0d
-		y: -2.4d
+		y: -1.2d
 	}]
 	title: "第 0 章：遠征啟程"
 }
