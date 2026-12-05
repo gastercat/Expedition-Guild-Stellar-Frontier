@@ -1,0 +1,13 @@
+name = "Client Sort"
+filename = "clientsort-forge-3.82.2+1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/K0AkAin6/versions/QPYhscAG/clientsort-forge-3.82.2%2B1.20.1.jar"
+hash-format = "sha512"
+hash = "c5b48d663eadbcb35a3a865ca6e920fb678a402394ae6edbbf6d59d375686aa4bbcb8de768b11486c70bdb97818f62f86cddbf8ceb16be93737aec6f008157ae"
+
+[update]
+[update.modrinth]
+mod-id = "K0AkAin6"
+version = "QPYhscAG"
