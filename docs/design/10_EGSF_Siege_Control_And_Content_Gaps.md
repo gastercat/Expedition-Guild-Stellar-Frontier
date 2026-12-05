@@ -1,6 +1,6 @@
 # 10 守城控制與內容缺口分析
 
-狀態：**分析草稿（2026-12-05）**。只有分析，還沒有實作，也還沒有 Project Maintainer 的決定。標「事實」的是從 Repo 檔案或 mod jar 確認的內容；標「推測」的要先驗證再拿來實作。
+狀態：**分析草稿（2026-12-05），2026-12-06 補查證與決定**。第 5.3 B、5.4、5.5 已決定照建議數值實作，其他還沒有決定。標「事實」的是從 Repo 檔案或 mod jar 確認的內容；標「推測」的要先驗證再拿來實作。
 
 來源：Project Maintainer 的四個問題（難度分段、支線內容、暮色森林 Boss、TaCZ 子彈線），以及 RC 測試玩家對 Invasion 守城的回饋。
 
@@ -11,9 +11,9 @@
 - Apotheosis 沒有安裝。`05_EGSF_Mod_Integration_Scope_Review.md` 把它列為「評估中，建議 1.0 之後」。
 - 目前的 GameStage 沒有任何難度提升。`kubejs/server_scripts/eg_stages.js` 只定義 stage 名稱；有被檢查的 stage 只有職業（`eg.class.*`）和兩個維度鎖（`eg_dimension_gates.js`）。
 
-### 推測（要先確認）
+### 已確認（2026-12-06）
 
-- Apotheosis 的世界難度（Haven → Frontier → Ascent → Summit → Pinnacle）是 1.21.1 的 Apotheosis 8.x 才加入的；1.20.1 的 7.x 應該只有詞綴、寶石與 Boss，沒有全域難度。若屬實，「綁神化世界難度」在 1.20.1 做不到。
+- Apotheosis 的世界難度（Haven → Frontier → Ascent → Summit → Pinnacle）是 1.21.1 的 Apotheosis 8.x 才加入的。1.20.1 最新版 `Apotheosis-1.20.1-7.4.8.jar`（Modrinth）裡沒有任何 tier 相關的檔案，所以「綁神化世界難度」在 1.20.1 做不到。
 
 ### 建議
 
@@ -78,10 +78,11 @@ Ch4 教學要玩家把彈殼樣品放進工作盆的過濾格，否則衝壓機�
 - 不要每種口徑一條任務。分兩批：Ch4「多口徑子彈線」處理 12 鉛徑、.45、5.56；Ch5 處理三種步槍彈。
 - 每把槍的領取任務附上對應的彈殼樣品，跟 9mm 一樣。
 
-### 要先確認
+### 已確認（2026-12-06，`createtaczauto-1.4.8` 的 `data/createtaczauto/recipes/`）
 
-- `createtaczauto-1.4.8` 的 17 種彈殼是否涵蓋這 7 種口徑（`COMPATIBILITY.md` 只記了數量）。
-- 霰彈的配方是否也是「6 彈殼 + 1 小撮火藥」。
+- 7 種口徑都有彈殼與子彈配方（`casing_12_gauge`、`casing_45_acp`、`casing_556x_45mm`、`casing_762x_54`、`casing_762x_39mm`、`casing_308` 等）。
+- 每種彈殼都是 `create:compacting`：1 個黃銅粒 → 1 個彈殼，原料完全相同，所以工作盆的過濾格一定要設定。子彈一律是 6 彈殼 + 1 小撮火藥 → 6 發，霰彈也一樣。
+- 樣品不是死結：Create 的過濾器 GUI 支援從 JEI 拖曳設定（`create-1.20.1-6.0.8.jar` 的 `compat/jei/GhostIngredientHandler`），做一個設成 12 鉛徑彈殼的過濾器放進過濾格即可。但一般玩家想不到，所以仍建議隨槍附樣品。
 
 ## 5. Invasion 守城控制（RC 測試回饋）
 
@@ -102,16 +103,18 @@ Ch4 教學要玩家把彈殼樣品放進工作盆的過濾格，否則衝壓機�
 - 沿用 `eg_ch4_dead_king.js`／`eg_dragon_finale.js` 讀 `invmodWaveNumber` 的做法。偵測到新一波的第一隻怪生成時立刻 `pause`，廣播「第 N 波 30 秒後抵達」，倒數完 `continue`。
 - 數值建議：一般波 20 秒；Boss 波（Ch4 第五波、Ch5 第八波）前 45–60 秒。
 
-要在遊戲內驗證：
+已從 jar 確認（2026-12-06，javap `com/invasion/nexus/Nexus`）：
 
-- 暫停時已生成的怪會不會凍住（jar 有 `setInvasionMobsPaused`，推測會）。
-- 暫停會不會一起凍住 mod 自己的波間計時。
+- `togglePause()` 對生成範圍內的入侵怪呼叫 `Mob#setNoAi(true)`，所以怪會凍住。但**凍住的怪仍然會受傷**：暫停後把站著不動的怪打光是漏洞。
+- 暫停時 `tick()` 在 `doInvasion` 之前就返回，波間計時也會停。區塊強制載入在暫停檢查之前，所以暫停時區塊仍保持載入。暫停狀態會存檔，重開 server 後仍是暫停。
+- 因此「第一隻怪生成時暫停」會讓先生成的幾隻怪被白打。5.1 要改成在怪生成前倒數，或暫停期間讓入侵怪無敵。
 
 ### 5.2 投票暫停
 
 - 用「公會號鐘」這類物品右鍵發起，和戰號角同一套已驗證的模式（原版物品 + `ItemEvents.rightClicked`），比註冊新指令安全。
 - 投票資格：Nexus 附近的玩家，或綁定玩家。
 - 通過條件：過半數；只有一人在場時直接通過。
+- 漏洞：暫停時怪凍住但會受傷（見 5.1），投票暫停必須一起處理。2026-12-06 決定先不做，等 5.3 B 上線後看 RC 是否還需要。
 - 防濫用：每場入侵最多 2 次，每次最多 3–5 分鐘，時間到自動恢復，恢復前 10 秒提醒。
 
 ### 5.3 守城時去探險維度與其他結構
@@ -163,13 +166,19 @@ KubeJS 補強：
 
 ## 7. 回到電腦後的第一步
 
-1. 開一場入侵，手動執行 `/invasion pause`，確認：已生成的怪是否凍住、波間計時是否停止、`continue` 後是否正常接續。這會決定 5.1 與 5.2 的寫法。
-2. 確認 `createtaczauto` 的彈殼清單，以及 1.20.1 Apotheosis 有沒有世界難度。
+1. ~~確認 `/invasion pause` 的行為~~：2026-12-06 從 jar 確認，見 5.1。仍要在遊戲內確認 `continue` 後是否正常接續。
+2. ~~確認 `createtaczauto` 的彈殼清單與 1.20.1 Apotheosis 的世界難度~~：2026-12-06 確認，見第 1、4 節。
 
 ## 待 Project Maintainer 決定
 
 - 難度分段要分幾段、多人時看最高還是平均。
-- 守城離開時用 A（鎖維度）還是 B（自動暫停）。
-- Ch4／Ch5 的波數上限。
-- 撤退要不要有懲罰。
 - 巫妖是否進 v1.0。
+
+## 已決定（2026-12-06，Project Maintainer）
+
+照第 5 節的建議數值實作 5.5、5.3 B、5.4，放在 `kubejs/server_scripts/eg_siege_control.js`：
+
+- 守城離開用 B（無人自動暫停）：Nexus 附近 30 秒沒有玩家就暫停，暫停超過 10 分鐘視為撤退。
+- 波數上限：Ch4 第 6 波、Ch5 第 9 波。
+- 撤退不給完成獎勵，已拿到的裂隙通量保留。
+- 5.2 投票暫停先不做。
