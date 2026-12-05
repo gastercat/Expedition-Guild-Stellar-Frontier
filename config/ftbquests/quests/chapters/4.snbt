@@ -744,6 +744,31 @@
 		x: 9.0d
 		y: 2.4d
 	}, {
+		dependencies: ["4A00000000000001"]
+		description: ["可選的討伐令。Naga 倒下以後，暮色森林裡那座高高的巫妖塔就打得開了。塔頂的巫妖會躲在分身後面丟火球，只有本體被打得到：先打掉牠的護盾，再一口氣圍上去。牠會掉幾根法杖和頭像，頭像拿去遺物鑑定所換一次抽獎。公會這邊另外補你們 2 個裂隙通量。"]
+		icon: "twilightforest:lich_trophy"
+		id: "4A00000000000044"
+		rewards: [{
+			count: 2
+			id: "EE00000000000531"
+			item: "invmod:rift_flux"
+			type: "item"
+		}, {
+			id: "EE00000000000532"
+			type: "xp_levels"
+			xp_levels: 5
+		}]
+		tasks: [{
+			entity: "twilightforest:lich"
+			id: "EE00000000000530"
+			title: "擊敗巫妖"
+			type: "kill"
+			value: 1L
+		}]
+		title: "支線討伐：巫妖"
+		x: 0.0d
+		y: -1.2d
+	}, {
 		dependencies: ["4A00000000000033"]
 		description: ["子彈線不是只會做 9mm。所有彈殼都是一顆黃銅粒壓出來的，壓哪一種全看工作盆過濾格裡放的樣品，換個樣品就換口徑。M870、M1911、M16A4 領槍時都附了樣品；樣品弄丟的話，拿一個過濾器打開來，從 JEI 把彈殼拖進去，再把過濾器放進過濾格也行。三種各壓 12 個彈殼交給後勤部看看，回送你每種 18 發。"]
 		icon: "createtaczauto:casing_12g"
