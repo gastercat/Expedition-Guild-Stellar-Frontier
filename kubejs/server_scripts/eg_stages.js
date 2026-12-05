@@ -20,6 +20,7 @@
 //   - eg.gate.first_hunt_ready, eg.gate.nether_permit,
 //     eg.chapter.5.calamity_foreshadowing and eg.gate.astral_license_preapproved:
 //     dimension gates in kubejs/startup_scripts/eg_dimension_gates.js.
+//   - eg.chapter.1-5 completion stages: difficulty tiers in eg_difficulty_tiers.js.
 //   - The other chapter and gate stages are still only granted, not checked.
 // - Equipment locks, Boss Gate checks, siege triggers, and damage changes are not implemented here.
 //
