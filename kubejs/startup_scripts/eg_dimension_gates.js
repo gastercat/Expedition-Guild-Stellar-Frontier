@@ -4,6 +4,12 @@
 // - Twilight Forest needs eg.gate.first_hunt_ready, granted by Chapter 2
 //   "四個部門都點頭了". Without it, anyone could throw a diamond into a flower
 //   pool on day one and skip the Chapter 2 preparation.
+// - The Nether needs eg.gate.nether_permit, granted by Chapter 3
+//   "探險部：下界通行證" after the Naga (decided 2026-12-06,
+//   docs/design/10 §2): the Nether is a side trip, not the way to brass.
+// - The End needs eg.chapter.5.calamity_foreshadowing, granted by Chapter 5
+//   "終章：遠征公會": the Ender Dragon and elytra wait until the campaign's
+//   own dragon is down.
 // - Every Ad Astra dimension (planets and orbits) needs
 //   eg.gate.astral_license_preapproved. Chapter 7 is still a preview, so no
 //   quest grants this stage yet and space stays closed in v1.0.0.
@@ -36,6 +42,16 @@ const DIMENSION_GATES = [
     matches: dimension => dimension === 'twilightforest:twilight_forest',
     stage: 'eg.gate.first_hunt_ready',
     message: '§e[公會] 討伐部還沒收到你們的申請。先完成第 2 章「四個部門都點頭了」並領取獎勵，傳送門才會放行。'
+  },
+  {
+    matches: dimension => dimension === 'minecraft:the_nether',
+    stage: 'eg.gate.nether_permit',
+    message: '§e[公會] 探險部還沒簽下界通行證。先在第 3 章擊敗 Naga，再領「探險部：下界通行證」。'
+  },
+  {
+    matches: dimension => dimension === 'minecraft:the_end',
+    stage: 'eg.chapter.5.calamity_foreshadowing',
+    message: '§e[公會] 終界要等公會打完火龍、完成「終章：遠征公會」才開放。'
   },
   {
     matches: dimension => dimension.startsWith('ad_astra:'),

@@ -34,11 +34,11 @@ hash = "b5e250dac8bcf0926f4c6389ab85c42b175a5b5a840e72363b48865c82b7b188"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/2.snbt"
-hash = "c5d58c46d82fd1dc3fd855ad5522a299c3785c5018d384cb7a77758e279db227"
+hash = "1f0e9fad71765635c1dd0ddc901d75731f6d690c6fb12d58400ed04010991df6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "b0d878ab4a27e5e4a20a0528071ef5a3ac7939de430c5788403fc075e8e2034a"
+hash = "005454d7981c69d4368ab6e9ef624dc848d033d70abfb9be131eece8ed983da9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
@@ -66,7 +66,7 @@ hash = "a1dacc98334bdac183ed860ac8ef573a1de7a639d25777938c39d4c3b28260a3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
-hash = "0ed8b4bad624f2165ebceee113e121b0d18e86254786dc96470fe4bf8844d130"
+hash = "d38a75be62f0f1236b9a4d7fa7ae4438ea016edda5aa09bee6d40c6d4709bf61"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -278,7 +278,7 @@ hash = "ec825f28dc780dbcd0ef8f4c54cee47668aedd002d7bbc47852c721fa2fdb2f6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stages.js"
-hash = "91d5c1dfa06083435ca1f8a62bbd28b16e853750199b12e1175661f2e2a9efcc"
+hash = "8efcc759157a083778110ded867a79a7eecbab7f149f7bf9b15820fd7e772d95"
 
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_gates.js"
@@ -294,7 +294,7 @@ hash = "a26c5d847f1bfbde0b79f835a262dc83c5228eb78d42d05439e5d5e9b065eb11"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dimension_gates.js"
-hash = "5254c342dd986bf68e9a47e13e12a2d562a9208d5f5ad27f4b312b7e7938a3f6"
+hash = "dc13eeb63ec25c377785edf5eb852015d70d99bdcd107190276061da44210003"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_gunner_stealth.js"
