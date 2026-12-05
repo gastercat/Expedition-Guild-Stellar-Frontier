@@ -22,10 +22,10 @@ description: 撰寫或修改 EG:SF 的 KubeJS script（`kubejs/server_scripts/`�
 
 1. `VERIFIED_FORMATS.md` 的「KubeJS」各節，特別是「KubeJS 呼叫原版方法的陷阱」。
 2. `kubejs/server_scripts/` 裡已經在用的寫法。
-3. mod jar 本身。從 Prism instance 的 `mods/` 解出 class，用 `javap -c -p` 看方法名稱、NBT key、設定鍵與預設值。不要憑印象或其他版本的 wiki 猜名稱。
+3. mod jar 本身。用 `python3 scripts/find_in_jars.py` 查：`<regex> --mod <mod>` 找 class 與 data 路徑，`--text` 搜 json/lang 內容，`--show <路徑>` 印出檔案，`--javap <class> [--code]` 看方法名稱、NBT key、設定鍵與預設值。它只用 hash 和 `mods/*.pw.toml` 一致的 jar，查到的一定是 pack 現在的版本。不要憑印象或其他版本的 wiki 猜名稱。
 4. KubeJS 原始碼（`2001.6.5` 對應的 tag）。看到 `@RemapForJS` 就表示原版名稱在 JS 裡會改掉。
 
-在檔案開頭的註解寫下來源：用到的事件、方法、NBT key 分別來自哪個 class，以及哪些已在遊戲內確認（附日期）。可以參考 `eg_dragon_finale.js` 和 `eg_gunner_arrows.js` 的開頭。
+在檔案開頭的註解寫下來源：用到的事件、方法、NBT key 分別來自哪個 class，以及哪些已在遊戲內確認（附日期）。查過但行不通的做法也寫一句和原因（例如「Immersive Armors 的屬性在建構時就固定，`ItemEvents.modification` 加不進去」），下次改同一支 script 時就不用再查一次。可以參考 `eg_dragon_finale.js` 和 `eg_gunner_arrows.js` 的開頭。
 
 ## 3. 寫的時候逐項對照
 

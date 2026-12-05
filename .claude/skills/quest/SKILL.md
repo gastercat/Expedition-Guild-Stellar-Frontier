@@ -28,7 +28,7 @@ description: 新增或修改 EG:SF 的 FTB Quests 任務（`config/ftbquests/que
 
 ## 3. 寫 SNBT
 
-- 格式從 `VERIFIED_FORMATS.md` 的 FTB Quests 各節複製：command reward、kill task、任一完成依賴、帶 NBT 的物品獎勵、選擇獎勵、用指令發 mod 物品。沒有列在那裡的格式，先找同章或其他章節有沒有用過。都沒有的話，從 jar 內的 class 確認讀取的鍵名（例如 `quest/reward/RandomReward#readData`），並在 PR 註明來源。
+- 格式從 `VERIFIED_FORMATS.md` 的 FTB Quests 各節複製：command reward、kill task、任一完成依賴、帶 NBT 的物品獎勵、選擇獎勵、用指令發 mod 物品。沒有列在那裡的格式，先找同章或其他章節有沒有用過。都沒有的話，從 jar 內的 class 確認讀取的鍵名（例如 `python3 scripts/find_in_jars.py --javap dev.ftb.mods.ftbquests.quest.reward.RandomReward --mod ftb-quests --code` 看 `readData`），並在 PR 註明來源。
 - 沿用檔案原本的排版：tab 縮排、`[ ]`、座標寫成 `0.0d`、kill 數量寫成 `3L`。FTB Quests 在遊戲內存檔時會用同一種格式重寫，排版不同會讓 diff 變得很雜。
 - ID 是 16 位大寫十六進位，在整個 `config/ftbquests/quests/` 內必須唯一。同一章沿用既有的編號習慣（例如 Ch5 的 quest 用 `5A…`、reward 用 `5C…`、task 用 `EE…05xx`），接續最大號往下編。
 - 一個 GameStage 只能有一個任務發放。
