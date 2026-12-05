@@ -22,8 +22,13 @@
 //
 // Sources (server script, Mojang names work, VERIFIED_FORMATS.md):
 // - EntityEvents.hurt -> entity/LivingEntityHurtEventJS: getEntity(),
-//   getSource() (kubejs-forge-2001.6.5, javap). DamageSource#getEntity returns
-//   the shooter for projectiles (the direct entity is the arrow or bullet).
+//   getSource() (kubejs-forge-2001.6.5, javap).
+// - DamageSource#getActual: KubeJS renames vanilla getEntity to getActual
+//   (@RemapForJS in core/mixin/common/DamageSourceMixin). It returns the
+//   shooter for projectiles; getImmediate is the arrow or bullet. The vanilla
+//   name does not exist in scripts: until 2026-12-06 this script called
+//   getSource().getEntity() and threw "Cannot find function getEntity" on
+//   every hurt event (seen in /smoke), so no hand-off ever happened.
 // - level.getEntitiesWithin, getBoundingBox().inflate, setTarget / getTarget,
 //   isMonster: same calls as eg_vanguard_war_cry.js, confirmed in game there.
 // - distanceToSqr is vanilla Entity.
@@ -74,7 +79,7 @@ function threatNearestVanguard(mob) {
 function threatOnHurt(event) {
   const mob = event.getEntity()
   if (!threatIsHostile(mob)) return
-  const attacker = event.getSource().getEntity()
+  const attacker = event.getSource().getActual()
   if (!attacker || !attacker.isPlayer() || !attacker.stages.has(THREAT_GUNNER_STAGE)) return
 
   const mobUuid = String(mob.getStringUuid())
