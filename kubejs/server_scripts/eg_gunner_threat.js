@@ -108,13 +108,19 @@ function threatTickAll() {
   threatTick++
   if (threatHandoffs.length > 0) threatHandoffs = threatHandoffs.filter(threatHold)
   // Forget old rolls once a minute so the map does not grow forever.
-  if (threatTick % 1200 === 0) {
-    const kept = {}
-    Object.keys(threatLastRoll).forEach(uuid => {
-      if (threatTick - threatLastRoll[uuid] < THREAT_ROLL_COOLDOWN_TICKS) kept[uuid] = threatLastRoll[uuid]
-    })
-    threatLastRoll = kept
-  }
+  if (threatTick % 1200 === 0) threatPruneRolls()
+}
+
+// Its own function on purpose: Rhino threw "redeclaration of var kept" every
+// minute (server log, 2026-12-06) when this const sat inside the if block
+// above and the forEach arrow captured it. The catch in threatHandleTick then
+// cleared every running hand-off.
+function threatPruneRolls() {
+  const kept = {}
+  Object.keys(threatLastRoll).forEach(uuid => {
+    if (threatTick - threatLastRoll[uuid] < THREAT_ROLL_COOLDOWN_TICKS) kept[uuid] = threatLastRoll[uuid]
+  })
+  threatLastRoll = kept
 }
 
 // Rhino pitfall (VERIFIED_FORMATS.md): no const inside the try block.
