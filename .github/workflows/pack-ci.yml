@@ -48,6 +48,7 @@ jobs:
           python3 -I scripts/validate_pack_structure.py
           python3 -I scripts/check_duplicate_mods.py
           python3 -I scripts/check_md_links.py
+          python3 -I scripts/check_quests.py
 
       - uses: actions/cache@v4
         with:
