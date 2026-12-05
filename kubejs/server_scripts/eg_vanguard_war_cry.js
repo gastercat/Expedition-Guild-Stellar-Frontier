@@ -2,9 +2,14 @@
 //
 // A Vanguard (eg.class.vanguard) who blows a goat horn pulls the aggro of
 // nearby hostile mobs for TAUNT_SECONDS and gains Resistance for the same time.
-// Taunted mobs glow for the same time so the whole team can see them. The goat
-// horn is the Vanguard's war horn from the Ch1 registration quest; any goat horn
-// works, but only a Vanguard taunts with it.
+// Taunted mobs glow for the same time so the whole team can see them. Players
+// within RALLY_RADIUS, the Vanguard included, get Regeneration II for
+// RALLY_SECONDS (decided 2026-12-05 with the 12-block taunt and 12 s cooldown).
+// The goat horn is the Vanguard's war horn from the Ch1 registration quest; any
+// goat horn works, but only a Vanguard taunts with it. Its name, rarity and
+// tooltip come from kubejs/startup_scripts/eg_war_horn.js,
+// kubejs/client_scripts/eg_war_horn_tooltip.js and kubejs/assets/minecraft/lang;
+// keep the tooltip numbers in step with the constants below.
 //
 // Vanilla has no threat table: a mob keeps a single target, and
 // HurtByTargetGoal switches it to whoever hit the mob last. Re-applying the
@@ -44,14 +49,18 @@
 
 const WAR_CRY_ITEM = 'minecraft:goat_horn'
 const WAR_CRY_STAGE = 'eg.class.vanguard'
-const TAUNT_RADIUS = 8          // blocks, horizontal and vertical
+const TAUNT_RADIUS = 12         // blocks, horizontal and vertical
 const TAUNT_SECONDS = 6
-const COOLDOWN_TICKS = 20 * 20  // 20 seconds
+const COOLDOWN_TICKS = 12 * 20  // 12 seconds
 const RESISTANCE_AMPLIFIER = 0  // 0 = Resistance I (-20% damage)
+// Rally: heals the team holding the line behind the Vanguard.
+const RALLY_RADIUS = 20         // blocks, horizontal and vertical
+const RALLY_SECONDS = 5
+const RALLY_AMPLIFIER = 1       // 1 = Regeneration II
 // Hostile mobs whose mob category may not be MONSTER, so isMonster() could
 // miss them. Bosses take the taunt on purpose: Vanguard holds the boss.
 const TAUNT_EXTRA_TYPES = ['iceandfire:fire_dragon']
-// Dragons fly well out of the normal 8-block reach, so the extra types above
+// Dragons fly well out of the normal 12-block reach, so the extra types above
 // are pulled from a larger box.
 const DRAGON_TAUNT_RADIUS = 24
 // Testing aid: log each war cry and, when each taunt ends, how many ticks
@@ -128,6 +137,18 @@ function tickTaunts() {
   activeTaunts = running
 }
 
+// Gives Regeneration to every living, non-spectator player in range and
+// returns how many got it (the Vanguard counts).
+function rallyAllies(player, server) {
+  let count = 0
+  player.level.getEntitiesWithin(player.getBoundingBox().inflate(RALLY_RADIUS)).forEach(ally => {
+    if (!ally.isPlayer() || !ally.isAlive() || ally.isSpectator()) return
+    server.runCommand(`effect give ${ally.getStringUuid()} minecraft:regeneration ${RALLY_SECONDS} ${RALLY_AMPLIFIER}`)
+    count++
+  })
+  return count
+}
+
 function warCry(player, item) {
   if (!player.stages.has(WAR_CRY_STAGE)) return
 
@@ -157,12 +178,13 @@ function warCry(player, item) {
   }
 
   server.runCommand(`effect give ${uuid} minecraft:resistance ${TAUNT_SECONDS} ${RESISTANCE_AMPLIFIER}`)
+  const rallied = rallyAllies(player, server)
   // /title only takes a player selector; a bare UUID is parsed as a generic
   // entity selector and refused ("Only players may be affected by this
   // command"), so the action bar never showed before 2026-12-03 (/smoke on
   // #78). runCommand returns that error to the caller without logging it.
   // The player name is a player selector.
-  server.runCommand(`title ${player.getProfile().getName()} actionbar {"text":"戰吼！吸引了 ${count} 個敵人","color":"gold"}`)
+  server.runCommand(`title ${player.getProfile().getName()} actionbar {"text":"戰吼！吸引了 ${count} 個敵人，鼓舞了 ${rallied} 人","color":"gold"}`)
   server.scheduleInTicks(1, () => player.getCooldowns().addCooldown(item, COOLDOWN_TICKS))
 
   if (!warCryLogged) {
