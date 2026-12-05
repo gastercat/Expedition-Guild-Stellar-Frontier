@@ -195,6 +195,7 @@ Do not convert deferred items into implementation tasks without a new review.
 | Mahou Tsukai、Malum、Eidolon、Hexerei | 暫不加入 | 魔法 mod 太多會讓 Arcanist 變成全能職業，也會讓任務與玩家理解負擔爆炸。Mahou Tsukai 最多放後終局 |
 | Mystical Agradditions | 暫不加入 | 會讓 Mystical Agriculture 種出關卡材料 |
 | Valkyrien Skies、Eureka | 第一版不加 | 飛艇可能搬走整座基地，也太早提供飛行 |
+| Arcane Vortex | 拒絕（2026-12-05，看的是 `0.7.10` Alpha） | 以特效為主的武器、飾品 mod，但附帶會破壞進度的系統：Genesis Core 可以把物品複製 16 份、自帶全域商店與錢包、有可自訂攻擊力與強制飛行的神器，翅膀用原版材料就能合成（最便宜的只要泥土加史萊姆球）。不服務任何職業，自己做了一套飾品欄，跟 Curios 重疊。jar 有 33 MB、209 個 shader，對 Windows 內顯風險高，正式版還留著開發用物品。用 KubeJS 一個一個關掉的維護成本太高。判斷來自 jar 的語言檔與配方，沒有實際進遊戲。只有在 Ch10–11 做神裝時，才用當時的版本重新評估 |
 | MineColonies | 延後 | 第一版先不做公會城市化；Modrinth 上也沒有 1.20.1 Forge 版 |
 | Farmer's Delight 附加 mod | 只選 3 個 | 避免大量 Delight 附加 mod；候選見 §12.4 |
 
