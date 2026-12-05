@@ -258,7 +258,7 @@ hash = "b9604b4fcf2aa97c2c3c3f137a7b7c148b9eaef127d7164ed5cdc1da7ea4bd7f"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gunner_threat.js"
-hash = "dd285437d97585d6a40755c42cdeec3ea2b392b7c09885eb1e2d787b0b62b826"
+hash = "2b75026ea17ed80c684322844cd0e5d1d05076ad0c13725afd4b050c86793089"
 
 [[files]]
 file = "kubejs/server_scripts/eg_invasion_compat.js"

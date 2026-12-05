@@ -29,7 +29,7 @@ description: 撰寫或修改 EG:SF 的 KubeJS script（`kubejs/server_scripts/`�
 
 ## 3. 寫的時候逐項對照
 
-- handler 只呼叫一般函式，邏輯放在函式裡。`try/catch` 只包住呼叫，不要在重複執行的箭頭函式的 `try` 區塊裡宣告 `const`。
+- handler 只呼叫一般函式，邏輯放在函式裡。`try/catch` 只包住呼叫。`if`／`try`／`for` 區塊裡的 `const` 不要被箭頭函式（`forEach` 等）引用，第二次執行會丟 `redeclaration of var`；要被 closure 引用的變數，移到一般函式的最外層（見 `VERIFIED_FORMATS.md`）。
 - 跑指令用 `server.runCommand`，不要用 `runCommandSilent`。後者會把失敗藏起來。
 - 加屬性用 `modifyAttribute`，不要用 `attribute` 指令。
 - 實體方法名稱與 persistent data 的陷阱，對照 `VERIFIED_FORMATS.md`（例如 `getStringUuid`、`entity.nbt.getCompound('ForgeData')`）。
