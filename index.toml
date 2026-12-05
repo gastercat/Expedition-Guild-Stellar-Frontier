@@ -117,6 +117,10 @@ file = "kubejs/assets/twilightforest/shaders/core/aurora/aurora.fsh"
 hash = "5bc9923f8a40d59414d643b189cace9c44d5521b319f63d80ac0e358002641ac"
 
 [[files]]
+file = "kubejs/client_scripts/eg_vanguard_spell_resist_tooltip.js"
+hash = "c07cdf779f252c7eb958975cf76cb10c023992bda5fafd85f4b6166ab9f7a2fd"
+
+[[files]]
 file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
 hash = "fbc75b96b07d0601c0e0e7f4efcbbd0eb21bd9cb6e1630d4c9c28b679c7c165d"
 
@@ -271,6 +275,10 @@ hash = "3100791f8facf701aba5858879189f68992ec9160f37f8f4d363931cd370feb2"
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_gates.js"
 hash = "56872bfaf5715bc50bbc4b0a8637549a11fe5fa4690005cf54e194421ea33e71"
+
+[[files]]
+file = "kubejs/server_scripts/eg_vanguard_spell_resist.js"
+hash = "9b7554c87ee214235660460026797a2b4e024ecb25b11d9c7b3e34b9f2ee38af"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
