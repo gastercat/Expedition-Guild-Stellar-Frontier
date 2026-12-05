@@ -1,0 +1,13 @@
+name = "RightClickHarvest"
+filename = "rightclickharvest-forge-4.7.2-1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Cnejf5xM/versions/TEHCKvbp/rightclickharvest-forge-4.7.2-1.20.1.jar"
+hash-format = "sha512"
+hash = "c0361edd848d633a7b6bc3d26c4f6b2b4c69dea400e12c69fda28577c24c22780ffd2bc70ff60e88e822298cf0f5c4337a6cb081592984a21ef66aa133145ff4"
+
+[update]
+[update.modrinth]
+mod-id = "Cnejf5xM"
+version = "TEHCKvbp"
