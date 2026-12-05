@@ -469,6 +469,11 @@ hash = "8f359d190506a6f824763b8e7c390d9e22204ef11e3ffa5ef980000d17e2c2b6"
 metafile = true
 
 [[files]]
+file = "mods/jamlib.pw.toml"
+hash = "ffbdf92acccc24f374f593369c34595cf6829092d8bf226bc275ee0cd429c84e"
+metafile = true
+
+[[files]]
 file = "mods/jei.pw.toml"
 hash = "db5b0e49607113eb8740838753460e6d2f8c718828fcc52b9fefd13adc4e4cae"
 metafile = true
@@ -586,6 +591,11 @@ metafile = true
 [[files]]
 file = "mods/rhino.pw.toml"
 hash = "ca4411ac6d8a9a892948bb63cd0ba52ae5523ca5e257632d6ae8c933b660c5ee"
+metafile = true
+
+[[files]]
+file = "mods/rightclickharvest.pw.toml"
+hash = "bdb05a37f76cf1f6c808511121620382abff7752ecc1e71c3c851465bf2439ca"
 metafile = true
 
 [[files]]
