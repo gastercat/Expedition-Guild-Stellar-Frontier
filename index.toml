@@ -93,6 +93,10 @@ file = "config/simplyswords_main/loot.json5"
 hash = "6f17d47f31dd2aa872096f296d1d4086fdce2a04981349d94c7e8f743d2b7209"
 
 [[files]]
+file = "config/twilightforest-common.toml"
+hash = "91faecb986bfe8210b06d6a1fe62167a7fd2c341f62fbab97ccd1c1f4315ccaa"
+
+[[files]]
 file = "defaultconfigs/create-server.toml"
 hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
 
