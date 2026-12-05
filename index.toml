@@ -42,7 +42,7 @@ hash = "efb13f8bd83aa9e4676fa194307dbd8690e68947ec4b8038e6f01768da2939c7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "661932d83446f4fe073a264fc997305b88a1ff9244a32924de1f0dffcc1457de"
+hash = "c2f6d7d61d3798fe9a1215f73f5a522d1707dfb8e45e8a5cf5f181cb25d1d2f8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
@@ -263,6 +263,10 @@ hash = "e5ed995ea7cec30026553b15889c7fd65edf4052bac9337635c0615aafb57fde"
 [[files]]
 file = "kubejs/server_scripts/eg_iss_gates.js"
 hash = "bc65040e482264dd28675a70c5b5fa50c95afe2320b2c85cb10c333b37cd6ba3"
+
+[[files]]
+file = "kubejs/server_scripts/eg_siege_control.js"
+hash = "eab31356ef2939823b31de89fde9770fb997da9854cd40901893da391571baa7"
 
 [[files]]
 file = "kubejs/server_scripts/eg_simplyswords_gates.js"
