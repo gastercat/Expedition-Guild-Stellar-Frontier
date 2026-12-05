@@ -406,7 +406,7 @@
 		y: 3.6d
 	}, {
 		dependencies: ["5A00000000000026"]
-		description: ["手槍跟三連發打不穿龍鱗。軍械部開放三把長槍給銃士挑：SVD 狙擊槍（7.62x54，單發最高、最適合對空）、SKS Tactical（7.62x39，射得快、彈匣小）、SCAR Mk 20（.308，介於兩者之間）。三把都是一扣一發，全自動的長槍等公會升級再說。交出 6 個裂隙通量換一把。子彈在彈藥組裝台做，這三種彈殼也能用 Ch4 的子彈線壓。"]
+		description: ["手槍跟三連發打不穿龍鱗。軍械部開放三把長槍給銃士挑：SVD 狙擊槍（7.62x54，單發最高、最適合對空）、SKS Tactical（7.62x39，射得快、彈匣小）、SCAR Mk 20（.308，介於兩者之間）。三把都是一扣一發，全自動的長槍等公會升級再說。交出 6 個裂隙通量換一把。子彈在彈藥組裝台做，這三種彈殼也能用 Ch4 的子彈線壓：三種彈殼樣品各附一個，放進工作盆的過濾格就換口徑。"]
 		icon: "tacz:ammo_box"
 		id: "5A00000000000024"
 		rewards: [{
@@ -452,6 +452,18 @@
 			}
 			title: "挑一把屠龍槍械"
 			type: "choice"
+		}, {
+			id: "5F00000000000026"
+			item: "createtaczauto:casing_762x54"
+			type: "item"
+		}, {
+			id: "5F00000000000027"
+			item: "createtaczauto:casing_762x_39mm"
+			type: "item"
+		}, {
+			id: "5F00000000000028"
+			item: "createtaczauto:casing_308"
+			type: "item"
 		}]
 		tasks: [{
 			id: "5F00000000000012"
@@ -583,6 +595,67 @@
 		title: "奧術院：雷系法袍"
 		x: 0.0d
 		y: 2.4d
+	}, {
+		dependencies: ["5A00000000000024"]
+		description: ["屠龍要打很多發，彈藥組裝台一發一發做會做到手軟。把 Ch4 的子彈線換上步槍彈殼的樣品：7.62x54、7.62x39、.308 各壓 12 個交給後勤部，回送你每種 18 發。只要壓你那把槍用的口徑也行，這是加班，不是考試。"]
+		icon: "createtaczauto:casing_762x54"
+		id: "5A00000000000028"
+		rewards: [{
+			count: 18
+			id: "5F0000000000002C"
+			item: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:762x54"
+				}
+			}
+			type: "item"
+		}, {
+			count: 18
+			id: "5F0000000000002D"
+			item: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:762x39"
+				}
+			}
+			type: "item"
+		}, {
+			count: 18
+			id: "5F0000000000002E"
+			item: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:308"
+				}
+			}
+			type: "item"
+		}]
+		tasks: [{
+			count: 12
+			id: "5F00000000000029"
+			item: "createtaczauto:casing_762x54"
+			title: "壓出 12 個 7.62x54 彈殼"
+			type: "item"
+		}, {
+			count: 12
+			id: "5F0000000000002A"
+			item: "createtaczauto:casing_762x_39mm"
+			title: "壓出 12 個 7.62x39 彈殼"
+			type: "item"
+		}, {
+			count: 12
+			id: "5F0000000000002B"
+			item: "createtaczauto:casing_308"
+			title: "壓出 12 個 .308 彈殼"
+			type: "item"
+		}]
+		title: "後勤部：步槍彈線"
+		x: 1.5d
+		y: 4.8d
 	}]
 	title: "第 5 章：災變與龍"
 }

@@ -195,7 +195,7 @@
 		y: -1.2d
 	}, {
 		dependencies: ["4A00000000000001"]
-		description: ["守城是銃士最好賺的一天。找個高處站好，怪一出現就打。把子彈材料帶來給工程部看看，軍械部就配你一把 M16A4，三連發，一扣三發剛好清掉擠在牆下的怪。再配一套醫護服：快撐不住的時候會自己打一針，守一整晚也不怕。它吃 5.56 步槍彈：彈藥組裝台用 15 銅錠加 3 火藥做 45 發。工程部的子彈線蓋好以後，用 Create 壓彈殼更省銅。另外先補你一盒 9mm。"]
+		description: ["守城是銃士最好賺的一天。找個高處站好，怪一出現就打。把子彈材料帶來給工程部看看，軍械部就配你一把 M16A4，三連發，一扣三發剛好清掉擠在牆下的怪。再配一套醫護服：快撐不住的時候會自己打一針，守一整晚也不怕。它吃 5.56 步槍彈：彈藥組裝台用 15 銅錠加 3 火藥做 45 發。工程部的子彈線蓋好以後，用 Create 壓彈殼更省銅，順便附上一個 5.56 彈殼樣品。另外先補你一盒 9mm。"]
 		icon: "tacz:ammo_box"
 		id: "4E34859F2D912802"
 		rewards: [{
@@ -236,6 +236,10 @@
 		}, {
 			id: "EE0000000000045E"
 			item: "lrarmor:medical_boots"
+			type: "item"
+		}, {
+			id: "EE00000000000522"
+			item: "createtaczauto:casing_556x_45mm"
 			type: "item"
 		}]
 		tasks: [{
@@ -739,6 +743,67 @@
 		title: "軍械改裝：第二課"
 		x: 9.0d
 		y: 2.4d
+	}, {
+		dependencies: ["4A00000000000033"]
+		description: ["子彈線不是只會做 9mm。所有彈殼都是一顆黃銅粒壓出來的，壓哪一種全看工作盆過濾格裡放的樣品，換個樣品就換口徑。M870、M1911、M16A4 領槍時都附了樣品；樣品弄丟的話，拿一個過濾器打開來，從 JEI 把彈殼拖進去，再把過濾器放進過濾格也行。三種各壓 12 個彈殼交給後勤部看看，回送你每種 18 發。"]
+		icon: "createtaczauto:casing_12g"
+		id: "4A00000000000043"
+		rewards: [{
+			count: 18
+			id: "EE00000000000526"
+			item: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:12g"
+				}
+			}
+			type: "item"
+		}, {
+			count: 18
+			id: "EE00000000000527"
+			item: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:45acp"
+				}
+			}
+			type: "item"
+		}, {
+			count: 18
+			id: "EE00000000000528"
+			item: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:556x45"
+				}
+			}
+			type: "item"
+		}]
+		tasks: [{
+			count: 12
+			id: "EE00000000000523"
+			item: "createtaczauto:casing_12g"
+			title: "壓出 12 個 12 鉛徑彈殼"
+			type: "item"
+		}, {
+			count: 12
+			id: "EE00000000000524"
+			item: "createtaczauto:casing_45acp"
+			title: "壓出 12 個 .45 彈殼"
+			type: "item"
+		}, {
+			count: 12
+			id: "EE00000000000525"
+			item: "createtaczauto:casing_556x_45mm"
+			title: "壓出 12 個 5.56 彈殼"
+			type: "item"
+		}]
+		title: "後勤部：多口徑子彈線"
+		x: 6.0d
+		y: 3.6d
 	}]
 	title: "第 4 章：守城演習"
 }
