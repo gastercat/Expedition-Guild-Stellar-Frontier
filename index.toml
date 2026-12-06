@@ -22,7 +22,7 @@ hash = "66a243d3abb2401ba532c5307e58cfc3e2a410fce3c282561223f7e67b5b7b27"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "69d5351d8e580f61d85bf5300c65b592a9365f7d6534b2fa6bdd9ac92a017d98"
+hash = "80c1b28877396f6ff3291ba4cb97cd800beb56328ce9a8f5cc5ea944b93dcffd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -107,6 +107,18 @@ hash = "91faecb986bfe8210b06d6a1fe62167a7fd2c341f62fbab97ccd1c1f4315ccaa"
 [[files]]
 file = "defaultconfigs/create-server.toml"
 hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
+
+[[files]]
+file = "kubejs/assets/egsf/lang/en_us.json"
+hash = "10710930f7cfcb941d842dad3c7ebce97e40af9b3a130fe765c7673dc77d001d"
+
+[[files]]
+file = "kubejs/assets/egsf/lang/zh_tw.json"
+hash = "3ca38f0fb6883502014317aa584b523ab36044be7d99d7df01a94aaf7b90921e"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/gui/spell_icons/elemental_surge.png"
+hash = "dee4ca77a0c365f23f34cdd9865119de6a354cddc9fa0c514d23c4d044f04157"
 
 [[files]]
 file = "kubejs/assets/minecraft/lang/en_us.json"
@@ -257,6 +269,10 @@ file = "kubejs/server_scripts/eg_dragon_finale.js"
 hash = "376d65eddf7fe908e964a79fad10651eeec35a0ed2c5581e2e3e048f24ac7616"
 
 [[files]]
+file = "kubejs/server_scripts/eg_elemental_surge.js"
+hash = "49e9bdc1e38a869db9a4dec4002323f6c3a3a7941964b7f2f52f7ed0674883d2"
+
+[[files]]
 file = "kubejs/server_scripts/eg_guild_tier.js"
 hash = "765f6bc96cfdaeb5d065585924699b3a6ae57d1c2faf5e31ee304c156de03949"
 
@@ -311,6 +327,10 @@ hash = "a26c5d847f1bfbde0b79f835a262dc83c5228eb78d42d05439e5d5e9b065eb11"
 [[files]]
 file = "kubejs/startup_scripts/eg_dimension_gates.js"
 hash = "ff61f7148c27c11e523dc60edece7c6de3a9ba45f2286757845b5b20f73bda96"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_elemental_surge.js"
+hash = "2b1b050332b0b2485581c9796bce9bbb1f1a904b935186e708c50665479cf541"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_gunner_stealth.js"
@@ -557,6 +577,11 @@ metafile = true
 [[files]]
 file = "mods/irons-spells-n-spellbooks.pw.toml"
 hash = "6fc7f6ca09b034c81402321a7d8439e4233741d3d04673060e9ab15ca715f668"
+metafile = true
+
+[[files]]
+file = "mods/isskjs.pw.toml"
+hash = "1e8e691915b013a46a67081f28014cbcbd6c54e8829f7f1b62360ce30e0b46a7"
 metafile = true
 
 [[files]]
