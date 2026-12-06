@@ -13,7 +13,7 @@ description: 新增或修改 EG:SF 的 FTB Quests 任務（`config/ftbquests/que
 
 新章節、新的 Boss 或事件任務，先讀 [`docs/design/INDEX.md`](../../../docs/design/INDEX.md) 的「應該使用哪個檔案」。和任務最相關的幾節：
 
-- `02` §4 Reward Pacing：哪些獎勵安全、哪些會跳過關卡。
+- `05` §5 獎勵節奏：哪些獎勵安全、哪些會跳過關卡。
 - `03` §3–4：Guild Tier 與 Class Setup 簡報，每個大階段都要告訴三職業各自該準備什麼。
 - `03` §7：Boss Gate 要串起職業準備、公會補給、Create 後勤與防守。
 - `04`：龍災、公會核心、Create 後勤等大型系統。

@@ -1,96 +1,55 @@
-# EG:SF Hypixel-style Life RPG Backlog｜輕量生活 RPG 系統暫存
+# EG:SF 輕量生活 RPG 系統（Hypixel 風格）｜backlog
 
-Status: design source / backlog / expanded
-Project: Expedition Guild: Stellar Frontier / 遠征公會：星界邊境
-Last Updated: 2026-07-04
-Use: 保存 v0.8.x backlog idea，用於 lightweight Hypixel SkyBlock-inspired guild systems。
-Do Not Use For: immediate v0.7.4 implementation、current v0.8.0 patch scope，或 real XP/pet/minion/economy systems。
-
-> Note:
-> 這是一份設計來源文件。它可能描述設計意圖、未來計畫、backlog ideas，或歷史脈絡。
-> 若要確認當前實作狀態，請檢查 docs/PROGRESSION_OVERVIEW.md、CHANGELOG.md、active FTB Quests files、KubeJS，以及 packwiz metadata。
+最後更新：2026-12-06
+狀態：backlog，尚未實作，也還沒排進任何版本。
+用途：停放四個參考 Hypixel SkyBlock 的輕量公會系統，避免它們在其他工作時悄悄混進範圍。
+不能用來：當成已核准的工作清單，或做真正的技能經驗、寵物、僕從、經濟系統。
 
 ## 0. 摘要
 
-- 這是一份僅列入 backlog / 尚未實作的設計來源文件，用於 lightweight Hypixel SkyBlock-inspired guild life/RPG systems。
-- 它不應打斷 v0.7.4 work 或 current v0.8.x implementation。
-- 四個 systems 是 Guild Research Codex / 公會研究圖鑑、Guild Logistics Facilities / 公會後勤設施、Maid / Artifact / Class Support / 女僕・遺物夥伴・職業輔助，以及 Guild Loot Hall / 公會戰利品殿堂。
-- 第一版 implementation 若日後獲准，應保持小規模且 FTB Quests-only。
-- 第一版 MVP（最小可行版本）應接在 Chapter 1 guild base / early progression 附近，而不是新增獨立 chapter。
-- MVP（最小可行版本）不要實作 real skill XP、pets、minions、auction/economy、KubeJS、GameStages、recipes、loot changes，或 new mods。
+- 四個系統：公會研究圖鑑、公會後勤設施、女僕／遺物夥伴／職業輔助、公會戰利品殿堂。
+- 2026-11-29 決定延到 v1.0 之後（PROGRESS「依設計屬於 v1.0.0 之後」）。
+- 如果之後要做，第一版只用 FTB Quests，接在 Ch1 公會本部附近，不新開獨立章節。
 
-## 1. Backlog Status
+## 1. 四個系統
 
-- Status: backlog / not implemented.
-- 在明確的 future phase 開始前，不應為這些 systems 修改任何 files。
-- 原始 scan-only decision 不需要 commit。
-- 這些 ideas 應暫時停放，直到更高優先度的 v0.8.x 或 v0.9.x work 準備好之後。
-- 此檔保存這個 idea，避免它意外滲入 current implementation scope。
+| 系統 | 內容 | 想給玩家的感覺 |
+| --- | --- | --- |
+| 公會研究圖鑑（Guild Research Codex） | 用打勾清單記錄發現過的東西、材料、Boss、遺物或路線 | 進度有被公會記下來，但不是真的研究系統 |
+| 公會後勤設施（Guild Logistics Facilities） | 用簡單的任務表現公會廚房、倉庫、工坊、軍械庫或補給區 | 據點像一個正在運作的公會設施 |
+| 女僕／遺物夥伴／職業輔助 | 給 Touhou Little Maid、遺物或職業輔助一個輕量的支援定位 | 保留生活與支援的味道，但不是第四職業，也不是寵物系統 |
+| 公會戰利品殿堂（Guild Loot Hall） | 展示或清點 Boss 頭像、稀有掉落、遺物與遠征紀念 | 戰利品與勝利讓全隊看得到 |
 
-## 2. Four Lightweight Systems
+## 2. 第一版的邊界
 
-- Guild Research Codex / 公會研究圖鑑:
-  - 用 lightweight checklist-style 記錄 discoveries、materials、bosses、artifacts，或 routes。
-  - 設計意圖：讓 progress 感覺被公會記錄下來，但不建立 real research system。
-- Guild Logistics Facilities / 公會後勤設施:
-  - 以 lightweight quest 表現 guild kitchen、storage、workshop、armory，或 supply areas。
-  - 設計意圖：透過簡單 tasks，讓 base 感覺像正在運作的 guild facility。
-- Maid / Artifact / Class Support / 女僕・遺物夥伴・職業輔助:
-  - 為 Touhou Little Maid、artifacts、relics，或 class helper concepts 提供 lightweight support role framing。
-  - 設計意圖：保留 support/life flavor，但不做成 fourth class 或 pet system。
-- Guild Loot Hall / 公會戰利品殿堂:
-  - 用於 boss trophies、rare drops、artifacts 與 expedition memories 的 lightweight showcase/checklist。
-  - 設計意圖：讓 loot 與 victories 對團隊可見。
+- 接在 Ch1 公會本部附近，不新開獨立章節。
+- 只用 FTB Quests 的打勾、交物品與文字任務。
+- 每個系統都保持很小，不要讓玩家多學一套大型系統。
+- 它是公會據點的風味層，不是新的進度骨架。
 
-## 3. MVP（最小可行版本）Boundaries
+## 3. 分階段
 
-- 第一版 MVP（最小可行版本）應接在 Chapter 1 guild base / early progression 附近。
-- 不要為 MVP（最小可行版本）建立新的 independent chapter。
-- 只使用 FTB Quests checkmark tasks、item tasks，以及 text/lore tasks。
-- 每個 system 都保持小規模。
-- 避免讓玩家學習新的 major system。
-- 將 MVP（最小可行版本）保持為 lightweight guild-base flavor layer，而不是新的 progression backbone。
+| 階段 | 內容 |
+| --- | --- |
+| A | Ch1 新增四個打勾或文字的入口任務 |
+| B | 每個系統加 2–3 個低風險的交物品任務 |
+| C | 穩定測過之後，才考慮被動的 GameStages |
+| D | 適合的話，再接上暮色森林、Terramity、Touhou Little Maid、Artifacts 與 Simply Swords 的內容 |
 
-## 4. Deferred Implementation Phases
+這些階段不是已核准的工作，只是之後規劃時的停放架構。
 
-- Phase A:
-  - Chapter 1 新增四個 checkmark/text entry tasks。
-- Phase B:
-  - 每個 system 增加 2-3 個 low-risk item tasks。
-- Phase C:
-  - 穩定測試後，才考慮 passive GameStages。
-- Phase D:
-  - 如果仍然適合，再連接 v0.8 content，例如 Twilight Forest、Terramity、Touhou Little Maid、Artifacts 與 Simply Swords。
+## 4. 明確不做
 
-這些 phases 不是已核准的 implementation tasks。它們只是 future planning 的停放結構。
+- 真正的技能經驗、寵物系統、僕從系統、拍賣或經濟系統。
+- 第一版不碰 KubeJS、GameStages、配方、掉落表，不加新 mod，也不改 Ch3–5 與 Ch9–11。
 
-## 5. Explicit Non-goals
+## 5. 之後可以接的內容
 
-- 不要實作 real skill XP。
-- 不要實作 real pet system。
-- 不要實作 real minion system。
-- 不要實作 auction/economy systems。
-- MVP（最小可行版本）不要碰 KubeJS。
-- MVP（最小可行版本）不要碰 GameStages。
-- 不要修改 recipes。
-- 不要修改 loot。
-- MVP（最小可行版本）不要新增 new mods。
-- MVP（最小可行版本）不要修改 Chapter 3、4、5、9、10，或 11。
+- 暮色森林：支線遠征的發現紀錄。
+- Terramity：異常樣本、災厄風格的支線。
+- Touhou Little Maid：支援與生活內容。
+- Artifacts 與 Curios：遺物收藏與 Build 多樣性。現況：遺物鑑定所已經用 Boss 頭像與 Terramity 素材換飾品，戰利品殿堂可以從這裡延伸。
+- Simply Swords：武器展示或軍械庫進度。
+- Lootr 與地城內容：戰利品殿堂或遠征紀念。
 
-## 6. Future Integration Targets
-
-- Twilight Forest 作為 side expedition discoveries。
-- Terramity 作為 abnormal samples / calamity-like side content。
-- Touhou Little Maid 作為 support/life content。
-- Artifacts and Curios 作為 artifact collection 與 build variety。
-- Simply Swords 作為 weapon display 或 armory progression reference。
-- Lootr and dungeon content 作為 loot hall 或 expedition memory support。
-- 如果 implementation 日後明確獲准，guild base 與 Chapter 1 是最安全的 first attachment point。
-
-## 7. 未來用途
-
-- 使用此檔讓這些 systems 保持停放，直到它們被明確排程。
-- 用它防止 current implementation work 發生 scope creep。
-- 不要將它視為已核准的 immediate task list。
-- Implementation 前，重新掃描 current Chapter 1、current quests、current installed mods，以及 latest release notes。
-- 如果日後獲准，先從 minimal docs/quest design proposal 開始，再碰 FTB Quests data。
+動工前重新掃一次 Ch1、目前的任務、已安裝的 mod 與 CHANGELOG，先寫小的任務設計提案，再改 FTB Quests 檔。

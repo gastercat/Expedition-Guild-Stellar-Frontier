@@ -54,7 +54,7 @@
 
 ## 尚未實作
 
-2026-12-02 對照 `docs/design/02`–`04` 與目前的任務、KubeJS 重新盤點。
+2026-12-02 對照設計文件與目前的任務、KubeJS 盤點，2026-12-06 整理設計文件時再對一次（`docs/design/INDEX.md`）。
 
 ### v1.0.0 前建議補上（Ch0–5 範圍內）
 
@@ -64,6 +64,7 @@
 
 - **Guild Tier**（`03` §3、§11.3）：目前只有 Ch1「本部驗收：E 級」這個名字。可以先只在各章的驗收任務用階級名稱（E → D → C）當里程碑文案，不做系統。
 - **職業技能**（`03` §11.5）：只有 Vanguard 有主動技能（戰吼）。Gunner 的弱點標記、Arcanist 的元素標記可以照戰吼的做法（原版物品 + `ItemEvents.rightClicked` + stage）各做一個。
+- **稀有度外框與仇恨提示**（`04` §13.5、`05` §7.2–7.3）：Item Borders 讓背包格子依稀有度顯示外框，Aggro Indicator 讓前鋒看得到戰吼有沒有拉到怪。兩個都只裝在玩家端，照 `/add-mod` 評估。
 
 ### 依設計屬於 v1.0.0 之後
 
@@ -72,7 +73,9 @@
 - 公會核心等級與守城失敗後果、合約板與部門聲望、Guild Threat、Forbidden Debt（`04` §8、§13.6–13.7）。守城時玩家跑去別的維度、Nexus 被打爆要怎麼罰，也在這裡一起決定（draft PR #116 §5.3 C）。
 - 暮色森林其他 Boss（Minoshroom、九頭蛇、Knight Phantom、烏爾惡魂、雪怪首領、冰雪女王）：v1.0 只做到 Naga 主線、巫妖支線與遺物鑑定所的頭像，其他留給 Ch6 之後當中期 Boss Gate 與裝備來源（draft PR #116 §3）。
 - Apotheosis（Modern Ragnarok）：如果之後加入，只拿它的詞綴系統，難度仍由公會段數（`eg_difficulty_tiers.js`）決定；它的世界難度分級只有 1.21.1 版（draft PR #116 §1）。
-- 大數字顯示、背包格子的稀有度外框（Item Borders）（`04` §13.4–13.5）。
+- 大數字顯示（`04` §13.4）。
+- Ad Astra 行星分階段、前哨站評級、據點部署與交通分級（`04` §13.8–13.9），Ch7 之後。
+- 終局材料與神格化（Allthemodium、Avaritia，`04` §13.2），Ch10–11。
 - Ch6–11（目前是【預告】，v1.0.0 在任務書中隱藏）。延後到 Ch6 之後的 mod：Celestial Artifacts（Ch6）、Fallout Gunpack（Ch7–8）、Create Big Cannons（rc1 之後）。
 - 設計提案 `08`（Astral Infusion）與 `09`（Seven Curses Backlash）。
 - 輕量公會系統（原 v0.8.x，2026-11-29 延後）：公會研究圖鑑、後勤設施、女僕／遺物夥伴、戰利品大廳。第一版只用 FTB Quests 的文字、打勾與交物品任務，接在 Ch1 本部附近，不加 KubeJS、配方或新 mod。

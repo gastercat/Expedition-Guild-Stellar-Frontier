@@ -1,40 +1,36 @@
-# EG:SF docs/design 設計來源索引
+# docs/design 設計來源索引
 
-`docs/design/` 收錄 Expedition Guild: Stellar Frontier 的設計來源文件。這些文件可以包含設計意圖、未來計畫、已拒絕想法、backlog 項目、歷史脈絡與探索筆記。它們不是當前實作真相。
+`docs/design/` 放的是設計來源：設計意圖、未來計畫、拒絕過的想法與 backlog。這些文件**不代表已經實作**。
 
-若要確認當前實作與進度真相，請優先檢查以下來源：
+要確認目前做了什麼，看這些：
 
-- `docs/PROGRESSION_OVERVIEW.md`
-- `CHANGELOG.md`
-- `config/ftbquests/quests/` 底下的 active FTB Quests files
-- `kubejs/` 底下的 KubeJS files
-- packwiz metadata，例如 `pack.toml`、`index.toml`、`mods/*.pw.toml`
-- compatibility notes，例如 `docs/operations/COMPATIBILITY.md`
+- [`docs/PROGRESSION_OVERVIEW.md`](../PROGRESSION_OVERVIEW.md)、[`CHANGELOG.md`](../../CHANGELOG.md)
+- `config/ftbquests/quests/` 的任務檔、`kubejs/` 的 script
+- packwiz metadata（`pack.toml`、`index.toml`、`mods/*.pw.toml`）與 [`COMPATIBILITY.md`](../operations/COMPATIBILITY.md)
 
-設計文件應作為決策用的來源材料閱讀，而不是某個系統已安裝、已實作、已平衡，或已在遊戲內啟用的證據。它們不應覆蓋 release notes、packwiz metadata、active quest files、KubeJS files，或 compatibility documentation。
-
-## 設計來源文件庫
-
-- `01_EGSF_Genesis_Design.md` - 專案 identity、原始 loop、技術 baseline，以及 guild campaign 方向。
-- `02_EGSF_Direction_Reframe_Player_Feel.md` - requester 需求、玩家體感修正、Chapter 0 onboarding、reward pacing、Inventory-first（現況盤點優先）與 Experience-filter（體驗篩選）框架。
-- `03_EGSF_Class_Progression_Calamity_Layer.md` - Vanguard / 前鋒、Gunner / 銃士、Arcanist / 奧術師、公會階級、職業配置指引、Boss Gate（Boss 關卡門檻）、類 Calamity 進度設計，以及未來 v0.9.x 職業定位擴展參考。
-- `04_EGSF_System_Integration.md` - Create guild engineering、storage/logistics、公會兵裝進化、龍災、公會核心、rarity presentation、endgame/godforging，以及星界後勤。
-- `05_EGSF_Mod_Integration_Scope_Review.md` - mod 候選評估層、Inventory-first（現況盤點優先）、Experience-filter（體驗篩選），以及已接受方向 / 候選 / 延後 / 拒絕的 direction rules。
-- `BUILD_STYLE.md` - 公會建築設計語言：把建築社群的通用做法（調色盤、深度、骨架、屋頂、比例）整理成規則，供 `scripts/build_hq.py` 用程式產生 Create 藍圖。
-- `06_EGSF_RPG_Server_Archaeology.md` - 將 RPG server archaeology 轉譯成可重用的 EG:SF 設計原則，而不是複製舊系統。
-- `08_EGSF_Astral_Infusion_Design.md` - 星界灌注（Astral Infusion）機制提案，定義武器記憶系統「Astral-Witnessed」稱號的觸發方式。狀態為 proposed draft，第 9 節決策已拍板，技術可行性與材料尚待驗證。
-- `09_EGSF_Seven_Curses_Backlash_Design.md` - 以 Enigmatic Legacy 的 Ring of the Seven Curses 作為 Forbidden Debt「世界反噬」懲罰的提案。狀態為 proposed draft，開放決策尚待 Project Maintainer 決定，Enigmatic Legacy 尚未安裝，可行性只有 static evidence。
-- `backlog/EGSF_Hypixel_Style_Life_RPG_Backlog.md` - 僅列入 backlog / 尚未實作的 lightweight Hypixel-style life/RPG systems。
+設計文件和上面這些不一致時，以上面為準。
 
 ## 應該使用哪個檔案
 
-- 專案 identity、原始概念與技術 baseline：`01_EGSF_Genesis_Design.md`
-- 玩家體感、onboarding、rewards，以及安全實作框架：`02_EGSF_Direction_Reframe_Player_Feel.md`
-- 職業角色、公會階級、職業配置指引、Boss Gate（Boss 關卡門檻）、轉職 / 副職 / 融合職業方向：`03_EGSF_Class_Progression_Calamity_Layer.md`。Vanguard 四階武器路線在 Vanguard 段落；職業限制三層、轉職規則、兵裝庫、預留技能、融合職業與連攜技的具體細節在 §11
-- Create 後勤、龍災、公會核心、godforging、大型系統與星界後勤：`04_EGSF_System_Integration.md`。兵裝進化鏈、龍鋼、大數字、稀有度外框、公會核心等級、合約板、部門聲望、行星分階段與前哨站評級的具體細節在 §13
-- mod add/remove decisions、候選分類與 scope review：`05_EGSF_Mod_Integration_Scope_Review.md`。Project Maintainer 提出的候選 mod、已拒絕與延後的 mod 記在 §12，提案新 mod 前先查這一節
-- 舊 RPG server inspiration，以及可重用的 progression / loot / armory 原則：`06_EGSF_RPG_Server_Archaeology.md`
-- 星界灌注、Astral-Witnessed 稱號，以及 Ad Astra 進度線上的武器紀念機制：`08_EGSF_Astral_Infusion_Design.md`。這份提案依賴的武器記憶系統、`#egsf:trackable_weapons` tag 與 Bossbane 稱號目前都尚未實作，材料來源 Celestisynth 也還沒加入模組包，安裝狀態以 `docs/operations/COMPATIBILITY.md` 與 packwiz metadata 為準。
-- Forbidden Debt 的世界反噬、七詛咒之戒的強制配戴與淨化任務線：`09_EGSF_Seven_Curses_Backlash_Design.md`。這份提案與星界灌注無關，Enigmatic Legacy 目前沒有加入模組包，安裝狀態以 `docs/operations/COMPATIBILITY.md` 與 packwiz metadata 為準。
-- 必須暫時停放的 lightweight life/RPG side-system ideas：`backlog/EGSF_Hypixel_Style_Life_RPG_Backlog.md`
-- 當前實作真相：使用 `docs/PROGRESSION_OVERVIEW.md`、`CHANGELOG.md`、active FTB Quests files、KubeJS files、packwiz metadata，以及 `docs/design/` 以外的 compatibility docs。
+| 要做的事 | 讀這份 |
+| --- | --- |
+| 職業定位、Guild Tier、Class Setup 簡報、Boss Gate、轉職、副職、融合職業 | [`03`](03_EGSF_Class_Progression_Calamity_Layer.md)。前鋒四階武器路線在 §2；職業限制、轉職、兵裝庫、預留技能、融合職業與連攜技的細節在 §11 |
+| Create 後勤、兵裝進化、龍災、公會核心、威脅與聲望、終局材料、星界後勤 | [`04`](04_EGSF_System_Integration.md)。進化鏈、龍鋼、大數字、稀有度外框、公會核心等級、合約板、行星分階段與前哨站評級的細節在 §13 |
+| 加、移除或升級 mod；任務獎勵會不會跳關 | [`05`](05_EGSF_Mod_Integration_Scope_Review.md)。審核問題 §2、體驗篩選 §4、獎勵節奏 §5；已拒絕、延後與候選的 mod 記在 §7，提案新 mod 前先查 |
+| 星界灌注、Astral-Witnessed 稱號（Ad Astra 進度上的武器紀念） | [`08`](08_EGSF_Astral_Infusion_Design.md)。提案；依賴的武器記憶系統與 Celestisynth 都還沒有 |
+| Forbidden Debt 的世界反噬、七詛咒之戒 | [`09`](09_EGSF_Seven_Curses_Backlash_Design.md)。提案；Enigmatic Legacy 已安裝，但只當秘藏池獎勵 |
+| 公會研究圖鑑、後勤設施、戰利品殿堂這類輕量生活系統 | [`backlog/EGSF_Hypixel_Style_Life_RPG_Backlog.md`](backlog/EGSF_Hypixel_Style_Life_RPG_Backlog.md) |
+| 公會建築的設計語言（`scripts/build_hq.py` 用） | [`BUILD_STYLE.md`](BUILD_STYLE.md) |
+| 任務文案與 mod 物品的中文用語 | [`TRANSLATION_GLOSSARY.zh-TW.md`](TRANSLATION_GLOSSARY.zh-TW.md) |
+
+## 已移除的設計文件
+
+2026-12-06 移除，內容在 git 歷史裡還找得到（`git log --diff-filter=D -- docs/design/`）。
+
+| 文件 | 移除原因 |
+| --- | --- |
+| `01` Genesis Design | 專案身分已經寫進 `AGENTS.md`；技術基線還寫 Create `0.5.1.j`，已過時 |
+| `02` Direction Reframe | Ch0 公會入職已完成；獎勵節奏併進 `05` §5，現況盤點與體驗篩選本來就在 `05` §3–4 |
+| `06` RPG Server Archaeology | 原則已經併入 `03`、`04` 的設計，內容重疊；也還寫著 Create `0.5.1j` |
+| `07` | 2026-12-04 精簡文件時移除（#101） |
+| `10` | 沒有進過 repo：守城、難度分級與 Ch4 巫妖的設計只在已關閉的 draft PR #116 裡，大多已實作 |
