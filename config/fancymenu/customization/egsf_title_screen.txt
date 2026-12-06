@@ -1,0 +1,191 @@
+type = fancymenu_layout
+
+layout-meta {
+  identifier = title_screen
+  render_custom_elements_behind_vanilla = false
+  is_enabled = true
+  randommode = false
+  randomgroup = 1
+  randomonlyfirsttime = false
+  layout_index = 0
+}
+
+menu_background {
+  instance_identifier = egsf-background
+  background_type = image
+  show_background = true
+  image_path = [source:local]/config/fancymenu/assets/egsf_background.png
+  slide = false
+  repeat_texture = false
+  parallax = false
+}
+
+customization {
+  action = backgroundoptions
+  keepaspectratio = true
+}
+
+element {
+  element_type = image
+  instance_identifier = egsf-logo
+  anchor_point = top-left
+  x = 12
+  y = 10
+  width = 200
+  height = 81
+  stay_on_screen = true
+  source = [source:local]/config/fancymenu/assets/egsf_logo.png
+  repeat_texture = false
+  nine_slice_texture = false
+}
+
+element {
+  element_type = text_v2
+  instance_identifier = egsf-subtitle
+  anchor_point = top-left
+  x = 14
+  y = 94
+  width = 200
+  height = 12
+  stay_on_screen = true
+  source_mode = direct
+  source = 遠征公會：星界邊境
+  interactable = false
+}
+
+vanilla_button {
+  backgroundnormal = [source:local]/config/fancymenu/assets/egsf_button.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/egsf_button_hover.png
+  nine_slice_custom_background = true
+  nine_slice_border_x = 3
+  nine_slice_border_y = 3
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_singleplayer_button
+  anchor_point = top-left
+  x = 14
+  y = 114
+  width = 150
+  height = 20
+  stay_on_screen = true
+  is_hidden = false
+}
+
+vanilla_button {
+  backgroundnormal = [source:local]/config/fancymenu/assets/egsf_button.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/egsf_button_hover.png
+  nine_slice_custom_background = true
+  nine_slice_border_x = 3
+  nine_slice_border_y = 3
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_multiplayer_button
+  anchor_point = top-left
+  x = 14
+  y = 138
+  width = 150
+  height = 20
+  stay_on_screen = true
+  is_hidden = false
+}
+
+vanilla_button {
+  backgroundnormal = [source:local]/config/fancymenu/assets/egsf_button.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/egsf_button_hover.png
+  nine_slice_custom_background = true
+  nine_slice_border_x = 3
+  nine_slice_border_y = 3
+  element_type = vanilla_button
+  instance_identifier = forge_titlescreen_mods_button
+  anchor_point = top-left
+  x = 14
+  y = 162
+  width = 150
+  height = 20
+  stay_on_screen = true
+  is_hidden = false
+}
+
+vanilla_button {
+  backgroundnormal = [source:local]/config/fancymenu/assets/egsf_button.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/egsf_button_hover.png
+  nine_slice_custom_background = true
+  nine_slice_border_x = 3
+  nine_slice_border_y = 3
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_options_button
+  anchor_point = top-left
+  x = 14
+  y = 186
+  width = 150
+  height = 20
+  stay_on_screen = true
+  is_hidden = false
+}
+
+vanilla_button {
+  backgroundnormal = [source:local]/config/fancymenu/assets/egsf_button.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/egsf_button_hover.png
+  nine_slice_custom_background = true
+  nine_slice_border_x = 3
+  nine_slice_border_y = 3
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_quit_button
+  anchor_point = top-left
+  x = 14
+  y = 210
+  width = 150
+  height = 20
+  stay_on_screen = true
+  is_hidden = false
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_language_button
+  anchor_point = top-left
+  x = 168
+  y = 186
+  width = 20
+  height = 20
+  stay_on_screen = true
+  is_hidden = false
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_accessibility_button
+  anchor_point = top-left
+  x = 192
+  y = 186
+  width = 20
+  height = 20
+  stay_on_screen = true
+  is_hidden = false
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = mc_titlescreen_realms_button
+  anchor_point = vanilla
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_logo_widget
+  anchor_point = vanilla
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_splash_widget
+  anchor_point = vanilla
+  is_hidden = true
+}
+
+vanilla_button {
+  element_type = vanilla_button
+  instance_identifier = minecraft_realms_notification_icons_widget
+  anchor_point = vanilla
+  is_hidden = true
+}

@@ -13,6 +13,30 @@ file = "config/enigmaticlegacy-common.omniconf"
 hash = "67efa242ff4abe76fccb57d09c301dc4db0adc7171486571acbb30965ef5456c"
 
 [[files]]
+file = "config/fancymenu/assets/egsf_background.png"
+hash = "b3a9cba08c4882f12788e3931e264b11e0cc7eb8535d9a4b3331c6f0d97136f2"
+
+[[files]]
+file = "config/fancymenu/assets/egsf_button.png"
+hash = "334d132f41236014ca9981bf28f2dba7e920c8e3c68d5b0212ef4754d22b0f57"
+
+[[files]]
+file = "config/fancymenu/assets/egsf_button_hover.png"
+hash = "65d28a213a27c51c1643f6af860f6f28818784bb28903a41d41454adf00fef2e"
+
+[[files]]
+file = "config/fancymenu/assets/egsf_logo.png"
+hash = "75bc6f3d97e70b088a41fcb61bcdac781e27a36dfb49daf4052ed92ccf0c8199"
+
+[[files]]
+file = "config/fancymenu/customizablemenus.txt"
+hash = "4c68ab99c906dd487952f61bf33c0635039a8bbff3f02099e3cd8272fe51b4aa"
+
+[[files]]
+file = "config/fancymenu/customization/egsf_title_screen.txt"
+hash = "8180677dfe2648d62685639260f5cf86e2c2ac988f73e96aee47d6a46b4e8664"
+
+[[files]]
 file = "config/fancymenu/options.txt"
 hash = "40ac0abcf03074d432f050426d76ead31873b69dcc8405296773ad641134aeb4"
 
