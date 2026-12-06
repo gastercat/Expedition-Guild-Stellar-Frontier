@@ -49,7 +49,7 @@
 	}, {
 		dependencies: ["5323818AFD57B584"]
 		description: ["把準心對準任何方塊或生物，Jade 會告訴你它叫什麼、來自哪個模組。拆東西之前先看一眼，可以少挨很多罵。"]
-		icon: "minecraft:spyglass"
+		icon: "minecraft:ender_eye"
 		id: "2F9C47CC7893F1E8"
 		rewards: [{
 			id: "0F00000000000004"
@@ -75,7 +75,7 @@
 		id: "7D17E7834C36E91D"
 		rewards: [{
 			id: "0F00000000000006"
-			item: "minecraft:spyglass"
+			item: "minecraft:compass"
 			type: "item"
 		}, {
 			count: 8

@@ -7,7 +7,7 @@
 // RALLY_SECONDS (decided 2026-12-05 with the 12-block taunt and 12 s cooldown).
 // The goat horn is the Vanguard's war horn from the Ch1 registration quest; any
 // goat horn works, but only a Vanguard taunts with it. Its name, rarity and
-// tooltip come from kubejs/startup_scripts/eg_war_horn.js,
+// tooltip come from kubejs/startup_scripts/eg_class_item_rarity.js,
 // kubejs/client_scripts/eg_war_horn_tooltip.js and kubejs/assets/minecraft/lang;
 // keep the tooltip numbers in step with the constants below.
 //

@@ -50,11 +50,11 @@ hash = "ac1a59b0e5a659aa8eb531834e2f6a813e87b86eb511f6d148df6c3c8d3a23d7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/0.snbt"
-hash = "66a243d3abb2401ba532c5307e58cfc3e2a410fce3c282561223f7e67b5b7b27"
+hash = "2bb54853d506a685f7e4b2c7f6b7fc0276ecaac18afe9b4408ccad12f772603b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "80c1b28877396f6ff3291ba4cb97cd800beb56328ce9a8f5cc5ea944b93dcffd"
+hash = "b110fe435b35d315841a97334f14d633c82844150a716b427cd5ab1614391e27"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -158,11 +158,11 @@ hash = "dee4ca77a0c365f23f34cdd9865119de6a354cddc9fa0c514d23c4d044f04157"
 
 [[files]]
 file = "kubejs/assets/minecraft/lang/en_us.json"
-hash = "2cc6d7fdd134cc9b1813ce376327fc9f8b039051ad556adb3da315628980a798"
+hash = "cca39e554c47669a3911d1d92a9f8a5456fadd035ba3f2cdde1a780179658c94"
 
 [[files]]
 file = "kubejs/assets/minecraft/lang/zh_tw.json"
-hash = "40a6375c7ececafd6ffcb64de6907887177ca008c51b574ce60147fd7de5f92d"
+hash = "ecb68c709196fc808a6a6fc223f4c147fb46dd1b9c8e9ae9d7e049ec5b2b7a38"
 
 [[files]]
 file = "kubejs/assets/twilightforest/shaders/core/aurora/aurora.fsh"
@@ -306,7 +306,7 @@ hash = "376d65eddf7fe908e964a79fad10651eeec35a0ed2c5581e2e3e048f24ac7616"
 
 [[files]]
 file = "kubejs/server_scripts/eg_elemental_surge.js"
-hash = "49e9bdc1e38a869db9a4dec4002323f6c3a3a7941964b7f2f52f7ed0674883d2"
+hash = "a4b81a287bdbec75191537805e8fa1f2525a762c3b4ae82095d20c145454cd61"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_tier.js"
@@ -358,7 +358,11 @@ hash = "9b7554c87ee214235660460026797a2b4e024ecb25b11d9c7b3e34b9f2ee38af"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
-hash = "a26c5d847f1bfbde0b79f835a262dc83c5228eb78d42d05439e5d5e9b065eb11"
+hash = "619f0d25c928e1a4b806727985cb2348282d1eb1d708311aea3cc09d098e2f01"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_class_item_rarity.js"
+hash = "332a520a25f0df191993169c1cc67b9bc30ad22e6a39f2f17adec0313299dd0b"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dimension_gates.js"
@@ -366,15 +370,11 @@ hash = "ff61f7148c27c11e523dc60edece7c6de3a9ba45f2286757845b5b20f73bda96"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_elemental_surge.js"
-hash = "2b1b050332b0b2485581c9796bce9bbb1f1a904b935186e708c50665479cf541"
+hash = "9806f893246d5e8967fdcff80c0166f7a3ed4f1acb273557c67e676e6d7c8369"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_gunner_stealth.js"
 hash = "7841aeca929ee1adc473f5c04c5f509bade039f0eac2a21083ab6814b4e46bf7"
-
-[[files]]
-file = "kubejs/startup_scripts/eg_war_horn.js"
-hash = "e59fa68125890b0e202d63d234fda0fc38e52286960715fbd878052d3c60740a"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
