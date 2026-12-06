@@ -93,6 +93,10 @@ file = "config/immersive_armors.json"
 hash = "ea926568a30cc4c97dd9d88861997d6cc7fe7d52bae9488024b54c21c8242157"
 
 [[files]]
+file = "config/itemborders-common.toml"
+hash = "86ec2f308fd352ed5da6ea596417f4f8d1f1242bc0f8bd5dacbf329d3cb89c0a"
+
+[[files]]
 file = "config/simplyswords_main/loot.json5"
 hash = "6f17d47f31dd2aa872096f296d1d4086fdce2a04981349d94c7e8f743d2b7209"
 
@@ -545,6 +549,11 @@ metafile = true
 [[files]]
 file = "mods/irons-spells-n-spellbooks.pw.toml"
 hash = "6fc7f6ca09b034c81402321a7d8439e4233741d3d04673060e9ab15ca715f668"
+metafile = true
+
+[[files]]
+file = "mods/item-borders.pw.toml"
+hash = "5a10f11c440c870239753bae8f488ca6c251bfaf6967b55cf8666c778c333da4"
 metafile = true
 
 [[files]]

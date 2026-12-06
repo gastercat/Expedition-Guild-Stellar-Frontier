@@ -73,6 +73,7 @@
 - FTB Chunks
 - FTB Library
 - Architectury API
+- Item Borders（`ItemBorders-1.20.1-forge-1.2.2.jar`，CC BY-NC-ND 4.0，經 Modrinth 下載，project／version `item-borders`／`JUW31p4D`，2024-11）為 `CURRENTLY_INSTALLED`，`side = "client"`。前置 Iceberg `>=1.1.16`、Prism `>=1.0.5` 已在 pack 裡，Legendary Tooltips 為選用相依。背包格子外框，改動物品欄渲染，屬於 client 端高風險，需要在 Windows 內顯確認。覆寫 `config/itemborders-common.toml`（Iceberg 註冊為 `COMMON` 類型）：`auto_borders` 由 `true` 改 `false`、`legendary_tooltips_sync` 由 `true` 改 `false`，只讓 `manual_borders` 列出的公會裝備有外框，顏色照第一次發放那一章的公會階級（`04` §13.5，Project Maintainer 2026-12-06 決定）。槍都是 `tacz:modern_kinetic_gun`，用 Iceberg 的 NBT selector `&GunId=<槍>` 區分；公會附魔書用 `&egsf_guild_issued`。
 - Legendary Tooltips（`LegendaryTooltips-1.20.1-forge-1.4.5.jar`，CC BY-NC-ND 4.0）與前置 Iceberg（`Iceberg-1.20.1-forge-1.1.25.jar`，需求 `>=1.1.13`）、Prism（`Prism-1.20.1-forge-1.0.5.jar`，需求 `>=1.0.3`）為 `CURRENTLY_INSTALLED`。依物品稀有度幫 tooltip 加上邊框，讓 Boss 掉落與進化武器看起來更特別。三個都設 `side = "client"`，dedicated server 不會載入，所以 CI 的 server smoke test 看不到它們的問題。改動 tooltip 渲染，屬於 client 端高風險，需要在 Windows 內顯確認。沒有覆寫設定。
 
 ### Create 後勤

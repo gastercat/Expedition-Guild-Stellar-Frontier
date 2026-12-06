@@ -196,7 +196,7 @@ Boss 不只有大血量，而是多層防禦：物理裝甲（前鋒破）、飛
 | 紅框 | 終局災厄武器 |
 | 宇宙框 | Avaritia、三線融合兵裝 |
 
-只給主武器、Boss 掉落、進化武器、神器、終局材料、特殊遺物。現況：已安裝 Legendary Tooltips（滑鼠移上去的 tooltip 邊框）；背包格子外框的 Item Borders 還沒加（`05` §7.3）。
+只給主武器、Boss 掉落、進化武器、神器、終局材料、特殊遺物。現況：已安裝 Legendary Tooltips（滑鼠移上去的 tooltip 邊框）；2026-12-06 加入 Item Borders，背包格子外框只給公會發的裝備、Boss 戰利品與遺物，顏色照第一次發放那一章的公會階級（`config/itemborders-common.toml`）。
 
 ### 13.6 公會核心
 

@@ -1,0 +1,63 @@
+#Expedition Guild: borders only on guild-issued gear (04 §13.5), coloured by
+#the guild tier of the chapter that first hands the item out (Project
+#Maintainer, 2026-12-06): Ch1-2 E 餘燼 #E06D3B, Ch3-4 D 弦月 #5CE1E6, Ch5 C 曜星
+##FFD166. Relics have no chapter: basic pool D, advanced pool C, secret pool and
+#the Twilight Forest trophies outside the 1.0 main line use A 超新星 #C77DFF.
+#Selectors (Iceberg 1.1.25 Selectors): item id, @mod, &NBT tag[=value].
+#All guns are tacz:modern_kinetic_gun, so they are told apart by &GunId.
+#Only the keys below are set; Forge fills in the rest with their defaults.
+
+[client]
+
+	[client.options]
+		#Rarity-based borders off: only the manual list below gets a border.
+		auto_borders = false
+		#Keep our colours instead of Legendary Tooltips' rarity colours.
+		legendary_tooltips_sync = false
+
+		[client.options.manual_borders]
+			"#E06D3B" = [
+				"&GunId=tacz:glock_17", "&GunId=tacz:hk_mp5a5",
+				"irons_spellbooks:copper_spell_book",
+				"immersive_armors:warrior_helmet", "immersive_armors:warrior_chestplate", "immersive_armors:warrior_leggings", "immersive_armors:warrior_boots",
+				"irons_spellbooks:wandering_magician_helmet", "irons_spellbooks:wandering_magician_chestplate", "irons_spellbooks:wandering_magician_leggings", "irons_spellbooks:wandering_magician_boots",
+				"lrarmor:scout_helmet", "lrarmor:scout_chestplate", "lrarmor:scout_leggings", "lrarmor:scout_boots"
+			]
+			"#5CE1E6" = [
+				"&GunId=tacz:m870", "&GunId=tacz:m1911", "&GunId=tacz:m16a4",
+				"&egsf_guild_issued",
+				"simplyswords:righteous_relic", "simplyswords:soulkeeper", "simplyswords:soulpyre",
+				"simplyswords:sunfire", "simplyswords:hiveheart", "simplyswords:icewhisper",
+				"irons_spellbooks:iron_spell_book",
+				"immersive_armors:heavy_helmet", "immersive_armors:heavy_chestplate", "immersive_armors:heavy_leggings", "immersive_armors:heavy_boots",
+				"irons_spellbooks:priest_helmet", "irons_spellbooks:priest_chestplate", "irons_spellbooks:priest_leggings", "irons_spellbooks:priest_boots",
+				"lrarmor:attacker_helmet", "lrarmor:attacker_chestplate", "lrarmor:attacker_leggings", "lrarmor:attacker_boots",
+				"immersive_armors:prismarine_helmet", "immersive_armors:prismarine_chestplate", "immersive_armors:prismarine_leggings", "immersive_armors:prismarine_boots",
+				"lrarmor:medical_helmet", "lrarmor:medical_chestplate", "lrarmor:medical_leggings", "lrarmor:medical_boots",
+				"irons_spellbooks:pyromancer_helmet", "irons_spellbooks:pyromancer_chestplate", "irons_spellbooks:pyromancer_leggings", "irons_spellbooks:pyromancer_boots",
+				"irons_spellbooks:cryomancer_helmet", "irons_spellbooks:cryomancer_chestplate", "irons_spellbooks:cryomancer_leggings", "irons_spellbooks:cryomancer_boots",
+				"irons_spellbooks:electromancer_helmet", "irons_spellbooks:electromancer_chestplate", "irons_spellbooks:electromancer_leggings", "irons_spellbooks:electromancer_boots",
+				"twilightforest:naga_trophy",
+				"artifacts:anglers_hat", "artifacts:antidote_vessel", "artifacts:aqua_dashers", "artifacts:bunny_hoppers", "artifacts:cowboy_hat",
+				"artifacts:digging_claws", "artifacts:flippers", "artifacts:golden_hook", "artifacts:kitty_slippers", "artifacts:lucky_scarf",
+				"artifacts:night_vision_goggles", "artifacts:novelty_drinking_hat", "artifacts:obsidian_skull", "artifacts:onion_ring",
+				"artifacts:panic_necklace", "artifacts:pickaxe_heater", "artifacts:plastic_drinking_hat", "artifacts:pocket_piston",
+				"artifacts:rooted_boots", "artifacts:snorkel", "artifacts:snowshoes", "artifacts:steadfast_spikes", "artifacts:superstitious_hat",
+				"artifacts:thorn_pendant", "artifacts:umbrella", "artifacts:universal_attractor", "artifacts:villager_hat", "artifacts:whoopee_cushion"
+			]
+			"#FFD166" = [
+				"&GunId=tacz:svd", "&GunId=tacz:sks_tactical", "&GunId=tacz:scar_mk20",
+				"simplyswords:awakened_lichblade", "simplyswords:hearthflame", "simplyswords:thunderbrand",
+				"immersive_armors:divine_helmet", "immersive_armors:divine_chestplate", "immersive_armors:divine_leggings", "immersive_armors:divine_boots",
+				"lrarmor:defender_helmet", "lrarmor:defender_chestplate", "lrarmor:defender_leggings", "lrarmor:defender_boots",
+				"iceandfire:fire_dragon_heart",
+				"artifacts:chorus_totem", "artifacts:cloud_in_a_bottle", "artifacts:cross_necklace", "artifacts:crystal_heart",
+				"artifacts:feral_claws", "artifacts:fire_gauntlet", "artifacts:helium_flamingo", "artifacts:power_glove",
+				"artifacts:running_shoes", "artifacts:scarf_of_invisibility", "artifacts:shock_pendant", "artifacts:vampiric_glove"
+			]
+			"#C77DFF" = [
+				"@enigmaticlegacy",
+				"twilightforest:lich_trophy", "twilightforest:minoshroom_trophy", "twilightforest:hydra_trophy",
+				"twilightforest:knight_phantom_trophy", "twilightforest:ur_ghast_trophy", "twilightforest:alpha_yeti_trophy",
+				"twilightforest:snow_queen_trophy"
+			]
