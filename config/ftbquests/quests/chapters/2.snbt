@@ -7,6 +7,7 @@
 	order_index: 2
 	quest_links: [ ]
 	quests: [{
+		dependencies: ["1A0000000000001B"]
 		description: ["討伐部說這次的目標在暮色森林。出發之前，工程、鍛造、炊事與探險四個部門都要點頭才行。"]
 		icon: "minecraft:white_banner"
 		id: "2A00000000000001"

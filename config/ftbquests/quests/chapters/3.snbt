@@ -7,6 +7,7 @@
 	order_index: 3
 	quest_links: [ ]
 	quests: [{
+		dependencies: ["2A0000000000001D"]
 		description: ["目標：Naga，一條守在暮色森林樹籬庭院裡的巨蛇。演習與補給都確認後，公會會發給你們開門的鑽石。別一個人去。"]
 		icon: "minecraft:paper"
 		id: "3A00000000000001"
