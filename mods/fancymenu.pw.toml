@@ -1,0 +1,13 @@
+name = "FancyMenu"
+filename = "fancymenu_forge_3.11.0_MC_1.20.1.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/Wq5SjeWM/versions/4VcHUFQp/fancymenu_forge_3.11.0_MC_1.20.1.jar"
+hash-format = "sha512"
+hash = "6e05b304858cdf80e2eee2b5f27c88d50f1f77c4b075191f388dc80355607da1ad272974f5b1a334b80559bbd6d63d4926ebc4c3b6f7ebbcb3fb0a1b3fbc333b"
+
+[update]
+[update.modrinth]
+mod-id = "Wq5SjeWM"
+version = "4VcHUFQp"
