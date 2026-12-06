@@ -309,6 +309,10 @@ file = "kubejs/startup_scripts/eg_war_horn.js"
 hash = "e59fa68125890b0e202d63d234fda0fc38e52286960715fbd878052d3c60740a"
 
 [[files]]
+file = "kubejs/startup_scripts/eg_weapon_penalty.js"
+hash = "77b22eb810200ed4c0989082832ecaf876137eee7edb45acb131fff127382883"
+
+[[files]]
 file = "mods/ad-astra.pw.toml"
 hash = "d7a30358cb8314c296fec14e4ea74b8301edf093d6054dafac121e8fe9ac434f"
 metafile = true
