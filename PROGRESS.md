@@ -68,7 +68,7 @@
 ### 可以先做輕量版
 
 - **Guild Tier**（`03` §3、§11.3）：2026-12-06 起名字前面顯示階級（`eg_guild_tier.js`，F 微塵 → S 奇點，大 Boss 升字母、中間章節加星）。各章驗收任務的文案已寫出升到哪一級。還沒做：組隊後改讀隊伍進度。
-- **職業技能**（`03` §11.5）：Vanguard 有戰吼；Gunner 有弱點標記（2026-12-06，望遠鏡右鍵，護甲 -50% 10 秒，`eg_gunner_weak_point.js`）。Arcanist 的四屬性隨機法術（火冰雷聖、預告下一個，用 KubeJS Iron's Spells 做成真正的 Iron's 法術）設計已定，還沒做。
+- **職業技能**（`03` §11.5）：Vanguard 有戰吼；Gunner 有弱點標記（2026-12-06，望遠鏡右鍵，護甲 -50% 10 秒，`eg_gunner_weak_point.js`）。Arcanist 有元素湧現（2026-12-06，KubeJS Iron's Spells 做的 Iron's 法術，隨機火冰雷聖並預告下一個，`eg_elemental_surge.js`，捲軸在 Ch1「奧術院：元素湧現」）。
 - **稀有度外框與仇恨提示**（`04` §13.5、`05` §7.2–7.3）：2026-12-06 都已加入。Aggro Indicator 讓前鋒看得到戰吼有沒有拉到怪（server 和玩家端都要裝）；Item Borders 只幫公會發的裝備加框，顏色照章節的公會階級（只裝在玩家端）。
 
 ### 依設計屬於 v1.0.0 之後
