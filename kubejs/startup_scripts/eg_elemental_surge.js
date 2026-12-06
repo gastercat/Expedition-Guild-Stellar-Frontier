@@ -45,10 +45,10 @@ function surgeOnCast(ctx) {
 StartupEvents.registry('irons_spellbooks:spells', event => {
   event.create('egsf:elemental_surge')
     .setCastType('instant')
-    .setSchool('irons_spellbooks:evocation')
+    .setSchool('irons_spellbooks:holy')
     .setMinRarity('common')
     .setMaxLevel(5)
-    .setCooldownSeconds(20)
+    .setCooldownSeconds(12)
     .setBaseManaCost(30)
     .setManaCostPerLevel(5)
     .checkPreCastConditions(ctx => {
