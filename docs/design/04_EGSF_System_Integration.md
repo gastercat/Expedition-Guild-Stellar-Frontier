@@ -1,186 +1,117 @@
-# EG:SF System Integration｜大型系統整合設計
+# EG:SF 大型系統整合｜公會工程、兵裝進化、龍災與終局
 
-Status: design source / expanded
-Project: Expedition Guild: Stellar Frontier / 遠征公會：星界邊境
-Last Updated: 2026-12-02
-Use: Guide future integration of guild engineering, weapon evolution, dragon disaster, guild core, threat systems, storage, endgame materials, and post-endgame systems.
-Do Not Use For: Immediate mod installation, current implementation truth, or one-step full-system execution.
+最後更新：2026-12-06
+用途：規劃 Create 後勤、兵裝進化、龍災、公會核心、威脅與聲望、倉儲、終局材料與星界後勤這些大型系統。
+不能用來確認：目前實作了什麼。這些以 [`PROGRESSION_OVERVIEW.md`](../PROGRESSION_OVERVIEW.md)、`CHANGELOG.md`、任務檔與 KubeJS 為準。
 
-> Note:
-> This is a design source document. It may describe intent, future plans, backlog ideas, or historical context.
-> For current implementation state, check docs/PROGRESSION_OVERVIEW.md, CHANGELOG.md, active FTB Quests files, KubeJS, and packwiz metadata.
+## 0. 摘要
 
-## 0. Summary
+- 每個大型系統都要服務公會戰役，不能變成互相搶主角的獨立玩法。
+- Create 是公會的工程基礎建設，不是第四個職業。
+- 兵裝進化要串起 Boss、職業定位、材料、任務、劇情與稀有度呈現。
+- 龍災是事件，以公會核心為防守目標，不是隨機拆玩家家的龍。
+- 終局材料與神格化只放在終局或後終局。
+- 已實作的部分：Create 子彈線（Ch4–5）與火藥量產、前鋒三條進化線（Ch3–5）、Ch4 死者之王與 Ch5 火龍的守城、守城控制。其他都還是分階段的設計方向。
 
-- EG:SF includes several large system ideas, but they must serve the guild campaign rather than become separate competing main systems.
-- Create should act as guild engineering infrastructure, not a fourth class.
-- Guild armament evolution should connect bosses, class identity, materials, quests, lore, and rarity presentation.
-- Dragon Disaster should be an event/guild-core defense concept, not random base-destroying dragons.
-- Endgame materials and godforging-style systems must be late or post-endgame only.
-- These systems are future staged design directions, not immediate v0.8.x implementation.
+## 1. 範圍
 
-## 1. Design Scope
+- 給 1.0 之後、終局與後終局的規劃用。
+- 不能當作馬上要裝的 mod 清單。
+- 每個大型系統動工前，都要先對應到章節、Guild Tier、職業角色、玩家體驗與測試範圍。
 
-- This file organizes future large-system integration concepts.
-- It should guide later planning for v0.9.x, v1.0+, endgame, and postgame.
-- It should not be used as an immediate mod installation list.
-- It should not override compatibility notes, release notes, active quests, KubeJS, or packwiz metadata.
-- Every large system must map to Chapter, Guild Tier, class role, player experience, and test scope before implementation.
+## 2. 公會工程部（Create 後勤）
 
-## 2. Guild Engineering / Create Logistics
+- Create 定位成公會工程部，是戰役的基礎建設，不是第四個戰鬥職業。
+- 可能負責：彈藥生產、食物與補給加工、守城陷阱與城門、據點部署、火箭與 Ad Astra 材料加工、龍鋼或終局材料的前處理、星界前哨的後勤。
+- 主線任務只要求「會蓋、會用」；自動化與產量放在支線挑戰。
+- 不要把整包變成硬派工業包。優先順序與工作量見 §13.10。
 
-- Create should be treated as Guild Engineering Division / 公會工程部.
-- Create is infrastructure for the guild campaign, not a fourth combat class.
-- Possible responsibilities:
-  - Ammo production.
-  - Food and supply processing.
-  - Defense traps and gates.
-  - Outpost deployment support.
-  - Rocket and Ad Astra material processing.
-  - Dragonsteel or endgame material preprocessing.
-  - Logistics for space outposts.
-- Mainline quests should require "can build and use", while deep side challenges can ask for automation and throughput.
-- Avoid turning the pack into a hardcore industrial pack.
+## 3. 倉儲與物流進度
 
-## 3. Storage and Logistics Progression
+- 倉儲要讓朋友看得懂。
+- 前中期靠實體倉儲與簡單的終端；Create 負責生產與物流，不一定要負責大量倉儲。
+- 後期的倉儲系統只在星界後勤或公會規模的倉儲需要時才加。
+- 沒有明確理由，不要加兩套以上重疊的數位倉儲（見 `05` §6）。
+- 倉儲進度不能讓玩家跳過探索、Boss Gate 或 Ad Astra 進度。
 
-- Storage should remain understandable for friends.
-- Early / mid progression can rely on physical storage and simple terminal-like systems.
-- Create should handle production and logistics, not necessarily user-friendly mass storage alone.
-- Late storage systems, if used, should serve astral logistics or guild-scale storage.
-- Avoid adding multiple overlapping digital storage systems unless there is a clear reason.
-- Storage progression should not skip exploration, Boss Gates, or Ad Astra progression.
+## 4. 公會兵裝進化
 
-## 4. Guild Armament Evolution
+標準流程：
 
-- Guild Armament Evolution / 公會兵裝進化 is a future core identity system.
-- Standard design loop:
-  1. Defeat boss, defense event, or expedition target.
-  2. Unlock evolution task.
-  3. Submit old weapon and materials.
-  4. Submit class certification or guild approval material.
-  5. Receive evolved weapon through quests or controlled reward logic.
-  6. Attach lore, rarity, affixes, sockets, or special effects where appropriate.
-- It should support weapon-line identity, not force every player into one single weapon forever.
-- It can later extend to Vanguard weapons, Gunner weapons, Arcanist foci/books, and fusion armaments.
-- First versions should be small and quest-oriented before deep NBT/KubeJS systems.
+1. 擊敗 Boss、守城事件或遠征目標。
+2. 解鎖進化任務。
+3. 交出舊武器與材料。
+4. 交出職業認證或公會核准的材料。
+5. 透過任務或受控的獎勵邏輯拿到進化後的武器。
+6. 視情況加上劇情、稀有度、詞綴、鑲孔或特殊效果。
 
-## 5. Dragon Disaster and Guild Core Defense
+- 要支援多條武器譜系，不是逼每個人一把武器用到底。
+- 之後可以延伸到銃士槍械、奧術師法器或法術書與融合兵裝。
+- 第一版用任務做小規模的進化，再考慮深度的 NBT 或 KubeJS 系統。
+- 現況：前鋒三條線已實作（`03` §2）；奧術師改成每章發法術捲軸（`03` §11.6）；銃士是每章領新的槍，沒有「交舊換新」的進化。三條線的完整構想見 §13.1。
 
-- Dragon Disaster should be a staged event or campaign milestone.
-- Dragons should not be allowed to randomly destroy normal player bases.
-- If Ice and Fire or similar dragon systems are used later, natural dragon generation, lairs, and griefing should be heavily controlled or disabled where possible.
-- The defense objective should be Guild Core / 公會核心, not the entire player home.
-- Event structure can include:
-  - Warning / guild bulletin.
-  - Preparation phase.
-  - Enemy waves or cultist/dragonkin pressure.
-  - Dragon air phase.
-  - Grounded armor-break phase.
-  - Elemental shield phase.
-  - Team coordination / core phase.
-- Vanguard, Gunner, Arcanist, and Create should each have meaningful roles.
+## 5. 龍災與公會核心防衛
 
-## 6. Large-number and Rarity Presentation
+- 龍災是分段的事件或戰役里程碑。
+- 龍不能隨機拆一般玩家的家。Ice and Fire 的自然生成、龍穴與破壞方塊都要嚴格控制或關掉。
+- 防守目標是公會核心，不是玩家的整座家。
+- 事件結構可以包含：警告與公會公告 → 準備階段 → 敵人波次或龍族壓力 → 龍的空戰階段 → 落地破甲階段 → 元素盾階段 → 全隊合作的核心階段。
+- 前鋒、銃士、奧術師與 Create 都要有自己的戲份。
+- 現況與三種龍災構想見 §13.3。
 
-- EG:SF can use large-number feel as a presentation layer, especially in late/endgame.
-- Avoid making the underlying balance depend on uncontrolled billion/trillion raw stats.
-- Prefer staged scaling, multipliers, shields, displayed damage tiers, or boss phases over pure huge HP pools.
-- Legendary Tooltips / Item Borders-style rarity presentation can help mark guild gear, boss gear, dragonsteel, calamity gear, and godforged gear.
-- Rarity presentation should be reserved for meaningful equipment, relics, boss drops, evolution materials, and endgame items.
-- Do not make every item visually legendary.
+## 6. 大數字與稀有度呈現
 
-## 7. Endgame Materials and Godforging
+- 終局可以用「大數字」當呈現層，但底層平衡不要依賴失控的十億、兆級原始數值。
+- 優先用分階段的縮放、倍率、護盾、顯示用的傷害級距或 Boss 階段，而不是單純堆超大血量。
+- 稀有度呈現（Legendary Tooltips、Item Borders 這類）用來標示公會裝備、Boss 裝備、龍鋼、災厄裝備與神格化裝備，只給有意義的裝備、遺物、Boss 掉落、進化材料與終局物品，不要每樣東西都發光。
+- 細節見 §13.4–13.5。
 
-- Allthemodium / Avaritia-style systems, if used, should be late endgame or post-endgame only.
-- They should not become normal mining-to-overpowered-tools progression.
-- They can serve:
-  - Celestisynth or high-tier weapon awakening bases.
-  - Space elevator / astral logistics infrastructure.
-  - Godforged armament materials.
-  - Chapter 10 / Chapter 11 goals.
-- Avaritia-style infinity systems should be redesigned as boss/guild/fusion rewards, not simply JEI-checkable massive compression.
-- Infinity armor or similar invulnerability rewards should be postgame collection/challenge rewards, not normal progression.
+## 7. 終局材料與神格化
 
-## 8. Guild Threat / Forbidden Debt / Reputation
+- Allthemodium、Avaritia 這類系統只放終局或後終局。
+- 它們不能變成「挖礦就拿到超強工具」的一般進度。
+- 用途：Celestisynth 或高階武器覺醒的基底、太空電梯與星界後勤的基礎建設、神格化兵裝材料、Ch10–11 的目標。
+- Avaritia 的無限系統要改成 Boss、公會或融合的獎勵，不是 JEI 查得到的大量壓縮。
+- Infinity 裝甲這類無敵獎勵放在後終局的收藏或挑戰獎勵，不是一般進度。公式見 §13.2。
 
-### Guild Threat
+## 8. 公會威脅、禁忌債務與聲望
 
-- Future hidden or visible world-response pressure.
-- Increases after bosses, defense wins, rockets, dragonsteel, forbidden artifacts, or godforging.
-- Can later affect defense events, monster pools, boss phases, or calamity pressure.
+- **Guild Threat（公會威脅）**：看得到或看不到的世界反應壓力。擊敗 Boss、守城勝利、造火箭、做龍鋼、拿禁忌神器或神格化之後上升，之後可以影響守城事件、怪物池、Boss 階段或災厄壓力。
+- **Forbidden Debt（禁忌債務）**：禁忌神器、Enigmatic 類遺物、Avaritia 類力量或禁忌研究的代價系統。力量要有後果，不是免費的。七詛咒之戒的提案見 `09`。
+- **Guild Reputation（部門聲望）**：工程部、軍械部、奧術院、星界局、遺物監管局、炊事部、農業部等部門的聲望，解鎖支線任務、折扣、稱號、藍圖或外觀。細節見 §13.7。
 
-### Forbidden Debt
+三者都先從任務、文字與打勾開始，再考慮重度的機制。
 
-- Future cost system for forbidden artifacts, Enigmatic-style relics, Avaritia-style power, or taboo research.
-- Power should create consequences instead of being free.
+## 9. 太空電梯與星界後勤
 
-### Guild Reputation
+- Ad Astra 的火箭是第一個真正的太空進度。
+- 太空電梯與星界後勤是後期、終局的基礎建設，不是前期交通。
+- 可能的進度：第一艘火箭 → 登月 → 火星前哨 → 進階行星前哨 → 軌道後勤 → 太空電梯 → 星界補給網。
+- 太空電梯之後可以解鎖：大量的星界材料運輸、終局合金生產、軌道防禦支援、融合兵裝材料、災厄或後終局的入口。
+- 它不能取代第一次探索與蓋前哨站的體驗。行星分階段與前哨站評級見 §13.8。
 
-- Future department reputation system for guild engineering, armory, arcane academy, astral bureau, relic office, kitchen/logistics, or farming.
-- Should unlock side tasks, discounts, titles, blueprints, or cosmetics.
+## 10. 實作邊界
 
-All three are future design directions and should start with quests/text/checkmarks before heavy mechanical systems.
+- 大型系統不要一次全做。最安全的第一步是只用任務的文字與打勾包裝。
+- 之後的小步驟可以是：小型兵裝進化原型、小型公會核心概念任務、有限的稀有度與劇情獎勵、有限的 Create 後勤任務、分階段的 Ad Astra 前哨需求。
+- 任務與玩家體感那一層穩定之前，避免重度依賴 KubeJS 的系統。
+- 每個系統都用一小批、測過再加。
 
-## 9. Space Elevator and Astral Logistics
+## 11. 風險
 
-- Ad Astra rockets should be the first true space progression.
-- Space elevator and astral logistics should be late/endgame infrastructure, not early transport.
-- Possible progression:
-  1. First rocket.
-  2. Moon landing.
-  3. Mars outpost.
-  4. Advanced planetary outposts.
-  5. Orbital logistics.
-  6. Space elevator.
-  7. Astral supply network.
-- Space elevator can later unlock:
-  - Large-scale astral material transport.
-  - Endgame alloy production.
-  - Orbital defense support.
-  - Fusion armament materials.
-  - Calamity or postgame access.
-- It must not replace the first exploration and outpost-building experience.
+- Create 整合可能變得太複雜，讓 EG:SF 變成硬派工廠包。
+- 每條武器譜系都要自訂邏輯的話，兵裝進化會變成維護負擔。
+- 龍災如果拆玩家的家，或沒經過同意就打斷探索，玩家會很挫折。
+- 大數字系統可能破壞平衡、UI 可讀性與 mod 相容性。
+- 神格化太早解鎖，前面的內容都會變得沒意義。
+- 公會威脅或禁忌債務的後果沒有講清楚，會讓人覺得是懲罰。
+- 太空電梯太早出現，會讓火箭或前哨站顯得多餘。
 
-## 10. MVP Boundaries
+降低風險的做法：盡量讓系統是選擇加入或由里程碑觸發；保護玩家的家，以公會核心當事件目標；先任務與劇情，再上硬性機制；終局材料放在 Boss Gate 與全隊進度後面；每個系統先單獨測，再整合。
 
-- Do not implement all large systems at once.
-- v0.8.x should not implement guild threat, forbidden debt, full weapon evolution, dragon disaster, space elevator, or godforging.
-- A safe early MVP can be text/checkmark quest framing only.
-- Later MVPs may add:
-  - A small armament evolution prototype.
-  - A small guild core concept task.
-  - A limited rarity/lore reward.
-  - A limited Create logistics task.
-  - A staged Ad Astra outpost requirement.
-- Avoid KubeJS-heavy systems until the quest and player-feel layer is stable.
-- Each system should be introduced in a small tested batch.
+## 12. 使用時機
 
-## 11. Risks
-
-- Create integration can become too complex and turn EG:SF into a hardcore factory pack.
-- Weapon evolution can become a maintenance burden if every weapon line needs custom logic.
-- Dragon Disaster can frustrate players if it damages homes or interrupts exploration without consent.
-- Big-number systems can break balance, UI readability, and mod compatibility.
-- Godforging can trivialize all earlier content if unlocked too early.
-- Guild Threat or Forbidden Debt can feel punitive if consequences are not clearly communicated.
-- Space elevator can make rockets or outposts feel obsolete if introduced too early.
-
-Mitigation:
-
-- Keep systems opt-in or milestone-triggered where possible.
-- Protect player homes and use Guild Core as event target.
-- Use quests and lore before hard mechanics.
-- Gate endgame materials behind Boss Gates and team progression.
-- Test every system in isolation before integration.
-
-## 12. Future Use
-
-- Use this file when planning future Create logistics, armament evolution, dragon disaster, guild core, rarity, endgame material, threat, reputation, or astral logistics systems.
-- Use it to prevent big systems from being added without Chapter / Guild Tier / player-feel justification.
-- Use it to split future implementation into safe batches.
-- Do not use it as proof that these systems are already implemented.
-- For implementation truth, check active FTB Quests, KubeJS, packwiz metadata, release notes, and `docs/PROGRESSION_OVERVIEW.md`.
+規劃 Create 後勤、兵裝進化、龍災、公會核心、稀有度、終局材料、威脅、聲望或星界後勤時使用。用它確認大型系統在加入前，已經說明了對應的章節、Guild Tier 與玩家體驗，並且拆成安全的小批。
 
 ## 13. 設計對話細節補錄（2026-12-02）
 
@@ -265,7 +196,7 @@ Boss 不只有大血量，而是多層防禦：物理裝甲（前鋒破）、飛
 | 紅框 | 終局災厄武器 |
 | 宇宙框 | Avaritia、三線融合兵裝 |
 
-只給主武器、Boss 掉落、進化武器、神器、終局材料、特殊遺物。現況：已安裝 Legendary Tooltips（滑鼠移上去的 tooltip 邊框）；背包格子外框的 Item Borders 還沒加（`05` §12.4）。
+只給主武器、Boss 掉落、進化武器、神器、終局材料、特殊遺物。現況：已安裝 Legendary Tooltips（滑鼠移上去的 tooltip 邊框）；背包格子外框的 Item Borders 還沒加（`05` §7.3）。
 
 ### 13.6 公會核心
 
@@ -282,7 +213,7 @@ Boss 不只有大血量，而是多層防禦：物理裝甲（前鋒破）、飛
 
 守城應該由玩家或隊長主動啟動（公會警報 → 補給準備 → 大家自願回據點 → 隊長確認 → 開始），不要在玩家探索到一半強制傳送回家。
 
-現況：Ch4、Ch5 的守城以 Invasion-Mod 的 Nexus 為守護目標，由玩家放入催化劑主動開始，已經符合「主動啟動」。公會核心等級與失敗後果還沒做。
+現況：Ch4、Ch5 的守城以 Invasion-Mod 的 Nexus 為守護目標，由玩家放入催化劑主動開始，已經符合「主動啟動」。守城控制已實作（`eg_siege_control.js`）：所有人離開會自動暫停、太久沒回來算撤退、打倒本章 Boss 或撐完最後一波就結束。公會核心等級與失敗後果還沒做。
 
 ### 13.7 公會合約板與部門聲望
 

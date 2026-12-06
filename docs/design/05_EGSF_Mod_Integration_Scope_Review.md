@@ -1,185 +1,101 @@
-# EG:SF Mod Integration Scope Review｜模組審核與需求方清單收束
+# EG:SF Mod 審核｜加 mod 前要回答的問題與決策紀錄
 
-Status: design source / expanded
-Project: Expedition Guild: Stellar Frontier / 遠征公會：星界邊境
-Last Updated: 2026-12-02
-Use: Guide future mod candidate decisions through Chapter, Guild Tier, class role, player experience, and implementation risk.
-Do Not Use For: Current installed mod inventory, compatibility truth, or final modpack release notes.
+最後更新：2026-12-06
+用途：決定一個 mod 要不要加、放在哪一章、扮演什麼角色。
+不能用來確認：目前裝了哪些 mod 與版本。這些以 packwiz metadata（`mods/*.pw.toml`）與 [`COMPATIBILITY.md`](../operations/COMPATIBILITY.md) 為準。
 
-> Note:
-> This is a design source document. It may describe intent, future plans, backlog ideas, or historical context.
-> For current implementation state, check docs/PROGRESSION_OVERVIEW.md, CHANGELOG.md, active FTB Quests files, KubeJS, and packwiz metadata.
+## 0. 摘要
 
-## 0. Summary
+- mod 不會因為有趣、熱門或有人想要就加入。每個 mod 都要說得出它服務哪一章、哪個職業、哪個 Boss Gate、Create 後勤或 Ad Astra 進度，或是對朋友來說看得到的價值。
+- 加之前先盤點現有的 mod 與檔案（§3），再用玩家體驗判斷（§4），不是只看技術上裝不裝得起來。
+- 已經拒絕、延後或還在候選的 mod 都記在 §7。提案新 mod 前先查那一節，避免重複評估。
+- 實際步驟見 `/add-mod` skill。
 
-- EG:SF should not accept mods only because they are interesting, popular, or requested.
-- Each mod must serve Chapter progression, Guild Tier, class identity, Boss Gate, Create logistics, Ad Astra progression, friend-facing value, or backlog purpose.
-- Inventory-first means scanning current installed mods and existing project files before adding anything.
-- Experience-filter means judging the player experience and design risks, not only technical installability.
-- This document is a design evaluation layer and does not replace compatibility notes, mod lists, release notes, or packwiz metadata.
+## 1. 分類
 
-## 1. Design Scope
+審核的結果是下面其中一種：主線、支線、預告、backlog、延後、拒絕、只放後終局。分類與理由記在 §7。
 
-- This file guides future mod candidate review.
-- It should help decide whether a mod is mainline, side content, preview content, backlog, deferred, rejected, or post-endgame only.
-- It should not be used as the installed mod list.
-- It should not be used as compatibility truth.
-- Current installed state must be checked through packwiz metadata, release notes, and current repo files.
+## 2. 審核問題
 
-## 2. Review Rules
+沒有明確角色的 mod 不裝，放進候選或 backlog。每個要加的 mod 都要回答：
 
-- A mod should not be added without a clear design role.
-- Every accepted mod should answer:
-  - Which Chapter or Guild Tier does it serve?
-  - Which player experience does it improve?
-  - Which class, guild function, or progression gate does it support?
-  - Does it overlap with an installed system?
-  - Does it require quest, config, KubeJS, loot, recipe, or balance work?
-  - Can it be tested in a small batch?
-- If a mod has no clear role, put it in candidate/backlog instead of installing immediately.
+- 服務哪一章或哪一個 Guild Tier？
+- 改善哪一種玩家體驗？
+- 支援哪個職業、公會功能或進度門檻？
+- 跟已安裝的系統重疊嗎？
+- 需要任務、config、KubeJS、掉落表、配方或平衡的配套嗎？
+- 能不能拆成一小批來測？
 
-## 3. Inventory-first Workflow
+## 3. 現況盤點優先
 
-1. Scan repo state.
-2. Scan packwiz mod list and metadata.
-3. Scan current FTB Quests structure.
-4. Scan KubeJS / GameStages / config support.
-5. Classify existing systems.
-6. Identify actual gaps.
-7. Only add mods that fill a gap or improve a defined experience.
-8. Install in small batches with launch, log, and manual tests.
-9. Commit each safe batch separately after verification.
+1. 看 repo 目前的狀態。
+2. 看 packwiz 的 mod 清單與 metadata。
+3. 看目前的 FTB Quests 結構。
+4. 看 KubeJS、GameStages 與 config 有哪些支援。
+5. 把現有系統分類。
+6. 找出真正缺的地方。
+7. 只加能補上缺口、或能改善某個明確體驗的 mod。
+8. 小批安裝，每批都要啟動、看 log、手動測試。
+9. 驗證過的一批各自 commit。
 
-This prevents installing duplicate or conflicting systems before understanding the current pack.
+這樣可以避免在搞懂整包之前，就裝進重複或互相衝突的系統。
 
-## 4. Experience-filter
+## 4. 體驗篩選
 
-Judge what player experience a mod creates.
+判斷一個 mod 會帶來什麼樣的玩家體驗。
 
-Good candidates can strengthen:
+好的候選會強化：
 
-- Guild cooperation.
-- Class identity.
-- Boss Gate progression.
-- Defense / invasion pressure.
-- Create logistics.
-- Ad Astra progression.
-- Weapon evolution.
-- Artifacts / curios / loot excitement.
-- Life/base content.
-- Friend-facing fun.
-- Postgame goals.
+- 公會合作。
+- 職業定位。
+- Boss Gate 的進度感。
+- 守城與入侵的壓力。
+- Create 後勤。
+- Ad Astra 的進度。
+- 武器進化。
+- 飾品、遺物與戰利品的興奮感。
+- 生活與據點內容。
+- 朋友之間看得到、玩得到的樂趣。
+- 後終局目標。
 
-Risky candidates may:
+有風險的候選可能會：
 
-- Let one player push progression alone.
-- Make Gunner dominate Vanguard and Arcanist.
-- Make Arcanist become all-purpose too early.
-- Let automation, pets, turrets, or summons replace players.
-- Skip Boss Gates.
-- Make Create or Ad Astra irrelevant.
-- Turn the pack into a generic mixed pack.
-- Overload quests with checklist hell.
+- 讓一個人就能把進度推完。
+- 讓銃士壓過前鋒和奧術師。
+- 讓奧術師太早變成全能。
+- 讓自動化、寵物、砲台或召喚物取代玩家。
+- 跳過 Boss Gate。
+- 讓 Create 或 Ad Astra 變得沒用。
+- 讓整包變成什麼都有的大雜燴。
+- 讓任務書變成一長串作業清單。
 
-## 5. Accepted / Candidate Directions
+## 5. 獎勵節奏
 
-These are design directions, not installed-mod truth.
+（2026-12-06 從已移除的 `02` 併入。）任務獎勵要幫玩家啟動公會的循環，減少原版的無聊步驟，但不能跳過關卡。
 
-Examples of accepted or candidate directions:
+- 安全：食物、火把、床、箱子或木桶等小型儲物、少量鐵或煤、基本建材、少量經驗、輔助探索或協調的工具。
+- 要避免：高階武器、高階防具、太強的飾品、Ad Astra 進度關鍵物品、火箭材料、過量鑽石、獄髓。
+- 獎勵可以帶動節奏，但不能繞過 Create 後勤、Boss Gate 的準備、Ad Astra 進度或職業定位。
 
-- Lootr for multiplayer-friendly independent loot.
-- Simply Swords for Vanguard weapon variety preview.
-- Artifacts / Curios for exploration rewards and build variety.
-- Macaw series for guild base-life and building feel.
-- Twilight Forest as side expedition, not main progression replacement.
-- Terramity base mod as side abnormal/calamity-style content, no addon in first version.
-- Touhou Little Maid as friend-facing life/support side content, not a fourth class.
-- Farmer's Delight with limited addons for guild food/supply.
-- Refined Storage as later-friendly digital storage direction if needed.
-- Ad Astra structure addons as space exploration enhancement if compatible.
-- SlashBlade as optional test branch if it does not dominate Vanguard.
+## 6. 分批與分類原則
 
-Actual implementation must be verified through current packwiz state and release notes.
+- 一次一小批，高風險的 mod 彼此分開。每批之後：看 packwiz 清單與改到的 metadata、啟動測試、需要時看 JEI 或創造模式、看 `latest.log` 的錯誤、手動測主要互動，驗證後才 commit。
+- 不要在同一批混在一起：
+  - 世界生成 + 戰鬥 + KubeJS + 任務改寫。
+  - TaCZ + Iron's Spells + 整套職業系統。
+  - 倉儲大改 + 後勤大改 + Ad Astra 門檻。
+  - Boss mod + 入侵 mod + 掉落表改寫。
+- Boss 與怪物 mod 要服務特定的章節節點，不是隨機的難度暴增。加入前要規劃世界生成、生成規則、掉落、任務與手動測試。
+- 資源農場（例如 Mystical Agriculture）一定要設門檻，不能種出 Boss 材料、龍鋼、Allthemodium、Avaritia 等關卡材料。
+- 交通要分級（例如滑翔 → 船 → 火車 → 飛機 → 傳送），每一級綁一個章節。不要太早開放無限制飛行或任意傳送，否則探索和 Ad Astra 會失去意義。
+- 倉儲要讓朋友看得懂，避免兩套完整的數位倉儲重疊。
+- 生活與據點內容（例如 Touhou Little Maid、Macaw 系列建築）只當支線，不是第四職業，也不能自動化主要的戰鬥循環。
 
-## 6. Deferred / Rejected Directions
+## 7. 候選與決定紀錄（2026-12-02 起）
 
-Deferred or rejected directions can change only after explicit review.
+這一節記錄 Project Maintainer（Yoi）提出的候選 mod，以及已經做出的決定，避免之後重複提案或重複評估。這裡的「候選」不代表已核准安裝：加入前仍要走 `/add-mod` 第 1 步的角色審核（§2），並以 packwiz metadata 為安裝真相。版本資訊是 2026-12-02 查詢的結果，安裝前要重新確認。
 
-Examples:
-
-- Create 版本：v0.8.x 已整包遷移到 Create 6.x（2026-07-08，與 Ad Astra `1.15.20` 一起升級），不要降回 `0.5.1j`。目前版本以 packwiz metadata 為準，遷移原因見 `docs/operations/COMPATIBILITY.md` 的「Create／Ad Astra 歷史相容性紀錄」。
-- Fabric / NeoForge / Minecraft 1.21.x versions: do not use for this pack baseline.
-- Mekanism / MekaSuit: rejected for current direction because it risks turning EG:SF into a large tech pack.
-- AE2 and large AE2 addon stacks: rejected/deferred; avoid overlapping digital storage complexity.
-- Alex's Mobs: deferred/rejected for first version unless a future review reopens it.
-- Large Delight addon stacks: rejected; use limited selection only.
-- Terramity addons: do not add in first version.
-- Botania: deferred to later v1.0+ review.
-- Forbidden & Arcanus deep integration: deferred to later magic/forbidden material planning.
-- TaCZ full Gunner system: not all at once in v0.8.x; stage as technical test and later class work.
-- Iron's Spells full Arcanist system: stage as technical test and later class work.
-
-Do not convert deferred items into implementation tasks without a new review.
-
-## 7. Boss / Monster / Dimension Candidates
-
-- Boss and monster mods should serve staged campaign beats, not random difficulty spikes.
-- Cataclysm-style content is better suited to endgame/calamity roles.
-- Mowzie's Mobs / Meet Your Fight / Bosses of Mass Destruction-style content can serve high-quality boss or certification encounters if compatible.
-- Born in Chaos / Mutant Monsters / The Graveyard-style content can serve monster pool, invasion, or side dungeon roles if controlled.
-- Twilight Forest should remain side expedition / sample recovery / training ground, not full mainline takeover.
-- Ice and Fire-style dragon content, if used later, should be Dragon Disaster event content with controlled generation and griefing.
-- Boss/dimension additions require worldgen, spawn, loot, quest, and manual test planning.
-
-## 8. Logistics / Farming / Storage / Transport Candidates
-
-- Logistics systems should support guild progression without replacing player roles.
-- Farmer's Delight should serve guild food, expedition meals, and defense/Boss prep supplies.
-- Mystical Agriculture, if used, must be gated and should not farm Boss, dragonsteel, Allthemodium, Avaritia, or other gate-breaking materials freely.
-- Storage should stay understandable and avoid overlapping full digital systems.
-- Create trains, Waystones, aircraft, ships, rockets, and later Tempad / space elevator-style transport should be staged.
-- Avoid early unrestricted flight or teleportation that trivializes exploration and Ad Astra progression.
-
-## 9. Life / Friend-facing Content Candidates
-
-- Life/base content can improve retention and friend engagement.
-- Touhou Little Maid should be framed as life/support side content, not a fourth class or auto-combat army.
-- Macaw/building content can support guild base identity, dorms, outposts, and building motivation.
-- Artifacts, curios, trophies, and loot hall concepts can support collection and identity.
-- Friend-facing content should not replace core progression or automate the main combat loop.
-
-## 10. Risk Controls
-
-- Use small batches.
-- Separate high-risk mods from each other.
-- After each batch:
-  - Check packwiz list.
-  - Inspect changed metadata.
-  - Launch test.
-  - Check JEI/creative where relevant.
-  - Check latest.log for errors.
-  - Manually test major interactions.
-  - Commit only after verification.
-- Avoid mixing:
-  - Worldgen + combat + KubeJS + quest rewrite in one batch.
-  - TaCZ + Iron's + full class system in one batch.
-  - Storage overhaul + logistics overhaul + Ad Astra gates in one batch.
-  - Boss mods + invasion mods + loot rewrite in one batch.
-- Design docs may propose directions, but implementation must stay batch-based and testable.
-
-## 11. Future Use
-
-- Use this file before deciding whether to add a mod.
-- Use it to classify candidates as mainline, side content, preview, backlog, deferred, rejected, or post-endgame only.
-- Use it with `docs/PROGRESSION_OVERVIEW.md`, `docs/operations/COMPATIBILITY.md`, `CHANGELOG.md`, and packwiz metadata.
-- Do not use it as installed-mod truth.
-- Do not use it as a substitute for compatibility checks or release notes.
-
-## 12. 候選與決定紀錄（2026-12-02）
-
-這一節記錄 Project Maintainer（Yoi）提出的候選 mod，以及已經做出的決定，避免之後重複提案或重複評估。這裡的「候選」不代表已核准安裝：加入前仍要走 `/add-mod` 第 1 步的角色審核，並以 packwiz metadata 為安裝真相。版本資訊是 2026-12-02 查詢的結果，安裝前要重新確認。
-
-### 12.1 已決定
+### 7.1 已決定
 
 | Mod | 決定 | 理由 |
 | --- | --- | --- |
@@ -197,7 +113,12 @@ Do not convert deferred items into implementation tasks without a new review.
 | Valkyrien Skies、Eureka | 第一版不加 | 飛艇可能搬走整座基地，也太早提供飛行 |
 | Arcane Vortex | 拒絕（2026-12-05，看的是 `0.7.10` Alpha） | 以特效為主的武器、飾品 mod，但附帶會破壞進度的系統：Genesis Core 可以把物品複製 16 份、自帶全域商店與錢包、有可自訂攻擊力與強制飛行的神器，翅膀用原版材料就能合成（最便宜的只要泥土加史萊姆球）。不服務任何職業，自己做了一套飾品欄，跟 Curios 重疊。jar 有 33 MB、209 個 shader，對 Windows 內顯風險高，正式版還留著開發用物品。用 KubeJS 一個一個關掉的維護成本太高。判斷來自 jar 的語言檔與配方，沒有實際進遊戲。只有在 Ch10–11 做神裝時，才用當時的版本重新評估 |
 | MineColonies | 延後 | 第一版先不做公會城市化；Modrinth 上也沒有 1.20.1 Forge 版 |
-| Farmer's Delight 附加 mod | 只選 3 個 | 避免大量 Delight 附加 mod；候選見 §12.4 |
+| Farmer's Delight 附加 mod | 只選 3 個 | 避免大量 Delight 附加 mod；候選見 §7.3 |
+| Mekanism、MekaSuit | 拒絕 | 會把 EG:SF 變成大型科技包 |
+| AE2 與它的大型附加 mod | 拒絕 | 跟其他數位倉儲重疊，複雜度太高 |
+| Alex's Mobs | 延後 | 第一版不加，除非之後重新審核 |
+| Terramity 的附加 mod | 第一版不加 | 本體只當異常、災厄風格的支線內容 |
+| Forbidden & Arcanus 深度整合 | 延後 | 等之後規劃魔法與禁忌材料時再說 |
 
 #### 已取代的決定
 
@@ -205,21 +126,21 @@ Do not convert deferred items into implementation tasks without a new review.
 
 | 舊決定 | 現況 | 原因 |
 | --- | --- | --- |
-| Create 鎖在 `1.20.1-0.5.1.j` 並 pin，不使用 Create 6 | 已整包遷移到 Create 6.x | 2026-07-08 跟 Ad Astra `1.15.20` 一起升級；不要降回去，見 §6 與 `COMPATIBILITY.md` |
+| Create 鎖在 `1.20.1-0.5.1.j` 並 pin，不使用 Create 6 | 已整包遷移到 Create 6.x | 2026-07-08 跟 Ad Astra `1.15.20` 一起升級；不要降回去，見 `COMPATIBILITY.md` |
 | 守城用 Defend Your Base、The Hordes、Wave Defense、Base Raid + Illager Invasion | 改用 Invasion-Mod (Fork) | Ch4 守城以 Nexus 波次為核心，已實作 |
 | TaCZ 在 v0.8.2、Iron's Spells 在 v0.8.1 做技術測試 | 兩者都已在 `v0.9.0` 成為 Gunner、Arcanist 的基礎 | 時程已完成 |
 
 工具類（不是 mod，記錄評估結果）：`dcd887/mc-modpack-mcp`、`dcd887/minecraft-mcp-server`、`justinscott12/modrinth-mcp`、`chouzz/minecraft-mod-dev`、`OGMatrix/mcmodding-mcp`、`Riloox/minecraft-mod-builder`、`cuspymd/mcp-server-mod` 都不採用。它們大多針對 Fabric/NeoForge 的 mod 開發或較新的 Minecraft 版本；產生 SNBT/KubeJS 的工具沒有語法來源，違反 `AGENTS.md` 規則 3；repo 已有 `/quest`、`/kubejs`、`/smoke` 處理同樣的事。
 
-### 12.2 候選清單
+### 7.2 候選清單
 
 時程建議由 Agent 提出，Project Maintainer 決定。`v1.0.0` 的範圍是 Ch0–5，所以大部分候選建議放到 1.0 之後。
 
 | Mod | 1.20.1 Forge 版本（來源） | 可能的角色 | 時程建議 | 注意事項 |
 | --- | --- | --- | --- | --- |
 | Aggro Indicator | `1.1.5`（Modrinth） | 怪物鎖定玩家時頭上出現提示，讓 Vanguard 看得到戰吼有沒有拉到 | v1.0 可加 | client-only，風險低 |
-| Mowzie's Mobs | `1.8.2`（Modrinth） | 中期 Boss 與菁英怪 | 1.0 後，Ch6 起 | Boss 候選見 §12.3 |
-| Meet Your Fight | `1.6.2`（Modrinth） | Boss 認證戰 | 1.0 後 | Boss 候選見 §12.3 |
+| Mowzie's Mobs | `1.8.2`（Modrinth） | 中期 Boss 與菁英怪 | 1.0 後，Ch6 起 | Boss 候選見 §7.4 |
+| Meet Your Fight | `1.6.2`（Modrinth） | Boss 認證戰 | 1.0 後 | Boss 候選見 §7.4 |
 | Bosses of Mass Destruction | `1.1.2`（CurseForge，非官方 Forge 移植，2024-01） | 後期 Boss | 1.0 後 | 1.20.1 版已停更；需要 CerbonsApi |
 | Progressive Bosses | `4.3.12`（Modrinth） | 讓原版 Boss 隨擊殺次數變強 | 待討論 | 主線 Boss 不是原版 Boss，作用有限 |
 | Born in Chaos | `1.7.5`（Modrinth） | 怪物池、Invasion 波次、支線地城 | 1.0 後 | 要控制生成，避免前期難度暴增 |
@@ -229,17 +150,17 @@ Do not convert deferred items into implementation tasks without a new review.
 | Create: Alloyed | `2.1.0`（Modrinth，beta） | 鋼與青銅，Create 後勤材料 | 1.0 後 | 作者不再更新 1.20.1 |
 | Create: Steam 'n' Rails | `1.7.3`（Modrinth） | Create 火車擴充，公會據點之間的後勤 | 1.0 後 | 要確認跟 Create 6.0.8 相容 |
 | Ad Astra 附加 mod（例如 Giselle Addon） | `6.20`（Modrinth） | 星界遠征擴充 | 1.0 後，Ch7 起 | 要確認對應的 Ad Astra `1.15.20` |
-| Mystical Agriculture | `7.0.24`（Modrinth） | 資源農場 | 1.0 後 | §8：要設門檻，不能種出 Boss、龍鋼、Avaritia 等關卡材料 |
-| Paragliders | `20.1.3`（Modrinth，2025-07） | 探索用滑翔 | 1.0 後 | §8：避免太早無限制飛行 |
-| Small Ships | `2.0.2`（Modrinth） | 海上遠征 | 1.0 後 | 同上，屬於交通分級的一環 |
+| Mystical Agriculture | `7.0.24`（Modrinth） | 資源農場 | 1.0 後 | §6：要設門檻，不能種出 Boss、龍鋼、Avaritia 等關卡材料 |
+| Paragliders | `20.1.3`（Modrinth，2025-07） | 探索用滑翔 | 1.0 後 | §6：避免太早無限制飛行 |
+| Small Ships | `2.0.2`（Modrinth） | 海上遠征 | 1.0 後 | 同上，屬於交通分級的一環（§6） |
 | Immersive Aircraft | `1.5.0`（Modrinth） | 飛機 | 1.0 後，晚期 | 同上，太早出現會讓探索與 Ad Astra 失去意義 |
 | Tempad | `2.3.4`（Modrinth，2024-07） | 傳送 | 1.0 後，晚期 | 同上；已有 Waystones |
-| Botania | `1.20.1-456`（Modrinth） | 自然魔法與自動化 | 1.0 後 | §6 原本就延後到 v1.0+ 再審 |
-| Touhou Little Maid | `1.5.3`（Modrinth） | 生活與後勤支援 | 1.0 後 | §9：只當生活支線，不是第四職業或自動戰鬥部隊 |
+| Botania | `1.20.1-456`（Modrinth） | 自然魔法與自動化 | 1.0 後 | 原本就延後到 v1.0 之後再審 |
+| Touhou Little Maid | `1.5.3`（Modrinth） | 生活與後勤支援 | 1.0 後 | §6：只當生活支線，不是第四職業或自動戰鬥部隊 |
 | SlashBlade: Resharped | `1.9.6x`（CurseForge） | 拔刀劍 | 待討論 | 有自己的一套近戰系統，可能跟 Better Combat 或 Vanguard 四階路線衝突 |
-| Refined Storage | `1.12.4`（Modrinth，2023-11） | 數位倉儲 | 1.0 後 | 已有 Sophisticated Storage；§6 為了避免數位倉儲重疊而拒絕 AE2 |
+| Refined Storage | `1.12.4`（Modrinth，2023-11） | 數位倉儲 | 1.0 後 | 已有 Sophisticated Storage；為了避免數位倉儲重疊已拒絕 AE2（§7.1） |
 
-### 12.4 設計對話裡的其他候選
+### 7.3 設計對話裡的其他候選
 
 Project Maintainer 在 ChatGPT 的設計對話中討論過下面這些 mod，2026-12-02 整理進來。「定位」是當時討論出的角色，不代表已核准。版本欄寫「CurseForge？」的，是 Modrinth 上找不到 1.20.1 Forge 版，安裝前要確認來源與第三方下載。
 
@@ -249,12 +170,12 @@ Project Maintainer 在 ChatGPT 的設計對話中討論過下面這些 mod，202
 | --- | --- | --- | --- |
 | Lukas' Weapon Leveling | `3.2.0`（Modrinth） | 武器與盔甲的使用熟練度 | 中期成長系統 |
 | TACZ Weapon Leveling Updated | CurseForge？ | 讓 TaCZ 的槍也吃 Weapon Leveling | 依賴上一列 |
-| Apotheosis Modern Ragnarok: Zero | `8.0.0`（CurseForge？） | 讓 TaCZ 的槍吃 Apotheosis 詞條與寶石 | 見 §12.1 的 Apotheosis |
+| Apotheosis Modern Ragnarok: Zero | `8.0.0`（CurseForge？） | 讓 TaCZ 的槍吃 Apotheosis 詞條與寶石 | 見 §7.1 的 Apotheosis |
 | Epic Knights | `10.15`（Modrinth） | Vanguard 的盔甲、盾牌與武器 | 可選；跟 Simply Swords 部分重疊 |
 | Silent Gear | `3.6.7`（Modrinth） | 公會制式裝備、工程製裝、副武器，零件綁 Create 加工 | 不能取代 Simply Swords 或 Celestisynth 成為最強近戰 |
 | Allthemodium | `3.0.1`（Modrinth） | 只當材料：Celestisynth 終局基底、太空電梯框架、神格化兵裝材料 | 不開它的工具與武器線；礦不能隨便挖 |
 | L2 Artifacts | `2.4.28`（Modrinth） | 職業 Build 與 Boss 掉落遺物，Ch3 起分章節開放 | 已有 Artifacts；Curios 槽位要分階段開（前期 2–3，終局最多約 8） |
-| Enigmatic Legacy | `2.30.1`（Modrinth，2024-08） | 禁忌遺物、終局神秘線 | `09` Seven Curses 提案的前提；不能前期亂掉落 |
+| Enigmatic Legacy | `2.30.1`（Modrinth，2024-08） | 禁忌遺物、終局神秘線 | 已安裝，目前只當遺物鑑定所秘藏池的獎勵；`09` Seven Curses 提案的前提；不能前期亂掉落 |
 | Relics | `0.8.0.13`（Modrinth） | 遺物 | 跟 Artifacts、L2 Artifacts 重疊，三選一或二選一 |
 | Item Borders | `1.2.2`（Modrinth，2024-11） | 物品欄格子依稀有度顯示外框，搭配已安裝的 Legendary Tooltips | client-only；只給主武器、Boss 掉落、進化武器、神器 |
 | Customizable Player Models | `0.6.27a`（Modrinth） | Yes Steve Model 的替代 | 可選，不放主包 |
@@ -304,13 +225,13 @@ Project Maintainer 在 ChatGPT 的設計對話中討論過下面這些 mod，202
 | Terralith、Towns and Towers、When Dungeons Arise | 有 1.20.1 Forge 版（Modrinth） | 世界生成與結構 | 世界生成 mod 一定要開新世界測試 |
 | Supplementaries、Chipped | 有 1.20.1 Forge 版（Modrinth） | 建築與生活 | |
 
-### 12.3 範圍提醒
+### 7.4 範圍提醒
 
-這份清單加上已安裝的 63 個 mod，數量已經接近 kitchen-sink pack，而 EG:SF 的主角是戰役結構（`AGENTS.md`）。建議依下面的原則挑選：
+這份清單加上已安裝的 mod，數量已經接近 kitchen-sink pack，而 EG:SF 的主角是戰役結構（`AGENTS.md`）。建議依下面的原則挑選：
 
 - **Boss 與怪物：** Mowzie's Mobs、Meet Your Fight、Bosses of Mass Destruction、Cataclysm、Born in Chaos、Mutant Monsters、The Graveyard、Goety 的數量比 Ch6–11 的章節還多。每一章先決定需要哪一隻 Boss，再挑 mod，不要整個 mod 一起加。
 - **交通：** Paragliders、Small Ships、Immersive Aircraft、Tempad、Steam 'n' Rails 要排成分級（例如滑翔 → 船 → 火車 → 飛機 → 傳送），每一級綁一個章節門檻。
 - **近戰：** SlashBlade 要先決定它跟 Vanguard 四階路線的關係，再決定要不要加。
 - **遺物與倉儲：** Artifacts（已安裝）、L2 Artifacts、Relics、Enigmatic Legacy 都是飾品或遺物；Sophisticated Storage（已安裝）、Tom's Simple Storage、Storage Drawers、Refined Storage 都是倉儲。同類只挑真的有不同定位的。
 - **魔法：** 設計對話建議的順序是 Familiars → T.O Magic 或 Geomancy+ 二選一 → 1.0 之後再考慮 Ars Nouveau、Occultism、Forbidden & Arcanus。
-- 一次一批，依 §10 分開高風險的組合。
+- 一次一批，依 §6 分開高風險的組合。

@@ -1,49 +1,29 @@
-# EG:SF Class Progression｜三職業與災厄式進度層
+# EG:SF 職業進度｜三職業與災厄式進度層
 
-Status: design source / expanded
-Project: Expedition Guild: Stellar Frontier / 遠征公會：星界邊境
-Last Updated: 2026-12-02
-Use: Guide future v0.9.x class identity, Guild Tier, class setup, transfer/subclass, and Calamity-like progression planning.
-Do Not Use For: Immediate v0.8.x implementation, current installed mod list, active balance values, or complete KubeJS enforcement logic.
+最後更新：2026-12-06
+用途：規劃職業定位、Guild Tier、職業配置簡報、Boss Gate、轉職與融合職業。
+不能用來確認：目前實作了什麼、數值是多少。這些以 [`PROGRESSION_OVERVIEW.md`](../PROGRESSION_OVERVIEW.md)、`CHANGELOG.md`、任務檔與 KubeJS 為準。
 
-> Note:
-> This is a design source document. It may describe intent, future plans, backlog ideas, or historical context.
-> For current implementation state, check docs/PROGRESSION_OVERVIEW.md, CHANGELOG.md, active FTB Quests files, KubeJS, and packwiz metadata.
+## 0. 摘要
 
-## 0. Summary
+- EG:SF 有三個核心戰鬥職業：Vanguard（前鋒）、Gunner（銃士）、Arcanist（奧術師）。職業是為了公會戰役的分工，不是各自練單人 Build。
+- 借用 Terraria Calamity 的「進度設計方法」：分階段、Boss Gate、職業配置、材料解鎖、世界壓力升級、後終局目標。不照抄 Terraria 的戰鬥手感、彈幕節奏或 Infernum 等級的 Boss AI。
+- Guild Tier 是全隊共用的進度骨架；Class Setup 告訴玩家每個階段該準備什麼武器、防具、遺物與補給。
+- 已實作（`v0.9.0` 起）：三職業的登記與加成、前鋒四階武器的前期段（Ch1–5）與戰吼、銃士 Ch1–5 槍械階梯與子彈線、奧術師每章的法術捲軸、三職業防具線。細節見 `PROGRESSION_OVERVIEW.md`。
+- 還沒做：完整的職業裝備限制、轉職規則、副職、融合職業、連攜技，以及銃士與奧術師的主動技能（§5–6、§11）。
 
-- EG:SF should eventually support three core combat identities: Vanguard, Gunner, and Arcanist.
-- These identities should support a guild-campaign progression structure, not isolated solo class builds.
-- The design borrows Calamity-like progression logic: stages, boss gates, class setup, material unlocks, escalating world pressure, and postgame goals.
-- It does not try to copy Terraria combat feel, bullet-hell pacing, or Infernum-style boss AI.
-- Guild Tier should become the shared team progression skeleton.
-- Class Setup should help players understand recommended weapons, armor, relics, supplies, and goals per phase.
-- Full class restrictions, transfer systems, subclass systems, fusion classes, and deep KubeJS enforcement are future work, not v0.8.x scope.
+## 1. 範圍
 
-## 1. Design Scope
+- 用來串起 FTB Quests、GameStages、KubeJS、職業入門、Boss Gate、Guild Tier 與 Class Setup 的規劃。
+- 不能拿來當作一次加入所有戰鬥 mod 的理由。
 
-- This file guides future v0.9.x Class Identity Expansion planning.
-- It should help connect FTB Quests, GameStages, KubeJS, class onboarding, Boss Gates, Guild Tier progression, and Class Setup documentation.
-- It should not be treated as current implementation truth.
-- It should not be used to justify adding every combat mod at once.
-- Current implementation truth remains active FTB Quests, KubeJS files, packwiz metadata, release notes, and `docs/PROGRESSION_OVERVIEW.md`.
+## 2. 三條核心戰鬥線
 
-## 2. Three Core Combat Lines
+### Vanguard／前鋒
 
-### Vanguard / 前鋒
-
-- Role: high-risk close-range combat, boss pressure, armor breaking, elite handling, and melee burst.
-- Strengths:
-  - Shield break.
-  - Execution windows.
-  - Sustain.
-  - Mobility.
-  - Close-range burst.
-  - Boss-specific mechanics.
-- Risks:
-  - If overtuned, Vanguard trivializes bosses.
-  - If undertuned, players avoid melee entirely.
-- Future mod directions may include Better Combat, Simply Swords, Celestisynth, Apotheosis, Lukas' Weapon Leveling, and Cataclysm drops.
+- 定位：高風險近戰、Boss 承壓、破甲、處理菁英怪、近身爆發。
+- 強項：破盾、處決時機、續航、機動、近距離爆發、Boss 專屬機制。
+- 風險：太強會讓 Boss 變簡單；太弱玩家就完全不想近戰。
 
 #### Vanguard 成長路線（2026-12-01 Project Maintainer 決定）
 
@@ -57,176 +37,113 @@ Do Not Use For: Immediate v0.8.x implementation, current installed mod list, act
 - `v1.0.0`（Ch0–5）只用到前期。
 - 職業技能：戰吼（吹響山羊角，拉住附近怪物的仇恨並獲得抗性），見 `kubejs/server_scripts/eg_vanguard_war_cry.js`。2026-12-03 起被拉住的 Ice and Fire 龍會在嘲諷期間被強制降落，龍的拉怪範圍是 24 格（一般怪物 8 格）。之後可以隨階段強化戰吼的範圍或冷卻。
 - 每人 DPS 目標：Ch1 10、Ch3 15、Ch4 22、Ch5 30。Ch5 的龍目標血量 10000，3 人大約打 13 分鐘。
-- 不採用：Tetra（跟 Simply Swords 重疊）、Marium's Soulslike Weaponry、Epic Fight（跟 Better Combat 互斥）。見 `05` §12。
+- 不採用：Tetra（跟 Simply Swords 重疊）、Marium's Soulslike Weaponry、Epic Fight（跟 Better Combat 互斥）。見 `05` §7.1。
 
-### Gunner / 銃士
+### Gunner／銃士
 
-- Role: ranged safety, siege firepower, wave clearing, anti-air, ammo management, and attachment management.
-- Strengths:
-  - Defense events.
-  - Ranged support.
-  - Weak-point targeting.
-  - Suppression.
-  - Anti-air windows.
-- Risks:
-  - If unrestricted, Gunner can dominate melee and magic.
-  - Ammo, access gates, and progression timing are required.
-- Future mod directions may include TaCZ, TACZ Weapon Leveling Updated, Apotheosis Modern Ragnarok-style compatibility, and Create ammo logistics.
+- 定位：遠程安全輸出、守城火力、清怪、對空、彈藥與配件管理。
+- 強項：守城事件、遠程支援、打弱點、壓制、對空時機。
+- 風險：沒有限制的話會壓過近戰和魔法，所以需要彈藥、取得門檻與解鎖時機。
+- 現況：Ch1–5 的槍械階梯（Ch6 前不出全自動步槍與機槍）、Create 子彈線、低仇恨（怪物會轉去追附近的前鋒）。之後的方向：TACZ Weapon Leveling、Apotheosis Modern Ragnarok（見 `05` §7）。
 
-### Arcanist / 奧術師
+### Arcanist／奧術師
 
-- Role: control, AoE, support, shielding, healing, summoning, elemental answers, and utility solutions.
-- Strengths:
-  - Crowd control.
-  - Shield removal.
-  - Elemental marks.
-  - Team support.
-  - Ritual or material progression.
-- Risks:
-  - If treated only as ranged DPS, Arcanist overlaps Gunner.
-  - If too broad too early, it becomes all-purpose.
-- Future mod directions may include Iron's Spells, limited spell expansions, and later Ars Nouveau / Occultism / Forbidden & Arcanus candidates if approved.
+- 定位：控場、AOE、支援、護盾、治療、召喚、元素解法、功能性解法。
+- 強項：群體控場、解除護盾、元素標記、團隊支援、儀式或材料進度。
+- 風險：只當遠程 DPS 會跟銃士重疊；太早什麼都會就變成全能。
+- 現況與前期配置見 §11.6。之後的方向：Iron's Spells 的少量擴充，1.0 之後再評估 Ars Nouveau、Occultism、Forbidden & Arcanus（見 `05` §7.3）。
 
-## 3. Guild Tier Progression
+## 3. Guild Tier 進度
 
-- Guild Tier should be the shared team progression skeleton.
-- Individual players may have classes, but the guild has campaign stages.
-- Guild Tier should record whether the team has completed required class certifications, boss gates, defense milestones, Create logistics, and Ad Astra milestones.
-- Team progress should not regress just because one player changes class later.
+- Guild Tier 是全隊共用的進度骨架。個人有職業，公會有戰役階段。
+- 記錄的是：公會有沒有完成各職業認證、Boss Gate、守城里程碑、Create 後勤與 Ad Astra 里程碑。
+- 有人之後轉職，公會進度不會因此倒退。
 
-Example tier concept:
+階級構想（設計骨架，不是已實作的數字）：
 
-- Tier 0: guild onboarding / handbook / basic server systems.
-- Tier 1: basic class training and first outpost readiness.
-- Tier 2: first boss preparation and first formal expedition.
-- Tier 3: first defense and mid-tier class equipment.
-- Tier 4: Ad Astra preparation and first space license.
-- Tier 5: astral outpost, cross-class material flow, and advanced gates.
-- Tier 6: endgame calamity / postgame archive / godforging direction.
+| Tier | 內容 |
+| --- | --- |
+| 0 | 公會入職、手冊、基本伺服器系統 |
+| 1 | 基礎職業訓練、第一個據點 |
+| 2 | 準備第一隻 Boss、第一次正式遠征 |
+| 3 | 第一次守城、中階職業裝備 |
+| 4 | Ad Astra 準備、第一張太空許可 |
+| 5 | 星界前哨、跨職業的材料流通、進階門檻 |
+| 6 | 終局災厄、後終局紀錄、神格化 |
 
-These tier names and numbers are design scaffolding, not final active implementation truth.
+三線共同門檻的範例見 §11.3。現況：只有 Ch1「本部驗收：E 級」這個名字，沒有階級系統。
 
-## 4. Class Setup Format
+## 4. Class Setup 職業配置簡報
 
-- Class Setup should be used to help players understand what to prepare for each stage.
-- Each major stage can include:
-  - Guild briefing.
-  - Recommended Vanguard weapons, armor, and relics.
-  - Recommended Gunner weapons, ammo, and attachments.
-  - Recommended Arcanist spells, robes, and foci.
-  - Shared supplies.
-  - Create / logistics preparation.
-  - Boss, defense, or dungeon objective.
-  - Unlocks after completion.
-  - Next-stage preview.
-- The purpose is guidance, not a strict wiki-dump.
-- Avoid turning quests into a giant checklist that feels like homework.
+每個大階段可以包含：
 
-## 5. Transfer / Subclass Direction
+- 公會簡報。
+- 前鋒推薦的武器、防具與遺物。
+- 銃士推薦的槍械、彈藥與配件。
+- 奧術師推薦的法術、法袍與法器。
+- 共用補給。
+- Create 後勤準備。
+- Boss、守城或地城目標。
+- 完成後解鎖什麼、下一階段預告。
 
-- Early stages may allow testing or limited class switching.
-- Midgame transfer should require tasks, materials, or cooldowns.
-- A transferred class may start from lower-tier access while preserving some previous role history.
-- Subclasses should be limited and should not let one player become all three roles at full strength.
-- High-tier weapons should remain bound to main class identity or late-game dual-specialization rules.
-- This system is future work and should not be implemented before the base class identity is stable.
+目的是引導，不是貼一整頁 wiki。不要讓任務變成一大張像作業的清單。
 
-## 6. Fusion Class Direction
+## 5. 轉職與副職方向
 
-- Fusion class concepts should be mid/late-game or endgame, not early-game.
-- Possible future directions:
-  - Spellblade: Vanguard + Arcanist.
-  - Arcane Ballistics: Gunner + Arcanist.
-  - Assault Vanguard / Breachguard: Vanguard + Gunner.
-  - Three-line godforged armaments: post-endgame or Chapter 11 direction.
-- First versions should prefer quest/lore/setup framing over deep mechanical enforcement.
-- Full fusion mechanics require careful balance and should be deferred.
+- 前期可以試用或有限次轉職。
+- 中期轉職要完成任務、交材料或有冷卻。
+- 轉職後新職業從較低的權限開始，但保留一部分舊職業的紀錄。
+- 副職要有限制，不能讓一個人同時把三個職業都練到滿。
+- 高階武器只認主職，或要等後期的雙專精規則。
+- 具體規則見 §11.2。現況：Ch1 的職業登記試用期免費一次，之後要 8 個裂隙通量。
 
-## 7. Boss Gate and Calamity-like Progression
+## 6. 融合職業方向
 
-Calamity-like progression means:
+- 融合職業放在中後期或終局，不放前期。
+- 可能的方向：
+  - Spellblade：前鋒 + 奧術師。
+  - Arcane Ballistics（奧術彈道學）：銃士 + 奧術師。
+  - Assault Vanguard／Breachguard（破陣銃衛）：前鋒 + 銃士。
+  - 三線神格化兵裝：後終局或 Ch11。
+- 第一版先用任務、劇情與配置簡報包裝，不做深度的機制限制。細節見 §11.7。
 
-- Bosses unlock next-stage materials.
-- Class setup changes after major bosses.
-- World pressure escalates after milestones.
-- Defense events and expedition milestones become campaign beats.
-- Postgame keeps goals alive through trophies, archives, godforging, and challenge loops.
+## 7. Boss Gate 與災厄式進度
 
-It does not mean:
+災厄式進度指的是：
 
-- Copying Terraria combat.
-- Bullet-hell boss expectations.
-- Endless grind without meaningful progression.
-- Boss rush as the only gameplay.
+- Boss 解鎖下一階段的材料。
+- 大 Boss 之後職業配置跟著改變。
+- 里程碑之後世界壓力升級（現況：`eg_difficulty_tiers.js` 每完成一章，怪物變強一段）。
+- 守城與遠征里程碑成為戰役的節點。
+- 後終局靠頭像、紀錄、神格化與挑戰循環維持目標。
 
-Boss Gates should connect:
+不是指：照抄 Terraria 的戰鬥、彈幕 Boss、沒有意義的無盡刷、只有 Boss Rush 的玩法。
 
-- Three class readiness.
-- Shared guild supplies.
-- Create logistics.
-- Defense or dungeon milestones.
-- Ad Astra stage unlocks.
+Boss Gate 要串起：三職業的準備、公會共用補給、Create 後勤、守城或地城里程碑、Ad Astra 階段解鎖。
 
-Later bosses can use layered defense concepts:
+後期 Boss 可以用多層防禦：裝甲層給前鋒破、飛行或弱點層給銃士破、元素或護盾層給奧術師破、最後的核心階段要全隊合作。這些需要 KubeJS、GameStages、In Control、自訂任務或 mod 設定，見 `04` §5、§13.3–13.4。
 
-- Armor layer for Vanguard.
-- Flying / weak-point layer for Gunner.
-- Elemental / shield layer for Arcanist.
-- Core phase for team coordination.
+## 8. 實作邊界
 
-These mechanics are future design direction and may require KubeJS, GameStages, In Control, custom quests, or mod configuration later.
+- 一次一小批，每批都能測。
+- 先用任務與引導，再上硬性限制。
+- 不要一次做：完整的物品鎖、全面改寫傷害、完整的轉職與副職系統、融合職業機制、一次接滿 TaCZ／Iron's Spells／Better Combat 的所有系統、終局神格化。
 
-## 8. MVP Boundaries
+## 9. 風險
 
-- v0.8.x should not implement the full three-class system.
-- v0.8.x may show previews of weapons, artifacts, content variety, and player-facing goals.
-- v0.9.x is the more appropriate target for Class Identity Expansion.
+- 槍械太強、太便宜或太早解鎖，銃士就會壓過其他職業。
+- 近戰的風險沒有回報，前鋒就會不好玩。
+- 奧術師可能前期太弱、後期太萬能。
+- 內容還不好玩就先上職業限制，玩家會覺得被綁手綁腳。
+- 系統一次太多，EG:SF 會變成讓人混亂的大雜燴。
+- 災厄式進度如果獎勵只有數字，會變得很刷。
+- Boss Gate 沒有接上玩家看得到的目標，會顯得很做作。
 
-First MVP can be:
+降低風險的做法：職業定位慢慢加深、先引導再限制、小心控制高階工具與武器的門檻、每個階段都讓朋友看得懂、靠手動測試與玩家回饋驗證。
 
-- FTB Quests class selection or class training tasks.
-- Basic GameStages names.
-- Class setup text pages.
-- Starter weapon or starter role framing.
-- Small number of class-specific tasks.
+## 10. 使用時機
 
-First MVP should not include:
-
-- Full item locks.
-- Full damage rewriting.
-- Complete transfer system.
-- Full subclass system.
-- Fusion class mechanics.
-- All TaCZ / Iron's / Better Combat systems at once.
-- Endgame godforging.
-
-Always keep batch size small and testable.
-
-## 9. Risks
-
-- Gunner can dominate if firearms are too strong, too cheap, or unlocked too early.
-- Vanguard can feel bad if melee risk is not rewarded.
-- Arcanist can become either too weak early or too universal later.
-- Class restrictions can frustrate players if introduced before the content is fun.
-- Too many systems at once can turn EG:SF into a confusing mixed pack.
-- Calamity-like progression can become grindy if rewards are only numbers.
-- Boss Gates can feel artificial if they do not connect to visible player goals.
-
-Mitigation:
-
-- Introduce class identity gradually.
-- Use quests and guidance before hard restrictions.
-- Gate high-tier tools and weapons carefully.
-- Keep each stage readable for friends.
-- Validate with manual testing and player feedback.
-
-## 10. Future Use
-
-- Use this file when planning v0.9.x Class Identity Expansion.
-- Use it when deciding how TaCZ, Iron's Spells, Better Combat, Simply Swords, Artifacts, Curios, and future combat systems should fit.
-- Use it when designing Guild Tier, Class Setup, Boss Gate, transfer, subclass, or fusion class documents.
-- Do not use it as proof that class systems are already implemented.
-- For implementation truth, check active FTB Quests, KubeJS, packwiz metadata, release notes, and `docs/PROGRESSION_OVERVIEW.md`.
+規劃職業、Guild Tier、Class Setup、Boss Gate、轉職、副職或融合職業時使用；決定 TaCZ、Iron's Spells、Better Combat、Simply Swords、Artifacts、Curios 等戰鬥系統怎麼放進進度時也用。§0 的「已實作／還沒做」以外的內容都是設計，不代表已經做了。
 
 ## 11. 設計對話細節補錄（2026-12-02）
 
@@ -246,7 +163,7 @@ Mitigation:
 
 工具：FTB Quests 顯示職業任務與解鎖，GameStages 記錄職業與階段，KubeJS 實際限制使用，ItemStages 可選。
 
-現況：`kubejs/server_scripts/eg_classes.js` 只保證每人一個職業並給加成，還沒有任何裝備限制。
+現況：`kubejs/server_scripts/eg_classes.js` 只保證每人一個職業並給加成，沒有依職業限制裝備。另外有依「進度」鎖的門檻（`eg_armor_gates.js`、`eg_tacz_gates.js`、`eg_simplyswords_gates.js`、`eg_iss_gates.js`、`eg_gun_enchant_gates.js`）：強力的防具、槍械、武器、高階墨水與槍械附魔只從公會任務拿得到，但任何職業都能用。
 
 ### 11.2 轉職
 
@@ -264,7 +181,7 @@ Mitigation:
 - 轉銃士：提交基礎彈藥、用手槍擊殺 25 隻怪、完成射擊訓練、提交軍械許可證。
 - 轉奧術師：製作基礎法術材料、施放 30 次法術、擊殺 15 隻怪、提交奧術墨水或魔力水晶。
 
-現況：Ch1 的職業登記可以無限次改領，改領就換職業，沒有次數或冷卻限制。
+現況：Ch1 的職業登記試用期免費轉職一次，之後每次要 8 個裂隙通量（#90），沒有冷卻，也沒有副職。
 
 ### 11.3 三線共同門檻（Guild Tier 範例）
 

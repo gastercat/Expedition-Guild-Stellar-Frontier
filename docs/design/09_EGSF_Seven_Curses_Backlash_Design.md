@@ -2,14 +2,14 @@
 
 Status: design source / proposed draft，第 9 節的開放決策尚待 Project Maintainer 決定，尚未核准實作
 Project: Expedition Guild: Stellar Frontier / 遠征公會：星界邊境
-Last Updated: 2026-11-18
+Last Updated: 2026-12-06
 Use: 評估是否以 Enigmatic Legacy 的 Ring of the Seven Curses（七詛咒之戒）作為 Forbidden Debt 的「世界反噬」懲罰，並整理需要 Project Maintainer 決定的事項。
 Do Not Use For: 當前實作真相、已核准的 mod 清單、已確認的平衡數值，或 Astral Infusion（星界灌注）相關設計。
 
 > Note:
 > 這是一份設計來源文件，內容是提案，沒有任何決策已拍板，也不代表已核准實作。
-> Enigmatic Legacy 目前沒有安裝在本模組包，本檔所有可行性判斷都是 static evidence（讀取 jar 內的 `mods.toml`、`LICENSE.md` 與參考實例的 config 檔），沒有任何一項經過 runtime 驗證。
-> 加入 Enigmatic Legacy 必須另外取得 Project Maintainer 的指示（見 [`AGENTS.md`](../../AGENTS.md) 的「授權」一節），本檔不授權任何 mod、KubeJS、config 或 quest 變更。
+> 2026-12-06 更新：Enigmatic Legacy 已在 2026-12-02 加入模組包，但只當遺物鑑定所秘藏池的獎勵，七詛咒之戒的出生贈送與其他取得方式都關掉了（設定見 [`COMPATIBILITY.md`](../operations/COMPATIBILITY.md)）。本檔的反噬機制仍然沒有實作；下面的可行性判斷寫於安裝之前，是 static evidence（讀取 jar 內的 `mods.toml`、`LICENSE.md` 與參考實例的 config 檔），沒有經過 runtime 驗證。
+> 本檔不授權任何 KubeJS、config 或 quest 變更。
 > 若要確認當前實作狀態，請檢查 docs/PROGRESSION_OVERVIEW.md、CHANGELOG.md、active FTB Quests files、KubeJS，以及 packwiz metadata。
 
 ## 0. 摘要
