@@ -26,6 +26,12 @@
 - 需要任務、config、KubeJS、掉落表、配方或平衡的配套嗎？
 - 能不能拆成一小批來測？
 
+決定章節核心玩法的 mod（守城、Boss、地城）再多回答三題。這三題來自 Invasion-Mod 的教訓，見 §7.1 的「反面教材」：
+
+- 敵人從哪裡來？玩家能不能事先知道方向，選地形、設防線？
+- 敵人的傷害類型會不會讓某個職業失去定位？例如大量魔法或無視護甲的傷害，前鋒就扛不住。
+- 在上面蓋內容（Boss、任務、script）之前，有沒有先用三職業多人實際玩過一次？
+
 ## 3. 現況盤點優先
 
 1. 看 repo 目前的狀態。
@@ -119,6 +125,44 @@
 | Alex's Mobs | 延後 | 第一版不加，除非之後重新審核 |
 | Terramity 的附加 mod | 第一版不加 | 本體只當異常、災厄風格的支線內容 |
 | Forbidden & Arcanus 深度整合 | 延後 | 等之後規劃魔法與禁忌材料時再說 |
+| Invasion-Mod (Fork) | 準備換掉（2026-12-07） | RC 多人守城玩不起來，見下面的「反面教材」。試用 Gateways to Eternity 取代（PR #146） |
+
+#### 反面教材：Invasion-Mod (Fork)
+
+**時間線**
+
+- 2026-11-30：PR #47 加入，作為 Ch4 守城的核心。同一天 PR #49 在它上面做了 Ch5 火龍。
+- 2026-12-04～06：陸續加上死者之王（Ch4 第 5 波）、守城控制 script（PR #117），以及 RC 回饋的修正。
+- 2026-12-06：第一次三人、三職業實際守城，玩不起來。
+
+**RC 發生了什麼**
+
+- 入侵怪從四面八方來，還會從 Nexus 外 80～90 格的地底一路挖上來。
+- 前鋒沒辦法預判進攻方向，又一直遇到魔法傷害和無視護甲的敵人，根本扛不住。
+- 最後三個人不是合作守城，而是在不同方位各自混戰。三職業分工（前鋒承壓、銃士守城、奧術師控場）完全沒有發揮。
+- Ch5 的火龍也沒有飛過來，原因到換掉之前都沒查清楚。
+
+**警訊其實一開始就在**
+
+加入當天，`COMPATIBILITY.md` 就寫了這些風險，但當時都接受了：
+
+- Modrinth 下載量約 2,100，作者說明移植時用了 AI 工具，版本更新頻繁。
+- 多人與 dedicated server 的穩定性要另外測。
+- 入侵怪會破壞方塊。
+- jar 裡有 1.21 格式的資料，1.20.1 讀不到，要靠 KubeJS 補 tag、覆寫掉落表才能正常運作。
+
+**補丁一直疊上去**
+
+為了讓它能用，前後加了：`eg_invasion_compat.js`（補 tag）、`kubejs/data/invmod/` 的掉落表覆寫、280 行的 `eg_siege_control.js`（無人暫停、判斷章節、限制最後一波、撤退），還有火龍的多次修正（從 NBT 讀波次、改召喚高度、改從遠方飛入）。這些補丁都在處理 mod 的行為不符合需求，但沒有一個能解決「戰場不可控」這個根本問題。
+
+**學到的事**
+
+1. **多人守城的關鍵是戰場可不可控**，不是怪物多不多、波次多華麗。Minecraft 是沙盒，地形和路線不受限制時，多人防守一定會散開。
+2. **先多人實測，再往上蓋內容。** 死者之王、火龍和守城控制都蓋在一個沒有三人實際玩過的系統上，換掉時要一起重做。
+3. **補丁越疊越多時，要停下來問是不是選錯 mod。** 補丁通常只能修症狀，修不了設計方向。
+4. **加入當天寫下的風險不是寫完就好。** 如果風險會影響這一章的核心玩法，就要在上面蓋內容之前先驗證。
+
+這些教訓已經寫進 §2 的審核問題。
 
 #### 已取代的決定
 
@@ -127,7 +171,7 @@
 | 舊決定 | 現況 | 原因 |
 | --- | --- | --- |
 | Create 鎖在 `1.20.1-0.5.1.j` 並 pin，不使用 Create 6 | 已整包遷移到 Create 6.x | 2026-07-08 跟 Ad Astra `1.15.20` 一起升級；不要降回去，見 `COMPATIBILITY.md` |
-| 守城用 Defend Your Base、The Hordes、Wave Defense、Base Raid + Illager Invasion | 改用 Invasion-Mod (Fork) | Ch4 守城以 Nexus 波次為核心，已實作 |
+| 守城用 Defend Your Base、The Hordes、Wave Defense、Base Raid + Illager Invasion | 先改用 Invasion-Mod (Fork)，2026-12-07 起試用 Gateways to Eternity 取代 | Invasion 在 RC 多人守城時玩不起來（見上面的「反面教材」）。The Hordes 圍著玩家四面生成、Wave Defense 版本還在 0.2.x，所以這次沒有選它們 |
 | TaCZ 在 v0.8.2、Iron's Spells 在 v0.8.1 做技術測試 | 兩者都已在 `v0.9.0` 成為 Gunner、Arcanist 的基礎 | 時程已完成 |
 
 工具類（不是 mod，記錄評估結果）：`dcd887/mc-modpack-mcp`、`dcd887/minecraft-mcp-server`、`justinscott12/modrinth-mcp`、`chouzz/minecraft-mod-dev`、`OGMatrix/mcmodding-mcp`、`Riloox/minecraft-mod-builder`、`cuspymd/mcp-server-mod` 都不採用。它們大多針對 Fabric/NeoForge 的 mod 開發或較新的 Minecraft 版本；產生 SNBT/KubeJS 的工具沒有語法來源，違反 `AGENTS.md` 規則 3；repo 已有 `/quest`、`/kubejs`、`/smoke` 處理同樣的事。
