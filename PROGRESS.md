@@ -36,6 +36,11 @@
 - #89 所有 command reward 加上 `elevate_perms`（非 OP 玩家才拿得到 stage、法術捲軸）。
 - #90 起始裝備每人一份、Ch1 付費轉職（試用期免費一次，之後 8 個裂隙通量）。
 - #91 GraveStone 墓碑（含 Curios 飾品欄）與 Ch0「公會死亡保險」`keepInventory` 切換。
+- #129 RC 回饋：火龍生成在 Nexus 外 64 格再飛過來、死者之王 3000 血、Terramity 鑑定改成 16 個靈魂換基本池，新增 Spectral Soul 與 Warden Soul 鑑定。
+- #131 Ch1–3 要先完成前一章才能開始。
+- #132 Guild Tier：名字前面的階級、Tab 名單排序、全服晉升公告與附近 16 格的音效（換字母 `terramity:ascendedtop`、加星 `invmod:block.nexus.chime`）。
+- #133 Ch0–5 指令獎勵的名稱與圖示、銃士附魔書的附魔名稱。要確認三選一畫面顯示的是任務檔寫的名稱，而不是「附魔書」。
+- #134 拿錯職業或還沒解到那一章的武器，傷害只剩 25%（槍、前鋒進化武器、法術）。法術用 `getPlayer()` 找施法者是第一次用，最需要確認。
 
 ## TODO
 
