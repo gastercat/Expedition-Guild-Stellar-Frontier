@@ -7,7 +7,7 @@
 // chat. Display only: monster scaling stays per chapter in
 // eg_difficulty_tiers.js.
 //
-// How: one vanilla scoreboard team per rank (GT_TEAM_PREFIX + index), with a
+// How: one vanilla scoreboard team per rank (gtTeamName), with a
 // coloured prefix. A player is moved to the team of their rank on login and
 // whenever a stage changes. Nothing else in the pack uses vanilla teams
 // (checked 2026-12-06: no `team add/join` in kubejs/ or config/; FTB Teams
@@ -75,8 +75,26 @@ const GT_STYLES = {
   S: { gradient: ['#7B2CBF', '#00F5D4', '#FFE66D'], bold: true }
 }
 
-const GT_TEAM_PREFIX = 'eg_tier_'
+// Team names sort the tab list: vanilla orders players by team name, so the
+// highest rank gets the lowest number (S = egsf_rank_00 ... F = egsf_rank_11).
+const GT_TEAM_PREFIX = 'egsf_rank_'
+const GT_SOUND_RANGE = 16 // blocks around the promoted player that hear the sound
 let gtTeamsReady = false
+
+function gtTeamName(rankIndex) {
+  const order = GT_RANKS.length - 1 - rankIndex
+  return GT_TEAM_PREFIX + (order < 10 ? '0' : '') + order
+}
+
+// Rank index of the team the player is in now, or -1 (no rank team yet).
+// Entity#getTeam / PlayerTeam#getName: vanilla (Mojang names).
+function gtCurrentRank(player) {
+  const team = player.getTeam()
+  if (!team) return -1
+  const name = String(team.getName())
+  if (name.indexOf(GT_TEAM_PREFIX) !== 0) return -1
+  return GT_RANKS.length - 1 - parseInt(name.substring(GT_TEAM_PREFIX.length), 10)
+}
 
 function gtStars(rank) {
   let stars = ''
@@ -128,7 +146,7 @@ function gtPrefixComponent(rank) {
 
 function gtSetupTeams(server) {
   GT_RANKS.forEach((rank, i) => {
-    let team = GT_TEAM_PREFIX + i
+    let team = gtTeamName(i)
     let prefix = JSON.stringify(gtPrefixComponent(rank))
     // add fails harmlessly when the team already exists (saved with the world)
     server.runCommandSilent(`team add ${team}`)
@@ -148,12 +166,45 @@ function gtPlayerRank(player) {
   return rank
 }
 
-function gtSync(player) {
+// Sound for a promotion, heard by everyone within GT_SOUND_RANGE blocks.
+// Returns a sound event id. Chosen by the Project Maintainer (2026-12-06):
+// - new letter: Terramity's ascension sound (subtitle "Ascension Success",
+//   terramity sounds.json "ascendedtop")
+// - new star: the Invasion Nexus chime (invmod sounds.json "block.nexus.chime")
+// Both mods are installed on every client. A renamed or removed id fails
+// silently (no sound, no error), so keep the ids only here.
+function gtPromotionSound(oldRank, newRank) {
+  const letterChanged = GT_RANKS[oldRank].letter !== GT_RANKS[newRank].letter
+  return letterChanged ? 'terramity:ascendedtop' : 'invmod:block.nexus.chime'
+}
+
+// Server-wide message and a local sound when a player's rank goes up.
+function gtAnnounce(player, oldRank, newRank) {
+  const server = player.getServer()
+  const name = player.getName().getString()
+  const badge = gtPrefixComponent(GT_RANKS[newRank])
+  const message = { text: '', extra: [
+    { text: '[公會公告] ', color: 'gold' },
+    { text: name, color: 'white' },
+    { text: ' 晉升為 ', color: 'gray' },
+    badge
+  ] }
+  server.runCommandSilent(`tellraw @a ${JSON.stringify(message)}`)
+  const sound = gtPromotionSound(oldRank, newRank)
+  server.runCommandSilent(`execute at ${name} run playsound ${sound} player @a[distance=..${GT_SOUND_RANGE}] ~ ~ ~ 1 1`)
+}
+
+// Move the player to the team of their rank. announce: only for stage
+// changes, so logging in never broadcasts.
+function gtSync(player, announce) {
   const server = player.getServer()
   if (!gtTeamsReady) gtSetupTeams(server)
   const name = player.getName().getString()
+  const oldRank = gtCurrentRank(player)
   const rank = gtPlayerRank(player)
-  server.runCommandSilent(`team join ${GT_TEAM_PREFIX}${rank} ${name}`)
+  if (oldRank === rank) return
+  server.runCommandSilent(`team join ${gtTeamName(rank)} ${name}`)
+  if (announce && oldRank >= 0 && rank > oldRank) gtAnnounce(player, oldRank, rank)
 }
 
 // Rhino pitfall (VERIFIED_FORMATS.md): logic in plain functions, handlers only
@@ -168,7 +219,7 @@ ServerEvents.loaded(event => {
 
 PlayerEvents.loggedIn(event => {
   try {
-    gtSync(event.player)
+    gtSync(event.player, false)
   } catch (e) {
     console.error(`[Expedition Guild] Guild tier error: ${e}`)
   }
@@ -178,7 +229,7 @@ PlayerEvents.loggedIn(event => {
 function gtOnStageChange(event) {
   if (!GT_CHAPTER_STAGES.includes(event.stage)) return
   const player = event.player
-  player.getServer().scheduleInTicks(1, () => gtSync(player))
+  player.getServer().scheduleInTicks(1, () => gtSync(player, true))
 }
 
 GameStageEvents.stageAdded(event => {
