@@ -196,7 +196,7 @@
 	}, {
 		can_repeat: true
 		dependencies: ["7E00000000000001"]
-		description: ["地城裡的怪偶爾會掉一團發光的 Lost Soul。鑑定師說這是「別的世界漏進來的東西」，收 4 團換一次基本池。"]
+		description: ["Lost Soul 會出現在陵墓裡，Duskrok 和試煉尖塔的怪也會掉。鑑定師說這是「別的世界漏進來的東西」，一次收 16 團，換一次基本池。"]
 		icon: "terramity:lost_soul"
 		id: "7E00000000000018"
 		rewards: [{
@@ -206,19 +206,19 @@
 		}]
 		tasks: [{
 			consume_items: true
-			count: 4
+			count: 16
 			id: "7F00000000000039"
 			item: "terramity:lost_soul"
-			title: "交出 4 個 Lost Soul"
+			title: "交出 16 個 Lost Soul"
 			type: "item"
 		}]
 		title: "鑑定：Lost Soul"
-		x: -1.5d
-		y: -1.2d
+		x: -2.0d
+		y: -2.2d
 	}, {
 		can_repeat: true
 		dependencies: ["7E00000000000001"]
-		description: ["下界的怪身上會長出黑紅色的 Chthonic Crystal，摸起來是熱的。鑑定師收 4 個換一次基本池。"]
+		description: ["Chthonic Crystal 藏在下界的 brimslag 裡，玄武岩三角洲最多，要用 Terramity 的高階鎬（virentium 以上）才挖得動。摸起來是熱的，鑑定師戴手套收 16 個，換一次基本池。"]
 		icon: "terramity:chthonic_crystal"
 		id: "7E00000000000019"
 		rewards: [{
@@ -228,37 +228,79 @@
 		}]
 		tasks: [{
 			consume_items: true
-			count: 4
+			count: 16
 			id: "7F0000000000003B"
 			item: "terramity:chthonic_crystal"
-			title: "交出 4 個 Chthonic Crystal"
+			title: "交出 16 個 Chthonic Crystal"
 			type: "item"
 		}]
 		title: "鑑定：Chthonic Crystal"
-		x: -1.5d
-		y: 0.0d
+		x: -2.7d
+		y: -1.2d
 	}, {
 		can_repeat: true
 		dependencies: ["7E00000000000001"]
-		description: ["Accursed Soul 是比較凶的怪才會掉的，裡面像有東西在敲。鑑定師收 2 團換一次進階池，收完馬上去洗手。"]
+		description: ["打破怪物生成器就會掉一團 Accursed Soul，裡面像有東西在敲。生成器到處都是，所以鑑定師只肯一次收 16 團換基本池，收完馬上去洗手。"]
 		icon: "terramity:accursed_soul"
 		id: "7E0000000000001A"
 		rewards: [{
 			id: "7F0000000000003C"
+			table_id: 7998392938210001057L
+			type: "random"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 16
+			id: "7F0000000000003D"
+			item: "terramity:accursed_soul"
+			title: "交出 16 個 Accursed Soul"
+			type: "item"
+		}]
+		title: "鑑定：Accursed Soul"
+		x: -3.0d
+		y: 0.0d
+	}, {
+		can_repeat: true
+		dependencies: ["7E00000000000001"]
+		description: ["Spectral Soul 要自己合成：Lost Soul、Accursed Soul、Spiteful Soul（殺村民或 Hellrok 會掉）再加上銥和虹彩碎片，配方用 JEI 查得到。三種靈魂湊齊代表你把這個世界的怪地方都跑過一輪了，鑑定師收 1 個換一次進階池。"]
+		icon: "terramity:spectral_soul"
+		id: "7E0000000000001B"
+		rewards: [{
+			id: "7F0000000000003E"
 			table_id: 7998392938210001058L
 			type: "random"
 		}]
 		tasks: [{
 			consume_items: true
-			count: 2
-			id: "7F0000000000003D"
-			item: "terramity:accursed_soul"
-			title: "交出 2 個 Accursed Soul"
+			id: "7F0000000000003F"
+			item: "terramity:spectral_soul"
+			title: "交出 1 個 Spectral Soul"
 			type: "item"
 		}]
-		title: "鑑定：Accursed Soul"
-		x: -1.5d
+		title: "鑑定：Spectral Soul"
+		x: -2.7d
 		y: 1.2d
+	}, {
+		can_repeat: true
+		dependencies: ["7E00000000000001"]
+		description: ["打倒 Warden 才拿得到 Warden Soul。鑑定師聽到這個名字就把聲音壓得很低：「你真的去古城把那個東西打倒了？」收 1 個換一次秘藏池。"]
+		icon: "terramity:warden_soul"
+		id: "7E0000000000001C"
+		rewards: [{
+			id: "7F00000000000040"
+			table_id: 7998392938210001059L
+			type: "random"
+		}]
+		tasks: [{
+			consume_items: true
+			id: "7F00000000000041"
+			item: "terramity:warden_soul"
+			title: "交出 1 個 Warden Soul"
+			type: "item"
+		}]
+		title: "鑑定：Warden Soul"
+		x: -2.0d
+		y: 2.2d
 	}]
 	title: "遺物鑑定所"
 }

@@ -66,7 +66,7 @@ hash = "a1dacc98334bdac183ed860ac8ef573a1de7a639d25777938c39d4c3b28260a3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
-hash = "e8b2e930f29dc29c1cd1ddcc815a20abb039e648c617b50af6f3f8ab38d27918"
+hash = "fc99fde3e504e8e56843aed64f26077bc85df273624ae093fedc20b90baac89d"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -230,7 +230,7 @@ hash = "dbe235f833ce2407b70d008f1ff0028f43fec0d049f0a99de11a4a8985157499"
 
 [[files]]
 file = "kubejs/server_scripts/eg_ch4_dead_king.js"
-hash = "7e85de9f936161a60aa84112a98c9bf464852f5ffba12cfe14c84502a8f35207"
+hash = "8e9c0854fbb5c1e9d0f75a93fbbed539240a67cf1014676908a4f73bab84ce15"
 
 [[files]]
 file = "kubejs/server_scripts/eg_classes.js"
@@ -246,7 +246,7 @@ hash = "6b74eb2efd4bb955c8e2d53310f442672731f19e43fbb4118bbc766eee07f26d"
 
 [[files]]
 file = "kubejs/server_scripts/eg_dragon_finale.js"
-hash = "5dd500362991ad82f2928eb8ab5a3ca175b1a12178b86bfa82b7f74679711b67"
+hash = "376d65eddf7fe908e964a79fad10651eeec35a0ed2c5581e2e3e048f24ac7616"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gun_enchant_gates.js"

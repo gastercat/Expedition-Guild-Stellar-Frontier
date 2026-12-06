@@ -23,6 +23,10 @@
 // - irons_spellbooks:dead_king, Iron's Spells 'n Spellbooks 1.20.1-3.16.4
 //   (entity/mobs/dead_king_boss/DeadKingBoss, in forge:bosses). Default max
 //   health 500, armor 15, attack damage 10 (DeadKingBoss#prepareAttributes).
+//   500 was far too little for a group in RC (2026-12-06), so its max health
+//   is raised to DK_HEALTH with LivingEntity.modifyAttribute (KubeJS, used on
+//   players in eg_classes.js; VERIFIED_FORMATS.md) one tick after it spawns.
+//   Above 1024 needs AttributeFix, as for the dragon.
 // - level.getEntitiesWithin(box.inflate(r)), entity.isPlayer(), player.stages
 //   as in eg_vanguard_war_cry.js / eg_gunner_threat.js.
 // - creeper_artillery:creeper_gunner, Creeper Artillery 0.3.4-alpha
@@ -40,6 +44,8 @@ const DK_DONE_STAGE = 'eg.chapter.4.first_defense'
 const DK_FLAG = 'egDeadKingSummoned'
 const DK_TAG = 'eg_ch4_dead_king'
 const DK_GUNNER_TAG = 'eg_ch4_dead_king_gunner'
+const DK_HEALTH = 3000
+const DK_HEALTH_ID = 'eg_dead_king_health' // KubeJS derives the modifier UUID from this
 const DK_GUNNERS = 3 // Creeper Gunners escorting the Dead King
 const DK_GUNNER_OFFSETS = [[6, 0], [-6, 0], [0, 6]] // blocks from the Dead King, one per gunner
 let dkLogged = false
@@ -110,6 +116,23 @@ function dkOnNexusOpened(event) {
   }
 }
 
+function dkRaiseHealth(entity) {
+  const extra = DK_HEALTH - entity.getMaxHealth()
+  if (extra <= 0) return
+  entity.modifyAttribute('minecraft:generic.max_health', DK_HEALTH_ID, extra, 'addition')
+  entity.setHealth(entity.getMaxHealth())
+  console.info(`[Expedition Guild] Dead King health: ${entity.getHealth()} / ${entity.getMaxHealth()}`)
+}
+
+function dkOnSpawned(entity) {
+  if (!entity.isLiving()) return
+  if (String(entity.type) === 'irons_spellbooks:dead_king') {
+    if (entity.getTags().contains(DK_TAG)) entity.getServer().scheduleInTicks(1, () => dkRaiseHealth(entity))
+    return
+  }
+  dkOnInvader(entity)
+}
+
 // Rhino pitfall (VERIFIED_FORMATS.md): keep logic in plain functions and only
 // wrap the call in try/catch.
 BlockEvents.rightClicked('invmod:nexus_core', event => {
@@ -122,7 +145,7 @@ BlockEvents.rightClicked('invmod:nexus_core', event => {
 
 EntityEvents.spawned(event => {
   try {
-    if (event.entity.isLiving()) dkOnInvader(event.entity)
+    dkOnSpawned(event.entity)
   } catch (e) {
     console.error(`[Expedition Guild] Dead King error: ${e}`)
   }
