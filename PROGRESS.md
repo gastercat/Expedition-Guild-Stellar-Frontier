@@ -13,6 +13,7 @@
 - 2026-11-29 決定：`v0.8.2` 之後不再發佈朋友測試版，直接開發到正式版 `v1.0.0`。中間的版本號（例如 `v0.9.0`）只當開發里程碑，不另外發佈。
 - `v0.9.0` Class Identity Expansion 已於 2026-11-29 達成：三職業都能玩（Vanguard 三選一近戰武器與荊棘吊墜、Gunner 格洛克 17、Arcanist 初學者日誌與起始法術）。
 - 目前目標是 `v1.0.0`：Ch0–5 小而完整，以 Ice and Fire CE 的龍作為結局；Ch6–11 留到 1.0 之後，2026-12-04 起在任務書中隱藏（`always_invisible: true`）。各章 Boss：Ch3 Naga、Ch4 死者之王（帶 3 隻 Creeper Gunner）、Ch5 火龍。每個 Boss 加入前先確認生成方式、難度與是否有 `forge:bosses` 標籤。
+- 主選單門面（2026-12-06 決定排在 v1.0.0 前）：FancyMenu 版面、背景與 logo 已加入，要在遊戲內確認排版與不同解析度。
 - 正式版前先發 `v1.0.0-rc1` 做外部測試，必測項目（至少 2 人連線、Windows 內顯、不用指令打到 Naga）見 [`TESTING_GUIDE.md`](docs/testing/TESTING_GUIDE.md)。
 
 ## 已合併、尚未在遊戲內測試
