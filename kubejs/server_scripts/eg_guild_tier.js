@@ -14,7 +14,7 @@
 // keeps its own data).
 //
 // Sources:
-// - /team add|modify|join|leave: vanilla 1.20.1. prefix takes a JSON text
+// - /team add|modify|join: vanilla 1.20.1. prefix takes a JSON text
 //   component (hex colours and bold allowed). The team "color" option is not
 //   set, so the player name keeps its default colour.
 // - ServerEvents.loaded (bindings/event/ServerEvents LOADED,
@@ -40,7 +40,7 @@ const GT_CHAPTER_STAGES = [
 
 // One entry per finished chapter (index = chapter number).
 const GT_RANKS = [
-  { letter: 'F', stars: 0 }, // Ch0
+  { letter: 'F', stars: 0 }, // joined the guild (also after Ch0)
   { letter: 'E', stars: 0 }, // Ch1
   { letter: 'E', stars: 1 }, // Ch2
   { letter: 'D', stars: 0 }, // Ch3 Naga
@@ -138,9 +138,10 @@ function gtSetupTeams(server) {
   console.info(`[Expedition Guild] Guild tier: ${GT_RANKS.length} teams ready`)
 }
 
-// Highest finished chapter, or -1 before Ch0 is done.
+// Highest finished chapter. A new player starts at F (index 0) on first
+// login (Project Maintainer, 2026-12-06), so finishing Ch0 keeps F.
 function gtPlayerRank(player) {
-  let rank = -1
+  let rank = 0
   GT_CHAPTER_STAGES.forEach((stage, i) => {
     if (player.stages.has(stage)) rank = i
   })
@@ -152,10 +153,6 @@ function gtSync(player) {
   if (!gtTeamsReady) gtSetupTeams(server)
   const name = player.getName().getString()
   const rank = gtPlayerRank(player)
-  if (rank < 0) {
-    server.runCommandSilent(`team leave ${name}`)
-    return
-  }
   server.runCommandSilent(`team join ${GT_TEAM_PREFIX}${rank} ${name}`)
 }
 

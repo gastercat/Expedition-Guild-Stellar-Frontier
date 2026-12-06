@@ -250,7 +250,7 @@ hash = "376d65eddf7fe908e964a79fad10651eeec35a0ed2c5581e2e3e048f24ac7616"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_tier.js"
-hash = "079b36975cd131ccf512f481bb845c0903d7c207492806c09f0c8d4cc18e0c28"
+hash = "e5fa4e7ccbbef9ed8f7231172f4802af0003aad3545883ebb27a70e78eedf14b"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gun_enchant_gates.js"
