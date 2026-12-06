@@ -318,6 +318,11 @@ hash = "d7a30358cb8314c296fec14e4ea74b8301edf093d6054dafac121e8fe9ac434f"
 metafile = true
 
 [[files]]
+file = "mods/aggroindicator.pw.toml"
+hash = "2c578838e9c602dcb0e30474eb08519c81960736bde210d2ff5fb2fc0bb25fd1"
+metafile = true
+
+[[files]]
 file = "mods/appleskin.pw.toml"
 hash = "8d0321177fed4a0b48554c40158b43db62f6cdaa768f584ef6a11575dfaa6223"
 metafile = true

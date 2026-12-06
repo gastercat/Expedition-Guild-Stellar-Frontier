@@ -138,7 +138,7 @@
 
 | Mod | 1.20.1 Forge 版本（來源） | 可能的角色 | 時程建議 | 注意事項 |
 | --- | --- | --- | --- | --- |
-| Aggro Indicator | `1.1.5`（Modrinth） | 怪物鎖定玩家時頭上出現提示，讓 Vanguard 看得到戰吼有沒有拉到 | v1.0 可加 | client-only，風險低 |
+| Aggro Indicator | `1.1.5`（Modrinth） | 怪物鎖定玩家時頭上出現提示，讓 Vanguard 看得到戰吼有沒有拉到 | 2026-12-06 已加入 | server 和玩家端都要裝（server 偵測、封包通知）；有渲染 mixin |
 | Mowzie's Mobs | `1.8.2`（Modrinth） | 中期 Boss 與菁英怪 | 1.0 後，Ch6 起 | Boss 候選見 §7.4 |
 | Meet Your Fight | `1.6.2`（Modrinth） | Boss 認證戰 | 1.0 後 | Boss 候選見 §7.4 |
 | Bosses of Mass Destruction | `1.1.2`（CurseForge，非官方 Forge 移植，2024-01） | 後期 Boss | 1.0 後 | 1.20.1 版已停更；需要 CerbonsApi |

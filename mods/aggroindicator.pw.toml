@@ -1,0 +1,13 @@
+name = "Aggro Indicator"
+filename = "aggroindicator-1.1.5+forge1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/RpUNthCL/versions/wBZ89Dkf/aggroindicator-1.1.5%2Bforge1.20.1.jar"
+hash-format = "sha512"
+hash = "222c804f0d4cd9ef312fd746a9bdeebf11da9b96c04038465cc624c771efaef40f1467acd49b5b5ea0693cc42b069434ea6a1cccd16a3b7cf915b54a6665ae93"
+
+[update]
+[update.modrinth]
+mod-id = "RpUNthCL"
+version = "wBZ89Dkf"
