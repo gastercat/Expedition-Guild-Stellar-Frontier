@@ -93,7 +93,7 @@
 		y: 1.2d
 	}, {
 		dependencies: ["4C2B2C99F742D0A1", "2F9C47CC7893F1E8", "7D17E7834C36E91D"]
-		description: ["公會的出勤習慣：遇到新東西，先查 JEI、再看 Jade、標上地圖，最後回任務書回報。做完這一則，你就是正式成員了。"]
+		description: ["公會的出勤習慣：遇到新東西，先查 JEI、再看 Jade、標上地圖，最後回任務書回報。做完這一則，你就是正式成員了。名字前面那塊灰灰的 [F · 微塵] 是你的公會階級：打倒大 Boss 換字母，其他章節加一顆星，大家一眼就看得出你走到哪了。"]
 		icon: "minecraft:writable_book"
 		id: "6A5D13B0E91C4F27"
 		rewards: [{
