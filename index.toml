@@ -22,7 +22,7 @@ hash = "66a243d3abb2401ba532c5307e58cfc3e2a410fce3c282561223f7e67b5b7b27"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "e4e7104078f13e8810bea42313e74aae06c32d386ce5238a47866cd6fbc165c9"
+hash = "69d5351d8e580f61d85bf5300c65b592a9365f7d6534b2fa6bdd9ac92a017d98"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -121,6 +121,10 @@ file = "kubejs/assets/twilightforest/shaders/core/aurora/aurora.fsh"
 hash = "5bc9923f8a40d59414d643b189cace9c44d5521b319f63d80ac0e358002641ac"
 
 [[files]]
+file = "kubejs/client_scripts/eg_spyglass_tooltip.js"
+hash = "9ca423313d3e0fea553ad4d51999ced883c543d6fcc0e5d1dc85f56f9485fa6f"
+
+[[files]]
 file = "kubejs/client_scripts/eg_vanguard_spell_resist_tooltip.js"
 hash = "c07cdf779f252c7eb958975cf76cb10c023992bda5fafd85f4b6166ab9f7a2fd"
 
@@ -146,7 +150,7 @@ hash = "cafe02f25d1507b415b081e4ca5c99702215927e98121655046eb972ab11faac"
 
 [[files]]
 file = "kubejs/data/egsf/functions/class/grant/gunner.mcfunction"
-hash = "be0e39a2da6a1269976daf75b3a38fe843fb7a8ad036a24d46c4ee117b3653ba"
+hash = "8fe6e10be5f5d32fbf4032ffcd58f7dabf19747349f7fea4a6befe34bc0a882c"
 
 [[files]]
 file = "kubejs/data/egsf/functions/class/grant/vanguard.mcfunction"
@@ -267,6 +271,10 @@ hash = "b9604b4fcf2aa97c2c3c3f137a7b7c148b9eaef127d7164ed5cdc1da7ea4bd7f"
 [[files]]
 file = "kubejs/server_scripts/eg_gunner_threat.js"
 hash = "555ef8a6325e71f430777bc8680756fa129dd0c84597e54fd4cb1810fe67a767"
+
+[[files]]
+file = "kubejs/server_scripts/eg_gunner_weak_point.js"
+hash = "19083e10f78e00292fbd9f0500ca061e2ff5b16648639d5e1fde8b186835f2bc"
 
 [[files]]
 file = "kubejs/server_scripts/eg_invasion_compat.js"
