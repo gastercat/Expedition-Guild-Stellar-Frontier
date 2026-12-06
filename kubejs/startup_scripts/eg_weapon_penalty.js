@@ -144,6 +144,12 @@ function wpOnSpellDamage(event) {
   const source = event.getSpellDamageSource()
   const player = source.getPlayer()
   if (!player) return
+  // Iron's projectiles (magic missile, lightning lance) call
+  // DamageSources.applyDamage from onHitEntity on both sides, so this event
+  // also fires on the client. There the client's stage data is used and the
+  // notice came up for the right class (RC, 2026-12-06), while the damage that
+  // counts is the server's. kjs$getServer is null on the client.
+  if (!player.getServer()) return
   const spellId = String(source.spell().getSpellId())
   const result = wpCheck(player, { cls: 'eg.class.arcanist', chapter: WP_SPELL_CHAPTER[spellId] })
   if (result.multiplier >= 1) return
