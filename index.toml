@@ -5,6 +5,10 @@ file = "config/cosmeticarmorreworked-common.toml"
 hash = "dd31558c1e5c9b2e679519323a197ff718c12a7f134a2fc10fbbf851449e6254"
 
 [[files]]
+file = "config/create-client.toml"
+hash = "cf4b9410c66ff09daeb0d8f4bb8d4150ecc1f769f0098b0cc636cf599c2f61ab"
+
+[[files]]
 file = "config/defaultoptions/keybindings.txt"
 hash = "646338b3d3cc6606ef0da3f8b0f54822bdfe8b186701869d87abdf3c10ce8280"
 
@@ -34,7 +38,7 @@ hash = "4c68ab99c906dd487952f61bf33c0635039a8bbff3f02099e3cd8272fe51b4aa"
 
 [[files]]
 file = "config/fancymenu/customization/egsf_title_screen.txt"
-hash = "8180677dfe2648d62685639260f5cf86e2c2ac988f73e96aee47d6a46b4e8664"
+hash = "f94d09d487f4eb7eb83d522181291923576a2e37f615b785c071ca069a46a538"
 
 [[files]]
 file = "config/fancymenu/options.txt"
@@ -111,6 +115,10 @@ hash = "07923613d04463d2a03849da80fcb575fff6824cfa4c8e5844fc12aaf4124f9d"
 [[files]]
 file = "config/ftbquests/quests/reward_tables/6f000000000000a3.snbt"
 hash = "d83f51d03f5f579dc6c93702f369cb5d6e0b923494715b1d5e7413df31a23c1b"
+
+[[files]]
+file = "config/iceandfire/iaf-client.json"
+hash = "20da926863a9dd1c7796a38d349c9da165d2e210cecbc6172d870082aff909aa"
 
 [[files]]
 file = "config/iceandfire/iaf-common.json"

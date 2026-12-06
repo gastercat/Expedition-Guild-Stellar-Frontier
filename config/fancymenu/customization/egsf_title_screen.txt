@@ -46,11 +46,12 @@ element {
   x = 14
   y = 94
   width = 200
-  height = 12
+  height = 14
   stay_on_screen = true
   source_mode = direct
   source = 遠征公會：星界邊境
   interactable = false
+  user_scrolling = false
 }
 
 vanilla_button {

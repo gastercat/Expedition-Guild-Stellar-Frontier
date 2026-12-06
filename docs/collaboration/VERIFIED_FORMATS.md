@@ -235,6 +235,17 @@ tasks: [{
 
 確認方法：遊戲內「模組 → 設定」畫面顯示的值。檔案沒被改寫不代表設定生效；Jupiter 解析失敗時會用預設值整份覆寫檔案。
 
+## FancyMenu 主選單版面（3.11.0）
+
+2026-12-06 `/smoke` 遊戲內確認（macOS，GUI 自動縮放）：`config/fancymenu/customization/egsf_title_screen.txt` 只寫需要的鍵就能載入，缺少的鍵用預設值（`ElementBuilder` 遇到 null 就跳過）。
+
+- 主選單要寫進 `config/fancymenu/customizablemenus.txt` 才會套用：`net.minecraft.client.gui.screens.TitleScreen {\n}`。
+- 背景：`menu_background { background_type = image ... image_path = [source:local]/config/fancymenu/assets/<檔名>.png }`，加上 `customization { action = backgroundoptions  keepaspectratio = true }` 會保持比例鋪滿。
+- 原版按鈕：`vanilla_button { element_type = vanilla_button  instance_identifier = mc_titlescreen_singleplayer_button  anchor_point = top-left  x = … }`。隱藏用 `anchor_point = vanilla` 加 `is_hidden = true`。ID 有 `mc_titlescreen_{singleplayer,multiplayer,options,quit,language,accessibility,realms}_button`、`forge_titlescreen_mods_button`、`minecraft_logo_widget`、`minecraft_splash_widget`。
+- 按鈕材質：`backgroundnormal`／`backgroundhovered` 加 `nine_slice_custom_background = true`。語言與協助工具按鈕的圖示畫在原版材質上，不要換材質。
+- 文字：`element { element_type = text_v2  source_mode = direct  source = <文字> }`。
+- **Ice and Fire 會蓋掉主選單**：它預設換成自己的書本主選單，要在 `config/iceandfire/iaf-client.json` 關掉 `customMainMenu`。Create 會在按鈕列插一顆設定按鈕，用 `create-client.toml` 的 `mainMenuConfigButtonRow = 0` 關掉。
+
 ## KubeJS 移除配方
 
 2026-11-29 遊戲內確認（kubejs-forge-2001.6.5）。用配方 ID 移除：
