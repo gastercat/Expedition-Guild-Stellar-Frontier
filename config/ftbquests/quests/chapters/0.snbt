@@ -75,7 +75,7 @@
 		id: "7D17E7834C36E91D"
 		rewards: [{
 			id: "0F00000000000006"
-			item: "minecraft:spyglass"
+			item: "minecraft:compass"
 			type: "item"
 		}, {
 			count: 8
