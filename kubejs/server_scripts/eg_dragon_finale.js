@@ -1,8 +1,11 @@
 // Expedition Guild: Chapter 5 finale, a fire dragon during the Nexus siege
 //
 // When the first invader of wave 8 (or later) spawns, one adult fire dragon
-// (Ice and Fire CE, stage 4) is summoned above it. It fights with its own AI;
-// it is not part of the invasion. One dragon per invasion. The flag resets
+// (Ice and Fire CE, stage 4) is summoned in the air DRAGON_DISTANCE blocks
+// from the Nexus and told to attack a player at the siege, so the players see
+// it fly in. It fights with its own AI; it is not part of the invasion.
+// (Until 2026-12-06 it was summoned right above the Nexus and looked like it
+// fell out of the sky; RC feedback.) One dragon per invasion. The flag resets
 // when a player opens an idle Nexus (block state lit=false), which is how a
 // new invasion is started, or when an invader from an earlier wave appears.
 // Waves alone are not enough: jumping straight to wave 8 with
@@ -14,9 +17,12 @@
 // "ForgeData" in the entity NBT, which KubeJS exposes as entity.nbt
 // (core/EntityKJS kjs$getNbt).
 //
-// The dragon's home is set to the Nexus the players opened, so when no player
-// is around it flies back and circles the Nexus (it does not damage the Nexus'
-// health: only invaders can). Its health is raised to DRAGON_HEALTH, which
+// The dragon's home is set to the Nexus the players opened (it does not damage
+// the Nexus' health: only invaders can). Home alone does not bring it over:
+// Ice and Fire's DragonAIReturnToRoost only runs while lookingForRoostAIFlag
+// is set, so the first target is given with Mob.setTarget, the same call the
+// Vanguard war cry uses on dragons (confirmed in game 2026-12-03). Flying:1b
+// is a saved field of EntityDragonBase, so it starts in the air. Its health is raised to DRAGON_HEALTH, which
 // needs AttributeFix (vanilla caps max health at 1024).
 // Confirmed in game on 2026-12-02: the dragon spawns with 10000 health.
 //
@@ -32,7 +38,9 @@
 
 const DRAGON_WAVE = 8
 const DRAGON_AGE_TICKS = 80 * 24000 // 80 days, stage 4
-const DRAGON_HEIGHT = 20 // blocks above the highest block at the invader's column
+const DRAGON_HEIGHT = 30 // blocks above the highest block where it appears
+const DRAGON_DISTANCE = 64 // blocks from the Nexus, in a random direction (inside simulation distance)
+const DRAGON_TARGET_RANGE = 96 // blocks around the Nexus that count as "at the siege"
 const DRAGON_FLAG = 'egDragonSummoned'
 const DRAGON_HEALTH = 10000
 const DRAGON_TAG = 'eg_finale_dragon'   // summoned by this script
@@ -75,13 +83,16 @@ function summonDragon(server, dimension, home) {
   // "positioned over" (vanilla 1.19.4+) moves to the top of the column, so the
   // dragon never appears inside a building (it got stuck in one in testing).
   // HasHomePosition/HomeArea* are read by Ice and Fire's EntityDragonBase.
-  const nbt = `{AgeTicks:${DRAGON_AGE_TICKS},PersistenceRequired:1b,Tags:["${DRAGON_TAG}"],` +
+  const angle = Math.random() * 2 * Math.PI
+  const x = home.x + Math.round(Math.cos(angle) * DRAGON_DISTANCE)
+  const z = home.z + Math.round(Math.sin(angle) * DRAGON_DISTANCE)
+  const nbt = `{AgeTicks:${DRAGON_AGE_TICKS},PersistenceRequired:1b,Flying:1b,Tags:["${DRAGON_TAG}"],` +
     `HasHomePosition:1b,HomeAreaX:${home.x},HomeAreaY:${home.y + 10},HomeAreaZ:${home.z}}`
-  const command = `execute in ${dimension} positioned ${home.x}.5 ${home.y} ${home.z}.5 ` +
+  const command = `execute in ${dimension} positioned ${x}.5 ${home.y} ${z}.5 ` +
     `positioned over motion_blocking run summon iceandfire:fire_dragon ~ ~${DRAGON_HEIGHT} ~ ${nbt}`
   // runCommand (not Silent) so a failing summon shows up in the log
   server.runCommand(command)
-  server.tell('§c[公會警報] 天空暗下來了。火龍朝 Nexus 飛來，守住它！')
+  server.tell('§c[公會警報] 遠方傳來翅膀拍動的聲音。火龍正朝 Nexus 飛來，守住它！')
   console.info(`[Expedition Guild] Dragon summoned: ${command}`)
 }
 
@@ -134,6 +145,30 @@ function onNexusOpened(event) {
   }
 }
 
+// The player the dragon flies at first. Returns a player entity or null.
+function pickDragonTarget(dragon, home) {
+  const dimension = String(dragon.level.dimension)
+  const players = []
+  dragon.getServer().getPlayers().forEach(p => {
+    if (String(p.level.dimension) !== dimension || !p.isAlive() || p.isSpectator() || p.isCreative()) return
+    let dx = p.getX() - home.x
+    let dz = p.getZ() - home.z
+    if (dx * dx + dz * dz <= DRAGON_TARGET_RANGE * DRAGON_TARGET_RANGE) players.push(p)
+  })
+  // Random on purpose: a team may have no Vanguard (decided 2026-12-06).
+  if (players.length === 0) return null
+  return players[Math.floor(Math.random() * players.length)]
+}
+
+function aimDragon(dragon) {
+  const home = nexusPos(dragon.getServer(), null)
+  if (!home) return
+  const target = pickDragonTarget(dragon, home)
+  if (!target) return
+  dragon.setTarget(target)
+  console.info(`[Expedition Guild] Dragon target: ${target.getName().getString()}`)
+}
+
 function onLivingSpawned(entity) {
   if (!entity.isLiving()) return
   if (String(entity.type) !== 'iceandfire:fire_dragon') {
@@ -141,7 +176,10 @@ function onLivingSpawned(entity) {
     return
   }
   if (entity.getTags().contains(DRAGON_TAG) && !entity.getTags().contains(HEALTH_TAG)) {
-    entity.getServer().scheduleInTicks(20, () => raiseHealth(entity))
+    entity.getServer().scheduleInTicks(20, () => {
+      raiseHealth(entity)
+      aimDragon(entity)
+    })
   }
 }
 
