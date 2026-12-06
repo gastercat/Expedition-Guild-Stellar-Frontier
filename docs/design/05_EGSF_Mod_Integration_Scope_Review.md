@@ -177,7 +177,7 @@ Project Maintainer 在 ChatGPT 的設計對話中討論過下面這些 mod，202
 | L2 Artifacts | `2.4.28`（Modrinth） | 職業 Build 與 Boss 掉落遺物，Ch3 起分章節開放 | 已有 Artifacts；Curios 槽位要分階段開（前期 2–3，終局最多約 8） |
 | Enigmatic Legacy | `2.30.1`（Modrinth，2024-08） | 禁忌遺物、終局神秘線 | 已安裝，目前只當遺物鑑定所秘藏池的獎勵；`09` Seven Curses 提案的前提；不能前期亂掉落 |
 | Relics | `0.8.0.13`（Modrinth） | 遺物 | 跟 Artifacts、L2 Artifacts 重疊，三選一或二選一 |
-| Item Borders | `1.2.2`（Modrinth，2024-11） | 物品欄格子依稀有度顯示外框，搭配已安裝的 Legendary Tooltips | client-only；只給主武器、Boss 掉落、進化武器、神器 |
+| Item Borders | `1.2.2`（Modrinth，2024-11） | 物品欄格子依稀有度顯示外框，搭配已安裝的 Legendary Tooltips | 2026-12-06 已加入，client-only；只給公會發的裝備加框，顏色照章節的公會階級（`config/itemborders-common.toml`） |
 | Customizable Player Models | `0.6.27a`（Modrinth） | Yes Steve Model 的替代 | 可選，不放主包 |
 | Cosmetic Armor Reworked | `1.20.1-v1a`（CurseForge 237307） | 職業外觀 | 2026-12-05 已加入；裝飾欄只有外觀、沒有數值，死亡時保留 |
 | Origins | `1.10.0.9`（Modrinth，2024-05） | 職業被動能力外殼 | 不能當職業系統的真相來源；職業以 GameStages 為準 |
