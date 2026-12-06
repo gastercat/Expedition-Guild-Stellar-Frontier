@@ -323,7 +323,7 @@
 		y: 0.0d
 	}, {
 		dependencies: ["3E0000000000000E"]
-		description: ["前鋒頂住牠的衝撞，銃士從側面射。只要隊上有人給出最後一擊，整隊都算完成，回來記得領賞。"]
+		description: ["前鋒頂住牠的衝撞，銃士從側面射。只要隊上有人給出最後一擊，整隊都算完成，回來記得領賞。Naga 是你們的第一個大 Boss，領完賞，階級直接換字母：D · 弦月。"]
 		icon: "twilightforest:naga_scale"
 		id: "3C00000000000001"
 		rewards: [{
