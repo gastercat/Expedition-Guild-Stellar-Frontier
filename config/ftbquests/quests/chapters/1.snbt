@@ -175,7 +175,9 @@
 			auto: "disabled"
 			command: "function egsf:class/register/vanguard"
 			elevate_perms: true
+			icon: "minecraft:iron_chestplate"
 			id: "1C00000000000003"
+			title: "前鋒起始裝備"
 			type: "command"
 		}]
 		tasks: [{
@@ -196,7 +198,9 @@
 			auto: "disabled"
 			command: "function egsf:class/register/gunner"
 			elevate_perms: true
+			icon: "minecraft:crossbow"
 			id: "1C00000000000006"
+			title: "銃士起始裝備"
 			type: "command"
 		}]
 		tasks: [{
@@ -248,7 +252,9 @@
 			auto: "disabled"
 			command: "function egsf:class/register/arcanist"
 			elevate_perms: true
+			icon: "irons_spellbooks:copper_spell_book"
 			id: "1C00000000000009"
+			title: "奧術師起始裝備"
 			type: "command"
 		}]
 		tasks: [{
@@ -330,7 +336,9 @@
 			auto: "disabled"
 			command: "gamestage add @s eg.chapter.1.class_training"
 			elevate_perms: true
+			icon: "dummmmmmy:target_dummy"
 			id: "1C0000000000000A"
+			title: "公會階級升到 E · 餘燼"
 			type: "command"
 		}]
 		tasks: [{
@@ -481,6 +489,7 @@
 					auto: "disabled"
 					command: "function egsf:class/switch/vanguard"
 					elevate_perms: true
+					icon: "minecraft:iron_chestplate"
 					id: "1C0000000000000B"
 					title: "轉職：Vanguard（前鋒）"
 					type: "command"
@@ -488,6 +497,7 @@
 					auto: "disabled"
 					command: "function egsf:class/switch/gunner"
 					elevate_perms: true
+					icon: "minecraft:crossbow"
 					id: "1C0000000000000C"
 					title: "轉職：Gunner（銃士）"
 					type: "command"
@@ -495,6 +505,7 @@
 					auto: "disabled"
 					command: "function egsf:class/switch/arcanist"
 					elevate_perms: true
+					icon: "irons_spellbooks:copper_spell_book"
 					id: "1C0000000000000D"
 					title: "轉職：Arcanist（奧術師）"
 					type: "command"

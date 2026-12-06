@@ -340,13 +340,17 @@
 			auto: "disabled"
 			command: "gamestage add @s eg.chapter.3.first_hunt"
 			elevate_perms: true
+			icon: "twilightforest:naga_trophy"
 			id: "3C00000000000003"
+			title: "公會階級升到 D · 弦月"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "tag @s add eg.class.trial_over"
 			elevate_perms: true
+			icon: "twilightforest:naga_trophy"
 			id: "3C00000000000010"
+			title: "新人試用期結束"
 			type: "command"
 		}]
 		tasks: [{
@@ -524,19 +528,25 @@
 			auto: "disabled"
 			command: "createScroll irons_spellbooks:wall_of_fire 1"
 			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
 			id: "EE0000000000032A"
+			title: "捲軸：火牆術"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "createScroll irons_spellbooks:summon_vex 1"
 			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
 			id: "EE0000000000032B"
+			title: "捲軸：召喚惱鬼"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "createScroll irons_spellbooks:healing_circle 1"
 			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
 			id: "EE0000000000032C"
+			title: "捲軸：治愈之環"
 			type: "command"
 		}]
 		tasks: [{
@@ -573,6 +583,7 @@
 					egsf_guild_issued: 1b
 				}
 			}
+			title: "附魔書：空尖彈 II"
 			type: "item"
 		}, {
 			id: "EE00000000000341"
@@ -590,6 +601,7 @@
 							egsf_guild_issued: 1b
 						}
 					}
+					title: "附魔書：淬毒"
 					type: "item"
 				}, {
 					id: "EE00000000000343"
@@ -604,6 +616,7 @@
 							egsf_guild_issued: 1b
 						}
 					}
+					title: "附魔書：輕量化"
 					type: "item"
 				}, {
 					id: "EE00000000000344"
@@ -618,6 +631,7 @@
 							egsf_guild_issued: 1b
 						}
 					}
+					title: "附魔書：照明"
 					type: "item"
 				}]
 			}
@@ -649,7 +663,9 @@
 			auto: "disabled"
 			command: "gamestage add @s eg.gate.nether_permit"
 			elevate_perms: true
+			icon: "twilightforest:naga_trophy"
 			id: "3D00000000000001"
+			title: "下界通行證"
 			type: "command"
 		}]
 		tasks: [{

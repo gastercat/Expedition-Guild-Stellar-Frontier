@@ -308,13 +308,17 @@
 			auto: "disabled"
 			command: "gamestage add @s eg.chapter.2.boss_prep"
 			elevate_perms: true
+			icon: "minecraft:map"
 			id: "2C00000000000001"
+			title: "公會階級升到 E★ · 餘燼"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "gamestage add @s eg.gate.first_hunt_ready"
 			elevate_perms: true
+			icon: "minecraft:map"
 			id: "2C00000000000002"
+			title: "下一站：暮色森林"
 			type: "command"
 		}]
 		tasks: [{

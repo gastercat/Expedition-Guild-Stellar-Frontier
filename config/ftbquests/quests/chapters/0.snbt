@@ -110,7 +110,9 @@
 			auto: "disabled"
 			command: "gamestage add @s eg.guild.joined"
 			elevate_perms: true
+			icon: "minecraft:white_banner"
 			id: "0A00000000000001"
+			title: "正式成為公會成員"
 			type: "command"
 		}]
 		tasks: [{
@@ -223,7 +225,9 @@
 			auto: "disabled"
 			command: "gamestage add @s eg.chapter.0.handbook"
 			elevate_perms: true
+			icon: "minecraft:white_banner"
 			id: "0A00000000000002"
+			title: "下一站：職業訓練場"
 			type: "command"
 		}]
 		tasks: [{
@@ -255,6 +259,7 @@
 					auto: "disabled"
 					command: "function egsf:death/keep_on"
 					elevate_perms: true
+					icon: "minecraft:totem_of_undying"
 					id: "0B00000000000004"
 					title: "保險：死了不掉東西"
 					type: "command"
@@ -262,6 +267,7 @@
 					auto: "disabled"
 					command: "function egsf:death/keep_off"
 					elevate_perms: true
+					icon: "gravestone:gravestone"
 					id: "0B00000000000005"
 					title: "不保：死了用墓碑"
 					type: "command"

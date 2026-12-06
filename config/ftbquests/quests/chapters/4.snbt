@@ -19,7 +19,9 @@
 			auto: "disabled"
 			command: "gamestage add @s eg.gate.first_defense_ready"
 			elevate_perms: true
+			icon: "invmod:nexus_core"
 			id: "4C00000000000001"
+			title: "公會核准：興建 Nexus"
 			type: "command"
 		}]
 		tasks: [{
@@ -286,6 +288,7 @@
 					auto: "disabled"
 					command: "function egsf:armor/pyromancer"
 					elevate_perms: true
+					icon: "irons_spellbooks:pyromancer_chestplate"
 					id: "EE00000000000460"
 					title: "火系法袍（整套）"
 					type: "command"
@@ -293,6 +296,7 @@
 					auto: "disabled"
 					command: "function egsf:armor/cryomancer"
 					elevate_perms: true
+					icon: "irons_spellbooks:cryomancer_chestplate"
 					id: "EE00000000000461"
 					title: "冰系法袍（整套）"
 					type: "command"
@@ -300,6 +304,7 @@
 					auto: "disabled"
 					command: "function egsf:armor/electromancer"
 					elevate_perms: true
+					icon: "irons_spellbooks:electromancer_chestplate"
 					id: "EE00000000000462"
 					title: "雷系法袍（整套）"
 					type: "command"
@@ -449,7 +454,9 @@
 			auto: "disabled"
 			command: "gamestage add @s eg.chapter.4.first_defense"
 			elevate_perms: true
+			icon: "invmod:nexus_core"
 			id: "4C00000000000002"
+			title: "公會階級升到 D★ · 弦月"
 			type: "command"
 		}]
 		tasks: [{
@@ -627,19 +634,25 @@
 			auto: "disabled"
 			command: "createScroll irons_spellbooks:lightning_lance 1"
 			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
 			id: "EE0000000000043A"
+			title: "捲軸：雷鳴長槍"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "createScroll irons_spellbooks:cone_of_cold 1"
 			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
 			id: "EE0000000000043B"
+			title: "捲軸：刺骨寒風"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "createScroll irons_spellbooks:fortify 1"
 			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
 			id: "EE0000000000043C"
+			title: "捲軸：神聖守護"
 			type: "command"
 		}]
 		tasks: [{
@@ -676,6 +689,7 @@
 					egsf_guild_issued: 1b
 				}
 			}
+			title: "附魔書：穿甲 III"
 			type: "item"
 		}, {
 			id: "EE00000000000451"
@@ -693,6 +707,7 @@
 							egsf_guild_issued: 1b
 						}
 					}
+					title: "附魔書：燃燒彈"
 					type: "item"
 				}, {
 					id: "EE00000000000453"
@@ -707,6 +722,7 @@
 							egsf_guild_issued: 1b
 						}
 					}
+					title: "附魔書：震撼彈"
 					type: "item"
 				}, {
 					id: "EE00000000000454"
@@ -721,6 +737,7 @@
 							egsf_guild_issued: 1b
 						}
 					}
+					title: "附魔書：重裝 II"
 					type: "item"
 				}]
 			}
