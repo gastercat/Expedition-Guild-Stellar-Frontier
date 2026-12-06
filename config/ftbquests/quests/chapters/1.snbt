@@ -7,6 +7,7 @@
 	order_index: 1
 	quest_links: [ ]
 	quests: [{
+		dependencies: ["32D617E88A77E20B"]
 		description: ["公會需要一個家。這一章要選好本部的位置，並讓每個人登記職業：Vanguard（前鋒）、Gunner（銃士）或 Arcanist（奧術師）。登記當下就會拿到裝備與加成。"]
 		icon: "minecraft:white_banner"
 		id: "1A00000000000001"

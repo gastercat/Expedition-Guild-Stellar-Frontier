@@ -23,7 +23,7 @@ description: 新增或修改 EG:SF 的 FTB Quests 任務（`config/ftbquests/que
 ## 2. 讀現況
 
 - 打開要改的章節檔，看現有的任務、依賴與座標（`x`、`y`），不要整份重寫。
-- 跨章節的解鎖：看前一章最後一個任務的 ID。目前 Ch1–3 的第一個任務沒有依賴前一章，Ch4、Ch5 有。
+- 跨章節的解鎖：看前一章最後一個任務的 ID。Ch1–5 的第一個任務都依賴前一章發 `eg.chapter.<n>` stage 的那個任務（Ch1–3 是 2026-12-06 加的）。
 - 任務發放的 GameStage 名稱以 `kubejs/server_scripts/eg_stages.js` 為準（`eg.chapter.<n>.<name>`、`eg.class.<name>`、`eg.gate.<name>`），不要自己發明新的命名規則。
 
 ## 3. 寫 SNBT
