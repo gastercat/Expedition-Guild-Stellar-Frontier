@@ -378,7 +378,7 @@ hash = "7841aeca929ee1adc473f5c04c5f509bade039f0eac2a21083ab6814b4e46bf7"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "77b22eb810200ed4c0989082832ecaf876137eee7edb45acb131fff127382883"
+hash = "7e399c4d08a6cc1ed2a25188a6073134a4baaa0a78e84d95ea360191e3692f86"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"
