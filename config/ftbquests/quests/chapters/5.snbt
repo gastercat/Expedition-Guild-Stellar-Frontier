@@ -15,7 +15,9 @@
 			auto: "disabled"
 			command: "gamestage add @s eg.gate.calamity_reported"
 			elevate_perms: true
+			icon: "iceandfire:fire_dragon_heart"
 			id: "5C00000000000002"
+			title: "火龍已經盯上公會"
 			type: "command"
 		}]
 		tasks: [{
@@ -191,25 +193,33 @@
 			auto: "disabled"
 			command: "gamestage add @s eg.chapter.5.calamity_foreshadowing"
 			elevate_perms: true
+			icon: "iceandfire:fire_dragon_heart"
 			id: "5C00000000000001"
+			title: "公會階級升到 C · 曜星"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "title @s subtitle {\"text\":\"火龍的心已經掛在公會的牆上\",\"color\":\"yellow\"}"
 			elevate_perms: true
+			icon: "iceandfire:fire_dragon_heart"
 			id: "5C00000000000010"
+			title: "火龍之心掛上公會的牆"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "title @s title {\"text\":\"遠征完成\",\"color\":\"gold\",\"bold\":true}"
 			elevate_perms: true
+			icon: "iceandfire:fire_dragon_heart"
 			id: "5C00000000000011"
+			title: "遠征完成！"
 			type: "command"
 		}, {
 			auto: "disabled"
 			command: "tellraw @a [{\"text\":\"[公會公告] \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\":\" 把火龍的心寫進了公會紀錄。第一次遠征，圓滿結束。\",\"color\":\"white\"}]"
 			elevate_perms: true
+			icon: "iceandfire:fire_dragon_heart"
 			id: "5C00000000000012"
+			title: "全公會都聽說了"
 			type: "command"
 		}]
 		tasks: [{
@@ -229,7 +239,9 @@
 			auto: "disabled"
 			command: "createScroll irons_spellbooks:thunderstorm 1"
 			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
 			id: "EE00000000000521"
+			title: "捲軸：雷暴"
 			type: "command"
 		}]
 		tasks: [{
