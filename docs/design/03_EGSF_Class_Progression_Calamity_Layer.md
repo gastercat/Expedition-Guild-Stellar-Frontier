@@ -44,7 +44,7 @@
 - 定位：遠程安全輸出、守城火力、清怪、對空、彈藥與配件管理。
 - 強項：守城事件、遠程支援、打弱點、壓制、對空時機。
 - 風險：沒有限制的話會壓過近戰和魔法，所以需要彈藥、取得門檻與解鎖時機。
-- 現況：Ch1–5 的槍械階梯（Ch6 前不出全自動步槍與機槍）、Create 子彈線、低仇恨（怪物會轉去追附近的前鋒）。之後的方向：TACZ Weapon Leveling、Apotheosis Modern Ragnarok（見 `05` §7）。
+- 現況：Ch1–5 的槍械階梯（全自動步槍與機槍要等擊敗 Ch5 火龍之後才出現，Project Maintainer 2026-12-08 從原本的「Ch6 前不出」放寬）、Create 子彈線、低仇恨（怪物會轉去追附近的前鋒）。之後的方向：TACZ Weapon Leveling、Apotheosis Modern Ragnarok（見 `05` §7）。
 
 ### Arcanist／奧術師
 

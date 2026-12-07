@@ -668,6 +668,11 @@ hash = "9eefd607e0d54ec444e798ccdeede1a09a3939440bd1e11c11b84c07a5134be2"
 metafile = true
 
 [[files]]
+file = "mods/daffasarsenal.pw.toml"
+hash = "33c6796e0063ddc705c8032546dafa2fd46753ceeaba6e9cde56612ffc72cc63"
+metafile = true
+
+[[files]]
 file = "mods/default-options.pw.toml"
 hash = "6311134242af3f639923e825caea40821c7e7ee7caadf4105234f5d7fa44ec8b"
 metafile = true
