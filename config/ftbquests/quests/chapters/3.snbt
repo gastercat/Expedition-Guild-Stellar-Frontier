@@ -337,7 +337,7 @@
 			item: "minecraft:golden_apple"
 			type: "item"
 		}, {
-			auto: "disabled"
+			auto: "enabled"
 			command: "gamestage add @s eg.chapter.3.first_hunt"
 			elevate_perms: true
 			icon: "twilightforest:naga_trophy"
@@ -660,7 +660,7 @@
 		icon: "minecraft:obsidian"
 		id: "3B00000000000001"
 		rewards: [{
-			auto: "disabled"
+			auto: "enabled"
 			command: "gamestage add @s eg.gate.nether_permit"
 			elevate_perms: true
 			icon: "twilightforest:naga_trophy"

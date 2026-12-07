@@ -206,7 +206,7 @@
 		icon: "minecraft:compass"
 		id: "7D00000000000001"
 		rewards: [{
-			auto: "disabled"
+			auto: "enabled"
 			command: "gamestage add @s eg.chapter.7.astral_prep"
 			id: "7C00000000000001"
 			type: "command"

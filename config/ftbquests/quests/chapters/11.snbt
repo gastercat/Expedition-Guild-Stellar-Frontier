@@ -155,12 +155,12 @@
 			item: "minecraft:item_frame"
 			type: "item"
 		}, {
-			auto: "disabled"
+			auto: "enabled"
 			command: "gamestage add @s eg.chapter.11.postgame"
 			id: "11C0000000000001"
 			type: "command"
 		}, {
-			auto: "disabled"
+			auto: "enabled"
 			command: "gamestage add @s eg.gate.postgame_archived"
 			id: "11C0000000000002"
 			type: "command"

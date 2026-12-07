@@ -155,12 +155,12 @@
 			item: "minecraft:item_frame"
 			type: "item"
 		}, {
-			auto: "disabled"
+			auto: "enabled"
 			command: "gamestage add @s eg.chapter.10.endgame_calamity"
 			id: "10C0000000000001"
 			type: "command"
 		}, {
-			auto: "disabled"
+			auto: "enabled"
 			command: "gamestage add @s eg.gate.endgame_preapproved"
 			id: "10C0000000000002"
 			type: "command"

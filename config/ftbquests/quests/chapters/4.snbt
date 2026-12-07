@@ -16,7 +16,7 @@
 			item: "minecraft:white_banner"
 			type: "item"
 		}, {
-			auto: "disabled"
+			auto: "enabled"
 			command: "gamestage add @s eg.gate.first_defense_ready"
 			elevate_perms: true
 			icon: "gateways:gate_pearl"
@@ -486,7 +486,7 @@
 			item: "minecraft:diamond"
 			type: "item"
 		}, {
-			auto: "disabled"
+			auto: "enabled"
 			command: "gamestage add @s eg.chapter.4.first_defense"
 			elevate_perms: true
 			icon: "gateways:gate_pearl"

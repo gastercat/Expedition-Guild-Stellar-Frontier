@@ -333,7 +333,7 @@
 			item: "farmersdelight:beef_stew"
 			type: "item"
 		}, {
-			auto: "disabled"
+			auto: "enabled"
 			command: "gamestage add @s eg.chapter.1.class_training"
 			elevate_perms: true
 			icon: "dummmmmmy:target_dummy"
