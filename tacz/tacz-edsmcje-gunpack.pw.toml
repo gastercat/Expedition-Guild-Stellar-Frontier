@@ -1,0 +1,13 @@
+name = "[TaCZ] edsMCJE Gunpack"
+filename = "edsmcje_gunpack_v1.zip"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/7pkBxkxd/versions/iSRHo2e5/edsmcje_gunpack_v1.zip"
+hash-format = "sha512"
+hash = "5cbb4730d21cb6a95658395c995b2c96f6cf84c4362d06e5bf613456a92aa480fca5d47a4517fa53318f8514063d896a7d36252cbe1bcf9b70bd6cc8dc2b44cd"
+
+[update]
+[update.modrinth]
+mod-id = "7pkBxkxd"
+version = "iSRHo2e5"
