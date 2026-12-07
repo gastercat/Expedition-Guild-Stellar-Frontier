@@ -15,6 +15,10 @@
 		{ item: "artifacts:running_shoes" }
 		{ item: "artifacts:chorus_totem" }
 		{ item: "artifacts:scarf_of_invisibility" }
+		{ item: "immersive_armors:steampunk_helmet", weight: 0.5f }
+		{ item: "immersive_armors:steampunk_chestplate", weight: 0.5f }
+		{ item: "immersive_armors:steampunk_leggings", weight: 0.5f }
+		{ item: "immersive_armors:steampunk_boots", weight: 0.5f }
 	]
 	title: "遺物鑑定所：進階池"
 }

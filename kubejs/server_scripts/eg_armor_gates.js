@@ -19,6 +19,8 @@
 //   damage), heavy (18 / 4 toughness, 50% knockback reduction), divine (18,
 //   blocks one hit every 60 s), prismarine (20, spikes) and steampunk (14, but
 //   double jump and no fall damage are too strong for early exploration).
+//   Steampunk pieces drop from the relic appraisal advanced pool instead
+//   (reward table 6F000000000000A2, weight 0.5 each, 2026-12-08).
 // - Craftable: wooden (7), bone (7), robe (8), wither (11, needs wither
 //   skeleton skulls anyway) and slime (14, bounce back).
 // - config/immersive_armors.json sets lootChance (default 0.025) and
