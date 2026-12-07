@@ -15,6 +15,21 @@
 // (type irons_spellbooks:alchemist_cauldron_brew). Removal by id is verified in
 // docs/collaboration/VERIFIED_FORMATS.md. First use on this recipe type:
 // confirm in latest.log that KubeJS reports "removed 3 recipes" or more.
+//
+// Staves (Arcanist staff ladder, decided 2026-12-08 with the Project
+// Maintainer): the guild hands them out one chapter at a time, each quest
+// taking the previous staff back, like the Vanguard evolution weapons.
+// - Ch2 Graybeard Staff, Ch3 Artificer's Cane, Ch4 one element staff to match
+//   the robe (Pyrium Staff, Ice Staff, Lightning Rod), Ch5
+//   egsf:corona_judgment.
+// - The four staff recipes are removed so a staff cannot be crafted ahead of
+//   its chapter. The Lightning Rod has no recipe in the jar.
+// - egsf:ch4_staves lets the Ch5 quest take any one of the three Ch4 staves
+//   back (an Item Filters tag filter in the item task).
+// Sources: data/irons_spellbooks/recipes/{graybeard_staff,artificer_cane,
+// ice_staff,pyrium_staff}.json (minecraft:crafting_shaped/shapeless) in the
+// same jar. ServerEvents.tags and event.add as in eg_invasion_compat.js.
+// Expect 7 removals from this script in latest.log.
 
 const LOCKED_INK_RECIPES = [
   'irons_spellbooks:alchemist_cauldron/brew_rare_ink',
@@ -22,6 +37,24 @@ const LOCKED_INK_RECIPES = [
   'irons_spellbooks:alchemist_cauldron/brew_legendary_ink'
 ]
 
+const LOCKED_STAFF_RECIPES = [
+  'irons_spellbooks:graybeard_staff',
+  'irons_spellbooks:artificer_cane',
+  'irons_spellbooks:ice_staff',
+  'irons_spellbooks:pyrium_staff'
+]
+
+const CH4_STAVES = [
+  'irons_spellbooks:pyrium_staff',
+  'irons_spellbooks:ice_staff',
+  'irons_spellbooks:lightning_rod'
+]
+
 ServerEvents.recipes(event => {
   LOCKED_INK_RECIPES.forEach(id => event.remove({ id: id }))
+  LOCKED_STAFF_RECIPES.forEach(id => event.remove({ id: id }))
+})
+
+ServerEvents.tags('item', event => {
+  event.add('egsf:ch4_staves', CH4_STAVES)
 })

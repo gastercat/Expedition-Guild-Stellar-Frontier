@@ -736,6 +736,38 @@
 		title: "探險部：地城實習"
 		x: 3.0d
 		y: 1.5d
+	}, {
+		dependencies: ["3A00000000000023"]
+		description: ["打完 Naga，奧術院承認你不是只會唸書的學徒了。把長者手杖交回來，換一根匠師之杖：法術強度一樣 +10%，另外詠唱時間和冷卻都 -10%，連發的時候差很多。再交 2 個金錠，杖頭的鑲金不是免費的。"]
+		icon: "irons_spellbooks:artificer_cane"
+		id: "3A00000000000025"
+		rewards: [{
+			id: "EE00000000000547"
+			item: "irons_spellbooks:artificer_cane"
+			type: "item"
+		}]
+		tasks: [{
+			id: "EE00000000000544"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			id: "EE00000000000545"
+			item: "irons_spellbooks:graybeard_staff"
+			title: "交出長者手杖"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 2
+			id: "EE00000000000546"
+			item: "minecraft:gold_ingot"
+			title: "交出 2 個金錠"
+			type: "item"
+		}]
+		title: "奧術院：匠師之杖"
+		x: 12.0d
+		y: 1.2d
 	}]
 	title: "第 3 章：第一討伐令"
 }

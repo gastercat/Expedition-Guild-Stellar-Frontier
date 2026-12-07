@@ -66,19 +66,19 @@ hash = "46996c759015fe863abc8d11543461fc7fce1a0636e354764ff86fc36c54361e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/2.snbt"
-hash = "de986bc95f8f852c3d1862cb84197e64a64fb6ccbbf3a03afeebbf0a8655be11"
+hash = "a1b6e2b8fad0f75b3ae38d178b6869a1501ff8281beb41d7ffcee303d81c5c25"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "541f667c3298f068f3f7a1a91f9711c0d214d94afd315a0054e1beb2335dc85b"
+hash = "11b7de7a03b8c52fea971eebca582e472b81d98a8e41eb287048942a9b84be4f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "9ae741e80b03d315bfe48bc639b73570658f4b7383a98d52483531b7c74d7471"
+hash = "f83a989a0e7ec3cd9ecebcac200c6f5a9b936c7c6ee3f47ac0b2cc8dd56131b6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "fe152abf02fc0aa0f6db7de421e2dd76b15d065a0ccc9e00f793df6d7de10146"
+hash = "8e82f986294584331a323204072bfd590d29cb8d9e11944d2f534b73353744e9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -289,6 +289,10 @@ file = "kubejs/data/invmod/loot_tables/entities/wither_skeleton_builder.json"
 hash = "d4da9386fa89b2745b93c8ba1b257c52e4bc27a297679a0412a95b82be090ff2"
 
 [[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/entities/dead_king.json"
+hash = "1875ba273fc8bde5802148598b2205e2fac02a26426dbf10b685e44a4246bcb0"
+
+[[files]]
 file = "kubejs/data/lrarmor/armor_data/attacker.json"
 hash = "980d38402d3f268df868c29c937ea0215151d9cd0ac0a5c0af5f301a7b07a0a8"
 
@@ -358,7 +362,7 @@ hash = "e5ed995ea7cec30026553b15889c7fd65edf4052bac9337635c0615aafb57fde"
 
 [[files]]
 file = "kubejs/server_scripts/eg_iss_gates.js"
-hash = "bc65040e482264dd28675a70c5b5fa50c95afe2320b2c85cb10c333b37cd6ba3"
+hash = "b337dcaf4fb60f43260ab939c880cf4e04e32f7479d7e56d61beecef9c805288"
 
 [[files]]
 file = "kubejs/server_scripts/eg_siege_control.js"

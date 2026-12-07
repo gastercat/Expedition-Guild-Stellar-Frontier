@@ -587,6 +587,32 @@
 		title: "鍛造部：法師袍"
 		x: 4.5d
 		y: 5.1d
+	}, {
+		dependencies: ["2A00000000000044"]
+		description: ["袍子有了，手上總要拿點什麼。奧術院翻出一根長者手杖，前一任主人鬍子長到可以絆倒自己，杖倒是保養得很好。法術強度 +10%、法力回復 +25%，拿在主手才有效。交 2 個鐵錠，算是修杖的工錢。"]
+		icon: "irons_spellbooks:graybeard_staff"
+		id: "2A00000000000050"
+		rewards: [{
+			id: "2A00000000000053"
+			item: "irons_spellbooks:graybeard_staff"
+			type: "item"
+		}]
+		tasks: [{
+			id: "2A00000000000051"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			count: 2
+			id: "2A00000000000052"
+			item: "minecraft:iron_ingot"
+			title: "交出 2 個鐵錠"
+			type: "item"
+		}]
+		title: "奧術院：長者手杖"
+		x: 6.0d
+		y: 5.1d
 	}]
 	title: "第 2 章：討伐前準備"
 }
