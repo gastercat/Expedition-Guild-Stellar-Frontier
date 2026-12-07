@@ -74,7 +74,7 @@ hash = "2eca3e1d229608dc00a5f15384eb1887bc80691037aac83c991f1dd04d7489ff"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "01f46d2ae824ecb8a44b157360b71111a6c7fd48c8f61ae4e950162986c19b0e"
+hash = "6f4eb735cb13c03be71a936c3b08d34208e92a757d736bed0b21caccac7e3353"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
@@ -171,10 +171,6 @@ hash = "5bc9923f8a40d59414d643b189cace9c44d5521b319f63d80ac0e358002641ac"
 [[files]]
 file = "kubejs/client_scripts/eg_spyglass_tooltip.js"
 hash = "9ca423313d3e0fea553ad4d51999ced883c543d6fcc0e5d1dc85f56f9485fa6f"
-
-[[files]]
-file = "kubejs/client_scripts/eg_vanguard_spell_resist_tooltip.js"
-hash = "c07cdf779f252c7eb958975cf76cb10c023992bda5fafd85f4b6166ab9f7a2fd"
 
 [[files]]
 file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
@@ -298,7 +294,7 @@ hash = "a90341194a571814e3b7304b313b4bdf5b3a63ed235ab086ba5ee85db0d3cf22"
 
 [[files]]
 file = "kubejs/server_scripts/eg_classes.js"
-hash = "613632c21f8e5557a9fc3c4b672ecca2125690fcfe4637ebe4edeb89afab2ab9"
+hash = "5273552c1bb57f2bac0e3744d763982d697f7c750507e151589be52c98206270"
 
 [[files]]
 file = "kubejs/server_scripts/eg_create_supply.js"
@@ -363,10 +359,6 @@ hash = "8efcc759157a083778110ded867a79a7eecbab7f149f7bf9b15820fd7e772d95"
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_gates.js"
 hash = "56872bfaf5715bc50bbc4b0a8637549a11fe5fa4690005cf54e194421ea33e71"
-
-[[files]]
-file = "kubejs/server_scripts/eg_vanguard_spell_resist.js"
-hash = "9b7554c87ee214235660460026797a2b4e024ecb25b11d9c7b3e34b9f2ee38af"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
