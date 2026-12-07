@@ -1,0 +1,8 @@
+{
+  "name": "egsf.gun.corona_decree.name",
+  "display": "egsf:corona_decree_display",
+  "data": "egsf:corona_decree_data",
+  "tooltip": "egsf.gun.corona_decree.desc",
+  "type": "rifle",
+  "sort": 300
+}

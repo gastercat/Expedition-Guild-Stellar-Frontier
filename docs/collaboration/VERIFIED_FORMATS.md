@@ -409,6 +409,22 @@ item: {
 - 3D 模型放 `kubejs/assets/<ns>/models/item/<id>_model.json`，物品用 `.parentModel('<ns>:item/<id>_model')` 指過去。KubeJS 會自己產生物品模型，所以不要用跟物品同名的模型檔。
 - 動畫材質：`<name>.png` 把每格直向排列，旁邊放 `<name>.png.mcmeta`（`{"animation":{"frametime":3}}`）。
 
+## TaCZ 自訂槍包（`tacz/<pack>/`）
+
+2026-12-08 在本機 dedicated server 確認槍包會載入、槍的資料讀得到（TaCZ 1.2.0，`tacz/egsf_armory`）。client 的模型、材質、名稱還沒在遊戲裡看過。來源：`GunPackLoader#discoverExtensions`、`PackMeta`、`BulletData`、`IgniteSerializer`（javap），以及 Daffa's Arsenal 的 `aksopmod` 檔案。
+
+- TaCZ 掃描 `<遊戲目錄>/tacz/` 底下有 `gunpack.meta.json` 的資料夾或 zip。`gunpack.meta.json` 只讀 `name`（可以是翻譯鍵）和 `dependencies`。啟動 log 會出現 `[tacz/GunPackFinder]: - <資料夾名>`。
+- 一把槍要四個檔：
+  - `data/<ns>/index/guns/<id>.json`：`name`、`display`、`data`、`tooltip`、`type`、`sort`。
+  - `data/<ns>/data/guns/<data id 的 path>.json`：數值。可以寫 `//` 註解。
+  - `assets/<ns>/display/guns/<display id 的 path>.json`：模型、材質、動畫、音效。
+  - `data/<ns>/tacz_tags/attachments/allow_attachments/<id>.json`：可裝的配件。
+- **display 可以引用別的槍包的資源**（例如 `"model": "daffas_arsenal:gun/aksopmod_geo"`），槍包共用同一個資源命名空間。只換 `texture`、`lod.texture`、`slot` 就能做一把換色的槍，不用複製模型。
+- 子彈的鍵（`BulletData`）：`life`、`bullet_amount`、`damage`、`extra_damage`（`armor_ignore`、`head_shot_multiplier`、`damage_adjust`）、`speed`、`gravity`、`knockback`、`friction`、`pierce`、`ignite`、`ignite_entity_time`、`tracer_count_interval`、`explosion`。`ignite` 可以是布林值，或 `{ "entity": true, "block": false }`。
+- 從 KubeJS 讀槍：`Java.loadClass('com.tacz.guns.api.TimelessAPI').getCommonGunIndex(new ResourceLocation('<ns>:<id>'))` 回傳 `Optional`，`.get().getBulletData().getDamageAmount()`、`.getGunData().getFireModeSet()`、`.getAmmoId()`、`.getRoundsPerMinute()`。
+- 發槍用 `give @s tacz:modern_kinetic_gun{GunId:"<ns>:<id>",GunFireMode:"AUTO",GunCurrentAmmoCount:0}`，可以加 `display:{Name:'<JSON>'}` 做漸層名稱。
+- 任務的 item task 比對不了 NBT 的一部分，收特定的槍改用 command reward 呼叫 mcfunction：`execute if entity @s[nbt={Inventory:[{id:"tacz:modern_kinetic_gun",tag:{GunId:"<id>"}}]}]` 判斷有沒有，`clear @s tacz:modern_kinetic_gun{GunId:"<id>"} 1` 收一把（`kubejs/data/egsf/functions/forge/ch5_corona_decree.mcfunction`；server 確認 13 行指令都讀得進去，實際收槍還沒在遊戲裡測）。
+
 ## KubeJS 擋玩家進入維度（startup script 的 `ForgeEvents`）
 
 2026-12-06 `/smoke` 遊戲內確認（`kubejs/startup_scripts/eg_dimension_gates.js`）：沒有 `eg.gate.nether_permit` 時走進下界傳送門會被擋下，留在主世界，提示訊息只出現一次；拿到 stage 後進得去，也回得來。

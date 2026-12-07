@@ -799,6 +799,33 @@
 		y: 1.2d
 	}, {
 		can_repeat: true
+		dependencies: ["222D5CC7873F2922"]
+		description: ["火龍一倒，鍛造部的爐子就沒熄過。帶一把第 5 章的槍（SVD、SKS Tactical、SCAR Mk 20 哪一把都行）和 8 根龍骨過來，他們拿龍骨做槍托、把熔岩封進槍身的裂縫，打出公會的第一把全自動步槍：日冕軍令 · 貫日。每分鐘 550 發，一發 17 點、無視一半護甲，打中的東西會燒 4 秒。", "", "東西放在自己背包裡，打勾之後按領取，鍛造部會收一把槍和 8 根龍骨。少了哪樣都不會收。槍弄丟了可以再來打一把，材料照收。"]
+		icon: "iceandfire:dragonbone"
+		id: "5A00000000000036"
+		rewards: [{
+			command: "function egsf:forge/ch5_corona_decree"
+			elevate_perms: true
+			icon: "iceandfire:dragonbone"
+			id: "EE00000000000580"
+			title: "交槍和龍骨給鍛造部"
+			type: "command"
+		}]
+		tasks: [{
+			id: "EE00000000000581"
+			stage: "eg.class.gunner"
+			title: "公會認證：銃士"
+			type: "gamestage"
+		}, {
+			id: "EE00000000000582"
+			title: "槍和龍骨都帶在身上了"
+			type: "checkmark"
+		}]
+		title: "鍛造部：日冕軍令"
+		x: 5.0d
+		y: -1.2d
+	}, {
+		can_repeat: true
 		dependencies: ["5A00000000000001"]
 		description: ["裝備弄丟了、轉職了，還是被苦力怕炸飛了？軍需處照這一章的標準配給再發一份，每份 12 個裂隙通量，從按下領取的人自己的背包扣。只發給你現在的職業：職業不對或錢不夠，什麼都不會扣。打勾之後在獎勵裡挑一份，這張單可以一直交。"]
 		icon: "minecraft:barrel"

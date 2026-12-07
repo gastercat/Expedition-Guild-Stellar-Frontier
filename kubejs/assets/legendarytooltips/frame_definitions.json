@@ -7,7 +7,7 @@
 			"endColor": "4_#E83A1E_#FFD54A",
 			"bgColor": "#F01C0A06",
 			"priority": 20,
-			"selectors": [ "egsf:corona_judgment" ]
+			"selectors": [ "egsf:corona_judgment", "&GunId=egsf:corona_decree" ]
 		},
 		{
 			"image": "egsf:textures/gui/tooltip_frames.png",
