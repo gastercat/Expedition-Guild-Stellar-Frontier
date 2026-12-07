@@ -246,7 +246,7 @@ hash = "e1d43dd1122dd468ff764fddd7852fa12524a9fdb9c0e978a3da2c90e84f1936"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch4_dead_king.json"
-hash = "4193c75e82e3a0c888dde2df1e02c5d9adcb2d009b73630438165dd72d54b50b"
+hash = "82e556feb090a31727836f05841a39903a8beafa5b573a6f94f3c5aada1b3a38"
 
 [[files]]
 file = "kubejs/data/invmod/loot_tables/entities/bug_clawer.json"
@@ -314,7 +314,7 @@ hash = "a4b81a287bdbec75191537805e8fa1f2525a762c3b4ae82095d20c145454cd61"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gateways.js"
-hash = "9bcbbac8fbfe1cedb48a2944b820f2851a8979c2c1af61a4e87b1823d5b4a3d4"
+hash = "34883ad38029e486ec415e3b1230b1a8b9bc91f15b66dc584bebcc7c81148b12"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_tier.js"
