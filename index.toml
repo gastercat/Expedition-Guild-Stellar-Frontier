@@ -74,7 +74,7 @@ hash = "2eca3e1d229608dc00a5f15384eb1887bc80691037aac83c991f1dd04d7489ff"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "ad977edaa550af013e574da232594f4d74036ca6f2d8a05cf79d7891d6abb18b"
+hash = "4baf2bcdb4e425e3c80a68805d1fa072cc586ed65c3ca265b601b4d0e94b11b8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
@@ -146,11 +146,11 @@ hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "10710930f7cfcb941d842dad3c7ebce97e40af9b3a130fe765c7673dc77d001d"
+hash = "7233b67aa9e079e137cdfa66439a037563f26efe5c4f4d951581a25f94a9e51f"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "3ca38f0fb6883502014317aa584b523ab36044be7d99d7df01a94aaf7b90921e"
+hash = "8f83b4f9e3f3e80a8b0fde7fe0e95a01af486fc984eca0188d8abd5c930d09f6"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/spell_icons/elemental_surge.png"
@@ -245,6 +245,10 @@ file = "kubejs/data/egsf/functions/load.mcfunction"
 hash = "e1d43dd1122dd468ff764fddd7852fa12524a9fdb9c0e978a3da2c90e84f1936"
 
 [[files]]
+file = "kubejs/data/egsf/gateways/ch4_dead_king.json"
+hash = "4193c75e82e3a0c888dde2df1e02c5d9adcb2d009b73630438165dd72d54b50b"
+
+[[files]]
 file = "kubejs/data/invmod/loot_tables/entities/bug_clawer.json"
 hash = "aa20fb6c399af8ea7559d545f30bf232cd75e938ab821fde227f951da13bb07b"
 
@@ -298,7 +302,7 @@ hash = "2a43f237935eee7718b85ac4794498066f6ddb38cf892374ab70460ee0c16066"
 
 [[files]]
 file = "kubejs/server_scripts/eg_difficulty_tiers.js"
-hash = "6b74eb2efd4bb955c8e2d53310f442672731f19e43fbb4118bbc766eee07f26d"
+hash = "b40d929a2af028041118e54573168501cdbd617d41dd6fb927a89ad84766e681"
 
 [[files]]
 file = "kubejs/server_scripts/eg_dragon_finale.js"
@@ -307,6 +311,10 @@ hash = "376d65eddf7fe908e964a79fad10651eeec35a0ed2c5581e2e3e048f24ac7616"
 [[files]]
 file = "kubejs/server_scripts/eg_elemental_surge.js"
 hash = "a4b81a287bdbec75191537805e8fa1f2525a762c3b4ae82095d20c145454cd61"
+
+[[files]]
+file = "kubejs/server_scripts/eg_gateways.js"
+hash = "9bcbbac8fbfe1cedb48a2944b820f2851a8979c2c1af61a4e87b1823d5b4a3d4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_tier.js"
