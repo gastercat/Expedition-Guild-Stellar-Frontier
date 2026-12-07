@@ -46,6 +46,18 @@
 // com.iafenvoy.iceandfire.entity.EntityDragonBase in IceAndFireCE-1.2.7
 // (javap). Not yet confirmed in game: whether its flight AI fights the landing
 // (jitter) and how fast it comes down.
+//
+// Pull (decided 2026-12-08 after RC: the dragon roams 30-50 blocks away, out
+// of reach of both the war cry and the melee team). Dragons are taunted from
+// DRAGON_TAUNT_RADIUS, and while the taunt holds, pullFlyer drags the grounded
+// dragon toward the Vanguard until it is DRAGON_PULL_STOP blocks away, like a
+// harpoon line. It sets the dragon's delta movement every tick
+// (Entity.setDeltaMovement(double, double, double), vanilla) and keeps the
+// vertical part, so gravity still brings it down. EntityDragonBase#travel
+// (m_7023_) runs vanilla travel on that motion unless an animation stops it
+// (canMove), so the pull pauses during its attack animations. Not yet
+// confirmed in game: how far the pull really moves it in one taunt, and
+// whether it gets stuck on terrain.
 
 const WAR_CRY_ITEM = 'minecraft:goat_horn'
 const WAR_CRY_STAGE = 'eg.class.vanguard'
@@ -61,8 +73,12 @@ const RALLY_AMPLIFIER = 1       // 1 = Regeneration II
 // miss them. Bosses take the taunt on purpose: Vanguard holds the boss.
 const TAUNT_EXTRA_TYPES = ['iceandfire:fire_dragon']
 // Dragons fly well out of the normal 12-block reach, so the extra types above
-// are pulled from a larger box.
-const DRAGON_TAUNT_RADIUS = 24
+// are taunted from a larger box (24 until 2026-12-08; RC saw 30-50 blocks).
+const DRAGON_TAUNT_RADIUS = 64
+// The pull stops this far from the Vanguard: close enough for melee, not on
+// top of the line. Speed is blocks per tick (1.0 = 20 blocks a second).
+const DRAGON_PULL_STOP = 8
+const DRAGON_PULL_SPEED = 1.0
 // Testing aid: log each war cry and, when each taunt ends, how many ticks
 // another entity held the mob's target before it was set back. The check runs
 // before the re-target in the same tick, so it sees what the mob's AI did.
@@ -114,6 +130,21 @@ function groundFlyer(mob) {
   mob.setHovering(false)
 }
 
+// Drags a grounded dragon toward its Vanguard; see the Pull note at the top.
+// Only flyers with setFlying (Ice and Fire dragons) are pulled.
+function pullFlyer(taunt) {
+  const mob = taunt.mob
+  if (typeof mob.setFlying !== 'function') return
+  // Horizontal distance only: the dragon may still be high in the air.
+  const dx = taunt.player.getX() - mob.getX()
+  const dz = taunt.player.getZ() - mob.getZ()
+  const dist = Math.sqrt(dx * dx + dz * dz)
+  if (dist <= DRAGON_PULL_STOP) return
+  // Slow down near the stop line so it does not overshoot onto the Vanguard.
+  const speed = Math.min(DRAGON_PULL_SPEED, dist - DRAGON_PULL_STOP)
+  mob.setDeltaMovement(dx / dist * speed, mob.getDeltaMovement().y(), dz / dist * speed)
+}
+
 // Returns true while the taunt should keep running.
 function holdTaunt(taunt) {
   if (taunt.ticksLeft <= 0 || !taunt.mob.isAlive() || !taunt.player.isAlive()) return false
@@ -124,6 +155,7 @@ function holdTaunt(taunt) {
     taunt.mob.setTarget(taunt.player)
   }
   groundFlyer(taunt.mob)
+  pullFlyer(taunt)
   return true
 }
 
