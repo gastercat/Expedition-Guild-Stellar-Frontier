@@ -2,5 +2,10 @@
   "spell.egsf.elemental_surge": "元素湧現",
   "spell.egsf.elemental_surge.guide": "奧術師專用。隨機在身邊釋放火、冰、雷或聖光，每次施放都會預告下一個元素。",
   "egsf.ch4_dead_king": "公會討伐令：死者之王",
-  "name.egsf.dead_guard": "亡者衛兵"
+  "name.egsf.dead_guard": "亡者衛兵",
+  "egsf.ch5_scorched_vanguard": "公會討伐令：焦土先遣隊",
+  "egsf.ch5_fire_dragon": "公會討伐令：火龍",
+  "name.egsf.scorched_vanguard": "焦土先鋒",
+  "name.egsf.scorched_captain": "焦土隊長",
+  "name.egsf.dragon_herald": "火龍的使者"
 }

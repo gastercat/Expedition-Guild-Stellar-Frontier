@@ -1,5 +1,30 @@
-// Expedition Guild: Chapter 5 finale, a fire dragon during the Nexus siege
+// Expedition Guild: Chapter 5 finale, a fire dragon
 //
+// Two ways bring the dragon in, both through summonDragon below:
+//
+// A. The Ch5 guild warrant (Gateways to Eternity, egsf:ch5_fire_dragon). Its
+//    last wave is a single invulnerable, AI-less "Dragon's Herald" tagged
+//    HERALD_TAG. A flying dragon cannot be a wave mob (leash_range keeps
+//    pulling it back to the gate), so the herald stands in for it: when the
+//    herald spawns, the dragon is summoned DRAGON_DISTANCE blocks out and flies
+//    at the gate. dragonRetreatCheck then watches both every two seconds: a
+//    slain dragon (a corpse) kills the herald, which clears the wave and
+//    completes the gate; the wave's max_wave_time is the time limit for the
+//    fight. If the herald is gone while the dragon still lives (the gate
+//    failed, or players left), the dragon is removed with no corpse.
+//    Sources: Gateways 4.2.6 GatewayEntity#tick drops a wave mob from the wave
+//    once it is no longer alive, and only fails the gate for the DISCARDED
+//    removal reason, so /kill (KILLED) counts as cleared (javap).
+//    Ice and Fire CE 1.2.7, found in the 2026-12-07 /smoke:
+//    - KubeJS EntityEvents.death never fires for its dragons (a zombie's
+//      does), so the win is read from the corpse, not from an event.
+//    - The corpse keeps isAlive() true (its health can be reset), so only
+//      isModelDead() (EntityDragonBase) tells a corpse from a live dragon.
+//    - EntityDragonBase#kill (what /kill calls) removes the dragon outright,
+//      no corpse: /kill cannot stand in for a player's kill when testing.
+//    All three paths (slain, herald removed, dragon removed) confirmed in game.
+//
+// B. The Invasion-Mod siege, now a side activity (05 section 7.1):
 // When the first invader of wave 8 (or later) spawns, one adult fire dragon
 // (Ice and Fire CE, stage 4) is summoned in the air DRAGON_DISTANCE blocks
 // from the Nexus and told to attack a player at the siege, so the players see
@@ -40,12 +65,21 @@ const DRAGON_WAVE = 8
 const DRAGON_AGE_TICKS = 80 * 24000 // 80 days, stage 4
 const DRAGON_HEIGHT = 30 // blocks above the highest block where it appears
 const DRAGON_DISTANCE = 64 // blocks from the Nexus, in a random direction (inside simulation distance)
+// Math.PI is undefined in KubeJS 2001.6.5's Rhino (Math.cos and friends work):
+// "Math.random() * 2 * Math.PI" made every summon position NaN, so the dragon
+// never appeared, at the RC either (smoke test 2026-12-07).
+const DRAGON_FULL_TURN = 6.283185307179586 // 2 pi radians
 const DRAGON_TARGET_RANGE = 96 // blocks around the Nexus that count as "at the siege"
 const DRAGON_FLAG = 'egDragonSummoned'
 const DRAGON_HEALTH = 10000
 const DRAGON_TAG = 'eg_finale_dragon'   // summoned by this script
 const HEALTH_TAG = 'eg_finale_health'   // health already raised
 const HEALTH_UUID = '6f4a1c2e-8b7d-4e5a-9c3f-2d1b0a9e8f77'
+const HERALD_TAG = 'egsf_dragon_herald'     // set in the gate JSON
+const HERALD_CALLED_TAG = 'egsf_dragon_called' // this herald already summoned its dragon
+const GATE_DRAGON_FLAG = 'egGateDragonActive'  // a gate dragon may be alive: run dragonRetreatCheck
+const RETREAT_CHECK_TICKS = 40
+let retreatTicks = 0
 let loggedWave = 0       // log each new wave number once, for testing
 let loggedUntagged = false
 
@@ -56,8 +90,16 @@ function waveOf(entity) {
   return forge.contains('invmodWaveNumber') ? forge.getInt('invmodWaveNumber') : 0
 }
 
-// The Nexus a player last opened; the dragon's home and arrival point.
-function nexusPos(server, fallback) {
+// Where the dragon flies to: the herald's gate, or the Nexus a player last
+// opened. egNexus* is the key the Invasion path has always used.
+function saveHome(server, pos) {
+  const data = server.persistentData
+  data.putInt('egNexusX', pos.x)
+  data.putInt('egNexusY', pos.y)
+  data.putInt('egNexusZ', pos.z)
+}
+
+function dragonHome(server, fallback) {
   const data = server.persistentData
   if (!data.contains('egNexusX')) return fallback
   return { x: data.getInt('egNexusX'), y: data.getInt('egNexusY'), z: data.getInt('egNexusZ') }
@@ -79,20 +121,20 @@ function raiseHealth(entity) {
   })
 }
 
-function summonDragon(server, dimension, home) {
+function summonDragon(server, dimension, home, warning) {
   // "positioned over" (vanilla 1.19.4+) moves to the top of the column, so the
   // dragon never appears inside a building (it got stuck in one in testing).
   // HasHomePosition/HomeArea* are read by Ice and Fire's EntityDragonBase.
-  const angle = Math.random() * 2 * Math.PI
-  const x = home.x + Math.round(Math.cos(angle) * DRAGON_DISTANCE)
-  const z = home.z + Math.round(Math.sin(angle) * DRAGON_DISTANCE)
+  let angle = Math.random() * DRAGON_FULL_TURN
+  let x = home.x + Math.round(Math.cos(angle) * DRAGON_DISTANCE)
+  let z = home.z + Math.round(Math.sin(angle) * DRAGON_DISTANCE)
   const nbt = `{AgeTicks:${DRAGON_AGE_TICKS},PersistenceRequired:1b,Flying:1b,Tags:["${DRAGON_TAG}"],` +
     `HasHomePosition:1b,HomeAreaX:${home.x},HomeAreaY:${home.y + 10},HomeAreaZ:${home.z}}`
   const command = `execute in ${dimension} positioned ${x}.5 ${home.y} ${z}.5 ` +
     `positioned over motion_blocking run summon iceandfire:fire_dragon ~ ~${DRAGON_HEIGHT} ~ ${nbt}`
   // runCommand (not Silent) so a failing summon shows up in the log
   server.runCommand(command)
-  server.tell('§c[公會警報] 遠方傳來翅膀拍動的聲音。火龍正朝 Nexus 飛來，守住它！')
+  server.tell(warning)
   console.info(`[Expedition Guild] Dragon summoned: ${command}`)
 }
 
@@ -121,9 +163,71 @@ function onInvader(entity) {
 
   const dimension = String(entity.level.dimension)
   const invader = { x: Math.floor(entity.getX()), y: Math.floor(entity.getY()), z: Math.floor(entity.getZ()) }
-  const home = nexusPos(server, invader)
+  const home = dragonHome(server, invader)
   // summon a moment later, outside the entity-join event
-  server.scheduleInTicks(20, () => summonDragon(server, dimension, home))
+  server.scheduleInTicks(20, () => summonDragon(server, dimension, home,
+    '§c[公會警報] 遠方傳來翅膀拍動的聲音。火龍正朝 Nexus 飛來，守住它！'))
+}
+
+// Path A: the herald of the Ch5 dragon warrant has appeared at the gate. A
+// herald loaded again from the save fires the spawned event too, so it is
+// marked once it has called its dragon.
+function onHerald(herald) {
+  if (herald.getTags().contains(HERALD_CALLED_TAG)) return
+  herald.addTag(HERALD_CALLED_TAG)
+  const server = herald.getServer()
+  const home = { x: Math.floor(herald.getX()), y: Math.floor(herald.getY()), z: Math.floor(herald.getZ()) }
+  saveHome(server, home)
+  const dimension = String(herald.level.dimension)
+  server.scheduleInTicks(20, () => summonGateDragon(server, dimension, home))
+}
+
+// The flag goes up together with the summon, not when the herald appears:
+// a retreat check in the 20 ticks between would find no dragon yet and
+// switch the watch off.
+function summonGateDragon(server, dimension, home) {
+  server.persistentData.putBoolean(GATE_DRAGON_FLAG, true)
+  summonDragon(server, dimension, home,
+    '§c[公會警報] 使者點燃了信號，遠方傳來翅膀拍動的聲音。火龍正朝討伐令飛來，守住陣地！')
+}
+
+// Runs every RETREAT_CHECK_TICKS while GATE_DRAGON_FLAG is set: the gate
+// dragon's fight is over when it is slain (the herald goes, the gate
+// completes) or when the herald is gone first (the dragon leaves).
+function dragonRetreatCheck(server) {
+  let dragons = []
+  let slain = 0
+  let heralds = 0
+  server.getEntities().forEach(e => {
+    let tags = e.getTags()
+    if (tags.contains(HERALD_TAG)) {
+      heralds++
+      return
+    }
+    if (!tags.contains(DRAGON_TAG) || String(e.type) !== 'iceandfire:fire_dragon') return
+    // A slain dragon stays as a corpse that isAlive() does not rule out:
+    // only isModelDead() tells them apart (see the header).
+    if (e.isModelDead()) slain++
+    else if (e.isAlive()) dragons.push(e)
+  })
+  // No living dragon (slain, or removed some other way): nothing left to watch.
+  if (dragons.length === 0) {
+    // Slain while the herald still holds the gate: clear the last wave.
+    if (slain > 0 && heralds > 0) {
+      server.runCommand(`kill @e[tag=${HERALD_TAG}]`)
+      console.info('[Expedition Guild] Finale dragon slain; herald removed')
+    }
+    server.persistentData.putBoolean(GATE_DRAGON_FLAG, false)
+    return
+  }
+  // The herald is still holding the gate open: the fight goes on.
+  if (heralds > 0) return
+  // The gate failed or nobody is near it: the dragon leaves, without a corpse
+  // (a corpse could be dissected for the heart without finishing the gate).
+  dragons.forEach(d => d.discard())
+  server.persistentData.putBoolean(GATE_DRAGON_FLAG, false)
+  server.tell('§6[公會] 火龍失去了耐心，振翅飛離了戰場。回公會重新申請討伐令吧。')
+  console.info(`[Expedition Guild] Gate dragon retreated (${dragons.length})`)
 }
 
 // Rhino pitfall (VERIFIED_FORMATS.md): a const declared inside a try block of a
@@ -135,9 +239,7 @@ function onInvader(entity) {
 function onNexusOpened(event) {
   const flags = event.server.persistentData
   const pos = event.block.pos
-  flags.putInt('egNexusX', pos.x)
-  flags.putInt('egNexusY', pos.y)
-  flags.putInt('egNexusZ', pos.z)
+  saveHome(event.server, { x: pos.x, y: pos.y, z: pos.z })
   if (String(event.block.properties.lit) !== 'false') return
   if (flags.getBoolean(DRAGON_FLAG)) {
     flags.putBoolean(DRAGON_FLAG, false)
@@ -161,7 +263,7 @@ function pickDragonTarget(dragon, home) {
 }
 
 function aimDragon(dragon) {
-  const home = nexusPos(dragon.getServer(), null)
+  const home = dragonHome(dragon.getServer(), null)
   if (!home) return
   const target = pickDragonTarget(dragon, home)
   if (!target) return
@@ -172,7 +274,8 @@ function aimDragon(dragon) {
 function onLivingSpawned(entity) {
   if (!entity.isLiving()) return
   if (String(entity.type) !== 'iceandfire:fire_dragon') {
-    onInvader(entity)
+    if (entity.getTags().contains(HERALD_TAG)) onHerald(entity)
+    else onInvader(entity)
     return
   }
   if (entity.getTags().contains(DRAGON_TAG) && !entity.getTags().contains(HEALTH_TAG)) {
@@ -196,5 +299,16 @@ EntityEvents.spawned(event => {
     onLivingSpawned(event.entity)
   } catch (e) {
     console.error(`[Expedition Guild] Dragon finale error: ${e}`)
+  }
+})
+
+// Only while a gate dragon may be alive, every RETREAT_CHECK_TICKS.
+ServerEvents.tick(event => {
+  if (++retreatTicks < RETREAT_CHECK_TICKS) return
+  retreatTicks = 0
+  try {
+    if (event.server.persistentData.getBoolean(GATE_DRAGON_FLAG)) dragonRetreatCheck(event.server)
+  } catch (e) {
+    console.error(`[Expedition Guild] Dragon retreat error: ${e}`)
   }
 })
