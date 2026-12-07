@@ -35,6 +35,7 @@ rewards: [{
 - 一個 quest 可以有多個 command reward。
 - `remove` 一個不存在的 stage 是安全的。
 - 每個 GameStage 只能有一個 command reward 來源，避免同一個 stage 從多個任務取得。
+- **章節、關卡與公會的 stage（`eg.chapter.*`、`eg.gate.*`、`eg.guild.*`）用 `auto: "enabled"`**（2026-12-08 起）。任務完成時 FTB Quests 會替隊伍所有在線成員領取自動獎勵，離線的成員下次登入時補領（`ftb-quests-forge-2001.4.22` 的 `TeamData.checkAutoCompletion`，登入時由 `ServerQuestFile.playerLoggedIn` 對每個任務呼叫），所以 stage 以隊伍的任務書為準，不用每個人自己按領取。`auto: "disabled"` 時 `checkAutoCompletion` 會跳過。可用值是 `default`、`disabled`、`enabled`、`no_toast`、`invisible`（`RewardAutoClaim`）。**職業 stage 不能自動領**，否則全隊會變成同一個職業。從 jar 確認，還沒在遊戲內用兩個人確認。
 
 ## FTB Quests kill task
 

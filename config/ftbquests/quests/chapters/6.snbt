@@ -206,12 +206,12 @@
 		icon: "minecraft:iron_chestplate"
 		id: "6D00000000000001"
 		rewards: [{
-			auto: "disabled"
+			auto: "enabled"
 			command: "gamestage add @s eg.chapter.6.mid_gear"
 			id: "6C00000000000001"
 			type: "command"
 		}, {
-			auto: "disabled"
+			auto: "enabled"
 			command: "gamestage add @s eg.gate.mid_gear_certified"
 			id: "6C00000000000002"
 			type: "command"
