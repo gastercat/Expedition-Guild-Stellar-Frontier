@@ -1,8 +1,6 @@
 // Expedition Guild: Chapter 5 finale, a fire dragon
 //
-// Two ways bring the dragon in, both through summonDragon below:
-//
-// A. The Ch5 guild warrant (Gateways to Eternity, egsf:ch5_fire_dragon). Its
+// The Ch5 guild warrant (Gateways to Eternity, egsf:ch5_fire_dragon). Its
 //    last wave is a single invulnerable, AI-less "Dragon's Herald" tagged
 //    HERALD_TAG. A flying dragon cannot be a wave mob (leash_range keeps
 //    pulling it back to the gate), so the herald stands in for it: when the
@@ -24,26 +22,11 @@
 //      no corpse: /kill cannot stand in for a player's kill when testing.
 //    All three paths (slain, herald removed, dragon removed) confirmed in game.
 //
-// B. The Invasion-Mod siege, now a side activity (05 section 7.1):
-// When the first invader of wave 8 (or later) spawns, one adult fire dragon
-// (Ice and Fire CE, stage 4) is summoned in the air DRAGON_DISTANCE blocks
-// from the Nexus and told to attack a player at the siege, so the players see
-// it fly in. It fights with its own AI; it is not part of the invasion.
-// (Until 2026-12-06 it was summoned right above the Nexus and looked like it
-// fell out of the sky; RC feedback.) One dragon per invasion. The flag resets
-// when a player opens an idle Nexus (block state lit=false), which is how a
-// new invasion is started, or when an invader from an earlier wave appears.
-// Waves alone are not enough: jumping straight to wave 8 with
-// /invasion set never spawns an earlier wave (confirmed in game 2026-11-30).
+// Until 2026-12-07 the Invasion siege also summoned a dragon at wave 8. That
+// path is gone: Invasion is now a side activity with no bosses, so the heart
+// only comes from the warrant (eg_siege_control.js).
 //
-// Sources: Invasion-Mod (Fork) 4.6.0 writes invmodWaveNumber into the mob's
-// Forge persistent data before adding it to the world
-// (com/invasion/nexus/spawns/IMWaveSpawner). Forge saves that data under
-// "ForgeData" in the entity NBT, which KubeJS exposes as entity.nbt
-// (core/EntityKJS kjs$getNbt).
-//
-// The dragon's home is set to the Nexus the players opened (it does not damage
-// the Nexus' health: only invaders can). Home alone does not bring it over:
+// The dragon's home is set to the herald's gate. Home alone does not bring it over:
 // Ice and Fire's DragonAIReturnToRoost only runs while lookingForRoostAIFlag
 // is set, so the first target is given with Mob.setTarget, the same call the
 // Vanguard war cry uses on dragons (confirmed in game 2026-12-03). Flying:1b
@@ -51,26 +34,18 @@
 // needs AttributeFix (vanilla caps max health at 1024).
 // Confirmed in game on 2026-12-02: the dragon spawns with 10000 health.
 //
-// Do NOT use entity.getPersistentData() for this: KubeJS remaps that name to
-// its own persistent data (core/WithPersistentData kjs$getPersistentData is
-// @RemapForJS("getPersistentData")), so Forge data written by mods is not
-// there. Confirmed in game on 2026-11-30: with getPersistentData() no invader
-// ever had a wave number.
-//
 // Ice and Fire CE 1.2.7 stores a dragon's age as AgeTicks (24000 per day;
 // EntityDragonBase), stage 4 is 75-99 days. EntityEvents.spawned,
 // server.persistentData and server.scheduleInTicks from kubejs-forge-2001.6.5.
 
-const DRAGON_WAVE = 8
 const DRAGON_AGE_TICKS = 80 * 24000 // 80 days, stage 4
 const DRAGON_HEIGHT = 30 // blocks above the highest block where it appears
-const DRAGON_DISTANCE = 64 // blocks from the Nexus, in a random direction (inside simulation distance)
+const DRAGON_DISTANCE = 64 // blocks from the gate, in a random direction (inside simulation distance)
 // Math.PI is undefined in KubeJS 2001.6.5's Rhino (Math.cos and friends work):
 // "Math.random() * 2 * Math.PI" made every summon position NaN, so the dragon
 // never appeared, at the RC either (smoke test 2026-12-07).
 const DRAGON_FULL_TURN = 6.283185307179586 // 2 pi radians
-const DRAGON_TARGET_RANGE = 96 // blocks around the Nexus that count as "at the siege"
-const DRAGON_FLAG = 'egDragonSummoned'
+const DRAGON_TARGET_RANGE = 96 // blocks around the gate that count as "at the fight"
 const DRAGON_HEALTH = 10000
 const DRAGON_TAG = 'eg_finale_dragon'   // summoned by this script
 const HEALTH_TAG = 'eg_finale_health'   // health already raised
@@ -80,29 +55,20 @@ const HERALD_CALLED_TAG = 'egsf_dragon_called' // this herald already summoned i
 const GATE_DRAGON_FLAG = 'egGateDragonActive'  // a gate dragon may be alive: run dragonRetreatCheck
 const RETREAT_CHECK_TICKS = 40
 let retreatTicks = 0
-let loggedWave = 0       // log each new wave number once, for testing
-let loggedUntagged = false
 
-function waveOf(entity) {
-  const nbt = entity.nbt
-  if (!nbt || !nbt.contains('ForgeData')) return 0
-  const forge = nbt.getCompound('ForgeData')
-  return forge.contains('invmodWaveNumber') ? forge.getInt('invmodWaveNumber') : 0
-}
-
-// Where the dragon flies to: the herald's gate, or the Nexus a player last
-// opened. egNexus* is the key the Invasion path has always used.
+// Where the dragon flies to: the herald's gate. Saved so a dragon loaded
+// again after a restart still finds a target.
 function saveHome(server, pos) {
   const data = server.persistentData
-  data.putInt('egNexusX', pos.x)
-  data.putInt('egNexusY', pos.y)
-  data.putInt('egNexusZ', pos.z)
+  data.putInt('egDragonHomeX', pos.x)
+  data.putInt('egDragonHomeY', pos.y)
+  data.putInt('egDragonHomeZ', pos.z)
 }
 
 function dragonHome(server, fallback) {
   const data = server.persistentData
-  if (!data.contains('egNexusX')) return fallback
-  return { x: data.getInt('egNexusX'), y: data.getInt('egNexusY'), z: data.getInt('egNexusZ') }
+  if (!data.contains('egDragonHomeX')) return fallback
+  return { x: data.getInt('egDragonHomeX'), y: data.getInt('egDragonHomeY'), z: data.getInt('egDragonHomeZ') }
 }
 
 // Permanent attribute modifier through commands: it is saved with the dragon
@@ -138,38 +104,7 @@ function summonDragon(server, dimension, home, warning) {
   console.info(`[Expedition Guild] Dragon summoned: ${command}`)
 }
 
-function onInvader(entity) {
-  const wave = waveOf(entity)
-  if (wave <= 0) {
-    // an invmod mob without a wave number would mean the tag is read wrong
-    if (!loggedUntagged && String(entity.type).startsWith('invmod:')) {
-      loggedUntagged = true
-      console.warn(`[Expedition Guild] ${entity.type} spawned without a readable invmodWaveNumber`)
-    }
-    return
-  }
-  if (wave !== loggedWave) {
-    loggedWave = wave
-    console.info(`[Expedition Guild] Invasion wave ${wave} seen (${entity.type})`)
-  }
-  const server = entity.getServer()
-  const flags = server.persistentData
-  if (wave < DRAGON_WAVE) {
-    if (flags.getBoolean(DRAGON_FLAG)) flags.putBoolean(DRAGON_FLAG, false)
-    return
-  }
-  if (flags.getBoolean(DRAGON_FLAG)) return
-  flags.putBoolean(DRAGON_FLAG, true)
-
-  const dimension = String(entity.level.dimension)
-  const invader = { x: Math.floor(entity.getX()), y: Math.floor(entity.getY()), z: Math.floor(entity.getZ()) }
-  const home = dragonHome(server, invader)
-  // summon a moment later, outside the entity-join event
-  server.scheduleInTicks(20, () => summonDragon(server, dimension, home,
-    '§c[公會警報] 遠方傳來翅膀拍動的聲音。火龍正朝 Nexus 飛來，守住它！'))
-}
-
-// Path A: the herald of the Ch5 dragon warrant has appeared at the gate. A
+// The herald of the Ch5 dragon warrant has appeared at the gate. A
 // herald loaded again from the save fires the spawned event too, so it is
 // marked once it has called its dragon.
 function onHerald(herald) {
@@ -234,19 +169,6 @@ function dragonRetreatCheck(server) {
 // repeatedly called arrow function throws "redeclaration of var". The handlers
 // below only wrap a call; all logic lives in plain functions.
 
-// BlockEvents.rightClicked and block.properties from kubejs-forge-2001.6.5
-// (BlockRightClickedEventJS, level/BlockContainerJS#getProperties).
-function onNexusOpened(event) {
-  const flags = event.server.persistentData
-  const pos = event.block.pos
-  saveHome(event.server, { x: pos.x, y: pos.y, z: pos.z })
-  if (String(event.block.properties.lit) !== 'false') return
-  if (flags.getBoolean(DRAGON_FLAG)) {
-    flags.putBoolean(DRAGON_FLAG, false)
-    console.info('[Expedition Guild] Idle Nexus opened: dragon can be summoned again')
-  }
-}
-
 // The player the dragon flies at first. Returns a player entity or null.
 function pickDragonTarget(dragon, home) {
   const dimension = String(dragon.level.dimension)
@@ -275,7 +197,6 @@ function onLivingSpawned(entity) {
   if (!entity.isLiving()) return
   if (String(entity.type) !== 'iceandfire:fire_dragon') {
     if (entity.getTags().contains(HERALD_TAG)) onHerald(entity)
-    else onInvader(entity)
     return
   }
   if (entity.getTags().contains(DRAGON_TAG) && !entity.getTags().contains(HEALTH_TAG)) {
@@ -285,14 +206,6 @@ function onLivingSpawned(entity) {
     })
   }
 }
-
-BlockEvents.rightClicked('invmod:nexus_core', event => {
-  try {
-    onNexusOpened(event)
-  } catch (e) {
-    console.error(`[Expedition Guild] Nexus check error: ${e}`)
-  }
-})
 
 EntityEvents.spawned(event => {
   try {

@@ -1,34 +1,39 @@
-// Expedition Guild: siege control for the Invasion Nexus
+// Expedition Guild: the Invasion Nexus side activity
 //
-// RC feedback (2026-12-05): an invasion never ends on its own, keeps hitting
-// the Nexus while everyone is away, and nobody far away knows a wave started.
-// Decided 2026-12-06 (closed draft PR #116, design notes
-// §5.3 B, §5.4, §5.5). Once a second this script looks at the active Nexus:
+// Since 2026-12-07 the main-line sieges are Gateways guild warrants (Ch4,
+// Ch5). Invasion-Mod stays as an optional side activity after Ch4 (05 section
+// 7.1, decided by the Project Maintainer): Ch4's 「支線：裂隙防衛戰」 hands out
+// the Nexus core, which can no longer be crafted. No boss joins these waves
+// (eg_ch4_dead_king.js and the wave 8 dragon were removed), so the dragon
+// heart only comes from the warrant; the reward is the rift flux the Nexus
+// makes while the waves run.
 //
-// - End conditions:
-//   * The chapter boss is dead (Ch4 Dead King from eg_ch4_dead_king.js, Ch5
-//     dragon from eg_dragon_finale.js): the invasion stops once the current
-//     wave is cleared. Not at once, because rift flux is produced while the
-//     waves run (Nexus#generateFlux every tick), and Ch4 守住 Nexus needs 8.
-//   * The chapter's last wave is cleared: Ch4 wave 6, Ch5 wave 9. This also
-//     keeps a Ch4 guild from reaching the dragon at wave 8.
-//   * Unattended for too long (below): the guild retreats.
-//   Rewards stay with the quests: the boss kill tasks and the 8 flux. Retreat
-//   takes nothing away and gives nothing.
-// - Unattended pause: no player within the Nexus spawn radius + SIEGE_MARGIN
-//   for SIEGE_AWAY_SECONDS pauses the invasion; a player coming back resumes
-//   it. Paused for SIEGE_RETREAT_SECONDS stops it as a retreat. Only pauses
-//   started here are resumed here; an OP's /invasion pause is left alone.
-//   Paused invaders are frozen (setNoAi) but can still be hurt; nobody is near
-//   them while this pause runs, so that does not matter here.
-// - Notices: every player online hears when a wave starts and when the Nexus
-//   drops below half and a quarter health, in any dimension. Players away from
-//   the Nexus also get a title and a bell, since the mod's own messages only
-//   reach players near it.
-//
-// Chapter: Ch4 while a player near the Nexus does not have
-// eg.chapter.4.first_defense (same test as eg_ch4_dead_king.js), else Ch5.
-// Decided when the invasion is first seen running with a player online.
+// 1. Recipes: the Nexus core and every catalyst are removed, so the activity
+//    only opens through Ch4 quests: 「支線：裂隙防衛戰」 gives the core and two
+//    catalysts, 「補充催化劑」 trades 8 emeralds for one more (the same fee as
+//    re-applying for a warrant, so the side activity is not a cheaper flux
+//    farm than the main line). Only the plain catalyst is handed out: the
+//    others do not fit a side activity that ends at wave SIEGE_LAST_WAVE
+//    (Nexus#tickInventory, javap): strong starts at wave 10, stable runs a
+//    wave every night and blocks sleeping, player is a wave-skip switch,
+//    versus is PvP (its recipe never loaded on 1.20.1 anyway).
+// 2. Invaders glow from the moment they spawn (RC: they tunnel up from far
+//    away underground and nobody could find them). Glowing shows through
+//    walls and ground.
+// 3. Siege control, once a second (RC feedback 2026-12-05, decided
+//    2026-12-06, closed draft PR #116 section 5):
+//    - End: wave SIEGE_LAST_WAVE is cleared, or the guild retreats (below).
+//      Retreat takes nothing away and gives nothing.
+//    - Unattended pause: no player within the Nexus spawn radius +
+//      SIEGE_MARGIN for SIEGE_AWAY_SECONDS pauses the invasion; a player
+//      coming back resumes it. Paused for SIEGE_RETREAT_SECONDS stops it as a
+//      retreat. Only pauses started here are resumed here; an OP's
+//      /invasion pause is left alone. Paused invaders are frozen (setNoAi)
+//      but can still be hurt; nobody is near them while this pause runs.
+//    - Notices: every player online hears when a wave starts and when the
+//      Nexus drops below half and a quarter health, in any dimension. Players
+//      away from the Nexus also get a title and a bell, since the mod's own
+//      messages only reach players near it.
 //
 // Sources (invasion-4.6.0-1.20.1forge-neoforge.jar, javap):
 // - com.invasion.nexus.WorldNexusStorage.of(ServerLevel).getNexus() returns
@@ -37,22 +42,33 @@
 //   stop(boolean), getCurrentWave, getMobsLeftInWave, getMobsToKillInWave,
 //   getHealthPercent, getSpawnRadius, getOrigin.
 // - /invasion stop calls stop(true) (InvasionCommand), which also kills the
-//   wave's mobs; the Dead King and the dragon are not wave mobs and stay.
+//   wave's mobs.
 // - /invasion pause and continue both call togglePause, guarded by isPaused.
 // - Nexus#tick returns before doInvasion while paused, so the wave timers
 //   stop too; the chunks stay force-loaded (NexusChunkLoader.force runs first).
-// First use of Java.loadClass and of a mod's Java API in this repo: confirm in
-// latest.log that the "Siege control" lines appear during an invasion.
+// - Invasion-Mod writes invmodWaveNumber into each invader's Forge persistent
+//   data before it joins the world (com/invasion/nexus/spawns/IMWaveSpawner),
+//   read through entity.nbt ForgeData (confirmed in game 2026-11-30; not
+//   entity.getPersistentData(), which KubeJS remaps to its own data).
+// - "effect give <uuid> ... infinite" (vanilla 1.19.4+) through
+//   server.runCommand, the same call as eg_vanguard_war_cry.js.
+// - event.remove({ id }) as in eg_armor_gates.js; recipe ids are the file
+//   names under data/invmod/recipes/ in the jar.
 
 const SIEGE_STORAGE = Java.loadClass('com.invasion.nexus.WorldNexusStorage')
 
 const SIEGE_CHECK_TICKS = 20
-const SIEGE_CH4_STAGE = 'eg.chapter.4.first_defense'
-const SIEGE_LAST_WAVE = { ch4: 6, ch5: 9 }
-const SIEGE_BOSS = {
-  ch4: { type: 'irons_spellbooks:dead_king', tag: 'eg_ch4_dead_king', name: '死者之王' },
-  ch5: { type: 'iceandfire:fire_dragon', tag: 'eg_finale_dragon', name: '火龍' }
-}
+const SIEGE_LAST_WAVE = 8            // the old Ch5 length, without its dragon
+const SIEGE_REMOVED_RECIPES = [
+  'invmod:nexus_core',
+  'invmod:catalyst_mixture',
+  'invmod:nexus_catalyst_smelting',
+  'invmod:stable_catalyst_mixture',
+  'invmod:stable_nexus_catalyst_smelting',
+  'invmod:strong_nexus_catalyst',
+  'invmod:player_nexus_catalyst',
+  'invmod:versus_catalyst'
+]
 const SIEGE_MARGIN = 16             // blocks beyond the Nexus spawn radius that still count as "at the siege"
 const SIEGE_AWAY_SECONDS = 30
 const SIEGE_RETREAT_SECONDS = 10 * 60
@@ -68,7 +84,7 @@ let siege = null
 let siegeTicks = 0
 
 function siegeNew() {
-  return { chapter: null, wave: 0, awaySeconds: 0, bossDown: false, healthWarned: [] }
+  return { wave: 0, awaySeconds: 0, healthWarned: [] }
 }
 
 // Returns { nexus, level } for the first level with an active Nexus, or null.
@@ -103,15 +119,6 @@ function siegePlayersNear(server, found) {
     Math.abs(player.getX() - origin.x) <= range &&
     Math.abs(player.getY() - origin.y) <= range &&
     Math.abs(player.getZ() - origin.z) <= range)
-}
-
-// Players near the Nexus decide; if nobody is there (a restart mid-invasion),
-// everyone online. With nobody online it stays undecided (null) and the end
-// checks wait, so a Ch4 guild is never given the Ch5 wave limit by mistake.
-function siegeChapter(server, near) {
-  const players = near.length > 0 ? near : siegeAllPlayers(server)
-  if (players.length === 0) return null
-  return players.some(player => !player.stages.has(SIEGE_CH4_STAGE)) ? 'ch4' : 'ch5'
 }
 
 // Chat for everyone; a title and a bell for players away from the Nexus.
@@ -153,19 +160,9 @@ function siegeWaveCleared(nexus, wave) {
 
 // Returns true when the invasion was stopped.
 function siegeCheckEnd(server, found) {
-  const nexus = found.nexus
-  const boss = SIEGE_BOSS[siege.chapter]
-  if (siege.bossDown && siegeWaveCleared(nexus, siege.wave)) {
-    siegeStop(server, found, `§a[公會公告] ${boss.name}倒下了，入侵軍撤退。Nexus 守住了！`, 'boss defeated')
-    return true
-  }
-  const lastWave = SIEGE_LAST_WAVE[siege.chapter]
-  if (siegeWaveCleared(nexus, lastWave)) {
-    const bossNote = siege.bossDown ? '' : `不過${boss.name}還在附近，別鬆懈。`
-    siegeStop(server, found, `§a[公會公告] 第 ${lastWave} 波守住了，入侵軍撤退。${bossNote}`, `wave ${lastWave} cleared`)
-    return true
-  }
-  return false
+  if (!siegeWaveCleared(found.nexus, SIEGE_LAST_WAVE)) return false
+  siegeStop(server, found, `§a[公會公告] 第 ${SIEGE_LAST_WAVE} 波守住了，入侵軍撤退。裂隙防衛戰結束！`, `wave ${SIEGE_LAST_WAVE} cleared`)
+  return true
 }
 
 // Returns true when the invasion was stopped.
@@ -240,24 +237,28 @@ function siegeTick(server) {
     siege.wave = found.nexus.getCurrentWave()
     console.info(`[Expedition Guild] Siege control: invasion seen at wave ${siege.wave}`)
   }
-  if (!siege.chapter) {
-    siege.chapter = siegeChapter(server, near)
-    if (siege.chapter) console.info(`[Expedition Guild] Siege control: ${siege.chapter}, last wave ${SIEGE_LAST_WAVE[siege.chapter]}`)
-  }
   if (siegeCheckAttendance(server, found, near)) return
   if (found.nexus.isPaused()) return
-  if (siege.chapter && siegeCheckEnd(server, found)) return
+  if (siegeCheckEnd(server, found)) return
   siegeCheckNotices(server, found, near)
 }
 
-function siegeOnDeath(entity) {
-  if (!siege || !siege.chapter) return
-  const boss = SIEGE_BOSS[siege.chapter]
-  if (String(entity.type) !== boss.type || !entity.getTags().contains(boss.tag)) return
-  if (siege.bossDown) return
-  siege.bossDown = true
-  entity.getServer().tell(`§a[公會公告] ${boss.name}倒下了！撐完這一波，入侵就結束。`)
-  console.info(`[Expedition Guild] Siege control: ${boss.type} defeated during wave ${siege.wave}`)
+// An invader glows from the start, through walls and ground.
+function siegeIsInvader(entity) {
+  const nbt = entity.nbt
+  if (!nbt || !nbt.contains('ForgeData')) return false
+  return nbt.getCompound('ForgeData').contains('invmodWaveNumber')
+}
+
+function siegeOnSpawned(entity) {
+  if (!entity.isLiving() || entity.isPlayer() || !siegeIsInvader(entity)) return
+  // one tick later, once the entity is in the level
+  entity.getServer().scheduleInTicks(1, () => siegeGlow(entity))
+}
+
+function siegeGlow(entity) {
+  if (!entity.isAlive()) return
+  entity.getServer().runCommand(`effect give ${entity.getStringUuid()} minecraft:glowing infinite 0 true`)
 }
 
 // Rhino pitfall (VERIFIED_FORMATS.md): logic in plain functions, the handlers
@@ -271,10 +272,14 @@ ServerEvents.tick(event => {
   }
 })
 
-EntityEvents.death(event => {
+ServerEvents.recipes(event => {
+  SIEGE_REMOVED_RECIPES.forEach(id => event.remove({ id: id }))
+})
+
+EntityEvents.spawned(event => {
   try {
-    siegeOnDeath(event.entity)
+    siegeOnSpawned(event.entity)
   } catch (e) {
-    console.error(`[Expedition Guild] Siege control death check error: ${e}`)
+    console.error(`[Expedition Guild] Invader glow error: ${e}`)
   }
 })
