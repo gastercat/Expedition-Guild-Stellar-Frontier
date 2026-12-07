@@ -420,10 +420,24 @@ item: {
   - `assets/<ns>/display/guns/<display id 的 path>.json`：模型、材質、動畫、音效。
   - `data/<ns>/tacz_tags/attachments/allow_attachments/<id>.json`：可裝的配件。
 - **display 可以引用別的槍包的資源**（例如 `"model": "daffas_arsenal:gun/aksopmod_geo"`），槍包共用同一個資源命名空間。只換 `texture`、`lod.texture`、`slot` 就能做一把換色的槍，不用複製模型。
-- 子彈的鍵（`BulletData`）：`life`、`bullet_amount`、`damage`、`extra_damage`（`armor_ignore`、`head_shot_multiplier`、`damage_adjust`）、`speed`、`gravity`、`knockback`、`friction`、`pierce`、`ignite`、`ignite_entity_time`、`tracer_count_interval`、`explosion`。`ignite` 可以是布林值，或 `{ "entity": true, "block": false }`。
-- 從 KubeJS 讀槍：`Java.loadClass('com.tacz.guns.api.TimelessAPI').getCommonGunIndex(new ResourceLocation('<ns>:<id>'))` 回傳 `Optional`，`.get().getBulletData().getDamageAmount()`、`.getGunData().getFireModeSet()`、`.getAmmoId()`、`.getRoundsPerMinute()`。
+- 子彈的鍵（`BulletData`）：`life`、`bullet_amount`、`damage`、`extra_damage`（`armor_ignore`、`head_shot_multiplier`、`damage_adjust`）、`speed`、`gravity`、`knockback`、`friction`、`pierce`、`ignite`、`ignite_entity_time`、`tracer_count_interval`、`explosion`。`ignite` 可以是布林值，或 `{ "entity": true, "block": false }`。 `ignite_entity_time` 的單位是秒（`EntityKineticBullet` 把它傳給 `Entity#setSecondsOnFire`），沒寫時是 2。
+- 從 KubeJS 讀槍：`Java.loadClass('com.tacz.guns.api.TimelessAPI').getCommonGunIndex(new ResourceLocation('<ns>:<id>'))` 回傳 `Optional`，`.get().getBulletData().getDamageAmount()`、`.getGunData().getFireModeSet()`、`.getAmmoId()`、`.getRoundsPerMinute()`。 所有槍：`getAllCommonGunIndex()` 回傳 `Set<Map.Entry<ResourceLocation, CommonGunIndex>>`，依 `getKey().getNamespace()` 分組就能數每個槍包讀到幾把。
 - 發槍用 `give @s tacz:modern_kinetic_gun{GunId:"<ns>:<id>",GunFireMode:"AUTO",GunCurrentAmmoCount:0}`，可以加 `display:{Name:'<JSON>'}` 做漸層名稱。
-- 任務的 item task 比對不了 NBT 的一部分，收特定的槍改用 command reward 呼叫 mcfunction：`execute if entity @s[nbt={Inventory:[{id:"tacz:modern_kinetic_gun",tag:{GunId:"<id>"}}]}]` 判斷有沒有，`clear @s tacz:modern_kinetic_gun{GunId:"<id>"} 1` 收一把（`kubejs/data/egsf/functions/forge/ch5_corona_decree.mcfunction`；server 確認 13 行指令都讀得進去，實際收槍還沒在遊戲裡測）。
+- 任務的 item task 比對不了 NBT 的一部分，收特定的槍改用 command reward 呼叫 mcfunction，寫法見下一節。
+
+## mcfunction 收費與檢查背包
+
+原版指令，轉職費（`class/switch/pay.mcfunction`）、軍需處補發（`quartermaster/pay/`）、鍛造部換槍（`forge/ch5_corona_decree.mcfunction`）都用這個寫法。2026-12-08 在本機 dedicated server 確認 function 讀得進去（`Executed N command(s) from function '...'` 的 N 等於指令行數）。**實際扣款和發放還沒在遊戲裡確認**：#90、#166、#170 都還在 `PROGRESS.md` 的待測清單。
+
+- 由任務的 command reward 呼叫（`elevate_perms: true`），`@s` 是按下領取的玩家。
+- 先把結果分數歸零，例如 `scoreboard players set @s eg_qm_ok 0`。計分板在 `kubejs/data/egsf/functions/load.mcfunction` 建立，新的計分板也加在那裡。
+- 數量：`execute store result score @s eg_qm run clear @s <item> 0`。`clear` 的數量寫 0 時只數不扣，回傳身上有幾個。
+- 夠了才扣：`execute if score @s eg_qm matches 12.. run clear @s <item> 12`，再把結果分數設成 1。後面的每一行都用 `execute if score @s <ok> matches 1 run ...` 擋住，付不起時什麼都不發。
+- 不夠時用 `tellraw` 說清楚缺什麼、什麼都沒扣。
+- 檢查背包裡有沒有某把槍（NBT 的一部分）：`execute if entity @s[nbt={Inventory:[{id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:svd"}}]}]`。比對是部分比對，彈藥數這類會變的鍵不用寫。收一把：`clear @s tacz:modern_kinetic_gun{GunId:"tacz:svd"} 1`。
+- 職業：`eg_classes.js` 會把 `eg.class.*` stage 同步成玩家的原版 tag，所以 mcfunction 可以寫 `@s[tag=eg.class.gunner]`。
+- 可以交好幾種東西其中一種時，用分數記住選中哪一種（例如 1/2/3），依序判斷，已經有值就跳過，最後依分數各收一種。
+- 收費的任務設 `can_repeat: true`。不能重複的任務一旦按下領取就完成了，付不起也拿不回來。
 
 ## KubeJS 擋玩家進入維度（startup script 的 `ForgeEvents`）
 
