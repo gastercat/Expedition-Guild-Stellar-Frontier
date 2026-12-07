@@ -78,7 +78,7 @@ hash = "4e48b95e3804f880083401ec89a110f9a3d1b89dfa500dd581558a159580e3b5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "c9de998153c0899abef8b58cd2d13cba03469b47d0d6a5e9a5b4acbb147468c3"
+hash = "cd29fb78bd50cb7c208ef2d9f1d05ff6b276bccc227c9db683b48fc72aca8404"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -130,7 +130,7 @@ hash = "ea926568a30cc4c97dd9d88861997d6cc7fe7d52bae9488024b54c21c8242157"
 
 [[files]]
 file = "config/itemborders-common.toml"
-hash = "86ec2f308fd352ed5da6ea596417f4f8d1f1242bc0f8bd5dacbf329d3cb89c0a"
+hash = "611fef66392e63778dae861e24505b69cb09aff36cec195f890fdd615d959131"
 
 [[files]]
 file = "config/simplyswords_main/loot.json5"
@@ -178,7 +178,7 @@ hash = "4c0be797667ed99c0e44e70ad3f7329f6e8a39d9768ba20f8966beb53e0ab317"
 
 [[files]]
 file = "kubejs/assets/legendarytooltips/frame_definitions.json"
-hash = "0e509aabcb9f5d8c2596d702fe1de2d2619bfa047dfaa16c7a12402df6535aed"
+hash = "8ddc838b99ab4c2c64e2744488c821e4ebee4efda9410b88e56bcd55819bce55"
 
 [[files]]
 file = "kubejs/assets/minecraft/lang/en_us.json"
@@ -263,6 +263,10 @@ hash = "4ec4e31c63b0771c2b6226523a614d8c38d68bc231d46aae028bc4375912fcf0"
 [[files]]
 file = "kubejs/data/egsf/functions/death/keep_on.mcfunction"
 hash = "43d600061485c7f7344d6d25b6983c71f5e4fb17d6abb89bd2742dca39e24fd2"
+
+[[files]]
+file = "kubejs/data/egsf/functions/forge/ch5_corona_decree.mcfunction"
+hash = "7482eaef5c5cf1e369fdc7de59b929de7e4f4ab6a734d119d046898268e21e87"
 
 [[files]]
 file = "kubejs/data/egsf/functions/load.mcfunction"
@@ -550,7 +554,7 @@ hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "d8d33ddf5b235bf3741dd30c7286408a9c1878782db608fce408fc3f815a64a9"
+hash = "2ecf9d1223826d2b59fb6073033c06507663bd28c5f3f86b4fc1ec6efe46cb18"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"
@@ -1040,6 +1044,46 @@ metafile = true
 [[files]]
 file = "schematics/eg_guild_hq.nbt"
 hash = "31e9f9c6fe2d519ec4ad6540e562cf15c017f5b25bfcba35a9464ef5a908045b"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/display/guns/corona_decree_display.json"
+hash = "d5004f02be9241e1b6b721d1665824d58a5295831491f0ddd3601a4a7cf6a757"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/lang/en_us.json"
+hash = "f795b5cda0d4b4ea2350dd5bcc55851d20c9ab89fb89b48b747885f3db59a8ed"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/lang/zh_tw.json"
+hash = "951557dd61cc3a60479ad6a2a779b87e7e13867b28fc044cd7f2c7b9891083ce"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/corona_decree.png"
+hash = "f6e782e5e4bc613a1f151a5ce582e205adb7aa515653a7f7280f8cb98ef5e7b6"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/corona_decree.png"
+hash = "b5552e9a86652c76c50ff264808e4ace216f3715744324a6b9f9bc4ae46cb9cc"
+
+[[files]]
+file = "tacz/egsf_armory/credits.txt"
+hash = "6aa961a6b3c0dcbea00158e1763427f9e6d27b2323a71810fc76c8cbd08dc141"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/data/guns/corona_decree_data.json"
+hash = "cc87552584a56ee154a1267ac5b6b54d40da4d6bcea024b3f0da9ec3fb017d76"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/index/guns/corona_decree.json"
+hash = "06498f06f2b1638e83f2803c790415ac633bc18c8300a6847fb0f2606c075635"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/corona_decree.json"
+hash = "bcbb5f3d716d6b95f2811bb9a5d5e1fc72b8a5a107d0b0f3b1e309370bdbae61"
+
+[[files]]
+file = "tacz/egsf_armory/gunpack.meta.json"
+hash = "fa5a2987caf0368c47d389015a573da7057494edd20664a12bf028fdc7c7dab3"
 
 [[files]]
 file = "tacz/tacz-edsmcje-gunpack.pw.toml"
