@@ -545,6 +545,52 @@
 		title: "奧術院：元素湧現"
 		x: 0.0d
 		y: 3.6d
+	}, {
+		can_repeat: true
+		dependencies: ["EE00000000000101"]
+		description: ["裝備弄丟了、轉職了，還是被苦力怕炸飛了？軍需處照這一章的標準配給再發一份，每份 8 個綠寶石，從按下領取的人自己的背包扣。只發給你現在的職業：職業不對或錢不夠，什麼都不會扣。打勾之後在獎勵裡挑一份，這張單可以一直交。"]
+		icon: "minecraft:barrel"
+		id: "1A00000000000030"
+		rewards: [{
+			id: "EE0000000000055F"
+			table_data: {
+				rewards: [{
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch1/vanguard"
+					elevate_perms: true
+					icon: "minecraft:goat_horn"
+					id: "EE0000000000055C"
+					title: "前鋒：戰號角"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch1/gunner"
+					elevate_perms: true
+					icon: "minecraft:spyglass"
+					id: "EE0000000000055D"
+					title: "銃士：格洛克 17 與望遠鏡"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch1/arcanist"
+					elevate_perms: true
+					icon: "irons_spellbooks:copper_spell_book"
+					id: "EE0000000000055E"
+					title: "奧術師：法術書與起始捲軸"
+					type: "command"
+				}]
+			}
+			title: "挑一份配給"
+			type: "choice"
+		}]
+		tasks: [{
+			id: "EE00000000000560"
+			title: "填好補發申請"
+			type: "checkmark"
+		}]
+		title: "軍需處：補發配給"
+		x: 4.5d
+		y: 4.8d
 	}]
 	title: "第 1 章：職業訓練場"
 }

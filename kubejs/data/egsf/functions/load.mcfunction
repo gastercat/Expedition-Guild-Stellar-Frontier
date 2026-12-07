@@ -4,3 +4,6 @@
 # eg_switch_ok: 1 when the fee was paid and the switch may go ahead.
 scoreboard objectives add eg_switch dummy
 scoreboard objectives add eg_switch_ok dummy
+# eg_qm / eg_qm_ok: the same pair for the quartermaster fee (quartermaster/pay).
+scoreboard objectives add eg_qm dummy
+scoreboard objectives add eg_qm_ok dummy
