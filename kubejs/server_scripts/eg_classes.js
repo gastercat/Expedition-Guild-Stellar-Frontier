@@ -45,11 +45,19 @@ const CLASS_BONUSES = {
   // take stay about the same while the other classes feel the world get
   // harder. Toughness rather than armor: armor is near its cap of 30 in heavy
   // gear, and toughness is what softens big hits (bosses, dragons).
+  //
+  // Knockback resistance +0.1 per tier (Project Maintainer, 2026-12-08, after
+  // RC: the fire dragon's breath kept pushing the Vanguard off the line). The
+  // breath hurts through LivingEntity.hurt, whose vanilla knockback (0.4 every
+  // hit) is scaled by 1 - knockback_resistance (IafDragonDestructionManager
+  // lambda$destroyAreaBreath$2, IceAndFireCE-1.2.7; explosiveBreath is off by
+  // default, so no explosion push). 0.3 at tier 0, 0.7 for the Ch5 dragon
+  // (tier 4), 0.8 at tier 5; heavy armor can push it to the cap of 1.0.
   'eg.class.vanguard': [
     { attribute: 'minecraft:generic.max_health', amount: 6, perTier: 3, operation: 'addition' },
     { attribute: 'minecraft:generic.armor', amount: 4, operation: 'addition' },
     { attribute: 'minecraft:generic.armor_toughness', amount: 0, perTier: 1, operation: 'addition' },
-    { attribute: 'minecraft:generic.knockback_resistance', amount: 0.3, operation: 'addition' }
+    { attribute: 'minecraft:generic.knockback_resistance', amount: 0.3, perTier: 0.1, operation: 'addition' }
   ],
   // Gunner keeps distance: a small speed bonus. Damage comes from the arrow
   // multiplier in eg_gunner_arrows.js.
