@@ -180,6 +180,21 @@
 			id: "EE0000000000045A"
 			item: "immersive_armors:prismarine_boots"
 			type: "item"
+		}, {
+			id: "EE00000000000473"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "minecraft:blast_protection"
+						lvl: 3s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：爆炸保護 III"
+			type: "item"
 		}]
 		tasks: [{
 			id: "4F00000000000001"
