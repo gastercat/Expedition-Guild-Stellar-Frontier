@@ -317,7 +317,7 @@ kubejs/assets/twilightforest/shaders/core/aurora/aurora.fsh
 - **Startup script 的 `ForgeEvents.onEvent`**：`DamageSource` 上的原版方法全部找不到，Mojang 名稱和 SRG 名稱都一樣（`getEntity`／`m_7639_`／`getMsgId`／`m_19385_` 都是 `undefined`）。只有 `String(source)` 可以用，輸出 `DamageSource (<msgId>)`，例如 `DamageSource (inWall)`。
 - KubeJS 的 `EntityEvents.hurt` 只能讀傷害（`getDamage()`），不能改。要調整武器傷害，改在 server script 的 `EntityEvents.spawned` 裡處理投射物本身（例如 `arrow.setBaseDamage()`），並用 `entity.persistentData` 做標記，避免 chunk 重新載入時重複套用（2026-11-29 遊戲內確認，`kubejs/server_scripts/eg_gunner_arrows.js`）。
 - 在 Forge event listener 裡沒有被攔下的例外，會讓 server 直接 crash；KubeJS 自己的事件只會寫 log。
-- Rhino：區塊（`if`、`try`、`for` 等的 `{ }`）裡宣告的 `const`，如果被區塊內的箭頭函式（例如 `forEach` 的 callback）引用，同一段程式第二次執行時會丟出 `redeclaration of var`。同樣的 `const` 沒被 closure 引用，或放在函式最外層再被 closure 引用，都正常。做法：需要被 closure 引用的變數，放在一般函式的最外層宣告；handler 的 `try/catch` 只包住呼叫。2026-12-06 在本機 dedicated server 用測試 script 確認三種寫法（`eg_gunner_threat.js` 每分鐘報錯就是這個原因）。
+- Rhino：區塊（`if`、`try`、`for` 等的 `{ }`）裡宣告的 `const`，如果被區塊內的箭頭函式（例如 `forEach` 的 callback）引用，同一段程式第二次執行時會丟出 `redeclaration of var`。同樣的 `const` 沒被 closure 引用，或放在函式最外層再被 closure 引用，都正常。做法：需要被 closure 引用的變數，放在一般函式的最外層宣告；handler 的 `try/catch` 只包住呼叫。2026-12-06 在本機 dedicated server 用測試 script 確認三種寫法（`eg_gunner_threat.js` 每分鐘報錯就是這個原因）。2026-12-07 又踩到一次：`EntityEvents.spawned` 的 handler 在 `try` 裡宣告 `const entity`，再被 `scheduleInTicks` 的箭頭函式引用，每一隻生成的怪都報錯。錯誤被 `try/catch` 接住，server 照樣啟動成功，是 smoke test grep `logs/kubejs/server.log` 才抓到的（`eg_gateways.js`）。
 - 用 `server.runCommandSilent('attribute ... modifier add ...')` 加屬性，遊戲裡沒有任何效果（玩家資料裡沒有 modifier）。改用 KubeJS 的 `player.modifyAttribute(attributeId, id, amount, operation)`／`player.removeAttribute(attributeId, id)`；`operation` 用小寫的 enum 名稱：`addition`、`multiply_base`、`multiply_total`。
 
 - KubeJS 改了部分實體方法名稱（`EntityMixin` 的 `@RemapForJS`），用原版名稱會丟 `Cannot find function`：`getStringUUID` → `getStringUuid`、`getUUID` → `getUuid`、Forge 的 `getPersistentData` → `getForgePersistentData`、`getType` 另有 KubeJS 版本（回傳字串 ID）。`addTag`、`getTags`、`getHealth`、`getMaxHealth` 沒有改名。2026-11-30 遊戲內確認 `getStringUUID` 不存在。
@@ -402,3 +402,52 @@ item: {
 - 維度 ID 從 `String(event.getDimension())`（`ResourceKey[minecraft:dimension / <id>]`）用正規表示式取出，不依賴 startup script 裡沒有 remap 的方法名稱。
 - 站在傳送門裡每個 tick 都會觸發一次，訊息要自己加冷卻（這裡用每位玩家 5 秒）。
 - handler 一律包 `try/catch`：Forge 事件裡沒攔下的例外會讓 server crash。
+
+## Gateways to Eternity 的門（公會討伐令）
+
+版本：`GatewaysToEternity-1.20.1-4.2.6`（前置 Placebo `8.6.3`、Apothic Attributes `1.3.7`）。範例：`kubejs/data/egsf/gateways/ch4_dead_king.json`。操作步驟見 `/gateway` skill。
+
+2026-12-07 `/smoke` 遊戲內確認（單人，commit `19fe621`）：
+
+- 門放在 `kubejs/data/<namespace>/gateways/<name>.json`，門的 ID 是 `<namespace>:<name>`。Server log 的 `Registered N gateways.` 會多算這一個，代表 JSON 讀得到。
+- 門的名稱用翻譯鍵：門的 ID 把 `:` 換成 `.`，例如 `egsf.ch4_dead_king`，寫進 `kubejs/assets/egsf/lang/*.json`。珍珠的名稱和 tooltip 都會用它。
+- 波次怪的 `nbt` 可以放 `CustomName`，用 `translate` 鍵顯示中文名稱（`{"translate":"name.egsf.dead_guard","color":"gray"}`），`desc` 用同一個鍵，tooltip 也會顯示。
+- Entity 層級的 `modifiers` 寫 `{"type": "gateways:gear_set", "gear_set": "gateways:iron"}` 會穿上整套鐵裝；寫 `{"attribute": ..., "operation": "ADDITION", "value": ...}` 只加在這一種怪身上，例如死者之王 500 + 2500 = 3000 血。波次層級的 `modifiers` 則套在整波。
+- `rules` 的 `leash_range` 有效：怪被引到範圍外會被放回門邊（`fail_on_out_of_bounds` 預設 false）。
+- 獎勵 `{"type": "gateways:stack", "stack": {"item": "invmod:rift_flux", "count": 2}}` 在每波清完時從門吐出來。
+- `max_wave_time`（tick）到了還沒清完，門會失敗，珍珠也跟著消失。
+- 原版的不死族在門裡照樣會被太陽燒，要在 `nbt` 加頭盔（見下面的頭盔寫法）。
+- 移除 mod 附帶的門配方：`event.remove({ mod: 'gateways' })`，JEI 裡就看不到 Gate Pearl 的配方。
+
+用 FTB Quests 發門（同一次 `/smoke` 確認）：
+
+```snbt
+{
+	id: "EE00000000000416"
+	item: {
+		Count: 1
+		id: "gateways:gate_pearl"
+		tag: {
+			gateway: "egsf:ch4_dead_king"
+		}
+	}
+	team_reward: true
+	type: "item"
+}
+```
+
+- `team_reward: true` 的鍵名正確：FTB Quests 載入再存回後這個鍵還在，單人領得到。**隊友領過之後別人還能不能領，還沒有多人確認。**
+- 交綠寶石重領的任務用 `can_repeat: true`（格式見上面「FTB Quests 隨機獎勵與共用 reward table」），領完會恢復成可以再交。
+
+只從 jar 反編譯確認、還沒在遊戲裡看到效果的：
+
+- 防曬頭盔：`"nbt": {"ArmorItems": [{}, {}, {}, {"id": "minecraft:leather_helmet", "Count": 1, "tag": {"Unbreakable": 1}}], "ArmorDropChances": [0.0, 0.0, 0.0, 0.0]}`。原版 `Mob` 的 NBT 格式；`finalizeSpawn` 只會補空的裝備欄，所以骷髏的弓不受影響。
+- `rules` 的鍵名與預設值（`gate/GateRules`）：`spawn_range` 8、`leash_range` 32、`allow_discarding` false、`allow_dim_change` false、`player_damage_only` false、`remove_mobs_on_failure` true、`fail_on_out_of_bounds` false、`spacing` 0、`follow_range_boost` 32、`default_drop_chance` 0。
+- `spawn_algorithm`：`gateways:open_field`、`gateways:inward_spiral`（`gate/SpawnAlgorithms`）。
+- 獎勵類型（`gate/Reward`）：`stack`、`stack_list`、`entity_loot`、`loot_table`、`chanced`、`command`、`experience`（鍵 `experience`、`orb_size`）、`summon`。失敗懲罰（`gate/Failure`）：`explosion`、`mob_effect`、`summon`、`command`、`chanced`。
+- Entity 層級 `modifiers` 不寫 `type` 時就是 attribute（`WaveModifier` 的 `setDefaultCodec`）。
+- 生成流程（`gate/Wave#spawnWaveEntity`）：建立實體 → 寫入 Forge persistent data 的 `gateways.owner`（門的 UUID）→ 套 modifier、把血補滿 → `finalizeSpawn` → 加進世界。所以 KubeJS 的 `EntityEvents.spawned` 已經讀得到 `entity.nbt.getCompound('ForgeData').contains('gateways.owner')`，用它判斷是不是門的怪（`eg_gateways.js`、`eg_difficulty_tiers.js`）。
+- 門失敗的原因（`GatewayEntity$FailureReason`）：`SPAWN_FAILED`（空間不夠放怪）、`ENTITY_TOO_FAR`、`TIMER_ELAPSED`、`ENTITY_DISCARDED`、`ENTITY_LEFT_DIMENSION`。
+- 指令：`/open_gateway <pos> <gateway> <summoner>`（`command/GatewayCommand`），可以不用珍珠直接開門。
+
+Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#finalizeSpawn` 會數 60 格內的玩家（不含旁觀、創造模式），把最大血量乘上 `1 + 0.4n + 0.1n²`（n 為人數減 1，modifier `player_scale`、`MULTIPLY_TOTAL`）。兩個階段共用同一個血量池，一階的血條只顯示上半段，打到一半時假死再進二階（`DeadKingBoss#tick`）。所以 `eg_gateways.js` 不對它套人數曲線，只限制上限（`GATE_SELF_SCALING`）。
