@@ -125,7 +125,7 @@
 | Alex's Mobs | 延後 | 第一版不加，除非之後重新審核 |
 | Terramity 的附加 mod | 第一版不加 | 本體只當異常、災厄風格的支線內容 |
 | Forbidden & Arcanus 深度整合 | 延後 | 等之後規劃魔法與禁忌材料時再說 |
-| Invasion-Mod (Fork) | 準備換掉（2026-12-07） | RC 多人守城玩不起來，見下面的「反面教材」。試用 Gateways to Eternity 取代（PR #146） |
+| Invasion-Mod (Fork) | 降為支線，保留安裝（2026-12-07） | 不能當主線：RC 多人守城玩不起來，見下面的「反面教材」。主線守城改用 Gateways to Eternity（PR #146）。RC 只聽了前鋒一個人的意見，有些玩家可能喜歡四面八方的混戰，所以保留成可選的支線，之後再補玩家體驗（例如讓入侵怪全圖發光） |
 
 #### 反面教材：Invasion-Mod (Fork)
 
@@ -140,7 +140,7 @@
 - 入侵怪從四面八方來，還會從 Nexus 外 80～90 格的地底一路挖上來。
 - 前鋒沒辦法預判進攻方向，又一直遇到魔法傷害和無視護甲的敵人，根本扛不住。
 - 最後三個人不是合作守城，而是在不同方位各自混戰。三職業分工（前鋒承壓、銃士守城、奧術師控場）完全沒有發揮。
-- Ch5 的火龍也沒有飛過來，原因到換掉之前都沒查清楚。
+- Ch5 的火龍也沒有飛過來，原因到降為支線時都沒查清楚。
 
 **警訊其實一開始就在**
 
@@ -171,7 +171,7 @@
 | 舊決定 | 現況 | 原因 |
 | --- | --- | --- |
 | Create 鎖在 `1.20.1-0.5.1.j` 並 pin，不使用 Create 6 | 已整包遷移到 Create 6.x | 2026-07-08 跟 Ad Astra `1.15.20` 一起升級；不要降回去，見 `COMPATIBILITY.md` |
-| 守城用 Defend Your Base、The Hordes、Wave Defense、Base Raid + Illager Invasion | 先改用 Invasion-Mod (Fork)，2026-12-07 起試用 Gateways to Eternity 取代 | Invasion 在 RC 多人守城時玩不起來（見上面的「反面教材」）。The Hordes 圍著玩家四面生成、Wave Defense 版本還在 0.2.x，所以這次沒有選它們 |
+| 守城用 Defend Your Base、The Hordes、Wave Defense、Base Raid + Illager Invasion | 先改用 Invasion-Mod (Fork)，2026-12-07 起主線改用 Gateways to Eternity，Invasion 降為支線 | Invasion 在 RC 多人守城時玩不起來（見上面的「反面教材」）。The Hordes 圍著玩家四面生成、Wave Defense 版本還在 0.2.x，所以這次沒有選它們 |
 | TaCZ 在 v0.8.2、Iron's Spells 在 v0.8.1 做技術測試 | 兩者都已在 `v0.9.0` 成為 Gunner、Arcanist 的基礎 | 時程已完成 |
 
 工具類（不是 mod，記錄評估結果）：`dcd887/mc-modpack-mcp`、`dcd887/minecraft-mcp-server`、`justinscott12/modrinth-mcp`、`chouzz/minecraft-mod-dev`、`OGMatrix/mcmodding-mcp`、`Riloox/minecraft-mod-builder`、`cuspymd/mcp-server-mod` 都不採用。它們大多針對 Fabric/NeoForge 的 mod 開發或較新的 Minecraft 版本；產生 SNBT/KubeJS 的工具沒有語法來源，違反 `AGENTS.md` 規則 3；repo 已有 `/quest`、`/kubejs`、`/smoke` 處理同樣的事。
