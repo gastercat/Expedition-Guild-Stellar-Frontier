@@ -19,7 +19,12 @@
 //    versus is PvP (its recipe never loaded on 1.20.1 anyway).
 // 2. Invaders glow from the moment they spawn (RC: they tunnel up from far
 //    away underground and nobody could find them). Glowing shows through
-//    walls and ground.
+//    walls and ground. Two kinds count as invaders (/smoke of PR #150,
+//    2026-12-07): wave mobs (any entity type) and every invmod: mob. While a
+//    Nexus is active, Invasion converts naturally spawning zombies and
+//    skeletons around it into IM mobs that are not part of a wave and also
+//    dig; without them glowing, players read the side activity as "some
+//    invaders do not glow".
 // 3. Siege control, once a second (RC feedback 2026-12-05, decided
 //    2026-12-06, closed draft PR #116 section 5):
 //    - End: wave SIEGE_LAST_WAVE is cleared, or the guild retreats (below).
@@ -50,6 +55,13 @@
 //   data before it joins the world (com/invasion/nexus/spawns/IMWaveSpawner),
 //   read through entity.nbt ForgeData (confirmed in game 2026-11-30; not
 //   entity.getPersistentData(), which KubeJS remaps to its own data).
+// - VanillaMobSpawnReplacement: queueVanillaMob and blockNaturalSpawn only
+//   act while hasActiveNexus(level), so invmod: mobs outside a wave exist only
+//   during an invasion (or from spawn eggs and commands).
+// - BudgetWavePlan adds bosses (ConfiguredModMobs.activeBossTypes, e.g.
+//   invmod:wither) only from wave 15, and siegeWaveCleared also ends the
+//   activity when the wave is past SIEGE_LAST_WAVE (catalyst skips), so the
+//   generated config/invasion_mod_mobs.json can stay at the mod's defaults.
 // - "effect give <uuid> ... infinite" (vanilla 1.19.4+) through
 //   server.runCommand, the same call as eg_vanguard_war_cry.js.
 // - event.remove({ id }) as in eg_armor_gates.js; recipe ids are the file
@@ -243,8 +255,13 @@ function siegeTick(server) {
   siegeCheckNotices(server, found, near)
 }
 
-// An invader glows from the start, through walls and ground.
+// An invader glows from the start, through walls and ground (header, 2.).
+// entity.type is the registry id, e.g. "invmod:zombie" or "minecraft:zombie_horse";
+// a wave mob carries ForgeData.invmodWaveNumber (header, Sources).
 function siegeIsInvader(entity) {
+  // The string check first: entity.nbt serialises the whole entity, and this
+  // runs for every entity that spawns.
+  if (String(entity.type).indexOf('invmod:') === 0) return true
   const nbt = entity.nbt
   if (!nbt || !nbt.contains('ForgeData')) return false
   return nbt.getCompound('ForgeData').contains('invmodWaveNumber')
