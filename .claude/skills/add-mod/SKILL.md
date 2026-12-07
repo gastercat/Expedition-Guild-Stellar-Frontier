@@ -62,6 +62,25 @@ grep -rn "<namespace>:" config kubejs
 
 - 升級時，在 PR 寫出舊版本和新版本，並讀過這段期間的 changelog，找有沒有改到設定鍵、物品 ID 或配方。
 
+### TaCZ 槍包
+
+槍包有兩種，加法不一樣：
+
+- **zip 槍包**（例如 edsMCJE）不是 mod。TaCZ 會掃描 `<遊戲目錄>/tacz/` 底下有 `gunpack.meta.json` 的資料夾和 zip，所以 metadata 要放在 `tacz/`：
+
+```bash
+packwiz modrinth add --project-id <slug> --version-id <version id> --meta-folder tacz
+```
+
+  packwiz-installer 和 `.mrpack` 都會把 zip 裝到 `tacz/<檔名>.zip`。
+- **jar 槍包**（例如 Daffa's Arsenal）照一般 mod 加。它啟動時會把槍包匯出到 `tacz/`。
+
+另外注意：
+
+- 授權分兩層。用 packwiz 的下載連結安裝不算重新散布；把槍包的材質、模型複製或改作後放進 repo 才算。TaCZ 預設槍的資源是 CC BY-NC-ND，不能改作；CC BY-NC 的槍包可以改作，要附出處。之後要做公會自己的槍，照 [`/guild-gear`](../guild-gear/SKILL.md)。
+- 槍匠工作台的配方已被 `eg_tacz_gates.js` 移除，新槍包的槍一樣只能從任務拿；彈藥和配件走彈藥組裝台、配件工作台，照常可以合成。
+- 驗證時用探針數槍：`TimelessAPI.getAllCommonGunIndex()` 依 namespace 分組計數，數量要跟槍包說的一樣（寫法見 `VERIFIED_FORMATS.md` 的「TaCZ 自訂槍包」）。`latest.log` 的 `[tacz/GunPackFinder]` 會列出讀到的槍包。
+
 ## 5. Config
 
 - 只覆寫需要改的設定鍵。Jupiter 之類的 config 只要寫要改的項目即可，見 `VERIFIED_FORMATS.md`。

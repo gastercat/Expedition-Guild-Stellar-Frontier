@@ -1,0 +1,82 @@
+---
+name: guild-gear
+description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色的武器、自訂法杖或槍）時使用：從概念圖、材質 script，到 KubeJS 物品或 TaCZ 槍包，接上懲罰表、tooltip 框、Item Borders 等掛鉤，用任務換裝並決定軍需處要不要補發，最後在本機 server 確認讀得到，整理遊戲內測試步驟。
+---
+
+# /guild-gear
+
+公會自製裝備的操作步驟。規則以 [`AGENTS.md`](../../../AGENTS.md) 為準，格式以 [`VERIFIED_FORMATS.md`](../../../docs/collaboration/VERIFIED_FORMATS.md) 為準。一般的 KubeJS 寫法照 [`/kubejs`](../kubejs/SKILL.md)，任務照 [`/quest`](../quest/SKILL.md)，本 skill 只補充做一件公會裝備特有的部分。
+
+公會神裝的定位：打倒一章的 Boss 之後，公會用 Boss 的素材把那一章的裝備重鑄成自己的版本。它要讓玩家覺得「這是我們公會打出來的」，所以有自己的名字、外觀和 tooltip 框，但不能跳過下一章的關卡。
+
+## 1. 先看已經做過的
+
+| 裝備 | 做法 | 檔案 |
+| --- | --- | --- |
+| 日冕聖裁 · 焚天（奧術師 Ch5 法杖，`egsf:corona_judgment`） | KubeJS 註冊的物品，自己的 3D 模型 | `kubejs/startup_scripts/eg_corona_staff.js`、`scripts/art/build_corona_staff.py` |
+| 日冕軍令 · 貫日（銃士 Ch5 步槍，`egsf:corona_decree`） | EGSF 自己的 TaCZ 槍包，引用 Daffa's Arsenal 的模型，只換材質和子彈 | `tacz/egsf_armory/`、`scripts/art/build_corona_decree.py`、`scripts/art/tacz_geo.py` |
+
+新的裝備從最接近的那一件開始改。用 `grep -rn '<那件的 id>' kubejs config` 可以一次看到它接到哪些地方，第 4 步的清單就是這樣整理出來的。
+
+## 2. 決定做法
+
+| 要做的 | 做法 | 格式 |
+| --- | --- | --- |
+| 近戰武器、法杖 | KubeJS startup script 註冊物品，屬性用 `modifyAttribute` | `VERIFIED_FORMATS.md` 的「KubeJS 註冊自訂法杖」 |
+| 槍 | 在 `tacz/egsf_armory/` 加一把槍，引用已安裝槍包的模型，只放自己的材質 | `VERIFIED_FORMATS.md` 的「TaCZ 自訂槍包」 |
+| 防具 | 還沒做過。先找格式，第一次用的寫法在 PR 註明來源 | |
+
+- **先查授權。** 改作別人的模型或材質前，確認授權允許：TaCZ 預設槍的資源是 CC BY-NC-ND，不能換色；Daffa's Arsenal、edsMCJE 是 CC BY-NC，可以改作，要附出處、說明改了什麼、只限非商業。授權寫在槍包的 `credits.txt`（或物品旁的說明），作者名照原作。
+- **引用，不要複製。** TaCZ 的槍包共用資源命名空間，`display` 可以直接指向別的槍包的模型、動畫和音效，repo 只放自己畫的材質。代價是我們的槍包依賴那個槍包，要寫進 `COMPATIBILITY.md`。
+- **數值由 Project Maintainer 決定。** 先列出原版數值和這一章同職業裝備的數值給 Yoi 比較，再請 Yoi 定。槍的話要提醒：`damage_adjust` 是依距離查表，改 `damage` 時要一起改。
+
+## 3. 美術
+
+1. Yoi 用 GPT 畫概念圖。Claude 先寫一份需求單給 GPT：主題、色票（hex）、哪些部分被模型固定不能改（例如槍的輪廓）、要避免的元素。
+2. Claude 寫 `scripts/art/build_<id>.py` 產生所有圖檔（模型、材質、物品欄圖示），預覽輸出到 scratchpad。**不要手改產生出來的檔案**，要改就改 script 再跑一次。
+3. 一次給 Yoi 兩三個版本並排比較，Yoi 挑完把參數定在 script 裡，再確認輸出和挑中的版本一樣。
+4. TaCZ 的模型是幾百個小方塊，UV 碎成上千塊，所以花紋要用「立體材質」：把每個 texel 換回它在模型上的 3D 位置，在那裡算花紋，相鄰的面才會接得起來。讀模型、旋轉方向的陷阱都寫在 `scripts/art/tacz_geo.py` 的 docstring。
+
+名稱用烈陽金到熾焰紅這類漸層時，每個字一個顏色：KubeJS 物品用 `formattedDisplayName`，TaCZ 的槍在發槍指令的 `display.Name` 裡寫 JSON。lang 檔的名稱只能是單色。
+
+## 4. 掛鉤清單
+
+一件公會裝備要接到下面這些地方。漏掉任何一個都不會報錯，只會在遊戲裡少一樣東西，所以每一項都要在 PR 說明勾掉或寫出不接的理由。
+
+- [ ] `kubejs/startup_scripts/eg_weapon_penalty.js` 的 `WP_GUN_CHAPTER`／`WP_SWORD_CHAPTER`／`WP_STAFF_CHAPTER`：決定描述欄的「裝備等級」「公會權限要求」，以及拿錯職業的懲罰。
+- [ ] `kubejs/assets/legendarytooltips/frame_definitions.json`：公會神裝加進日冕框（index 3）的 `selectors`。物品寫 id，槍寫 `&GunId=<ns>:<id>`。一般裝備靠「裝備等級」自動套框，不用加。
+- [ ] `config/itemborders-common.toml`：加進那一章的顏色清單，槍一樣寫 `&GunId=`。
+- [ ] 配方：KubeJS 註冊的物品本來就沒有配方；拿別的 mod 物品當公會裝備時，要在對應的 gates script 移除配方，否則可以提前合成。
+- [ ] 名稱與 lang：`kubejs/assets/egsf/lang/` 或槍包自己的 `assets/egsf/lang/`，`zh_tw.json` 和 `en_us.json` 都要有。
+- [ ] 軍需處補發：`kubejs/data/egsf/functions/quartermaster/ch<N>/<class>.mcfunction`。如果它就是這一章該職業的標準武器（日冕聖裁），補發要給它；如果是拿這一章的武器去換的升級（日冕軍令），就不給，弄丟了再換一次。在 PR 寫出選了哪一種。
+- [ ] 文件：`docs/PROGRESSION_OVERVIEW.md` 該職業那一列、`CHANGELOG.md`；用到別的 mod 的資源時寫進 `COMPATIBILITY.md`。
+
+## 5. 換裝任務
+
+- 放在打倒 Boss 的任務之後，依賴那個任務，加一個 `gamestage` task 限定職業（`eg.class.<class>`）。
+- 要交回前一階的裝備，跟前鋒進化武器、奧術師法杖階梯一樣。
+  - 一般物品：`item` task 加 `consume_items: true`；「三把任一把」用 Item Filters 的 tag 過濾（`egsf:ch4_staves`）。
+  - TaCZ 的槍都是 `tacz:modern_kinetic_gun`，item task 比不了 NBT 的一部分。改用 `checkmark` task 加 command reward 呼叫 `kubejs/data/egsf/functions/forge/` 下的 mcfunction 收槍、發槍（寫法見 `VERIFIED_FORMATS.md` 的「mcfunction 收費與檢查背包」），任務設 `can_repeat: true`，交失敗時才不會白白用掉任務。
+- 文案照 `/quest`：說清楚要交什麼、數值是多少、不夠時會怎樣、能不能重來。
+
+## 6. 本機驗證
+
+照 `/kubejs` 第 4 步啟動 dedicated server，再確認：
+
+- KubeJS 物品：`Loaded script startup_scripts:<檔名>`，探針印出物品的名稱 JSON 和主手屬性。
+- 槍：`latest.log` 的 `[tacz/GunPackFinder]` 列出 `egsf_armory`；探針用 `TimelessAPI.getCommonGunIndex` 印出傷害、射速、射擊模式，數字要跟 data 檔一樣。
+- mcfunction：在 server console 執行一次，`Executed N command(s) from function '...'` 的 N 要等於檔案的指令行數。少了代表有一行讀不進去。
+- 探針驗完就刪，不要留在 repo 或測試 server 上。
+
+**這一步只證明讀得到。** 模型、材質、名稱顏色、tooltip 框都只能在 client 看到。
+
+## 7. 交給 Project Maintainer 測試
+
+在 PR 說明寫測試步驟：
+
+- 怎麼快速到達：`/gamestage add @s eg.class.<class>`，用 `/ftbquests change_progress` 完成 Boss 任務。
+- 失敗的路：材料不夠、職業不對時，什麼都不收。
+- 成功的路：收走的東西對、拿到的裝備對，名稱、外觀、tooltip 框、Item Borders 都正確；槍要試全自動和半自動，數值的效果（例如著火）有出現。
+- 可重複的任務再交一次。
+
+Yoi 在遊戲裡確認後，把 `VERIFIED_FORMATS.md` 裡對應的「還沒看過」拿掉，附上日期。
