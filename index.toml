@@ -54,7 +54,7 @@ hash = "2bb54853d506a685f7e4b2c7f6b7fc0276ecaac18afe9b4408ccad12f772603b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "0b173692e3816f45510501cba59e830a0878989aa7fe0fed69cb4e6bb7bede7c"
+hash = "348ab3edd66eb2055658d139099608006388c0b4d56487a3f124b1bf5342f017"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -146,11 +146,11 @@ hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "b589a316b5dea0b467dbe49574eb2072e9d2e6586e0cd72a4eec0755847cb8e5"
+hash = "3c6386cb3de4333d229b63f427497f12a81fb410ff5f181d06aed41f6604f9d4"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "1e373b8282c1cdf05e0b99b7c072e7a753a4031cecae583221c0b79980effc9e"
+hash = "e04ec03e6038fd4f071e74523f31db529c83c0959e51852a182e9983375ca7c5"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/spell_icons/elemental_surge.png"
@@ -314,7 +314,7 @@ hash = "642da6dbed3b4fcc1c6dcbddbb34bfb2a0536cd9c887eef13c5a992cfc9b25fd"
 
 [[files]]
 file = "kubejs/server_scripts/eg_elemental_surge.js"
-hash = "a4b81a287bdbec75191537805e8fa1f2525a762c3b4ae82095d20c145454cd61"
+hash = "9925caf45eab91a574ac10f001d58e4ee59cc6fc4651f9c14c5034b3145bdebe"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gateways.js"

@@ -5,13 +5,20 @@
 // previous cast (random on the first cast), then announces the next one (always a different element) on
 // the action bar (decided 2026-12-06). All effects reach SURGE_RADIUS blocks
 // around the caster. Spell level L (1-5) and the caster's power P for the
-// element being cast make them stronger:
-// - fire: hostile mobs burn for (4 + L) * P seconds
-// - ice: hostile mobs get Slowness II for (4 + L) * P seconds
-// - lightning: the SURGE_BOLTS nearest hostile mobs are struck by a cosmetic
-//   bolt (no fire, harms nobody else) and take (4 + 2L) * P magic damage
-// - holy: players (caster included) get Regeneration II for 5 * P seconds and
-//   Absorption (2 hearts, 4 at level 3+) for 10 * P seconds
+// element being cast make them stronger. Since 2026-12-08 (Project Maintainer:
+// "feels like a self-defence spell", holy healed exactly like the Vanguard's
+// war cry) every element does damage, and fire, ice and lightning are real
+// Iron's Spells spells cast at level L + 1 (their own effects, visuals and
+// robe scaling), topped up by this script where Iron's alone hits too softly:
+// - fire: Heat Surge (burst of fire around the caster)
+// - ice: Frostwave (freezes, almost no damage) + (2 + L) * P magic damage
+// - lightning: Chain Lightning aimed at the nearest hostile mob (no aiming
+//   needed) + (2 + L) * P magic damage to that mob
+// - holy: (4 + 2L) * P magic damage to every hostile mob, doubled against
+//   the undead (most Ch4-5 enemies), a Sunbeam on the nearest one for the
+//   look, and allies (caster included) get SURGE_SHIELDS Twilight Forest
+//   shields (the Lich's), each blocking one whole hit; no healing any more, so
+//   the Vanguard heals and the Arcanist shields.
 // P = spell_power * <element>_spell_power, the way Iron's Spells scales its
 // own spells (both attributes are 1.0 by default). So each element grows with
 // its own robe: pyromancer (fire), cryomancer (ice), electromancer
@@ -25,17 +32,38 @@
 // relogs and /reload.
 //
 // Sources (kubejs-forge-2001.6.5): level.getEntitiesWithin(AABB) and
-// isMonster (LevelKJS / EntityKJS, as in the war cry), persistentData
-// (PlayerKJS), entity.attack(source, amount) and damageSources().magic()
-// (vanilla; Mojang names work in server scripts), getAttributeTotalValue
-// (LivingEntityKJS; the attribute id string is wrapped like modifyAttribute in
-// eg_gunner_weak_point.js), attribute ids irons_spellbooks:spell_power and
-// irons_spellbooks:<school>_spell_power (Iron's 3.16.4 lang), summon lightning_bolt with
-// Cosmetic:1b (vanilla 1.20.1 LightningBolt#visualOnly). Context methods from
-// CustomSpell$CastContext (irons_spells_js, javap).
+// isMonster (LevelKJS / EntityKJS, as in the war cry), isUndead
+// (LivingEntityKJS), persistentData (PlayerKJS), entity.attack(source,
+// amount) and damageSources().magic() (vanilla; Mojang names work in server
+// scripts), getAttributeTotalValue (LivingEntityKJS; the attribute id string
+// is wrapped like modifyAttribute in eg_gunner_weak_point.js), attribute ids
+// irons_spellbooks:spell_power and irons_spellbooks:<school>_spell_power
+// (Iron's 3.16.4 lang). Context methods from CustomSpell$CastContext
+// (irons_spells_js, javap).
+// Iron's Spells 3.16.4 (javap), all tried in game with a probe 2026-12-08:
+// - SpellRegistry.getSpell(String), AbstractSpell.onCast(level, spellLevel,
+//   entity, CastSource, MagicData), MagicData.getPlayerMagicData. Calling
+//   onCast directly skips the cast time: Heat Surge and Frostwave are LONG
+//   spells but go off at once, without rooting the caster.
+// - getSpell is overloaded (String / ResourceLocation) and KubeJS turns a
+//   string into either, so Rhino needs the signature:
+//   SURGE_SPELLS['getSpell(java.lang.String)'](id).
+// - Chain Lightning and Sunbeam read their target from
+//   MagicData.getAdditionalCastData() as a TargetEntityCastData (normally set
+//   by checkPreCastConditions from where the caster looks; without it Chain
+//   Lightning does nothing). The script sets one for the nearest hostile mob
+//   and clears it afterwards. onServerCastComplete is not called: it resets
+//   the casting state the outer Elemental Surge cast still owns.
+// Twilight Forest 4.3.2508: "twilightforest shield <entity> add <n> <temp>"
+// (ShieldCommand, IShieldCapability.addShields); temp shields wear off on
+// their own. One shield blocks one hit (tried in game 2026-12-08).
 
 const SURGE_RADIUS = 12
-const SURGE_BOLTS = 3
+const SURGE_SHIELDS = 1        // Lich shields per ally; SURGE_SHIELDS + 1 from level 3
+const SURGE_SPELLS = Java.loadClass('io.redspace.ironsspellbooks.api.registry.SpellRegistry')
+const SURGE_MAGIC = Java.loadClass('io.redspace.ironsspellbooks.api.magic.MagicData')
+const SURGE_SOURCE = Java.loadClass('io.redspace.ironsspellbooks.api.spells.CastSource')
+const SURGE_TARGET = Java.loadClass('io.redspace.ironsspellbooks.capabilities.magic.TargetEntityCastData')
 const SURGE_EXTRA_HOSTILE = ['iceandfire:fire_dragon']
 const SURGE_NEXT_KEY = 'egSurgeNext'
 
@@ -67,10 +95,6 @@ function surgePower(player, element) {
   return general * school
 }
 
-function surgeSeconds(base, power) {
-  return Math.max(1, Math.round(base * power))
-}
-
 function surgeIsHostile(mob) {
   if (mob.isPlayer() || !mob.isLiving() || !mob.isAlive()) return false
   if (mob.isMonster()) return true
@@ -81,51 +105,72 @@ function surgeNearby(player) {
   return player.level.getEntitiesWithin(player.getBoundingBox().inflate(SURGE_RADIUS))
 }
 
-function surgeFire(player, level, power) {
-  let count = 0
-  surgeNearby(player).forEach(mob => {
-    if (!surgeIsHostile(mob)) return
-    mob.setSecondsOnFire(surgeSeconds(4 + level, power))
-    count++
-  })
-  return `${count} 個敵人著火`
-}
-
-function surgeIce(player, level, server, power) {
-  let count = 0
-  surgeNearby(player).forEach(mob => {
-    if (!surgeIsHostile(mob)) return
-    server.runCommandSilent(`effect give ${mob.getStringUuid()} minecraft:slowness ${surgeSeconds(4 + level, power)} 1`)
-    count++
-  })
-  return `${count} 個敵人被凍慢`
-}
-
-function surgeLightning(player, level, server, power) {
+// Hostile mobs in range, nearest first.
+function surgeHostiles(player) {
   const hostile = []
   surgeNearby(player).forEach(mob => {
     if (surgeIsHostile(mob)) hostile.push(mob)
   })
   hostile.sort((a, b) => a.distanceToSqr(player) - b.distanceToSqr(player))
-  const struck = hostile.slice(0, SURGE_BOLTS)
-  struck.forEach(mob => {
-    server.runCommandSilent(`summon minecraft:lightning_bolt ${mob.getX()} ${mob.getY()} ${mob.getZ()} {Cosmetic:1b}`)
-    mob.attack(player.damageSources().magic(), (4 + 2 * level) * power)
-  })
-  return `${struck.length} 個敵人被雷擊中`
+  return hostile
+}
+
+// Casts an Iron's spell's effect as the player, without cast time or mana
+// (the Elemental Surge cast already paid). target (or null) becomes the
+// spell's TargetEntityCastData, as if the player had aimed at it.
+function surgeIronCast(player, id, spellLevel, target) {
+  const spell = SURGE_SPELLS['getSpell(java.lang.String)'](id)
+  const magic = SURGE_MAGIC.getPlayerMagicData(player)
+  if (target) magic.setAdditionalCastData(new SURGE_TARGET(target))
+  spell.onCast(player.level, spellLevel, player, SURGE_SOURCE.COMMAND, magic)
+  if (target) magic.resetAdditionalCastData()
+}
+
+function surgeHurt(player, mob, amount) {
+  mob.attack(player.damageSources().magic(), amount)
+}
+
+function surgeFire(player, level) {
+  const hostile = surgeHostiles(player)
+  surgeIronCast(player, 'irons_spellbooks:heat_surge', level + 1, null)
+  return `熱浪捲過 ${hostile.length} 個敵人`
+}
+
+function surgeIce(player, level, power) {
+  const hostile = surgeHostiles(player)
+  surgeIronCast(player, 'irons_spellbooks:frostwave', level + 1, null)
+  hostile.forEach(mob => surgeHurt(player, mob, (2 + level) * power))
+  return `${hostile.length} 個敵人被凍住`
+}
+
+function surgeLightning(player, level, power) {
+  const hostile = surgeHostiles(player)
+  if (hostile.length === 0) return '附近沒有敵人'
+  surgeIronCast(player, 'irons_spellbooks:chain_lightning', level + 1, hostile[0])
+  surgeHurt(player, hostile[0], (2 + level) * power)
+  return '連鎖閃電出手'
 }
 
 function surgeHoly(player, level, server, power) {
-  let count = 0
-  const absorption = level >= 3 ? 1 : 0
+  const hostile = surgeHostiles(player)
+  let undead = 0
+  hostile.forEach(mob => {
+    let amount = (4 + 2 * level) * power
+    if (mob.isUndead()) {
+      amount *= 2
+      undead++
+    }
+    surgeHurt(player, mob, amount)
+  })
+  if (hostile.length > 0) surgeIronCast(player, 'irons_spellbooks:sunbeam', level + 1, hostile[0])
+  const shields = level >= 3 ? SURGE_SHIELDS + 1 : SURGE_SHIELDS
+  let allies = 0
   surgeNearby(player).forEach(ally => {
     if (!ally.isPlayer() || !ally.isAlive() || ally.isSpectator()) return
-    const uuid = ally.getStringUuid()
-    server.runCommandSilent(`effect give ${uuid} minecraft:regeneration ${surgeSeconds(5, power)} 1`)
-    server.runCommandSilent(`effect give ${uuid} minecraft:absorption ${surgeSeconds(10, power)} ${absorption}`)
-    count++
+    server.runCommandSilent(`twilightforest shield ${ally.getStringUuid()} add ${shields} true`)
+    allies++
   })
-  return `${count} 名隊友受到祝福`
+  return `神聖打擊 ${hostile.length} 個敵人（不死族 ${undead}），${allies} 名隊友得到護盾`
 }
 
 function surgeCast(ctx) {
@@ -138,9 +183,9 @@ function surgeCast(ctx) {
   const element = SURGE_ELEMENTS[stored] ? stored : surgeRandomElement()
   const power = surgePower(player, element)
   let result = ''
-  if (element === 'fire') result = surgeFire(player, level, power)
-  else if (element === 'ice') result = surgeIce(player, level, server, power)
-  else if (element === 'lightning') result = surgeLightning(player, level, server, power)
+  if (element === 'fire') result = surgeFire(player, level)
+  else if (element === 'ice') result = surgeIce(player, level, power)
+  else if (element === 'lightning') result = surgeLightning(player, level, power)
   else result = surgeHoly(player, level, server, power)
 
   const next = surgeNextElement(element)
