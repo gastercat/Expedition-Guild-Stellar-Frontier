@@ -1065,6 +1065,84 @@
 		title: "奧術院：雷霆之杖"
 		x: 10.5d
 		y: 2.4d
+	}, {
+		can_repeat: true
+		dependencies: ["4A00000000000001"]
+		description: ["裝備弄丟了、轉職了，還是被苦力怕炸飛了？軍需處照這一章的標準配給再發一份，每份 8 個裂隙通量，從按下領取的人自己的背包扣。只發給你現在的職業：職業不對或錢不夠，什麼都不會扣。打勾之後在獎勵裡挑一份，這張單可以一直交。"]
+		icon: "minecraft:barrel"
+		id: "4A00000000000066"
+		rewards: [{
+			id: "EE00000000000575"
+			table_data: {
+				rewards: [{
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch4/vanguard_sunfire"
+					elevate_perms: true
+					icon: "simplyswords:sunfire"
+					id: "EE0000000000056E"
+					title: "前鋒：海晶甲與日炎"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch4/vanguard_hiveheart"
+					elevate_perms: true
+					icon: "simplyswords:hiveheart"
+					id: "EE0000000000056F"
+					title: "前鋒：海晶甲與蜂巢之心"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch4/vanguard_icewhisper"
+					elevate_perms: true
+					icon: "simplyswords:icewhisper"
+					id: "EE00000000000570"
+					title: "前鋒：海晶甲與冰語"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch4/gunner"
+					elevate_perms: true
+					icon: "lrarmor:medical_chestplate"
+					id: "EE00000000000571"
+					title: "銃士：醫護服與 M16A4"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch4/arcanist_pyromancer"
+					elevate_perms: true
+					icon: "irons_spellbooks:pyrium_staff"
+					id: "EE00000000000572"
+					title: "奧術師：火系法袍與熾金魔杖"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch4/arcanist_cryomancer"
+					elevate_perms: true
+					icon: "irons_spellbooks:ice_staff"
+					id: "EE00000000000573"
+					title: "奧術師：冰系法袍與冰霜魔杖"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch4/arcanist_electromancer"
+					elevate_perms: true
+					icon: "irons_spellbooks:lightning_rod"
+					id: "EE00000000000574"
+					title: "奧術師：雷系法袍與雷霆之杖"
+					type: "command"
+				}]
+			}
+			title: "挑一份配給"
+			type: "choice"
+		}]
+		tasks: [{
+			id: "EE00000000000576"
+			title: "填好補發申請"
+			type: "checkmark"
+		}]
+		title: "軍需處：補發配給"
+		x: -1.5d
+		y: 1.2d
 	}]
 	title: "第 4 章：守城演習"
 }

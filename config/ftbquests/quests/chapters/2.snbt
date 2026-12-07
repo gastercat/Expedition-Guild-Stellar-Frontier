@@ -613,6 +613,52 @@
 		title: "奧術院：長者手杖"
 		x: 6.0d
 		y: 5.1d
+	}, {
+		can_repeat: true
+		dependencies: ["2A00000000000001"]
+		description: ["裝備弄丟了、轉職了，還是被苦力怕炸飛了？軍需處照這一章的標準配給再發一份，每份 12 個綠寶石，從按下領取的人自己的背包扣。只發給你現在的職業：職業不對或錢不夠，什麼都不會扣。打勾之後在獎勵裡挑一份，這張單可以一直交。"]
+		icon: "minecraft:barrel"
+		id: "2A00000000000054"
+		rewards: [{
+			id: "EE00000000000564"
+			table_data: {
+				rewards: [{
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch2/vanguard"
+					elevate_perms: true
+					icon: "immersive_armors:warrior_chestplate"
+					id: "EE00000000000561"
+					title: "前鋒：戰士甲"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch2/gunner"
+					elevate_perms: true
+					icon: "lrarmor:scout_chestplate"
+					id: "EE00000000000562"
+					title: "銃士：MP5A5 與偵察服"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch2/arcanist"
+					elevate_perms: true
+					icon: "irons_spellbooks:graybeard_staff"
+					id: "EE00000000000563"
+					title: "奧術師：法師袍與長者手杖"
+					type: "command"
+				}]
+			}
+			title: "挑一份配給"
+			type: "choice"
+		}]
+		tasks: [{
+			id: "EE00000000000565"
+			title: "填好補發申請"
+			type: "checkmark"
+		}]
+		title: "軍需處：補發配給"
+		x: 0.0d
+		y: 1.5d
 	}]
 	title: "第 2 章：討伐前準備"
 }
