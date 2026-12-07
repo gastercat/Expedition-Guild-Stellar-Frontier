@@ -78,7 +78,7 @@ hash = "85191ac52d6f9fd94d0e54e31bec5c0cdcec86bab6f6591331c5b38a3d5cfab9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "e82256ce5c2dcc23600f0b5675786fce15198cd9ca74522ba4c22566bcf5e0dc"
+hash = "92059b627a873874f277f847d3a2f20c572b670eebeba3440b499211189a61ab"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -370,7 +370,7 @@ hash = "9b7554c87ee214235660460026797a2b4e024ecb25b11d9c7b3e34b9f2ee38af"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
-hash = "619f0d25c928e1a4b806727985cb2348282d1eb1d708311aea3cc09d098e2f01"
+hash = "af2eca98138891665838f91d42301226071c3e94a8e1624a0246fbf8ee13186a"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_class_item_rarity.js"
