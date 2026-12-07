@@ -54,7 +54,7 @@ hash = "84ff8770e61eddad0db0125247b8b035fc7840bffc15524e03c62cccf30b80e0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "a1600304408dad00f749cf7c6ad7b752b8b4810342b792bc2be15819f0b0bd9c"
+hash = "eced95bd721d45b44a47dff0492b996662048eb7efa26f3eb8d893c40f174968"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -190,7 +190,7 @@ hash = "094c995457acdbe8cd4d6920f6056cda8ca92b4a781ab885db5e53fce505ccb6"
 
 [[files]]
 file = "kubejs/client_scripts/eg_spyglass_tooltip.js"
-hash = "9ca423313d3e0fea553ad4d51999ced883c543d6fcc0e5d1dc85f56f9485fa6f"
+hash = "725b37852c530f9089637daa82f6193f51a46189790c338eaa793ac0cccfe3a0"
 
 [[files]]
 file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
@@ -486,7 +486,7 @@ hash = "555ef8a6325e71f430777bc8680756fa129dd0c84597e54fd4cb1810fe67a767"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gunner_weak_point.js"
-hash = "19083e10f78e00292fbd9f0500ca061e2ff5b16648639d5e1fde8b186835f2bc"
+hash = "00cd80d0c6bef808ca5073276da9d4f4264badfbb1075dbfb3db5f706830dc86"
 
 [[files]]
 file = "kubejs/server_scripts/eg_invasion_compat.js"
@@ -535,6 +535,10 @@ hash = "9806f893246d5e8967fdcff80c0166f7a3ed4f1acb273557c67e676e6d7c8369"
 [[files]]
 file = "kubejs/startup_scripts/eg_gunner_stealth.js"
 hash = "7841aeca929ee1adc473f5c04c5f509bade039f0eac2a21083ab6814b4e46bf7"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_weak_point_vulnerability.js"
+hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
