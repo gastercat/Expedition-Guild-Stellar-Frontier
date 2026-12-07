@@ -54,7 +54,7 @@ hash = "84ff8770e61eddad0db0125247b8b035fc7840bffc15524e03c62cccf30b80e0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "07d72d3d4df9e1665e7a8c32e7207be2a44c4634c4bf2c19158b66ceaf6028b2"
+hash = "eced95bd721d45b44a47dff0492b996662048eb7efa26f3eb8d893c40f174968"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -66,19 +66,19 @@ hash = "46996c759015fe863abc8d11543461fc7fce1a0636e354764ff86fc36c54361e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/2.snbt"
-hash = "a1b6e2b8fad0f75b3ae38d178b6869a1501ff8281beb41d7ffcee303d81c5c25"
+hash = "5a18f2fad8b398dfa03247fc1612f0e5039d0bdf863b421f5b6b9309cb9b8c0b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "11b7de7a03b8c52fea971eebca582e472b81d98a8e41eb287048942a9b84be4f"
+hash = "ed0ab7b5a34a9b684ac76ebb197ef7ec4c0f37a18dcfd7a9620cd4c07b7c6e4f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "f83a989a0e7ec3cd9ecebcac200c6f5a9b936c7c6ee3f47ac0b2cc8dd56131b6"
+hash = "4e48b95e3804f880083401ec89a110f9a3d1b89dfa500dd581558a159580e3b5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "8e82f986294584331a323204072bfd590d29cb8d9e11944d2f534b73353744e9"
+hash = "c9de998153c0899abef8b58cd2d13cba03469b47d0d6a5e9a5b4acbb147468c3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -258,7 +258,131 @@ hash = "43d600061485c7f7344d6d25b6983c71f5e4fb17d6abb89bd2742dca39e24fd2"
 
 [[files]]
 file = "kubejs/data/egsf/functions/load.mcfunction"
-hash = "e1d43dd1122dd468ff764fddd7852fa12524a9fdb9c0e978a3da2c90e84f1936"
+hash = "aa05fef87d4149ea927c25f003048fb39ba5e4de987047942d4140c6c87a5e6e"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch1/arcanist.mcfunction"
+hash = "bbdfa52930b16507560a8cff8646c7a515da5d617435abc7f8d6fe6dee2c996b"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch1/gunner.mcfunction"
+hash = "6b209cb3bfba82ca3626c959dbf59ed190ac019b87cedb5822f57ef55d2acddd"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch1/vanguard.mcfunction"
+hash = "7e3cbce716f0b1b111b76c960d5f28e364828415c3e23c9119ce295fe072ac5a"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch2/arcanist.mcfunction"
+hash = "f178718d497873a023adedbf41c38ec94954f444c30f9d4495446ce6599118f9"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch2/gunner.mcfunction"
+hash = "8a5498143a8430a06cc7a852c596c0d969794638688fc736864c8e9b27da069d"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch2/vanguard.mcfunction"
+hash = "07372985d896bab285cf2d4eb7f62db0b24080309cd0c6cdb22dc1f4cb548e07"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch3/arcanist.mcfunction"
+hash = "faa9cc240f0593b2fe21ca2e61916687df8af96b0dc8782e01601c33b79277e9"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch3/gunner_m1911.mcfunction"
+hash = "5d961542be31593b46916c20b69f87f4ce551dfea43e3ae119bdd07883e0c37c"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch3/gunner_m870.mcfunction"
+hash = "df07e5ff0b9a4fcf750e83836118cb33fe8bdb96a76a731b526f5f277607d6a3"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch3/vanguard_relic.mcfunction"
+hash = "7daac365b5da6c475f95bfc278099959d6bc2ddeaa2c6f5179626e3008e67e47"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch3/vanguard_soulkeeper.mcfunction"
+hash = "aa5f29636aa27162da7f9e93b695e97ad71e382289cbeca6d7bb36dd9f62bf40"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch3/vanguard_soulpyre.mcfunction"
+hash = "1f97f0e6ecd3e0b9cb4d29f785da22d5d470911c6e819e8196e6805417ba33c7"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch4/arcanist_cryomancer.mcfunction"
+hash = "ccba83a8784b1ff7fdfd2f05914995b1a044a4caa87561e51fc47fc38a874f6d"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch4/arcanist_electromancer.mcfunction"
+hash = "e131b7b1c550ce04f13171364cf4f474c37ae41e1d88a6e820289312a9234d2d"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch4/arcanist_pyromancer.mcfunction"
+hash = "8638a87b80bd31a98b5c06e8a0e75a952c92283875bb18038829c7b160b0caaf"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch4/gunner.mcfunction"
+hash = "2ef9f8fa3fc6b9ad9c3bf5ab1e62afe948361e8ee3be7c3c6a119aed69a0b60f"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch4/vanguard_hiveheart.mcfunction"
+hash = "5051b9b98b42b2b24ac8df6912c9cd8c7766a0cd345b94fb35b3652ccd9ddb39"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch4/vanguard_icewhisper.mcfunction"
+hash = "edbec616845a9dde06df3677badd22178d5ebf7a26ffbd6fbf2c88e60ddf090d"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch4/vanguard_sunfire.mcfunction"
+hash = "b808c9672d46022bea86b6f40043236a00cedbb52d8f9b34cb9ab394128fc472"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch5/arcanist.mcfunction"
+hash = "d00e90a80b9a16bc02bde5d1ab40c72eb672bf0a64ac6c4b6b235fbe696a7bdb"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch5/gunner_scar_mk20.mcfunction"
+hash = "4c2f4fd5e37d91ebbbd4618c59a03221822c52bf224d649398c359d067ba6bb0"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch5/gunner_sks_tactical.mcfunction"
+hash = "8e895dcdb7840e131f2b169e28382e45f6aa7f7bf25ab5edbaeede3c64496fed"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch5/gunner_svd.mcfunction"
+hash = "794158612188a484090db741fd26d4d066d01e9538eb5c93b217a9d4c4f5fdc0"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch5/vanguard_hearthflame.mcfunction"
+hash = "5f7fb1a1de6655f077a93a2bac551ec13a19e76d81de3fc08bd72f10727bf6c2"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch5/vanguard_lichblade.mcfunction"
+hash = "402b76c8d0ccb204efe92d05a1621ea524bd16fdeb7de7940f0b2a549138269b"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch5/vanguard_thunderbrand.mcfunction"
+hash = "8f257dce1975b728870976a623cd8383d294b78a62333a6ba42122ffaea7afb4"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/pay/ch1.mcfunction"
+hash = "c118f502365a61f30172cbbebd17d6cc2de03e257b99cb59b190ede55de6f293"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/pay/ch2.mcfunction"
+hash = "9ef23fb263864cf254e5f8157d56b6232fd3aa48afd35e8b0db709ef49a934e9"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/pay/ch3.mcfunction"
+hash = "a097b6d011fe06b1131da33cce839ac70df6f59e3362b57e98bfb0ff500eaaff"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/pay/ch4.mcfunction"
+hash = "f6ae8c448c600a125c6802dec812afc54318592c6e4c539bf974d5cfd0293eeb"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/pay/ch5.mcfunction"
+hash = "94cfa02305f758d3bbd47e6050cc70df87dc60b378dc170e5527d7b546265417"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch4_dead_king.json"

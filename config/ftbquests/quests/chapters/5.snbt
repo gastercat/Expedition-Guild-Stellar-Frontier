@@ -797,6 +797,84 @@
 		title: "奧術院：日冕聖裁"
 		x: 5.0d
 		y: 1.2d
+	}, {
+		can_repeat: true
+		dependencies: ["5A00000000000001"]
+		description: ["裝備弄丟了、轉職了，還是被苦力怕炸飛了？軍需處照這一章的標準配給再發一份，每份 12 個裂隙通量，從按下領取的人自己的背包扣。只發給你現在的職業：職業不對或錢不夠，什麼都不會扣。打勾之後在獎勵裡挑一份，這張單可以一直交。"]
+		icon: "minecraft:barrel"
+		id: "5A00000000000035"
+		rewards: [{
+			id: "EE0000000000057E"
+			table_data: {
+				rewards: [{
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch5/vanguard_lichblade"
+					elevate_perms: true
+					icon: "simplyswords:awakened_lichblade"
+					id: "EE00000000000577"
+					title: "前鋒：神聖甲與覺醒巫妖劍"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch5/vanguard_hearthflame"
+					elevate_perms: true
+					icon: "simplyswords:hearthflame"
+					id: "EE00000000000578"
+					title: "前鋒：神聖甲與爐火巨錘"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch5/vanguard_thunderbrand"
+					elevate_perms: true
+					icon: "simplyswords:thunderbrand"
+					id: "EE00000000000579"
+					title: "前鋒：神聖甲與雷霆烙印"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch5/gunner_svd"
+					elevate_perms: true
+					icon: "lrarmor:defender_chestplate"
+					id: "EE0000000000057A"
+					title: "銃士：防禦服與 SVD"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch5/gunner_sks_tactical"
+					elevate_perms: true
+					icon: "lrarmor:defender_chestplate"
+					id: "EE0000000000057B"
+					title: "銃士：防禦服與 SKS Tactical"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch5/gunner_scar_mk20"
+					elevate_perms: true
+					icon: "lrarmor:defender_chestplate"
+					id: "EE0000000000057C"
+					title: "銃士：防禦服與 SCAR Mk 20"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch5/arcanist"
+					elevate_perms: true
+					icon: "egsf:corona_judgment"
+					id: "EE0000000000057D"
+					title: "奧術師：雷系法袍與日冕聖裁"
+					type: "command"
+				}]
+			}
+			title: "挑一份配給"
+			type: "choice"
+		}]
+		tasks: [{
+			id: "EE0000000000057F"
+			title: "填好補發申請"
+			type: "checkmark"
+		}]
+		title: "軍需處：補發配給"
+		x: 1.5d
+		y: -2.4d
 	}]
 	title: "第 5 章：災變與龍"
 }
