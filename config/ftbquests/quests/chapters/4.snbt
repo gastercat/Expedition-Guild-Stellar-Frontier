@@ -156,7 +156,7 @@
 		y: -2.4d
 	}, {
 		dependencies: ["4A00000000000001"]
-		description: ["怪物會從裂隙往你們擠，前鋒就站在牠們跟隊友中間。鍛造部發一整套海晶甲：被圍住的時候，誰打你誰就跟著痛，一群怪擠在門口反而是好事。還有，靴子一定要附上「輕盈」：苦力怕砲兵的爆炸會把人整個炸飛，落地摔的那一下護甲完全擋不住。"]
+		description: ["怪物會從裂隙往你們擠，前鋒就站在牠們跟隊友中間。鍛造部發一整套海晶甲：被圍住的時候，誰打你誰就跟著痛，一群怪擠在門口反而是好事。還有，靴子一定要附上「輕盈」：苦力怕砲兵的爆炸會把人整個炸飛，落地摔的那一下護甲完全擋不住。順便附一本爆炸保護 III，合到胸甲上，砲彈炸起來沒那麼痛，也不會被炸那麼遠。"]
 		icon: "minecraft:shield"
 		id: "03A37245E774227B"
 		rewards: [{
@@ -179,6 +179,21 @@
 		}, {
 			id: "EE0000000000045A"
 			item: "immersive_armors:prismarine_boots"
+			type: "item"
+		}, {
+			id: "EE00000000000473"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "minecraft:blast_protection"
+						lvl: 3s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：爆炸保護 III"
 			type: "item"
 		}]
 		tasks: [{
