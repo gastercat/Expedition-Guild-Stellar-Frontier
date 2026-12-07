@@ -53,11 +53,24 @@ const CLASS_BONUSES = {
   // lambda$destroyAreaBreath$2, IceAndFireCE-1.2.7; explosiveBreath is off by
   // default, so no explosion push). 0.3 at tier 0, 0.7 for the Ch5 dragon
   // (tier 4), 0.8 at tier 5; heavy armor can push it to the cap of 1.0.
+  //
+  // Spell resistance 5% + 5% per tier (Project Maintainer, 2026-12-08). It
+  // was on the Vanguard armor sets (eg_vanguard_spell_resist.js, 2026-12-05),
+  // but in RC the Vanguards wore LesRaisins Defender for its armor and so had
+  // none against the Dead King's spells. On the class it follows the player
+  // whatever they wear, the same numbers as the old full sets: 10% in Ch2
+  // (tier 1), 20% against the Dead King (tier 3), 25% for the Ch5 dragon.
+  // Iron's Spells multiplies its spell damage by 2 - softCap(spell_resist),
+  // base 1.0, so multiply_base 0.2 = x0.8 spell damage (irons_spellbooks
+  // 3.16.4, DamageSources#getResist, Utils#softCapFormula; softCap only bends
+  // values above 1.5). Iron's Spells spells only: not dragon fire, witch
+  // potions or vanilla magic damage.
   'eg.class.vanguard': [
     { attribute: 'minecraft:generic.max_health', amount: 6, perTier: 3, operation: 'addition' },
     { attribute: 'minecraft:generic.armor', amount: 4, operation: 'addition' },
     { attribute: 'minecraft:generic.armor_toughness', amount: 0, perTier: 1, operation: 'addition' },
-    { attribute: 'minecraft:generic.knockback_resistance', amount: 0.3, perTier: 0.1, operation: 'addition' }
+    { attribute: 'minecraft:generic.knockback_resistance', amount: 0.3, perTier: 0.1, operation: 'addition' },
+    { attribute: 'irons_spellbooks:spell_resist', amount: 0.05, perTier: 0.05, operation: 'multiply_base' }
   ],
   // Gunner keeps distance: a small speed bonus. Damage comes from the arrow
   // multiplier in eg_gunner_arrows.js.
