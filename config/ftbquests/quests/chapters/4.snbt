@@ -8,7 +8,7 @@
 	quest_links: [ ]
 	quests: [{
 		dependencies: ["3C00000000000001"]
-		description: ["Naga 倒下的消息傳開了，附近的怪物開始盯上公會。與其等牠們半夜來敲門，公會決定自己挑時間、挑地點：蓋一座 Nexus，讓牠們一波一波衝過來，然後守住它。這一章就這麼一件事，但不簡單：打到第五波，入侵軍的指揮官會親自出場。"]
+		description: ["Naga 倒下的消息傳開了，附近的怪物開始盯上公會。與其等牠們半夜來敲門，公會決定先下手：發一張討伐令，你們自己挑時間、挑地點打開裂隙，讓牠們一波一波衝過來，然後守住。這一章就這麼一件事，但不簡單：打到第五波，亡者大軍的指揮官會親自出場。"]
 		icon: "minecraft:white_banner"
 		id: "4A00000000000001"
 		rewards: [{
@@ -19,9 +19,9 @@
 			auto: "disabled"
 			command: "gamestage add @s eg.gate.first_defense_ready"
 			elevate_perms: true
-			icon: "invmod:nexus_core"
+			icon: "gateways:gate_pearl"
 			id: "4C00000000000001"
-			title: "公會核准：興建 Nexus"
+			title: "公會核准：發出討伐令"
 			type: "command"
 		}]
 		tasks: [{
@@ -123,7 +123,7 @@
 		y: 3.6d
 	}, {
 		dependencies: ["4A00000000000001"]
-		description: ["入侵的怪會挖牆、架梯子、搭橋，工兵最煩。木頭牆撐不了多久，石材耐挖得多，所以這次的牆請用石頭蓋。梯子留給自己人上牆頂用。"]
+		description: ["裂隙的怪會從門邊一路往你們衝，有一圈牆擋著，前鋒才守得住缺口，銃士和奧術師也有地方站。木頭牆擋不住幾下，這次請用石頭蓋。梯子留給自己人上牆頂用。"]
 		icon: "minecraft:stone_bricks"
 		id: "618D2C3970690F6B"
 		rewards: [{
@@ -156,7 +156,7 @@
 		y: -2.4d
 	}, {
 		dependencies: ["4A00000000000001"]
-		description: ["怪物會往 Nexus 擠，前鋒就站在牠們跟 Nexus 中間。鍛造部發一整套海晶甲：被圍住的時候，誰打你誰就跟著痛，一群怪擠在門口反而是好事。"]
+		description: ["怪物會從裂隙往你們擠，前鋒就站在牠們跟隊友中間。鍛造部發一整套海晶甲：被圍住的時候，誰打你誰就跟著痛，一群怪擠在門口反而是好事。"]
 		icon: "minecraft:shield"
 		id: "03A37245E774227B"
 		rewards: [{
@@ -343,7 +343,7 @@
 		y: 0.0d
 	}, {
 		dependencies: ["4A00000000000001"]
-		description: ["入侵不會等你回家吃飯。熱食、火把和營火都先擺在牆後面，誰餓了就自己拿。"]
+		description: ["裂隙不會等你回家吃飯。熱食、火把和營火都先擺在牆後面，誰餓了就自己拿。"]
 		icon: "minecraft:campfire"
 		id: "63D174E951A08B2D"
 		rewards: [{
@@ -380,7 +380,7 @@
 		y: 2.4d
 	}, {
 		dependencies: ["618D2C3970690F6B", "EE00000000000420", "63D174E951A08B2D"]
-		description: ["牆蓋好了、人站好了、飯也有了。最後一步是決定 Nexus 放哪：放在牆的正中間，讓怪物非得穿過防線才碰得到它。"]
+		description: ["牆蓋好了、人站好了、飯也有了。最後一步是決定在哪裡開門：裂隙會在門周圍 8 格內放出怪物，所以找一塊平坦的空地，用牆圍起來，把門開在中央，你們站在牆上打。怪物跑太遠會被裂隙拉回去，不會從別的方向繞過來。"]
 		icon: "minecraft:item_frame"
 		id: "1C818FBB695A7FB4"
 		rewards: [{
@@ -399,26 +399,61 @@
 		y: 0.0d
 	}, {
 		dependencies: ["1C818FBB695A7FB4"]
-		description: ["Nexus 核心的做法：先用鑽石、青金石和紅石做一顆相位水晶，再加上紅石和黑曜石。做好後放在防線中央，右鍵打開，把公會發的催化劑放進去，入侵就會開始，準備好再放。打倒死者之王後撐完那一波，或守住第 6 波，入侵軍就會撤退。中途要離開也沒關係：Nexus 附近 30 秒沒人就會先暫停，回來就繼續，但 10 分鐘都沒人回來就算撤退。"]
-		icon: "invmod:nexus_core"
+		description: ["討伐令只有一張，整個公會共用，誰領都一樣，所以先講好在哪裡開。站在防線中央的空地上，拿著討伐令按右鍵，裂隙就會打開：前四波是亡者的先鋒，第五波死者之王親自出場。每一波都有時間限制，時間到還沒清完、或附近太擠放不下怪物，裂隙就會關掉，討伐令也就沒了。打輸了別慌，回公會付點手續費再申請一張。"]
+		icon: "gateways:gate_pearl"
 		id: "EE00000000000421"
 		rewards: [{
-			id: "EE00000000000416"
-			item: "invmod:nexus_catalyst"
-			type: "item"
-		}]
+				id: "EE00000000000416"
+				item: {
+					Count: 1
+					id: "gateways:gate_pearl"
+					tag: {
+						gateway: "egsf:ch4_dead_king"
+					}
+				}
+				team_reward: true
+				type: "item"
+			}]
 		tasks: [{
 			id: "EE00000000000417"
-			item: "invmod:nexus_core"
-			title: "做出 Nexus 核心"
-			type: "item"
+			title: "領取討伐令"
+			type: "checkmark"
 		}]
-		title: "點亮 Nexus"
+		title: "公會討伐令：死者之王"
 		x: 6.0d
 		y: 0.0d
 	}, {
+		can_repeat: true
 		dependencies: ["EE00000000000421"]
-		description: ["入侵打到第五波，帶隊的指揮官就會親自出場：死者之王。它會施法、會叫骷髏幫忙，血也厚得多，身邊還跟著三隻苦力怕砲兵，會從遠處把會爆炸的苦力怕打進你的陣地（只炸人，不炸牆）。前鋒吹戰號角把它拉住，銃士先從牆上把砲兵點掉，奧術師負責讓前鋒別倒。擊倒它，這場仗才算贏。萬一沒打贏也別慌，再開一場入侵，打到第五波它還會再來。"]
+		description: ["裂隙關掉了？討伐令沒了也不用重跑一次手續。交 8 個綠寶石當手續費，公會就再發一張，一樣整個公會共用。想再打一場賺裂隙通量也可以，手續費照收。"]
+		icon: "minecraft:emerald"
+		id: "4A00000000000050"
+		rewards: [{
+				id: "4A00000000000052"
+				item: {
+					Count: 1
+					id: "gateways:gate_pearl"
+					tag: {
+						gateway: "egsf:ch4_dead_king"
+					}
+				}
+				team_reward: true
+				type: "item"
+			}]
+		tasks: [{
+			consume_items: true
+			count: 8
+			id: "4A00000000000051"
+			item: "minecraft:emerald"
+			title: "交 8 個綠寶石"
+			type: "item"
+		}]
+		title: "重新申請討伐令"
+		x: 6.0d
+		y: 1.2d
+	}, {
+		dependencies: ["EE00000000000421"]
+		description: ["裂隙打到第五波，帶隊的指揮官就會親自出場：死者之王。它會施法、會叫骷髏幫忙，血也厚得多，身邊還跟著三隻苦力怕砲兵，會從遠處把會爆炸的苦力怕打進你的陣地（只炸人，不炸牆）。前鋒吹戰號角把它拉住，銃士先從牆上把砲兵點掉，奧術師負責讓前鋒別倒。擊倒它，這場仗才算贏。萬一沒打贏也別慌，重新申請一張討伐令，打到第五波它還會再來。"]
 		icon: "irons_spellbooks:necronomicon_spell_book"
 		id: "4A00000000000040"
 		rewards: [{
@@ -438,7 +473,7 @@
 		y: -1.2d
 	}, {
 		dependencies: ["EE00000000000421", "4A00000000000040"]
-		description: ["每守住一波，Nexus 就會吐出裂隙通量。帶 8 個回來，再加上死者之王倒下的消息，公會就承認你們守住了。多出來的通量自己留著，可以拿去換資源。領完獎勵再加一顆星：D★ · 弦月。"]
+		description: ["每守住一波，裂隙就會吐出裂隙通量，整場打完大約 24 個。帶 8 個回來，再加上死者之王倒下的消息，公會就承認你們守住了。多出來的通量自己留著，可以拿去換武器和法術。領完獎勵再加一顆星：D★ · 弦月。"]
 		icon: "invmod:rift_flux"
 		id: "4D00000000000001"
 		rewards: [{
@@ -454,7 +489,7 @@
 			auto: "disabled"
 			command: "gamestage add @s eg.chapter.4.first_defense"
 			elevate_perms: true
-			icon: "invmod:nexus_core"
+			icon: "gateways:gate_pearl"
 			id: "4C00000000000002"
 			title: "公會階級升到 D★ · 弦月"
 			type: "command"
@@ -466,7 +501,7 @@
 			title: "帶回 8 個裂隙通量"
 			type: "item"
 		}]
-		title: "守住 Nexus"
+		title: "討伐完成：死者之王"
 		x: 7.5d
 		y: 0.0d
 	}, {
@@ -523,7 +558,7 @@
 		y: -2.4d
 	}, {
 		dependencies: ["4D00000000000001"]
-		description: ["入侵軍死了那麼多，聚魂也吸飽了。鍛造部把它換成一把會自己回血的重錘。交出聚魂和 4 個裂隙通量，換一把蜂巢之心（Hiveheart）。打中時會放出一隻憤怒的蜜蜂去叮目標；技能讓蜂群改做蜂蜜，持續幫你回血。守城要撐整晚，就靠它。"]
+		description: ["亡者大軍死了那麼多，聚魂也吸飽了。鍛造部把它換成一把會自己回血的重錘。交出聚魂和 4 個裂隙通量，換一把蜂巢之心（Hiveheart）。打中時會放出一隻憤怒的蜜蜂去叮目標；技能讓蜂群改做蜂蜜，持續幫你回血。守城要撐整晚，就靠它。"]
 		icon: "simplyswords:hiveheart"
 		id: "4A00000000000021"
 		rewards: [{

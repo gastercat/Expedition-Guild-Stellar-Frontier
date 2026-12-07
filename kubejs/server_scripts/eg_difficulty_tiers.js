@@ -18,6 +18,10 @@
 // - Invasion wave mobs (invmodWaveNumber in ForgeData, as in
 //   eg_dragon_finale.js) and the Dead King's Creeper Gunners: the siege waves
 //   are tuned on their own.
+// - Gateways to Eternity wave mobs: Wave#spawnWaveEntity writes the gate's
+//   UUID under "gateways.owner" in the mob's Forge persistent data before it
+//   is added to the world (javap of GatewaysToEternity-1.20.1-4.2.6
+//   gate/Wave). The guild warrant gates set their own modifiers per wave.
 // - Anything that is not a monster (isMonster(), same test as the war cry).
 //
 // The modifiers are transient (KubeJS modifyAttribute calls
@@ -35,6 +39,8 @@
 // - entity.modifyAttribute / removeAttribute: as in eg_classes.js.
 // - entity.getTags / addTag, setHealth / getMaxHealth: vanilla, as in
 //   eg_dragon_finale.js.
+
+const DIFF_GATE_OWNER_KEY = 'gateways.owner'
 
 const DIFF_CHAPTER_STAGES = [
   'eg.chapter.1.class_training',
@@ -96,7 +102,8 @@ ServerEvents.tags('entity_type', event => {
 function diffIsWaveMob(entity) {
   const nbt = entity.nbt
   if (!nbt || !nbt.contains('ForgeData')) return false
-  return nbt.getCompound('ForgeData').contains('invmodWaveNumber')
+  const forge = nbt.getCompound('ForgeData')
+  return forge.contains('invmodWaveNumber') || forge.contains(DIFF_GATE_OWNER_KEY)
 }
 
 function diffShouldScale(entity) {

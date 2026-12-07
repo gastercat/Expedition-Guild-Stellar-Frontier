@@ -1,4 +1,6 @@
 {
   "spell.egsf.elemental_surge": "Elemental Surge",
-  "spell.egsf.elemental_surge.guide": "Arcanist only. Releases fire, ice, lightning or holy light around you at random; each cast tells you which element comes next."
+  "spell.egsf.elemental_surge.guide": "Arcanist only. Releases fire, ice, lightning or holy light around you at random; each cast tells you which element comes next.",
+  "egsf.ch4_dead_king": "Guild Warrant: The Dead King",
+  "name.egsf.dead_guard": "Dead Guard"
 }
