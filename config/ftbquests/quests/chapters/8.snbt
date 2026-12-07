@@ -171,7 +171,7 @@
 		icon: "create:mechanical_press"
 		id: "7B89537E26C1F0AD"
 		rewards: [{
-			auto: "disabled"
+			auto: "enabled"
 			command: "gamestage add @s eg.chapter.8.outpost_rating"
 			id: "8C00000000000001"
 			type: "command"

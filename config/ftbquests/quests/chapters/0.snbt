@@ -107,7 +107,7 @@
 			item: "minecraft:bread"
 			type: "item"
 		}, {
-			auto: "disabled"
+			auto: "enabled"
 			command: "gamestage add @s eg.guild.joined"
 			elevate_perms: true
 			icon: "minecraft:white_banner"
@@ -222,7 +222,7 @@
 			item: "minecraft:torch"
 			type: "item"
 		}, {
-			auto: "disabled"
+			auto: "enabled"
 			command: "gamestage add @s eg.chapter.0.handbook"
 			elevate_perms: true
 			icon: "minecraft:white_banner"

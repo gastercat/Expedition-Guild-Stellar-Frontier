@@ -12,7 +12,7 @@
 		icon: "iceandfire:fire_dragon_heart"
 		id: "5A00000000000001"
 		rewards: [{
-			auto: "disabled"
+			auto: "enabled"
 			command: "gamestage add @s eg.gate.calamity_reported"
 			elevate_perms: true
 			icon: "iceandfire:fire_dragon_heart"
@@ -198,7 +198,7 @@
 			table_id: 7998392938210001059L
 			type: "random"
 		}, {
-			auto: "disabled"
+			auto: "enabled"
 			command: "gamestage add @s eg.chapter.5.calamity_foreshadowing"
 			elevate_perms: true
 			icon: "iceandfire:fire_dragon_heart"

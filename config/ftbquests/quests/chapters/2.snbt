@@ -305,7 +305,7 @@
 			type: "xp_levels"
 			xp_levels: 3
 		}, {
-			auto: "disabled"
+			auto: "enabled"
 			command: "gamestage add @s eg.chapter.2.boss_prep"
 			elevate_perms: true
 			icon: "minecraft:map"
@@ -313,7 +313,7 @@
 			title: "公會階級升到 E★ · 餘燼"
 			type: "command"
 		}, {
-			auto: "disabled"
+			auto: "enabled"
 			command: "gamestage add @s eg.gate.first_hunt_ready"
 			elevate_perms: true
 			icon: "minecraft:map"
