@@ -298,7 +298,7 @@ hash = "a90341194a571814e3b7304b313b4bdf5b3a63ed235ab086ba5ee85db0d3cf22"
 
 [[files]]
 file = "kubejs/server_scripts/eg_classes.js"
-hash = "ad82aa568680400a58b3e91882e241af45c187271b30443554ab70673d6e960e"
+hash = "613632c21f8e5557a9fc3c4b672ecca2125690fcfe4637ebe4edeb89afab2ab9"
 
 [[files]]
 file = "kubejs/server_scripts/eg_create_supply.js"
