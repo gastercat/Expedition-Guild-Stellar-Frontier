@@ -418,6 +418,14 @@ item: {
 - 站在傳送門裡每個 tick 都會觸發一次，訊息要自己加冷卻（這裡用每位玩家 5 秒）。
 - handler 一律包 `try/catch`：Forge 事件裡沒攔下的例外會讓 server crash。
 
+## KubeJS startup 與 server script 共用 Java 物件、改受到的傷害
+
+2026-12-08 在本機 server 用探針確認（`kubejs/startup_scripts/eg_weak_point_vulnerability.js`）：server script 把一隻殭屍放進 startup script 建立的 map，倍率 1.0，同一下 `attack(4)` 從 4 點變成 8 點。
+
+- startup script：`global.EG_WEAK_POINT = new (Java.loadClass('java.util.WeakHashMap'))()`。server script 直接 `global.EG_WEAK_POINT.put(mob, 0.35)`，startup script 用 `get(event.getEntity())` 讀得到同一隻怪。Entity 沒有覆寫 `equals`，所以是用物件本身比對；怪卸載或死掉後會自己從 `WeakHashMap` 消失。這樣不用在 startup script 讀 NBT 或 UUID（原版方法名稱在 startup script 可能沒有 remap）。
+- `ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingHurtEvent', e => e.setAmount(e.getAmount() * k))` 可以改所有來源的傷害（在護甲計算之前）。
+- 函式也可以放進 `global`，讓 server script 呼叫 startup script 的邏輯（`global.EG_GEAR.refresh`，#164；同一種機制，還沒在遊戲內確認）。
+
 ## Gateways to Eternity 的門（公會討伐令）
 
 版本：`GatewaysToEternity-1.20.1-4.2.6`（前置 Placebo `8.6.3`、Apothic Attributes `1.3.7`）。範例：`kubejs/data/egsf/gateways/ch4_dead_king.json`。操作步驟見 `/gateway` skill。
