@@ -8,7 +8,7 @@
 	order_index: 0
 	quest_links: [ ]
 	quests: [{
-		description: ["暮色森林的 Boss 倒下時，會留下一座戰利品頭像（Trophy）。鑑定師說上面附著舊時代的魔力，一座頭像可以換一次飾品抽獎：Naga 和 Lich 抽基本池，中段的 Boss 抽進階池，Alpha Yeti 和 Snow Queen 抽秘藏池。秘藏池裡的遺物外面找不到，只有鑑定所換得到。同一隻 Boss 打幾次就能換幾次。抽到的飾品戴在飾品欄，背包介面旁邊的按鈕可以打開。"]
+		description: ["暮色森林的 Boss 倒下時，會留下一座戰利品頭像（Trophy）。鑑定師說上面附著舊時代的魔力，一座頭像可以換一次飾品抽獎：Naga 和 Lich 抽基本池，中段的 Boss 抽進階池，Alpha Yeti 和 Snow Queen 抽秘藏池。進階池偶爾會開出一件蒸氣龐克裝甲，護腿能二段跳、靴子不會摔傷，四件湊齊要靠運氣。秘藏池裡的遺物外面找不到，只有鑑定所換得到。同一隻 Boss 打幾次就能換幾次。抽到的飾品戴在飾品欄，背包介面旁邊的按鈕可以打開。"]
 		icon: "minecraft:item_frame"
 		id: "7E00000000000001"
 		rewards: [{

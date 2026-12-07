@@ -98,7 +98,7 @@ hash = "69c5354aea18991510a2787e161baa6e58936cd018669282395e40c1c3c77ab6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
-hash = "fc99fde3e504e8e56843aed64f26077bc85df273624ae093fedc20b90baac89d"
+hash = "3d674e726096c69ed921324bfdb6ab7c38ea993912b571c2e6a70482f2dfceea"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -110,7 +110,7 @@ hash = "39300dbff0ec2506f8f9d11dc4b0a6ed202a94bc6bb03247111cab3c1eeb6715"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/6f000000000000a2.snbt"
-hash = "07923613d04463d2a03849da80fcb575fff6824cfa4c8e5844fc12aaf4124f9d"
+hash = "0c427bbb87fca32cca25bf5cc2366631abe1bb729339a5bfb064bb0861326de6"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/6f000000000000a3.snbt"
@@ -294,7 +294,7 @@ hash = "e924e07b8b1d852a5aed5c77d4ba9e268ce5223b01be118625c2453fd7021235"
 
 [[files]]
 file = "kubejs/server_scripts/eg_armor_gates.js"
-hash = "dbe235f833ce2407b70d008f1ff0028f43fec0d049f0a99de11a4a8985157499"
+hash = "a90341194a571814e3b7304b313b4bdf5b3a63ed235ab086ba5ee85db0d3cf22"
 
 [[files]]
 file = "kubejs/server_scripts/eg_classes.js"
