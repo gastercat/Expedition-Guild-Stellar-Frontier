@@ -35,7 +35,7 @@
 | 大後期 | Ch11 | Re:Avaritia；要集齊多把天神劍的技能核心才能合成 | 未安裝 |
 
 - `v1.0.0`（Ch0–5）只用到前期。
-- 職業技能：戰吼（吹響山羊角，拉住附近怪物的仇恨並獲得抗性），見 `kubejs/server_scripts/eg_vanguard_war_cry.js`。2026-12-03 起被拉住的 Ice and Fire 龍會在嘲諷期間被強制降落，龍的拉怪範圍是 24 格（一般怪物 8 格）。之後可以隨階段強化戰吼的範圍或冷卻。
+- 職業技能：戰吼（吹響山羊角，拉住附近怪物的仇恨並獲得抗性），見 `kubejs/server_scripts/eg_vanguard_war_cry.js`。2026-12-03 起被拉住的 Ice and Fire 龍會在嘲諷期間被強制降落，龍的拉怪範圍是 24 格（一般怪物 8 格）。2026-12-08 依 RC 回饋（龍常飛到 30–50 格外，前鋒和奧術師摸不到）改成 64 格，嘲諷期間還會把龍拖到前鋒 8 格內。之後可以隨階段強化戰吼的範圍或冷卻。
 - 每人 DPS 目標：Ch1 10、Ch3 15、Ch4 22、Ch5 30。Ch5 的龍目標血量 10000，3 人大約打 13 分鐘。
 - 不採用：Tetra（跟 Simply Swords 重疊）、Marium's Soulslike Weaponry、Epic Fight（跟 Better Combat 互斥）。見 `05` §7.1。
 
