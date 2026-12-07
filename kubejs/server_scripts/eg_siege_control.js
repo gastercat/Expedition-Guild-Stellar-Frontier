@@ -8,8 +8,15 @@
 // heart only comes from the warrant; the reward is the rift flux the Nexus
 // makes while the waves run.
 //
-// 1. Recipe: invmod:nexus_core is removed, so the activity only opens through
-//    the quest. Catalysts stay craftable for repeat runs.
+// 1. Recipes: the Nexus core and every catalyst are removed, so the activity
+//    only opens through Ch4 quests: 「支線：裂隙防衛戰」 gives the core and two
+//    catalysts, 「補充催化劑」 trades 8 emeralds for one more (the same fee as
+//    re-applying for a warrant, so the side activity is not a cheaper flux
+//    farm than the main line). Only the plain catalyst is handed out: the
+//    others do not fit a side activity that ends at wave SIEGE_LAST_WAVE
+//    (Nexus#tickInventory, javap): strong starts at wave 10, stable runs a
+//    wave every night and blocks sleeping, player is a wave-skip switch,
+//    versus is PvP (its recipe never loaded on 1.20.1 anyway).
 // 2. Invaders glow from the moment they spawn (RC: they tunnel up from far
 //    away underground and nobody could find them). Glowing shows through
 //    walls and ground.
@@ -45,12 +52,23 @@
 //   entity.getPersistentData(), which KubeJS remaps to its own data).
 // - "effect give <uuid> ... infinite" (vanilla 1.19.4+) through
 //   server.runCommand, the same call as eg_vanguard_war_cry.js.
-// - event.remove({ id }) as in eg_armor_gates.js.
+// - event.remove({ id }) as in eg_armor_gates.js; recipe ids are the file
+//   names under data/invmod/recipes/ in the jar.
 
 const SIEGE_STORAGE = Java.loadClass('com.invasion.nexus.WorldNexusStorage')
 
 const SIEGE_CHECK_TICKS = 20
 const SIEGE_LAST_WAVE = 8            // the old Ch5 length, without its dragon
+const SIEGE_REMOVED_RECIPES = [
+  'invmod:nexus_core',
+  'invmod:catalyst_mixture',
+  'invmod:nexus_catalyst_smelting',
+  'invmod:stable_catalyst_mixture',
+  'invmod:stable_nexus_catalyst_smelting',
+  'invmod:strong_nexus_catalyst',
+  'invmod:player_nexus_catalyst',
+  'invmod:versus_catalyst'
+]
 const SIEGE_MARGIN = 16             // blocks beyond the Nexus spawn radius that still count as "at the siege"
 const SIEGE_AWAY_SECONDS = 30
 const SIEGE_RETREAT_SECONDS = 10 * 60
@@ -255,7 +273,7 @@ ServerEvents.tick(event => {
 })
 
 ServerEvents.recipes(event => {
-  event.remove({ id: 'invmod:nexus_core' })
+  SIEGE_REMOVED_RECIPES.forEach(id => event.remove({ id: id }))
 })
 
 EntityEvents.spawned(event => {
