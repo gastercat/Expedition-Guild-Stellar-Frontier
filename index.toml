@@ -54,7 +54,7 @@ hash = "2bb54853d506a685f7e4b2c7f6b7fc0276ecaac18afe9b4408ccad12f772603b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "b110fe435b35d315841a97334f14d633c82844150a716b427cd5ab1614391e27"
+hash = "0b173692e3816f45510501cba59e830a0878989aa7fe0fed69cb4e6bb7bede7c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -74,7 +74,7 @@ hash = "2eca3e1d229608dc00a5f15384eb1887bc80691037aac83c991f1dd04d7489ff"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "4baf2bcdb4e425e3c80a68805d1fa072cc586ed65c3ca265b601b4d0e94b11b8"
+hash = "728c37aaf5273a618354461582931449248cd34e5d46235591adff39192c717d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
@@ -297,10 +297,6 @@ file = "kubejs/server_scripts/eg_armor_gates.js"
 hash = "dbe235f833ce2407b70d008f1ff0028f43fec0d049f0a99de11a4a8985157499"
 
 [[files]]
-file = "kubejs/server_scripts/eg_ch4_dead_king.js"
-hash = "8e9c0854fbb5c1e9d0f75a93fbbed539240a67cf1014676908a4f73bab84ce15"
-
-[[files]]
 file = "kubejs/server_scripts/eg_classes.js"
 hash = "ad82aa568680400a58b3e91882e241af45c187271b30443554ab70673d6e960e"
 
@@ -310,11 +306,11 @@ hash = "2a43f237935eee7718b85ac4794498066f6ddb38cf892374ab70460ee0c16066"
 
 [[files]]
 file = "kubejs/server_scripts/eg_difficulty_tiers.js"
-hash = "b40d929a2af028041118e54573168501cdbd617d41dd6fb927a89ad84766e681"
+hash = "8d5d6448a6e324bb704cb56d4e812e0c5a292851757fe85e683bf537ae1ae63d"
 
 [[files]]
 file = "kubejs/server_scripts/eg_dragon_finale.js"
-hash = "15e845d9814e362fc22f441ca77bc5b75cb81e921ac276d4fc1992f2a67fb27a"
+hash = "642da6dbed3b4fcc1c6dcbddbb34bfb2a0536cd9c887eef13c5a992cfc9b25fd"
 
 [[files]]
 file = "kubejs/server_scripts/eg_elemental_surge.js"
@@ -354,7 +350,7 @@ hash = "bc65040e482264dd28675a70c5b5fa50c95afe2320b2c85cb10c333b37cd6ba3"
 
 [[files]]
 file = "kubejs/server_scripts/eg_siege_control.js"
-hash = "5e0b97f0ae1e0a65531a9dbfbf2a5b520cc41b7c6fc6d51c86ecb38722c93531"
+hash = "b599519daf6e5a178fa7444b95268a1c99170cdf0473d999c585e446486d8695"
 
 [[files]]
 file = "kubejs/server_scripts/eg_simplyswords_gates.js"

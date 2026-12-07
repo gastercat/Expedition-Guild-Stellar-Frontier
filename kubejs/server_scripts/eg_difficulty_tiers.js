@@ -52,6 +52,8 @@ const DIFF_CHAPTER_STAGES = [
 const DIFF_PLAYER_RANGE = 128  // blocks, horizontal; mobs spawn within 128 of a player
 const DIFF_TAG_PREFIX = 'egsf_tier_'
 const DIFF_MODIFIER_ID = 'egsf.difficulty_tier'
+// The first two were set by the removed eg_ch4_dead_king.js; kept so a mob
+// saved with them in an older world is still left alone.
 const DIFF_SKIP_TAGS = ['eg_ch4_dead_king_gunner', 'eg_ch4_dead_king', 'eg_finale_dragon']
 // Boss-sized mobs that are not in forge:bosses (2026-12-06: that tag only has
 // vanilla, Iron's Spells and Twilight Forest bosses). Ice and Fire ids from
@@ -179,8 +181,8 @@ function diffOnSpawn(entity) {
   }
 }
 
-// The filter runs at once (the wave number is already in ForgeData, as
-// eg_ch4_dead_king.js relies on); the change waits one tick so the entity is
+// The filter runs at once (the wave number or gate owner is already in
+// ForgeData when the spawned event fires); the change waits one tick so the entity is
 // in the level before its health is set.
 function diffOnSpawned(entity) {
   if (!diffShouldScale(entity)) return
