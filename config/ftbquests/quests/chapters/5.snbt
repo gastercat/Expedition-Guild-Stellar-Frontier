@@ -759,6 +759,44 @@
 		title: "重新申請討伐令"
 		x: 3.5d
 		y: 1.2d
+	}, {
+		dependencies: ["222D5CC7873F2922"]
+		description: ["火龍倒下的那一刻，奧術院的人說杖都在發燙。把你的元素法杖（熾金、冰霜、雷霆哪一根都可以）和 8 根龍骨交給鍛造部，他們會用龍骨做杖身、金冕做杖頭，打出公會自己的法杖：日冕聖裁 · 焚天。法術強度 +12%、火系法術強度 +15%，詠唱時間和冷卻各 -10%。龍心照樣掛在牆上，不用交。"]
+		icon: "egsf:corona_judgment"
+		id: "5A00000000000034"
+		rewards: [{
+			id: "EE0000000000055B"
+			item: "egsf:corona_judgment"
+			type: "item"
+		}]
+		tasks: [{
+			id: "EE00000000000557"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			id: "EE00000000000558"
+			item: {
+				Count: 1
+				id: "itemfilters:tag"
+				tag: {
+					value: "egsf:ch4_staves"
+				}
+			}
+			title: "交出元素法杖"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 8
+			id: "EE00000000000559"
+			item: "iceandfire:dragonbone"
+			title: "交出 8 根龍骨"
+			type: "item"
+		}]
+		title: "奧術院：日冕聖裁"
+		x: 5.0d
+		y: 1.2d
 	}]
 	title: "第 5 章：災變與龍"
 }

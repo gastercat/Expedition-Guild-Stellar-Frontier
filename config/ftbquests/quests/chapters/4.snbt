@@ -954,6 +954,117 @@
 		title: "工程部提醒：守住地底"
 		x: 6.0d
 		y: 2.4d
+	}, {
+		dependencies: ["4A00000000000023"]
+		description: ["守城那一夜，匠師之杖也被亡者的魔力燒透了。奧術院照你挑的法袍，替你換一根同系的法杖。火系法袍配熾金魔杖，奧術院說這叫「從頭燒到腳」。火系法術強度 +15%、法術強度 +5%、詠唱時間 -10%，敲人也很痛。帶著火系法袍的胸甲來，再交出匠師之杖和 4 個裂隙通量。只能選一根，挑你穿的那一系。"]
+		icon: "irons_spellbooks:pyrium_staff"
+		id: "4A00000000000063"
+		rewards: [{
+			id: "EE0000000000054C"
+			item: "irons_spellbooks:pyrium_staff"
+			type: "item"
+		}]
+		tasks: [{
+			id: "EE00000000000548"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			id: "EE00000000000549"
+			item: "irons_spellbooks:pyromancer_chestplate"
+			title: "帶著火系法袍的胸甲"
+			type: "item"
+		}, {
+			consume_items: true
+			id: "EE0000000000054A"
+			item: "irons_spellbooks:artificer_cane"
+			title: "交出匠師之杖"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 4
+			id: "EE0000000000054B"
+			item: "invmod:rift_flux"
+			title: "交出 4 個裂隙通量"
+			type: "item"
+		}]
+		title: "奧術院：熾金魔杖"
+		x: 10.5d
+		y: 0.0d
+	}, {
+		dependencies: ["4A00000000000023"]
+		description: ["守城那一夜，匠師之杖也被亡者的魔力燒透了。奧術院照你挑的法袍，替你換一根同系的法杖。冰系法袍配冰霜魔杖，怪還沒走到牆邊就先凍住了。冰系法術強度 +15%、法術強度 +5%、法力回復 +25%，守整晚也不怕沒魔力。帶著冰系法袍的胸甲來，再交出匠師之杖和 4 個裂隙通量。只能選一根，挑你穿的那一系。"]
+		icon: "irons_spellbooks:ice_staff"
+		id: "4A00000000000064"
+		rewards: [{
+			id: "EE00000000000551"
+			item: "irons_spellbooks:ice_staff"
+			type: "item"
+		}]
+		tasks: [{
+			id: "EE0000000000054D"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			id: "EE0000000000054E"
+			item: "irons_spellbooks:cryomancer_chestplate"
+			title: "帶著冰系法袍的胸甲"
+			type: "item"
+		}, {
+			consume_items: true
+			id: "EE0000000000054F"
+			item: "irons_spellbooks:artificer_cane"
+			title: "交出匠師之杖"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 4
+			id: "EE00000000000550"
+			item: "invmod:rift_flux"
+			title: "交出 4 個裂隙通量"
+			type: "item"
+		}]
+		title: "奧術院：冰霜魔杖"
+		x: 10.5d
+		y: 1.2d
+	}, {
+		dependencies: ["4A00000000000023"]
+		description: ["守城那一夜，匠師之杖也被亡者的魔力燒透了。奧術院照你挑的法袍，替你換一根同系的法杖。雷系法袍配雷霆之杖，雷擊一發接一發。雷系法術強度 +15%、法術強度 +5%、冷卻 -10%，打龍之前先練準頭。帶著雷系法袍的胸甲來，再交出匠師之杖和 4 個裂隙通量。只能選一根，挑你穿的那一系。"]
+		icon: "irons_spellbooks:lightning_rod"
+		id: "4A00000000000065"
+		rewards: [{
+			id: "EE00000000000556"
+			item: "irons_spellbooks:lightning_rod"
+			type: "item"
+		}]
+		tasks: [{
+			id: "EE00000000000552"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			id: "EE00000000000553"
+			item: "irons_spellbooks:electromancer_chestplate"
+			title: "帶著雷系法袍的胸甲"
+			type: "item"
+		}, {
+			consume_items: true
+			id: "EE00000000000554"
+			item: "irons_spellbooks:artificer_cane"
+			title: "交出匠師之杖"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 4
+			id: "EE00000000000555"
+			item: "invmod:rift_flux"
+			title: "交出 4 個裂隙通量"
+			type: "item"
+		}]
+		title: "奧術院：雷霆之杖"
+		x: 10.5d
+		y: 2.4d
 	}]
 	title: "第 4 章：守城演習"
 }
