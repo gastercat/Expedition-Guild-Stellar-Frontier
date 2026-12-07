@@ -318,6 +318,7 @@ kubejs/assets/twilightforest/shaders/core/aurora/aurora.fsh
 - KubeJS 的 `EntityEvents.hurt` 只能讀傷害（`getDamage()`），不能改。要調整武器傷害，改在 server script 的 `EntityEvents.spawned` 裡處理投射物本身（例如 `arrow.setBaseDamage()`），並用 `entity.persistentData` 做標記，避免 chunk 重新載入時重複套用（2026-11-29 遊戲內確認，`kubejs/server_scripts/eg_gunner_arrows.js`）。
 - 在 Forge event listener 裡沒有被攔下的例外，會讓 server 直接 crash；KubeJS 自己的事件只會寫 log。
 - Rhino：區塊（`if`、`try`、`for` 等的 `{ }`）裡宣告的 `const`，如果被區塊內的箭頭函式（例如 `forEach` 的 callback）引用，同一段程式第二次執行時會丟出 `redeclaration of var`。同樣的 `const` 沒被 closure 引用，或放在函式最外層再被 closure 引用，都正常。做法：需要被 closure 引用的變數，放在一般函式的最外層宣告；handler 的 `try/catch` 只包住呼叫。2026-12-06 在本機 dedicated server 用測試 script 確認三種寫法（`eg_gunner_threat.js` 每分鐘報錯就是這個原因）。2026-12-07 又踩到一次：`EntityEvents.spawned` 的 handler 在 `try` 裡宣告 `const entity`，再被 `scheduleInTicks` 的箭頭函式引用，每一隻生成的怪都報錯。錯誤被 `try/catch` 接住，server 照樣啟動成功，是 smoke test grep `logs/kubejs/server.log` 才抓到的（`eg_gateways.js`）。
+- `Math.PI` 是 `undefined`（`Math.random()`、`Math.cos()`、`Math.round()` 都正常）。`Math.random() * 2 * Math.PI` 會變成 NaN，用 NaN 組出來的指令座標無效，指令也不會報錯。要用到 π 就寫常數，例如 `const DRAGON_FULL_TURN = 6.283185307179586`。2026-12-07 `/smoke` 用測試 script 逐項印出確認；RC 時 Ch5 的火龍沒有從遠方飛來就是這個原因（`eg_dragon_finale.js` 的 `summonDragon`）。`node --check` 和靜態檢查都抓不到，只能在 server 上印出來看。
 - 用 `server.runCommandSilent('attribute ... modifier add ...')` 加屬性，遊戲裡沒有任何效果（玩家資料裡沒有 modifier）。改用 KubeJS 的 `player.modifyAttribute(attributeId, id, amount, operation)`／`player.removeAttribute(attributeId, id)`；`operation` 用小寫的 enum 名稱：`addition`、`multiply_base`、`multiply_total`。
 
 - KubeJS 改了部分實體方法名稱（`EntityMixin` 的 `@RemapForJS`），用原版名稱會丟 `Cannot find function`：`getStringUUID` → `getStringUuid`、`getUUID` → `getUuid`、Forge 的 `getPersistentData` → `getForgePersistentData`、`getType` 另有 KubeJS 版本（回傳字串 ID）。`addTag`、`getTags`、`getHealth`、`getMaxHealth` 沒有改名。2026-11-30 遊戲內確認 `getStringUUID` 不存在。
@@ -439,9 +440,23 @@ item: {
 - `team_reward: true` 的鍵名正確：FTB Quests 載入再存回後這個鍵還在，單人領得到。**隊友領過之後別人還能不能領，還沒有多人確認。**
 - 交綠寶石重領的任務用 `can_repeat: true`（格式見上面「FTB Quests 隨機獎勵與共用 reward table」），領完會恢復成可以再交。
 
+2026-12-07 `/smoke` 再確認（單人，PR #149 的 Ch5 兩道門）：
+
+- 防曬頭盔（下面的寫法）有效：戴頭盔的骷髏白天不會被燒。
+- 豬布林蠻兵加 `"nbt": {"IsImmuneToZombification": 1}` 在主世界不會變成殭屍豬布林（原版 `AbstractPiglin` 的 NBT 鍵），可以當門的怪。
+- `/kill` 掉門的波次怪算「清除」，不算失敗：最後一波只剩一隻時 kill 掉它，門就完成。
+- Iron's Spells 的火焰術士（`irons_spellbooks:pyromancer`）繼承 `NeutralWizard`，是商人 NPC，不會主動攻擊，不要放進門裡（javap，沒有放進遊戲測）。
+
+Ice and Fire CE 1.2.7 的龍（同一次 `/smoke` 確認，`eg_dragon_finale.js`）：
+
+- KubeJS 的 `EntityEvents.death` **收不到龍的死亡**（同一個測試 script 收得到殭屍的）。要知道龍有沒有被打死，就去看屍體。
+- 龍被打死後會留下屍體，`isAlive()` 不可靠（屍體的血量可能被設回來），要用 `EntityDragonBase` 的 `isModelDead()` 判斷是不是屍體。
+- `/kill` 不能拿來模擬「玩家打死龍」：`EntityDragonBase#kill` 會直接把龍移除，不留屍體。要測打死龍，用 `attribute <龍> minecraft:generic.max_health base set 1`（先移除 script 加的血量 modifier），再讓玩家打。`effect give ... minecraft:instant_damage` 對龍沒效。
+- `entity.discard()` 會直接移除龍，不留屍體，也就拿不到龍心。
+
 只從 jar 反編譯確認、還沒在遊戲裡看到效果的：
 
-- 防曬頭盔：`"nbt": {"ArmorItems": [{}, {}, {}, {"id": "minecraft:leather_helmet", "Count": 1, "tag": {"Unbreakable": 1}}], "ArmorDropChances": [0.0, 0.0, 0.0, 0.0]}`。原版 `Mob` 的 NBT 格式；`finalizeSpawn` 只會補空的裝備欄，所以骷髏的弓不受影響。
+- 防曬頭盔（2026-12-07 已確認，見上）：`"nbt": {"ArmorItems": [{}, {}, {}, {"id": "minecraft:leather_helmet", "Count": 1, "tag": {"Unbreakable": 1}}], "ArmorDropChances": [0.0, 0.0, 0.0, 0.0]}`。原版 `Mob` 的 NBT 格式；`finalizeSpawn` 只會補空的裝備欄，所以骷髏的弓不受影響。
 - `rules` 的鍵名與預設值（`gate/GateRules`）：`spawn_range` 8、`leash_range` 32、`allow_discarding` false、`allow_dim_change` false、`player_damage_only` false、`remove_mobs_on_failure` true、`fail_on_out_of_bounds` false、`spacing` 0、`follow_range_boost` 32、`default_drop_chance` 0。
 - `spawn_algorithm`：`gateways:open_field`、`gateways:inward_spiral`（`gate/SpawnAlgorithms`）。
 - 獎勵類型（`gate/Reward`）：`stack`、`stack_list`、`entity_loot`、`loot_table`、`chanced`、`command`、`experience`（鍵 `experience`、`orb_size`）、`summon`。失敗懲罰（`gate/Failure`）：`explosion`、`mob_effect`、`summon`、`command`、`chanced`。

@@ -314,7 +314,7 @@ hash = "b40d929a2af028041118e54573168501cdbd617d41dd6fb927a89ad84766e681"
 
 [[files]]
 file = "kubejs/server_scripts/eg_dragon_finale.js"
-hash = "defe3646a30cbc413e4f616b1fc22c29cf59d7a70cba5a7c73d07e1e587714a2"
+hash = "15e845d9814e362fc22f441ca77bc5b75cb81e921ac276d4fc1992f2a67fb27a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_elemental_surge.js"

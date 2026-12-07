@@ -7,16 +7,22 @@
 //    HERALD_TAG. A flying dragon cannot be a wave mob (leash_range keeps
 //    pulling it back to the gate), so the herald stands in for it: when the
 //    herald spawns, the dragon is summoned DRAGON_DISTANCE blocks out and flies
-//    at the gate. When the dragon dies the herald is killed, which clears the
-//    wave and completes the gate; the wave's max_wave_time is the time limit
-//    for the fight. If the herald is gone while the dragon still lives (the
-//    gate failed, or players left), the dragon flies off (dragonRetreatCheck).
+//    at the gate. dragonRetreatCheck then watches both every two seconds: a
+//    slain dragon (a corpse) kills the herald, which clears the wave and
+//    completes the gate; the wave's max_wave_time is the time limit for the
+//    fight. If the herald is gone while the dragon still lives (the gate
+//    failed, or players left), the dragon is removed with no corpse.
 //    Sources: Gateways 4.2.6 GatewayEntity#tick drops a wave mob from the wave
 //    once it is no longer alive, and only fails the gate for the DISCARDED
-//    removal reason, so /kill (KILLED) counts as cleared. Ice and Fire CE
-//    1.2.7 EntityDragonBase overrides tickDeath (the corpse) but not die, so
-//    the Forge death event, KubeJS EntityEvents.death, fires as usual
-//    (javap of both jars, 2026-12-07).
+//    removal reason, so /kill (KILLED) counts as cleared (javap).
+//    Ice and Fire CE 1.2.7, found in the 2026-12-07 /smoke:
+//    - KubeJS EntityEvents.death never fires for its dragons (a zombie's
+//      does), so the win is read from the corpse, not from an event.
+//    - The corpse keeps isAlive() true (its health can be reset), so only
+//      isModelDead() (EntityDragonBase) tells a corpse from a live dragon.
+//    - EntityDragonBase#kill (what /kill calls) removes the dragon outright,
+//      no corpse: /kill cannot stand in for a player's kill when testing.
+//    All three paths (slain, herald removed, dragon removed) confirmed in game.
 //
 // B. The Invasion-Mod siege, now a side activity (05 section 7.1):
 // When the first invader of wave 8 (or later) spawns, one adult fire dragon
@@ -59,6 +65,10 @@ const DRAGON_WAVE = 8
 const DRAGON_AGE_TICKS = 80 * 24000 // 80 days, stage 4
 const DRAGON_HEIGHT = 30 // blocks above the highest block where it appears
 const DRAGON_DISTANCE = 64 // blocks from the Nexus, in a random direction (inside simulation distance)
+// Math.PI is undefined in KubeJS 2001.6.5's Rhino (Math.cos and friends work):
+// "Math.random() * 2 * Math.PI" made every summon position NaN, so the dragon
+// never appeared, at the RC either (smoke test 2026-12-07).
+const DRAGON_FULL_TURN = 6.283185307179586 // 2 pi radians
 const DRAGON_TARGET_RANGE = 96 // blocks around the Nexus that count as "at the siege"
 const DRAGON_FLAG = 'egDragonSummoned'
 const DRAGON_HEALTH = 10000
@@ -115,9 +125,9 @@ function summonDragon(server, dimension, home, warning) {
   // "positioned over" (vanilla 1.19.4+) moves to the top of the column, so the
   // dragon never appears inside a building (it got stuck in one in testing).
   // HasHomePosition/HomeArea* are read by Ice and Fire's EntityDragonBase.
-  const angle = Math.random() * 2 * Math.PI
-  const x = home.x + Math.round(Math.cos(angle) * DRAGON_DISTANCE)
-  const z = home.z + Math.round(Math.sin(angle) * DRAGON_DISTANCE)
+  let angle = Math.random() * DRAGON_FULL_TURN
+  let x = home.x + Math.round(Math.cos(angle) * DRAGON_DISTANCE)
+  let z = home.z + Math.round(Math.sin(angle) * DRAGON_DISTANCE)
   const nbt = `{AgeTicks:${DRAGON_AGE_TICKS},PersistenceRequired:1b,Flying:1b,Tags:["${DRAGON_TAG}"],` +
     `HasHomePosition:1b,HomeAreaX:${home.x},HomeAreaY:${home.y + 10},HomeAreaZ:${home.z}}`
   const command = `execute in ${dimension} positioned ${x}.5 ${home.y} ${z}.5 ` +
@@ -181,33 +191,32 @@ function summonGateDragon(server, dimension, home) {
     '§c[公會警報] 使者點燃了信號，遠方傳來翅膀拍動的聲音。火龍正朝討伐令飛來，守住陣地！')
 }
 
-// A summoned dragon died: the herald goes with it, which clears the last wave.
-function onDragonDeath(dragon) {
-  if (!dragon.getTags().contains(DRAGON_TAG)) return
-  const server = dragon.getServer()
-  server.runCommandSilent(`kill @e[tag=${HERALD_TAG}]`)
-  server.persistentData.putBoolean(GATE_DRAGON_FLAG, false)
-  console.info('[Expedition Guild] Finale dragon slain; herald removed')
-}
-
-// Runs every RETREAT_CHECK_TICKS while GATE_DRAGON_FLAG is set. Decides
-// whether the gate dragon flies off, and when to stop checking.
-// Available:
-// - server.getEntities(): every loaded entity, an EntityArrayList (forEach)
-// - e.getTags().contains(DRAGON_TAG / HERALD_TAG), String(e.type)
-// - dragon.isAlive(): false once it is a corpse (health 0)
-// - dragon.discard(): removes it with no corpse and no heart
-// - server.tell(text), server.persistentData.putBoolean(GATE_DRAGON_FLAG, false)
+// Runs every RETREAT_CHECK_TICKS while GATE_DRAGON_FLAG is set: the gate
+// dragon's fight is over when it is slain (the herald goes, the gate
+// completes) or when the herald is gone first (the dragon leaves).
 function dragonRetreatCheck(server) {
   let dragons = []
+  let slain = 0
   let heralds = 0
   server.getEntities().forEach(e => {
     let tags = e.getTags()
-    if (tags.contains(HERALD_TAG)) heralds++
-    else if (tags.contains(DRAGON_TAG) && String(e.type) === 'iceandfire:fire_dragon' && e.isAlive()) dragons.push(e)
+    if (tags.contains(HERALD_TAG)) {
+      heralds++
+      return
+    }
+    if (!tags.contains(DRAGON_TAG) || String(e.type) !== 'iceandfire:fire_dragon') return
+    // A slain dragon stays as a corpse that isAlive() does not rule out:
+    // only isModelDead() tells them apart (see the header).
+    if (e.isModelDead()) slain++
+    else if (e.isAlive()) dragons.push(e)
   })
   // No living dragon (slain, or removed some other way): nothing left to watch.
   if (dragons.length === 0) {
+    // Slain while the herald still holds the gate: clear the last wave.
+    if (slain > 0 && heralds > 0) {
+      server.runCommand(`kill @e[tag=${HERALD_TAG}]`)
+      console.info('[Expedition Guild] Finale dragon slain; herald removed')
+    }
     server.persistentData.putBoolean(GATE_DRAGON_FLAG, false)
     return
   }
@@ -290,14 +299,6 @@ EntityEvents.spawned(event => {
     onLivingSpawned(event.entity)
   } catch (e) {
     console.error(`[Expedition Guild] Dragon finale error: ${e}`)
-  }
-})
-
-EntityEvents.death(event => {
-  try {
-    if (String(event.entity.type) === 'iceandfire:fire_dragon') onDragonDeath(event.entity)
-  } catch (e) {
-    console.error(`[Expedition Guild] Dragon death error: ${e}`)
   }
 })
 
