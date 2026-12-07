@@ -78,7 +78,7 @@ hash = "4baf2bcdb4e425e3c80a68805d1fa072cc586ed65c3ca265b601b4d0e94b11b8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "bf42822196517b32907f06a268a9851d36f3643210cf9f55f99ab2b6f0321021"
+hash = "e82256ce5c2dcc23600f0b5675786fce15198cd9ca74522ba4c22566bcf5e0dc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -146,11 +146,11 @@ hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "7233b67aa9e079e137cdfa66439a037563f26efe5c4f4d951581a25f94a9e51f"
+hash = "b589a316b5dea0b467dbe49574eb2072e9d2e6586e0cd72a4eec0755847cb8e5"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "8f83b4f9e3f3e80a8b0fde7fe0e95a01af486fc984eca0188d8abd5c930d09f6"
+hash = "1e373b8282c1cdf05e0b99b7c072e7a753a4031cecae583221c0b79980effc9e"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/spell_icons/elemental_surge.png"
@@ -249,6 +249,14 @@ file = "kubejs/data/egsf/gateways/ch4_dead_king.json"
 hash = "82e556feb090a31727836f05841a39903a8beafa5b573a6f94f3c5aada1b3a38"
 
 [[files]]
+file = "kubejs/data/egsf/gateways/ch5_fire_dragon.json"
+hash = "989bd45b407918de4a26d5707922adc7231e374d02b30ce9d82c2aca9aa2c436"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch5_scorched_vanguard.json"
+hash = "031f9566ee0161acab60cf4f99530f5115df9f82fe3e031f45c7ace4278b9683"
+
+[[files]]
 file = "kubejs/data/invmod/loot_tables/entities/bug_clawer.json"
 hash = "aa20fb6c399af8ea7559d545f30bf232cd75e938ab821fde227f951da13bb07b"
 
@@ -306,7 +314,7 @@ hash = "b40d929a2af028041118e54573168501cdbd617d41dd6fb927a89ad84766e681"
 
 [[files]]
 file = "kubejs/server_scripts/eg_dragon_finale.js"
-hash = "376d65eddf7fe908e964a79fad10651eeec35a0ed2c5581e2e3e048f24ac7616"
+hash = "defe3646a30cbc413e4f616b1fc22c29cf59d7a70cba5a7c73d07e1e587714a2"
 
 [[files]]
 file = "kubejs/server_scripts/eg_elemental_surge.js"
