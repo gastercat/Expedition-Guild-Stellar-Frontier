@@ -185,6 +185,10 @@ file = "kubejs/assets/twilightforest/shaders/core/aurora/aurora.fsh"
 hash = "5bc9923f8a40d59414d643b189cace9c44d5521b319f63d80ac0e358002641ac"
 
 [[files]]
+file = "kubejs/client_scripts/eg_gear_tier_tooltip.js"
+hash = "094c995457acdbe8cd4d6920f6056cda8ca92b4a781ab885db5e53fce505ccb6"
+
+[[files]]
 file = "kubejs/client_scripts/eg_spyglass_tooltip.js"
 hash = "9ca423313d3e0fea553ad4d51999ced883c543d6fcc0e5d1dc85f56f9485fa6f"
 
@@ -337,6 +341,10 @@ file = "kubejs/server_scripts/eg_gateways.js"
 hash = "34883ad38029e486ec415e3b1230b1a8b9bc91f15b66dc584bebcc7c81148b12"
 
 [[files]]
+file = "kubejs/server_scripts/eg_gear_penalty_refresh.js"
+hash = "7428cdd75980565e75d0c2cf961608456116046e23c92712b8bfceb859f71d62"
+
+[[files]]
 file = "kubejs/server_scripts/eg_guild_tier.js"
 hash = "765f6bc96cfdaeb5d065585924699b3a6ae57d1c2faf5e31ee304c156de03949"
 
@@ -406,7 +414,7 @@ hash = "7841aeca929ee1adc473f5c04c5f509bade039f0eac2a21083ab6814b4e46bf7"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "7e399c4d08a6cc1ed2a25188a6073134a4baaa0a78e84d95ea360191e3692f86"
+hash = "d8d33ddf5b235bf3741dd30c7286408a9c1878782db608fce408fc3f815a64a9"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"

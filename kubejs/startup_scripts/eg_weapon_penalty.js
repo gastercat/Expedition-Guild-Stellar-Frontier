@@ -1,5 +1,6 @@
 // Expedition Guild: weaker damage with another class's weapon or a weapon
-// from a later chapter
+// from a later chapter, and weaker armor with another class's armor set or a
+// set from a later chapter
 //
 // Why (Project Maintainer, 2026-12-06): FTB Teams share quest progress, so in
 // a team every member can claim every class reward of Ch3-5 (a Vanguard can
@@ -18,8 +19,20 @@
 //   weapons of Ch1 can be crafted by anyone and stay free.
 // - Arcanist: every Iron's Spells spell, damage only (SpellDamageEvent).
 //   Healing, buffs and movement spells are not touched (decided 2026-12-06).
+// - Arcanist staves (staff ladder, 2026-12-08): spell power modifier while
+//   held in the main hand, the same way as the Vanguard weapons.
 // Weapons that no quest hands out have no chapter, so only the class rule
 // applies to them.
+//
+// Armor (Project Maintainer, 2026-12-08): the class armor sets of Ch2-5 that
+// quests hand out (WP_ARMOR_SETS). Every piece that breaks a rule takes a
+// quarter of the penalty off the player's whole armor, armor toughness and
+// spell power, so four such pieces leave WP_PENALTY of each. Set bonuses run
+// in the armor mods' own code and are not touched. Steampunk (relic pool) has
+// no class and is left alone.
+//
+// The tables are shared with kubejs/client_scripts/eg_gear_tier_tooltip.js
+// through global.EG_GEAR, so the tooltip shows the same rules.
 //
 // Why a startup script: all three hooks are Forge events (ForgeEvents.onEvent),
 // so rules and tables live in one place. Changes need a game restart. Every
@@ -78,6 +91,47 @@ const WP_SWORD_CHAPTER = {
   'simplyswords:sunfire': 4, 'simplyswords:hiveheart': 4, 'simplyswords:icewhisper': 4,
   'simplyswords:awakened_lichblade': 5, 'simplyswords:hearthflame': 5, 'simplyswords:thunderbrand': 5
 }
+const WP_STAFF_CHAPTER = {
+  'irons_spellbooks:graybeard_staff': 2,
+  'irons_spellbooks:artificer_cane': 3,
+  'irons_spellbooks:pyrium_staff': 4, 'irons_spellbooks:ice_staff': 4, 'irons_spellbooks:lightning_rod': 4,
+  'egsf:corona_judgment': 5
+}
+// Armor set prefix -> chapter, per class. Items are <prefix>_<slot>.
+const WP_ARMOR_SETS = {
+  vanguard: {
+    'immersive_armors:warrior': 2, 'immersive_armors:heavy': 3,
+    'immersive_armors:prismarine': 4, 'immersive_armors:divine': 5
+  },
+  gunner: {
+    'lrarmor:scout': 2, 'lrarmor:attacker': 3, 'lrarmor:medical': 4, 'lrarmor:defender': 5
+  },
+  arcanist: {
+    'irons_spellbooks:wandering_magician': 2, 'irons_spellbooks:priest': 3,
+    'irons_spellbooks:pyromancer': 4, 'irons_spellbooks:cryomancer': 4, 'irons_spellbooks:electromancer': 4
+  }
+}
+const WP_ARMOR_SLOTS = ['helmet', 'chestplate', 'leggings', 'boots']
+
+// Item id -> { cls: 'vanguard' | 'gunner' | 'arcanist', chapter }.
+// Guns are one item (tacz:modern_kinetic_gun) told apart by the GunId tag,
+// so they stay in WP_GUN_CHAPTER.
+function wpBuildGear() {
+  const items = {}
+  Object.keys(WP_SWORD_CHAPTER).forEach(id => { items[id] = { cls: 'vanguard', chapter: WP_SWORD_CHAPTER[id] } })
+  Object.keys(WP_STAFF_CHAPTER).forEach(id => { items[id] = { cls: 'arcanist', chapter: WP_STAFF_CHAPTER[id] } })
+  Object.keys(WP_ARMOR_SETS).forEach(cls => {
+    Object.keys(WP_ARMOR_SETS[cls]).forEach(set => {
+      WP_ARMOR_SLOTS.forEach(slot => {
+        items[set + '_' + slot] = { cls: cls, chapter: WP_ARMOR_SETS[cls][set], armor: true }
+      })
+    })
+  })
+  return items
+}
+const WP_GEAR = wpBuildGear()
+global.EG_GEAR = { items: WP_GEAR, guns: WP_GUN_CHAPTER, penalty: WP_PENALTY }
+
 const WP_SPELL_CHAPTER = {
   'irons_spellbooks:magic_missile': 1, 'irons_spellbooks:slow': 1, 'irons_spellbooks:heal': 1,
   'irons_spellbooks:wall_of_fire': 3, 'irons_spellbooks:summon_vex': 3, 'irons_spellbooks:healing_circle': 3,
@@ -86,6 +140,12 @@ const WP_SPELL_CHAPTER = {
 }
 
 const WP_MELEE_ID = 'eg_weapon_penalty'
+const WP_ARMOR_ID = 'eg_armor_penalty'
+const WP_ARMOR_ATTRIBUTES = [
+  'minecraft:generic.armor',
+  'minecraft:generic.armor_toughness',
+  'irons_spellbooks:spell_power'
+]
 const WP_NOTICE_MS = 3000 // at most one action bar notice per player every 3 s
 const wpLastNotice = {}
 let wpErrorLogged = false
@@ -125,8 +185,10 @@ function wpNotice(player, result) {
   const now = Date.now()
   if (wpLastNotice[key] && now - wpLastNotice[key] < WP_NOTICE_MS) return
   wpLastNotice[key] = now
-  const reason = result.wrongClass ? '這不是你職業的武器' : '公會還沒核准你用這把武器'
-  player.setStatusMessage(Text.red(`${reason}：傷害只剩 ${Math.round(result.multiplier * 100)}%`))
+  const what = result.armor ? '防具' : '武器'
+  const reason = result.wrongClass ? `這不是你職業的${what}` : `公會還沒核准你用這套${what}`
+  const stat = result.armor ? '護甲' : '傷害'
+  player.setStatusMessage(Text.red(`${reason}：${stat}只剩 ${Math.round(result.multiplier * 100)}%`))
 }
 
 function wpOnGunHurt(event) {
@@ -157,20 +219,65 @@ function wpOnSpellDamage(event) {
   wpNotice(player, result)
 }
 
-// Main hand changed: a penalty modifier while an evolution weapon is held.
-// multiply_total by (multiplier - 1), so 0.25 means -75% attack damage.
+// Main hand changed: a penalty modifier while an evolution weapon or a staff
+// is held. multiply_total by (multiplier - 1), so 0.25 means -75% attack
+// damage (weapons) or spell power (staves).
 // KubeJS modifiers are transient; the event fires again after login.
+function wpOnMainHand(player, stack) {
+  player.removeAttribute('minecraft:generic.attack_damage', WP_MELEE_ID)
+  player.removeAttribute('irons_spellbooks:spell_power', WP_MELEE_ID)
+  const gear = WP_GEAR[String(stack.getId())]
+  if (!gear || gear.armor) return
+  const result = wpCheck(player, { cls: 'eg.class.' + gear.cls, chapter: gear.chapter })
+  if (result.multiplier >= 1) return
+  const attribute = gear.cls === 'arcanist' ? 'irons_spellbooks:spell_power' : 'minecraft:generic.attack_damage'
+  player.modifyAttribute(attribute, WP_MELEE_ID, result.multiplier - 1, 'multiply_total')
+  wpNotice(player, result)
+}
+
+// Armor changed: count the worn pieces that break a rule and take
+// (1 - WP_PENALTY) / 4 per piece off armor, toughness and spell power.
+// All four slots are read again (kjs$get<Slot>ArmorItem), so the order in
+// which pieces come off does not matter.
+function wpOnArmor(player) {
+  const worn = [player.getHeadArmorItem(), player.getChestArmorItem(), player.getLegsArmorItem(), player.getFeetArmorItem()]
+  let bad = 0
+  let wrongClass = false
+  worn.forEach(stack => {
+    const gear = WP_GEAR[String(stack.getId())]
+    if (!gear || !gear.armor) return
+    const result = wpCheck(player, { cls: 'eg.class.' + gear.cls, chapter: gear.chapter })
+    if (result.multiplier >= 1) return
+    bad++
+    if (result.wrongClass) wrongClass = true
+  })
+  WP_ARMOR_ATTRIBUTES.forEach(a => player.removeAttribute(a, WP_ARMOR_ID))
+  if (bad === 0) return
+  const cut = (1 - WP_PENALTY) * bad / WP_ARMOR_SLOTS.length
+  WP_ARMOR_ATTRIBUTES.forEach(a => player.modifyAttribute(a, WP_ARMOR_ID, -cut, 'multiply_total'))
+  wpNotice(player, { multiplier: 1 - cut, wrongClass: wrongClass, armor: true })
+}
+
+const WP_ARMOR_EVENT_SLOTS = ['HEAD', 'CHEST', 'LEGS', 'FEET']
+
 function wpOnEquipmentChange(event) {
-  if (String(event.getSlot()) !== 'MAINHAND') return
   const player = event.getEntity()
   if (!player.isPlayer()) return
-  const chapter = WP_SWORD_CHAPTER[String(event.getTo().getId())]
-  player.removeAttribute('minecraft:generic.attack_damage', WP_MELEE_ID)
-  if (chapter === undefined) return
-  const result = wpCheck(player, { cls: 'eg.class.vanguard', chapter: chapter })
-  if (result.multiplier >= 1) return
-  player.modifyAttribute('minecraft:generic.attack_damage', WP_MELEE_ID, result.multiplier - 1, 'multiply_total')
-  wpNotice(player, result)
+  const slot = String(event.getSlot())
+  if (slot === 'MAINHAND') wpOnMainHand(player, event.getTo())
+  else if (WP_ARMOR_EVENT_SLOTS.indexOf(slot) >= 0) wpOnArmor(player)
+}
+
+// Called from kubejs/server_scripts/eg_gear_penalty_refresh.js when a class
+// or chapter stage changes, so worn armor and the held item are checked again
+// without taking them off.
+global.EG_GEAR.refresh = player => {
+  try {
+    wpOnArmor(player)
+    wpOnMainHand(player, player.getMainHandItem())
+  } catch (e) {
+    wpLogError(e)
+  }
 }
 
 function wpLogError(e) {
