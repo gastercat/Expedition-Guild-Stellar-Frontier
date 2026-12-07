@@ -399,6 +399,16 @@ item: {
 - **tooltip**（client script）：`ItemEvents.tooltip(event => event.add('minecraft:goat_horn', [Text.darkGray('…').italic(), Text.gold('…'), Text.gray('…')]))`，每個元素一行，接在原本的 tooltip 後面。
 - **名稱**：`kubejs/assets/minecraft/lang/zh_tw.json`、`en_us.json` 放 `{"item.minecraft.goat_horn": "前鋒戰號角"}`，會和原版語言檔合併，只蓋掉這個 key。這只影響 client 顯示，server 的指令回覆仍是原版英文名稱（`Gave 1 [Goat Horn]`）。
 
+## KubeJS 註冊自訂法杖（startup script）
+
+2026-12-08 在本機 server 用探針印出物品的名稱 JSON 與主手屬性確認（kubejs-forge-2001.6.5，`kubejs/startup_scripts/eg_corona_staff.js`），名稱、lore、模型在遊戲畫面上的樣子還沒看過：
+
+- `StartupEvents.registry('item', e => e.create('egsf:<id>')...)`，`.modifyAttribute('<屬性 id>', '<識別字串>', 數值, 'addition' | 'multiply_base')`：屬性 id 和運算都可以直接寫字串，加成只在主手生效（`BasicItemJS#getDefaultAttributeModifiers`）。Iron's 的法杖魔法屬性用 `multiply_base`。
+- `.formattedDisplayName(Text.of({ text: '', italic: false, extra: [{ text: '日', color: 0xffd54a }, ...] }))`：名稱保留每個字的顏色，可以做漸層。lang 檔的名稱只會是單色純文字。
+- **顏色要給數字或直接寫出來的字串。** 用 JS 串接出來的字串（例如 `'#' + r + g + b`）在 `Text.of` 的 map 裡會變成 `#000000`：Rhino 串接後是 `ConsString`，不是 Java 的 `String`。`color: 0xffd54a`、`color: '#ffd54a'`、`Text.of('a').color(0xffd54a)` 都正常。
+- 3D 模型放 `kubejs/assets/<ns>/models/item/<id>_model.json`，物品用 `.parentModel('<ns>:item/<id>_model')` 指過去。KubeJS 會自己產生物品模型，所以不要用跟物品同名的模型檔。
+- 動畫材質：`<name>.png` 把每格直向排列，旁邊放 `<name>.png.mcmeta`（`{"animation":{"frametime":3}}`）。
+
 ## KubeJS 擋玩家進入維度（startup script 的 `ForgeEvents`）
 
 2026-12-06 `/smoke` 遊戲內確認（`kubejs/startup_scripts/eg_dimension_gates.js`）：沒有 `eg.gate.nether_permit` 時走進下界傳送門會被擋下，留在主世界，提示訊息只出現一次；拿到 stage 後進得去，也回得來。

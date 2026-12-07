@@ -146,15 +146,31 @@ hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "3c6386cb3de4333d229b63f427497f12a81fb410ff5f181d06aed41f6604f9d4"
+hash = "ecf2d5a67fc541bd40307faba50b59a7a175334b8aa5165f67e89c1fba05241b"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "e04ec03e6038fd4f071e74523f31db529c83c0959e51852a182e9983375ca7c5"
+hash = "c3ebc092709318acdbd28dab6c04fc2fd8401d275ebffafc59dfd8d8c367b502"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
+hash = "5ce8c055c447cd090b991d434d2140c29ed58130d160d391a2522eaf394b1f7f"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/spell_icons/elemental_surge.png"
 hash = "dee4ca77a0c365f23f34cdd9865119de6a354cddc9fa0c514d23c4d044f04157"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/corona_judgment.png"
+hash = "6f4381ad79834207c3876023498bb47254565532126d9cba4700eb32e1175d04"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/corona_judgment_ember.png"
+hash = "5be1074493a63e51f6a0d0868eb27c010539313e6794231d2b453e40b711a5a3"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/corona_judgment_ember.png.mcmeta"
+hash = "4c0be797667ed99c0e44e70ad3f7329f6e8a39d9768ba20f8966beb53e0ab317"
 
 [[files]]
 file = "kubejs/assets/minecraft/lang/en_us.json"
@@ -367,6 +383,10 @@ hash = "af2eca98138891665838f91d42301226071c3e94a8e1624a0246fbf8ee13186a"
 [[files]]
 file = "kubejs/startup_scripts/eg_class_item_rarity.js"
 hash = "332a520a25f0df191993169c1cc67b9bc30ad22e6a39f2f17adec0313299dd0b"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_corona_staff.js"
+hash = "22f4317cea8de5523da665864d3285f132b90af226ab0ad323ec771a49001ecd"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dimension_gates.js"
