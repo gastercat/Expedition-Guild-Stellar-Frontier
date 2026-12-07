@@ -161,6 +161,10 @@ file = "kubejs/assets/egsf/textures/gui/spell_icons/elemental_surge.png"
 hash = "dee4ca77a0c365f23f34cdd9865119de6a354cddc9fa0c514d23c4d044f04157"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/gui/tooltip_frames.png"
+hash = "29439704261e839a26c9fc2a82f1be495cfcc923812d481085eac7cad0b05ec2"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/corona_judgment.png"
 hash = "6f4381ad79834207c3876023498bb47254565532126d9cba4700eb32e1175d04"
 
@@ -171,6 +175,10 @@ hash = "5be1074493a63e51f6a0d0868eb27c010539313e6794231d2b453e40b711a5a3"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/corona_judgment_ember.png.mcmeta"
 hash = "4c0be797667ed99c0e44e70ad3f7329f6e8a39d9768ba20f8966beb53e0ab317"
+
+[[files]]
+file = "kubejs/assets/legendarytooltips/frame_definitions.json"
+hash = "0e509aabcb9f5d8c2596d702fe1de2d2619bfa047dfaa16c7a12402df6535aed"
 
 [[files]]
 file = "kubejs/assets/minecraft/lang/en_us.json"

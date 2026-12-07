@@ -1,0 +1,40 @@
+{
+	"definitions": [
+		{
+			"image": "egsf:textures/gui/tooltip_frames.png",
+			"index": 3,
+			"startColor": "4_#FFD54A_#E83A1E",
+			"endColor": "4_#E83A1E_#FFD54A",
+			"bgColor": "#F01C0A06",
+			"priority": 20,
+			"selectors": [ "egsf:corona_judgment" ]
+		},
+		{
+			"image": "egsf:textures/gui/tooltip_frames.png",
+			"index": 2,
+			"startColor": "#FFF0B3",
+			"endColor": "#A8761E",
+			"bgColor": "#F016120A",
+			"priority": 10,
+			"selectors": [ "^裝備等級：C" ]
+		},
+		{
+			"image": "egsf:textures/gui/tooltip_frames.png",
+			"index": 1,
+			"startColor": "#B8F6F8",
+			"endColor": "#24707A",
+			"bgColor": "#F0081418",
+			"priority": 10,
+			"selectors": [ "^裝備等級：D" ]
+		},
+		{
+			"image": "egsf:textures/gui/tooltip_frames.png",
+			"index": 0,
+			"startColor": "#FFA55C",
+			"endColor": "#7A2E12",
+			"bgColor": "#F01A0D08",
+			"priority": 10,
+			"selectors": [ "^裝備等級：E" ]
+		}
+	]
+}
