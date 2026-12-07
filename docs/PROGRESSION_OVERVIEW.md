@@ -63,7 +63,7 @@ Ch1 從三個職業中登記一個。登記會移除另外兩個職業的 stage�
 
 ### 防具線
 
-每章由職業任務發一整套（套裝效果要穿滿 4 件才會觸發）。這些套裝的配方由 `kubejs/server_scripts/eg_armor_gates.js` 移除，只從任務拿得到；Iron's Spells 的法袍維持原本的合成方式。
+每章由職業任務發一整套（套裝效果要穿滿 4 件才會觸發）。穿別職業的套裝，或在完成前一章之前就穿上，每件扣 1/4 的懲罰，四件都不對時護甲、韌性和法術強度只剩 25%（`eg_weapon_penalty.js`，套裝效果不受影響）；描述欄會寫出「裝備等級」和「公會權限要求」（`eg_gear_tier_tooltip.js`）。這些套裝的配方由 `kubejs/server_scripts/eg_armor_gates.js` 移除，只從任務拿得到；Iron's Spells 的法袍維持原本的合成方式。
 
 | 章節 | 前鋒（Immersive Armors） | 銃士（LesRaisins Armor） | 奧術師（Iron's Spells） |
 | --- | --- | --- | --- |
