@@ -32,6 +32,8 @@ ALLOWED_COMMANDS = {
     # moving the test along
     "give", "effect", "time", "weather", "gamemode", "tp", "teleport",
     "summon", "kill", "xp", "experience", "attribute",
+    # Yoi asked for these (2026-12-07): no time to type them mid-fight
+    "enchant", "difficulty",
     # server control: op is needed once so Yoi can type commands, and the
     # server only listens on 127.0.0.1 (see SKILL.md step 3)
     "op", "say", "stop",
