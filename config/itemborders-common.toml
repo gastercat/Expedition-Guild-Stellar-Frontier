@@ -46,7 +46,7 @@
 				"artifacts:thorn_pendant", "artifacts:umbrella", "artifacts:universal_attractor", "artifacts:villager_hat", "artifacts:whoopee_cushion"
 			]
 			"#FFD166" = [
-				"&GunId=tacz:svd", "&GunId=tacz:sks_tactical", "&GunId=tacz:scar_mk20", "&GunId=egsf:corona_decree",
+				"&GunId=tacz:svd", "&GunId=tacz:sks_tactical", "&GunId=tacz:scar_mk20", "&GunId=egsf:corona_decree", "&GunId=egsf:corona_decree_tempered",
 				"simplyswords:awakened_lichblade", "simplyswords:hearthflame", "simplyswords:thunderbrand", "celestisynth:solaris",
 				"immersive_armors:divine_helmet", "immersive_armors:divine_chestplate", "immersive_armors:divine_leggings", "immersive_armors:divine_boots",
 				"lrarmor:defender_helmet", "lrarmor:defender_chestplate", "lrarmor:defender_leggings", "lrarmor:defender_boots",
