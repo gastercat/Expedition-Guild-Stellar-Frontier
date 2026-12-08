@@ -144,7 +144,7 @@
 		y: -1.2d
 	}, {
 		dependencies: ["6A5D13B0E91C4F27"]
-		description: ["用 FTB Teams 組隊，再用 FTB Chunks 圈下本部的核心區塊。地盤圈小一點就好，伺服器會感謝你。共用箱子和機器的規矩，最好一開始就講清楚。"]
+		description: ["用 FTB Teams 組隊，隊友會共用任務進度，公會階級也一起升。地盤怎麼圈，看下一張「地盤登記：FTB Chunks」。共用箱子和機器的規矩，最好一開始就講清楚。"]
 		icon: "minecraft:white_banner"
 		id: "2D4B8F03A6C9175E"
 		rewards: [{
@@ -161,6 +161,24 @@
 		title: "名冊與地盤"
 		x: 4.5d
 		y: 0.0d
+	}, {
+		dependencies: ["2D4B8F03A6C9175E"]
+		description: ["公會的地要先登記，不然被路人拆了、箱子被翻了，誰也說不清。圈起來的區塊，隊伍以外的人不能拆、不能放方塊，也開不了你的箱子（除非你把他們設成盟友）。", "", "怎麼圈：打開背包，左上角那排小按鈕裡，滑鼠移上去會寫「FTB Chunks: Claim Manager」的那顆，點下去就是圈地畫面（介面是英文的，別慌）。也可以先打開 FTB Chunks 的大地圖，再按 C。", "", "- 左鍵拖曳：圈地。右鍵拖曳：取消圈地。", "- Shift + 左鍵拖曳：強制載入，你走遠了機器也照樣跑；Shift + 右鍵拖曳取消。在強制載入的區塊上滾滾輪，可以設定多久之後自動解除。", "- 每個人最多圈 500 格、強制載入 25 格。強制載入只在隊伍裡有人在線時有效，大家都下線了一樣會停。", "", "Create 的機器和農場適合放在強制載入的區塊裡，出門遠征也不會停工。不過強制載入很吃伺服器，只圈真的需要一直跑的那幾格，伺服器會記得你的好。"]
+		icon: "minecraft:filled_map"
+		id: "2ACAE79F82D3099F"
+		rewards: [{
+			id: "080F7E03AC502949"
+			type: "xp_levels"
+			xp_levels: 1
+		}]
+		tasks: [{
+			id: "D6427B268923ACD9"
+			title: "圈好公會的第一塊地"
+			type: "checkmark"
+		}]
+		title: "地盤登記：FTB Chunks"
+		x: 6.0d
+		y: -1.2d
 	}, {
 		dependencies: ["6A5D13B0E91C4F27"]
 		description: ["Simple Voice Chat 是遠征隊的無線電。出發前先建好語音群組、調好麥克風和音量，不然打 Boss 時只會聽到有人在打字。"]
