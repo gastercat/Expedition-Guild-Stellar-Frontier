@@ -1,0 +1,231 @@
+{
+  "size": "large",
+  "color": "#E25822",
+  "spawn_algorithm": "gateways:open_field",
+  "rules": {
+    "spawn_range": 8,
+    "leash_range": 24,
+    "player_damage_only": false,
+    "allow_discarding": false,
+    "remove_mobs_on_failure": true
+  },
+  "waves": [
+    {
+      "entities": [
+        {
+          "entity": "minecraft:husk",
+          "count": 18
+        },
+        {
+          "entity": "minecraft:magma_cube",
+          "count": 6,
+          "nbt": {
+            "Size": 1
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "gateways:stack",
+          "stack": {
+            "item": "invmod:rift_flux",
+            "count": 5
+          }
+        }
+      ],
+      "max_wave_time": 4500,
+      "setup_time": 400
+    },
+    {
+      "entities": [
+        {
+          "entity": "minecraft:skeleton",
+          "count": 12,
+          "nbt": {
+            "ArmorItems": [
+              {},
+              {},
+              {},
+              {
+                "id": "minecraft:leather_helmet",
+                "Count": 1,
+                "tag": {
+                  "Unbreakable": 1
+                }
+              }
+            ],
+            "ArmorDropChances": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "entity": "minecraft:wither_skeleton",
+          "count": 9
+        }
+      ],
+      "rewards": [
+        {
+          "type": "gateways:stack",
+          "stack": {
+            "item": "invmod:rift_flux",
+            "count": 6
+          }
+        }
+      ],
+      "max_wave_time": 4500,
+      "setup_time": 300
+    },
+    {
+      "entities": [
+        {
+          "entity": "minecraft:husk",
+          "count": 12
+        },
+        {
+          "entity": "minecraft:wither_skeleton",
+          "count": 6
+        },
+        {
+          "entity": "minecraft:witch",
+          "count": 5
+        }
+      ],
+      "rewards": [
+        {
+          "type": "gateways:stack",
+          "stack": {
+            "item": "invmod:rift_flux",
+            "count": 8
+          }
+        }
+      ],
+      "max_wave_time": 5625,
+      "setup_time": 300
+    },
+    {
+      "entities": [
+        {
+          "entity": "minecraft:wither_skeleton",
+          "count": 9,
+          "nbt": {
+            "CustomNameVisible": 1,
+            "CustomName": "{\"translate\":\"name.egsf.scorched_vanguard\",\"color\":\"gold\"}"
+          },
+          "desc": "name.egsf.scorched_vanguard",
+          "modifiers": [
+            {
+              "type": "gateways:gear_set",
+              "gear_set": "gateways:iron"
+            }
+          ]
+        },
+        {
+          "entity": "minecraft:skeleton",
+          "count": 9,
+          "nbt": {
+            "ArmorItems": [
+              {},
+              {},
+              {},
+              {
+                "id": "minecraft:leather_helmet",
+                "Count": 1,
+                "tag": {
+                  "Unbreakable": 1
+                }
+              }
+            ],
+            "ArmorDropChances": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "entity": "minecraft:magma_cube",
+          "count": 6,
+          "nbt": {
+            "Size": 1
+          }
+        }
+      ],
+      "modifiers": [
+        {
+          "attribute": "generic.max_health",
+          "operation": "MULTIPLY_TOTAL",
+          "value": 0.2
+        },
+        {
+          "attribute": "generic.attack_damage",
+          "operation": "MULTIPLY_TOTAL",
+          "value": 0.1
+        }
+      ],
+      "rewards": [
+        {
+          "type": "gateways:stack",
+          "stack": {
+            "item": "invmod:rift_flux",
+            "count": 9
+          }
+        }
+      ],
+      "max_wave_time": 6750,
+      "setup_time": 300
+    },
+    {
+      "entities": [
+        {
+          "entity": "minecraft:piglin_brute",
+          "count": 3,
+          "nbt": {
+            "CustomNameVisible": 1,
+            "CustomName": "{\"translate\":\"name.egsf.scorched_captain\",\"color\":\"red\"}",
+            "IsImmuneToZombification": 1
+          },
+          "desc": "name.egsf.scorched_captain",
+          "modifiers": [
+            {
+              "attribute": "generic.max_health",
+              "operation": "ADDITION",
+              "value": 150
+            }
+          ]
+        },
+        {
+          "entity": "minecraft:husk",
+          "count": 12
+        },
+        {
+          "entity": "minecraft:wither_skeleton",
+          "count": 6
+        }
+      ],
+      "rewards": [
+        {
+          "type": "gateways:stack",
+          "stack": {
+            "item": "invmod:rift_flux",
+            "count": 12
+          }
+        }
+      ],
+      "max_wave_time": 7500,
+      "setup_time": 400
+    }
+  ],
+  "rewards": [
+    {
+      "type": "gateways:experience",
+      "experience": 300,
+      "orb_size": 20
+    }
+  ],
+  "failures": []
+}

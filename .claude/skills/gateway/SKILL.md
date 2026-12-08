@@ -14,7 +14,7 @@ description: 新增或修改 EG:SF 的公會討伐令（Gateways to Eternity 的
 ## 1. 先查現況
 
 - 範本是 `kubejs/data/egsf/gateways/ch4_dead_king.json`，新的門從它複製，不要從頭寫。
-- 改任何一波前，先讀那個門目前的波次和 `rules`，以及 `kubejs/server_scripts/eg_gateways.js` 的人數縮放（`gatePartyHealthMultiplier`、`GATE_SELF_SCALING`）。
+- 改任何一波前，先讀那個門目前的波次和 `rules`，以及 `kubejs/server_scripts/eg_gateways.js` 的人數分門（`gateWarrantSuffix`、`GATE_WARRANTS`）與 Boss 血量上限（`GATE_SELF_SCALING`）。
 - 任務裡交回的貨幣（目前是 `invmod:rift_flux`）用 `grep -n 'rift_flux' config/ftbquests/quests/chapters/*.snbt` 算出一章總共要多少，門掉的量要夠用。
 
 ## 2. 設計波次
@@ -28,13 +28,14 @@ description: 新增或修改 EG:SF 的公會討伐令（Gateways to Eternity 的
 
 ## 3. 人數縮放
 
-- 門的 JSON 是**單人基準**。`eg_gateways.js` 會依門附近 32 格內的玩家人數乘上小怪的血量，所以 JSON 不用為多人加量。
+- 每張討伐令有三道門：`<id>.json` 是單人版，也是唯一要手改的檔案；`<id>_squad.json`（2–3 人）和 `<id>_full.json`（4 人以上）由 `python3 scripts/build_gateway_variants.py` 產生，數量 2 隻以上的怪和獎勵 ×1.5／×2，有加量的那一波時限 ×1.25／×1.5。改完單人版一定要重跑，`--check` 可以確認產生的檔案沒過期。新的討伐令加進 script 的 `BASE_GATES`、`eg_gateways.js` 的 `GATE_WARRANTS`，並在兩個語言檔補 `_squad`、`_full` 的名稱。
+- 小怪的血量不再依人數加乘（2026-12-08 起），人多靠怪變多。只有 1 隻的怪（Boss、龍的使者）三道門都一樣。
 - 放進新的 Boss 前，先反編譯它的 `finalizeSpawn`，看它是不是自己就會依人數加血（死者之王會）。會的話，把它的 entity ID 加進 `GATE_SELF_SCALING`，不然血量會被乘兩次。
 - 反編譯用 `python3 scripts/find_in_jars.py --javap <class> --mod <mod> --code`，找 `getPlayers`、`MULTIPLY_TOTAL`、`m_21153_`（`setHealth`）這類呼叫。
 
 ## 4. 用任務發門
 
-- 珍珠的獎勵格式見 `VERIFIED_FORMATS.md`，一定要 `team_reward: true`，整隊只有一張，逼大家打同一道門。
+- 任務不直接發珍珠，改用 command reward 執行 `egsf_warrant <id>`（`elevate_perms: true`、`team_reward: true`），由 `eg_gateways.js` 數領取當下隊伍在線的人數，發對應的那道門。整隊只有一張，逼大家打同一道門。
 - 每一道門都要有一個 `can_repeat: true` 的「重新申請」任務，付一點代價再領一張。打輸時珍珠會消失，沒有這個任務就會卡關。
 - 任務文案照 `/quest` skill 寫：要告訴玩家找平坦空地、用牆圍起來、每一波有時限、打輸怎麼辦。
 - 新的門不能有合成配方：`eg_gateways.js` 已經移除整個 `gateways` namespace 的配方，自訂的門也不要另外加配方。
@@ -44,7 +45,7 @@ description: 新增或修改 EG:SF 的公會討伐令（Gateways to Eternity 的
 照 `/kubejs` skill 第 4 步啟動 dedicated server，再確認：
 
 - `latest.log` 的 `Registered N gateways.` 比改之前多了新的門。數字沒變代表 JSON 讀不到，通常是 JSON 語法或欄位型別錯了。
-- `logs/kubejs/server.log` 沒有 `Gate party scaling error`。
+- `logs/kubejs/server.log` 沒有 `egsf_warrant error` 或 `Gate boss cap error`。
 
 **這一步只證明門讀得到。** 怪在哪裡生成、會不會被拉回、手感如何，都要靠遊戲內測試。
 
@@ -55,6 +56,6 @@ description: 新增或修改 EG:SF 的公會討伐令（Gateways to Eternity 的
 - 怎麼快速到達：用 `/ftbquests change_progress` 完成前置任務；也可以用 `/open_gateway <pos> <門的 ID> <玩家>` 不經任務直接開門。
 - 每一波要看什麼：生成位置、拉回、自訂名稱與裝備、Boss 的血量、每波掉的貨幣數量。
 - 故意讓一波逾時，確認門失敗、珍珠消失，再用「重新申請」拿到新的一張。
-- 多人時看 server log 的 `Gate party scaling: ... with N player(s)`，確認人數算對了。
+- 多人時看 server log 的 `Warrant egsf:<門> for <玩家> (N online)`，確認人數和發的門對得上。
 
 Yoi 在遊戲裡確認後，把新確認的格式從 `VERIFIED_FORMATS.md` 的「只從 jar 反編譯確認」移到已確認的清單，附日期。
