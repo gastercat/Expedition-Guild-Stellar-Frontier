@@ -332,7 +332,7 @@
 				id: "simplyswords:hearthflame"
 				tag: {
 					AttributeModifiers: [{
-						Amount: 36.50d
+						Amount: 42.13d
 						AttributeName: "minecraft:generic.attack_damage"
 						Name: "eg_evolution_damage"
 						Operation: 0
