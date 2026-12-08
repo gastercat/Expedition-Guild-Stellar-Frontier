@@ -14,7 +14,9 @@
 //
 // Class weapons:
 // - Gunner: every TaCZ gun (damage from EntityHurtByGunEvent$Pre).
-// - Vanguard: the nine Simply Swords evolution weapons of Ch3-5 (attack
+// - Vanguard: the nine Simply Swords evolution weapons of Ch3-5 and the Ch5
+//   guild legendary celestisynth:solaris, whose skills read the player's
+//   attack damage too (CSWeaponUtil#calculateAttributeDependentDamage) (attack
 //   damage modifier while held in the main hand). The iron Simply Swords
 //   weapons of Ch1 can be crafted by anyone and stay free.
 // - Arcanist: every Iron's Spells spell, damage only (SpellDamageEvent).
@@ -90,7 +92,8 @@ const WP_GUN_CHAPTER = {
 const WP_SWORD_CHAPTER = {
   'simplyswords:righteous_relic': 3, 'simplyswords:soulkeeper': 3, 'simplyswords:soulpyre': 3,
   'simplyswords:sunfire': 4, 'simplyswords:hiveheart': 4, 'simplyswords:icewhisper': 4,
-  'simplyswords:awakened_lichblade': 5, 'simplyswords:hearthflame': 5, 'simplyswords:thunderbrand': 5
+  'simplyswords:awakened_lichblade': 5, 'simplyswords:hearthflame': 5, 'simplyswords:thunderbrand': 5,
+  'celestisynth:solaris': 5
 }
 const WP_STAFF_CHAPTER = {
   'irons_spellbooks:graybeard_staff': 2,

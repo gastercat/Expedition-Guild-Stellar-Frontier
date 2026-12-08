@@ -78,7 +78,7 @@ hash = "4e48b95e3804f880083401ec89a110f9a3d1b89dfa500dd581558a159580e3b5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "cd29fb78bd50cb7c208ef2d9f1d05ff6b276bccc227c9db683b48fc72aca8404"
+hash = "1c6cdafe0bcbff94e4e9fd25cd1757a7c4b936f0c63669d04b5bd7c678646169"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -130,7 +130,7 @@ hash = "ea926568a30cc4c97dd9d88861997d6cc7fe7d52bae9488024b54c21c8242157"
 
 [[files]]
 file = "config/itemborders-common.toml"
-hash = "611fef66392e63778dae861e24505b69cb09aff36cec195f890fdd615d959131"
+hash = "5847159683cdb0beea0787fca9e233c6a38200c89cf86dfd5c3eb823054cdb3c"
 
 [[files]]
 file = "config/simplyswords_main/loot.json5"
@@ -178,7 +178,7 @@ hash = "4c0be797667ed99c0e44e70ad3f7329f6e8a39d9768ba20f8966beb53e0ab317"
 
 [[files]]
 file = "kubejs/assets/legendarytooltips/frame_definitions.json"
-hash = "8ddc838b99ab4c2c64e2744488c821e4ebee4efda9410b88e56bcd55819bce55"
+hash = "370d8f82c4c2c5d66fee6978067843075d2165285469d0d008ff7504de99559a"
 
 [[files]]
 file = "kubejs/assets/minecraft/lang/en_us.json"
@@ -203,6 +203,34 @@ hash = "725b37852c530f9089637daa82f6193f51a46189790c338eaa793ac0cccfe3a0"
 [[files]]
 file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
 hash = "fbc75b96b07d0601c0e0e7f4efcbbd0eb21bd9cb6e1630d4c9c28b679c7c165d"
+
+[[files]]
+file = "kubejs/data/celestisynth/forge/biome_modifier/lunar_crater.json"
+hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
+
+[[files]]
+file = "kubejs/data/celestisynth/forge/biome_modifier/solar_crater.json"
+hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
+
+[[files]]
+file = "kubejs/data/celestisynth/forge/biome_modifier/wintereis_spikes.json"
+hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
+
+[[files]]
+file = "kubejs/data/celestisynth/forge/biome_modifier/zephyr_deposit.json"
+hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
+
+[[files]]
+file = "kubejs/data/celestisynth/forge/structure_modifier/nether_fortress_spawns.json"
+hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
+
+[[files]]
+file = "kubejs/data/celestisynth/loot_tables/chests/underground_dungeons.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/celestisynth/loot_tables/chests/vanilla_nether_structures.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
 
 [[files]]
 file = "kubejs/data/egsf/functions/armor/cryomancer.mcfunction"
@@ -269,8 +297,12 @@ file = "kubejs/data/egsf/functions/forge/ch5_corona_decree.mcfunction"
 hash = "7482eaef5c5cf1e369fdc7de59b929de7e4f4ab6a734d119d046898268e21e87"
 
 [[files]]
+file = "kubejs/data/egsf/functions/forge/ch5_solaris.mcfunction"
+hash = "24e6782fa8754ee648dfa0e0e46cd0199a2a0ab4bbbdb847c57d58aaa21f6785"
+
+[[files]]
 file = "kubejs/data/egsf/functions/load.mcfunction"
-hash = "aa05fef87d4149ea927c25f003048fb39ba5e4de987047942d4140c6c87a5e6e"
+hash = "4e01175c6783a822bd8f28bd907eae830429427f7df56952d4504e1c5d0c7e84"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch1/arcanist.mcfunction"
@@ -453,6 +485,10 @@ file = "kubejs/server_scripts/eg_armor_gates.js"
 hash = "a90341194a571814e3b7304b313b4bdf5b3a63ed235ab086ba5ee85db0d3cf22"
 
 [[files]]
+file = "kubejs/server_scripts/eg_celestisynth_gates.js"
+hash = "bec78f7d08a0b7e9a7d0192701295ee0ab2abb9476bca5a1ec07df3db03173fd"
+
+[[files]]
 file = "kubejs/server_scripts/eg_classes.js"
 hash = "5273552c1bb57f2bac0e3744d763982d697f7c750507e151589be52c98206270"
 
@@ -554,7 +590,7 @@ hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "2ecf9d1223826d2b59fb6073033c06507663bd28c5f3f86b4fc1ec6efe46cb18"
+hash = "d2b4b0724bf26518298555a83304b63f2a0a806871ede8b20b38235ed5aa596f"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"
@@ -624,6 +660,11 @@ metafile = true
 [[files]]
 file = "mods/caelus.pw.toml"
 hash = "8a8ea0af79b88d9c192d208aa5be4bacd934e2b92d4721566e2e796eb9761e10"
+metafile = true
+
+[[files]]
+file = "mods/celestisynth.pw.toml"
+hash = "b292409ea81c4ad06516df59242f569e57cb4c89894a710a1bf508069aa76cda"
 metafile = true
 
 [[files]]
