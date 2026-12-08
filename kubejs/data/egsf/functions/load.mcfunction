@@ -7,3 +7,5 @@ scoreboard objectives add eg_switch_ok dummy
 # eg_qm / eg_qm_ok: the same pair for the quartermaster fee (quartermaster/pay).
 scoreboard objectives add eg_qm dummy
 scoreboard objectives add eg_qm_ok dummy
+# eg_qm2: a second scratch count, for a forge trade that checks two items (forge/ch5_solaris).
+scoreboard objectives add eg_qm2 dummy

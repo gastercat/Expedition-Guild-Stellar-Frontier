@@ -826,6 +826,33 @@
 		y: -1.2d
 	}, {
 		can_repeat: true
+		dependencies: ["222D5CC7873F2922"]
+		description: ["火龍是前鋒扛下來的，鍛造部記得。帶一把第 5 章的武器（覺醒巫妖劍、爐火巨錘、雷霆烙印哪一把都行）和 8 根龍骨過來，他們拿龍骨做劍柄、把熾陽封進劍刃，打出前鋒的公會神裝：日冕誓約 · 燎原。它是一把會燒的劍：拿在手上就不怕火，砍到的東西會著火；右鍵旋身連斬，周圍的東西全部點著；蹲下右鍵是靈魂衝刺，直接穿過敵陣；按住右鍵會在身邊召出最多 5 顆太陽炸彈，打到誰就飛過去炸誰。技能的傷害跟著攻擊力走，所以它比上一把更狠。", "", "東西放在自己背包裡，打勾之後按領取，鍛造部會收一把武器和 8 根龍骨。少了哪樣都不會收。劍弄丟了可以再來打一把，材料照收。"]
+		icon: "celestisynth:solaris"
+		id: "5A00000000000037"
+		rewards: [{
+			command: "function egsf:forge/ch5_solaris"
+			elevate_perms: true
+			icon: "iceandfire:dragonbone"
+			id: "EE00000000000583"
+			title: "交武器和龍骨給鍛造部"
+			type: "command"
+		}]
+		tasks: [{
+			id: "EE00000000000584"
+			stage: "eg.class.vanguard"
+			title: "公會認證：前鋒"
+			type: "gamestage"
+		}, {
+			id: "EE00000000000585"
+			title: "武器和龍骨都帶在身上了"
+			type: "checkmark"
+		}]
+		title: "鍛造部：日冕誓約"
+		x: 6.5d
+		y: 1.2d
+	}, {
+		can_repeat: true
 		dependencies: ["5A00000000000001"]
 		description: ["裝備弄丟了、轉職了，還是被苦力怕炸飛了？軍需處照這一章的標準配給再發一份，每份 12 個裂隙通量，從按下領取的人自己的背包扣。只發給你現在的職業：職業不對或錢不夠，什麼都不會扣。打勾之後在獎勵裡挑一份，這張單可以一直交。"]
 		icon: "minecraft:barrel"
