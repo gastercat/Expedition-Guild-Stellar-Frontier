@@ -3,8 +3,8 @@
 A normal .mrpack lists most mods under `files` with download URLs, so the
 launcher has to fetch them. This script finds each of those jars on this
 machine, checks it against the sha512 in modrinth.index.json, copies it into
-overrides/mods/ and empties `files`. The result imports without downloading
-any mod. Only for local testing: it bundles third-party jars, so never share it.
+overrides/<same path> (mods/ for jars, tacz/ for TaCZ gun pack zips) and
+empties `files`. The result imports without downloading any mod. Only for local testing: it bundles third-party jars, so never share it.
 
 Usage:
   python3 -I build_offline_mrpack.py <src.mrpack> [--out <dst.mrpack>]
@@ -100,13 +100,15 @@ def main():
         index = json.loads(z.read("modrinth.index.json"))
         entries = [i for i in z.infolist() if i.filename != "modrinth.index.json"]
 
-    wanted, urls = {}, {}
+    wanted, urls, dest_path = {}, {}, {}
     for f in index["files"]:
-        if not f["path"].startswith("mods/"):
-            sys.exit(f"unexpected non-mod download: {f['path']}")
+        # mods/ for jars; tacz/ for TaCZ gun pack zips (packwiz --meta-folder tacz)
+        if not f["path"].startswith(("mods/", "tacz/")):
+            sys.exit(f"unexpected download outside mods/ and tacz/: {f['path']}")
         name = os.path.basename(f["path"])
         wanted[name] = f["hashes"]["sha512"]
         urls[name] = f["downloads"][0]
+        dest_path[name] = f["path"]
 
     found = find_local(wanted, candidate_dirs(args.search))
     missing = sorted(set(wanted) - set(found))
@@ -137,13 +139,15 @@ def main():
             zout.writestr(e, zin.read(e.filename))
         for name in sorted(found):
             # Jars are already compressed; storing them keeps the build fast.
-            zout.write(found[name], f"overrides/mods/{name}", compress_type=zipfile.ZIP_STORED)
+            zout.write(found[name], f"overrides/{dest_path[name]}", compress_type=zipfile.ZIP_STORED)
 
     with zipfile.ZipFile(out) as z:
         mods = [n for n in z.namelist() if n.startswith("overrides/mods/") and n.endswith(".jar")]
+        packs = [n for n in z.namelist() if n.startswith("overrides/tacz/") and n.endswith(".zip")]
         left = len(json.loads(z.read("modrinth.index.json"))["files"])
     print(f"wrote {out}")
     print(f"size: {os.path.getsize(out) / 1e6:.0f} MB, jars in overrides/mods: {len(mods)}, "
+          f"gun pack zips in overrides/tacz: {len(packs)}, "
           f"files to download: {left}, dependencies: {index['dependencies']}")
 
 
