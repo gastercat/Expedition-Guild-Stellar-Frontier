@@ -78,7 +78,7 @@ hash = "4e48b95e3804f880083401ec89a110f9a3d1b89dfa500dd581558a159580e3b5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "1c6cdafe0bcbff94e4e9fd25cd1757a7c4b936f0c63669d04b5bd7c678646169"
+hash = "36679bcdab70e40ead8aa7abd2bf804045b031cb4c4b735b25e635d3cc66d988"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -382,7 +382,7 @@ hash = "b808c9672d46022bea86b6f40043236a00cedbb52d8f9b34cb9ab394128fc472"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch5/arcanist.mcfunction"
-hash = "d00e90a80b9a16bc02bde5d1ab40c72eb672bf0a64ac6c4b6b235fbe696a7bdb"
+hash = "1886a6d66f4cb5a9caaabc3c74a8e76b37594083f315b2adf4c4fe7993902967"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch5/gunner_scar_mk20.mcfunction"

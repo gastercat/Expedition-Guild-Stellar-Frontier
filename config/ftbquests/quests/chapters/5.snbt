@@ -240,12 +240,12 @@
 		y: 0.0d
 	}, {
 		dependencies: ["5A00000000000027"]
-		description: ["火龍在天上飛，瞄準很難。奧術院的答案是：不要瞄準。交出 2 瓶卓越墨水，領一張雷暴捲軸。施放後以你為中心召來雷暴，每 2 秒自動劈向附近的敵人，龍也一樣。"]
+		description: ["火龍在天上飛，瞄準很難。奧術院的答案是：不要瞄準。交出 2 瓶卓越墨水，領一張 5 級的雷暴捲軸。施放後以你為中心召來雷暴，28 秒內每 2 秒對 20 格內的每一個敵人各劈一道 12 點的雷，龍也一樣，穿雷系法袍還會更痛。冷卻 2 分鐘，所以先放雷暴、再一邊放元素湧現，兩個可以疊著用。"]
 		icon: "irons_spellbooks:scroll"
 		id: "5A00000000000020"
 		rewards: [{
 			auto: "disabled"
-			command: "createScroll irons_spellbooks:thunderstorm 1"
+			command: "createScroll irons_spellbooks:thunderstorm 5"
 			elevate_perms: true
 			icon: "irons_spellbooks:scroll"
 			id: "EE00000000000521"
