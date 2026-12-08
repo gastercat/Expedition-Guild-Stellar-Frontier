@@ -9,5 +9,5 @@ execute if score @s eg_qm_ok matches 1 run give @s immersive_armors:divine_helme
 execute if score @s eg_qm_ok matches 1 run give @s immersive_armors:divine_chestplate
 execute if score @s eg_qm_ok matches 1 run give @s immersive_armors:divine_leggings
 execute if score @s eg_qm_ok matches 1 run give @s immersive_armors:divine_boots
-execute if score @s eg_qm_ok matches 1 run give @s simplyswords:hearthflame{AttributeModifiers:[{Amount:36.50d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_evolution_damage",Operation:0,Slot:"mainhand",UUID:[I;-885041709,1683771192,-1533567981,-1556236849]},{Amount:-3.20d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_evolution_speed",Operation:0,Slot:"mainhand",UUID:[I;-98353636,1098926181,-1340359474,-1752847197]}]}
+execute if score @s eg_qm_ok matches 1 run give @s simplyswords:hearthflame{AttributeModifiers:[{Amount:42.13d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_evolution_damage",Operation:0,Slot:"mainhand",UUID:[I;-885041709,1683771192,-1533567981,-1556236849]},{Amount:-3.20d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_evolution_speed",Operation:0,Slot:"mainhand",UUID:[I;-98353636,1098926181,-1340359474,-1752847197]}]}
 execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：前鋒：神聖甲與爐火巨錘。","color":"gold"}
