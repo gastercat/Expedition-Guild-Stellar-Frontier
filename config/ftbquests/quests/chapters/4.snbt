@@ -583,7 +583,7 @@
 				id: "simplyswords:hiveheart"
 				tag: {
 					AttributeModifiers: [{
-						Amount: 21.00d
+						Amount: 24.30d
 						AttributeName: "minecraft:generic.attack_damage"
 						Name: "eg_evolution_damage"
 						Operation: 0

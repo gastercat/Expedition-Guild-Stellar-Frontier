@@ -222,6 +222,8 @@ tasks: [{
 
 `createScroll <spell> <level>` 把捲軸給執行指令的玩家（jar 內 `io/redspace/ironsspellbooks/command/CreateScrollCommand`）。
 
+**等級上限要在有人進過 server 之後才對。** 2026-12-08 在本機 dedicated server 的 console 測：剛啟動時所有法術的上限都是 1，`createScroll irons_spellbooks:thunderstorm 5` 回 `Create failed. Max level of thunderstorm is 1`，魔法飛彈也一樣。執行 `reload` 之後就恢復成 jar 的預設值，雷暴 5 級成功，魔法飛彈到 11 級才失敗（上限 10）。原因是 `AbstractSpell#getMaxLevel` 讀 `SpellConfigManager` 的表，表裡沒有這個法術時會退回全域預設值 1，而這張表要等到 datapack 同步（`OnDatapackSyncEvent`：`/reload` 或玩家加入）才會建好（irons_spellbooks-1.20.1-3.16.4，javap）。玩家在遊戲裡領任務時已經加入了，所以不受影響；**在 console 測 1 級以上的捲軸前，要先 `reload`**。
+
 ## Jupiter 設定檔（Ice and Fire CE）
 
 2026-11-29 遊戲內確認：Jupiter 的 JSON 設定只寫要覆寫的項目即可，其他維持預設。格式是 `{"<group>": {"<key>": <value>}}`，group 與 key 取自 mod 的設定類別（例如 `IafCommonConfig$WorldGenConfig`）。

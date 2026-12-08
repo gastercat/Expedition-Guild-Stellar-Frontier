@@ -70,15 +70,15 @@ hash = "5a18f2fad8b398dfa03247fc1612f0e5039d0bdf863b421f5b6b9309cb9b8c0b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "ed0ab7b5a34a9b684ac76ebb197ef7ec4c0f37a18dcfd7a9620cd4c07b7c6e4f"
+hash = "8b7f28692175949d5abc46ae2c5d46b55dcfed9fb0302fd8d6b813e70c87629a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "4e48b95e3804f880083401ec89a110f9a3d1b89dfa500dd581558a159580e3b5"
+hash = "9b70765370255b9ca58accc1978915c0645afa3012a4e156bffa10cb020a7275"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "1c6cdafe0bcbff94e4e9fd25cd1757a7c4b936f0c63669d04b5bd7c678646169"
+hash = "48bd90a67843389f50bb933941b37c206c5a92c80e6b64bacc0ee16e8292449d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -346,7 +346,7 @@ hash = "7daac365b5da6c475f95bfc278099959d6bc2ddeaa2c6f5179626e3008e67e47"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch3/vanguard_soulkeeper.mcfunction"
-hash = "aa5f29636aa27162da7f9e93b695e97ad71e382289cbeca6d7bb36dd9f62bf40"
+hash = "aa18e4df32cd9e44f5328bfceb2c9790809de2710ef7086bad8d7c28a93e6480"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch3/vanguard_soulpyre.mcfunction"
@@ -370,7 +370,7 @@ hash = "2ef9f8fa3fc6b9ad9c3bf5ab1e62afe948361e8ee3be7c3c6a119aed69a0b60f"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch4/vanguard_hiveheart.mcfunction"
-hash = "5051b9b98b42b2b24ac8df6912c9cd8c7766a0cd345b94fb35b3652ccd9ddb39"
+hash = "6216926d458eb01823fdfd75ef2c1bf1c906742e8f13f300a8824097b054604f"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch4/vanguard_icewhisper.mcfunction"
@@ -382,7 +382,7 @@ hash = "b808c9672d46022bea86b6f40043236a00cedbb52d8f9b34cb9ab394128fc472"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch5/arcanist.mcfunction"
-hash = "d00e90a80b9a16bc02bde5d1ab40c72eb672bf0a64ac6c4b6b235fbe696a7bdb"
+hash = "1886a6d66f4cb5a9caaabc3c74a8e76b37594083f315b2adf4c4fe7993902967"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch5/gunner_scar_mk20.mcfunction"
@@ -398,7 +398,7 @@ hash = "794158612188a484090db741fd26d4d066d01e9538eb5c93b217a9d4c4f5fdc0"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch5/vanguard_hearthflame.mcfunction"
-hash = "5f7fb1a1de6655f077a93a2bac551ec13a19e76d81de3fc08bd72f10727bf6c2"
+hash = "025956cafc4ef355d6ea41728809729b66d001d9bbfd786146642a2eeff7f5e6"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch5/vanguard_lichblade.mcfunction"
