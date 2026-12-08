@@ -1153,7 +1153,7 @@ hash = "f6e782e5e4bc613a1f151a5ce582e205adb7aa515653a7f7280f8cb98ef5e7b6"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/corona_decree_tempered.png"
-hash = "69e3f14fb3ca5146316c6ff0c388e36f10a4efac66928fc646470a501a73868a"
+hash = "075463db41538360ef8ad10dd1eb1b6bf04ba23e8702c0f84b4b8f46a326e20c"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/corona_decree.png"
@@ -1161,7 +1161,7 @@ hash = "b5552e9a86652c76c50ff264808e4ace216f3715744324a6b9f9bc4ae46cb9cc"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/corona_decree_tempered.png"
-hash = "3e09c208ea7b1dbdf349d8e8e712c5be152d3820419a98383d07543f6a68153d"
+hash = "3c7609816ec2f6131cdeff52ecba6c898be552543ffaca69a0c2f5a2ca6c73ab"
 
 [[files]]
 file = "tacz/egsf_armory/credits.txt"

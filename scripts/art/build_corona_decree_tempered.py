@@ -7,7 +7,8 @@ real gunsmiths get by quenching steel packed in bone charcoal. The pattern is
 our own procedural noise, not traced from any game's skin.
 
 Style (Project Maintainer, 2026-12-09): variant "A" (gold, purple and blue
-about evenly), and the top of the receiver stays bright blue.
+about evenly), and the top of the receiver stays bright blue. v2 the same
+day: brighter, more contrast and a sheen, because v1 looked matte in game.
 
 Like build_corona_decree.py, the pattern is a solid texture: every texel is
 mapped to the 3D point it covers on our model (geo_models/gun/
@@ -34,7 +35,12 @@ OUT_UV = PACK / 'textures/gun/uv/corona_decree_tempered.png'
 OUT_SLOT = PACK / 'textures/gun/slot/corona_decree_tempered.png'
 
 # Oxide colours from cool to hot: straw, bronze, purple, blue, pale blue.
-OXIDE = ramp(['#E2CB84', '#C9A04E', '#9A6A3C', '#6E4A9E', '#3A5CC4', '#4F8FE0', '#8CC4EE'])
+# v2 (Project Maintainer, 2026-12-09, in game: v1 looked matte): brighter and
+# more saturated stops, the brown middle stop dropped.
+OXIDE = ramp(['#FFE89A', '#F0C055', '#C8843A', '#9A55D8', '#4A6CF0', '#3FA4FF', '#A8E4FF'])
+CONTRAST = 1.8           # >1 pushes the pattern away from the muddy middle of the ramp
+SHADE = (0.95, 1.1)      # colour * (SHADE[0] + SHADE[1] * (lum - 0.25)): base texture shading
+SHEEN = 0.16             # white added on faces turned up or sideways, for a polished look
 PATTERN_SCALE = 0.28     # bigger = smaller patches
 WARP = 2.6               # how much the patches swirl
 # Receiver and dust cover, where the top stays blue (model units).
@@ -71,8 +77,9 @@ def case_hardened(p, lum, top):
     warp = np.array([fbm3(q, 11), fbm3(q + 7.3, 12), fbm3(q + 3.1, 13)]) * WARP
     t = 0.7 * fbm3(q + warp, 21) + 0.3 * fbm3(np.array(p) * 0.8 + warp, 22)
     t = min(max((t - 0.28) / 0.44, 0), 1)
+    t = min(max(0.5 + (t - 0.5) * CONTRAST, 0), 1)
     t = t * (1 - top) + (0.72 + 0.28 * t) * top
-    return OXIDE(t) * (0.7 + 0.6 * lum)
+    return OXIDE(t) * (SHADE[0] + SHADE[1] * (lum - 0.25))
 
 
 def top_heights(g, bones):
@@ -120,7 +127,10 @@ def paint(g, bones, src):
                 t = min(max((iv + 0.5 - v0) / vh if vh else 0.5, 0), 1)
                 p = geo.xf(o + s * eu + t * ev, c, bc)
                 lum = (0.299 * px[0] + 0.587 * px[1] + 0.114 * px[2]) / 255.0
-                out[iv, iu, :3] = np.clip(case_hardened(p, lum, blue_top(p, n, tops)), 0, 255)
+                col = case_hardened(p, lum, blue_top(p, n, tops))
+                gloss = SHEEN * max(n[1], 0) + SHEEN * 0.25 * abs(n[0])
+                col = col + (255 - col) * gloss
+                out[iv, iu, :3] = np.clip(col, 0, 255)
                 done[iv, iu] = True
     return out.astype(np.uint8)
 
