@@ -84,5 +84,7 @@
       "prep": 0.1
     }
   },
-  "allow_attachment_types": ["scope", "muzzle", "laser"]
+  // Which refit slots the gun shows. allow_attachments only filters the
+  // attachments inside a shown slot. Ammo mods use the extended_mag slot.
+  "allow_attachment_types": ["scope", "muzzle", "laser", "grip", "stock", "extended_mag"]
 }

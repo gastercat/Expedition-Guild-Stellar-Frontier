@@ -421,6 +421,7 @@ item: {
   - `data/<ns>/data/guns/<data id 的 path>.json`：數值。可以寫 `//` 註解。
   - `assets/<ns>/display/guns/<display id 的 path>.json`：模型、材質、動畫、音效。
   - `data/<ns>/tacz_tags/attachments/allow_attachments/<id>.json`：可裝的配件。
+- 能裝配件要兩個地方都開：data 檔的 `allow_attachment_types` 決定改裝畫面出現哪幾格（`scope`、`muzzle`、`stock`、`grip`、`laser`、`extended_mag`），`allow_attachments` 只決定格子裡能放哪些配件。特殊彈藥（`ammo_mod_*`）的類型是 `extended_mag`，跟擴充彈匣共用一格。只改 `allow_attachments` 時，多開的格子不會出現（2026-12-09 Yoi 遊戲內發現，日冕軍令）。
 - **display 可以引用別的槍包的資源**（例如 `"model": "daffas_arsenal:gun/aksopmod_geo"`），槍包共用同一個資源命名空間。只換 `texture`、`lod.texture`、`slot` 就能做一把換色的槍，不用複製模型。
 - 子彈的鍵（`BulletData`）：`life`、`bullet_amount`、`damage`、`extra_damage`（`armor_ignore`、`head_shot_multiplier`、`damage_adjust`）、`speed`、`gravity`、`knockback`、`friction`、`pierce`、`ignite`、`ignite_entity_time`、`tracer_count_interval`、`explosion`。`ignite` 可以是布林值，或 `{ "entity": true, "block": false }`。 `ignite_entity_time` 的單位是秒（`EntityKineticBullet` 把它傳給 `Entity#setSecondsOnFire`），沒寫時是 2。
 - 從 KubeJS 讀槍：`Java.loadClass('com.tacz.guns.api.TimelessAPI').getCommonGunIndex(new ResourceLocation('<ns>:<id>'))` 回傳 `Optional`，`.get().getBulletData().getDamageAmount()`、`.getGunData().getFireModeSet()`、`.getAmmoId()`、`.getRoundsPerMinute()`。 所有槍：`getAllCommonGunIndex()` 回傳 `Set<Map.Entry<ResourceLocation, CommonGunIndex>>`，依 `getKey().getNamespace()` 分組就能數每個槍包讀到幾把。
