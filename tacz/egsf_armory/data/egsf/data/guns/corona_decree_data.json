@@ -7,6 +7,10 @@
   // docs/collaboration/VERIFIED_FORMATS.md.
   "ammo": "tacz:762x39",
   "ammo_amount": 30,
+  // Extended mag levels 1-3. Without this key TaCZ keeps ammo_amount
+  // (AttachmentDataUtils#getAmmoCountWithAttachment), so the mag gave nothing
+  // (2026-12-09, in game). Values from TaCZ's own ak47_data (same 7.62x39 AK).
+  "extended_mag_ammo_amount": [34, 37, 40],
   "bolt": "closed_bolt",
   "fire_mode": ["auto", "semi"],
   // Balance (Project Maintainer, 2026-12-08): rpm 550, damage 17, armor_ignore 0.5,

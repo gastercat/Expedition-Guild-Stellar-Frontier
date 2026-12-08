@@ -1125,7 +1125,7 @@ hash = "6b067e17f1251e2f313e0282bb4e5137dac07bb959e15a706a3aebd93839b9a9"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/gun/corona_decree_geo.json"
-hash = "c630f54f15837636d982350ad8e30680a99f42c20f8fac651813ffcd9e624d8f"
+hash = "9ab25ffd133575280025be5c91476804a08846311b1283fd30118bff85a8ffe4"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/en_us.json"
@@ -1153,7 +1153,7 @@ hash = "e46a01b9ab02178f69d008080eb221dc13a9c4eac7a3bbb1cc107b26b808b25f"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/corona_decree_data.json"
-hash = "22360de48724e7952f0abf9a7898d6d84b375bc7dbf8f7813c74715668d2c474"
+hash = "7532fe50fd012917d24535df04921724c5bef57c5ad5d6f3ee8df36eb7adf048"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/index/guns/corona_decree.json"

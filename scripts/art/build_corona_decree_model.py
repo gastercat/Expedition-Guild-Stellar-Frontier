@@ -7,7 +7,7 @@ stock and extended mag (Project Maintainer, 2026-12-09), three things broke
 in game:
 
 - grip: `grip_pos` sits about 8 px under the handguard, so the grip floated
-  below the gun. Moved up to the handguard rail.
+  below the gun. Moved up to the handguard rail, and a little forward.
 - stock: TaCZ hides the bone `<type>_default` when that slot is filled
   (BedrockGunModel, "\\u0001_default"). The stock bone is called `stock`, so
   the old stock stayed next to the new one. Renamed to `stock_default`; no
@@ -35,10 +35,14 @@ JAR_BASE = 'addon/daffas/assets/daffas_arsenal/'
 JAR_GEO = JAR_BASE + 'geo_models/gun/aksopmod_geo.json'
 JAR_LUA = JAR_BASE + 'scripts/ak47_state_machine.lua'
 
-# Underside of the handguard rail at the grip (z = -9.64) is y = 20.99
-# (lower_handguard_rail2). TaCZ's M4A1 puts grip_pos ~0.9 above its lowest
-# handguard cube, so the grip's mount sits inside the rail.
-GRIP_Y = 21.5
+# Daffa's grip_pos is at z = -9.64; Project Maintainer (2026-12-09, in game)
+# wanted the grip about 2 px further toward the muzzle. The rail
+# (lower_handguard_rail2) runs z -14.24 .. -8.52; from z -10.19 forward the
+# handguard cover (right_covah2) hangs down to y = 20.51. The grip's mount
+# sits 0.5 above the lowest cube there, as it did at the first spot
+# (y 21.5 over 20.99), which looked right in game.
+GRIP_Z = -11.6
+GRIP_Y = 21.0
 MAG_LEVELS = 3
 
 
@@ -57,6 +61,7 @@ def build_geo(src):
             b['parent'] = 'stock_default'
         if b['name'] == 'grip_pos':
             b['pivot'][1] = GRIP_Y
+            b['pivot'][2] = GRIP_Z
         out.append(b)
         if b['name'] == 'mag_standard':
             for level in range(1, MAG_LEVELS + 1):
