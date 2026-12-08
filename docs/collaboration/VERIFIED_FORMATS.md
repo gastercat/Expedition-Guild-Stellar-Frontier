@@ -493,7 +493,7 @@ item: {
 
 - `team_reward: true` 的鍵名正確：FTB Quests 載入再存回後這個鍵還在，單人領得到。**隊友領過之後別人還能不能領，還沒有多人確認。**
 - 交綠寶石重領的任務用 `can_repeat: true`（格式見上面「FTB Quests 隨機獎勵與共用 reward table」），領完會恢復成可以再交。
-- 2026-12-08 起，公會討伐令的任務不再直接發上面的珍珠，改成 command reward `egsf_warrant <id>`（`elevate_perms: true`、`team_reward: true`），由 `eg_gateways.js` 依隊伍在線人數發單人／小隊／滿隊的門。上面的寫法仍然有效，指令裡給珍珠用的是同一個 `gateway` 標籤。**`egsf_warrant` 只在本機 dedicated server 確認指令有註冊、FTB Teams API 載入得到，還沒有玩家實際領過。**
+- 2026-12-08 起，公會討伐令的任務不再直接發上面的珍珠，改成 command reward `egsf_warrant <id>`（`elevate_perms: true`、`team_reward: true`），由 `eg_gateways.js` 依隊伍在線人數發單人／小隊／滿隊的門。上面的寫法仍然有效，指令裡給珍珠用的是同一個 `gateway` 標籤。2026-12-08 `/smoke`（單人、OP 帳號）確認：領取後拿到單人版的門，聊天室出現說明，log 有 `Warrant egsf:ch4_dead_king for <玩家> (1 online)`；也就是 KubeJS `ServerEvents.commandRegistry` 註冊的自訂指令可以被 FTB Quests 的 command reward 呼叫，`FTBTeamsAPI` 在 server script 裡用得到。**小隊／滿隊版（要兩人以上在線）和非 OP 帳號還沒測。**
 
 2026-12-07 `/smoke` 再確認（單人，PR #149 的 Ch5 兩道門）：
 
