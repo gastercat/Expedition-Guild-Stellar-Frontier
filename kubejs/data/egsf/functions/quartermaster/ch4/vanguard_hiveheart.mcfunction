@@ -9,5 +9,5 @@ execute if score @s eg_qm_ok matches 1 run give @s immersive_armors:prismarine_h
 execute if score @s eg_qm_ok matches 1 run give @s immersive_armors:prismarine_chestplate
 execute if score @s eg_qm_ok matches 1 run give @s immersive_armors:prismarine_leggings
 execute if score @s eg_qm_ok matches 1 run give @s immersive_armors:prismarine_boots
-execute if score @s eg_qm_ok matches 1 run give @s simplyswords:hiveheart{AttributeModifiers:[{Amount:21.00d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_evolution_damage",Operation:0,Slot:"mainhand",UUID:[I;-885041709,1683771192,-1533567981,-1556236849]},{Amount:-3.00d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_evolution_speed",Operation:0,Slot:"mainhand",UUID:[I;-98353636,1098926181,-1340359474,-1752847197]}]}
+execute if score @s eg_qm_ok matches 1 run give @s simplyswords:hiveheart{AttributeModifiers:[{Amount:24.30d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_evolution_damage",Operation:0,Slot:"mainhand",UUID:[I;-885041709,1683771192,-1533567981,-1556236849]},{Amount:-3.00d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_evolution_speed",Operation:0,Slot:"mainhand",UUID:[I;-98353636,1098926181,-1340359474,-1752847197]}]}
 execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：前鋒：海晶甲與蜂巢之心。","color":"gold"}
