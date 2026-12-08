@@ -10,7 +10,7 @@ hash = "cf4b9410c66ff09daeb0d8f4bb8d4150ecc1f769f0098b0cc636cf599c2f61ab"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "646338b3d3cc6606ef0da3f8b0f54822bdfe8b186701869d87abdf3c10ce8280"
+hash = "7afaabede7ed38163405d83c7dee4af20c53d62137a01220f6b169a34a707a94"
 
 [[files]]
 file = "config/enigmaticlegacy-common.omniconf"
