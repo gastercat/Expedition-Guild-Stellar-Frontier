@@ -1,0 +1,318 @@
+{
+  "size": "large",
+  "color": "#6B5B95",
+  "spawn_algorithm": "gateways:open_field",
+  "rules": {
+    "spawn_range": 8,
+    "leash_range": 24,
+    "player_damage_only": false,
+    "allow_discarding": false,
+    "remove_mobs_on_failure": true
+  },
+  "waves": [
+    {
+      "entities": [
+        {
+          "entity": "minecraft:zombie",
+          "count": 18,
+          "nbt": {
+            "ArmorItems": [
+              {},
+              {},
+              {},
+              {
+                "id": "minecraft:leather_helmet",
+                "Count": 1,
+                "tag": {
+                  "Unbreakable": 1
+                }
+              }
+            ],
+            "ArmorDropChances": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "entity": "minecraft:skeleton",
+          "count": 6,
+          "nbt": {
+            "ArmorItems": [
+              {},
+              {},
+              {},
+              {
+                "id": "minecraft:leather_helmet",
+                "Count": 1,
+                "tag": {
+                  "Unbreakable": 1
+                }
+              }
+            ],
+            "ArmorDropChances": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "gateways:stack",
+          "stack": {
+            "item": "invmod:rift_flux",
+            "count": 3
+          }
+        }
+      ],
+      "max_wave_time": 4500,
+      "setup_time": 400
+    },
+    {
+      "entities": [
+        {
+          "entity": "minecraft:zombie",
+          "count": 12,
+          "nbt": {
+            "ArmorItems": [
+              {},
+              {},
+              {},
+              {
+                "id": "minecraft:leather_helmet",
+                "Count": 1,
+                "tag": {
+                  "Unbreakable": 1
+                }
+              }
+            ],
+            "ArmorDropChances": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "entity": "minecraft:skeleton",
+          "count": 12,
+          "nbt": {
+            "ArmorItems": [
+              {},
+              {},
+              {},
+              {
+                "id": "minecraft:leather_helmet",
+                "Count": 1,
+                "tag": {
+                  "Unbreakable": 1
+                }
+              }
+            ],
+            "ArmorDropChances": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "entity": "minecraft:stray",
+          "count": 6,
+          "nbt": {
+            "ArmorItems": [
+              {},
+              {},
+              {},
+              {
+                "id": "minecraft:leather_helmet",
+                "Count": 1,
+                "tag": {
+                  "Unbreakable": 1
+                }
+              }
+            ],
+            "ArmorDropChances": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "gateways:stack",
+          "stack": {
+            "item": "invmod:rift_flux",
+            "count": 5
+          }
+        }
+      ],
+      "max_wave_time": 4500,
+      "setup_time": 300
+    },
+    {
+      "entities": [
+        {
+          "entity": "minecraft:husk",
+          "count": 18
+        },
+        {
+          "entity": "minecraft:skeleton",
+          "count": 6,
+          "nbt": {
+            "ArmorItems": [
+              {},
+              {},
+              {},
+              {
+                "id": "minecraft:leather_helmet",
+                "Count": 1,
+                "tag": {
+                  "Unbreakable": 1
+                }
+              }
+            ],
+            "ArmorDropChances": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "entity": "minecraft:witch",
+          "count": 3
+        }
+      ],
+      "rewards": [
+        {
+          "type": "gateways:stack",
+          "stack": {
+            "item": "invmod:rift_flux",
+            "count": 5
+          }
+        }
+      ],
+      "max_wave_time": 5625,
+      "setup_time": 300
+    },
+    {
+      "entities": [
+        {
+          "entity": "minecraft:zombie",
+          "count": 12,
+          "nbt": {
+            "CustomNameVisible": 1,
+            "CustomName": "{\"translate\":\"name.egsf.dead_guard\",\"color\":\"gray\"}"
+          },
+          "desc": "name.egsf.dead_guard",
+          "modifiers": [
+            {
+              "type": "gateways:gear_set",
+              "gear_set": "gateways:iron"
+            }
+          ]
+        },
+        {
+          "entity": "minecraft:skeleton",
+          "count": 9,
+          "nbt": {
+            "ArmorItems": [
+              {},
+              {},
+              {},
+              {
+                "id": "minecraft:leather_helmet",
+                "Count": 1,
+                "tag": {
+                  "Unbreakable": 1
+                }
+              }
+            ],
+            "ArmorDropChances": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "entity": "minecraft:witch",
+          "count": 3
+        }
+      ],
+      "modifiers": [
+        {
+          "attribute": "generic.max_health",
+          "operation": "MULTIPLY_TOTAL",
+          "value": 0.2
+        },
+        {
+          "attribute": "generic.attack_damage",
+          "operation": "MULTIPLY_TOTAL",
+          "value": 0.1
+        }
+      ],
+      "rewards": [
+        {
+          "type": "gateways:stack",
+          "stack": {
+            "item": "invmod:rift_flux",
+            "count": 6
+          }
+        }
+      ],
+      "max_wave_time": 6750,
+      "setup_time": 300
+    },
+    {
+      "entities": [
+        {
+          "entity": "irons_spellbooks:dead_king",
+          "modifiers": [
+            {
+              "attribute": "generic.max_health",
+              "operation": "ADDITION",
+              "value": 2500
+            }
+          ]
+        },
+        {
+          "entity": "creeper_artillery:creeper_gunner",
+          "count": 5
+        }
+      ],
+      "rewards": [
+        {
+          "type": "gateways:stack",
+          "stack": {
+            "item": "invmod:rift_flux",
+            "count": 18
+          }
+        }
+      ],
+      "max_wave_time": 7500,
+      "setup_time": 400
+    }
+  ],
+  "rewards": [
+    {
+      "type": "gateways:experience",
+      "experience": 300,
+      "orb_size": 20
+    }
+  ],
+  "failures": []
+}
