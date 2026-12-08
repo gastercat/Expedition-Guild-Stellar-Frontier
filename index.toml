@@ -721,6 +721,11 @@ hash = "cfa8aa9c0437721dab2057c932c9cf8ec3d3a11f672040601305238d13df85e8"
 metafile = true
 
 [[files]]
+file = "mods/create-connected.pw.toml"
+hash = "d74c24dc8f27226c5aafecf82718dbc03f261d4ddbc2008ba388120a152753bb"
+metafile = true
+
+[[files]]
 file = "mods/create-tacz-automation.pw.toml"
 hash = "ede39a5a2d5c7b934069ff3bbf322e10ea0ba95c4a55bf2e4b4b899ad243068c"
 metafile = true
