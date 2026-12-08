@@ -147,11 +147,18 @@ function sweepTick(player) {
   player.getServer().runCommand(`execute at ${name} run playsound minecraft:entity.arrow.hit_player player ${name} ~ ~ ~ 1 ${(1.2 + 0.1 * sweep.count).toFixed(1)}`)
 }
 
+function handleSpyglass(event) {
+  const player = event.getEntity()
+  if (!player || !player.isPlayer()) return
+  startSweep(player, event.getItem().getItem())
+}
+
+// Rhino pitfall (VERIFIED_FORMATS.md): no const inside the try block. The
+// const player that was here threw "redeclaration of var player" from the
+// second right-click on, so no sweep ever opened (found 2026-12-09).
 ItemEvents.rightClicked(MARK_ITEM, event => {
   try {
-    const player = event.getEntity()
-    if (!player || !player.isPlayer()) return
-    startSweep(player, event.getItem().getItem())
+    handleSpyglass(event)
   } catch (e) {
     console.error(`[Expedition Guild] Gunner weak point error: ${e}`)
   }
