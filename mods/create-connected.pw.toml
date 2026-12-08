@@ -1,0 +1,13 @@
+name = "Create: Connected"
+filename = "create_connected-1.2.4-mc1.20.1-all.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Vg5TIO6d/versions/WVKJEmNH/create_connected-1.2.4-mc1.20.1-all.jar"
+hash-format = "sha512"
+hash = "81ff2aec14b0d1d988789e259504c378049efaf8ed1b68d2e5eb8cbd6c89456de6ada5a56fc25a363689b13c7d6ea72f976167b201b3288aabedef2e97e39a95"
+
+[update]
+[update.modrinth]
+mod-id = "Vg5TIO6d"
+version = "WVKJEmNH"

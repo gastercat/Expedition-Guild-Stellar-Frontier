@@ -17,6 +17,8 @@ KNOWN_MODS = {
     "ad_astra": ["ad-astra", "adastra", "ad_astra"],
     "botarium": ["botarium"],
     "cloth_config": ["cloth-config", "cloth_config", "clothconfig"],
+    # 要排在 "create" 前面：dict 依序比對，create_connected-… 也符合 "create" 這個 hint。
+    "create_connected": ["create_connected", "create-connected"],
     "create": ["create"],
     "create_ad_astra_compatibility": [
         "create-ad-astra",
