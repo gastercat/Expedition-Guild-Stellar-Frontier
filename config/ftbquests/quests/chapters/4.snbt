@@ -414,20 +414,15 @@
 		y: 0.0d
 	}, {
 		dependencies: ["1C818FBB695A7FB4"]
-		description: ["討伐令只有一張，整個公會共用，誰領都一樣，所以先講好在哪裡開。站在防線中央的空地上，拿著討伐令按右鍵，裂隙就會打開：前四波是亡者的先鋒，第五波死者之王親自出場，還帶著會把人炸上天的苦力怕砲兵，前鋒的靴子沒附「輕盈」就先別開門。每一波都有時間限制，時間到還沒清完、或附近太擠放不下怪物，裂隙就會關掉，討伐令也就沒了。打輸了別慌，回公會付點手續費再申請一張。"]
+		description: ["討伐令只有一張，整個公會共用，誰領都一樣，所以先講好在哪裡開。站在防線中央的空地上，拿著討伐令按右鍵，裂隙就會打開：前四波是亡者的先鋒，第五波死者之王親自出場，還帶著會把人炸上天的苦力怕砲兵，前鋒的靴子沒附「輕盈」就先別開門。每一波都有時間限制，時間到還沒清完、或附近太擠放不下怪物，裂隙就會關掉，討伐令也就沒了。打輸了別慌，回公會付點手續費再申請一張。公會會照你領取當下、隊伍裡在線的人數發門：一個人是單人討伐令，2–3 人是小隊版，4 人以上是滿隊版。人越多，每一波的怪越多、時間越長，裂隙通量也給得越多。"]
 		icon: "gateways:gate_pearl"
 		id: "EE00000000000421"
 		rewards: [{
+				command: "egsf_warrant ch4_dead_king"
+				elevate_perms: true
 				id: "EE00000000000416"
-				item: {
-					Count: 1
-					id: "gateways:gate_pearl"
-					tag: {
-						gateway: "egsf:ch4_dead_king"
-					}
-				}
 				team_reward: true
-				type: "item"
+				type: "command"
 			}]
 		tasks: [{
 			id: "EE00000000000417"
@@ -440,20 +435,15 @@
 	}, {
 		can_repeat: true
 		dependencies: ["EE00000000000421"]
-		description: ["裂隙關掉了？討伐令沒了也不用重跑一次手續。交 8 個綠寶石當手續費，公會就再發一張，一樣整個公會共用。想再打一場賺裂隙通量也可以，手續費照收。"]
+		description: ["裂隙關掉了？討伐令沒了也不用重跑一次手續。交 8 個綠寶石當手續費，公會就再發一張，一樣整個公會共用。想再打一場賺裂隙通量也可以，手續費照收。新的這張一樣照申請當下、隊伍在線的人數發，人數變了想換門也可以來這裡。"]
 		icon: "minecraft:emerald"
 		id: "4A00000000000050"
 		rewards: [{
+				command: "egsf_warrant ch4_dead_king"
+				elevate_perms: true
 				id: "4A00000000000052"
-				item: {
-					Count: 1
-					id: "gateways:gate_pearl"
-					tag: {
-						gateway: "egsf:ch4_dead_king"
-					}
-				}
 				team_reward: true
-				type: "item"
+				type: "command"
 			}]
 		tasks: [{
 			consume_items: true

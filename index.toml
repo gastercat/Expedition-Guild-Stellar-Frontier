@@ -74,11 +74,11 @@ hash = "8b7f28692175949d5abc46ae2c5d46b55dcfed9fb0302fd8d6b813e70c87629a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "9b70765370255b9ca58accc1978915c0645afa3012a4e156bffa10cb020a7275"
+hash = "7fabdab3f8b1803857eae87933dced3574c739e18a936f539a13e0394fa14ad2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "48bd90a67843389f50bb933941b37c206c5a92c80e6b64bacc0ee16e8292449d"
+hash = "9a0c8b2435b026ebcaa7cd5018cc893d7bcac8fe01116c1e071bea8afcba2b7e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -146,11 +146,11 @@ hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "ecf2d5a67fc541bd40307faba50b59a7a175334b8aa5165f67e89c1fba05241b"
+hash = "8302e71df157a81904b17d8c19f7de1793fc0a004a8f261f8707e0063261d08b"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "c3ebc092709318acdbd28dab6c04fc2fd8401d275ebffafc59dfd8d8c367b502"
+hash = "80f141bf463fa9cdba20ac35d5d97d68dbe77f3ccff44055a7122fe070a6fdab"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -433,12 +433,36 @@ file = "kubejs/data/egsf/gateways/ch4_dead_king.json"
 hash = "82e556feb090a31727836f05841a39903a8beafa5b573a6f94f3c5aada1b3a38"
 
 [[files]]
+file = "kubejs/data/egsf/gateways/ch4_dead_king_full.json"
+hash = "19047a415f1bcf80e8d67c5ee57ba11b11d902908a1fad018a98f532b7a5d04e"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch4_dead_king_squad.json"
+hash = "13a88e7d56287dabb26d9fd96a3061bfcaaa63e58aaeeb02759deedcef163706"
+
+[[files]]
 file = "kubejs/data/egsf/gateways/ch5_fire_dragon.json"
 hash = "989bd45b407918de4a26d5707922adc7231e374d02b30ce9d82c2aca9aa2c436"
 
 [[files]]
+file = "kubejs/data/egsf/gateways/ch5_fire_dragon_full.json"
+hash = "49da8816a98a0be029e269ac754e2cd3e9bb32f150c9ae05e4bc00b176f1a157"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch5_fire_dragon_squad.json"
+hash = "69cc30859795d23796f80d58e451c5c6058f537c993f6776ef7784a126090802"
+
+[[files]]
 file = "kubejs/data/egsf/gateways/ch5_scorched_vanguard.json"
 hash = "031f9566ee0161acab60cf4f99530f5115df9f82fe3e031f45c7ace4278b9683"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch5_scorched_vanguard_full.json"
+hash = "de0ef2b906e651b0da78d028c5048400039887462df6ea1e19b845c9d9b1c31d"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch5_scorched_vanguard_squad.json"
+hash = "4a376a7e4573bc3c16e1fc19e0d13066d41e821f3d69799827e8a34cade81085"
 
 [[files]]
 file = "kubejs/data/invmod/loot_tables/entities/bug_clawer.json"
@@ -510,7 +534,7 @@ hash = "9925caf45eab91a574ac10f001d58e4ee59cc6fc4651f9c14c5034b3145bdebe"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gateways.js"
-hash = "34883ad38029e486ec415e3b1230b1a8b9bc91f15b66dc584bebcc7c81148b12"
+hash = "e7244becd40d5a08bb53211a054c1ebd03244779a0748914345561777eea33a3"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gear_penalty_refresh.js"
