@@ -1,14 +1,14 @@
 {
-  "model": "daffas_arsenal:gun/aksopmod_geo",
+  "model": "egsf:gun/corona_decree_geo",
   "texture": "egsf:gun/uv/corona_decree",
   "lod": {
-    "model": "daffas_arsenal:gun/aksopmod_geo",
+    "model": "egsf:gun/corona_decree_geo",
     "texture": "egsf:gun/uv/corona_decree"
   },
   "hud": "daffas_arsenal:gun/hud/aksopmod",
   "slot": "egsf:gun/slot/corona_decree",
   "animation": "daffas_arsenal:akas",
-  "state_machine": "daffas_arsenal:ak47_state_machine",
+  "state_machine": "egsf:corona_decree_state_machine",
   "use_default_animation": "rifle",
   "default_animation": "daffas_arsenal:daffas_default_2",
   "third_person_animation": "default",
