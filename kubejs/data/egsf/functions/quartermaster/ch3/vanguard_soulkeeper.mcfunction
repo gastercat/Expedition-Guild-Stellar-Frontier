@@ -9,5 +9,5 @@ execute if score @s eg_qm_ok matches 1 run give @s immersive_armors:heavy_helmet
 execute if score @s eg_qm_ok matches 1 run give @s immersive_armors:heavy_chestplate
 execute if score @s eg_qm_ok matches 1 run give @s immersive_armors:heavy_leggings
 execute if score @s eg_qm_ok matches 1 run give @s immersive_armors:heavy_boots
-execute if score @s eg_qm_ok matches 1 run give @s simplyswords:soulkeeper{AttributeModifiers:[{Amount:12.64d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_evolution_damage",Operation:0,Slot:"mainhand",UUID:[I;-885041709,1683771192,-1533567981,-1556236849]},{Amount:-2.90d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_evolution_speed",Operation:0,Slot:"mainhand",UUID:[I;-98353636,1098926181,-1340359474,-1752847197]}]}
+execute if score @s eg_qm_ok matches 1 run give @s simplyswords:soulkeeper{AttributeModifiers:[{Amount:14.68d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_evolution_damage",Operation:0,Slot:"mainhand",UUID:[I;-885041709,1683771192,-1533567981,-1556236849]},{Amount:-2.90d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_evolution_speed",Operation:0,Slot:"mainhand",UUID:[I;-98353636,1098926181,-1340359474,-1752847197]}]}
 execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：前鋒：重甲與聚魂。","color":"gold"}

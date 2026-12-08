@@ -427,7 +427,7 @@
 				id: "simplyswords:soulkeeper"
 				tag: {
 					AttributeModifiers: [{
-						Amount: 12.64d
+						Amount: 14.68d
 						AttributeName: "minecraft:generic.attack_damage"
 						Name: "eg_evolution_damage"
 						Operation: 0
