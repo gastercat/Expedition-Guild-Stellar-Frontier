@@ -74,7 +74,7 @@ hash = "8b7f28692175949d5abc46ae2c5d46b55dcfed9fb0302fd8d6b813e70c87629a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "7fabdab3f8b1803857eae87933dced3574c739e18a936f539a13e0394fa14ad2"
+hash = "dbb3cb6c22c5f102fa305cb9f6219164f858e734f0b7e5d3d10fb613fcb4e92a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
@@ -535,6 +535,10 @@ hash = "9925caf45eab91a574ac10f001d58e4ee59cc6fc4651f9c14c5034b3145bdebe"
 [[files]]
 file = "kubejs/server_scripts/eg_gateways.js"
 hash = "e7244becd40d5a08bb53211a054c1ebd03244779a0748914345561777eea33a3"
+
+[[files]]
+file = "kubejs/server_scripts/eg_gear_durability_warning.js"
+hash = "05d25f503c88618ce7760d83b42106d59ee8112e0880f410ade6160416e3bbe6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gear_penalty_refresh.js"
