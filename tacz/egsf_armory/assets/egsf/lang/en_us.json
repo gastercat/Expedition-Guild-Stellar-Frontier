@@ -1,5 +1,8 @@
 {
   "egsf.armory.name": "Expedition Guild Armory",
   "egsf.gun.corona_decree.name": "Corona Decree · Sunpiercer",
-  "egsf.gun.corona_decree.desc": "An assault rifle the guild reforged with fire dragon bone. The lava in its cracks never cooled, and it does not stop once the trigger is held."
+  "egsf.gun.corona_decree.desc": "An assault rifle the guild reforged with fire dragon bone. The lava in its cracks never cooled, and it does not stop once the trigger is held.",
+  "egsf.gun.corona_decree_tempered.name": "Corona Decree · Tempered",
+  "egsf.gun.corona_decree_tempered.desc": "The forge ran too hot that day and the quench left blue, purple and gold heat marks all over it. Same rifle as the Sunpiercer, but everyone looks twice.",
+  "tacz.type.egsf_relic.name": "Guild Relic"
 }

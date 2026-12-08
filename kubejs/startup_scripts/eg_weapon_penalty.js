@@ -87,7 +87,8 @@ const WP_GUN_CHAPTER = {
   'tacz:m1911': 3, 'tacz:m870': 3,
   'tacz:m16a4': 4,
   'tacz:svd': 5, 'tacz:sks_tactical': 5, 'tacz:scar_mk20': 5,
-  'egsf:corona_decree': 5
+  'egsf:corona_decree': 5,
+  'egsf:corona_decree_tempered': 5   // the 5% easter egg of the same forge trade
 }
 const WP_SWORD_CHAPTER = {
   'simplyswords:righteous_relic': 3, 'simplyswords:soulkeeper': 3, 'simplyswords:soulpyre': 3,

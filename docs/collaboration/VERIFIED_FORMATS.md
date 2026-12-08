@@ -432,6 +432,7 @@ item: {
 - 子彈的鍵（`BulletData`）：`life`、`bullet_amount`、`damage`、`extra_damage`（`armor_ignore`、`head_shot_multiplier`、`damage_adjust`）、`speed`、`gravity`、`knockback`、`friction`、`pierce`、`ignite`、`ignite_entity_time`、`tracer_count_interval`、`explosion`。`ignite` 可以是布林值，或 `{ "entity": true, "block": false }`。 `ignite_entity_time` 的單位是秒（`EntityKineticBullet` 把它傳給 `Entity#setSecondsOnFire`），沒寫時是 2。
 - 從 KubeJS 讀槍：`Java.loadClass('com.tacz.guns.api.TimelessAPI').getCommonGunIndex(new ResourceLocation('<ns>:<id>'))` 回傳 `Optional`，`.get().getBulletData().getDamageAmount()`、`.getGunData().getFireModeSet()`、`.getAmmoId()`、`.getRoundsPerMinute()`。 所有槍：`getAllCommonGunIndex()` 回傳 `Set<Map.Entry<ResourceLocation, CommonGunIndex>>`，依 `getKey().getNamespace()` 分組就能數每個槍包讀到幾把。
 - 發槍用 `give @s tacz:modern_kinetic_gun{GunId:"<ns>:<id>",GunFireMode:"AUTO",GunCurrentAmmoCount:0}`，可以加 `display:{Name:'<JSON>'}` 做漸層名稱。
+- 不想讓槍出現在創造模式分頁：index 的 `type` 設成 TaCZ 七種分頁（`pistol`、`sniper`、`rifle`、`shotgun`、`smg`、`rpg`、`mg`）以外的值。`AbstractGunItem#fillItemCategory` 只放 `type` 等於分頁名稱的槍。tooltip 的類型那一行會讀 `tacz.type.<type>.name`，要補 lang。多把槍可以共用同一個 `data`，數值就不會分岔。TaCZ 1.2.0 javap 確認，**還沒在遊戲內確認**，JEI 會不會顯示也還沒看（日冕軍令 · 淬火，2026-12-09）。
 - 任務的 item task 比對不了 NBT 的一部分，收特定的槍改用 command reward 呼叫 mcfunction，寫法見下一節。
 
 ## mcfunction 收費與檢查背包
@@ -447,6 +448,7 @@ item: {
 - 職業：`eg_classes.js` 會把 `eg.class.*` stage 同步成玩家的原版 tag，所以 mcfunction 可以寫 `@s[tag=eg.class.gunner]`。
 - 可以交好幾種東西其中一種時，用分數記住選中哪一種（例如 1/2/3），依序判斷，已經有值就跳過，最後依分數各收一種。
 - 收費的任務設 `can_repeat: true`。不能重複的任務一旦按下領取就完成了，付不起也拿不回來。
+- 機率：1.20.1 沒有 `/random`（1.20.2 才加）。改用 predicate：`data/<ns>/predicates/<path>.json` 寫 `{"condition": "minecraft:random_chance", "chance": 0.05}`，mcfunction 用 `execute if predicate <ns>:<path> run ...`。結果先存進計分板再分支，不要每一行各自擲一次（`forge/ch5_corona_decree`，2026-12-09，**還沒在遊戲內確認**）。
 
 ## KubeJS 擋玩家進入維度（startup script 的 `ForgeEvents`）
 
