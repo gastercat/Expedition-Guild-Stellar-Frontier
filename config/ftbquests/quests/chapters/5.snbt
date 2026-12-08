@@ -108,20 +108,15 @@
 		y: 1.2d
 	}, {
 		dependencies: ["611F9BF133449581", "15163220533E1798", "404FB0539DF1497E"]
-		description: ["三個部門都點頭了，公會正式發出屠龍討伐令，一樣整個公會共用一張。在平坦的空地上開門：第一波是火龍的爪牙，第二波門邊會出現一個打不死的使者，它一點燃信號，火龍就從遠方飛過來。打倒火龍，使者就會跟著消失，討伐完成；十分鐘內沒打倒，門會關上，火龍也會飛走。牠會直接找人下手，所以別全擠在一起。前鋒的戰號角對龍的範圍很大（64 格），吹下去龍會被逼降落，還會被硬拖到前鋒面前 8 格，近戰的趁這時候上。"]
+		description: ["三個部門都點頭了，公會正式發出屠龍討伐令，一樣整個公會共用一張。在平坦的空地上開門：第一波是火龍的爪牙，第二波門邊會出現一個打不死的使者，它一點燃信號，火龍就從遠方飛過來。打倒火龍，使者就會跟著消失，討伐完成；十分鐘內沒打倒，門會關上，火龍也會飛走。牠會直接找人下手，所以別全擠在一起。前鋒的戰號角對龍的範圍很大（64 格），吹下去龍會被逼降落，還會被硬拖到前鋒面前 8 格，近戰的趁這時候上。公會會照你領取當下、隊伍裡在線的人數發門：一個人是單人討伐令，2–3 人是小隊版，4 人以上是滿隊版。人越多，每一波的怪越多、時間越長，裂隙通量也給得越多。"]
 		icon: "gateways:gate_pearl"
 		id: "77AF87B38C8FDB01"
 		rewards: [{
+			command: "egsf_warrant ch5_fire_dragon"
+			elevate_perms: true
 			id: "5C00000000000032"
-			item: {
-				Count: 1
-				id: "gateways:gate_pearl"
-				tag: {
-					gateway: "egsf:ch5_fire_dragon"
-				}
-			}
 			team_reward: true
-			type: "item"
+			type: "command"
 		}]
 		tasks: [{
 			id: "EE0000000000050B"
@@ -678,20 +673,15 @@
 		y: 4.8d
 	}, {
 		dependencies: ["5A00000000000001"]
-		description: ["焦土先遣隊在城外燒出一片空地，等火龍降落。討伐令只有一張，整個公會共用，先講好在哪裡開。找一塊平坦的空地，最好先用牆圍起來，拿著討伐令按右鍵：屍殼、凋零骷髏和岩漿怪會一波波從門邊出來，第五波是兩個焦土隊長。每一波都有時間限制，清完會吐出裂隙通量，五波加起來夠換屠龍裝備。打輸了討伐令會消失，回公會付手續費再申請一張。"]
+		description: ["焦土先遣隊在城外燒出一片空地，等火龍降落。討伐令只有一張，整個公會共用，先講好在哪裡開。找一塊平坦的空地，最好先用牆圍起來，拿著討伐令按右鍵：屍殼、凋零骷髏和岩漿怪會一波波從門邊出來，第五波是兩個焦土隊長。每一波都有時間限制，清完會吐出裂隙通量，五波加起來夠換屠龍裝備。打輸了討伐令會消失，回公會付手續費再申請一張。公會會照你領取當下、隊伍裡在線的人數發門：一個人是單人討伐令，2–3 人是小隊版，4 人以上是滿隊版。人越多，每一波的怪越多、時間越長，裂隙通量也給得越多。"]
 		icon: "gateways:gate_pearl"
 		id: "5A00000000000030"
 		rewards: [{
+			command: "egsf_warrant ch5_scorched_vanguard"
+			elevate_perms: true
 			id: "5C00000000000030"
-			item: {
-				Count: 1
-				id: "gateways:gate_pearl"
-				tag: {
-					gateway: "egsf:ch5_scorched_vanguard"
-				}
-			}
 			team_reward: true
-			type: "item"
+			type: "command"
 		}]
 		tasks: [{
 			id: "EE00000000000540"
@@ -704,20 +694,15 @@
 	}, {
 		can_repeat: true
 		dependencies: ["5A00000000000030"]
-		description: ["先遣隊的門關掉了？交 12 個綠寶石，公會再發一張，一樣整個公會共用。裂隙通量不夠換裝備時，也可以多打幾場。"]
+		description: ["先遣隊的門關掉了？交 12 個綠寶石，公會再發一張，一樣整個公會共用。裂隙通量不夠換裝備時，也可以多打幾場。新的這張一樣照申請當下、隊伍在線的人數發，人數變了想換門也可以來這裡。"]
 		icon: "minecraft:emerald"
 		id: "5A00000000000031"
 		rewards: [{
+			command: "egsf_warrant ch5_scorched_vanguard"
+			elevate_perms: true
 			id: "5C00000000000031"
-			item: {
-				Count: 1
-				id: "gateways:gate_pearl"
-				tag: {
-					gateway: "egsf:ch5_scorched_vanguard"
-				}
-			}
 			team_reward: true
-			type: "item"
+			type: "command"
 		}]
 		tasks: [{
 			consume_items: true
@@ -733,20 +718,15 @@
 	}, {
 		can_repeat: true
 		dependencies: ["77AF87B38C8FDB01"]
-		description: ["火龍飛走了、討伐令也沒了？交 12 個綠寶石，公會再發一張屠龍討伐令。下一次先把盾牌和藥水補滿再開門。"]
+		description: ["火龍飛走了、討伐令也沒了？交 12 個綠寶石，公會再發一張屠龍討伐令。下一次先把盾牌和藥水補滿再開門。新的這張一樣照申請當下、隊伍在線的人數發，人數變了想換門也可以來這裡。"]
 		icon: "minecraft:emerald"
 		id: "5A00000000000033"
 		rewards: [{
+			command: "egsf_warrant ch5_fire_dragon"
+			elevate_perms: true
 			id: "5C00000000000033"
-			item: {
-				Count: 1
-				id: "gateways:gate_pearl"
-				tag: {
-					gateway: "egsf:ch5_fire_dragon"
-				}
-			}
 			team_reward: true
-			type: "item"
+			type: "command"
 		}]
 		tasks: [{
 			consume_items: true
