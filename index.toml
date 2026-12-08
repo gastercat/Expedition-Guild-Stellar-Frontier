@@ -513,6 +513,10 @@ file = "kubejs/server_scripts/eg_gateways.js"
 hash = "34883ad38029e486ec415e3b1230b1a8b9bc91f15b66dc584bebcc7c81148b12"
 
 [[files]]
+file = "kubejs/server_scripts/eg_gear_durability_warning.js"
+hash = "05d25f503c88618ce7760d83b42106d59ee8112e0880f410ade6160416e3bbe6"
+
+[[files]]
 file = "kubejs/server_scripts/eg_gear_penalty_refresh.js"
 hash = "7428cdd75980565e75d0c2cf961608456116046e23c92712b8bfceb859f71d62"
 
