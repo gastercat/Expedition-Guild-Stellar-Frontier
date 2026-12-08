@@ -22,7 +22,7 @@ __pycache__/
 # Repo tooling and collaboration files (not part of the pack)
 .github/
 .claude/
-scripts/
+/scripts/
 
 # Repo tooling (not part of the pack)
 .gitattributes

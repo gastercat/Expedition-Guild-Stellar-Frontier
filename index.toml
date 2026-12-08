@@ -1136,6 +1136,10 @@ file = "tacz/egsf_armory/assets/egsf/lang/zh_tw.json"
 hash = "951557dd61cc3a60479ad6a2a779b87e7e13867b28fc044cd7f2c7b9891083ce"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/scripts/corona_decree_state_machine.lua"
+hash = "c7f68bc2a7d1cb420b2e71ad772d093f544cd98782733f3ca5a2a0c5db88e09e"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/corona_decree.png"
 hash = "f6e782e5e4bc613a1f151a5ce582e205adb7aa515653a7f7280f8cb98ef5e7b6"
 

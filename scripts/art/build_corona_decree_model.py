@@ -76,7 +76,7 @@ def build_lua(src):
     out, n = re.subn(r'"(reload_empty|reload_tactical|inspect_empty|inspect)_xmag_\d+"', r'"\1"', src)
     assert n >= 8, f'only {n} xmag clips replaced: did the jar change?'
     assert '_xmag' not in out
-    return header + out
+    return (header + out).replace('\r\n', '\n')
 
 
 def main():
