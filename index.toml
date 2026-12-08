@@ -154,7 +154,7 @@ hash = "c3ebc092709318acdbd28dab6c04fc2fd8401d275ebffafc59dfd8d8c367b502"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
-hash = "5ce8c055c447cd090b991d434d2140c29ed58130d160d391a2522eaf394b1f7f"
+hash = "6e771efc5ab205f9a46d5ef74675e7b9ceca4703c2b93c1b200cc60b18cbeca8"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/spell_icons/elemental_surge.png"
@@ -166,7 +166,7 @@ hash = "29439704261e839a26c9fc2a82f1be495cfcc923812d481085eac7cad0b05ec2"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/corona_judgment.png"
-hash = "6f4381ad79834207c3876023498bb47254565532126d9cba4700eb32e1175d04"
+hash = "bc7cb962c3f74af9350a679a8f4d4101f4b1050db95218b14ee67c29fa9e271a"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/corona_judgment_ember.png"

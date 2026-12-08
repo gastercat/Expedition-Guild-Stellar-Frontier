@@ -9,7 +9,10 @@ Usage, from the repo root:
 
 Shape from a GPT concept image chosen by the Project Maintainer (2026-12-08);
 trade-offs they picked: about 20 boxes, stepped horns, animated gem, 2x2 shaft,
-separate ribbons. The display transforms copy irons_spellbooks:ice_staff
+separate ribbons. Revised the same day (variant C of three previews): the shaft
+is 1x1 with the pommel, rings and neck band shrunk to match, the mid gem moved
+up to about two thirds of the shaft (y 6-9), and the head gem raised from 4 to
+6 units tall with the flame lifted above the horns. The display transforms copy irons_spellbooks:ice_staff
 (Iron's Spells 3.16.4) so it sits in the hand like the other staves. Element
 rotations follow the Minecraft model rule (right-handed, counter-clockwise
 seen from +z, multiples of 22.5 degrees); the preview uses the same rule.
@@ -38,15 +41,15 @@ def box(name, f, t, mat, rot=None):
     E.append(dict(name=name, f=f, t=t, mat=mat, rot=rot))
 
 # bottom
-box('pommel_gem',   [7,-16,7],    [9,-12,9],    'red')
-box('pommel_ring',  [6,-12,6],    [10,-11,10],  'gold')
+box('pommel_gem',   [7.5,-16,7.5],[8.5,-12,8.5],'red')
+box('pommel_ring',  [7,-12,7],    [9,-11,9],    'gold')
 # shaft 2x2 with painted spiral
-box('shaft',        [7,-11,7],    [9,15,9],     'shaft')
+box('shaft',        [7.5,-11,7.5],[8.5,15,8.5], 'shaft')
 # middle ornament
-box('mid_ring',     [6,1,6],      [10,4,10],    'gold_gem')
-box('mid_spikes',   [5,2,7.5],    [11,3,8.5],   'gold')
+box('mid_ring',     [7,6,7],      [9,9,9],      'gold_gem')
+box('mid_spikes',   [6,7,7.5],    [10,8,8.5],   'gold')
 # collar under the head
-box('neck_band',    [6,12,6],     [10,14,10],   'gold')
+box('neck_band',    [7,12,7],     [9,14,9],     'gold')
 box('collar',       [5,14,5.5],   [11,16,10.5], 'gold_gem')
 box('front_spike',  [7.5,12,10.5],[8.5,16,11.5],'gold')
 # red ribbons hanging from the collar: two per side, different lengths,
@@ -65,9 +68,9 @@ box('horn_r2',      [12,17,7.5],  [14,20,8.5],  'bone')
 box('horn_r3',      [11,20,7.5],  [13,22,8.5],  'bone')
 box('horn_r4',      [10,22,7.5],  [11,24,8.5],  'bone')
 # gem and flame (animated texture #1)
-box('gem',          [6,16,6],     [10,20,10],   'GEM')
-box('flame',        [7,20,7],     [9,23,9],     'FLAME')
-box('flame_tip',    [7.5,23,7.5], [8.5,25,8.5], 'FLAME_TIP')
+box('gem',          [6,16,6],     [10,22,10],   'GEM')
+box('flame',        [7,22,7],     [9,25,9],     'FLAME')
+box('flame_tip',    [7.5,25,7.5], [8.5,27,8.5], 'FLAME_TIP')
 
 # ---- static texture painting --------------------------------------------
 sheet = Image.new('RGBA', (SHEET, SHEET), (0,0,0,0))
