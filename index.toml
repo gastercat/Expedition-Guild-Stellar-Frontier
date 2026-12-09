@@ -510,7 +510,7 @@ hash = "e924e07b8b1d852a5aed5c77d4ba9e268ce5223b01be118625c2453fd7021235"
 
 [[files]]
 file = "kubejs/server_scripts/eg_armor_gates.js"
-hash = "a90341194a571814e3b7304b313b4bdf5b3a63ed235ab086ba5ee85db0d3cf22"
+hash = "1988d2310e1be745152f1ebd4ff94ee0aa4eb0178d178e979ecbefbc5906b05a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_celestisynth_gates.js"
