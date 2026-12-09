@@ -4,6 +4,19 @@
 
 ## Unreleased
 
+## v1.0.0
+
+發佈：TBD（closeout 時填入 commit 與 asset）
+Runtime 測試：UNVERIFIED（等待 Project Maintainer 依 TESTING_GUIDE.md 測試）
+
+正式版。重點：Ch0–5 小而完整的遠征公會戰役，從報到、選職業、打 Naga、守住公會的死者之王討伐令，一路到屠龍。
+
+- **三職業都能玩到底**：Vanguard（三條進化武器線、戰吼）、Gunner（Ch1–5 槍械階梯、子彈線、弱點觀測鏡）、Arcanist（Ch2–5 法杖階梯、Iron's 法術、元素湧現），每一章都有各自的任務、防具與 Ch5 公會神裝。
+- **Boss 與討伐令**：Ch3 Naga、Ch4 死者之王與 3 隻砲兵、Ch5 火龍；守城改成 Gateways to Eternity 的公會討伐令，依隊伍人數分單人／小隊／滿隊。
+- **公會系統**：Guild Tier 名字前的階級與晉升公告、公會段數難度、遺物鑑定所抽獎、Create 補給線（墨水、子彈、火藥）、死亡保險與切磋規則兩個全服開關。
+- **門面與體驗**：FancyMenu 主選單、預設按鍵、稀有度外框與仇恨提示、耐久警告、墓碑。
+- 從 `v0.8.2` 起新增 45 個 mod（含前置），細節見下面的逐條紀錄。Ch6–11 在任務書中隱藏，留到 1.0 之後。
+
 - 第 0 章多了「公會切磋規則」：隊伍可以決定要不要讓玩家互相傷害。關掉的話，近戰、弓箭、子彈和法術都打不痛隊友，掃射時不用再閃前鋒；想在訓練場比劃，再開回來就好。跟死亡保險一樣是全服共用的設定，改了會全服公告，隨時可以再換。
 
 - 拿掉了 FBI、ATF、IRS、DEA 和小丑造型的防具配方。這幾套只是造型、沒有套裝效果，但用了真實機構的名字，公開發佈前先收起來。其他 LesRaisins 防具照舊。
@@ -134,6 +147,15 @@
 - Vanguard 武器特色：Ch1 登記獎勵改為從 Simply Swords 鐵長劍、鐵巨錘、鐵戟三選一（FTB Quests 選擇獎勵），Ch3 前鋒演習多一條 Artifacts 荊棘吊墜（受到攻擊時反傷）。
 - 新增 Iron's Spells 'n Spellbooks（含前置 Iron's Lib、playerAnimator），Arcanist 回到 Ch1 職業登記：登記後最大法力 +100、法力恢復 +25%，獎勵是初學者日誌、治療／遲緩／魔法飛彈三張捲軸與試驗假人。Ch3 加回奧術演習。稀有以上墨水的釀造配方移除，避免太早抄寫高階法術。
 - 新增 TaCZ 作為 Gunner 的槍械基礎。Ch1 Gunner 登記獎勵多一把格洛克 17 與 60 發 9mm 手槍彈，弓箭保留當備用；槍匠工作台的合成配方移除，避免 Ch1 就做出全部槍械，彈藥在彈藥組裝台自行製作。
+### 這版沒有的東西
+
+- Ch6–11（任務書中隱藏）：冰龍與雷龍、龍災的完整分段、Ad Astra 行星分階段與前哨站、終局材料與神格化。
+- 職業裝備限制三層、轉職規則、融合職業、連攜技與戰術指令。
+- 公會核心等級與守城失敗後果、合約板與部門聲望、Guild Threat、Forbidden Debt。
+- 暮色森林 Naga、巫妖以外的 Boss 關卡（頭像照樣能拿去遺物鑑定所抽獎）。
+- 輕量公會系統（研究圖鑑、後勤設施、戰利品大廳）、Create 後勤全面整合、Botania 等魔法後端。
+- 延後的 mod：Celestial Artifacts（Ch6）、Fallout Gunpack（Ch7–8）、Create Big Cannons。
+
 ## v0.8.2 Vertical Slice
 
 GitHub pre-release。重點：Ch0–3 垂直切片，讓一群朋友在一個晚上從出生點玩到擊敗 Naga。
