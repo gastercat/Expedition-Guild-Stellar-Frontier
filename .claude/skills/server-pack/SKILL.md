@@ -13,7 +13,7 @@ argument-hint: [要打包的 branch 或 commit，預設 main]
 ## 1. 選 commit，client 跟 server 要一致
 
 - 預設打包最新的 `main`。在 repo 根目錄 `git pull --ff-only`，或從 `origin/main` 開一個乾淨的 worktree。Script 會拒絕有未 commit 改動的工作目錄。
-- 同一個 commit 也要給玩家 `.mrpack`（一般版 + `/offline` 離線版）。Client 和 server 的 mod 或 config 不一致時，玩家會連不上，或連上後出現奇怪的同步問題。
+- 同一個 commit 也要給玩家一般版 `.mrpack`。`/offline` 離線版只給 Yoi 本機測試，不能分享給玩家。Client 和 server 的 mod 或 config 不一致時，玩家會連不上，或連上後出現奇怪的同步問題。
 
 ## 2. 打包
 
