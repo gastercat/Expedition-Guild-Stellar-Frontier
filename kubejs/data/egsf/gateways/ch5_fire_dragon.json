@@ -76,7 +76,15 @@
           "desc": "name.egsf.dragon_herald"
         }
       ],
-      "rewards": [],
+      "rewards": [
+        {
+          "type": "gateways:stack",
+          "stack": {
+            "item": "iceandfire:fire_dragon_blood",
+            "count": 2
+          }
+        }
+      ],
       "max_wave_time": 12000,
       "setup_time": 400
     }

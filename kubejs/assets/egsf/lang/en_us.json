@@ -14,5 +14,20 @@
   "name.egsf.scorched_vanguard": "Scorched Vanguard",
   "name.egsf.scorched_captain": "Scorched Captain",
   "name.egsf.dragon_herald": "Dragon's Herald",
-  "item.egsf.corona_judgment": "Corona Judgment: Skyburn"
+  "item.egsf.corona_judgment": "Corona Judgment: Skyburn",
+  "item.egsf.dragonbone_dust": "Dragonbone Dust",
+  "item.egsf.dragonsteel_blank_fire": "Fire Dragonsteel Blank",
+  "item.egsf.dragonsteel_blank_ice": "Ice Dragonsteel Blank",
+  "item.egsf.dragonsteel_blank_lightning": "Lightning Dragonsteel Blank",
+  "item.egsf.incomplete_dragonsteel_blank_fire": "Incomplete Fire Dragonsteel Blank",
+  "item.egsf.incomplete_dragonsteel_blank_ice": "Incomplete Ice Dragonsteel Blank",
+  "item.egsf.incomplete_dragonsteel_blank_lightning": "Incomplete Lightning Dragonsteel Blank",
+  "egsf.ch6_ice_dragon": "Guild Warrant: Frozen Frontier",
+  "egsf.ch6_ice_dragon_squad": "Guild Warrant: Frozen Frontier (Squad)",
+  "egsf.ch6_ice_dragon_full": "Guild Warrant: Frozen Frontier (Full Party)",
+  "egsf.ch6_lightning_dragon": "Guild Warrant: Storm Raid",
+  "egsf.ch6_lightning_dragon_squad": "Guild Warrant: Storm Raid (Squad)",
+  "egsf.ch6_lightning_dragon_full": "Guild Warrant: Storm Raid (Full Party)",
+  "name.egsf.ice_dragon_herald": "Ice Dragon's Herald",
+  "name.egsf.lightning_dragon_herald": "Lightning Dragon's Herald"
 }

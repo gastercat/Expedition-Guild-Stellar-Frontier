@@ -266,6 +266,261 @@
 		title: "公會：中階裝備認證完成確認"
 		x: 7.5d
 		y: 0.0d
+	}, {
+		dependencies: ["5D00000000000001"]
+		description: ["牆上那顆火龍心到現在還是燙的，鍛造部的老師傅說這不是裝飾，是爐芯。Ice and Fire 的龍爐只要有龍心、龍爐磚、龍骨方塊，再加上一口龍息就能把鐵燒成龍鋼。問題是公會養不起一條會噴火的龍，所以這次要請工程部幫忙：建材交給 Create 做，龍息改用超熱的烈焰人燃燒室。前鋒先拿火龍鋼，冰龍鋼和雷龍鋼要等你們去找另外兩條龍要。"]
+		icon: "iceandfire:fire_dragon_heart"
+		id: "6D10000000000001"
+		rewards: [{
+			count: 4
+			id: "6D30000000000001"
+			item: "create:iron_sheet"
+			type: "item"
+		}]
+		tasks: [{
+			id: "6D20000000000001"
+			title: "聽完鍛造部的計畫"
+			type: "checkmark"
+		}]
+		title: "鍛造部：牆上的火龍心"
+		x: 0.0d
+		y: 3.0d
+	}, {
+		dependencies: ["6D10000000000001"]
+		description: ["龍骨丟進粉碎輪（Crushing Wheel），一根磨出 3 份龍骨粉，有時候還會多一份。龍骨粉是胚料的黏著劑，一錠龍鋼要 2 份，先磨個 9 份起來。龍骨不夠的話，再申請一張火龍討伐令，龍屍解剖一下就有。"]
+		icon: "egsf:dragonbone_dust"
+		id: "6D10000000000002"
+		rewards: [{
+			count: 8
+			id: "6D30000000000002"
+			item: "create:andesite_alloy"
+			type: "item"
+		}]
+		tasks: [{
+			count: 9L
+			id: "6D20000000000002"
+			item: "egsf:dragonbone_dust"
+			title: "磨出 9 份龍骨粉"
+			type: "item"
+		}]
+		title: "工程部：磨龍骨"
+		x: 1.5d
+		y: 3.0d
+	}, {
+		dependencies: ["6D10000000000002"]
+		description: ["龍爐要 29 塊火龍爐磚和 8 塊龍骨方塊。手工做一座要幾百片龍鱗，工程部看不下去：用機械手（Deployer）把一片火龍鱗按在石磚上就是一塊磚，龍骨方塊交給輾壓機加工作盆（Basin + Press）把 4 根龍骨壓成一塊。紅、綠、銅、灰的火龍鱗都可以。"]
+		icon: "iceandfire:dragonforge_fire_brick"
+		id: "6D10000000000003"
+		rewards: [{
+			count: 4
+			id: "6D30000000000003"
+			item: "minecraft:iron_ingot"
+			type: "item"
+		}]
+		tasks: [{
+			count: 29L
+			id: "6D20000000000003"
+			item: "iceandfire:dragonforge_fire_brick"
+			title: "29 塊火龍爐磚"
+			type: "item"
+		}, {
+			count: 8L
+			id: "6D20000000000004"
+			item: "iceandfire:dragon_bone_block"
+			title: "8 塊龍骨方塊"
+			type: "item"
+		}]
+		title: "工程部：龍爐建材"
+		x: 3.0d
+		y: 3.0d
+	}, {
+		dependencies: ["6D10000000000003"]
+		description: ["8 塊爐磚圍住火龍心做成爐芯，4 塊爐磚加 4 個鐵錠做成輸入口，再照 Ice and Fire 圖鑑的「龍爐」那頁蓋三層：底層和頂層是四角龍骨方塊、其他爐磚，中間一層正中央是爐芯，旁邊一格是輸入口。最後在輸入口旁邊放一座烈焰人燃燒室，餵它烈焰蛋糕（Blaze Cake）燒到超熱，鍛造部就當它是龍息。放好後對爐芯按一下右鍵，公會會登記這座爐。"]
+		icon: "iceandfire:dragonforge_fire_core_disabled"
+		id: "6D10000000000004"
+		rewards: [{
+			count: 2
+			id: "6D30000000000004"
+			item: "create:blaze_cake"
+			type: "item"
+		}]
+		tasks: [{
+			id: "6D20000000000005"
+			item: "iceandfire:dragonforge_fire_core_disabled"
+			title: "做出火龍爐芯"
+			type: "item"
+		}, {
+			id: "6D20000000000006"
+			item: "iceandfire:dragonforge_fire_input"
+			title: "做出火龍爐輸入口"
+			type: "item"
+		}]
+		title: "鍛造部：點燃火龍爐"
+		x: 4.5d
+		y: 3.0d
+	}, {
+		dependencies: ["6D10000000000004"]
+		description: ["胚料在組裝線上做：鐵板放上序列組裝（Sequenced Assembly）的輸送帶，依序用機械手按一片火龍鱗、按一份龍骨粉、再用輾壓機壓一下，跑兩圈就是火龍鋼胚料。胚料放進龍爐，旁邊放一瓶火龍血，燃燒室超熱的話大概 50 秒出一錠火龍鋼。火龍血從火龍討伐令拿，打倒火龍門會吐出來。這一錠是前鋒的，先讓鍛造部看看成色。"]
+		icon: "iceandfire:dragonsteel_fire_ingot"
+		id: "6D10000000000005"
+		rewards: [{
+			count: 8
+			id: "6D30000000000005"
+			item: "minecraft:experience_bottle"
+			type: "item"
+		}]
+		tasks: [{
+			id: "6D20000000000007"
+			item: "egsf:dragonsteel_blank_fire"
+			title: "做出火龍鋼胚料"
+			type: "item"
+		}, {
+			id: "6D20000000000008"
+			item: "iceandfire:dragonsteel_fire_ingot"
+			title: "灌注出第一錠火龍鋼"
+			type: "item"
+		}]
+		title: "火龍鋼：第一錠"
+		x: 6.0d
+		y: 3.0d
+	}, {
+		dependencies: ["6D10000000000005"]
+		description: ["火龍一死，北邊的補給線就開始結冰，商隊說看到一條白色的龍在山頭盤旋。冰龍封境討伐令只有一張，整個公會共用。在平坦的空地開門：第一波是流浪者和一個冰霜法師（奧術師注意他的冰錐），第二波門邊會站著一個打不死的使者，他一點燃信號，冰龍就從遠方飛過來。十分鐘內打倒冰龍就完成，門會吐出冰龍血；沒打倒，門會關上，冰龍也會飛走。前鋒的戰號角一樣能把龍逼降落。冰龍比火龍耐打不少，藥水帶夠。公會會照你領取當下、隊伍裡在線的人數發門：一個人是單人討伐令，2–3 人是小隊版，4 人以上是滿隊版；人越多，怪越多、時間越長，龍血也給得越多（2／4／6 瓶）。"]
+		icon: "gateways:gate_pearl"
+		id: "6D10000000000006"
+		rewards: [{
+			command: "egsf_warrant ch6_ice_dragon"
+			elevate_perms: true
+			id: "6D30000000000006"
+			team_reward: true
+			type: "command"
+		}]
+		tasks: [{
+			id: "6D20000000000009"
+			title: "領取討伐令"
+			type: "checkmark"
+		}]
+		title: "公會討伐令：冰龍封境"
+		x: 7.5d
+		y: 2.4d
+	}, {
+		can_repeat: true
+		dependencies: ["6D10000000000006"]
+		description: ["冰龍飛走了、討伐令也沒了？交 16 個綠寶石，公會再發一張冰龍封境討伐令。龍血不夠灌注的話，也可以多打幾場。新的這張一樣照申請當下、隊伍在線的人數發。"]
+		icon: "minecraft:emerald"
+		id: "6D10000000000007"
+		rewards: [{
+			command: "egsf_warrant ch6_ice_dragon"
+			elevate_perms: true
+			id: "6D30000000000007"
+			team_reward: true
+			type: "command"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 16L
+			id: "6D2000000000000A"
+			item: "minecraft:emerald"
+			title: "交 16 個綠寶石"
+			type: "item"
+		}]
+		title: "重新申請：冰龍封境"
+		x: 7.5d
+		y: 1.4d
+	}, {
+		dependencies: ["6D10000000000006"]
+		description: ["對冰龍的屍體按右鍵解剖，冰龍心才拿得到。照火龍爐的做法，用藍、白、藍寶石、銀色的冰龍鱗做冰龍爐磚和胚料，冰龍心做爐芯，冰龍血灌注。冰龍鋼是奧術師的，控場和護盾的人最懂怎麼用冷的東西。"]
+		icon: "iceandfire:dragonsteel_ice_ingot"
+		id: "6D10000000000008"
+		rewards: [{
+			count: 8
+			id: "6D30000000000008"
+			item: "minecraft:experience_bottle"
+			type: "item"
+		}]
+		tasks: [{
+			id: "6D2000000000000B"
+			item: "iceandfire:ice_dragon_heart"
+			title: "帶回冰龍心"
+			type: "item"
+		}, {
+			id: "6D2000000000000C"
+			item: "iceandfire:dragonsteel_ice_ingot"
+			title: "灌注出第一錠冰龍鋼"
+			type: "item"
+		}]
+		title: "冰龍鋼：奧術師的份"
+		x: 9.0d
+		y: 2.4d
+	}, {
+		dependencies: ["6D10000000000005"]
+		description: ["工程部的機器日夜轟鳴，好像引來了不該來的客人：一條雷龍最近老在工廠上空打轉。雷龍空襲討伐令只有一張，整個公會共用。第一波是骷髏和掠奪者，遠程對遠程，銃士先把他們點掉；第二波門邊的使者會叫雷龍過來。雷龍飛得最快，銃士負責對空，前鋒找機會用戰號角把牠拉下來。十分鐘內打倒就完成，門會吐出雷龍血。公會會照你領取當下、隊伍裡在線的人數發門：一個人是單人討伐令，2–3 人是小隊版，4 人以上是滿隊版；人越多，怪越多、時間越長，龍血也給得越多（2／4／6 瓶）。"]
+		icon: "gateways:gate_pearl"
+		id: "6D10000000000009"
+		rewards: [{
+			command: "egsf_warrant ch6_lightning_dragon"
+			elevate_perms: true
+			id: "6D30000000000009"
+			team_reward: true
+			type: "command"
+		}]
+		tasks: [{
+			id: "6D2000000000000D"
+			title: "領取討伐令"
+			type: "checkmark"
+		}]
+		title: "公會討伐令：雷龍空襲"
+		x: 7.5d
+		y: 3.6d
+	}, {
+		can_repeat: true
+		dependencies: ["6D10000000000009"]
+		description: ["雷龍飛走了、討伐令也沒了？交 16 個綠寶石，公會再發一張雷龍空襲討伐令。新的這張一樣照申請當下、隊伍在線的人數發。"]
+		icon: "minecraft:emerald"
+		id: "6D1000000000000A"
+		rewards: [{
+			command: "egsf_warrant ch6_lightning_dragon"
+			elevate_perms: true
+			id: "6D3000000000000A"
+			team_reward: true
+			type: "command"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 16L
+			id: "6D2000000000000E"
+			item: "minecraft:emerald"
+			title: "交 16 個綠寶石"
+			type: "item"
+		}]
+		title: "重新申請：雷龍空襲"
+		x: 7.5d
+		y: 4.6d
+	}, {
+		dependencies: ["6D10000000000009"]
+		description: ["解剖雷龍的屍體拿雷龍心。用電光、紫水晶、銅、黑色的雷龍鱗做雷龍爐磚和胚料，雷龍心做爐芯，雷龍血灌注。雷龍鋼是銃士的，軍械部已經在畫彈道核心的圖了。"]
+		icon: "iceandfire:dragonsteel_lightning_ingot"
+		id: "6D1000000000000B"
+		rewards: [{
+			count: 8
+			id: "6D3000000000000B"
+			item: "minecraft:experience_bottle"
+			type: "item"
+		}]
+		tasks: [{
+			id: "6D2000000000000F"
+			item: "iceandfire:lightning_dragon_heart"
+			title: "帶回雷龍心"
+			type: "item"
+		}, {
+			id: "6D20000000000010"
+			item: "iceandfire:dragonsteel_lightning_ingot"
+			title: "灌注出第一錠雷龍鋼"
+			type: "item"
+		}]
+		title: "雷龍鋼：銃士的份"
+		x: 9.0d
+		y: 3.6d
 	}]
 	title: "【預告】第 6 章：中階職業裝備"
 }
