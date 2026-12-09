@@ -533,6 +533,42 @@ file = "kubejs/data/egsf/predicates/forge/tempered_chance.json"
 hash = "b142ef110fde07b42cfd9d9cfa495924391accfe18237ea61d4c56e8e76dfd13"
 
 [[files]]
+file = "kubejs/data/iceandfire/loot_tables/chest/mausoleum_chest.json"
+hash = "1e64eedde84d74ed1a96b5b71ad74ec3642e0d096107ad97cd9483ae3bd727fd"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/gorgon_temple.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/hydra_cave.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/iceandfire/worldgen/structure/fire_dragon_cave.json"
+hash = "be699055f755fd95c6ee4fff85c2fda48d6867c62ab5a31cd9fea28fd48d88ac"
+
+[[files]]
+file = "kubejs/data/iceandfire/worldgen/structure/fire_dragon_roost.json"
+hash = "bfe18212596657f1fef16470800d6d2b8cb147d516e647fa2aef797736d0193b"
+
+[[files]]
+file = "kubejs/data/iceandfire/worldgen/structure/ice_dragon_cave.json"
+hash = "d4d17ac18e1bbbab8b4ba7b59f9ee303801dcb01e7e5c4c869a4e15ebd13b4d2"
+
+[[files]]
+file = "kubejs/data/iceandfire/worldgen/structure/ice_dragon_roost.json"
+hash = "818086cf5a6bdeb76cdb30895fb81c762a630e3c34a2b12f964e03563f32765c"
+
+[[files]]
+file = "kubejs/data/iceandfire/worldgen/structure/lightning_dragon_cave.json"
+hash = "524733fa4a852fc124e21bd7caae64c1c888ec540ca3e0c3cf21261543548483"
+
+[[files]]
+file = "kubejs/data/iceandfire/worldgen/structure/lightning_dragon_roost.json"
+hash = "f5a7e46d0ae95ca49c9aa915c3948cd1c35047d731083f40a1349977860b8438"
+
+[[files]]
 file = "kubejs/data/invmod/loot_tables/entities/bug_clawer.json"
 hash = "aa20fb6c399af8ea7559d545f30bf232cd75e938ab821fde227f951da13bb07b"
 
