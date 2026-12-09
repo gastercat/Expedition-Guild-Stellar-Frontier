@@ -2,13 +2,15 @@
   // 蒼雷天威 · 天罰 (egsf:thunder_marksman): the Gunner's Ch6 marksman line, traded for
   // a Ch5 SVD, SKS Tactical or SCAR Mk 20 and 2 lightning dragonsteel ingots
   // (Project Maintainer, 2026-12-10). Built on Daffa's Arsenal wawan2000
-  // (daffas_arsenal:wawan2000_data, CC BY-NC 4.0): handling, reload, recoil and
-  // attachments are that gun's, unchanged.
+  // (daffas_arsenal:wawan2000_data, CC BY-NC 4.0): handling, reload and recoil
+  // are that gun's. Muzzle and extended mag slots added (see allow_attachment_types).
   // Balance (Project Maintainer, 2026-12-10): damage 25 -> 32, damage_adjust scaled
   // by 32/25; rpm 175 and 6 rounds as shipped. Flying targets take x1.5
   // (eg_thunder_guns.js).
   "ammo": "tacz:308",
   "ammo_amount": 6,
+  // Extended mags (Project Maintainer, 2026-12-10).
+  "extended_mag_ammo_amount": [8, 9, 10],
   "bolt": "closed_bolt",
   "rpm": 175,
   "bullet": {
@@ -173,7 +175,7 @@
       "prep": 0.15
     }
   },
-  "allow_attachment_types": [
-    "scope"
-  ]
+  // Scope as shipped; muzzle and extended mag added (Project Maintainer, 2026-12-10).
+  // Model and state machine: scripts/art/build_thunder_models.py.
+  "allow_attachment_types": ["scope", "muzzle", "extended_mag"]
 }

@@ -2,12 +2,15 @@
   // 蒼雷天威 · 霆鳴 (egsf:thunder_assault): the Gunner's Ch6 assault line, traded for the
   // Ch4 M16A4 and 2 lightning dragonsteel ingots (Project Maintainer, 2026-12-10).
   // Built on Daffa's Arsenal scarhahaha (daffas_arsenal:scarhahaha_data, CC BY-NC 4.0):
-  // handling, reload, recoil and attachments are that gun's, unchanged.
+  // handling, reload and recoil are that gun's. Every attachment slot is open
+  // (see allow_attachment_types).
   // Balance (Project Maintainer, 2026-12-10): damage 17 -> 18, rpm 550 -> 600,
   // magazine 20 -> 25; damage_adjust scaled by 18/17. DPS about 180 (Corona Decree
   // 17 x 550 = 156). Hits cast chain lightning (eg_thunder_guns.js).
   "ammo": "tacz:308",
   "ammo_amount": 25,
+  // Extended mags (Project Maintainer, 2026-12-10: every slot open, as on 日冕軍令).
+  "extended_mag_ammo_amount": [30, 35, 40],
   "bolt": "closed_bolt",
   "rpm": 600,
   "bullet": {
@@ -173,9 +176,8 @@
       "prep": 0.1
     }
   },
-  "allow_attachment_types": [
-    "muzzle",
-    "laser",
-    "scope"
-  ]
+  // Every slot (Project Maintainer, 2026-12-10). The model and state machine are
+  // ours (scripts/art/build_thunder_models.py), so grip, stock and extended mag fit.
+  // Ammo mods use the extended_mag slot.
+  "allow_attachment_types": ["scope", "muzzle", "laser", "grip", "stock", "extended_mag"]
 }

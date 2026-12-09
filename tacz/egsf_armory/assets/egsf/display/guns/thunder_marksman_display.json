@@ -1,14 +1,14 @@
 {
-  "model": "daffas_arsenal:gun/wawan2000_geo",
+  "model": "egsf:gun/thunder_marksman_geo",
   "texture": "egsf:gun/uv/thunder_marksman",
   "lod": {
-    "model": "daffas_arsenal:gun/wawan2000_geo",
+    "model": "egsf:gun/thunder_marksman_geo",
     "texture": "egsf:gun/uv/thunder_marksman"
   },
   "hud": "daffas_arsenal:gun/hud/wawan2000",
   "slot": "egsf:gun/slot/thunder_marksman",
   "animation": "daffas_arsenal:wawan2000",
-  "state_machine": "daffas_arsenal:wawan2000_state_machine",
+  "state_machine": "egsf:thunder_marksman_state_machine",
   "use_default_animation": "rifle",
   "default_animation": "daffas_arsenal:daffas_default_2",
   "third_person_animation": "default",
