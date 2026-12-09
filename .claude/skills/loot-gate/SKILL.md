@@ -63,8 +63,9 @@ python3 -I .claude/skills/loot-gate/audit_loot.py <WORK_DIR>/mods --mod <jar 名
 看結構檔的 `biomes`：
 
 - **指向 mod 自己的 tag**（`#<mod>:has_structure/...`）：在 `kubejs/data/<mod>/tags/worldgen/biome/...` 放 `{"replace": true, "values": []}`。
+- **清空 tag 前，先確認程式碼有沒有拿同一個 tag 做別的事。** 反編譯 mod 的 tag 類別（例如 `IafBiomeTags`），找出誰引用它。Ice and Fire 的 `structure_gen/fire` 同時決定龍穴和火百合、龍骸骨的位置，清空會連百合和骸骨一起關掉（2026-12-09）。有別的用途時，改用下一條的覆寫結構檔。
 - **直接寫生物群系，或借用原版的 tag**：清空原版 tag 會連原版結構一起關掉。例如 Iron's 的城塞用 `#minecraft:has_structure/bastion_remnant`，清空它堡壘遺跡也會消失。這種情況要覆寫結構檔本身，從 jar 複製原檔，只把 `biomes` 改成 `[]`。
-- **不要用 structure set 的 `frequency: 0`**：`/locate` 會掃到超過 60 秒，被 watchdog 判定卡死，server 直接 crash（2026-12-09）。
+- **不要用 structure set 的 `frequency: 0`**：`/locate` 會掃到超過 60 秒，被 watchdog 判定卡死，server 直接 crash（2026-12-09）。mod 自己的「生成機率」config 也一樣要先看實作：Ice and Fire 是在 `findGenerationPoint` 裡判斷機率，設 0 時 `/locate` 讓 server 卡約 40 秒。
 - 也要看 mod 有沒有用 `forge/biome_modifier` 讓怪自然生成。要關的話，在同一個路徑放 `{"type": "forge:none"}`。
 - 只對新生成的區塊有效。舊存檔裡已經生成的結構還在。
 
