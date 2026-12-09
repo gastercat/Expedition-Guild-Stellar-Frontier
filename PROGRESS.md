@@ -81,7 +81,7 @@
 - [x] **Ice and Fire**：蛇髮女妖神殿、九頭蛇洞穴不生成（清空 biome tag）；陵墓保留，箱子拿掉冰龍之血、冰龍之心（Ch6 龍鋼要從討伐令拿）。獨眼巨人洞穴、塞壬島、墓地、精靈村不動。陵墓箱子還有龍骨（權重 12），Ch5 前鋒神裝要交 8 根，之後要不要拿掉再看。
 - [x] **龍穴、龍巢的 `/locate`**：原本只用 config 生成機率 0 關掉，`/locate` 會讓 server 卡約 40 秒。改成覆寫 6 個結構檔 `biomes: []`，0.1 秒回「找不到」。tag 不能清空，百合花與龍骸骨也用它們。
 - [x] **Terramity**：試煉尖塔不生成（Ch0 就能召喚試煉守護者，掉高階鍛造模板）；主世界 5 種箱子拿掉「+」飾品、淚石戒指、獵頭與抗投射物護符，遠古露頭拿掉遠古殘骸與獄髓碎片（`scripts/build_terramity_chest_loot.py`）。下界結構、樂譜注入不動。超級／究極嗅探獸（原版嗅探獸被雷打到變身，Ch0 就能觸發）用 `eg_sniffer_lightning.js` 擋住變身；甘道夫要在下界祭品台召喚，Ch3 之後，不動。
-- [ ] **附魔金蘋果**（低）：Dungeon Crawl、Ice and Fire、Iron's、Ad Astra、Artifacts 等至少 7 個來源。
+- [x] **附魔金蘋果**（2026-12-09）：Artifacts 地底營地的箱子拿掉附魔金蘋果（主世界洞穴到處都是，約 2.3%／箱，但營地數量很多），權重併給普通金蘋果（`kubejs/data/artifacts/`）。Ice and Fire 九頭蛇洞穴與龍穴、Iron's 地下墓穴、Cataclysm 已經關掉；Ad Astra 火星神殿等太空開放再看；Dungeon Crawl 寶藏室（地牢最底層）和原版結構（遠古都市、堡壘遺跡、沙漠神殿、地牢、府邸、廢棄門戶、礦坑）維持原樣。
 - [ ] **終界城的鞘翅**（低）：終界 Ch5 之後才開，可以先不動。
 - 已經處理過的：Simply Swords 傳說武器（`uniqueLootTableWeight: 0`）、Enigmatic（`CustomDungeonLootEnabled=false`）、Celestisynth 的箱子與結構、Ice and Fire 龍穴、Ad Astra 行星（維度鎖）。
 - 盤點腳本漏抓了 loot modifier 寫在 `forge:loot_table_id` 條件裡的目標（Iron's 注入遠古都市就是這樣被漏掉的）。之後每個 mod 都直接讀 modifier 的 `conditions`。
