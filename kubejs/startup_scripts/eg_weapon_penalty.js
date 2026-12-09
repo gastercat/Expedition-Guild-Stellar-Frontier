@@ -19,6 +19,12 @@
 //   attack damage too (CSWeaponUtil#calculateAttributeDependentDamage) (attack
 //   damage modifier while held in the main hand). The iron Simply Swords
 //   weapons of Ch1 can be crafted by anyone and stay free.
+// - Guild gear that reuses another chapter's item id is told apart by an
+//   EgGear NBT tag (WP_NBT_GEAR). The Ch6 Fire Dragonsteel Star-Forged is the
+//   same celestisynth:solaris as the Ch5 one, with EgGear:
+//   "fire_dragonsteel_starforged" (function egsf:forge/
+//   ch6_fire_dragonsteel_starforged). The tag is read from String(nbt) (SNBT)
+//   with a regex instead of CompoundTag methods, which are vanilla names.
 // - Arcanist: every Iron's Spells spell, damage only (SpellDamageEvent).
 //   Healing, buffs and movement spells are not touched (decided 2026-12-06).
 // - Arcanist staves (staff ladder, 2026-12-08): spell power modifier while
@@ -135,7 +141,24 @@ function wpBuildGear() {
   return items
 }
 const WP_GEAR = wpBuildGear()
-global.EG_GEAR = { items: WP_GEAR, guns: WP_GUN_CHAPTER, penalty: WP_PENALTY }
+
+// EgGear NBT value -> { cls, chapter }. Checked before the item id.
+const WP_NBT_GEAR = {
+  fire_dragonsteel_starforged: { cls: 'vanguard', chapter: 6 }
+}
+const WP_NBT_GEAR_TAG = /EgGear:"([^"]+)"/
+
+// The guild gear entry for an item stack, or undefined.
+function wpGearOf(stack) {
+  const nbt = stack.nbt
+  if (nbt) {
+    const match = WP_NBT_GEAR_TAG.exec(String(nbt))
+    if (match && WP_NBT_GEAR[match[1]]) return WP_NBT_GEAR[match[1]]
+  }
+  return WP_GEAR[String(stack.getId())]
+}
+
+global.EG_GEAR = { items: WP_GEAR, nbtItems: WP_NBT_GEAR, gearOf: wpGearOf, guns: WP_GUN_CHAPTER, penalty: WP_PENALTY }
 
 const WP_SPELL_CHAPTER = {
   'irons_spellbooks:magic_missile': 1, 'irons_spellbooks:slow': 1, 'irons_spellbooks:heal': 1,
@@ -208,6 +231,10 @@ function wpOnGunHurt(event) {
 }
 
 function wpOnSpellDamage(event) {
+  // A guild weapon casting a spell for its holder (eg_starforged_strike.js)
+  // sets this flag around the cast: the spell is the weapon's, not the
+  // player's, so the Arcanist rule does not apply.
+  if (global.EG_SPELL_EXEMPT) return
   const source = event.getSpellDamageSource()
   const player = source.getPlayer()
   if (!player) return
@@ -231,7 +258,7 @@ function wpOnSpellDamage(event) {
 function wpOnMainHand(player, stack) {
   player.removeAttribute('minecraft:generic.attack_damage', WP_MELEE_ID)
   player.removeAttribute('irons_spellbooks:spell_power', WP_MELEE_ID)
-  const gear = WP_GEAR[String(stack.getId())]
+  const gear = wpGearOf(stack)
   if (!gear || gear.armor) return
   const result = wpCheck(player, { cls: 'eg.class.' + gear.cls, chapter: gear.chapter })
   if (result.multiplier >= 1) return
@@ -249,7 +276,7 @@ function wpOnArmor(player) {
   let bad = 0
   let wrongClass = false
   worn.forEach(stack => {
-    const gear = WP_GEAR[String(stack.getId())]
+    const gear = wpGearOf(stack)
     if (!gear || !gear.armor) return
     const result = wpCheck(player, { cls: 'eg.class.' + gear.cls, chapter: gear.chapter })
     if (result.multiplier >= 1) return

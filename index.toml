@@ -86,7 +86,7 @@ hash = "3f7dbd6345a25fc64ba0eb4ea829d26ef7e68763491f7de54de68abe1c5e75ba"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "44fece2df14e81d0bb2aacf82e1dd62b747f933b4b9dae845559d18c9e3925d5"
+hash = "11c6113084d4bc8eda2b7e62138f91d3212e8cdd13274c4a1d6c1bb603808e69"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -210,7 +210,7 @@ hash = "3c557ecca4d012af502ebc6e61b8354b8ec01d4f9178244c7fe2b5c527f91270"
 
 [[files]]
 file = "kubejs/assets/legendarytooltips/frame_definitions.json"
-hash = "b525cbaf54c1ca61e89f786d7643fb7f42edd784e26e1002ca6e4f3eae782a93"
+hash = "b14350e045d91d19770c537fc136714019413b3432fb138d548ca9f64b5306b2"
 
 [[files]]
 file = "kubejs/assets/minecraft/lang/en_us.json"
@@ -226,7 +226,7 @@ hash = "5bc9923f8a40d59414d643b189cace9c44d5521b319f63d80ac0e358002641ac"
 
 [[files]]
 file = "kubejs/client_scripts/eg_gear_tier_tooltip.js"
-hash = "094c995457acdbe8cd4d6920f6056cda8ca92b4a781ab885db5e53fce505ccb6"
+hash = "8de2743120727315be842583486917e9a9acf941a78a2f9108e07817290fe4d8"
 
 [[files]]
 file = "kubejs/client_scripts/eg_spyglass_tooltip.js"
@@ -379,6 +379,10 @@ hash = "7d7839ccff08893844e17201a5a42bcfec646dbf7546038d4cf142a1b69e05bb"
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch5_solaris.mcfunction"
 hash = "24e6782fa8754ee648dfa0e0e46cd0199a2a0ab4bbbdb847c57d58aaa21f6785"
+
+[[files]]
+file = "kubejs/data/egsf/functions/forge/ch6_fire_dragonsteel_starforged.mcfunction"
+hash = "2f57d4605a01e7ceb3db1beab0f5950e48b847bb7e33aad5f40e494af760ed05"
 
 [[files]]
 file = "kubejs/data/egsf/functions/load.mcfunction"
@@ -889,6 +893,10 @@ file = "kubejs/server_scripts/eg_stages.js"
 hash = "8efcc759157a083778110ded867a79a7eecbab7f149f7bf9b15820fd7e772d95"
 
 [[files]]
+file = "kubejs/server_scripts/eg_starforged_strike.js"
+hash = "1f547286a71ac2d2c84b757b0904a3fc5187100e706a496727b0d33d3f637e1f"
+
+[[files]]
 file = "kubejs/server_scripts/eg_tacz_gates.js"
 hash = "56872bfaf5715bc50bbc4b0a8637549a11fe5fa4690005cf54e194421ea33e71"
 
@@ -930,7 +938,7 @@ hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "b3b25666a9bba2f6f44ebcf5f069be722d31904df4aea98f7668ed6e1c70c653"
+hash = "0f5c5ead0a92569fa4251080b532aa3196c0d5389f54811db664cd1ef82c84d1"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"

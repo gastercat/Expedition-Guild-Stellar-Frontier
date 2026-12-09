@@ -11,7 +11,7 @@
 // come through global.EG_GEAR, so the tooltip cannot drift from the penalty.
 //
 // GT_* below keep in step with kubejs/server_scripts/eg_guild_tier.js
-// (chapters 0-5 only: no class gear comes from a later chapter yet).
+// (chapters 0-6: the Ch6 Fire Dragonsteel Star-Forged is the first Ch6 gear).
 // Colours are numbers and every text part is a plain string, never one built
 // with +: a string built in JS is a Rhino ConsString, and inside Text.of a
 // built colour string turned black (VERIFIED_FORMATS.md, KubeJS 註冊自訂法杖).
@@ -29,7 +29,8 @@ const GT_TOOLTIP_RANKS = [
   { letter: 'E', stars: '★', title: '餘燼', color: 0xE06D3B, star: 0xFFD700 },
   { letter: 'D', stars: '', title: '弦月', color: 0x5CE1E6, star: 0xFFD700 },
   { letter: 'D', stars: '★', title: '弦月', color: 0x5CE1E6, star: 0xFFD700 },
-  { letter: 'C', stars: '', title: '曜星', color: 0xFFD166, star: 0xFFFFFF }
+  { letter: 'C', stars: '', title: '曜星', color: 0xFFD166, star: 0xFFFFFF },
+  { letter: 'C', stars: '★', title: '曜星', color: 0xFFD166, star: 0xFFFFFF }
 ]
 const GT_TOOLTIP_CLASSES = { vanguard: '前鋒', gunner: '銃士', arcanist: '奧術師' }
 const GT_TOOLTIP_GRAY = 0xAAAAAA
@@ -60,9 +61,14 @@ function gtTooltipLines(cls, chapter) {
 ItemEvents.tooltip(event => {
   const gear = global.EG_GEAR
   if (!gear) return
+  // addAdvanced so gear.gearOf can read the EgGear tag: the Ch6
+  // celestisynth:solaris shares its id with the Ch5 one.
   Object.keys(gear.items).forEach(id => {
-    const g = gear.items[id]
-    event.add(id, gtTooltipLines(g.cls, g.chapter))
+    event.addAdvanced(id, (stack, advanced, text) => {
+      const g = gear.gearOf ? gear.gearOf(stack) : gear.items[id]
+      if (!g) return
+      gtTooltipLines(g.cls, g.chapter).forEach(line => text.add(line))
+    })
   })
   event.addAdvanced('tacz:modern_kinetic_gun', (stack, advanced, text) => {
     const nbt = stack.nbt
