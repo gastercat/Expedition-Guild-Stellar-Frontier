@@ -313,6 +313,10 @@ file = "kubejs/data/celestisynth/loot_tables/chests/vanilla_nether_structures.js
 hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
 
 [[files]]
+file = "kubejs/data/customglint/loot_modifiers/glint_trim_loot_modifier.json"
+hash = "2acf04e787633d0a1ed25dda949f5b130cef9107b444785c6b18fb7b74964c10"
+
+[[files]]
 file = "kubejs/data/egsf/functions/armor/cryomancer.mcfunction"
 hash = "971f819c7faa2e5c846be70ab9f5a2eb8c716d4ba67bd0bd0b21f9347694f776"
 
@@ -382,7 +386,7 @@ hash = "24e6782fa8754ee648dfa0e0e46cd0199a2a0ab4bbbdb847c57d58aaa21f6785"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_fire_dragonsteel_starforged.mcfunction"
-hash = "2f57d4605a01e7ceb3db1beab0f5950e48b847bb7e33aad5f40e494af760ed05"
+hash = "0f6f9eb61552321ccd1b763757d5e5001bc6fec2faa38740b3780a2b25064c6d"
 
 [[files]]
 file = "kubejs/data/egsf/functions/load.mcfunction"
@@ -849,6 +853,10 @@ file = "kubejs/server_scripts/eg_gear_penalty_refresh.js"
 hash = "7428cdd75980565e75d0c2cf961608456116046e23c92712b8bfceb859f71d62"
 
 [[files]]
+file = "kubejs/server_scripts/eg_glint_gates.js"
+hash = "b82b9b99edf27a2234ba6aca2aee9170e1a588b095c96d2e4a6d539dab011dcc"
+
+[[files]]
 file = "kubejs/server_scripts/eg_guild_tier.js"
 hash = "765f6bc96cfdaeb5d065585924699b3a6ae57d1c2faf5e31ee304c156de03949"
 
@@ -1153,6 +1161,11 @@ metafile = true
 [[files]]
 file = "mods/geckolib.pw.toml"
 hash = "7ffae05c3b8101588b231db8116c34b36a77a0c6e6d7e6af867ae1c5b47e4d10"
+metafile = true
+
+[[files]]
+file = "mods/glint-and-glamour.pw.toml"
+hash = "cf87df7a2c531fa8df9a2f4dc45a23ff604b8313b941273281b73841a379a5d3"
 metafile = true
 
 [[files]]

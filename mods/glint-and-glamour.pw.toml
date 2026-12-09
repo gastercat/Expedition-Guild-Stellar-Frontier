@@ -1,0 +1,13 @@
+name = "Glint & Glamour"
+filename = "Glint-and-Glamour-1.9.0-1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/EPurgfyc/versions/X6p7lSQb/Glint-and-Glamour-1.9.0-1.20.1.jar"
+hash-format = "sha512"
+hash = "9aea84ce3431594d1371c601f2c5580520ca8b844675af1db96fa53152c31405ab1506cc613e7af30f48f7c96a33dfad23a8a3b5fc7ee8a214114ee84bf71879"
+
+[update]
+[update.modrinth]
+mod-id = "EPurgfyc"
+version = "X6p7lSQb"
