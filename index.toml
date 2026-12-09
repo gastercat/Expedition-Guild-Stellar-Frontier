@@ -386,7 +386,7 @@ hash = "24e6782fa8754ee648dfa0e0e46cd0199a2a0ab4bbbdb847c57d58aaa21f6785"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_fire_dragonsteel_starforged.mcfunction"
-hash = "0f6f9eb61552321ccd1b763757d5e5001bc6fec2faa38740b3780a2b25064c6d"
+hash = "dfcb0f9e11012df28667bd9bc0de6aa66adf72e034e2ff09d39729d92df6941e"
 
 [[files]]
 file = "kubejs/data/egsf/functions/load.mcfunction"
