@@ -10,9 +10,9 @@ Expedition Guild: Stellar Frontier 是 Minecraft `1.20.1` Forge 的多人戰役�
 
 ## 目前狀態
 
-- 最新的公開版本是 GitHub pre-release `v0.8.2-vertical-slice`（2026-11-29）。
-- 目前正在開發正式版 `v1.0.0`，中間不再發佈朋友測試版。正式版前會先發 `v1.0.0-rc1` 做外部測試。
+- 最新版本是正式版 `v1.0.0`（2026-12-09），從 [GitHub Releases](https://github.com/gastercat/Expedition-Guild-Stellar-Frontier/releases) 下載 `EGSF-v1.0.0.mrpack`。
 - `v1.0.0` 的範圍是 Ch0–5，以 Ice and Fire CE 的火龍作為結局。Ch6–11（星界遠征、職業融合、終局）留到 1.0 之後，目前在任務書裡隱藏。
+- 這是第一個正式版，多人連線、非 OP 帳號與 Windows 內顯還沒有完整測過。遇到問題請照下面「回報問題」回報。
 - 進度、待辦與已知問題以 [`PROGRESS.md`](PROGRESS.md) 為準。
 
 ## 戰役：Ch0–5
@@ -23,8 +23,14 @@ Expedition Guild: Stellar Frontier 是 Minecraft `1.20.1` Forge 的多人戰役�
 | 1 | 職業訓練場 | 選址建本部、三選一登記職業；支線用 Create 藍圖加農炮蓋公會總部 |
 | 2 | 討伐前準備 | 第一條 Create 加工線，鍛造、炊事、探險三個部門備料 |
 | 3 | 第一討伐令 | 三職業演習，打開暮色森林，擊敗 Naga |
-| 4 | 守城演習 | 點亮 Nexus，守住一波波入侵 |
-| 5 | 災變與龍 | 屠龍備戰，在第八波入侵時迎戰火龍，帶回龍心 |
+| 4 | 守城演習 | 領公會討伐令守住陣地，擊敗死者之王與苦力怕砲兵；支線可點亮 Nexus 打裂隙防衛戰 |
+| 5 | 災變與龍 | 焦土先遣隊討伐令備戰，再用火龍討伐令迎戰火龍，帶回龍心 |
+
+## 安裝
+
+1. 從 [GitHub Releases](https://github.com/gastercat/Expedition-Guild-Stellar-Frontier/releases) 下載最新的 `.mrpack`。
+2. 用 Prism Launcher 匯入，記憶體建議分配 6 GB 以上。
+3. 多人遊玩時，伺服器和每個玩家都要用同一個版本的整合包。
 
 第一次玩先看 [`docs/player/PLAYER_GUIDE.md`](docs/player/PLAYER_GUIDE.md)。每章的完成條件與獎勵見 [`docs/PROGRESSION_OVERVIEW.md`](docs/PROGRESSION_OVERVIEW.md)。
 
@@ -33,16 +39,16 @@ Expedition Guild: Stellar Frontier 是 Minecraft `1.20.1` Forge 的多人戰役�
 | 職業 | 定位 | 成長路線 |
 | --- | --- | --- |
 | Vanguard（前鋒） | 近戰前排、Boss 承壓 | Simply Swords 武器進化；戰號角的戰吼會把附近的怪（包括龍）拉過來 |
-| Gunner（銃士） | 遠程、守城、清怪 | TaCZ 槍械階梯（Ch1 手槍 → Ch5 半自動步槍）、軍械改裝附魔、低仇恨被動 |
-| Arcanist（奧術師） | AOE、控場、治療 | Iron's Spells 'n Spellbooks，每章發新的法術捲軸 |
+| Gunner（銃士） | 遠程、守城、清怪 | TaCZ 槍械階梯（Ch1 手槍 → Ch5 屠龍槍械）、軍械改裝附魔、低仇恨被動；弱點觀測鏡掃描標記，讓全隊打得更痛 |
+| Arcanist（奧術師） | AOE、控場、治療 | Iron's Spells 'n Spellbooks，每章換一根法杖、發新的法術捲軸；元素湧現輪流放出火冰雷聖 |
 
-三個職業都有自己的防具線，每章換一整套。
+三個職業都有自己的防具線，每章換一整套；Ch5 屠龍之後各有一件公會神裝。拿別職業或還沒解到那一章的裝備，威力只剩 25%。
 
 ## 主要 mod
 
 - 戰役與進度：FTB Quests、GameStages、KubeJS
 - 戰鬥：Simply Swords、Better Combat、Timeless and Classics Zero（TaCZ）、Iron's Spells 'n Spellbooks
-- Boss 與事件：The Twilight Forest、Invasion-Mod (Fork)、Ice and Fire CE
+- Boss 與事件：The Twilight Forest、Gateways to Eternity（公會討伐令）、Invasion-Mod (Fork)、Ice and Fire CE
 - 後勤：Create、Create: TaCZ Automation、Farmer's Delight、Sophisticated Backpacks／Storage
 - 多人：FTB Teams、FTB Chunks、Simple Voice Chat、Waystones、Xaero's Minimap／World Map
 
