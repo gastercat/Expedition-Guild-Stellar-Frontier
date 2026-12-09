@@ -517,6 +517,14 @@ file = "kubejs/data/egsf/gateways/ch5_scorched_vanguard_squad.json"
 hash = "4a376a7e4573bc3c16e1fc19e0d13066d41e821f3d69799827e8a34cade81085"
 
 [[files]]
+file = "kubejs/data/egsf/loot_tables/iss/better_ink.json"
+hash = "8b52b4bf1338f7d9bd3bd92a9a9bbce243426015d0c4ffd90f2d92b8890cfbd6"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/iss/poor_ink.json"
+hash = "bda350362b2997c91af7e1a5bcb742fe6e752fc0b5f01a0736ef1c89631a7b27"
+
+[[files]]
 file = "kubejs/data/egsf/predicates/forge/tempered_chance.json"
 hash = "b142ef110fde07b42cfd9d9cfa495924391accfe18237ea61d4c56e8e76dfd13"
 
@@ -541,8 +549,96 @@ file = "kubejs/data/invmod/loot_tables/entities/wither_skeleton_builder.json"
 hash = "d4da9386fa89b2745b93c8ba1b257c52e4bc27a297679a0412a95b82be090ff2"
 
 [[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/additional_ancient_city_loot.json"
+hash = "28c588778c320272b97a0f7ea1564a904c29746753fe4e49baea7484e23bdee9"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/additional_generic_loot.json"
+hash = "1a7d0850a80e9a80a7531b6fcaccb03b21d80ea9e0faf6652290050c5de4ac13"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/additional_library_loot.json"
+hash = "117c0b7de973bc3bfb0a8ab2e64f5063ab1abab601d53dc875b5a860d7b45a64"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/additional_nether_loot.json"
+hash = "337af89dc455d7ed446352c9574624af255060554c23d2fb6a3048a1f3913a78"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/bookshelf_loot.json"
+hash = "fe9f8c0ad39902dc53cbdeca4ac2a2bd0bd8907a628d5486beeade53171eeb3d"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/evoker_fort.json"
+hash = "7b8a67ba4b4a9cb18e52379b6d8f8aa2f9d9120d7b815940583c5ff985e6e83e"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/filler_storage_loot.json"
+hash = "079907a7f98e4fa09364b101008e60b5258cb128b4156239c50e98381f97639e"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/generic_magic_treasure.json"
+hash = "5f89f38a3543ed6d9620f0d6824f8751569f2894eaf4ee5c22593f9ac0c80219"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/ice_spider_den/dungeon.json"
+hash = "68dcba0dc09e8ad81949b9dda001efaab8eeee692da8351f7e9b180061d94234"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/ice_spider_den/spawner_reward.json"
+hash = "f9f4e54cb2cb77d08e5da45d5d7b38529c9a93b760535a6365c5ee20c2b19e32"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/magic_bookshelf_loot.json"
+hash = "f2751f1a4e622b515b0636fc7c0ddda0ed31ba9e3ceb2f86d15380e8d33ab4a9"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/mangrove_hut.json"
+hash = "7c486da4614d49bf270b4cd141b1b85bd77e85fd09095b57a100b16b7269fb99"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/mountain_tower/ice_barrel.json"
+hash = "75d27cb031487c25be6e883a4152f15e06707e81c65a51dd490172396449172b"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/mountain_tower/mountain_tower.json"
+hash = "1ff7243989c66fcb25952e9ef32d70c58f947b7b21c0c34033874202dbc01753"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/priest_house.json"
+hash = "9ac62decdf902ace4a6f3537bf2d1f6e6336ba306ebbd7350c92514f07afbdbf"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/pyromancer_tower/burnt_chest.json"
+hash = "c09056492de8e7f981f9759f66175981313eb60c0dc5facc3b9c915cdde5adfe"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/pyromancer_tower/pyromancer_basic_storage.json"
+hash = "655481fdf1804bee44a1f3b271e52e4f3d7e9e5d34d37de3deb8efbc14190184"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/pyromancer_tower/pyromancer_supplies.json"
+hash = "75701d3c40c3b4567eaa9d3a51e6a66cd0649949f2533c8ddb0a65ab1af5218c"
+
+[[files]]
 file = "kubejs/data/irons_spellbooks/loot_tables/entities/dead_king.json"
 hash = "1875ba273fc8bde5802148598b2205e2fac02a26426dbf10b685e44a4246bcb0"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/tags/worldgen/biome/has_structure/catacombs.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/tags/worldgen/biome/has_structure/impaled_icebreaker.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/worldgen/structure/ancient_battleground.json"
+hash = "76cb326020bf857399fb47e706cc37f4ab0c186b2e5b487f4378698b7abb11ac"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/worldgen/structure/citadel.json"
+hash = "2a753819eeec0e7b6a9efad87f8f33a1cd8cb0a046d3d0aded1405709dfcd6f0"
 
 [[files]]
 file = "kubejs/data/lrarmor/armor_data/attacker.json"
@@ -626,7 +722,7 @@ hash = "e5ed995ea7cec30026553b15889c7fd65edf4052bac9337635c0615aafb57fde"
 
 [[files]]
 file = "kubejs/server_scripts/eg_iss_gates.js"
-hash = "b337dcaf4fb60f43260ab939c880cf4e04e32f7479d7e56d61beecef9c805288"
+hash = "d07479c10875c5d9405f4af1947fa505bf39433a3ac7da3cf145dd41cf3049b2"
 
 [[files]]
 file = "kubejs/server_scripts/eg_pvp_toggle.js"
