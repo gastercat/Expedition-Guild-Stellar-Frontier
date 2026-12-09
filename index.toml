@@ -237,6 +237,10 @@ file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
 hash = "fbc75b96b07d0601c0e0e7f4efcbbd0eb21bd9cb6e1630d4c9c28b679c7c165d"
 
 [[files]]
+file = "kubejs/data/artifacts/loot_tables/chests/campsite_chest.json"
+hash = "c6b7220e8429b855b538024e963c1829de11f21d0e642f272f6695c21fc1bd9b"
+
+[[files]]
 file = "kubejs/data/cataclysm/forge/biome_modifier/cataclysm_mob_spawns.json"
 hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
 
