@@ -182,31 +182,31 @@ hash = "4c0be797667ed99c0e44e70ad3f7329f6e8a39d9768ba20f8966beb53e0ab317"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/dragonbone_dust.png"
-hash = "db5de1a18818df581d7bb1d5c3e6545fa5df4152dfa1f9fc96d57973abb26d6e"
+hash = "07a5591d1cb191b660ab4ec249c377b6c0fb326d47a40eb53dde3d6fa03545a1"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/dragonsteel_blank_fire.png"
-hash = "af1260db73c38de2fe5cad3334f15687e027ec66e02f614f4d08e39725ade508"
+hash = "380a91b50c37a305e5a2eaad0506ac1b77387d6adb1faa9366917465c75e810a"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/dragonsteel_blank_ice.png"
-hash = "43251e827a15059933fde94ce0d21ec8e35cb8664fc87cc533a349671e9f11ab"
+hash = "cbb238b93103ae1488ad44ca72a01277ab971257169cf1e49d90eece2185e06d"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/dragonsteel_blank_lightning.png"
-hash = "f43fe766ec0530990bb2bedb80bf5a64b3812d226421767feba7788bd1e88d54"
+hash = "fc87e600059feced16df0d82cd5980a1eeaff7762257da13e549edb25873d8db"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/incomplete_dragonsteel_blank_fire.png"
-hash = "935fb0d1d9b6b01c6c611da393ac757303a6d9ef7681d096d46a84be091468e1"
+hash = "2b0e44a6a87b8e3ba6183691964ca10f7c7c5763fcece3d897175e88378824dc"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/incomplete_dragonsteel_blank_ice.png"
-hash = "935fb0d1d9b6b01c6c611da393ac757303a6d9ef7681d096d46a84be091468e1"
+hash = "975af287c8cae8144496f72e195cfe99fb58be3fd4c7bb388b7c6ccb63563077"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/incomplete_dragonsteel_blank_lightning.png"
-hash = "935fb0d1d9b6b01c6c611da393ac757303a6d9ef7681d096d46a84be091468e1"
+hash = "3c557ecca4d012af502ebc6e61b8354b8ec01d4f9178244c7fe2b5c527f91270"
 
 [[files]]
 file = "kubejs/assets/legendarytooltips/frame_definitions.json"
@@ -906,7 +906,7 @@ hash = "ff61f7148c27c11e523dc60edece7c6de3a9ba45f2286757845b5b20f73bda96"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dragonsteel_items.js"
-hash = "af4bb3223b49bfce1261cb975c89b6a289559777e69a9f7145fc896392d3c6f9"
+hash = "83e973818eabb8be3978169005e10f3811b4cc4ed0fe4d3c2e0d8c7d1cb7f7cb"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_elemental_surge.js"

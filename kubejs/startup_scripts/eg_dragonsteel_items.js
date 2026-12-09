@@ -9,9 +9,10 @@
 // - egsf:incomplete_dragonsteel_blank_<element>: the Sequenced Assembly
 //   transitional item (Create needs one item that sits on the belt between
 //   steps, like create:incomplete_precision_mechanism).
-// Names come from kubejs/assets/egsf/lang; textures from
-// scripts/art/build_dragonsteel_blanks.py (KubeJS uses
-// egsf:item/<id> by default).
+// Names come from kubejs/assets/egsf/lang. Textures are drawn by GPT from a
+// brief by the Project Maintainer (2026-12-09), cut out of the 1536x1024
+// mockup and sampled down to 16x16 cell by cell with a transparent background;
+// edit the PNGs directly (KubeJS uses egsf:item/<id> by default).
 //
 // Source: StartupEvents.registry('item') and event.create, as in
 // eg_corona_staff.js; rarity and tooltip from the same ItemBuilder.
