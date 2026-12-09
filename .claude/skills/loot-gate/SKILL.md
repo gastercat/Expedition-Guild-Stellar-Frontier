@@ -86,7 +86,7 @@ python3 -I .claude/skills/loot-gate/audit_loot.py <WORK_DIR>/mods --mod <jar 名
 4. 主世界的結構也可以用 RCON 的 `locate structure <id>` 確認，應該回「Could not find」。下界、終界要 `execute in`，不在白名單裡，改用探針。
 5. 驗完刪掉探針，再 `packwiz refresh` 一次。
 
-探針測不到的要在 PR 寫清楚：生成時才決定的機率（寶箱怪、怪物裝備）、需要玩家擊殺條件的實體掉落表，以及實際開出的捲軸法術稀有度。
+探針測不到的要在 PR 寫清楚：生成時才決定的機率（寶箱怪、怪物裝備）、需要玩家擊殺條件的實體掉落表，以及實際開出的捲軸法術稀有度。Iron's 的 `randomize_spell` 在探針裡不照 `quality` 和 `spell_filter` 運作：抽出來的捲軸全是 1 級、學派也是隨機的，連 jar 的原始表都一樣（2026-12-09 用 `ISpellContainer` 讀 NBT 確認）。捲軸只能驗「檔案裡的上限」，實際稀有度留給遊戲內測試。
 
 ## 4. 文件與 PR
 

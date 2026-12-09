@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""從 Iron's Spells 的 jar 產生降級過的箱子戰利品表，寫進 kubejs/data/irons_spellbooks/。
+"""從 Iron's Spells 的 jar 產生降級過的箱子與法師類怪物掉落表，寫進 kubejs/data/irons_spellbooks/。
 
 2026-12-09 Project Maintainer 決定：主世界與下界的 Iron's 箱子不能開出稀有以上的墨水，
 也不能開出太高等級的法術捲軸，不然奧術師的墨水鎖（eg_iss_gates.js）和捲軸階梯會被繞過。
 
-對 TABLES 裡的每個箱子表：
+對 TABLES 裡的每個箱子表，以及 ENTITY_TABLES 裡的每個怪物掉落表：
 
 - 引用 Iron's 墨水池（magic_items/{poor,decent,good,great,reward}_ink）的 entry，
   改成引用 EGSF 自己的池子（只有普通、罕見墨水，見 POOL_MAP）。
@@ -35,7 +35,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "kubejs" / "data" / "irons_spellbooks" / "loot_tables" / "chests"
+OUT = ROOT / "kubejs" / "data" / "irons_spellbooks" / "loot_tables"
 EGSF_POOLS = ROOT / "kubejs" / "data" / "egsf" / "loot_tables" / "iss"
 SCROLL_QUALITY_CAP = 0.5
 
@@ -61,6 +61,20 @@ TABLES = [
     "pyromancer_tower/pyromancer_supplies",
 ]
 
+# 法師類怪物自己的掉落表（2026-12-09 決定，跟箱子同一套規則）。這些 pool 沒有
+# killed_by_player 條件，每殺一隻就掉捲軸和 1–3 次高級墨水池。祭司住在原版村莊
+# 的祭司小屋，Ch0 就碰得到。死靈法師的捲軸本來就 <= 0.3，死者之王是 Ch4 討伐令的
+# 獎勵（另外在 entities/dead_king.json 手動覆寫），都不放進來。
+# 喚魔者、烈焰使者偶爾掉的法術書（additional_evoker_loot、additional_blaze_loot）保留。
+ENTITY_TABLES = [
+    "apothecarist",
+    "archevoker",
+    "cryomancer",
+    "cultist",
+    "priest",
+    "pyromancer",
+]
+
 POOL_MAP = {
     "irons_spellbooks:magic_items/poor_ink": "egsf:iss/poor_ink",
     "irons_spellbooks:magic_items/decent_ink": "egsf:iss/better_ink",
@@ -82,8 +96,8 @@ EGSF_POOL_FILES = {
 
 
 def pool_table(entries):
+    # 不寫 type（預設 generic），跟 Iron's 的 magic_items/*_ink 一樣，箱子和怪物掉落都能引用。
     return {
-        "type": "minecraft:chest",
         "pools": [{
             "rolls": 1,
             "entries": [{"type": "minecraft:item", "name": n, "weight": w} for n, w in entries],
@@ -131,8 +145,8 @@ def render(d):
 def build(jar: Path):
     files = {}
     with zipfile.ZipFile(jar) as z:
-        for t in TABLES:
-            src = json.loads(z.read(f"data/irons_spellbooks/loot_tables/chests/{t}.json"))
+        for t in [f"chests/{t}" for t in TABLES] + [f"entities/{t}" for t in ENTITY_TABLES]:
+            src = json.loads(z.read(f"data/irons_spellbooks/loot_tables/{t}.json"))
             d = copy.deepcopy(src)
             changes = []
             walk(d, changes)
