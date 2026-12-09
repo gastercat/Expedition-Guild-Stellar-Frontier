@@ -285,6 +285,16 @@ ServerEvents.recipes(event => {
 
 確認方法：`latest.log` 的 KubeJS 行 `Added 1 recipes`，JEI 在機械攪拌器底下看得到配方，實際拌得出成品。
 
+2026-12-09 `/smoke` 再確認（單人，commit `ce26789`，`eg_dragonsteel.js`）：下面這些類型照同樣的方式寫，JEI 都顯示在對應的機器底下，`latest.log` 的 `Added N recipes` 數量對得上。鍵名來源是 `create-1.20.1-6.0.8.jar` 的 `milling/bone.json`、`compacting/blaze_cake.json`、`deploying/cogwheel.json`、`sequenced_assembly/precision_mechanism.json`。
+
+- `create:crushing`：`ingredients`、`processingTime`、`results`（`count`、`chance`）。
+- `create:compacting`：同一個物品要幾個就在 `ingredients` 放幾次。
+- `create:deploying`：`ingredients` 第一個是底下的物品，第二個是機械手拿的，可以寫 `tag`。
+- `create:sequenced_assembly`：`ingredient`、`loops`、`results`、`sequence`（每一步是完整的 deploying／pressing 配方，第一個 ingredient 與 result 都是過渡物品）、`transitionalItem`。過渡物品可以是 KubeJS 註冊的一般物品（`egsf:incomplete_dragonsteel_blank_<元素>`）。
+- `iceandfire:dragonforge`（Ice and Fire CE 1.2.7，鍵名來自 jar 的 `data/iceandfire/recipes/dragonforge/*.json`）：`dragon_type`、`cook_time`、`input`、`blood`、`result`。JEI 顯示在對應元素的龍爐底下，實際灌注出龍鋼錠。
+
+只有 JEI 顯示、還沒在機器上實際跑過的：crushing、compacting、deploying 與 sequenced assembly（測試時直接給了成品）。
+
 ## KubeJS 覆蓋其他 mod 的 client 資源（`kubejs/assets`）
 
 2026-12-04 遊戲內確認（kubejs-forge-2001.6.5，#96）：`kubejs/assets/<namespace>/<路徑>` 會被當成資源包載入，而且優先於 mod jar 自己的 assets，所以放同路徑的檔案就能取代 mod 的材質、模型或 shader，不用另外裝資源包 mod。來源是 KubeJS 的 `client/KubeJSResourcePackFinder`、`GeneratedClientResourcePack`。
@@ -411,6 +421,8 @@ item: {
 - 3D 模型放 `kubejs/assets/<ns>/models/item/<id>_model.json`，物品用 `.parentModel('<ns>:item/<id>_model')` 指過去。KubeJS 會自己產生物品模型，所以不要用跟物品同名的模型檔。
 - 動畫材質：`<name>.png` 把每格直向排列，旁邊放 `<name>.png.mcmeta`（`{"animation":{"frametime":3}}`）。
 
+一般材料用的物品（2026-12-09 `/smoke` 確認，`eg_dragonsteel_items.js`）：`event.create('egsf:<id>')` 不指定模型時，KubeJS 自己用 `kubejs/assets/egsf/textures/item/<id>.png` 當材質，名稱讀語言檔的 `item.egsf.<id>`；`.rarity('rare')` 與 `.tooltip(Text.of({...}))` 都有效。
+
 ## TaCZ 自訂槍包（`tacz/<pack>/`）
 
 2026-12-08 在本機 dedicated server 確認槍包會載入、槍的資料讀得到（TaCZ 1.2.0，`tacz/egsf_armory`）。client 的模型、材質、名稱還沒在遊戲裡看過。來源：`GunPackLoader#discoverExtensions`、`PackMeta`、`BulletData`、`IgniteSerializer`（javap），以及 Daffa's Arsenal 的 `aksopmod` 檔案。
@@ -467,6 +479,16 @@ item: {
 - `ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingHurtEvent', e => e.setAmount(e.getAmount() * k))` 可以改所有來源的傷害（在護甲計算之前）。
 - 函式也可以放進 `global`，讓 server script 呼叫 startup script 的邏輯（`global.EG_GEAR.refresh`，#164；同一種機制，還沒在遊戲內確認）。
 
+## KubeJS 替其他 mod 的方塊供能（Ice and Fire 龍爐）
+
+2026-12-09 `/smoke` 遊戲內確認（單人，commit `ce26789`，`eg_dragonsteel.js`）：龍爐輸入口旁放超熱的 Blaze Burner，灌注出火龍鋼錠，log 有 `Dragonforge input registered` 與 `Dragonforge powered by a Blaze Burner`，兩行之間的空檔就是燃燒室還沒超熱、爐子沒燒的時間。
+
+- `BlockEvents.placed(event => ...)`：`event.block` 是 `BlockContainerJS`（`getId()`、`getX/Y/Z()`、`getDimension()`、`offset('north')` 接受方向字串），`event.entity` 是放方塊的玩家。
+- `block.getProperties().get('blaze')` 讀方塊狀態；Create Blaze Burner 的值是 `none`／`smouldering`／`fading`／`kindled`／`seething`（`BlazeBurnerBlock.HEAT_LEVEL`）。
+- `block.getEntity()` 拿到 mod 的 block entity，可以直接呼叫它的 public 方法，例如龍爐爐芯的 `transferPower(1)`。
+- `server.getLevel('minecraft:overworld')` 用字串拿維度；`level.getBlock(x, y, z)` 拿方塊；`level.isLoaded(pos)` 用 Mojang 名稱可以呼叫，用來跳過沒載入的區塊。
+- Ice and Fire CE 1.2.7 的龍爐：`transferPower` 把 `lastDragonFlameTimer` 設成 40，計時器大於 0 時 `cookTime` 每 tick 加 1，所以每 20 tick 呼叫一次就會連續燒（javap 與遊戲內都確認）。
+
 ## Gateways to Eternity 的門（公會討伐令）
 
 版本：`GatewaysToEternity-1.20.1-4.2.6`（前置 Placebo `8.6.3`、Apothic Attributes `1.3.7`）。範例：`kubejs/data/egsf/gateways/ch4_dead_king.json`。操作步驟見 `/gateway` skill。
@@ -517,6 +539,13 @@ Ice and Fire CE 1.2.7 的龍（同一次 `/smoke` 確認，`eg_dragon_finale.js`
 - 龍被打死後會留下屍體，`isAlive()` 不可靠（屍體的血量可能被設回來），要用 `EntityDragonBase` 的 `isModelDead()` 判斷是不是屍體。
 - `/kill` 不能拿來模擬「玩家打死龍」：`EntityDragonBase#kill` 會直接把龍移除，不留屍體。要測打死龍，用 `attribute <龍> minecraft:generic.max_health base set 1`（先移除 script 加的血量 modifier），再讓玩家打。`effect give ... minecraft:instant_damage` 對龍沒效。
 - `entity.discard()` 會直接移除龍，不留屍體，也就拿不到龍心。
+
+2026-12-09 `/smoke` 確認（單人，commit `ce26789`，Ch6 冰龍、雷龍討伐令）：
+
+- 使者在門 JSON 的 `Tags` 多帶 `egsf_dragon_kind_ice`／`egsf_dragon_kind_lightning`，`eg_dragon_finale.js` 就召喚 `iceandfire:ice_dragon`／`lightning_dragon`，血量照 `DRAGON_KINDS`（log：`Dragon health: 15000 / 15000`）。沒有這個 tag 的 Ch5 火龍使者照舊是火龍、10000 血。
+- 打倒冰龍、雷龍後同樣留下屍體，`isModelDead()` 判斷得到，script 清掉使者，門完成並吐出最後一波的 `gateways:stack` 獎勵（龍血）。
+- 測試時要扣龍的血，用 `/damage @e[type=iceandfire:<種類>_dragon,limit=1] <數值>` 比上面的 `attribute` 方法簡單：龍還是由玩家補最後一擊，會留下屍體。
+- **創造模式會讓測試失真**：使者的 `Invulnerable:1` 擋不住創造模式玩家的攻擊（原版規則），打死使者等於清完那一波，門直接完成，script 則把還活著的龍送走（`Gate dragon retreated`）。創造模式用討伐令珍珠也不會扣，可以重複開門。測門的流程要用生存模式。
 
 只從 jar 反編譯確認、還沒在遊戲裡看到效果的：
 
