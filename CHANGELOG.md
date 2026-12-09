@@ -6,8 +6,9 @@
 
 ## v1.0.0
 
-發佈：TBD（closeout 時填入 commit 與 asset）
-Runtime 測試：UNVERIFIED（等待 Project Maintainer 依 TESTING_GUIDE.md 測試）
+發佈：2026-12-09，GitHub 正式 release（非 pre-release），commit `077b047`，asset `EGSF-v1.0.0.mrpack`（46 MB）。
+
+Runtime 測試：**PARTIAL**。Dedicated server 啟動（CI 與本機）通過；Project Maintainer 在 2026-12-06～12-09 以單人 client 確認了部分功能（例如預設按鍵、圈地教學、耐久警告、單人討伐令、日冕軍令配件）。**還沒測**：多人連線、非 OP 帳號、Windows 內顯、不用指令從頭打到 Naga，以及 `077b047` 這個 commit 本身的 client 整包測試。遇到問題請回報 crash report 與 `latest.log`。
 
 正式版。重點：Ch0–5 小而完整的遠征公會戰役，從報到、選職業、打 Naga、守住公會的死者之王討伐令，一路到屠龍。
 
