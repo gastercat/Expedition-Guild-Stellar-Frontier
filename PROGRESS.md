@@ -13,13 +13,12 @@
 
 - 2026-11-29 決定：`v0.8.2` 之後不再發佈朋友測試版，直接開發到正式版 `v1.0.0`。中間的版本號（例如 `v0.9.0`）只當開發里程碑，不另外發佈。
 - `v0.9.0` Class Identity Expansion 已於 2026-11-29 達成：三職業都能玩（Vanguard 三選一近戰武器與荊棘吊墜、Gunner 格洛克 17、Arcanist 初學者日誌與起始法術）。
-- 目前目標是 `v1.0.0`：Ch0–5 小而完整，以 Ice and Fire CE 的龍作為結局；Ch6–11 留到 1.0 之後，2026-12-04 起在任務書中隱藏（`always_invisible: true`）。各章 Boss：Ch3 Naga、Ch4 死者之王（帶 3 隻 Creeper Gunner）、Ch5 火龍。每個 Boss 加入前先確認生成方式、難度與是否有 `forge:bosses` 標籤。
-- 主選單門面（2026-12-06 決定排在 v1.0.0 前）：FancyMenu 版面、背景與 logo 已加入，要在遊戲內確認排版與不同解析度。
-- 正式版前先發 `v1.0.0-rc1` 做外部測試，必測項目（至少 2 人連線、Windows 內顯、不用指令打到 Naga）見 [`TESTING_GUIDE.md`](docs/testing/TESTING_GUIDE.md)。
+- `v1.0.0` 已於 2026-12-09 發佈：Ch0–5 小而完整，以 Ice and Fire CE 的火龍作為結局；各章 Boss 是 Ch3 Naga、Ch4 死者之王（帶 3 隻 Creeper Artillery 砲兵）、Ch5 火龍。Project Maintainer 決定不先發 rc1，直接發正式版，測試狀態如實記為 `PARTIAL`。Ch6–11 仍在任務書中隱藏（`always_invisible: true`）。
+- 下一步：`v1.0.x` 補完下面「還沒在遊戲內測試」的清單與多人測試的修正。1.0 之後的大方向（`04` 的哪個系統先動）2026-12-09 開始討論，還沒定案。
 
 ## 已合併、尚未在遊戲內測試
 
-下面這些 PR 只確認過 dedicated server 能啟動。發 `v1.0.0-rc1` 前要在遊戲內測一輪，測試步驟在各 PR 的說明裡。
+下面這些 PR 都在 `v1.0.0` 裡，但只確認過 dedicated server 能啟動。`v1.0.x` 要在遊戲內測一輪，測試步驟在各 PR 的說明裡。
 
 - 測試前先從最新的 `main` 匯出 `.mrpack`，網路慢時用 `/offline` skill 同時做一份離線版。
 - 至少有一輪要用**非 OP 帳號**測：#89 之後所有 command reward 都靠 `elevate_perms` 執行，單人開作弊或 OP 帳號測不出問題。
@@ -51,12 +50,13 @@
 - Ch0「公會切磋規則」（2026-12-09）：全服 PvP 開關。本機 server 用探針確認切換與重開後保留；實際打不打得痛（近戰、TaCZ 子彈、Iron's 法術）還沒在遊戲內看過，要兩個人測。
 - #185 弱點觀測鏡第二次右鍵起沒反應（Rhino `const` 陷阱，Project Maintainer 2026-12-09 從 client log 發現）。要連續掃三次以上確認。
 
-## rc1 前還要做
+## v1.0.x 要做
 
-- **多人測試**：上面的清單有很多項只能多人測。用 `/server-pack` 開服，至少兩人、其中一個用非 OP 帳號，優先確認：
+- **多人測試**：上面的清單有很多項只能多人測。用 `/server-pack` 從 `v1.0.0`（`077b047`）開服，至少兩人、其中一個用非 OP 帳號，再加上 Windows 內顯與不用指令打到 Naga（`TESTING_GUIDE.md`），優先確認：
   - 小隊／滿隊討伐令與非 OP 領討伐令（#182）
   - 隊伍自動領章節 stage、加入隊伍拿到進度（Guild Tier）
   - Gunner 低仇恨（#83）、隊友拿到巫妖護盾（#152）
+  - 「公會切磋規則」關掉後互打不會痛
   - 死者之王討伐令前鋒扛不扛得住（見下面「rc1 回饋的決定」）
 - **主選單**：FancyMenu 版面在不同解析度的排版。
 - **FTB Ultimine 連鎖鍵**：`config/defaultoptions/keybindings.txt` 裡只有 Ultimine 用 `` ` ``，沒有衝突；進遊戲確認一次就好。
