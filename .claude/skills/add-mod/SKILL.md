@@ -97,7 +97,8 @@ packwiz modrinth add --project-id <slug> --version-id <version id> --meta-folder
 
 - 跑 `scripts/` 的檢查，特別是 `check_duplicate_mods.py`。
 - 照 `/kubejs` skill 第 4 步在本機啟動 dedicated server。要指定 Java 17 和 `PACKWIZ_PORT`。
-- 在 server log 搜尋新 mod 的 namespace，找 `ERROR`、缺少的 tag 或 loot table。舊版格式的 data 可以用 `kubejs/data/` 修補，Invasion-Mod (Fork) 就是這樣處理的。
+- 在 server log 搜尋新 mod 的 namespace，找 `ERROR`、缺少的 tag 或 loot table。
+- 新 mod 有結構、箱子戰利品或 loot modifier 時，照 [`/loot-gate`](../loot-gate/SKILL.md) 盤點它在第幾章就拿得到什麼，跟 Yoi 確認要不要擋。舊版格式的 data 可以用 `kubejs/data/` 修補，Invasion-Mod (Fork) 就是這樣處理的。
 - Dedicated server 只會載入 `side = "both"` 和 `"server"` 的 mod，**client mod 和渲染問題在這一步完全看不到**。
 
 ## 8. 交給 Project Maintainer 測試
