@@ -69,7 +69,7 @@
 - Server log 確認：輸入口登記與燃燒室供能、冰龍與雷龍 15000 血、火龍仍是 10000 血、三種龍打倒後都清掉使者。
 - 還沒測：Create 機器實際跑前處理（測試時直接給成品）、只有一般燃料時爐子不燒（log 時間差符合，client 沒特別看）、前鋒戰號角拉冰龍與雷龍、小隊／滿隊的龍血數量、Ch6 任務書、冰龍與雷龍的實際難度（測試用 `/damage` 扣血）。
 - 之後：龍鋼錠換職業裝備（雷龍鋼彈道核心槍、冰龍鋼法器）、Cataclysm 升階 Boss 討伐令。
-- 2026-12-09 前鋒的火龍鋼星鑄：沿用 Solaris（作者素材 ARR，不換材質），交日冕誓約 + 2 錠火龍鋼。攻擊 29（DPS 43.5，+21%）、耐久 III（只為附魔光澤）、新名稱漸層與 Legendary Tooltips 外框；砍中敵人時觸發 Iron's 熾焰斬擊 5 級，冷卻 8 秒（`eg_starforged_strike.js`）。Ch5、Ch6 同一個物品 id，用 NBT `EgGear` 區分（`eg_weapon_penalty.js` 的 `wpGearOf`）。Boss 傷害 % 改成法術附加技能（Project Maintainer 決定，熾焰斬擊而不是焰湧，避免跟奧術師的元素湧現重疊）。
+- 2026-12-09 前鋒的「餘燼終誓 · 星焰」（「火龍鋼星鑄」改當工序名稱，Project Maintainer 定名）：沿用 Solaris（作者素材 ARR，不換材質），交日冕誓約 + 2 錠火龍鋼。攻擊 29（DPS 43.5，+21%）、耐久 III（只為附魔光澤）、新名稱漸層與 Legendary Tooltips 外框；砍中敵人時觸發 Iron's 熾焰斬擊 5 級，冷卻 8 秒（`eg_starforged_strike.js`）。Ch5、Ch6 同一個物品 id，用 NBT `EgGear` 區分（`eg_weapon_penalty.js` 的 `wpGearOf`）。Boss 傷害 % 改成法術附加技能（Project Maintainer 決定，熾焰斬擊而不是焰湧，避免跟奧術師的元素湧現重疊）。
 - 2026-12-09 清掉 Ch6 舊的 8 個占位任務（中階裝備方向、武器記憶、神器規範、認證），章節標題改成「龍族的回應」，龍鋼任務整排上移。`eg.chapter.6.mid_gear` 目前沒有任務發放：只影響公會階級 C★1 和 Ch7 武器的懲罰，等 Ch6 有結尾任務（Cataclysm 升階 Boss 之後）再接上。`eg.gate.mid_gear_certified` 沒有東西檢查它。前鋒的 Ch6 裝備定名「火龍鋼星鑄」（原「龍鋼星鑄」）。
 
 ## 結構與戰利品盤點（2026-12-09）

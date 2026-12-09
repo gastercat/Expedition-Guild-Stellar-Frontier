@@ -86,7 +86,7 @@ hash = "3f7dbd6345a25fc64ba0eb4ea829d26ef7e68763491f7de54de68abe1c5e75ba"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "353847eddf64573978564effdc41e54894068033b50d8594f09964880df9229a"
+hash = "11c6113084d4bc8eda2b7e62138f91d3212e8cdd13274c4a1d6c1bb603808e69"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -382,7 +382,7 @@ hash = "24e6782fa8754ee648dfa0e0e46cd0199a2a0ab4bbbdb847c57d58aaa21f6785"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_fire_dragonsteel_starforged.mcfunction"
-hash = "9b201e16eaa94a181272afe18e450932c5e1beee282370f56bade7c2094d8f07"
+hash = "2f57d4605a01e7ceb3db1beab0f5950e48b847bb7e33aad5f40e494af760ed05"
 
 [[files]]
 file = "kubejs/data/egsf/functions/load.mcfunction"
