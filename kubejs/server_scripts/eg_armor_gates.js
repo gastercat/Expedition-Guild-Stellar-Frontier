@@ -11,8 +11,14 @@
 //   set: +0.025 movement speed), medical (12, set: Regeneration IV for 5 s
 //   when hit below 30% health, 30 s cooldown).
 // - Craftable: sniper (10, no set bonus), chemical_protective (8),
-//   armored_chemical (11) and the cosmetic atf / dea / fbi / irs / joker sets
-//   (7-13, no set bonus).
+//   armored_chemical (11).
+// - Removed, not locked (Project Maintainer, 2026-12-09, before the public
+//   v1.0.0 release): the cosmetic sets named after real agencies or a
+//   trademarked character, atf / atf_vest / dea / dea_armed / fbi /
+//   fbi_armed / irs / joker / joker_armed (7-13, no set bonus). No quest,
+//   loot table or other recipe in the jar makes them, so removing the 34
+//   crafting recipes takes them out of survival play. The items still exist
+//   and still show in JEI and creative.
 //
 // Immersive Armors (immersive_armors-1.7.3+1.20.1-forge.jar):
 // - Locked: warrior (15 armor, berserk up to +20% damage when hurt, +5% axe
@@ -33,7 +39,7 @@
 // bonuses from javap of init/ModEffects and handler/SuitHandler. Immersive
 // Armors values come from immersive_armors/Items.java (1.20.1 branch). Removal
 // by id is verified in docs/collaboration/VERIFIED_FORMATS.md.
-// Expect 36 removals from this script in latest.log.
+// Expect 70 removals from this script in latest.log (36 locked, 34 removed).
 
 const ARMOR_SLOTS = ['helmet', 'chestplate', 'leggings', 'boots']
 
@@ -49,12 +55,26 @@ const QUEST_ONLY_ARMOR_SETS = [
   'immersive_armors:steampunk'
 ]
 
+// Recipe ids from data/lrarmor/recipes/ in lrarmor-1.20.1-0.1.4.4.jar.
+// joker_armed only has a helmet and a chestplate.
+const REMOVED_ARMOR_SETS = [
+  'lrarmor:atf',
+  'lrarmor:atf_vest',
+  'lrarmor:dea',
+  'lrarmor:dea_armed',
+  'lrarmor:fbi',
+  'lrarmor:fbi_armed',
+  'lrarmor:irs',
+  'lrarmor:joker'
+]
+const REMOVED_ARMOR_EXTRA_IDS = ['lrarmor:joker_armed_helmet', 'lrarmor:joker_armed_chestplate']
+
 function lockedArmorRecipeIds() {
   const ids = []
-  QUEST_ONLY_ARMOR_SETS.forEach(set => {
+  QUEST_ONLY_ARMOR_SETS.concat(REMOVED_ARMOR_SETS).forEach(set => {
     ARMOR_SLOTS.forEach(slot => ids.push(set + '_' + slot))
   })
-  return ids
+  return ids.concat(REMOVED_ARMOR_EXTRA_IDS)
 }
 
 ServerEvents.recipes(event => {
