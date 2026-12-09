@@ -19,7 +19,7 @@
 
 | 章 | 標題 | 玩家做什麼 | 完成條件 | 主要獎勵 | 狀態 |
 | --- | --- | --- | --- | --- | --- |
-| 0 | 第 0 章：遠征啟程 | 報到，認識 JEI、Jade、地圖、Waystones、FTB Teams／Chunks、Simple Voice Chat；「公會死亡保險」讓隊伍選擇全服 `keepInventory` 或墓碑 | 提交火把與麵包 | 皮革背包、石製工具、望遠鏡、回城卷軸、床與熟食等開局用品，教學任務給經驗；stage `eg.guild.joined`、`eg.chapter.0.handbook` | 可遊玩 |
+| 0 | 第 0 章：遠征啟程 | 報到，認識 JEI、Jade、地圖、Waystones、FTB Teams／Chunks、Simple Voice Chat；「公會死亡保險」讓隊伍選擇全服 `keepInventory` 或墓碑，「公會切磋規則」切換全服 PvP | 提交火把與麵包 | 皮革背包、石製工具、望遠鏡、回城卷軸、床與熟食等開局用品，教學任務給經驗；stage `eg.guild.joined`、`eg.chapter.0.handbook` | 可遊玩 |
 | 1 | 第 1 章：職業訓練場 | 選址蓋本部、公共箱、登記隊伍與區塊、放本部 Waystone，**三選一登記職業**；支線「工程部：總部藍圖」用 Create 藍圖加農炮蓋公會總部（`schematics/eg_guild_hq.nbt`），可重複的建材訂單把圓石一換一換成石磚、裂紋石磚 | 「本部驗收：E 級」 | 職業起始裝備（見下節）；Sophisticated Storage 箱子、傳送卷軸、背包工具替換升級、Farmer's Delight 煎鍋與燉牛肉、經驗；stage `eg.chapter.1.class_training` | 可遊玩 |
 | 2 | 第 2 章：討伐前準備 | 工程部做出第一條 Create 加工線（安山合金 → 傳動軸、齒輪、水車 → 壓力機 → 鐵板），鍛造、炊事、探險三部門備料；支線「後勤部」用機械攪拌器拌出普通墨水（`eg_create_supply.js`）與麵團 | 四個部門的任務都完成（後勤部支線不在其中） | 鐵、銅、紅石等基礎材料；鍛造部給鐵砧、炊事部給 Farmer's Delight 烹飪鍋、探險部給背包鐵製堆疊升級，四個部門都點頭了給 2 個金蘋果與經驗；後勤部驗收給工程師護目鏡與扳手；stage `eg.chapter.2.boss_prep`、`eg.gate.first_hunt_ready` | 可遊玩 |
 | 3 | 第 3 章：第一討伐令 | 三職業各自演習、準備撤退補給（回城卷軸），公會發鑽石讓隊伍開暮色森林傳送門；進入暮色森林拿魔法地圖，再找到 Naga 庭院（FTB Quests 的 `dimension`、`structure` 任務） | 擊殺 Twilight Forest 的 Naga | 前鋒演習給重甲（Immersive Armors）與鑽石武器三選一、銃士演習給 M870 霰彈槍／M1911 二選一與 9mm、奧術演習給鐵法術書；金蘋果；擊敗 Naga 後可用 Naga 鱗片換第二階武器與法術捲軸（見「三職業」）；stage `eg.chapter.3.first_hunt`；擊敗 Naga 後領「探險部：下界通行證」（`eg.gate.nether_permit`，下界在這之前被 `eg_dimension_gates.js` 擋下；終界要到 Ch5 終章才開），可選支線「下界勘查」與「地城實習」（Dungeon Crawl） | 可遊玩 |

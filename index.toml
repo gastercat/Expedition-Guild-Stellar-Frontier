@@ -50,7 +50,7 @@ hash = "ac1a59b0e5a659aa8eb531834e2f6a813e87b86eb511f6d148df6c3c8d3a23d7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/0.snbt"
-hash = "b135ad86fc4ccfad54fde6b2dca28647b6ef90f38015ddd874b714e993304741"
+hash = "0e07baef67f5798f34dd1f21d24aa3291480de6e4114d0c29485d9ba2d3bb92b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
@@ -303,6 +303,14 @@ hash = "24e6782fa8754ee648dfa0e0e46cd0199a2a0ab4bbbdb847c57d58aaa21f6785"
 [[files]]
 file = "kubejs/data/egsf/functions/load.mcfunction"
 hash = "4e01175c6783a822bd8f28bd907eae830429427f7df56952d4504e1c5d0c7e84"
+
+[[files]]
+file = "kubejs/data/egsf/functions/pvp/off.mcfunction"
+hash = "f211f60b6a711cb7a6247825b833b21073805aa73e775d79a79f43f3bb351d83"
+
+[[files]]
+file = "kubejs/data/egsf/functions/pvp/on.mcfunction"
+hash = "a4fc595ea08718ae340a6b80c92b76bbab1e454f5e254af0e14f4f7ea60272fb"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch1/arcanist.mcfunction"
@@ -575,6 +583,10 @@ hash = "e5ed995ea7cec30026553b15889c7fd65edf4052bac9337635c0615aafb57fde"
 [[files]]
 file = "kubejs/server_scripts/eg_iss_gates.js"
 hash = "b337dcaf4fb60f43260ab939c880cf4e04e32f7479d7e56d61beecef9c805288"
+
+[[files]]
+file = "kubejs/server_scripts/eg_pvp_toggle.js"
+hash = "4f441b37c1c7069661deb55fd350b361f63a5908bae3bbc9468c116305ed69ba"
 
 [[files]]
 file = "kubejs/server_scripts/eg_siege_control.js"

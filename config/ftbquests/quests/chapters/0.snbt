@@ -302,6 +302,44 @@
 		title: "公會死亡保險"
 		x: 3.0d
 		y: -1.2d
+	}, {
+		can_repeat: true
+		dependencies: ["6A5D13B0E91C4F27"]
+		description: ["公會規定隊友不能互砍，但規定是可以改的。關掉切磋的話，近戰、弓箭、子彈和法術都打不痛其他玩家，掃射時不用再擔心前鋒站在槍口前面；開放切磋的話，就照原版規則，打到誰誰就會痛，想在訓練場比劃兩下也行。怪物打玩家不受影響。", "注意：這是整個伺服器共用的設定，誰改都算全公會的。先在隊伍裡講好再改，改了之後全服會收到公告。打勾後在獎勵裡選，之後想換回來就再交一次。"]
+		icon: "minecraft:iron_sword"
+		id: "0B00000000000006"
+		rewards: [{
+			id: "0B00000000000008"
+			table_data: {
+				rewards: [{
+					auto: "disabled"
+					command: "function egsf:pvp/off"
+					elevate_perms: true
+					icon: "minecraft:shield"
+					id: "0B00000000000009"
+					title: "關掉切磋：隊友打不痛"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:pvp/on"
+					elevate_perms: true
+					icon: "minecraft:iron_sword"
+					id: "0B0000000000000A"
+					title: "開放切磋：打到就會痛"
+					type: "command"
+				}]
+			}
+			title: "全公會的切磋規則"
+			type: "choice"
+		}]
+		tasks: [{
+			id: "0B00000000000007"
+			title: "隊伍講好了"
+			type: "checkmark"
+		}]
+		title: "公會切磋規則"
+		x: 1.5d
+		y: -2.4d
 	}]
 	title: "第 0 章：遠征啟程"
 }
