@@ -8,7 +8,10 @@ extended mag on the WA2000. The same fixes as build_corona_decree_model.py:
 
 - extended mag: TaCZ swaps `mag_standard` for `mag_extended_<level>`, which
   neither model has, so the magazine would vanish. Three copies of
-  `mag_standard` go under `magazine`, so reloads move them the same way.
+  `mag_standard` and its child bones go under `magazine`, so reloads move them
+  the same way. The SCAR-H keeps its cubes in a child bone: copying only
+  `mag_standard` left the extended mag empty (Project Maintainer, in game,
+  2026-12-10).
 - reload with an extended mag: the state machines (hk416, wawan2000) play
   `reload_*_xmag_<level>`, which neither animation has. Ours play the normal
   clips instead.
@@ -53,18 +56,34 @@ def build_geo(src, gun_id, gun):
     for need in ('mag_standard', 'magazine', *gun['rename'], *gun['move']):
         assert need in names, f'{need} missing: did the jar change?'
     assert not any(n.startswith('mag_extended') for n in names)
-    out = []
     for b in geo['bones']:
         b['name'] = gun['rename'].get(b['name'], b['name'])
         if 'parent' in b:
             b['parent'] = gun['rename'].get(b['parent'], b['parent'])
         for axis, value in gun['move'].get(b['name'], {}).items():
             b['pivot'][axis] = value
+    # The magazine's cubes may sit in child bones (SCAR-H: mag_standard is
+    # empty, its 20 cubes are in magazine2), so copy the whole subtree. The
+    # copies' children get unique names; no animation moves them (checked
+    # against scarhahaha and wawan2000).
+    subtree = ['mag_standard']
+    for b in geo['bones']:
+        if b.get('parent') in subtree:
+            subtree.append(b['name'])
+    mag = [b for b in geo['bones'] if b['name'] in subtree]
+    assert any(b.get('cubes') for b in mag), 'magazine has no cubes: did the jar change?'
+    out = []
+    for b in geo['bones']:
         out.append(b)
-        if b['name'] == 'mag_standard':
-            for level in range(1, MAG_LEVELS + 1):
-                ext = copy.deepcopy(b)
-                ext['name'] = f'mag_extended_{level}'
+        if b['name'] != subtree[-1]:
+            continue
+        for level in range(1, MAG_LEVELS + 1):
+            ext_name = f'mag_extended_{level}'
+            for part in mag:
+                ext = copy.deepcopy(part)
+                ext['name'] = ext_name if part['name'] == 'mag_standard' else f"{ext_name}_{part['name']}"
+                if part['name'] != 'mag_standard':
+                    ext['parent'] = ext_name if part['parent'] == 'mag_standard' else f"{ext_name}_{part['parent']}"
                 out.append(ext)
     geo['bones'] = out
     geo['description']['identifier'] = f'geometry.{gun_id}'
