@@ -74,6 +74,7 @@
   - 精準「蒼雷天威 · 天罰」（`egsf:thunder_marksman`）：交 Ch5 SVD／SKS／SCAR Mk 20。Daffa's WA2000 重畫材質，32 傷害／175 射速／6 發，打空中目標 ×1.5（`eg_thunder_marksman.js`）。
   - 弓「蒼雷天威 · 雷弦」（`iceandfire:dragonbone_bow` 帶 `EgGear:"thunder_bow"`）：交普通的弓或十字弓。力量 IV、無限、耐久 III、Glint & Glamour 雷光光澤；射中時劈一道只有特效的雷，加 8 點魔法傷害，冷卻 6 秒。弓線之後接 Celestisynth 的 Rainfall Serenity（Ch7，任務文案先埋伏筆）。
   - 概念圖：Gemini（GPT 被安全機制擋下），材質由 `scripts/art/build_thunder_guns.py` 產生。
+  - 2026-12-10 雷弦的立體模型（概念圖 GPT）：`CustomModelData:1` 換成 `scripts/art/build_thunder_bow.py` 產生的模型，拉弓分四段（Project Maintainer 要求，參考 Rainfall Serenity 的段落感）。平拿拉弓的玩家動作（playerAnimator）另開 PR。
 - 2026-12-09 前鋒的「餘燼終誓 · 星焰」（「火龍鋼星鑄」改當工序名稱，Project Maintainer 定名）：沿用 Solaris（作者素材 ARR，不換材質），交日冕誓約 + 2 錠火龍鋼。攻擊 29（DPS 43.5，+21%）、耐久 III（只為附魔光澤）、新名稱漸層與 Legendary Tooltips 外框；砍中敵人時觸發 Iron's 熾焰斬擊 5 級，冷卻 8 秒（`eg_starforged_strike.js`）。Ch5、Ch6 同一個物品 id，用 NBT `EgGear` 區分（`eg_weapon_penalty.js` 的 `wpGearOf`）。Boss 傷害 % 改成法術附加技能（Project Maintainer 決定，熾焰斬擊而不是焰湧，避免跟奧術師的元素湧現重疊）。
 - 2026-12-09 清掉 Ch6 舊的 8 個占位任務（中階裝備方向、武器記憶、神器規範、認證），章節標題改成「龍族的回應」，龍鋼任務整排上移。`eg.chapter.6.mid_gear` 目前沒有任務發放：只影響公會階級 C★1 和 Ch7 武器的懲罰，等 Ch6 有結尾任務（Cataclysm 升階 Boss 之後）再接上。`eg.gate.mid_gear_certified` 沒有東西檢查它。前鋒的 Ch6 裝備定名「火龍鋼星鑄」（原「龍鋼星鑄」）。
 
