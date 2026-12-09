@@ -94,7 +94,9 @@ const WP_GUN_CHAPTER = {
   'tacz:m16a4': 4,
   'tacz:svd': 5, 'tacz:sks_tactical': 5, 'tacz:scar_mk20': 5,
   'egsf:corona_decree': 5,
-  'egsf:corona_decree_tempered': 5   // the 5% easter egg of the same forge trade
+  'egsf:corona_decree_tempered': 5,  // the 5% easter egg of the same forge trade
+  // Ch6 lines (Project Maintainer, 2026-12-10): assault and marksman
+  'egsf:thunder_assault': 6, 'egsf:thunder_marksman': 6
 }
 const WP_SWORD_CHAPTER = {
   'simplyswords:righteous_relic': 3, 'simplyswords:soulkeeper': 3, 'simplyswords:soulpyre': 3,
@@ -144,7 +146,9 @@ const WP_GEAR = wpBuildGear()
 
 // EgGear NBT value -> { cls, chapter }. Checked before the item id.
 const WP_NBT_GEAR = {
-  fire_dragonsteel_starforged: { cls: 'vanguard', chapter: 6 }
+  // item: the item id the tag sits on, so the tooltip can register it
+  fire_dragonsteel_starforged: { cls: 'vanguard', chapter: 6, item: 'celestisynth:solaris' },
+  thunder_bow: { cls: 'gunner', chapter: 6, item: 'iceandfire:dragonbone_bow' }   // the Gunner's Ch6 bow line
 }
 const WP_NBT_GEAR_TAG = /EgGear:"([^"]+)"/
 

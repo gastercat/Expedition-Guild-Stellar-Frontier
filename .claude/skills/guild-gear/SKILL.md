@@ -37,6 +37,8 @@ description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色
 3. 一次給 Yoi 兩三個版本並排比較，Yoi 挑完把參數定在 script 裡，再確認輸出和挑中的版本一樣。
 4. TaCZ 的模型是幾百個小方塊，UV 碎成上千塊，所以花紋要用「立體材質」：把每個 texel 換回它在模型上的 3D 位置，在那裡算花紋，相鄰的面才會接得起來。讀模型、旋轉方向的陷阱都寫在 `scripts/art/tacz_geo.py` 的 docstring。
 
+要跟一般附魔的物品分得出來時，照 [`/glint`](../glint/SKILL.md) 加自訂光澤。槍要多開配件槽時，照 [`/gun-attachments`](../gun-attachments/SKILL.md)。
+
 名稱用烈陽金到熾焰紅這類漸層時，每個字一個顏色：KubeJS 物品用 `formattedDisplayName`，TaCZ 的槍在發槍指令的 `display.Name` 裡寫 JSON。lang 檔的名稱只能是單色。
 
 ## 4. 掛鉤清單
@@ -74,6 +76,7 @@ description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色
 
 在 PR 說明寫測試步驟：
 
+- **先登記職業。** 公會裝備的特效只對對應職業觸發，拿錯職業還會被懲罰表扣傷害。沒登記就測，特效不會出現，看起來像壞掉（2026-12-10 雷龍鋼的槍就是這樣）。
 - 怎麼快速到達：`/gamestage add @s eg.class.<class>`，用 `/ftbquests change_progress` 完成 Boss 任務。
 - 失敗的路：材料不夠、職業不對時，什麼都不收。
 - 成功的路：收走的東西對、拿到的裝備對，名稱、外觀、tooltip 框、Item Borders 都正確；槍要試全自動和半自動，數值的效果（例如著火）有出現。

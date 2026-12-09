@@ -63,7 +63,14 @@ ItemEvents.tooltip(event => {
   if (!gear) return
   // addAdvanced so gear.gearOf can read the EgGear tag: the Ch6
   // celestisynth:solaris shares its id with the Ch5 one.
-  Object.keys(gear.items).forEach(id => {
+  // Items that only count as gear with an EgGear tag (the Ch6 dragonbone bow)
+  // are registered too.
+  const ids = Object.keys(gear.items)
+  Object.keys(gear.nbtItems || {}).forEach(tag => {
+    const item = gear.nbtItems[tag].item
+    if (item && ids.indexOf(item) < 0) ids.push(item)
+  })
+  ids.forEach(id => {
     event.addAdvanced(id, (stack, advanced, text) => {
       const g = gear.gearOf ? gear.gearOf(stack) : gear.items[id]
       if (!g) return
