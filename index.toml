@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/artifacts/common.json5"
+hash = "d97a186f23e74423d90232549eae0dc0480697b2e986becae053ff9b778db905"
+
+[[files]]
 file = "config/cosmeticarmorreworked-common.toml"
 hash = "dd31558c1e5c9b2e679519323a197ff718c12a7f134a2fc10fbbf851449e6254"
 
