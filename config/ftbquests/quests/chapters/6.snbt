@@ -289,6 +289,99 @@
 		title: "鍛造部：火龍鋼星鑄"
 		x: 6.0d
 		y: -1.5d
+	}, {
+		can_repeat: true
+		dependencies: ["6D1000000000000B"]
+		description: ["銃士到這裡要選一條路了，鍛造部給三種雷龍鋼槍械，這是突擊線。帶 Ch4 那把 M16A4 和 2 錠雷龍鋼過來，換霆鳴 · 連鎖：全自動，傷害 18、射速 600、彈匣 25 發，比日冕軍令還兇。打中敵人時會順手放出一道連鎖閃電，在怪群裡跳來跳去，每 8 秒一次。守據點、清怪潮就靠它。", "", "東西放在自己背包裡，打勾之後按領取。日冕軍令不用交，留著當紀念。想換線的話，帶另外兩條線的 Ch6 武器任一把和 1 錠雷龍鋼來也可以換這把。少了哪樣都不會收，任務可以重複交。"]
+		icon: {
+			Count: 1
+			id: "tacz:modern_kinetic_gun"
+			tag: {
+				GunId: "egsf:thunder_assault"
+			}
+		}
+		id: "6D1000000000000D"
+		rewards: [{
+			command: "function egsf:forge/ch6_thunder_assault"
+			elevate_perms: true
+			icon: "iceandfire:dragonsteel_lightning_ingot"
+			id: "6D20000000000012"
+			title: "突擊線：M16A4＋雷龍鋼"
+			type: "command"
+		}]
+		tasks: [{
+			id: "6D3000000000000E"
+			stage: "eg.class.gunner"
+			title: "公會認證：銃士"
+			type: "gamestage"
+		}, {
+			id: "6D3000000000000F"
+			title: "東西都帶在身上了"
+			type: "checkmark"
+		}]
+		title: "鍛造部：霆鳴 · 連鎖"
+		x: 10.5d
+		y: 0.0d
+	}, {
+		can_repeat: true
+		dependencies: ["6D1000000000000B"]
+		description: ["這是精準線。帶 Ch5 的 SVD、SKS Tactical 或 SCAR Mk 20 任一把，加 2 錠雷龍鋼，換穿雲 · 驚雷：半自動狙擊，一發 32 傷害、彈匣 6 發。打天上飛的東西（龍、幻翼、飛起來的 Boss）傷害再 ×1.5。射得慢，但每一發都算數。", "", "東西放在自己背包裡，打勾之後按領取。換線也可以：帶另外兩條線的 Ch6 武器任一把和 1 錠雷龍鋼。少了哪樣都不會收，任務可以重複交。"]
+		icon: {
+			Count: 1
+			id: "tacz:modern_kinetic_gun"
+			tag: {
+				GunId: "egsf:thunder_marksman"
+			}
+		}
+		id: "6D1000000000000E"
+		rewards: [{
+			command: "function egsf:forge/ch6_thunder_marksman"
+			elevate_perms: true
+			icon: "iceandfire:dragonsteel_lightning_ingot"
+			id: "6D20000000000013"
+			title: "精準線：Ch5 的槍＋雷龍鋼"
+			type: "command"
+		}]
+		tasks: [{
+			id: "6D30000000000010"
+			stage: "eg.class.gunner"
+			title: "公會認證：銃士"
+			type: "gamestage"
+		}, {
+			id: "6D30000000000011"
+			title: "東西都帶在身上了"
+			type: "checkmark"
+		}]
+		title: "鍛造部：穿雲 · 驚雷"
+		x: 10.5d
+		y: 0.9d
+	}, {
+		can_repeat: true
+		dependencies: ["6D1000000000000B"]
+		description: ["這是弓線。銃士一開始就拿著弓，鍛造部沒忘記。帶一把普通的弓或十字弓和 2 錠雷龍鋼，換雷弦 · 龍骨：力量 IV、無限，不吃子彈，背包裡留一支箭就射不完。箭射中敵人時會劈下一道雷，每 6 秒一次，雷不會點燃東西。", "聽說星界那邊有一把會下雨的弓，這把算是第一步。", "", "東西放在自己背包裡，打勾之後按領取，鍛造部會收走背包裡第一把弓或十字弓（附魔過的也會收，先收好）。換線也可以：帶另外兩條線的 Ch6 武器任一把和 1 錠雷龍鋼。少了哪樣都不會收，任務可以重複交。"]
+		icon: "iceandfire:dragonbone_bow"
+		id: "6D1000000000000F"
+		rewards: [{
+			command: "function egsf:forge/ch6_thunder_bow"
+			elevate_perms: true
+			icon: "iceandfire:dragonsteel_lightning_ingot"
+			id: "6D20000000000014"
+			title: "弓線：弓＋雷龍鋼"
+			type: "command"
+		}]
+		tasks: [{
+			id: "6D30000000000012"
+			stage: "eg.class.gunner"
+			title: "公會認證：銃士"
+			type: "gamestage"
+		}, {
+			id: "6D30000000000013"
+			title: "東西都帶在身上了"
+			type: "checkmark"
+		}]
+		title: "鍛造部：雷弦 · 龍骨"
+		x: 10.5d
+		y: 1.8d
 	}]
 	title: "【預告】第 6 章：龍族的回應"
 }

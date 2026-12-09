@@ -1,0 +1,23 @@
+# 鍛造部第 6 章，銃士的弓線：雷弦 · 龍骨。
+# 由 Ch6「鍛造部：雷弦 · 龍骨」的 command reward 呼叫（elevate_perms）。寫法照 ch5_corona_decree：「clear ... 0」只數不扣，數夠了才扣。
+# 兩條路（Project Maintainer, 2026-12-10）：
+# - 升級：弓或十字弓＋2 錠雷龍鋼。
+# - 換線：另外兩條線的 Ch6 武器（霆鳴 · 連鎖、穿雲 · 驚雷）任一把＋1 錠雷龍鋼。
+# 先找升級用的舊武器，找不到才看換線；身上有好幾樣時只收第一個找到的。
+# eg_qm_ok：0 = 不收；1..2 = 收第幾種舊武器；11、12 = 收哪一條線的 Ch6 武器。
+scoreboard players set @s eg_qm_ok 0
+execute store result score @s eg_qm run clear @s iceandfire:dragonsteel_lightning_ingot 0
+execute if score @s eg_qm matches 2.. if entity @s[nbt={Inventory:[{id:"minecraft:bow"}]}] run scoreboard players set @s eg_qm_ok 1
+execute if score @s eg_qm matches 2.. if score @s eg_qm_ok matches 0 if entity @s[nbt={Inventory:[{id:"minecraft:crossbow"}]}] run scoreboard players set @s eg_qm_ok 2
+execute if score @s eg_qm matches 1.. if score @s eg_qm_ok matches 0 if entity @s[nbt={Inventory:[{id:"tacz:modern_kinetic_gun",tag:{GunId:"egsf:thunder_assault"}}]}] run scoreboard players set @s eg_qm_ok 11
+execute if score @s eg_qm matches 1.. if score @s eg_qm_ok matches 0 if entity @s[nbt={Inventory:[{id:"tacz:modern_kinetic_gun",tag:{GunId:"egsf:thunder_marksman"}}]}] run scoreboard players set @s eg_qm_ok 12
+execute if score @s eg_qm matches 0 run tellraw @s {"text":"[鍛造部] 雷龍鋼一錠都沒有，什麼都沒收。","color":"red"}
+execute if score @s eg_qm matches 1.. if score @s eg_qm_ok matches 0 run tellraw @s {"text":"[鍛造部] 要升級得帶弓或十字弓和 2 錠雷龍鋼；要換線得帶霆鳴 · 連鎖或穿雲 · 驚雷和 1 錠雷龍鋼。條件不夠，什麼都沒收。","color":"red"}
+execute if score @s eg_qm_ok matches 1 run clear @s minecraft:bow 1
+execute if score @s eg_qm_ok matches 2 run clear @s minecraft:crossbow 1
+execute if score @s eg_qm_ok matches 1..2 run clear @s iceandfire:dragonsteel_lightning_ingot 2
+execute if score @s eg_qm_ok matches 11 run clear @s tacz:modern_kinetic_gun{GunId:"egsf:thunder_assault"} 1
+execute if score @s eg_qm_ok matches 12 run clear @s tacz:modern_kinetic_gun{GunId:"egsf:thunder_marksman"} 1
+execute if score @s eg_qm_ok matches 11..12 run clear @s iceandfire:dragonsteel_lightning_ingot 1
+execute if score @s eg_qm_ok matches 1.. run give @s iceandfire:dragonbone_bow{EgGear:"thunder_bow",Enchantments:[{id:"minecraft:power",lvl:4s},{id:"minecraft:infinity",lvl:1s},{id:"minecraft:unbreaking",lvl:3s}],customglint:{glowing:1b,layers:[{design:"customglint:textures/glint/lightning.png",colors:[I;-8761857,-10690049],speed:0.6f,interpolate:1b,scale:1.0f,simultaneous:0b},{design:"customglint:textures/glint/sparkle.png",colors:[I;-852993],speed:0.4f,interpolate:1b,scale:1.0f,simultaneous:0b}]},display:{Name:'{"text":"","italic":false,"extra":[{"text":"雷","color":"#7A4DFF"},{"text":"弦","color":"#707EFF"},{"text":" ","color":"#66B0FF"},{"text":"·","color":"#5CE1FF"},{"text":" ","color":"#8EEAFF"},{"text":"龍","color":"#C0F2FF"},{"text":"骨","color":"#F2FBFF"}]}',Lore:['{"text":"弓弦是雷龍的筋，箭一離弦就帶電。","color":"aqua","italic":true}','{"text":"不吃子彈，只要背包裡有一支箭。","color":"gray","italic":true}','{"text":"聽說星界有一把會下雨的弓，這把是第一步。","color":"gray","italic":true}']}}
+execute if score @s eg_qm_ok matches 1.. run tellraw @s {"text":"[鍛造部] 雷弦 · 龍骨 打好了。拉弦的時候頭髮會豎起來，不是錯覺。","color":"aqua"}

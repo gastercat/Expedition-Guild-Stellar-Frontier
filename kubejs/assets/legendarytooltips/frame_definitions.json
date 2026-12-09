@@ -3,6 +3,15 @@
 		{
 			"image": "egsf:textures/gui/tooltip_frames.png",
 			"index": 3,
+			"startColor": "4_#7A4DFF_#F2FBFF",
+			"endColor": "4_#5CE1FF_#7A4DFF",
+			"bgColor": "#F00A0C1E",
+			"priority": 30,
+			"selectors": ["&GunId=egsf:thunder_assault", "&GunId=egsf:thunder_marksman", "&EgGear=thunder_bow"]
+		},
+		{
+			"image": "egsf:textures/gui/tooltip_frames.png",
+			"index": 3,
 			"startColor": "4_#D11F2E_#FFF1D6",
 			"endColor": "4_#FFF1D6_#D11F2E",
 			"bgColor": "#F0140608",

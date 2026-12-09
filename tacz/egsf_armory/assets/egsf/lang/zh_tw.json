@@ -4,5 +4,9 @@
   "egsf.gun.corona_decree.desc": "公會用火龍骨重鑄的突擊步槍。裂縫裡的熔岩一直沒冷，扳機扣到底就停不下來。",
   "egsf.gun.corona_decree_tempered.name": "日冕軍令 · 淬火",
   "egsf.gun.corona_decree_tempered.desc": "鍛造部那天爐溫沒控好，淬出一身藍紫金的火痕。數值跟貫日一模一樣，但每個看到的人都會多看兩眼。",
-  "tacz.type.egsf_relic.name": "公會珍藏"
+  "tacz.type.egsf_relic.name": "公會珍藏",
+  "egsf.gun.thunder_assault.name": "霆鳴 · 連鎖",
+  "egsf.gun.thunder_assault.desc": "公會用雷龍鋼重鑄的突擊步槍。槍身一直在放電，打中的東西會把電傳給旁邊的倒楣鬼。",
+  "egsf.gun.thunder_marksman.name": "穿雲 · 驚雷",
+  "egsf.gun.thunder_marksman.desc": "公會用雷龍鋼重鑄的狙擊槍。一道雷沿著槍管走，專打天上飛的東西。"
 }

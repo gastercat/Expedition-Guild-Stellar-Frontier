@@ -1,0 +1,8 @@
+{
+  "name": "egsf.gun.thunder_assault.name",
+  "display": "egsf:thunder_assault_display",
+  "data": "egsf:thunder_assault_data",
+  "tooltip": "egsf.gun.thunder_assault.desc",
+  "type": "rifle",
+  "sort": 301
+}

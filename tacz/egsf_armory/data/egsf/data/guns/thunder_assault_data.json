@@ -1,0 +1,181 @@
+{
+  // 霆鳴 · 連鎖 (egsf:thunder_assault): the Gunner's Ch6 assault line, traded for the
+  // Ch4 M16A4 and 2 lightning dragonsteel ingots (Project Maintainer, 2026-12-10).
+  // Built on Daffa's Arsenal scarhahaha (daffas_arsenal:scarhahaha_data, CC BY-NC 4.0):
+  // handling, reload, recoil and attachments are that gun's, unchanged.
+  // Balance (Project Maintainer, 2026-12-10): damage 17 -> 18, rpm 550 -> 600,
+  // magazine 20 -> 25; damage_adjust scaled by 18/17. DPS about 180 (Corona Decree
+  // 17 x 550 = 156). Hits cast chain lightning (eg_thunder_guns.js).
+  "ammo": "tacz:308",
+  "ammo_amount": 25,
+  "bolt": "closed_bolt",
+  "rpm": 600,
+  "bullet": {
+    "life": 0.9,
+    "bullet_amount": 1,
+    "damage": 18,
+    "tracer_count_interval": 0,
+    "extra_damage": {
+      "armor_ignore": 0.5,
+      "head_shot_multiplier": 1.5,
+      "damage_adjust": [
+        {
+          "distance": 10,
+          "damage": 18.0
+        },
+        {
+          "distance": 30,
+          "damage": 17.8
+        },
+        {
+          "distance": 50,
+          "damage": 17.6
+        },
+        {
+          "distance": 70,
+          "damage": 17.4
+        },
+        {
+          "distance": 90,
+          "damage": 17.2
+        },
+        {
+          "distance": 110,
+          "damage": 16.9
+        },
+        {
+          "distance": 130,
+          "damage": 16.7
+        },
+        {
+          "distance": 150,
+          "damage": 16.5
+        },
+        {
+          "distance": 170,
+          "damage": 16.3
+        },
+        {
+          "distance": 190,
+          "damage": 16.1
+        },
+        {
+          "distance": "infinite",
+          "damage": 14.8
+        }
+      ]
+    },
+    "speed": 350,
+    "gravity": 0.15,
+    "knockback": 0.175,
+    "friction": 0.01,
+    "ignite": false,
+    "pierce": 1,
+    "explosion": {
+      "explode": false,
+      "damage": 25,
+      "radius": 0.01,
+      "knockback": false,
+      "delay": 1
+    }
+  },
+  "reload": {
+    "type": "magazine",
+    "feed": {
+      "empty": 2.66,
+      "tactical": 1.66
+    },
+    "cooldown": {
+      "empty": 3.315,
+      "tactical": 2.615
+    }
+  },
+  "draw_time": 0.8542,
+  "put_away_time": 0.7813,
+  "aim_time": 0.2,
+  "sprint_time": 0.2,
+  "weight": 4.4,
+  "movement_speed": {
+    "base": 0.0,
+    "aim": -0.2,
+    "reload": -0.2
+  },
+  "crawl_recoil_multiplier": 0.5,
+  "fire_mode": [
+    "auto",
+    "semi"
+  ],
+  "recoil": {
+    "pitch": [
+      {
+        "time": 0.1,
+        "value": [
+          1,
+          2.5
+        ]
+      },
+      {
+        "time": 0.4,
+        "value": [
+          0.1,
+          0.1
+        ]
+      },
+      {
+        "time": 0.5,
+        "value": [
+          0,
+          0
+        ]
+      }
+    ],
+    "yaw": [
+      {
+        "time": 0.1,
+        "value": [
+          -3.25,
+          2.75
+        ]
+      },
+      {
+        "time": 0.4,
+        "value": [
+          0.1,
+          0.1
+        ]
+      },
+      {
+        "time": 0.5,
+        "value": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "inaccuracy": {
+    "stand": 4,
+    "move": 5,
+    "sneak": 2,
+    "lie": 1,
+    "aim": 0.15
+  },
+  "melee": {
+    "distance": 0,
+    "cooldown": 0,
+    "default": {
+      "animation_type": "melee_stock",
+      "distance": 2,
+      "range_angle": 40,
+      "cooldown": 1,
+      "damage": 1,
+      "knockback": 0.5,
+      "prep": 0.1
+    }
+  },
+  "allow_attachment_types": [
+    "muzzle",
+    "laser",
+    "scope"
+  ]
+}

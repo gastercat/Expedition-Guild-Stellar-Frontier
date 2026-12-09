@@ -1,0 +1,138 @@
+// Expedition Guild: the Gunner's Ch6 lightning dragonsteel weapons strike back
+//
+// Two of the three Ch6 lines (Project Maintainer, 2026-12-10) have an on-hit
+// effect; the third, 穿雲 · 驚雷, has its anti-air bonus in
+// kubejs/startup_scripts/eg_thunder_marksman.js.
+// - 霆鳴 · 連鎖 (egsf:thunder_assault): a bullet that hits casts Iron's Chain
+//   Lightning at level 5 from the target, every 8 s. "Siege chain" in 04 §13.3.
+// - 雷弦 · 龍骨 (iceandfire:dragonbone_bow with EgGear:"thunder_bow"): an
+//   arrow that hits calls down a lightning strike on the target, every 6 s:
+//   a visual-only bolt (no fire, no damage to anyone else) plus 8 magic
+//   damage to the target.
+// Only for Gunners: anyone else holding the weapon gets no effect (the gun's
+// own damage is already cut by eg_weapon_penalty.js).
+//
+// How a hit is recognised: event.getSource().getActual() is the player, and
+// getImmediate() is the projectile, a TaCZ bullet (tacz:bullet) or an arrow
+// (minecraft:arrow / minecraft:spectral_arrow). Requiring the projectile keeps
+// the spell's own hits (immediate = the player or Iron's entity) from
+// triggering another cast. The cooldown is also set before casting.
+// The effect runs one tick later and resets the target's invulnerable time:
+// the bullet or arrow has just hurt it, and vanilla ignores a second hit in
+// the same window.
+//
+// The cast is the weapon's, not the player's, so global.EG_SPELL_EXEMPT is
+// set around it (eg_weapon_penalty.js skips the Arcanist rule), as in
+// eg_starforged_strike.js.
+//
+// Sources:
+// - Iron's cast: eg_elemental_surge.js surgeIronCast (TargetEntityCastData,
+//   CastSource.COMMAND; Chain Lightning needs a target).
+//   ChainLightningSpell (irons_spellbooks-1.20.1-3.16.4, javap): max level 10.
+// - Lightning: EntityType.LIGHTNING_BOLT.create(level), setVisualOnly(true),
+//   moveTo, addFreshEntity (vanilla 1.20.1, Mojang names work in server
+//   scripts). damageSources().magic() and attack as in eg_elemental_surge.js.
+// - server.scheduleInTicks (kubejs-forge-2001.6.5), as in eg_dragon_finale.js.
+// First use of a visual-only lightning bolt and of invulnerableTime: confirm in game.
+
+const THUNDER_GEAR_TAG = /EgGear:"([^"]+)"/
+const THUNDER_GUN_TAG = /GunId:"([^"]+)"/
+const THUNDER_SPELLS = Java.loadClass('io.redspace.ironsspellbooks.api.registry.SpellRegistry')
+const THUNDER_MAGIC = Java.loadClass('io.redspace.ironsspellbooks.api.magic.MagicData')
+const THUNDER_SOURCE = Java.loadClass('io.redspace.ironsspellbooks.api.spells.CastSource')
+const THUNDER_TARGET = Java.loadClass('io.redspace.ironsspellbooks.capabilities.magic.TargetEntityCastData')
+const THUNDER_ENTITY_TYPE = Java.loadClass('net.minecraft.world.entity.EntityType')
+
+const THUNDER_ASSAULT = { gun: 'egsf:thunder_assault', spell: 'irons_spellbooks:chain_lightning', level: 5, cooldownMs: 8000 }
+const THUNDER_BOW = { gear: 'thunder_bow', damage: 8, cooldownMs: 6000 }
+const THUNDER_ARROWS = ['minecraft:arrow', 'minecraft:spectral_arrow']
+
+const thunderLast = {}
+
+function thunderReady(player, kind, cooldownMs) {
+  const key = String(player.getStringUuid()) + kind
+  const now = Date.now()
+  if (thunderLast[key] && now - thunderLast[key] < cooldownMs) return false
+  thunderLast[key] = now
+  return true
+}
+
+function thunderMatch(stack, regex) {
+  const nbt = stack.nbt
+  if (!nbt) return null
+  const m = regex.exec(String(nbt))
+  return m ? m[1] : null
+}
+
+function thunderChain(player, target) {
+  const spell = THUNDER_SPELLS['getSpell(java.lang.String)'](THUNDER_ASSAULT.spell)
+  const magic = THUNDER_MAGIC.getPlayerMagicData(player)
+  global.EG_SPELL_EXEMPT = true
+  try {
+    target.invulnerableTime = 0
+    magic.setAdditionalCastData(new THUNDER_TARGET(target))
+    spell.onCast(player.level, THUNDER_ASSAULT.level, player, THUNDER_SOURCE.COMMAND, magic)
+  } finally {
+    magic.resetAdditionalCastData()
+    global.EG_SPELL_EXEMPT = false
+  }
+}
+
+function thunderStrike(player, target) {
+  const level = target.level
+  const bolt = THUNDER_ENTITY_TYPE.LIGHTNING_BOLT.create(level)
+  bolt.setVisualOnly(true)
+  bolt.moveTo(target.x, target.y, target.z)
+  level.addFreshEntity(bolt)
+  target.invulnerableTime = 0
+  target.attack(player.damageSources().magic(), THUNDER_BOW.damage)
+}
+
+function thunderOnHurt(event) {
+  const source = event.getSource()
+  const player = source.getActual()
+  if (!player || !player.isPlayer()) return
+  const target = event.getEntity()
+  if (target === player) return
+  const projectile = source.getImmediate()
+  if (!projectile || projectile === player) return
+  if (!player.stages.has('eg.class.gunner')) return
+  const kind = String(projectile.getType())
+  const hand = player.getMainHandItem()
+  const server = player.getServer()
+
+  if (kind === 'tacz:bullet') {
+    if (thunderMatch(hand, THUNDER_GUN_TAG) !== THUNDER_ASSAULT.gun) return
+    if (!thunderReady(player, 'assault', THUNDER_ASSAULT.cooldownMs)) return
+    server.scheduleInTicks(1, () => {
+      try {
+        if (target.isAlive()) thunderChain(player, target)
+      } catch (e) {
+        global.EG_SPELL_EXEMPT = false
+        console.error(`[Expedition Guild] thunder assault failed: ${e}`)
+      }
+    })
+    return
+  }
+
+  if (THUNDER_ARROWS.indexOf(kind) >= 0) {
+    const off = player.getOffHandItem()
+    if (thunderMatch(hand, THUNDER_GEAR_TAG) !== THUNDER_BOW.gear && thunderMatch(off, THUNDER_GEAR_TAG) !== THUNDER_BOW.gear) return
+    if (!thunderReady(player, 'bow', THUNDER_BOW.cooldownMs)) return
+    server.scheduleInTicks(1, () => {
+      try {
+        if (target.isAlive()) thunderStrike(player, target)
+      } catch (e) {
+        console.error(`[Expedition Guild] thunder bow failed: ${e}`)
+      }
+    })
+  }
+}
+
+EntityEvents.hurt(event => {
+  try {
+    thunderOnHurt(event)
+  } catch (e) {
+    console.error(`[Expedition Guild] thunder weapons failed: ${e}`)
+  }
+})
