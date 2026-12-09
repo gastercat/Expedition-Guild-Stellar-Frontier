@@ -61,6 +61,15 @@
 - **主選單**：FancyMenu 版面在不同解析度的排版。
 - **FTB Ultimine 連鎖鍵**：`config/defaultoptions/keybindings.txt` 裡只有 Ultimine 用 `` ` ``，沒有衝突；進遊戲確認一次就好。
 
+## Ch6 龍鋼灌注（2026-12-09，1.0 後）
+
+設計見 `04` §13.3「龍鋼灌注」。Ch6 仍隱藏，這一批只在本機 server 確認能載入，遊戲內都還沒測：
+
+- Create 前處理（龍骨粉、龍爐磚、龍骨方塊、三種元素胚料）與龍爐配方（胚料 + 龍血）。
+- 輸入口旁的超熱烈焰人燃燒室代替龍息（`eg_dragonsteel.js`）。
+- 冰龍封境、雷龍空襲討伐令（各 15000 血，Project Maintainer 試打後再調），火龍討伐令多發火龍血。
+- 之後：龍鋼錠換職業裝備（龍鋼星鑄、雷龍鋼彈道核心槍、冰龍鋼法器）、Cataclysm 升階 Boss 討伐令、清掉 Ch6 舊的占位任務。
+
 ## 結構與戰利品盤點（2026-12-09）
 
 加入 Cataclysm 時，掃過 server 上每個 jar 的結構（78 個）、箱子戰利品表與 loot modifier（352 個來源），找會讓玩家跳章的東西。Project Maintainer 決定一個 mod 一個 PR 處理，每個都先確認要不要保留：

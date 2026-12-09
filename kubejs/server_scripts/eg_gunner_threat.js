@@ -42,7 +42,7 @@ const THREAT_HANDOFF_RADIUS = 8          // blocks around the mob
 const THREAT_HOLD_TICKS = 3 * 20
 const THREAT_ROLL_COOLDOWN_TICKS = 3 * 20
 // Same extra list as the war cry: hostile mobs whose category may not be MONSTER.
-const THREAT_EXTRA_TYPES = ['iceandfire:fire_dragon']
+const THREAT_EXTRA_TYPES = ['iceandfire:fire_dragon', 'iceandfire:ice_dragon', 'iceandfire:lightning_dragon']
 
 // { mob, mobUuid, vanguard, ticksLeft } per handed-off mob. Memory only.
 let threatHandoffs = []

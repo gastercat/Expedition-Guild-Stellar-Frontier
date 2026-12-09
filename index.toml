@@ -82,11 +82,11 @@ hash = "dbb3cb6c22c5f102fa305cb9f6219164f858e734f0b7e5d3d10fb613fcb4e92a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "9a0c8b2435b026ebcaa7cd5018cc893d7bcac8fe01116c1e071bea8afcba2b7e"
+hash = "3f7dbd6345a25fc64ba0eb4ea829d26ef7e68763491f7de54de68abe1c5e75ba"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "c723441186893a63c516b041dd4fc64110368c8c6a4d83d97f3bdc7e199d6393"
+hash = "e90d2e643199e0ad7bbcf8b70e5431cdb7c4feb9a536c1a07f39a1e32a19b64d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -150,11 +150,11 @@ hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "8302e71df157a81904b17d8c19f7de1793fc0a004a8f261f8707e0063261d08b"
+hash = "47eb96e7088ebb80d10fbd401e49e915f7e6bbac18e80543ea748232e206f537"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "80f141bf463fa9cdba20ac35d5d97d68dbe77f3ccff44055a7122fe070a6fdab"
+hash = "ec7ccf5f385f2250dea1e90c432935d74ddb11c94cf457b261172fcb457a3563"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -179,6 +179,34 @@ hash = "5be1074493a63e51f6a0d0868eb27c010539313e6794231d2b453e40b711a5a3"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/corona_judgment_ember.png.mcmeta"
 hash = "4c0be797667ed99c0e44e70ad3f7329f6e8a39d9768ba20f8966beb53e0ab317"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/dragonbone_dust.png"
+hash = "07a5591d1cb191b660ab4ec249c377b6c0fb326d47a40eb53dde3d6fa03545a1"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/dragonsteel_blank_fire.png"
+hash = "380a91b50c37a305e5a2eaad0506ac1b77387d6adb1faa9366917465c75e810a"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/dragonsteel_blank_ice.png"
+hash = "cbb238b93103ae1488ad44ca72a01277ab971257169cf1e49d90eece2185e06d"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/dragonsteel_blank_lightning.png"
+hash = "fc87e600059feced16df0d82cd5980a1eeaff7762257da13e549edb25873d8db"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/incomplete_dragonsteel_blank_fire.png"
+hash = "2b0e44a6a87b8e3ba6183691964ca10f7c7c5763fcece3d897175e88378824dc"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/incomplete_dragonsteel_blank_ice.png"
+hash = "975af287c8cae8144496f72e195cfe99fb58be3fd4c7bb388b7c6ccb63563077"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/incomplete_dragonsteel_blank_lightning.png"
+hash = "3c557ecca4d012af502ebc6e61b8354b8ec01d4f9178244c7fe2b5c527f91270"
 
 [[files]]
 file = "kubejs/assets/legendarytooltips/frame_definitions.json"
@@ -498,15 +526,15 @@ hash = "13a88e7d56287dabb26d9fd96a3061bfcaaa63e58aaeeb02759deedcef163706"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch5_fire_dragon.json"
-hash = "989bd45b407918de4a26d5707922adc7231e374d02b30ce9d82c2aca9aa2c436"
+hash = "143fb460603e277b7d33169f7ba3695678158d291c68a6ca3de1ea7cd3c5c603"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch5_fire_dragon_full.json"
-hash = "49da8816a98a0be029e269ac754e2cd3e9bb32f150c9ae05e4bc00b176f1a157"
+hash = "c7a0dd5d56cf259f75f49ca50d7de6dfed878194e74cf8de0294aaa0f67e57fe"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch5_fire_dragon_squad.json"
-hash = "69cc30859795d23796f80d58e451c5c6058f537c993f6776ef7784a126090802"
+hash = "08b70a2441213f26853e81eae8f6ff325a2dcc5f40feec021ecac0c91a1f6a8c"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch5_scorched_vanguard.json"
@@ -519,6 +547,30 @@ hash = "de0ef2b906e651b0da78d028c5048400039887462df6ea1e19b845c9d9b1c31d"
 [[files]]
 file = "kubejs/data/egsf/gateways/ch5_scorched_vanguard_squad.json"
 hash = "4a376a7e4573bc3c16e1fc19e0d13066d41e821f3d69799827e8a34cade81085"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch6_ice_dragon.json"
+hash = "a907120698ca94f8c5f3d584c7638a782585cd6374c501bdc7e72f62f2806a53"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch6_ice_dragon_full.json"
+hash = "fc6aad1aa09b4514fbb1fee95d64e5870ef985a9d30c9ff3b91f00b132227ce9"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch6_ice_dragon_squad.json"
+hash = "ecf5683523a1ee8be96f61b7879a24433cd4901c719e83a4f3e1f3ac3e1a9922"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch6_lightning_dragon.json"
+hash = "81e75ee39f2dd39da5c8b33c71499993a46023c11207d9596891ef2188f93d4e"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch6_lightning_dragon_full.json"
+hash = "7aa6e1e8d77c4807f0a6a0557ee70b724e0f19b03151286cb3d3c95bbf41bad5"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch6_lightning_dragon_squad.json"
+hash = "0416fcea6f0499e8dd7f6487f31aca6944e3468b0d22bd3339bf633a079b3c55"
 
 [[files]]
 file = "kubejs/data/egsf/loot_tables/iss/better_ink.json"
@@ -766,15 +818,19 @@ hash = "8d5d6448a6e324bb704cb56d4e812e0c5a292851757fe85e683bf537ae1ae63d"
 
 [[files]]
 file = "kubejs/server_scripts/eg_dragon_finale.js"
-hash = "642da6dbed3b4fcc1c6dcbddbb34bfb2a0536cd9c887eef13c5a992cfc9b25fd"
+hash = "b813f7c0b8ef95f96cf3b619819b7954804a72156ed3b9a04a18f5fe2eaf8fb9"
+
+[[files]]
+file = "kubejs/server_scripts/eg_dragonsteel.js"
+hash = "b742358ea74763c670f1b3a9ee33620b2e17da6287be487fce7636441656d8dc"
 
 [[files]]
 file = "kubejs/server_scripts/eg_elemental_surge.js"
-hash = "9925caf45eab91a574ac10f001d58e4ee59cc6fc4651f9c14c5034b3145bdebe"
+hash = "92485a85242f4d11e1b0666854847b2de85fe05fa9c4f5d60c7b2c915cf261d1"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gateways.js"
-hash = "e7244becd40d5a08bb53211a054c1ebd03244779a0748914345561777eea33a3"
+hash = "f65b4fbba4445f8635366b2043ffd33ef49d8be2e4af35c67dc58ed36888954a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gear_durability_warning.js"
@@ -798,7 +854,7 @@ hash = "b9604b4fcf2aa97c2c3c3f137a7b7c148b9eaef127d7164ed5cdc1da7ea4bd7f"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gunner_threat.js"
-hash = "555ef8a6325e71f430777bc8680756fa129dd0c84597e54fd4cb1810fe67a767"
+hash = "39c0b1d2fdb61066928bb8c1a036653cb5382a6caa9ad0447f48239539d78fd9"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gunner_weak_point.js"
@@ -834,7 +890,7 @@ hash = "56872bfaf5715bc50bbc4b0a8637549a11fe5fa4690005cf54e194421ea33e71"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
-hash = "af2eca98138891665838f91d42301226071c3e94a8e1624a0246fbf8ee13186a"
+hash = "1600203135a4e2995af9090a1883833617ff84c305315a1e70d648bc75854538"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_class_item_rarity.js"
@@ -847,6 +903,10 @@ hash = "22f4317cea8de5523da665864d3285f132b90af226ab0ad323ec771a49001ecd"
 [[files]]
 file = "kubejs/startup_scripts/eg_dimension_gates.js"
 hash = "ff61f7148c27c11e523dc60edece7c6de3a9ba45f2286757845b5b20f73bda96"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_dragonsteel_items.js"
+hash = "83e973818eabb8be3978169005e10f3811b4cc4ed0fe4d3c2e0d8c7d1cb7f7cb"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_elemental_surge.js"

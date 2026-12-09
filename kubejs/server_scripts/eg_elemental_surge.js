@@ -64,7 +64,7 @@ const SURGE_SPELLS = Java.loadClass('io.redspace.ironsspellbooks.api.registry.Sp
 const SURGE_MAGIC = Java.loadClass('io.redspace.ironsspellbooks.api.magic.MagicData')
 const SURGE_SOURCE = Java.loadClass('io.redspace.ironsspellbooks.api.spells.CastSource')
 const SURGE_TARGET = Java.loadClass('io.redspace.ironsspellbooks.capabilities.magic.TargetEntityCastData')
-const SURGE_EXTRA_HOSTILE = ['iceandfire:fire_dragon']
+const SURGE_EXTRA_HOSTILE = ['iceandfire:fire_dragon', 'iceandfire:ice_dragon', 'iceandfire:lightning_dragon']
 const SURGE_NEXT_KEY = 'egSurgeNext'
 
 const SURGE_ELEMENTS = {
