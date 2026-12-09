@@ -857,6 +857,10 @@ file = "kubejs/startup_scripts/eg_gunner_stealth.js"
 hash = "7841aeca929ee1adc473f5c04c5f509bade039f0eac2a21083ab6814b4e46bf7"
 
 [[files]]
+file = "kubejs/startup_scripts/eg_sniffer_lightning.js"
+hash = "6132109610f8e1b8a261b1d9f07ae9278e4749dfe47df23cd102792215449f96"
+
+[[files]]
 file = "kubejs/startup_scripts/eg_weak_point_vulnerability.js"
 hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
