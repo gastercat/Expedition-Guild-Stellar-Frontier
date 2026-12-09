@@ -721,6 +721,30 @@ file = "kubejs/data/minecraft/tags/functions/load.json"
 hash = "e924e07b8b1d852a5aed5c77d4ba9e268ce5223b01be118625c2453fd7021235"
 
 [[files]]
+file = "kubejs/data/terramity/loot_tables/chests/ancient_outcrop_loot.json"
+hash = "d066ebacc0bd774937dfbc8cc429f6ffd8ec7ed710ee09388934ee55536e706e"
+
+[[files]]
+file = "kubejs/data/terramity/loot_tables/chests/infested_lab_loot.json"
+hash = "66402a64ee60116b673be391ac984cf524e54d4e3fa46cd8d1d4d326a5e7f0e5"
+
+[[files]]
+file = "kubejs/data/terramity/loot_tables/chests/overgrown_facility_loot.json"
+hash = "2032a6e2b398eae7187a864a0ad770b6b79370a55ba048a34d3f802e4d326417"
+
+[[files]]
+file = "kubejs/data/terramity/loot_tables/chests/subterranean_shrine_loot.json"
+hash = "99c13d99c7cecda78d51e973cea19da7a316f969fbbb3aa7e16f36b8f5598f27"
+
+[[files]]
+file = "kubejs/data/terramity/loot_tables/chests/suspicious_shrine_loot.json"
+hash = "e13c84e94e86fc627e144f2f07a2f4cf1912f4d76c87fc008c6cdf3f4c93a889"
+
+[[files]]
+file = "kubejs/data/terramity/tags/worldgen/biome/has_structure/trial_spire_biomes.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
 file = "kubejs/server_scripts/eg_armor_gates.js"
 hash = "1988d2310e1be745152f1ebd4ff94ee0aa4eb0178d178e979ecbefbc5906b05a"
 
