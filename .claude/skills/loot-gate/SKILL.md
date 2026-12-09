@@ -28,7 +28,7 @@ python3 -I .claude/skills/loot-gate/audit_loot.py <WORK_DIR>/mods --mod <jar 名
 
 讀 jar 用 `python3 scripts/find_in_jars.py --show <路徑> --mod <mod>`。
 
-對每個來源問三件事：
+對每個來源問四件事：
 
 1. **在哪裡、第幾章到得了？** 結構的 biome tag 一路展開到原版的 tag（`#minecraft:is_overworld` 就是 Ch0）。
 2. **給什麼？** 拿來跟這一章的關卡比：
@@ -37,7 +37,8 @@ python3 -I .claude/skills/loot-gate/audit_loot.py <WORK_DIR>/mods --mod <jar 名
    - 強力飾品
    - Boss 頭像（遺物鑑定所的抽獎券）
    - Boss 本身（例如地下墓穴裡的死者之王）
-3. **跟公會的設計衝突嗎？** 例如鑑定所刻意不放永恆牛排，那殺牛也不該掉。設計來源看 `docs/PROGRESSION_OVERVIEW.md` 和 `05` §5。
+3. **前面還有幾道關？** 不只看維度鎖，也看 mod 自己的進度鎖和「打贏 Boss 才出現的箱子」。暮色森林就是不用擋的例子（2026-12-09）：`tfEnforcedProgression` 讓越強的箱子藏在越後面的 Boss 之後，`boss_drop_chests = true` 讓 Boss 的頭像裝在原地的箱子裡，看起來像箱子戰利品，其實是 Boss 掉落。
+4. **跟公會的設計衝突嗎？** 例如鑑定所刻意不放永恆牛排，那殺牛也不該掉。設計來源看 `docs/PROGRESSION_OVERVIEW.md` 和 `05` §5。
 
 整理成「來源／在哪／第幾章／問題」的表給 Project Maintainer，每個 mod 由 Yoi 決定要不要保留。不要自己決定把結構關掉。
 
