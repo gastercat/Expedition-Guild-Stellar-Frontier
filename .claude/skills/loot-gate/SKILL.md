@@ -25,6 +25,8 @@ python3 -I .claude/skills/loot-gate/audit_loot.py <WORK_DIR>/mods --mod <jar 名
 
 - 用條件擋的：例如 `artifacts:artifact_rarity_adjusted_chance` 會讀 config。
 - 寫在程式碼裡的：例如結構生成時放的實體、怪物戴的裝備。
+- **pool 層的條件**：腳本只看 entry 權重，不看 pool 的 `conditions`。Artifacts 營地箱的寶物 pool 有 `random_chance` 0.3，只看權重會把附魔金蘋果算成 7.7%，實際是 2.3%（2026-12-09）。算機率前先看 pool 有沒有條件，再用探針抽樣對數字。
+- **TaCZ 槍包的注入**：不是 Forge 的 loot modifier，而是槍包裡的 `data/<ns>/tacz_loot_injectors/*.json`（由 `tacz:loot_table_injector` 讀）。加新槍包時，要到 server 的 `tacz/` 底下另外找。
 
 讀 jar 用 `python3 scripts/find_in_jars.py --show <路徑> --mod <mod>`。
 
