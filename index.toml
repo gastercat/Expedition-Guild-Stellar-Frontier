@@ -162,19 +162,19 @@ hash = "6e771efc5ab205f9a46d5ef74675e7b9ceca4703c2b93c1b200cc60b18cbeca8"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/thunder_bow.json"
-hash = "5cfd83c2a3114f390e410e7740803272cdc7b599d63a1eee1358caab5b1bc624"
+hash = "f701780bc8581dade88c34a95b27a05e4e3713caa46cbb15b936650359fbcdc3"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/thunder_bow_pulling_0.json"
-hash = "29a49e8220bd777c21f215ceeb3e1fb411880d6ca7919fa77ecc5e41019df99c"
+hash = "a5b4cc475764a97d2d881da86c8b3e832001bc31b4baff0f4400f8988459ea7a"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/thunder_bow_pulling_1.json"
-hash = "b0aa7e2330a4217f8d8b19613c263b56217e3796d9bd1a6b61f06662a0d9e92d"
+hash = "34b04a7c1fd3acbf224775ffbe9e8cf96c79495470169125b25dc48e7c09400f"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/thunder_bow_pulling_2.json"
-hash = "a98094a1d84b8862baad73469d84ac27815b294d4b961170042efba1180c97c4"
+hash = "5fa9eca19f877119139a0c442d13881688ef6945079e6a53832ca158a3cc380c"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/spell_icons/elemental_surge.png"

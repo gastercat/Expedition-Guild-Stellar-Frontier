@@ -50,16 +50,55 @@ ARROW = ['#3A3550', '#6E6890', '#5CE1FF', '#7A4DFF']
 DEPTH = {'limb': 1.0, 'scale': 1.0, 'bolt': 1.5, 'mount': 1.5, 'crystal': 2.0,
          'arc': 1.0, 'string': 0.5, 'arrow': 0.5}
 
-# Iron and Fire's dragonbone_bow.json hand transforms, plus vanilla
-# item/generated's ground, head and fixed.
+# How much bigger than the dragonbone bow it is in hand, on the ground and in
+# a frame. 1.0 was too small next to Rainfall Serenity (Project Maintainer, in
+# game, 2026-12-10). The hotbar icon stays 1.0.
+HAND_SIZE = 2.0
+# The crystal's centre in model units from the model's centre: front-view
+# (CX, 0) = (-7, 0) pixels, turned 45 degrees onto the grid, half a unit a
+# pixel (see front()). Kept in step with CX by an assert in main().
+GRIP = (-7 / math.sqrt(2) * 0.5, 7 / math.sqrt(2) * 0.5, 0.0)
+WORLD_SIZE = 1.5
+
+
+def scaled(scale, k):
+    return [round(v * k, 3) for v in scale]
+
+
+def keep_grip(t, rotation, scale_from, scale_to):
+    """Translation that keeps the grip where it was when the scale changes.
+
+    Minecraft places a vertex v (model units from the centre) at
+    t + R(s v), R = rotationXYZ in degrees (ItemTransform). The crystal sits
+    GRIP units from the centre, so growing the model would carry the grip out
+    of the hand; move t back by R(grip) times the change in scale.
+    """
+    rx, ry, rz = (math.radians(a) for a in rotation)
+    def rot_x(v):
+        return (v[0], v[1] * math.cos(rx) - v[2] * math.sin(rx), v[1] * math.sin(rx) + v[2] * math.cos(rx))
+    def rot_y(v):
+        return (v[0] * math.cos(ry) + v[2] * math.sin(ry), v[1], -v[0] * math.sin(ry) + v[2] * math.cos(ry))
+    def rot_z(v):
+        return (v[0] * math.cos(rz) - v[1] * math.sin(rz), v[0] * math.sin(rz) + v[1] * math.cos(rz), v[2])
+    g = rot_x(rot_y(rot_z(GRIP)))   # rotationXYZ = Rx * Ry * Rz
+    return [round(t[k] - g[k] * (scale_to[k] - scale_from[k]), 3) for k in range(3)]
+
+
+def hand(rotation, translation, scale_from, k):
+    scale_to = scaled(scale_from, k)
+    return {'rotation': rotation, 'translation': keep_grip(translation, rotation, scale_from, scale_to), 'scale': scale_to}
+
+
+# Ice and Fire's dragonbone_bow.json hand transforms (vanilla's bow, with its
+# 2D texture stretched), plus vanilla item/generated's ground, head and fixed.
 DISPLAY = {
-    'thirdperson_righthand': {'rotation': [-80, 260, -40], 'translation': [-1, -2, 2.5], 'scale': [1.2, 0.9, 1.2]},
-    'thirdperson_lefthand': {'rotation': [-80, -280, 40], 'translation': [-1, -2, 2.5], 'scale': [1.2, 0.9, 1.2]},
-    'firstperson_righthand': {'rotation': [0, -90, 25], 'translation': [1.13, 3.2, 1.13], 'scale': [0.88, 0.68, 0.88]},
-    'firstperson_lefthand': {'rotation': [0, 90, -25], 'translation': [1.13, 3.2, 1.13], 'scale': [0.88, 0.68, 0.88]},
-    'ground': {'rotation': [0, 0, 0], 'translation': [0, 2, 0], 'scale': [0.5, 0.5, 0.5]},
+    'thirdperson_righthand': hand([-80, 260, -40], [-1, -2, 2.5], [1.0, 1.0, 1.0], HAND_SIZE),
+    'thirdperson_lefthand': hand([-80, -280, 40], [-1, -2, 2.5], [1.0, 1.0, 1.0], HAND_SIZE),
+    'firstperson_righthand': hand([0, -90, 25], [1.13, 3.2, 1.13], [0.68, 0.68, 0.68], HAND_SIZE),
+    'firstperson_lefthand': hand([0, 90, -25], [1.13, 3.2, 1.13], [0.68, 0.68, 0.68], HAND_SIZE),
+    'ground': {'rotation': [0, 0, 0], 'translation': [0, 2, 0], 'scale': scaled([0.5, 0.5, 0.5], WORLD_SIZE)},
     'head': {'rotation': [0, 180, 0], 'translation': [0, 13, 7], 'scale': [1, 1, 1]},
-    'fixed': {'rotation': [0, 180, 0], 'translation': [0, 0, 0], 'scale': [1, 1, 1]},
+    'fixed': {'rotation': [0, 180, 0], 'translation': [0, 0, 0], 'scale': scaled([1, 1, 1], WORLD_SIZE)},
     'gui': {'rotation': [0, 0, 0], 'translation': [0, 0, 0], 'scale': [1, 1, 1]},
 }
 
@@ -269,14 +308,22 @@ def preview(grids, out_dir, cols):
     print('preview', out_dir / 'thunder_bow_states.png')
 
 
+# Ice and Fire's own transforms, kept for the plain dragonbone bow.
+IAF_DISPLAY = {
+    'thirdperson_righthand': {'rotation': [-80, 260, -40], 'translation': [-1, -2, 2.5], 'scale': [1.2, 0.9, 1.2]},
+    'thirdperson_lefthand': {'rotation': [-80, -280, 40], 'translation': [-1, -2, 2.5], 'scale': [1.2, 0.9, 1.2]},
+    'firstperson_righthand': {'rotation': [0, -90, 25], 'translation': [1.13, 3.2, 1.13], 'scale': [0.88, 0.68, 0.88]},
+    'firstperson_lefthand': {'rotation': [0, 90, -25], 'translation': [1.13, 3.2, 1.13], 'scale': [0.88, 0.68, 0.88]},
+}
+
+
 def write_override():
     """Ice and Fire's own model, with our CustomModelData branch after its
     overrides (the last match wins)."""
     model = {
         'parent': 'item/generated',
         'textures': {'layer0': 'iceandfire:item/dragonbone_bow'},
-        'display': {k: DISPLAY[k] for k in ('thirdperson_righthand', 'thirdperson_lefthand',
-                                            'firstperson_righthand', 'firstperson_lefthand')},
+        'display': IAF_DISPLAY,
         'overrides': [
             {'predicate': {'pulling': 1}, 'model': 'iceandfire:item/dragonbone_bow_pulling_0'},
             {'predicate': {'pulling': 1, 'pull': 0.65}, 'model': 'iceandfire:item/dragonbone_bow_pulling_1'},
@@ -292,6 +339,7 @@ def write_override():
 
 
 def main():
+    assert abs(GRIP[0] - CX / math.sqrt(2) * 0.5) < 1e-9, 'GRIP is out of step with CX'
     cols = palette()
     grids = [render(s) for s in range(4)]
     OUT_MODELS.mkdir(parents=True, exist_ok=True)
