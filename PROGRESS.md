@@ -67,13 +67,14 @@
 
 - [x] **Cataclysm**：結構與自然生成全關（加入 mod 的同一個 PR）。
 - [ ] **Artifacts**（高）：37 個 loot modifier 把約 40 種飾品塞進原版箱子（村莊、地牢、沉船等），Ch0 就拿得到，繞過遺物鑑定所。Project Maintainer 決定關掉箱子注入，下一個 PR。
-- [ ] **Iron's Spells**（高）：主世界的塔、地下墓穴、喚魔者堡壘等 9 個結構，箱子有隨機法術捲軸、史詩墨水、升級寶珠、獄髓劍，繞過奧術師的捲軸階梯與 `eg_iss_gates.js` 的墨水鎖。
+- [x] **Iron's Spells**：地下墓穴（死者之王的老巢）、破冰船殘骸、城塞、古戰場不生成；其他結構的箱子和塞進原版箱子的戰利品（遠古都市、要塞圖書館等）只出普通、罕見墨水，捲軸品質上限 0.5。還沒處理：法師類怪物自己的掉落表。
 - [ ] **暮色森林**（中）：箱子有騎士金屬、鋼葉裝備、魅力護符，還有幽靈騎士與烏爾惡魂的頭像（鑑定所的進階抽獎券）。
 - [ ] **Ice and Fire**（中）：龍穴已關，但蛇髮女妖神殿、九頭蛇洞穴、獨眼巨人洞穴、塞壬島、陵墓、墓地、精靈村還會生成；蛇髮女妖的頭能一擊石化。
 - [ ] **Terramity**（中）：17 個結構，大多在主世界，箱子有大量戒指、護符、信號槍等飾品。
 - [ ] **附魔金蘋果**（低）：Dungeon Crawl、Ice and Fire、Iron's、Ad Astra、Artifacts 等至少 7 個來源。
 - [ ] **終界城的鞘翅**（低）：終界 Ch5 之後才開，可以先不動。
 - 已經處理過的：Simply Swords 傳說武器（`uniqueLootTableWeight: 0`）、Enigmatic（`CustomDungeonLootEnabled=false`）、Celestisynth 的箱子與結構、Ice and Fire 龍穴、Ad Astra 行星（維度鎖）。
+- 盤點腳本漏抓了 loot modifier 寫在 `forge:loot_table_id` 條件裡的目標（Iron's 注入遠古都市就是這樣被漏掉的）。之後每個 mod 都直接讀 modifier 的 `conditions`。
 - 還沒掃：原版結構本身（堡壘遺跡的獄髓、附魔金蘋果等，不在 mod jar 裡）。
 
 ## rc1 回饋的決定（2026-12-08）
