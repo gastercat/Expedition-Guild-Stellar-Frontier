@@ -71,7 +71,7 @@ const RALLY_SECONDS = 5
 const RALLY_AMPLIFIER = 1       // 1 = Regeneration II
 // Hostile mobs whose mob category may not be MONSTER, so isMonster() could
 // miss them. Bosses take the taunt on purpose: Vanguard holds the boss.
-const TAUNT_EXTRA_TYPES = ['iceandfire:fire_dragon']
+const TAUNT_EXTRA_TYPES = ['iceandfire:fire_dragon', 'iceandfire:ice_dragon', 'iceandfire:lightning_dragon']
 // Dragons fly well out of the normal 12-block reach, so the extra types above
 // are taunted from a larger box (24 until 2026-12-08; RC saw 30-50 blocks).
 const DRAGON_TAUNT_RADIUS = 64

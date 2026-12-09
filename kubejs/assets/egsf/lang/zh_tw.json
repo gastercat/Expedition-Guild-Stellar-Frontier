@@ -14,5 +14,20 @@
   "name.egsf.scorched_vanguard": "焦土先鋒",
   "name.egsf.scorched_captain": "焦土隊長",
   "name.egsf.dragon_herald": "火龍的使者",
-  "item.egsf.corona_judgment": "日冕聖裁 · 焚天"
+  "item.egsf.corona_judgment": "日冕聖裁 · 焚天",
+  "item.egsf.dragonbone_dust": "龍骨粉",
+  "item.egsf.dragonsteel_blank_fire": "火龍鋼胚料",
+  "item.egsf.dragonsteel_blank_ice": "冰龍鋼胚料",
+  "item.egsf.dragonsteel_blank_lightning": "雷龍鋼胚料",
+  "item.egsf.incomplete_dragonsteel_blank_fire": "未完成的火龍鋼胚料",
+  "item.egsf.incomplete_dragonsteel_blank_ice": "未完成的冰龍鋼胚料",
+  "item.egsf.incomplete_dragonsteel_blank_lightning": "未完成的雷龍鋼胚料",
+  "egsf.ch6_ice_dragon": "公會討伐令：冰龍封境",
+  "egsf.ch6_ice_dragon_squad": "公會討伐令：冰龍封境（小隊）",
+  "egsf.ch6_ice_dragon_full": "公會討伐令：冰龍封境（滿隊）",
+  "egsf.ch6_lightning_dragon": "公會討伐令：雷龍空襲",
+  "egsf.ch6_lightning_dragon_squad": "公會討伐令：雷龍空襲（小隊）",
+  "egsf.ch6_lightning_dragon_full": "公會討伐令：雷龍空襲（滿隊）",
+  "name.egsf.ice_dragon_herald": "冰龍的使者",
+  "name.egsf.lightning_dragon_herald": "雷龍的使者"
 }
