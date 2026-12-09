@@ -30,14 +30,13 @@ KNOWN_MODS = {
     "resourceful_lib": ["resourceful-lib", "resourceful_lib"],
 }
 
-# Create 6 與 Twilight Forest 已在 v0.8.x 加入，不再列為禁止線索。
+# Create 6 與 Twilight Forest 已在 v0.8.x 加入，L_Ender's Cataclysm 在 2026-12-09 加入，不再列為禁止線索。
 FORBIDDEN_HINTS = [
     "fabric",
     "quilt",
     "appliedenergistics2",
     "ae2",
     "minecolonies",
-    "cataclysm",
     "blue-skies",
     "blueskies",
 ]

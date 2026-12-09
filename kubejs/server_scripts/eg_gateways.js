@@ -55,7 +55,7 @@ const GATE_SELF_SCALING = ['irons_spellbooks:dead_king']
 const GATE_BOSS_MAX_HEALTH = 10000   // ceiling for bosses that scale themselves
 const GATE_CAP_MODIFIER_ID = 'egsf.gate_boss_cap'
 // Warrants the quests hand out; egsf_warrant refuses anything else.
-const GATE_WARRANTS = ['ch4_dead_king', 'ch5_scorched_vanguard', 'ch5_fire_dragon']
+const GATE_WARRANTS = ['ch4_dead_king', 'ch5_scorched_vanguard', 'ch5_fire_dragon', 'ch6_ice_dragon', 'ch6_lightning_dragon']
 const GATE_PARTY_NAMES = { '': '單人', '_squad': '小隊', '_full': '滿隊' }
 const FTBTeamsAPI = Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI')
 

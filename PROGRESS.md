@@ -61,6 +61,32 @@
 - **主選單**：FancyMenu 版面在不同解析度的排版。
 - **FTB Ultimine 連鎖鍵**：`config/defaultoptions/keybindings.txt` 裡只有 Ultimine 用 `` ` ``，沒有衝突；進遊戲確認一次就好。
 
+## Ch6 龍鋼灌注（2026-12-09，1.0 後）
+
+設計見 `04` §13.3「龍鋼灌注」。Ch6 仍隱藏，這一批只在本機 server 確認能載入，遊戲內都還沒測：
+
+- Create 前處理（龍骨粉、龍爐磚、龍骨方塊、三種元素胚料）與龍爐配方（胚料 + 龍血）。
+- 輸入口旁的超熱烈焰人燃燒室代替龍息（`eg_dragonsteel.js`）。
+- 冰龍封境、雷龍空襲討伐令（各 15000 血，Project Maintainer 試打後再調），火龍討伐令多發火龍血。
+- 之後：龍鋼錠換職業裝備（龍鋼星鑄、雷龍鋼彈道核心槍、冰龍鋼法器）、Cataclysm 升階 Boss 討伐令、清掉 Ch6 舊的占位任務。
+
+## 結構與戰利品盤點（2026-12-09）
+
+加入 Cataclysm 時，掃過 server 上每個 jar 的結構（78 個）、箱子戰利品表與 loot modifier（352 個來源），找會讓玩家跳章的東西。Project Maintainer 決定一個 mod 一個 PR 處理，每個都先確認要不要保留：
+
+- [x] **Cataclysm**：結構與自然生成全關（加入 mod 的同一個 PR）。
+- [x] **Artifacts**：只從遺物鑑定所拿。箱子注入、考古、寶箱怪、怪物戴飾品、永恆牛排都用 `config/artifacts/common.json5` 關掉，地底營地保留。
+- [x] **Iron's Spells**：地下墓穴（死者之王的老巢）、破冰船殘骸、城塞、古戰場不生成；其他結構的箱子和塞進原版箱子的戰利品（遠古都市、要塞圖書館等）只出普通、罕見墨水，捲軸品質上限 0.5。法師類怪物（祭司、火焰法師、冰霜法師、喚魔大師、藥劑師、邪教徒）的掉落表也用同一套規則；喚魔者、烈焰使者偶爾掉的法術書保留。
+- [x] **暮色森林**：盤點後決定不動（2026-12-09）。所有箱子都在維度裡，傳送門 Ch2 之後才放行；暮色森林自己的 `tfEnforcedProgression`（預設開）讓越強的箱子藏在越後面的 Boss 之後；頭像出現在 Boss 箱子是因為 `boss_drop_chests = true`，打贏才有，正是鑑定所的抽獎券；拆解台已用 `disableUncraftingTable = true` 關掉（也不出現在戰利品）。2 個 loot modifier 是火焰鎬冶煉和巨人鎬，不注入原版箱子。
+- [x] **Ice and Fire**：蛇髮女妖神殿、九頭蛇洞穴不生成（清空 biome tag）；陵墓保留，箱子拿掉冰龍之血、冰龍之心（Ch6 龍鋼要從討伐令拿）。獨眼巨人洞穴、塞壬島、墓地、精靈村不動。陵墓箱子還有龍骨（權重 12），Ch5 前鋒神裝要交 8 根，之後要不要拿掉再看。
+- [x] **龍穴、龍巢的 `/locate`**：原本只用 config 生成機率 0 關掉，`/locate` 會讓 server 卡約 40 秒。改成覆寫 6 個結構檔 `biomes: []`，0.1 秒回「找不到」。tag 不能清空，百合花與龍骸骨也用它們。
+- [x] **Terramity**：試煉尖塔不生成（Ch0 就能召喚試煉守護者，掉高階鍛造模板）；主世界 5 種箱子拿掉「+」飾品、淚石戒指、獵頭與抗投射物護符，遠古露頭拿掉遠古殘骸與獄髓碎片（`scripts/build_terramity_chest_loot.py`）。下界結構、樂譜注入不動。超級／究極嗅探獸與甘道夫（Boss）怎麼召喚還沒查，之後補。
+- [ ] **附魔金蘋果**（低）：Dungeon Crawl、Ice and Fire、Iron's、Ad Astra、Artifacts 等至少 7 個來源。
+- [ ] **終界城的鞘翅**（低）：終界 Ch5 之後才開，可以先不動。
+- 已經處理過的：Simply Swords 傳說武器（`uniqueLootTableWeight: 0`）、Enigmatic（`CustomDungeonLootEnabled=false`）、Celestisynth 的箱子與結構、Ice and Fire 龍穴、Ad Astra 行星（維度鎖）。
+- 盤點腳本漏抓了 loot modifier 寫在 `forge:loot_table_id` 條件裡的目標（Iron's 注入遠古都市就是這樣被漏掉的）。之後每個 mod 都直接讀 modifier 的 `conditions`。
+- 還沒掃：原版結構本身（堡壘遺跡的獄髓、附魔金蘋果等，不在 mod jar 裡）。
+
 ## rc1 回饋的決定（2026-12-08）
 
 Project Maintainer 依 RC 回饋逐項決定。

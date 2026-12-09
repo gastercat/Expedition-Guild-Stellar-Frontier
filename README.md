@@ -12,7 +12,7 @@ Expedition Guild: Stellar Frontier 是 Minecraft `1.20.1` Forge 的多人戰役�
 
 - 最新版本是正式版 [`v1.0.0`](https://github.com/gastercat/Expedition-Guild-Stellar-Frontier/releases/tag/v1.0.0)（2026-12-09）。
 - `v1.0.0` 的範圍是 Ch0–5，以 Ice and Fire CE 的火龍作為結局。Ch6–11（星界遠征、職業融合、終局）留到 1.0 之後，目前在任務書裡隱藏。
-- 單人測試過一部分，多人連線與 Windows 內顯還沒完整測過（測試狀態 `PARTIAL`）。遇到問題請照下面「回報問題」回報。
+- 單人測試過一部分，多人連線、非 OP 帳號與 Windows 內顯還沒完整測過（測試狀態 `PARTIAL`）。遇到問題請照下面「回報問題」回報。
 - 進度、待辦與已知問題以 [`PROGRESS.md`](PROGRESS.md) 為準。
 
 ## 怎麼玩
@@ -42,7 +42,7 @@ Expedition Guild: Stellar Frontier 是 Minecraft `1.20.1` Forge 的多人戰役�
 | Gunner（銃士） | 遠程、守城、清怪 | TaCZ 槍械階梯（Ch1 手槍 → Ch5 半自動步槍）、Create 子彈線、弱點觀測鏡、低仇恨被動 |
 | Arcanist（奧術師） | AOE、控場、治療 | Iron's Spells 'n Spellbooks，每章發新的法術捲軸；Ch2–5 法杖階梯；元素湧現 |
 
-三個職業都有自己的防具線，每章換一整套。
+三個職業都有自己的防具線，每章換一整套；Ch5 屠龍之後各有一件公會神裝。拿別職業或還沒解到那一章的裝備，威力只剩 25%。
 
 ## 主要 mod
 

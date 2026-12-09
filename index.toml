@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/artifacts/common.json5"
+hash = "d97a186f23e74423d90232549eae0dc0480697b2e986becae053ff9b778db905"
+
+[[files]]
 file = "config/cosmeticarmorreworked-common.toml"
 hash = "dd31558c1e5c9b2e679519323a197ff718c12a7f134a2fc10fbbf851449e6254"
 
@@ -78,11 +82,11 @@ hash = "dbb3cb6c22c5f102fa305cb9f6219164f858e734f0b7e5d3d10fb613fcb4e92a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "9a0c8b2435b026ebcaa7cd5018cc893d7bcac8fe01116c1e071bea8afcba2b7e"
+hash = "3f7dbd6345a25fc64ba0eb4ea829d26ef7e68763491f7de54de68abe1c5e75ba"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "c723441186893a63c516b041dd4fc64110368c8c6a4d83d97f3bdc7e199d6393"
+hash = "e90d2e643199e0ad7bbcf8b70e5431cdb7c4feb9a536c1a07f39a1e32a19b64d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -146,11 +150,11 @@ hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "8302e71df157a81904b17d8c19f7de1793fc0a004a8f261f8707e0063261d08b"
+hash = "47eb96e7088ebb80d10fbd401e49e915f7e6bbac18e80543ea748232e206f537"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "80f141bf463fa9cdba20ac35d5d97d68dbe77f3ccff44055a7122fe070a6fdab"
+hash = "ec7ccf5f385f2250dea1e90c432935d74ddb11c94cf457b261172fcb457a3563"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -175,6 +179,34 @@ hash = "5be1074493a63e51f6a0d0868eb27c010539313e6794231d2b453e40b711a5a3"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/corona_judgment_ember.png.mcmeta"
 hash = "4c0be797667ed99c0e44e70ad3f7329f6e8a39d9768ba20f8966beb53e0ab317"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/dragonbone_dust.png"
+hash = "07a5591d1cb191b660ab4ec249c377b6c0fb326d47a40eb53dde3d6fa03545a1"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/dragonsteel_blank_fire.png"
+hash = "380a91b50c37a305e5a2eaad0506ac1b77387d6adb1faa9366917465c75e810a"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/dragonsteel_blank_ice.png"
+hash = "cbb238b93103ae1488ad44ca72a01277ab971257169cf1e49d90eece2185e06d"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/dragonsteel_blank_lightning.png"
+hash = "fc87e600059feced16df0d82cd5980a1eeaff7762257da13e549edb25873d8db"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/incomplete_dragonsteel_blank_fire.png"
+hash = "2b0e44a6a87b8e3ba6183691964ca10f7c7c5763fcece3d897175e88378824dc"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/incomplete_dragonsteel_blank_ice.png"
+hash = "975af287c8cae8144496f72e195cfe99fb58be3fd4c7bb388b7c6ccb63563077"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/incomplete_dragonsteel_blank_lightning.png"
+hash = "3c557ecca4d012af502ebc6e61b8354b8ec01d4f9178244c7fe2b5c527f91270"
 
 [[files]]
 file = "kubejs/assets/legendarytooltips/frame_definitions.json"
@@ -203,6 +235,50 @@ hash = "725b37852c530f9089637daa82f6193f51a46189790c338eaa793ac0cccfe3a0"
 [[files]]
 file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
 hash = "fbc75b96b07d0601c0e0e7f4efcbbd0eb21bd9cb6e1630d4c9c28b679c7c165d"
+
+[[files]]
+file = "kubejs/data/cataclysm/forge/biome_modifier/cataclysm_mob_spawns.json"
+hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
+
+[[files]]
+file = "kubejs/data/cataclysm/forge/structure_modifier/cataclysm_mob_spawns.json"
+hash = "a75d5d611e58e3c80bbf0244f82a8a8351c4e8c4aa0f3a1c56da5343aa6d5ae5"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/acropolis_biomes.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/ancient_factory_biomes.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/burning_arena_biomes.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/cursed_pyramid_biomes.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/frosted_prison_biomes.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/ruined_citadel_biomes.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/soul_black_smith_biomes.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/cataclysm/tags/worldgen/biome/has_structure/sunken_city_biomes.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/cataclysm/worldgen/structure/amethyst_nest.json"
+hash = "2c1c5b65e0090dbe5d6a026269454d9a6141e120f65527837b3c6f0b8c60f7a3"
 
 [[files]]
 file = "kubejs/data/celestisynth/forge/biome_modifier/lunar_crater.json"
@@ -450,15 +526,15 @@ hash = "13a88e7d56287dabb26d9fd96a3061bfcaaa63e58aaeeb02759deedcef163706"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch5_fire_dragon.json"
-hash = "989bd45b407918de4a26d5707922adc7231e374d02b30ce9d82c2aca9aa2c436"
+hash = "143fb460603e277b7d33169f7ba3695678158d291c68a6ca3de1ea7cd3c5c603"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch5_fire_dragon_full.json"
-hash = "49da8816a98a0be029e269ac754e2cd3e9bb32f150c9ae05e4bc00b176f1a157"
+hash = "c7a0dd5d56cf259f75f49ca50d7de6dfed878194e74cf8de0294aaa0f67e57fe"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch5_fire_dragon_squad.json"
-hash = "69cc30859795d23796f80d58e451c5c6058f537c993f6776ef7784a126090802"
+hash = "08b70a2441213f26853e81eae8f6ff325a2dcc5f40feec021ecac0c91a1f6a8c"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch5_scorched_vanguard.json"
@@ -473,8 +549,76 @@ file = "kubejs/data/egsf/gateways/ch5_scorched_vanguard_squad.json"
 hash = "4a376a7e4573bc3c16e1fc19e0d13066d41e821f3d69799827e8a34cade81085"
 
 [[files]]
+file = "kubejs/data/egsf/gateways/ch6_ice_dragon.json"
+hash = "a907120698ca94f8c5f3d584c7638a782585cd6374c501bdc7e72f62f2806a53"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch6_ice_dragon_full.json"
+hash = "fc6aad1aa09b4514fbb1fee95d64e5870ef985a9d30c9ff3b91f00b132227ce9"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch6_ice_dragon_squad.json"
+hash = "ecf5683523a1ee8be96f61b7879a24433cd4901c719e83a4f3e1f3ac3e1a9922"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch6_lightning_dragon.json"
+hash = "81e75ee39f2dd39da5c8b33c71499993a46023c11207d9596891ef2188f93d4e"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch6_lightning_dragon_full.json"
+hash = "7aa6e1e8d77c4807f0a6a0557ee70b724e0f19b03151286cb3d3c95bbf41bad5"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch6_lightning_dragon_squad.json"
+hash = "0416fcea6f0499e8dd7f6487f31aca6944e3468b0d22bd3339bf633a079b3c55"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/iss/better_ink.json"
+hash = "cf2eab25041c800e26aef64b017db4fe36fb1c2ce14e0c5c8a82366bb0a99b9f"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/iss/poor_ink.json"
+hash = "9d21b92fe19244a292cdc282b6d9ed397176599f0a4eb68e75154cad26bf2d89"
+
+[[files]]
 file = "kubejs/data/egsf/predicates/forge/tempered_chance.json"
 hash = "b142ef110fde07b42cfd9d9cfa495924391accfe18237ea61d4c56e8e76dfd13"
+
+[[files]]
+file = "kubejs/data/iceandfire/loot_tables/chest/mausoleum_chest.json"
+hash = "1e64eedde84d74ed1a96b5b71ad74ec3642e0d096107ad97cd9483ae3bd727fd"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/gorgon_temple.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/iceandfire/tags/worldgen/biome/structure_gen/hydra_cave.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/iceandfire/worldgen/structure/fire_dragon_cave.json"
+hash = "be699055f755fd95c6ee4fff85c2fda48d6867c62ab5a31cd9fea28fd48d88ac"
+
+[[files]]
+file = "kubejs/data/iceandfire/worldgen/structure/fire_dragon_roost.json"
+hash = "bfe18212596657f1fef16470800d6d2b8cb147d516e647fa2aef797736d0193b"
+
+[[files]]
+file = "kubejs/data/iceandfire/worldgen/structure/ice_dragon_cave.json"
+hash = "d4d17ac18e1bbbab8b4ba7b59f9ee303801dcb01e7e5c4c869a4e15ebd13b4d2"
+
+[[files]]
+file = "kubejs/data/iceandfire/worldgen/structure/ice_dragon_roost.json"
+hash = "818086cf5a6bdeb76cdb30895fb81c762a630e3c34a2b12f964e03563f32765c"
+
+[[files]]
+file = "kubejs/data/iceandfire/worldgen/structure/lightning_dragon_cave.json"
+hash = "524733fa4a852fc124e21bd7caae64c1c888ec540ca3e0c3cf21261543548483"
+
+[[files]]
+file = "kubejs/data/iceandfire/worldgen/structure/lightning_dragon_roost.json"
+hash = "f5a7e46d0ae95ca49c9aa915c3948cd1c35047d731083f40a1349977860b8438"
 
 [[files]]
 file = "kubejs/data/invmod/loot_tables/entities/bug_clawer.json"
@@ -497,8 +641,120 @@ file = "kubejs/data/invmod/loot_tables/entities/wither_skeleton_builder.json"
 hash = "d4da9386fa89b2745b93c8ba1b257c52e4bc27a297679a0412a95b82be090ff2"
 
 [[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/additional_ancient_city_loot.json"
+hash = "28c588778c320272b97a0f7ea1564a904c29746753fe4e49baea7484e23bdee9"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/additional_generic_loot.json"
+hash = "1a7d0850a80e9a80a7531b6fcaccb03b21d80ea9e0faf6652290050c5de4ac13"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/additional_library_loot.json"
+hash = "117c0b7de973bc3bfb0a8ab2e64f5063ab1abab601d53dc875b5a860d7b45a64"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/additional_nether_loot.json"
+hash = "337af89dc455d7ed446352c9574624af255060554c23d2fb6a3048a1f3913a78"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/bookshelf_loot.json"
+hash = "fe9f8c0ad39902dc53cbdeca4ac2a2bd0bd8907a628d5486beeade53171eeb3d"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/evoker_fort.json"
+hash = "7b8a67ba4b4a9cb18e52379b6d8f8aa2f9d9120d7b815940583c5ff985e6e83e"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/filler_storage_loot.json"
+hash = "079907a7f98e4fa09364b101008e60b5258cb128b4156239c50e98381f97639e"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/generic_magic_treasure.json"
+hash = "5f89f38a3543ed6d9620f0d6824f8751569f2894eaf4ee5c22593f9ac0c80219"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/ice_spider_den/dungeon.json"
+hash = "68dcba0dc09e8ad81949b9dda001efaab8eeee692da8351f7e9b180061d94234"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/ice_spider_den/spawner_reward.json"
+hash = "f9f4e54cb2cb77d08e5da45d5d7b38529c9a93b760535a6365c5ee20c2b19e32"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/magic_bookshelf_loot.json"
+hash = "f2751f1a4e622b515b0636fc7c0ddda0ed31ba9e3ceb2f86d15380e8d33ab4a9"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/mangrove_hut.json"
+hash = "7c486da4614d49bf270b4cd141b1b85bd77e85fd09095b57a100b16b7269fb99"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/mountain_tower/ice_barrel.json"
+hash = "75d27cb031487c25be6e883a4152f15e06707e81c65a51dd490172396449172b"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/mountain_tower/mountain_tower.json"
+hash = "1ff7243989c66fcb25952e9ef32d70c58f947b7b21c0c34033874202dbc01753"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/priest_house.json"
+hash = "9ac62decdf902ace4a6f3537bf2d1f6e6336ba306ebbd7350c92514f07afbdbf"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/pyromancer_tower/burnt_chest.json"
+hash = "c09056492de8e7f981f9759f66175981313eb60c0dc5facc3b9c915cdde5adfe"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/pyromancer_tower/pyromancer_basic_storage.json"
+hash = "655481fdf1804bee44a1f3b271e52e4f3d7e9e5d34d37de3deb8efbc14190184"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/chests/pyromancer_tower/pyromancer_supplies.json"
+hash = "75701d3c40c3b4567eaa9d3a51e6a66cd0649949f2533c8ddb0a65ab1af5218c"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/entities/apothecarist.json"
+hash = "bc70b3cce00bddcdf10033a805d34243c0e9efbcad15cbc126de2d5a6258f7cd"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/entities/archevoker.json"
+hash = "db0c300e6dd3ad51b8390aaaaee27f0c1f51c68559f5eac5d00f982c673e2d4d"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/entities/cryomancer.json"
+hash = "aac04787c86ae8720bbb05449251bf4a2d79436eb24ec284e602f593442ad845"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/entities/cultist.json"
+hash = "1dccade97eae2240bd3f50963e4ae52f9088f9472b0ee6b04cebf3787e1fdc32"
+
+[[files]]
 file = "kubejs/data/irons_spellbooks/loot_tables/entities/dead_king.json"
 hash = "1875ba273fc8bde5802148598b2205e2fac02a26426dbf10b685e44a4246bcb0"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/entities/priest.json"
+hash = "3e9dbe4facbd8bc335c34735aac97f1b74331af906b4c6793a3f50638708bade"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/entities/pyromancer.json"
+hash = "bff967ac35e6039b6e33fdf9c243ebf4dd9ab2f1fe81d29d322dd4f23fe17a5e"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/tags/worldgen/biome/has_structure/catacombs.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/tags/worldgen/biome/has_structure/impaled_icebreaker.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/worldgen/structure/ancient_battleground.json"
+hash = "76cb326020bf857399fb47e706cc37f4ab0c186b2e5b487f4378698b7abb11ac"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/worldgen/structure/citadel.json"
+hash = "2a753819eeec0e7b6a9efad87f8f33a1cd8cb0a046d3d0aded1405709dfcd6f0"
 
 [[files]]
 file = "kubejs/data/lrarmor/armor_data/attacker.json"
@@ -515,6 +771,30 @@ hash = "ce193c614c8d4aee6c2d10595297d4eaf92a2170a8e9927e55f9e8c0e35edec7"
 [[files]]
 file = "kubejs/data/minecraft/tags/functions/load.json"
 hash = "e924e07b8b1d852a5aed5c77d4ba9e268ce5223b01be118625c2453fd7021235"
+
+[[files]]
+file = "kubejs/data/terramity/loot_tables/chests/ancient_outcrop_loot.json"
+hash = "d066ebacc0bd774937dfbc8cc429f6ffd8ec7ed710ee09388934ee55536e706e"
+
+[[files]]
+file = "kubejs/data/terramity/loot_tables/chests/infested_lab_loot.json"
+hash = "66402a64ee60116b673be391ac984cf524e54d4e3fa46cd8d1d4d326a5e7f0e5"
+
+[[files]]
+file = "kubejs/data/terramity/loot_tables/chests/overgrown_facility_loot.json"
+hash = "2032a6e2b398eae7187a864a0ad770b6b79370a55ba048a34d3f802e4d326417"
+
+[[files]]
+file = "kubejs/data/terramity/loot_tables/chests/subterranean_shrine_loot.json"
+hash = "99c13d99c7cecda78d51e973cea19da7a316f969fbbb3aa7e16f36b8f5598f27"
+
+[[files]]
+file = "kubejs/data/terramity/loot_tables/chests/suspicious_shrine_loot.json"
+hash = "e13c84e94e86fc627e144f2f07a2f4cf1912f4d76c87fc008c6cdf3f4c93a889"
+
+[[files]]
+file = "kubejs/data/terramity/tags/worldgen/biome/has_structure/trial_spire_biomes.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
 
 [[files]]
 file = "kubejs/server_scripts/eg_armor_gates.js"
@@ -538,15 +818,19 @@ hash = "8d5d6448a6e324bb704cb56d4e812e0c5a292851757fe85e683bf537ae1ae63d"
 
 [[files]]
 file = "kubejs/server_scripts/eg_dragon_finale.js"
-hash = "642da6dbed3b4fcc1c6dcbddbb34bfb2a0536cd9c887eef13c5a992cfc9b25fd"
+hash = "b813f7c0b8ef95f96cf3b619819b7954804a72156ed3b9a04a18f5fe2eaf8fb9"
+
+[[files]]
+file = "kubejs/server_scripts/eg_dragonsteel.js"
+hash = "b742358ea74763c670f1b3a9ee33620b2e17da6287be487fce7636441656d8dc"
 
 [[files]]
 file = "kubejs/server_scripts/eg_elemental_surge.js"
-hash = "9925caf45eab91a574ac10f001d58e4ee59cc6fc4651f9c14c5034b3145bdebe"
+hash = "92485a85242f4d11e1b0666854847b2de85fe05fa9c4f5d60c7b2c915cf261d1"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gateways.js"
-hash = "e7244becd40d5a08bb53211a054c1ebd03244779a0748914345561777eea33a3"
+hash = "f65b4fbba4445f8635366b2043ffd33ef49d8be2e4af35c67dc58ed36888954a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gear_durability_warning.js"
@@ -570,7 +854,7 @@ hash = "b9604b4fcf2aa97c2c3c3f137a7b7c148b9eaef127d7164ed5cdc1da7ea4bd7f"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gunner_threat.js"
-hash = "555ef8a6325e71f430777bc8680756fa129dd0c84597e54fd4cb1810fe67a767"
+hash = "39c0b1d2fdb61066928bb8c1a036653cb5382a6caa9ad0447f48239539d78fd9"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gunner_weak_point.js"
@@ -582,7 +866,7 @@ hash = "e5ed995ea7cec30026553b15889c7fd65edf4052bac9337635c0615aafb57fde"
 
 [[files]]
 file = "kubejs/server_scripts/eg_iss_gates.js"
-hash = "b337dcaf4fb60f43260ab939c880cf4e04e32f7479d7e56d61beecef9c805288"
+hash = "d07479c10875c5d9405f4af1947fa505bf39433a3ac7da3cf145dd41cf3049b2"
 
 [[files]]
 file = "kubejs/server_scripts/eg_pvp_toggle.js"
@@ -606,7 +890,7 @@ hash = "56872bfaf5715bc50bbc4b0a8637549a11fe5fa4690005cf54e194421ea33e71"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
-hash = "af2eca98138891665838f91d42301226071c3e94a8e1624a0246fbf8ee13186a"
+hash = "1600203135a4e2995af9090a1883833617ff84c305315a1e70d648bc75854538"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_class_item_rarity.js"
@@ -619,6 +903,10 @@ hash = "22f4317cea8de5523da665864d3285f132b90af226ab0ad323ec771a49001ecd"
 [[files]]
 file = "kubejs/startup_scripts/eg_dimension_gates.js"
 hash = "ff61f7148c27c11e523dc60edece7c6de3a9ba45f2286757845b5b20f73bda96"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_dragonsteel_items.js"
+hash = "83e973818eabb8be3978169005e10f3811b4cc4ed0fe4d3c2e0d8c7d1cb7f7cb"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_elemental_surge.js"
@@ -947,6 +1235,11 @@ hash = "ed086cdfde6ba4bb175468a76f3df3b9517aea3fe95b09bed0f1fa70f7caeb6a"
 metafile = true
 
 [[files]]
+file = "mods/l_enders-cataclysm.pw.toml"
+hash = "dfdd246954f9bcfbff66668558b17ba5b3e75a12ba6031c441750a472670fbd8"
+metafile = true
+
+[[files]]
 file = "mods/legendary-tooltips.pw.toml"
 hash = "bc4c7d42fd94d57b020a43dbb3aa3caaa8395c77bd872f252a8302a39b2256a9"
 metafile = true
@@ -954,6 +1247,11 @@ metafile = true
 [[files]]
 file = "mods/lesraisins-armor.pw.toml"
 hash = "0bcee3e13a03d5a5133270a8b846ecb8737f73a532bbc783c8a18960b8490977"
+metafile = true
+
+[[files]]
+file = "mods/lionfish-api.pw.toml"
+hash = "f3b6b7cd660a91a34a4e18010c9eaacaeb7ff306cadfee14431fa25a15b041ec"
 metafile = true
 
 [[files]]

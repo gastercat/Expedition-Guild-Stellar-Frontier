@@ -30,7 +30,7 @@
 // Ice and Fire's DragonAIReturnToRoost only runs while lookingForRoostAIFlag
 // is set, so the first target is given with Mob.setTarget, the same call the
 // Vanguard war cry uses on dragons (confirmed in game 2026-12-03). Flying:1b
-// is a saved field of EntityDragonBase, so it starts in the air. Its health is raised to DRAGON_HEALTH, which
+// is a saved field of EntityDragonBase, so it starts in the air. Its health is raised to its kind's DRAGON_KINDS health, which
 // needs AttributeFix (vanilla caps max health at 1024).
 // Confirmed in game on 2026-12-02: the dragon spawns with 10000 health.
 //
@@ -46,7 +46,17 @@ const DRAGON_DISTANCE = 64 // blocks from the gate, in a random direction (insid
 // never appeared, at the RC either (smoke test 2026-12-07).
 const DRAGON_FULL_TURN = 6.283185307179586 // 2 pi radians
 const DRAGON_TARGET_RANGE = 96 // blocks around the gate that count as "at the fight"
-const DRAGON_HEALTH = 10000
+// Ch6 (2026-12-09): the same warrant pattern summons an ice or a lightning
+// dragon. The herald carries egsf_dragon_kind_<kind> in the gate JSON; a
+// herald without one (the Ch5 gates) calls a fire dragon. The summoned dragon
+// gets the same kind tag, so its health and messages follow. Ch6 health is a
+// first guess the Project Maintainer will tune in game.
+const DRAGON_KINDS = {
+  fire: { entity: 'iceandfire:fire_dragon', name: '火龍', health: 10000 },
+  ice: { entity: 'iceandfire:ice_dragon', name: '冰龍', health: 15000 },
+  lightning: { entity: 'iceandfire:lightning_dragon', name: '雷龍', health: 15000 }
+}
+const KIND_TAG_PREFIX = 'egsf_dragon_kind_'
 const DRAGON_TAG = 'eg_finale_dragon'   // summoned by this script
 const HEALTH_TAG = 'eg_finale_health'   // health already raised
 const HEALTH_UUID = '6f4a1c2e-8b7d-4e5a-9c3f-2d1b0a9e8f77'
@@ -77,27 +87,43 @@ function raiseHealth(entity) {
   const server = entity.getServer()
   // KubeJS renames vanilla getStringUUID to getStringUuid
   const uuid = String(entity.getStringUuid())
-  const extra = DRAGON_HEALTH - entity.getMaxHealth()
+  const health = DRAGON_KINDS[dragonKindOf(entity)].health
+  const extra = health - entity.getMaxHealth()
   entity.addTag(HEALTH_TAG)
   if (extra <= 0) return
   server.runCommand(`attribute ${uuid} minecraft:generic.max_health modifier add ${HEALTH_UUID} eg_dragon_health ${extra.toFixed(1)} add`)
-  server.runCommand(`data modify entity ${uuid} Health set value ${DRAGON_HEALTH}.0f`)
+  server.runCommand(`data modify entity ${uuid} Health set value ${health}.0f`)
   server.scheduleInTicks(5, () => {
     console.info(`[Expedition Guild] Dragon health: ${entity.getHealth()} / ${entity.getMaxHealth()}`)
   })
 }
 
-function summonDragon(server, dimension, home, warning) {
+// 'fire', 'ice' or 'lightning' from an entity's kind tag; fire when it has none.
+function dragonKindOf(entity) {
+  const tags = entity.getTags()
+  const kinds = Object.keys(DRAGON_KINDS)
+  for (let i = 0; i < kinds.length; i++) {
+    if (tags.contains(KIND_TAG_PREFIX + kinds[i])) return kinds[i]
+  }
+  return 'fire'
+}
+
+function isGateDragonType(type) {
+  const t = String(type)
+  return Object.keys(DRAGON_KINDS).some(k => DRAGON_KINDS[k].entity === t)
+}
+
+function summonDragon(server, dimension, home, kind, warning) {
   // "positioned over" (vanilla 1.19.4+) moves to the top of the column, so the
   // dragon never appears inside a building (it got stuck in one in testing).
   // HasHomePosition/HomeArea* are read by Ice and Fire's EntityDragonBase.
   let angle = Math.random() * DRAGON_FULL_TURN
   let x = home.x + Math.round(Math.cos(angle) * DRAGON_DISTANCE)
   let z = home.z + Math.round(Math.sin(angle) * DRAGON_DISTANCE)
-  const nbt = `{AgeTicks:${DRAGON_AGE_TICKS},PersistenceRequired:1b,Flying:1b,Tags:["${DRAGON_TAG}"],` +
+  const nbt = `{AgeTicks:${DRAGON_AGE_TICKS},PersistenceRequired:1b,Flying:1b,Tags:["${DRAGON_TAG}","${KIND_TAG_PREFIX}${kind}"],` +
     `HasHomePosition:1b,HomeAreaX:${home.x},HomeAreaY:${home.y + 10},HomeAreaZ:${home.z}}`
   const command = `execute in ${dimension} positioned ${x}.5 ${home.y} ${z}.5 ` +
-    `positioned over motion_blocking run summon iceandfire:fire_dragon ~ ~${DRAGON_HEIGHT} ~ ${nbt}`
+    `positioned over motion_blocking run summon ${DRAGON_KINDS[kind].entity} ~ ~${DRAGON_HEIGHT} ~ ${nbt}`
   // runCommand (not Silent) so a failing summon shows up in the log
   server.runCommand(command)
   server.tell(warning)
@@ -114,16 +140,17 @@ function onHerald(herald) {
   const home = { x: Math.floor(herald.getX()), y: Math.floor(herald.getY()), z: Math.floor(herald.getZ()) }
   saveHome(server, home)
   const dimension = String(herald.level.dimension)
-  server.scheduleInTicks(20, () => summonGateDragon(server, dimension, home))
+  const kind = dragonKindOf(herald)
+  server.scheduleInTicks(20, () => summonGateDragon(server, dimension, home, kind))
 }
 
 // The flag goes up together with the summon, not when the herald appears:
 // a retreat check in the 20 ticks between would find no dragon yet and
 // switch the watch off.
-function summonGateDragon(server, dimension, home) {
+function summonGateDragon(server, dimension, home, kind) {
   server.persistentData.putBoolean(GATE_DRAGON_FLAG, true)
-  summonDragon(server, dimension, home,
-    '§c[公會警報] 使者點燃了信號，遠方傳來翅膀拍動的聲音。火龍正朝討伐令飛來，守住陣地！')
+  summonDragon(server, dimension, home, kind,
+    `§c[公會警報] 使者點燃了信號，遠方傳來翅膀拍動的聲音。${DRAGON_KINDS[kind].name}正朝討伐令飛來，守住陣地！`)
 }
 
 // Runs every RETREAT_CHECK_TICKS while GATE_DRAGON_FLAG is set: the gate
@@ -139,7 +166,7 @@ function dragonRetreatCheck(server) {
       heralds++
       return
     }
-    if (!tags.contains(DRAGON_TAG) || String(e.type) !== 'iceandfire:fire_dragon') return
+    if (!tags.contains(DRAGON_TAG) || !isGateDragonType(e.type)) return
     // A slain dragon stays as a corpse that isAlive() does not rule out:
     // only isModelDead() tells them apart (see the header).
     if (e.isModelDead()) slain++
@@ -159,9 +186,10 @@ function dragonRetreatCheck(server) {
   if (heralds > 0) return
   // The gate failed or nobody is near it: the dragon leaves, without a corpse
   // (a corpse could be dissected for the heart without finishing the gate).
+  const name = DRAGON_KINDS[dragonKindOf(dragons[0])].name
   dragons.forEach(d => d.discard())
   server.persistentData.putBoolean(GATE_DRAGON_FLAG, false)
-  server.tell('§6[公會] 火龍失去了耐心，振翅飛離了戰場。回公會重新申請討伐令吧。')
+  server.tell(`§6[公會] ${name}失去了耐心，振翅飛離了戰場。回公會重新申請討伐令吧。`)
   console.info(`[Expedition Guild] Gate dragon retreated (${dragons.length})`)
 }
 
@@ -195,7 +223,7 @@ function aimDragon(dragon) {
 
 function onLivingSpawned(entity) {
   if (!entity.isLiving()) return
-  if (String(entity.type) !== 'iceandfire:fire_dragon') {
+  if (!isGateDragonType(entity.type)) {
     if (entity.getTags().contains(HERALD_TAG)) onHerald(entity)
     return
   }
