@@ -61,6 +61,21 @@
 - **主選單**：FancyMenu 版面在不同解析度的排版。
 - **FTB Ultimine 連鎖鍵**：`config/defaultoptions/keybindings.txt` 裡只有 Ultimine 用 `` ` ``，沒有衝突；進遊戲確認一次就好。
 
+## 結構與戰利品盤點（2026-12-09）
+
+加入 Cataclysm 時，掃過 server 上每個 jar 的結構（78 個）、箱子戰利品表與 loot modifier（352 個來源），找會讓玩家跳章的東西。Project Maintainer 決定一個 mod 一個 PR 處理，每個都先確認要不要保留：
+
+- [x] **Cataclysm**：結構與自然生成全關（加入 mod 的同一個 PR）。
+- [ ] **Artifacts**（高）：37 個 loot modifier 把約 40 種飾品塞進原版箱子（村莊、地牢、沉船等），Ch0 就拿得到，繞過遺物鑑定所。Project Maintainer 決定關掉箱子注入，下一個 PR。
+- [ ] **Iron's Spells**（高）：主世界的塔、地下墓穴、喚魔者堡壘等 9 個結構，箱子有隨機法術捲軸、史詩墨水、升級寶珠、獄髓劍，繞過奧術師的捲軸階梯與 `eg_iss_gates.js` 的墨水鎖。
+- [ ] **暮色森林**（中）：箱子有騎士金屬、鋼葉裝備、魅力護符，還有幽靈騎士與烏爾惡魂的頭像（鑑定所的進階抽獎券）。
+- [ ] **Ice and Fire**（中）：龍穴已關，但蛇髮女妖神殿、九頭蛇洞穴、獨眼巨人洞穴、塞壬島、陵墓、墓地、精靈村還會生成；蛇髮女妖的頭能一擊石化。
+- [ ] **Terramity**（中）：17 個結構，大多在主世界，箱子有大量戒指、護符、信號槍等飾品。
+- [ ] **附魔金蘋果**（低）：Dungeon Crawl、Ice and Fire、Iron's、Ad Astra、Artifacts 等至少 7 個來源。
+- [ ] **終界城的鞘翅**（低）：終界 Ch5 之後才開，可以先不動。
+- 已經處理過的：Simply Swords 傳說武器（`uniqueLootTableWeight: 0`）、Enigmatic（`CustomDungeonLootEnabled=false`）、Celestisynth 的箱子與結構、Ice and Fire 龍穴、Ad Astra 行星（維度鎖）。
+- 還沒掃：原版結構本身（堡壘遺跡的獄髓、附魔金蘋果等，不在 mod jar 裡）。
+
 ## rc1 回饋的決定（2026-12-08）
 
 Project Maintainer 依 RC 回饋逐項決定。

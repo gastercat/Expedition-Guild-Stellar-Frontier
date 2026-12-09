@@ -164,7 +164,11 @@ Vanguard／Gunner／Arcanist 仍是設計方向與 quest／stage framework，不
 
 ### 維度／結構
 
-Ad Astra 與 Twilight Forest 為 `CURRENTLY_INSTALLED`。Dungeon Crawl 也以結構內容存在。Blue Skies、Cataclysm、Terralith、YUNG's series 與 When Dungeons Arise 不存在於目前 metadata。不得從 metadata 存在推論已完成最終維度進度或平衡。
+Ad Astra 與 Twilight Forest 為 `CURRENTLY_INSTALLED`。Dungeon Crawl 也以結構內容存在。
+
+- L_Ender's Cataclysm（`L_Enders_Cataclysm-3.31.jar`，mod ID `cataclysm`，CC BY-NC-ND 4.0，經 Modrinth 下載，project／version `l_enders-cataclysm`／`C3H0azzB`，2026-06）與前置 Lionfish API（`lionfishapi-3.0.jar`，mod ID `lionfishapi`，LGPL-3.0，project／version `lionfish-api`／`CPftDBcY`，需求 `[3.0,)`）為 `CURRENTLY_INSTALLED`，`side = "both"`。Curios（已安裝）是 Modrinth 上標的必要相依，`mods.toml` 沒有列。角色：Ch6／Ch7 比 Ice and Fire 的龍更強的 Boss（焰魔、咒翼靈骸、斯庫拉等 9 隻），之後由公會討伐令召喚。2026-12-09 Project Maintainer 決定**世界生成全關**：大部分結構在主世界（Ch0 就到得了）或下界（Ch3 Naga 之後），比火龍還早，所以 `kubejs/data/cataclysm/` 清空 8 個 `has_structure` biome tag（涵蓋 13 個結構），紫水晶巢的結構定義 `biomes` 改成空清單，`forge/biome_modifier` 與 `forge/structure_modifier` 改成 `forge:none`（關掉深淵使者、骸龍衛兵、紫水晶巨蟹等自然生成；深淵祭司與術士會掉武器）。細節與「不要用 structure set 的 `frequency: 0`」的理由見該資料夾的 `README.md`。Cataclysm 的 config 沒有關結構的開關；每隻 Boss 有 `healthMultiplier`、`damageCap`、`respawner`、`ignoreMobGriefing`，目前沒覆寫。武器、防具共 104 個合成配方目前沒鎖：材料只從 Boss 與結構來，兩者都已關掉；做討伐令時再依章節鎖。jar 有 1 個石材切割配方讀不進去（`azure_seastone_brick_stair_from_stonecutting`，結果為空），是 mod 本身的問題。授權 ND：只用 packwiz 連結下載，材質與模型不能改作。
+
+Blue Skies、Terralith、YUNG's series 與 When Dungeons Arise 不存在於目前 metadata。不得從 metadata 存在推論已完成最終維度進度或平衡。
 
 ## 整合風險等級
 

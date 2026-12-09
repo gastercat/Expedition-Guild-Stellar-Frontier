@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- 加入 L_Ender's Cataclysm，為之後比龍更強的 Boss 做準備。現在世界上不會生成它的結構和怪物，焰魔、咒翼靈骸、斯庫拉這些 Boss 之後會用公會討伐令登場，不會在第 0 章就被人在雪原撞見。
+
 ## v1.0.0
 
 發佈：2026-12-09，GitHub 正式 release（非 pre-release），commit `077b047`，asset `EGSF-v1.0.0.mrpack`（46 MB）。
