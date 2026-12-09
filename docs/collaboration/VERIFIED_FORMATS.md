@@ -559,3 +559,12 @@ Ice and Fire CE 1.2.7 的龍（同一次 `/smoke` 確認，`eg_dragon_finale.js`
 - 指令：`/open_gateway <pos> <gateway> <summoner>`（`command/GatewayCommand`），可以不用珍珠直接開門。
 
 Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#finalizeSpawn` 會數 60 格內的玩家（不含旁觀、創造模式），把最大血量乘上 `1 + 0.4n + 0.1n²`（n 為人數減 1，modifier `player_scale`、`MULTIPLY_TOTAL`）。兩個階段共用同一個血量池，一階的血條只顯示上半段，打到一半時假死再進二階（`DeadKingBoss#tick`）。所以 `eg_gateways.js` 不對它套人數曲線，只限制上限（`GATE_SELF_SCALING`）。
+
+## 公會神裝的自訂光澤（Glint & Glamour 1.9.0）
+
+物品 NBT 寫 `customglint`，由 Glint & Glamour 畫出光澤。用在 `forge/ch6_fire_dragonsteel_starforged.mcfunction` 的 `give`。2026-12-09 Project Maintainer 在遊戲內確認：物品欄和第一人稱手持都看得到，GeckoLib 畫的 Solaris 也有。
+
+- 格式：`customglint:{glowing:1b,layers:[{design:"customglint:textures/glint/<花紋>.png",colors:[I;<色>,...],speed:0.5f,interpolate:1b,scale:1.0f,simultaneous:0b},...]}`，最多 8 層、每層 8 色。花紋名稱是 jar 內 `assets/customglint/textures/glint/*.png` 的檔名。
+- 顏色是 ARGB 的有號 32 位元整數，alpha 是亮度倍率，所以全亮要寫 `0xFF` 開頭，換成有號整數是負數（`#FF3B2F` → `-50385`）。
+- 光澤是疊加混色：顏色越亮、層數越多就越亮。只換顏色不夠亮時，加一層 `sheen` 或 `glow`。
+- 試色不用重新打包：在測試世界的 `datapacks/` 放一個暫時的資料包，每個版本一個 function，`/reload` 後用 `/function` 拿，指令太長打不進聊天框時也這樣做。
