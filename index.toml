@@ -86,7 +86,7 @@ hash = "3f7dbd6345a25fc64ba0eb4ea829d26ef7e68763491f7de54de68abe1c5e75ba"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "2f1afc2dd998ce41b8c7b72c7cdc915cd6872c77c8a96c7ffe6a5131a7c00d59"
+hash = "1f2f3f52473235ad14628490224540a594424c1993884edab33e3cbbd3004323"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -390,15 +390,15 @@ hash = "dfcb0f9e11012df28667bd9bc0de6aa66adf72e034e2ff09d39729d92df6941e"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_assault.mcfunction"
-hash = "fe52e19c2fa0c11c2a1c4359afc5428c839177e27d00c861b51ca0b2baa7f835"
+hash = "5d87cad8dc4b68824290836692614ec03834b0b8e8717e9af75c748b5ca94b9e"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_bow.mcfunction"
-hash = "f61f040eb8c4334837b11d1305c93f85776ee7fb9fe8f777451c2e67da6a3d9d"
+hash = "02dcf52838b9cf132f3a3a6752574ee2b76f2b71bc63f167621f77920d75c9a4"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_marksman.mcfunction"
-hash = "3df16035314f6dea70f4f0bd24ed2b4e206fc277d0d683806bdfbdfbcae37907"
+hash = "2b0e8b170693cc7bf0d85e9a383df6c9f9f35c81ff0527152369044064262fa1"
 
 [[files]]
 file = "kubejs/data/egsf/functions/load.mcfunction"
@@ -922,7 +922,7 @@ hash = "56872bfaf5715bc50bbc4b0a8637549a11fe5fa4690005cf54e194421ea33e71"
 
 [[files]]
 file = "kubejs/server_scripts/eg_thunder_guns.js"
-hash = "c8a478b79b6342274a19ed49b530a331c10398ea0cfb7260d19500d50896f49d"
+hash = "68052627492281c99553328752f2ec34b4b1bd1297d1e7015890c879d1300156"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
@@ -958,7 +958,7 @@ hash = "6132109610f8e1b8a261b1d9f07ae9278e4749dfe47df23cd102792215449f96"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_thunder_marksman.js"
-hash = "516e35307b3e98e815c161af52f7e9b38f83efd6edc3271232c6d4efeca925ec"
+hash = "02cb45f8e9aaae7db5ec7eb3a997de4a4cac17c4f91e6fc6c7161662ddc05ea8"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weak_point_vulnerability.js"
@@ -1504,11 +1504,11 @@ hash = "9ab25ffd133575280025be5c91476804a08846311b1283fd30118bff85a8ffe4"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/en_us.json"
-hash = "b67f78710776be676cba86f70dbf63922ae53f39fa0b43f467fe2d2dc4155353"
+hash = "3ad56cc646c34377c69607bc4e27d6a7e36edd0f8f49b0b99c67186eef302c8a"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/zh_tw.json"
-hash = "4b6e694fc294415cb47d8438406f91cd5a1bfa744eb697794c441fb99ec70b78"
+hash = "164a1eb6e2fa1c4e10fdeb292440d4e748b9fa9cf44d3ace1ef3470263e68d18"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/corona_decree_state_machine.lua"
@@ -1524,11 +1524,11 @@ hash = "075463db41538360ef8ad10dd1eb1b6bf04ba23e8702c0f84b4b8f46a326e20c"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/thunder_assault.png"
-hash = "7d1f06d036bcb285aa42392cac7e695b2dd7cd5d998ea87f3a0a6e49e9217205"
+hash = "61810756d5098daf0c9e44c3f139bf72b32125e6aeee524fe26a803f136259bf"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/thunder_marksman.png"
-hash = "aa41e58777786b00f7634d84d00766f429cffce59a80ee9fc42f8b3ea0cd90fc"
+hash = "e124a9c31ce6ec24bec3a4fbe51934eee036771dcfca83f73011f32a9917f1ab"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/corona_decree.png"
@@ -1540,15 +1540,15 @@ hash = "3c7609816ec2f6131cdeff52ecba6c898be552543ffaca69a0c2f5a2ca6c73ab"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/thunder_assault.png"
-hash = "b4717d53d3d70bc03021947e39904a6cc6339422df1a1cd0bde33bfa7f1a23e2"
+hash = "d98a35da6a549380518ca83f72f3cdc00fa54b24c67c5e66d0ed6f41c6c3090c"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/thunder_marksman.png"
-hash = "8d7d752a635e1858ce0765ad01202351086b6bf9b7a673d14e902636f5ebc1a1"
+hash = "ffdb7b516583ff1f7f4a35cf0ac958b85a8faca4ac3d92c6694cffa4f9043a47"
 
 [[files]]
 file = "tacz/egsf_armory/credits.txt"
-hash = "dcb4c7f065e773b421590cf0a24bf260d08f46d7e3de64b8a3ee3145c3d61251"
+hash = "3492c1ef0ee1f91bd18cc94ce08d2f88be3171f2b29599f60773898fa9bdcb68"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/corona_decree_data.json"
@@ -1556,11 +1556,11 @@ hash = "7532fe50fd012917d24535df04921724c5bef57c5ad5d6f3ee8df36eb7adf048"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/thunder_assault_data.json"
-hash = "7f183429c7e00e3008bcdebf197ee510f4a362dac4c81bfd21633f958952be51"
+hash = "09a36770954563fd7331a21a0d21baafc02796a15623af0e481d825beeb1ca05"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/thunder_marksman_data.json"
-hash = "b65d234c0956e74645462d2ea569de0bea84a143c532439e5d5b809bc356cad7"
+hash = "3c543248341f8c72119b03de2f585c1abc38dfc196348d8cd402a4baa6c003d1"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/index/guns/corona_decree.json"

@@ -29,8 +29,8 @@ egsf:corona_decree_tempered (日冕軍令 · 淬火 / Corona Decree · Tempered)
   procedural colour-case-hardened finish (our own noise pattern), blue on the
   top of the receiver. Shared under CC BY-NC 4.0, non-commercial use only.
 
-egsf:thunder_assault (霆鳴 · 連鎖 / Thunder Roar · Chainbolt)
-egsf:thunder_marksman (穿雲 · 驚雷 / Cloudpiercer · Startling Thunder)
+egsf:thunder_assault (蒼雷天威 · 霆鳴 / Azure Thunder Majesty · Roar)
+egsf:thunder_marksman (蒼雷天威 · 天罰 / Azure Thunder Majesty · Judgment)
   Model, animation, HUD image, sounds and muzzle flash: Daffa's Arsenal by
   DaffaTheOne, CC BY-NC 4.0, https://modrinth.com/mod/daffas-arsenal
   Referenced from the installed mod (daffas_arsenal:gun/scarhahaha_geo and

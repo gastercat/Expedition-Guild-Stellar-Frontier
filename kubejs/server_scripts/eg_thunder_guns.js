@@ -1,11 +1,11 @@
 // Expedition Guild: the Gunner's Ch6 lightning dragonsteel weapons strike back
 //
 // Two of the three Ch6 lines (Project Maintainer, 2026-12-10) have an on-hit
-// effect; the third, 穿雲 · 驚雷, has its anti-air bonus in
+// effect; the third, 蒼雷天威 · 天罰, has its anti-air bonus in
 // kubejs/startup_scripts/eg_thunder_marksman.js.
-// - 霆鳴 · 連鎖 (egsf:thunder_assault): a bullet that hits casts Iron's Chain
+// - 蒼雷天威 · 霆鳴 (egsf:thunder_assault): a bullet that hits casts Iron's Chain
 //   Lightning at level 5 from the target, every 8 s. "Siege chain" in 04 §13.3.
-// - 雷弦 · 龍骨 (iceandfire:dragonbone_bow with EgGear:"thunder_bow"): an
+// - 蒼雷天威 · 雷弦 (iceandfire:dragonbone_bow with EgGear:"thunder_bow"): an
 //   arrow that hits calls down a lightning strike on the target, every 6 s:
 //   a visual-only bolt (no fire, no damage to anyone else) plus 8 magic
 //   damage to the target.

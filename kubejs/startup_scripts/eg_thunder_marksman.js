@@ -1,4 +1,4 @@
-// Expedition Guild: 穿雲 · 驚雷 (egsf:thunder_marksman) hits flying targets harder
+// Expedition Guild: 蒼雷天威 · 天罰 (egsf:thunder_marksman) hits flying targets harder
 //
 // The Gunner's Ch6 marksman line (Project Maintainer, 2026-12-10): a bullet
 // from this gun that hits a target in the air does x1.5 damage, so the line

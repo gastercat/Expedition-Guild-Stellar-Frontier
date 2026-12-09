@@ -1,8 +1,8 @@
-# 鍛造部第 6 章，銃士的精準線：穿雲 · 驚雷。
-# 由 Ch6「鍛造部：穿雲 · 驚雷」的 command reward 呼叫（elevate_perms）。寫法照 ch5_corona_decree：「clear ... 0」只數不扣，數夠了才扣。
+# 鍛造部第 6 章，銃士的精準線：蒼雷天威 · 天罰。
+# 由 Ch6「鍛造部：蒼雷天威 · 天罰」的 command reward 呼叫（elevate_perms）。寫法照 ch5_corona_decree：「clear ... 0」只數不扣，數夠了才扣。
 # 兩條路（Project Maintainer, 2026-12-10）：
 # - 升級：SVD、SKS Tactical 或 SCAR Mk 20＋2 錠雷龍鋼。
-# - 換線：另外兩條線的 Ch6 武器（霆鳴 · 連鎖、雷弦 · 龍骨）任一把＋1 錠雷龍鋼。
+# - 換線：另外兩條線的 Ch6 武器（蒼雷天威 · 霆鳴、蒼雷天威 · 雷弦）任一把＋1 錠雷龍鋼。
 # 先找升級用的舊武器，找不到才看換線；身上有好幾樣時只收第一個找到的。
 # eg_qm_ok：0 = 不收；1..3 = 收第幾種舊武器；11、12 = 收哪一條線的 Ch6 武器。
 scoreboard players set @s eg_qm_ok 0
@@ -13,7 +13,7 @@ execute if score @s eg_qm matches 2.. if score @s eg_qm_ok matches 0 if entity @
 execute if score @s eg_qm matches 1.. if score @s eg_qm_ok matches 0 if entity @s[nbt={Inventory:[{id:"tacz:modern_kinetic_gun",tag:{GunId:"egsf:thunder_assault"}}]}] run scoreboard players set @s eg_qm_ok 11
 execute if score @s eg_qm matches 1.. if score @s eg_qm_ok matches 0 if entity @s[nbt={Inventory:[{id:"iceandfire:dragonbone_bow",tag:{EgGear:"thunder_bow"}}]}] run scoreboard players set @s eg_qm_ok 12
 execute if score @s eg_qm matches 0 run tellraw @s {"text":"[鍛造部] 雷龍鋼一錠都沒有，什麼都沒收。","color":"red"}
-execute if score @s eg_qm matches 1.. if score @s eg_qm_ok matches 0 run tellraw @s {"text":"[鍛造部] 要升級得帶SVD、SKS Tactical 或 SCAR Mk 20和 2 錠雷龍鋼；要換線得帶霆鳴 · 連鎖或雷弦 · 龍骨和 1 錠雷龍鋼。條件不夠，什麼都沒收。","color":"red"}
+execute if score @s eg_qm matches 1.. if score @s eg_qm_ok matches 0 run tellraw @s {"text":"[鍛造部] 要升級得帶SVD、SKS Tactical 或 SCAR Mk 20和 2 錠雷龍鋼；要換線得帶蒼雷天威 · 霆鳴或蒼雷天威 · 雷弦和 1 錠雷龍鋼。條件不夠，什麼都沒收。","color":"red"}
 execute if score @s eg_qm_ok matches 1 run clear @s tacz:modern_kinetic_gun{GunId:"tacz:svd"} 1
 execute if score @s eg_qm_ok matches 2 run clear @s tacz:modern_kinetic_gun{GunId:"tacz:sks_tactical"} 1
 execute if score @s eg_qm_ok matches 3 run clear @s tacz:modern_kinetic_gun{GunId:"tacz:scar_mk20"} 1
@@ -21,5 +21,5 @@ execute if score @s eg_qm_ok matches 1..3 run clear @s iceandfire:dragonsteel_li
 execute if score @s eg_qm_ok matches 11 run clear @s tacz:modern_kinetic_gun{GunId:"egsf:thunder_assault"} 1
 execute if score @s eg_qm_ok matches 12 run clear @s iceandfire:dragonbone_bow{EgGear:"thunder_bow"} 1
 execute if score @s eg_qm_ok matches 11..12 run clear @s iceandfire:dragonsteel_lightning_ingot 1
-execute if score @s eg_qm_ok matches 1.. run give @s tacz:modern_kinetic_gun{GunCurrentAmmoCount:0,GunFireMode:"SEMI",GunId:"egsf:thunder_marksman",display:{Name:'{"text":"","italic":false,"extra":[{"text":"穿","color":"#7A4DFF"},{"text":"雲","color":"#707EFF"},{"text":" ","color":"#66B0FF"},{"text":"·","color":"#5CE1FF"},{"text":" ","color":"#8EEAFF"},{"text":"驚","color":"#C0F2FF"},{"text":"雷","color":"#F2FBFF"}]}',Lore:['{"text":"一道雷沿著槍管走，只等一發。","color":"aqua","italic":true}','{"text":"雷龍在雲裡盤旋了幾百年，","color":"gray","italic":true}','{"text":"現在輪到牠的鋼去打天上的東西。","color":"gray","italic":true}']}}
-execute if score @s eg_qm_ok matches 1.. run tellraw @s {"text":"[鍛造部] 穿雲 · 驚雷 打好了。瞄準鏡會發光，晚上蹲點記得遮一下。","color":"aqua"}
+execute if score @s eg_qm_ok matches 1.. run give @s tacz:modern_kinetic_gun{GunCurrentAmmoCount:0,GunFireMode:"SEMI",GunId:"egsf:thunder_marksman",display:{Name:'{"text":"","italic":false,"extra":[{"text":"蒼","color":"#7A4DFF"},{"text":"雷","color":"#7272FF"},{"text":"天","color":"#6B97FF"},{"text":"威","color":"#64BCFF"},{"text":" ","color":"#5CE1FF"},{"text":"·","color":"#82E8FF"},{"text":" ","color":"#A7EEFF"},{"text":"天","color":"#CCF4FF"},{"text":"罰","color":"#F2FBFF"}]}',Lore:['{"text":"一道雷沿著槍管走，只等一發。","color":"aqua","italic":true}','{"text":"雷龍在雲裡盤旋了幾百年，","color":"gray","italic":true}','{"text":"現在輪到牠的鋼去打天上的東西。","color":"gray","italic":true}']}}
+execute if score @s eg_qm_ok matches 1.. run tellraw @s {"text":"[鍛造部] 蒼雷天威 · 天罰 打好了。瞄準鏡會發光，晚上蹲點記得遮一下。","color":"aqua"}

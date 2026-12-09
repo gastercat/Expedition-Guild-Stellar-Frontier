@@ -1,8 +1,8 @@
 """Paint the textures and inventory icons of the Gunner's Ch6 lightning
 dragonsteel guns:
 
-- egsf:thunder_assault  (霆鳴 · 連鎖): Daffa's Arsenal `scarhahaha` (SCAR-H)
-- egsf:thunder_marksman (穿雲 · 驚雷): Daffa's Arsenal `wawan2000` (WA2000)
+- egsf:thunder_assault  (蒼雷天威 · 霆鳴): Daffa's Arsenal `scarhahaha` (SCAR-H)
+- egsf:thunder_marksman (蒼雷天威 · 天罰): Daffa's Arsenal `wawan2000` (WA2000)
 
 Both models are Daffa's Arsenal by DaffaTheOne (CC BY-NC 4.0). This repaints
 their textures and writes them into our own TaCZ gun pack, tacz/egsf_armory.
@@ -80,7 +80,7 @@ def lit(normal, p, base, scale, seed, cut):
     return BOLT(0.15 + 0.85 * h) if h > 0 else base
 
 
-# ---------------- 霆鳴 · 連鎖 (SCAR-H) ----------------
+# ---------------- 蒼雷天威 · 霆鳴 (SCAR-H) ----------------
 SCAR_PART = {
     'stock_base2': 'stock', 'tiltor2': 'stock', 'stock_pipi2': 'stock', 'buttstock2': 'stock',
     'lower_receiver': 'lower', 'magazine2': 'mag', 'muzzle_default': 'muzzle', 'barrel2': 'barrel',
@@ -116,7 +116,7 @@ def scar_style(part, normal, p, lum, v):
     return steel
 
 
-# ---------------- 穿雲 · 驚雷 (WA2000) ----------------
+# ---------------- 蒼雷天威 · 天罰 (WA2000) ----------------
 def main_bolt(z, y, v):
     """Distance-based single bolt along the barrel: 0 = none, 1 = core."""
     if z > v['bolt_from']:
@@ -185,7 +185,7 @@ VARIANTS = {
     'B': {'scale_size': 2.1, 'scale_glow': 0.8, 'bolt_scale': 0.36, 'bolt_cut': 0.90,
           'bolt_from': 2.0, 'bolt_width': 0.42, 'branch_cut': 0.92},
 }
-CHOSEN = 'A'
+CHOSEN = 'B'  # Project Maintainer, 2026-12-10
 
 
 def paint(g, bones, src, gun, v):
