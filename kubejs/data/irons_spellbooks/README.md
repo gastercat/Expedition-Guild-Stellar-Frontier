@@ -22,4 +22,8 @@
 
 升級 Iron's Spells 後重跑那支 script。死者之王的掉落另外在 `loot_tables/entities/`，不受影響。
 
-還沒處理：Iron's 的法師類怪物（火焰法師、冰霜法師、喚魔大師等）自己的掉落表也有墨水和捲軸。
+## 法師類怪物的掉落
+
+`loot_tables/entities/` 的 `apothecarist`、`archevoker`、`cryomancer`、`cultist`、`priest`、`pyromancer` 也由同一支 script 產生，規則跟箱子一樣（2026-12-09 決定）。原檔每個 pool 都沒有條件，殺一隻就掉一張捲軸加 1–3 次高級墨水池；祭司住在 Iron's 加進原版村莊的祭司小屋，Ch0 就碰得到。
+
+不動的：`dead_king.json` 是手動覆寫的 Ch4 討伐令獎勵（見同資料夾的 README），`necromancer` 的捲軸本來就 ≤ 0.3，喚魔者與烈焰使者偶爾掉的法術書（`additional_evoker_loot`、`additional_blaze_loot`，約 1%，要掠奪）保留當幸運獎。

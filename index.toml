@@ -522,11 +522,11 @@ hash = "4a376a7e4573bc3c16e1fc19e0d13066d41e821f3d69799827e8a34cade81085"
 
 [[files]]
 file = "kubejs/data/egsf/loot_tables/iss/better_ink.json"
-hash = "8b52b4bf1338f7d9bd3bd92a9a9bbce243426015d0c4ffd90f2d92b8890cfbd6"
+hash = "cf2eab25041c800e26aef64b017db4fe36fb1c2ce14e0c5c8a82366bb0a99b9f"
 
 [[files]]
 file = "kubejs/data/egsf/loot_tables/iss/poor_ink.json"
-hash = "bda350362b2997c91af7e1a5bcb742fe6e752fc0b5f01a0736ef1c89631a7b27"
+hash = "9d21b92fe19244a292cdc282b6d9ed397176599f0a4eb68e75154cad26bf2d89"
 
 [[files]]
 file = "kubejs/data/egsf/predicates/forge/tempered_chance.json"
@@ -625,8 +625,32 @@ file = "kubejs/data/irons_spellbooks/loot_tables/chests/pyromancer_tower/pyroman
 hash = "75701d3c40c3b4567eaa9d3a51e6a66cd0649949f2533c8ddb0a65ab1af5218c"
 
 [[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/entities/apothecarist.json"
+hash = "bc70b3cce00bddcdf10033a805d34243c0e9efbcad15cbc126de2d5a6258f7cd"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/entities/archevoker.json"
+hash = "db0c300e6dd3ad51b8390aaaaee27f0c1f51c68559f5eac5d00f982c673e2d4d"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/entities/cryomancer.json"
+hash = "aac04787c86ae8720bbb05449251bf4a2d79436eb24ec284e602f593442ad845"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/entities/cultist.json"
+hash = "1dccade97eae2240bd3f50963e4ae52f9088f9472b0ee6b04cebf3787e1fdc32"
+
+[[files]]
 file = "kubejs/data/irons_spellbooks/loot_tables/entities/dead_king.json"
 hash = "1875ba273fc8bde5802148598b2205e2fac02a26426dbf10b685e44a4246bcb0"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/entities/priest.json"
+hash = "3e9dbe4facbd8bc335c34735aac97f1b74331af906b4c6793a3f50638708bade"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/entities/pyromancer.json"
+hash = "bff967ac35e6039b6e33fdf9c243ebf4dd9ab2f1fe81d29d322dd4f23fe17a5e"
 
 [[files]]
 file = "kubejs/data/irons_spellbooks/tags/worldgen/biome/has_structure/catacombs.json"
