@@ -5,6 +5,10 @@ file = "config/artifacts/common.json5"
 hash = "d97a186f23e74423d90232549eae0dc0480697b2e986becae053ff9b778db905"
 
 [[files]]
+file = "config/cataclysm-common.toml"
+hash = "223a6e4bd8aaf08f03e78eb308889a859c49dbee3695a586bd2622d7ff043955"
+
+[[files]]
 file = "config/cosmeticarmorreworked-common.toml"
 hash = "dd31558c1e5c9b2e679519323a197ff718c12a7f134a2fc10fbbf851449e6254"
 
@@ -86,7 +90,7 @@ hash = "3f7dbd6345a25fc64ba0eb4ea829d26ef7e68763491f7de54de68abe1c5e75ba"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "320f4643c45fab74387cc9f4b4946edc57a55ad9a1a7178e67c6dfefcfffb028"
+hash = "650fbb3d3cbe8d942669d6b1af45efa44a3ad80d4a3823936c6bcb30de28dd85"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -150,11 +154,11 @@ hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "e7e01e3cd2c47164920d2df271cb4ed0b33bf89ac72a83c90970fba43864a44c"
+hash = "63b4d52521ba8e54302ec238bb73a790236777c76df5f63d7d1fb73600b53b18"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "d48854e7f6435c0d9f194ef32725585ac107ae38d05fe2ffe6a3383e880b8dce"
+hash = "d144fc22144cf7601becd345e11778dd8407d232a33d3a43a80af94fca2721a1"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -637,6 +641,18 @@ file = "kubejs/data/egsf/gateways/ch6_ice_dragon_squad.json"
 hash = "ecf5683523a1ee8be96f61b7879a24433cd4901c719e83a4f3e1f3ac3e1a9922"
 
 [[files]]
+file = "kubejs/data/egsf/gateways/ch6_ignis.json"
+hash = "e6b11cd32324e65c7cfcae7f1caafb61f27ff962571f8c87c3fa90cf59a75843"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch6_ignis_full.json"
+hash = "39494faefc2ff3a3dba0c695c27f08fcc3834c7d2dee0c76154105ced8463192"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch6_ignis_squad.json"
+hash = "2dfd3a640fb60c348462527b9c72779fb5c7b063ca6d8218a1275f183e27e27d"
+
+[[files]]
 file = "kubejs/data/egsf/gateways/ch6_lightning_dragon.json"
 hash = "81e75ee39f2dd39da5c8b33c71499993a46023c11207d9596891ef2188f93d4e"
 
@@ -647,6 +663,18 @@ hash = "7aa6e1e8d77c4807f0a6a0557ee70b724e0f19b03151286cb3d3c95bbf41bad5"
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_lightning_dragon_squad.json"
 hash = "0416fcea6f0499e8dd7f6487f31aca6944e3468b0d22bd3339bf633a079b3c55"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch6_netherite_monstrosity.json"
+hash = "d307ce430915d3832929e770e67fa7bf9931b465eae82ad5eb6aae25832bdd09"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch6_netherite_monstrosity_full.json"
+hash = "23899001b89e758495476683a8f4c01d720ef6a1637e7a8065ff5692fcd78852"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch6_netherite_monstrosity_squad.json"
+hash = "ef82fae9198bf8205e1d91bce64c1399c8ed715a014e7d7fc3b9ee42d45cc324"
 
 [[files]]
 file = "kubejs/data/egsf/loot_tables/iss/better_ink.json"
@@ -910,7 +938,7 @@ hash = "589927144f02d8886c75cddc9926a346395b1e91291b48c1a4b8c4b8a5c6962a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gateways.js"
-hash = "f65b4fbba4445f8635366b2043ffd33ef49d8be2e4af35c67dc58ed36888954a"
+hash = "f71648a2a475372368e722464f588364cf452e258b4091a2dae088d36ea17fb2"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gear_durability_warning.js"
@@ -983,6 +1011,10 @@ hash = "ad4e51b1cc30026ac32b1235f9907187b481e7f8a9d2177c98ff85a1df429efd"
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
 hash = "1600203135a4e2995af9090a1883833617ff84c305315a1e70d648bc75854538"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_cataclysm_griefing.js"
+hash = "ed8ee58d9b1f853ec050b90323f1ca78d50c0812293c248086df6b9922d4a323"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_class_item_rarity.js"

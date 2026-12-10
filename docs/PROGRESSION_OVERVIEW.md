@@ -102,7 +102,7 @@ Ch1–3 要不要改成依序解鎖，還沒決定。
 
 | 章 | 標題 | 預告的方向 | 發放的 stage |
 | --- | --- | --- | --- |
-| 6 | 【預告】第 6 章：龍族的回應 | 龍鋼灌注（火、冰、雷龍鋼）、冰龍與雷龍討伐令、換職業裝備（前鋒餘燼終誓 · 星焰、銃士蒼雷天威三條線、奧術師霜淵聖諭 · 凜冬），之後 Cataclysm 升階 Boss | 目前不發（`eg.chapter.6.mid_gear` 等結尾任務做好再接） |
+| 6 | 【預告】第 6 章：龍族的回應 | 龍鋼灌注（火、冰、雷龍鋼）、冰龍與雷龍討伐令、換職業裝備（前鋒餘燼終誓 · 星焰、銃士蒼雷天威三條線、奧術師霜淵聖諭 · 凜冬）、Cataclysm 升階 Boss 討伐令（焰魔、獄髓巨獸），之後結尾任務 | 目前不發（`eg.chapter.6.mid_gear` 等結尾任務做好再接） |
 | 7 | 【預告】第 7 章：星界遠征準備 | Ad Astra 發射準備、材料分艙、Create 加工計畫 | `eg.chapter.7.astral_prep`（`eg.gate.astral_license_preapproved` 留給正式的 Ch7，預告章節不再發） |
 | 8 | 【預告】第 8 章：月球 / 火星前哨站 | 降落點、短期生存、前哨站評級 | `eg.chapter.8.outpost_rating` |
 | 9 | 【預告】第 9 章：跨職業融合 | Spellblade、Arcane Ballistics 等融合職業、星界灌注 | `eg.chapter.9.hybridization`、`eg.gate.fusion_certified` |
