@@ -390,6 +390,98 @@
 		title: "訂單：5.56 彈殼"
 		x: 10.1d
 		y: -1.7d
+	}, {
+		can_repeat: true
+		dependencies: ["C100000000000001"]
+		description: ["10 枚星輝幣換 1 枚白金星輝幣，存起來比較不佔位子。隨時可以換，沒有等待時間。"]
+		icon: "egsf:star_coin_platinum"
+		id: "C100000000000013"
+		rewards: [{
+			count: 1
+			id: "C300000000000013"
+			item: "egsf:star_coin_platinum"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 10L
+			id: "C200000000000013"
+			item: "egsf:star_coin"
+			title: "交出 10 枚"
+			type: "item"
+		}]
+		title: "換成白金星輝幣"
+		x: -2.2d
+		y: -6.0d
+	}, {
+		can_repeat: true
+		dependencies: ["C100000000000001"]
+		description: ["1 枚白金星輝幣換回 10 枚星輝幣。軍需處和討伐令只收星輝幣，付錢前先來這裡換開。隨時可以換，沒有等待時間。"]
+		icon: "egsf:star_coin"
+		id: "C100000000000014"
+		rewards: [{
+			count: 10
+			id: "C300000000000014"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 1L
+			id: "C200000000000014"
+			item: "egsf:star_coin_platinum"
+			title: "交出 1 枚"
+			type: "item"
+		}]
+		title: "換開白金星輝幣"
+		x: -0.8d
+		y: -6.0d
+	}, {
+		can_repeat: true
+		dependencies: ["C100000000000001"]
+		description: ["10 枚白金星輝幣換 1 枚星界星輝幣，等於 100 枚星輝幣。隨時可以換，沒有等待時間。"]
+		icon: "egsf:star_coin_astral"
+		id: "C100000000000015"
+		rewards: [{
+			count: 1
+			id: "C300000000000015"
+			item: "egsf:star_coin_astral"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 10L
+			id: "C200000000000015"
+			item: "egsf:star_coin_platinum"
+			title: "交出 10 枚"
+			type: "item"
+		}]
+		title: "換成星界星輝幣"
+		x: 0.8d
+		y: -6.0d
+	}, {
+		can_repeat: true
+		dependencies: ["C100000000000001"]
+		description: ["1 枚星界星輝幣換回 10 枚白金星輝幣。隨時可以換，沒有等待時間。"]
+		icon: "egsf:star_coin_platinum"
+		id: "C100000000000016"
+		rewards: [{
+			count: 10
+			id: "C300000000000016"
+			item: "egsf:star_coin_platinum"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 1L
+			id: "C200000000000016"
+			item: "egsf:star_coin_astral"
+			title: "交出 1 枚"
+			type: "item"
+		}]
+		title: "換開星界星輝幣"
+		x: 2.2d
+		y: -6.0d
 	}]
 	title: "公會合約板"
 }

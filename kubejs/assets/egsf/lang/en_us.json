@@ -37,5 +37,7 @@
   "egsf.ch6_lightning_dragon_full": "Guild Warrant: Storm Raid (Full Party)",
   "name.egsf.ice_dragon_herald": "Ice Dragon's Herald",
   "name.egsf.lightning_dragon_herald": "Lightning Dragon's Herald",
-  "item.egsf.star_coin": "Star Coin"
+  "item.egsf.star_coin": "Star Coin",
+  "item.egsf.star_coin_platinum": "Platinum Star Coin",
+  "item.egsf.star_coin_astral": "Astral Star Coin"
 }

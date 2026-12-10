@@ -694,8 +694,8 @@
 	}, {
 		can_repeat: true
 		dependencies: ["5A00000000000030"]
-		description: ["先遣隊的門關掉了？交 12 個綠寶石，公會再發一張，一樣整個公會共用。裂隙通量不夠換裝備時，也可以多打幾場。新的這張一樣照申請當下、隊伍在線的人數發，人數變了想換門也可以來這裡。"]
-		icon: "minecraft:emerald"
+		description: ["先遣隊的門關掉了？交 8 枚星輝幣，公會再發一張，一樣整個公會共用。裂隙通量不夠換裝備時，也可以多打幾場。新的這張一樣照申請當下、隊伍在線的人數發，人數變了想換門也可以來這裡。"]
+		icon: "egsf:star_coin"
 		id: "5A00000000000031"
 		rewards: [{
 			command: "egsf_warrant ch5_scorched_vanguard"
@@ -706,10 +706,10 @@
 		}]
 		tasks: [{
 			consume_items: true
-			count: 12L
+			count: 8L
 			id: "EE00000000000541"
-			item: "minecraft:emerald"
-			title: "交 12 個綠寶石"
+			item: "egsf:star_coin"
+			title: "交 8 枚星輝幣"
 			type: "item"
 		}]
 		title: "重新申請討伐令"
@@ -718,8 +718,8 @@
 	}, {
 		can_repeat: true
 		dependencies: ["77AF87B38C8FDB01"]
-		description: ["火龍飛走了、討伐令也沒了？交 12 個綠寶石，公會再發一張屠龍討伐令。下一次先把盾牌和藥水補滿再開門。新的這張一樣照申請當下、隊伍在線的人數發，人數變了想換門也可以來這裡。"]
-		icon: "minecraft:emerald"
+		description: ["火龍飛走了、討伐令也沒了？交 8 枚星輝幣，公會再發一張屠龍討伐令。下一次先把盾牌和藥水補滿再開門。新的這張一樣照申請當下、隊伍在線的人數發，人數變了想換門也可以來這裡。"]
+		icon: "egsf:star_coin"
 		id: "5A00000000000033"
 		rewards: [{
 			command: "egsf_warrant ch5_fire_dragon"
@@ -730,10 +730,10 @@
 		}]
 		tasks: [{
 			consume_items: true
-			count: 12L
+			count: 8L
 			id: "EE00000000000543"
-			item: "minecraft:emerald"
-			title: "交 12 個綠寶石"
+			item: "egsf:star_coin"
+			title: "交 8 枚星輝幣"
 			type: "item"
 		}]
 		title: "重新申請討伐令"

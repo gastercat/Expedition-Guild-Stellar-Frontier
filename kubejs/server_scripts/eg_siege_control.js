@@ -10,7 +10,7 @@
 //
 // 1. Recipes: the Nexus core and every catalyst are removed, so the activity
 //    only opens through Ch4 quests: 「支線：裂隙防衛戰」 gives the core and two
-//    catalysts, 「補充催化劑」 trades 8 emeralds for one more (the same fee as
+//    catalysts, 「補充催化劑」 trades 5 star coins for one more (the same fee as
 //    re-applying for a warrant, so the side activity is not a cheaper flux
 //    farm than the main line). Only the plain catalyst is handed out: the
 //    others do not fit a side activity that ends at wave SIEGE_LAST_WAVE

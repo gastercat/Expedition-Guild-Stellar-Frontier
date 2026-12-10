@@ -62,7 +62,7 @@ hash = "0e07baef67f5798f34dd1f21d24aa3291480de6e4114d0c29485d9ba2d3bb92b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "eced95bd721d45b44a47dff0492b996662048eb7efa26f3eb8d893c40f174968"
+hash = "193457515b91649dbb0f473c39f601ca04d4290cf93b755dfa67012e0a218768"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -74,23 +74,23 @@ hash = "46996c759015fe863abc8d11543461fc7fce1a0636e354764ff86fc36c54361e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/2.snbt"
-hash = "5a18f2fad8b398dfa03247fc1612f0e5039d0bdf863b421f5b6b9309cb9b8c0b"
+hash = "6c59da59600ceb4663cbfa5c7fab25202fcdc593a931d36c72fff7650f59b933"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "8b7f28692175949d5abc46ae2c5d46b55dcfed9fb0302fd8d6b813e70c87629a"
+hash = "b6cacf58f7102123d86637f96fede860baab33917873a7dec3fb16c97c6957a7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "dbb3cb6c22c5f102fa305cb9f6219164f858e734f0b7e5d3d10fb613fcb4e92a"
+hash = "7500da1e979b7a8069a706e1038ff126373c6ee3f9c21e2918b3cab0d670abd4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "3f7dbd6345a25fc64ba0eb4ea829d26ef7e68763491f7de54de68abe1c5e75ba"
+hash = "d139201f823dad4b4752eae56d8ebc3e701e29670b3f2b34166c2ef3da982c9c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "f99fda56f6a72d53c06fba29b26628be2dc9ab224929026298085ea656c6de69"
+hash = "a19e346226019a5d9eb90bda8d97a3e341e197474044eab9b36b001bdb5660dc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -106,7 +106,7 @@ hash = "69c5354aea18991510a2787e161baa6e58936cd018669282395e40c1c3c77ab6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/contracts.snbt"
-hash = "9994f3ad03508433daa989d72f17e6c5a884033ba8ac8889f2636583ba3c6c5a"
+hash = "7d788b547aabbfa0e489389aac656f6bc60c2d342739ecf3d360a804cc0b4759"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
@@ -158,11 +158,11 @@ hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "fd1fbadd4d56dd5c51019e1e318db40d2455ce2f97d8e6a3c02357d15eb99f1b"
+hash = "cd02df3007fc0ea1a97b1f57d2a635f5f26ab99ae3c017e6e9f011a5573826b5"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "66ef40082aeaf4815864b7455cef7536d4edb11f9ec4a22c8da48bdf97277f7f"
+hash = "7925871e04a6b6a8a4a972615b31d78d5c47a0828b851e42a95c3f36565dcc55"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -255,6 +255,14 @@ hash = "3c557ecca4d012af502ebc6e61b8354b8ec01d4f9178244c7fe2b5c527f91270"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/star_coin.png"
 hash = "6429d71064e382baa97b63a06c44170e1fac42d96e678a4ef1266b51b5fb59fb"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/star_coin_astral.png"
+hash = "d121834ca2dca9946dae60fc2dcdfa9f114fdd3926478d850e7816fd5906b910"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/star_coin_platinum.png"
+hash = "c496bad915e7886c6ec642f48a384b64efec5d06ac23ca88dc47413231d5ee32"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/thunder_bow.png"
@@ -582,15 +590,15 @@ hash = "8f257dce1975b728870976a623cd8383d294b78a62333a6ba42122ffaea7afb4"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/pay/ch1.mcfunction"
-hash = "c118f502365a61f30172cbbebd17d6cc2de03e257b99cb59b190ede55de6f293"
+hash = "429389cf5be120ee6df616b8db08ec18999cd099a6b483c16f444f09738ad89a"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/pay/ch2.mcfunction"
-hash = "9ef23fb263864cf254e5f8157d56b6232fd3aa48afd35e8b0db709ef49a934e9"
+hash = "f4b509e62f6ae042ae9a81905c6c6eb52c4655dce1f1368fe8b6ae973685575e"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/pay/ch3.mcfunction"
-hash = "a097b6d011fe06b1131da33cce839ac70df6f59e3362b57e98bfb0ff500eaaff"
+hash = "c61c7156224ab865b3203a111d4aec5547b487473199d78a98998e4b14e48af9"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/pay/ch4.mcfunction"
@@ -994,7 +1002,7 @@ hash = "4f441b37c1c7069661deb55fd350b361f63a5908bae3bbc9468c116305ed69ba"
 
 [[files]]
 file = "kubejs/server_scripts/eg_siege_control.js"
-hash = "43e0aeefa863258233ebc960ad7304b8fa753e2af0b1178ddefd068d7e02ad3c"
+hash = "4ddc59ef48a23dd1892f95a8c9f1c98b1c4d638bfc89f2cb9bee956443de6f4a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_simplyswords_gates.js"
@@ -1058,7 +1066,7 @@ hash = "6132109610f8e1b8a261b1d9f07ae9278e4749dfe47df23cd102792215449f96"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_star_coin.js"
-hash = "f7eae83cc1c5215a808a367bf2876463eab1e8777177c4a187efab6d37a9abc2"
+hash = "3b15977aebac0d6c36d821b48d9d833784b28d31277815ebdebcd0ecde2fff69"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_thunder_marksman.js"

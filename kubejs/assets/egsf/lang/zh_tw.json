@@ -37,5 +37,7 @@
   "egsf.ch6_lightning_dragon_full": "公會討伐令：雷龍空襲（滿隊）",
   "name.egsf.ice_dragon_herald": "冰龍的使者",
   "name.egsf.lightning_dragon_herald": "雷龍的使者",
-  "item.egsf.star_coin": "星輝幣"
+  "item.egsf.star_coin": "星輝幣",
+  "item.egsf.star_coin_platinum": "白金星輝幣",
+  "item.egsf.star_coin_astral": "星界星輝幣"
 }

@@ -14,11 +14,14 @@
 不要在遊戲裡用任務書編輯器改合約板，存檔後會被這個 script 蓋掉。
 
 格式來源：`relic_appraisal.snbt` 的可重複交物品任務（`can_repeat`、
-`consume_items`），任務的物品數量寫成 `8L` 照 `4.snbt` 的綠寶石任務。
+`consume_items`），任務的物品數量寫成 `8L` 照 `4.snbt` 的討伐令重新申請。
 `repeat_cooldown` 是第一次使用：鍵名來自 ftb-quests-forge-2001.4.22 的
 `Quest#writeData`／`readData`，單位是秒（同一個 jar 的 en_us.json
 `ftbquests.quest.misc.repeat_cooldown.tooltip`）。
 跨章節依賴照 Ch1–5 的寫法，直接寫另一章的任務 ID。
+
+任務 ID 是照產生順序編的。新的任務一律加在最後面（例如兌換櫃檯排在所有部門
+之後），不要插在中間，否則後面合約的 ID 會全部移位，玩家的進度就對不上了。
 """
 
 from __future__ import annotations
@@ -37,6 +40,21 @@ GROUP_ID = "6F00000000000002"  # 公會設施（chapter_groups.snbt）
 
 # 合約板入口：Ch1「本部驗收：E 級」之後。
 ENTRY_AFTER = "1A0000000000001B"
+
+# 兌換櫃檯（2026-12-10）：工作台只有 9 格，做不出 10 換 1 的配方，所以用
+# 不冷卻的可重複任務換。(標題, 交出的物品, 數量, 拿到的物品, 數量, 描述)
+PLATINUM = "egsf:star_coin_platinum"
+ASTRAL = "egsf:star_coin_astral"
+EXCHANGES = [
+    ("換成白金星輝幣", COIN, 10, PLATINUM, 1,
+     "10 枚星輝幣換 1 枚白金星輝幣，存起來比較不佔位子。"),
+    ("換開白金星輝幣", PLATINUM, 1, COIN, 10,
+     "1 枚白金星輝幣換回 10 枚星輝幣。軍需處和討伐令只收星輝幣，付錢前先來這裡換開。"),
+    ("換成星界星輝幣", PLATINUM, 10, ASTRAL, 1,
+     "10 枚白金星輝幣換 1 枚星界星輝幣，等於 100 枚星輝幣。"),
+    ("換開星界星輝幣", ASTRAL, 1, PLATINUM, 10,
+     "1 枚星界星輝幣換回 10 枚白金星輝幣。"),
+]
 
 # (部門, 開放的前置任務, 前置的說明, 部門公告, 合約…)
 # 合約：(標題, 物品, 數量, 份量 1–3, 描述)
@@ -111,6 +129,7 @@ def num(value: float) -> str:
 
 
 def quest_block(*, qid, title, icon, desc, x, y, deps=None, repeat=False,
+                cooldown=REPEAT_COOLDOWN,
                 tasks, rewards) -> str:
     lines = ["\t{"]
     if repeat:
@@ -120,8 +139,8 @@ def quest_block(*, qid, title, icon, desc, x, y, deps=None, repeat=False,
     lines.append(f"\t\tdescription: [{q(desc)}]")
     lines.append(f"\t\ticon: {q(icon)}")
     lines.append(f"\t\tid: {q(qid)}")
-    if repeat:
-        lines.append(f"\t\trepeat_cooldown: {REPEAT_COOLDOWN}")
+    if repeat and cooldown:
+        lines.append(f"\t\trepeat_cooldown: {cooldown}")
     if rewards:
         lines.append("\t\trewards: [" + ", ".join(rewards) + "]")
     lines.append("\t\ttasks: [" + ", ".join(tasks) + "]")
@@ -207,6 +226,17 @@ def build() -> str:
                 tasks=[item_task(ct, f"交出 {count} 個{title.split('：')[-1]}", item, count)],
                 rewards=[item_reward(cr, COIN, pay)],
             ))
+
+    # 兌換櫃檯：入口上方一排，不冷卻。
+    for i, (title, give, give_n, get, get_n, desc) in enumerate(EXCHANGES):
+        eq, et, er = ids()
+        quests.append(quest_block(
+            qid=eq, title=title, icon=get, desc=f"{desc}隨時可以換，沒有等待時間。",
+            x=(i - (len(EXCHANGES) - 1) / 2) * 1.5, y=-6.0,
+            deps=[entry_q], repeat=True, cooldown=0,
+            tasks=[item_task(et, f"交出 {give_n} 枚", give, give_n)],
+            rewards=[item_reward(er, get, get_n)],
+        ))
 
     body = ", ".join(block.lstrip("\t") for block in quests)
     return ("{\n"

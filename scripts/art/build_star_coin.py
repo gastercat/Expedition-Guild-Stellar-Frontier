@@ -8,12 +8,11 @@ four-pointed star), picked by the Project Maintainer on 2026-12-10. GPT's
 "16x16" preview is not a true pixel grid, so the coin is redrawn here with
 GPT's palette instead of being sampled.
 
-Denominations (decided 2026-12-10, only the base coin exists so far): the rim
-colour and the number of small star dots mark the value, and match the item
-rarity colour of the name.
-  star_coin          gold rim,   1 dot, uncommon (yellow)  = 1
-  (planned) x10      ice-platinum rim, 2 dots, rare (aqua)  = 10
-  (planned) x100     astral violet rim, 3 dots, epic (purple) = 100
+Denominations (decided 2026-12-10): the rim colour and the number of small
+star dots mark the value, and match the item rarity colour of the name.
+  star_coin           星輝幣      gold rim,          1 dot,  uncommon = 1
+  star_coin_platinum  白金星輝幣  ice-platinum rim,  2 dots, rare     = 10
+  star_coin_astral    星界星輝幣  astral violet rim, 3 dots, epic     = 100
 To add one, add a RIMS entry and a COINS entry; the dots are placed in DOTS
 order."""
 import os, sys
@@ -28,13 +27,17 @@ FACE = (0x22, 0x40, 0x6C, 255)
 STAR = (0xC4, 0xE8, 0xFF, 255)
 WHITE = (0xFF, 0xFF, 0xFF, 255)
 
-# rim: (lit top-left, middle, shaded bottom-right)
+# rim: (lit top-left, middle, shaded bottom-right, outline)
 RIMS = {
-    'gold': ((0xFF, 0xD6, 0x5C, 255), (0xE8, 0xAC, 0x38, 255), (0xB0, 0x74, 0x20, 255)),
+    'gold': ((0xFF, 0xD6, 0x5C, 255), (0xE8, 0xAC, 0x38, 255), (0xB0, 0x74, 0x20, 255), OUTLINE),
+    'platinum': ((0xF2, 0xFB, 0xFF, 255), (0xBC, 0xD8, 0xEC, 255), (0x7C, 0x9C, 0xBC, 255), (0x2C, 0x3C, 0x50, 255)),
+    'astral': ((0xD8, 0xB4, 0xFF, 255), (0xA0, 0x6C, 0xF0, 255), (0x64, 0x38, 0xB0, 255), (0x2A, 0x14, 0x50, 255)),
 }
 # file name -> (rim, number of small dots)
 COINS = {
     'star_coin': ('gold', 1),
+    'star_coin_platinum': ('platinum', 2),
+    'star_coin_astral': ('astral', 3),
 }
 # small sparkle positions, in the order dots are added
 DOTS = [(10, 4), (4, 10), (10, 10)]
@@ -61,8 +64,8 @@ SHAPE = [
 
 
 def draw(rim, dots):
-    light, mid, dark = RIMS[rim]
-    colours = {'O': OUTLINE, 'L': light, 'M': mid, 'D': dark, 'e': FACE_EDGE, 'f': FACE}
+    light, mid, dark, outline = RIMS[rim]
+    colours = {'O': outline, 'L': light, 'M': mid, 'D': dark, 'e': FACE_EDGE, 'f': FACE}
     img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
     px = img.load()
     for y, row in enumerate(SHAPE):
