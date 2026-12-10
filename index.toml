@@ -906,7 +906,7 @@ hash = "92485a85242f4d11e1b0666854847b2de85fe05fa9c4f5d60c7b2c915cf261d1"
 
 [[files]]
 file = "kubejs/server_scripts/eg_frost_staff.js"
-hash = "a7f655380d66fd7058f637fcace09667ed4813e9c50b4104f0082a4699235b0c"
+hash = "589927144f02d8886c75cddc9926a346395b1e91291b48c1a4b8c4b8a5c6962a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gateways.js"

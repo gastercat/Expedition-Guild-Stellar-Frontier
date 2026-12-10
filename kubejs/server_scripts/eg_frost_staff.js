@@ -41,7 +41,8 @@
 // - AbstractSpell getEntityPowerMultiplier(LivingEntity), getDamageSource(Entity);
 //   DamageSources.applyDamage(Entity, float, DamageSource) (javap).
 // - level.getEntitiesWithin(AABB) (KubeJS LevelKJS); AABB#inflate(double).
-// First use of ISSEvents.spellOnCast: confirm in game.
+// Confirmed in game by the Project Maintainer (2026-12-10, #218): a spellbook
+// cast sets off the Frostwave, which chills and damages nearby mobs.
 // Names are prefixed with frost because server scripts share one scope.
 // Every const sits at the top of its function: Rhino throws "redeclaration
 // of var" for a const inside a block of a function holding an arrow function
