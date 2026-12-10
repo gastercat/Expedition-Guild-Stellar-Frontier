@@ -112,6 +112,10 @@ function thunderOnHurt(event) {
   if (!player.stages.has('eg.class.gunner')) return
   const kind = String(projectile.getType())
   const hand = player.getMainHandItem()
+  // Declared here, not inside the arrow branch: Rhino throws "redeclaration
+  // of var" on the second hit for a const in a block of a function that also
+  // holds a closure (Project Maintainer's log, 2026-12-10).
+  const off = player.getOffHandItem()
   const server = player.getServer()
 
   if (kind === 'tacz:bullet') {
@@ -129,7 +133,6 @@ function thunderOnHurt(event) {
   }
 
   if (THUNDER_ARROWS.indexOf(kind) >= 0) {
-    const off = player.getOffHandItem()
     if (thunderMatch(hand, THUNDER_GEAR_TAG) !== THUNDER_BOW.gear && thunderMatch(off, THUNDER_GEAR_TAG) !== THUNDER_BOW.gear) return
     if (!thunderReady(player, 'bow', THUNDER_BOW.cooldownMs)) return
     thunderScheduleStrike(server, player, target)
