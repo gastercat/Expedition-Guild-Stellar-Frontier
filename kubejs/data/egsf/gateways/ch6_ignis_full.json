@@ -98,7 +98,7 @@
           }
         }
       ],
-      "max_wave_time": 6000,
+      "max_wave_time": 9000,
       "setup_time": 400
     }
   ],

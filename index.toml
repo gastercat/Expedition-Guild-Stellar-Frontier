@@ -6,7 +6,7 @@ hash = "d97a186f23e74423d90232549eae0dc0480697b2e986becae053ff9b778db905"
 
 [[files]]
 file = "config/cataclysm-common.toml"
-hash = "223a6e4bd8aaf08f03e78eb308889a859c49dbee3695a586bd2622d7ff043955"
+hash = "7a0848bc9d80f70ba2e5cbc8e1058b2e19dc84cd8625d2fc6e3a3110ea315798"
 
 [[files]]
 file = "config/cosmeticarmorreworked-common.toml"
@@ -90,7 +90,7 @@ hash = "3f7dbd6345a25fc64ba0eb4ea829d26ef7e68763491f7de54de68abe1c5e75ba"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "650fbb3d3cbe8d942669d6b1af45efa44a3ad80d4a3823936c6bcb30de28dd85"
+hash = "8a49cd5216f44c973c7a9d3ba323d923e7e4281a481e86c7cdcdcbb25c26fc8a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -642,15 +642,15 @@ hash = "ecf5683523a1ee8be96f61b7879a24433cd4901c719e83a4f3e1f3ac3e1a9922"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_ignis.json"
-hash = "e6b11cd32324e65c7cfcae7f1caafb61f27ff962571f8c87c3fa90cf59a75843"
+hash = "6b6e71b7e36c0c0711fa8966863dcbfb1137fb7e890290396beca2d78c41d64a"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_ignis_full.json"
-hash = "39494faefc2ff3a3dba0c695c27f08fcc3834c7d2dee0c76154105ced8463192"
+hash = "03fe8ec5c2c63ad1ed9ced795dfde12edbb98be6ea7ab52c88f688e8b05b02ab"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_ignis_squad.json"
-hash = "2dfd3a640fb60c348462527b9c72779fb5c7b063ca6d8218a1275f183e27e27d"
+hash = "4f00f91bbdc99994c2783e75d507aa697fa930b603c864329c230435f2d55f14"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_lightning_dragon.json"
@@ -666,15 +666,15 @@ hash = "0416fcea6f0499e8dd7f6487f31aca6944e3468b0d22bd3339bf633a079b3c55"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_netherite_monstrosity.json"
-hash = "d307ce430915d3832929e770e67fa7bf9931b465eae82ad5eb6aae25832bdd09"
+hash = "269f8bf9bd608df02f0bde7d1da1dfa712a69d31a16cabf2103af84009fc8f6d"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_netherite_monstrosity_full.json"
-hash = "23899001b89e758495476683a8f4c01d720ef6a1637e7a8065ff5692fcd78852"
+hash = "77ac806efb3a1a94b794a64c3496abfc99c83e099a0267b42f6c8c01721fbe0b"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_netherite_monstrosity_squad.json"
-hash = "ef82fae9198bf8205e1d91bce64c1399c8ed715a014e7d7fc3b9ee42d45cc324"
+hash = "2ebf180db35ffe26b7d7532ce77896681c63f9f69a805732645e5926645b3118"
 
 [[files]]
 file = "kubejs/data/egsf/loot_tables/iss/better_ink.json"
