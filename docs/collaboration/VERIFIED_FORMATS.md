@@ -591,11 +591,11 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 弓的拉弓階段：同一個 `custom_model_data` 再加 `pulling: 1`、`pull: 0.65`、`pull: 0.9`，跟原版弓的切換點一樣。
 - 物品要帶 NBT `CustomModelData:1`，發物品的指令要加上。之前發出去的不會自己變。
 - 模型的 `display` 縮放是以模型中心為準。握的地方不在中心時，放大會讓它離開手，平移要依旋轉後的位置補回去（`build_thunder_bow.py` 的 `keep_grip`）。旋轉的順序照 `ItemTransform`：`rotationXYZ` = Rx·Ry·Rz。
-- 每個 override 的模型可以有自己的 `display`。拉弓的模型可以換一個手持角度，例如拉弓時把弓打橫（`DISPLAY_DRAWN`，**還沒在遊戲內確認**）。
+- 每個 override 的模型可以有自己的 `display`。拉弓的模型可以換一個手持角度，例如拉弓時把弓打橫（`DISPLAY_DRAWN`，2026-12-10 Project Maintainer 遊戲內確認，#217）。
 
 ## playerAnimator 的玩家動作（KubeJS client script）
 
-2026-12-10 寫在 `kubejs/client_scripts/eg_thunder_bow_aim.js`，**還沒在遊戲內確認**。來源是 player-animation-lib-forge-1.0.2-rc1+1.20 的 javap。
+2026-12-10 寫在 `kubejs/client_scripts/eg_thunder_bow_aim.js`，Project Maintainer 遊戲內確認（#217：拉雷弦時第三人稱的手臂姿勢正確，放開就恢復）。來源是 player-animation-lib-forge-1.0.2-rc1+1.20 的 javap。
 
 - 動作檔放在 `kubejs/assets/<ns>/player_animation/<檔名>.json`。id 是 `<ns>:<檔案裡 "name" 的小寫>`，不是檔名。格式是 emote JSON：`emote.moves` 每一格寫 `tick`、`easing`，加上身體部位（`rightArm`、`leftArm`、`torso`、`head`、`rightLeg`、`leftLeg`）的 `pitch`／`yaw`／`roll`／`x`／`y`／`z`。`degrees: false` 時角度用弧度。
 - 播放：`PlayerAnimationAccess.getPlayerAnimLayer(player).addAnimLayer(優先度, new ModifierLayer())`，每個玩家只加一次。要播時 `layer.setAnimation(new KeyframeAnimationPlayer(PlayerAnimationRegistry.getAnimation(id)))`，停的時候 `setAnimation(null)`。
