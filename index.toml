@@ -282,7 +282,7 @@ hash = "725b37852c530f9089637daa82f6193f51a46189790c338eaa793ac0cccfe3a0"
 
 [[files]]
 file = "kubejs/client_scripts/eg_thunder_bow_aim.js"
-hash = "76de910ac007a839f64f071793265918f41223b620bedd897039f93e21c75a91"
+hash = "a72eedb725ad28df4fe955008e182c128b0b460d625d3ca75a930a5e8f04c77c"
 
 [[files]]
 file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
