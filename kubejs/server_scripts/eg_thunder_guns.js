@@ -52,6 +52,7 @@ const THUNDER_MAGIC = Java.loadClass('io.redspace.ironsspellbooks.api.magic.Magi
 const THUNDER_SOURCE = Java.loadClass('io.redspace.ironsspellbooks.api.spells.CastSource')
 const THUNDER_TARGET = Java.loadClass('io.redspace.ironsspellbooks.capabilities.magic.TargetEntityCastData')
 const THUNDER_ENTITY_TYPE = Java.loadClass('net.minecraft.world.entity.EntityType')
+const THUNDER_VEC3 = Java.loadClass('net.minecraft.world.phys.Vec3')
 
 const THUNDER_ASSAULT = { gun: 'egsf:thunder_assault', spell: 'irons_spellbooks:chain_lightning', level: 5, cooldownMs: 8000 }
 const THUNDER_BOW = { gear: 'thunder_bow', damage: 8, cooldownMs: 6000, arrowMultiplier: 6, heavyTag: 'eg_thunder_heavy' }
@@ -88,12 +89,18 @@ function thunderChain(player, target) {
   }
 }
 
-function thunderStrike(player, target) {
-  const level = target.level
+// The bolt falls where the target was hit, even if the arrow killed it: the
+// heavy arrows (x6) kill most mobs outright, and checking isAlive() first
+// left no lightning at all (Project Maintainer, in game, 2026-12-10).
+function thunderStrike(player, target, level, x, y, z) {
   const bolt = THUNDER_ENTITY_TYPE.LIGHTNING_BOLT.create(level)
   bolt.setVisualOnly(true)
-  bolt.moveTo(target.x, target.y, target.z)
+  // One Vec3 argument: moveTo(x, y, z) is ambiguous to Rhino, which sees
+  // several Entity methods taking three numbers (Project Maintainer's log,
+  // 2026-12-10). Entity#moveTo(Vec3), vanilla 1.20.1.
+  bolt.moveTo(new THUNDER_VEC3(x, y, z))
   level.addFreshEntity(bolt)
+  if (!target.isAlive()) return
   target.invulnerableTime = 0
   target.attack(player.damageSources().magic(), THUNDER_BOW.damage)
 }
@@ -109,6 +116,10 @@ function thunderOnHurt(event) {
   if (!player.stages.has('eg.class.gunner')) return
   const kind = String(projectile.getType())
   const hand = player.getMainHandItem()
+  // Declared here, not inside the arrow branch: Rhino throws "redeclaration
+  // of var" on the second hit for a const in a block of a function that also
+  // holds a closure (Project Maintainer's log, 2026-12-10).
+  const off = player.getOffHandItem()
   const server = player.getServer()
 
   if (kind === 'tacz:bullet') {
@@ -126,17 +137,24 @@ function thunderOnHurt(event) {
   }
 
   if (THUNDER_ARROWS.indexOf(kind) >= 0) {
-    const off = player.getOffHandItem()
     if (thunderMatch(hand, THUNDER_GEAR_TAG) !== THUNDER_BOW.gear && thunderMatch(off, THUNDER_GEAR_TAG) !== THUNDER_BOW.gear) return
     if (!thunderReady(player, 'bow', THUNDER_BOW.cooldownMs)) return
-    server.scheduleInTicks(1, () => {
-      try {
-        if (target.isAlive()) thunderStrike(player, target)
-      } catch (e) {
-        console.error(`[Expedition Guild] thunder bow failed: ${e}`)
-      }
-    })
+    thunderScheduleStrike(server, player, target)
   }
+}
+
+function thunderScheduleStrike(server, player, target) {
+  const level = target.level
+  const x = target.x
+  const y = target.y
+  const z = target.z
+  server.scheduleInTicks(1, () => {
+    try {
+      thunderStrike(player, target, level, x, y, z)
+    } catch (e) {
+      console.error(`[Expedition Guild] thunder bow failed: ${e}`)
+    }
+  })
 }
 
 EntityEvents.hurt(event => {
