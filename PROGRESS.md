@@ -85,7 +85,8 @@
 Project Maintainer 決定先不往 Ch7 做，改補「公會本身」：合約板（`04` §13.7）→ 公會核心（§13.6）→ 研究圖鑑與戰利品殿堂（backlog）。
 
 - 2026-12-10 決定用公會自己的貨幣「星輝幣」（`egsf:star_coin`），不用綠寶石：村民交易所能無限產綠寶石，物價錨不住。實體物品、不帶 NBT，之後要接 Lightman's Currency 的 MasterCoinList 也不用換幣。
-- PR 1（本 PR）：星輝幣＋合約板四個部門 13 張合約，冷卻 1200 秒控制發幣量（之後要開玩家商店與拍賣所）。材質是佔位圖，GPT 美術需求單已給 Project Maintainer。
+- PR 1（本 PR）：星輝幣＋合約板四個部門 13 張合約，冷卻 1200 秒控制發幣量（之後要開玩家商店與拍賣所）。材質照 GPT 概念圖的版本 1（Project Maintainer 挑選）用 `scripts/art/build_star_coin.py` 逐格重畫：金邊、夜藍幣面、一顆四芒星、1 個小星點。
+- 2026-12-10 面額規則（Project Maintainer 決定，PR 2 再做大面額）：邊框顏色＋小星點數量代表面額，名稱顏色跟著稀有度。星輝幣＝金邊 1 點 uncommon（1）；×10＝冰藍白金邊 2 點 rare；×100＝星界紫邊 3 點 epic。換算 1:10，跟 Lightman's Currency 預設一樣。
 - PR 2（下一步）：花費的地方。討伐令重新申請費改成星輝幣、軍需處商店；屆時再決定要不要加 Lightman's Currency（實體商店、ATM、玩家商店、拍賣所與稅）。
 - 還沒做：討伐課（可重複的擊殺合約）、部門聲望、公會核心。
 

@@ -1,54 +1,95 @@
-"""Draws the 16x16 texture for 星輝幣 (egsf:star_coin).
+"""Draws the 16x16 textures for the 星輝幣 coins.
 
 Usage, from the repo root:
   python3 -I scripts/art/build_star_coin.py [preview dir]
 
-A placeholder drawn in code (2026-12-10): a gold coin with a raised rim and a
-four-pointed star in pale starlight blue. Replace the PNG with GPT art later
-if the Project Maintainer wants; then retire this script."""
+Design: GPT concept sheet, variant 1 (a gold coin, navy face, one large
+four-pointed star), picked by the Project Maintainer on 2026-12-10. GPT's
+"16x16" preview is not a true pixel grid, so the coin is redrawn here with
+GPT's palette instead of being sampled.
+
+Denominations (decided 2026-12-10, only the base coin exists so far): the rim
+colour and the number of small star dots mark the value, and match the item
+rarity colour of the name.
+  star_coin          gold rim,   1 dot, uncommon (yellow)  = 1
+  (planned) x10      ice-platinum rim, 2 dots, rare (aqua)  = 10
+  (planned) x100     astral violet rim, 3 dots, epic (purple) = 100
+To add one, add a RIMS entry and a COINS entry; the dots are placed in DOTS
+order."""
 import os, sys
 from PIL import Image
 
-OUT = 'kubejs/assets/egsf/textures/item/star_coin.png'
+OUT_DIR = 'kubejs/assets/egsf/textures/item'
 PREVIEW = sys.argv[1] if len(sys.argv) > 1 else None
 
-OUTLINE = (74, 46, 18, 255)
-RIM_DARK = (176, 116, 32, 255)
-RIM_LIGHT = (255, 214, 92, 255)
-FACE = (232, 172, 56, 255)
-FACE_SHADE = (204, 142, 44, 255)
-STAR = (196, 232, 255, 255)
-STAR_CORE = (255, 255, 255, 255)
+OUTLINE = (0x4A, 0x2E, 0x12, 255)
+FACE_EDGE = (0x0A, 0x1A, 0x33, 255)
+FACE = (0x22, 0x40, 0x6C, 255)
+STAR = (0xC4, 0xE8, 0xFF, 255)
+WHITE = (0xFF, 0xFF, 0xFF, 255)
 
-img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
-px = img.load()
-c = 7.5
-for y in range(16):
-    for x in range(16):
-        d = ((x - c) ** 2 + (y - c) ** 2) ** 0.5
-        if d > 7.4:
-            continue
-        if d > 6.6:
-            px[x, y] = OUTLINE
-        elif d > 5.4:
-            # rim: lit from the top left
-            px[x, y] = RIM_LIGHT if (x + y) < 15 else RIM_DARK
-        else:
-            px[x, y] = FACE if (x + y) < 17 else FACE_SHADE
+# rim: (lit top-left, middle, shaded bottom-right)
+RIMS = {
+    'gold': ((0xFF, 0xD6, 0x5C, 255), (0xE8, 0xAC, 0x38, 255), (0xB0, 0x74, 0x20, 255)),
+}
+# file name -> (rim, number of small dots)
+COINS = {
+    'star_coin': ('gold', 1),
+}
+# small sparkle positions, in the order dots are added
+DOTS = [(10, 4), (4, 10), (10, 10)]
 
-# four-pointed star on the face
-star = [(7, 3), (8, 3), (7, 4), (8, 4), (7, 11), (8, 11), (7, 12), (8, 12),
-        (3, 7), (3, 8), (4, 7), (4, 8), (11, 7), (11, 8), (12, 7), (12, 8)]
-for y in range(5, 11):
-    for x in range(5, 11):
-        if abs(x - c) + abs(y - c) <= 3.5:
-            star.append((x, y))
-for x, y in star:
-    px[x, y] = STAR
-for x, y in [(7, 7), (8, 7), (7, 8), (8, 8)]:
-    px[x, y] = STAR_CORE
+# O outline, L/M/D rim (lit, middle, shaded), e face edge, f face
+SHAPE = [
+    "....OOOOOOOO....",
+    "..OOLLLLLLLMOO..",
+    ".OLLLLMMMMMMMDO.",
+    ".OLLMeeeeeeMMDO.",
+    "OLLMeffffffeMDDO",
+    "OLMeffffffffeMDO",
+    "OLMeffffffffeMDO",
+    "OLMeffffffffeDDO",
+    "OLMeffffffffeDDO",
+    "OMMeffffffffeDDO",
+    "OMMeffffffffeDDO",
+    "OMMMeffffffeDDDO",
+    ".OMMDeeeeeeDDDO.",
+    ".OMDDDDDDDDDDDO.",
+    "..OODDDDDDDDOO..",
+    "....OOOOOOOO....",
+]
 
-img.save(OUT)
-if PREVIEW:
-    img.resize((256, 256), Image.NEAREST).save(os.path.join(PREVIEW, 'star_coin_preview.png'))
-print('wrote', OUT)
+
+def draw(rim, dots):
+    light, mid, dark = RIMS[rim]
+    colours = {'O': OUTLINE, 'L': light, 'M': mid, 'D': dark, 'e': FACE_EDGE, 'f': FACE}
+    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    for y, row in enumerate(SHAPE):
+        assert len(row) == 16, row
+        for x, ch in enumerate(row):
+            if ch in colours:
+                px[x, y] = colours[ch]
+    # large four-pointed star centred on pixel (7, 7), half a pixel up-left of
+    # the coin centre (the light comes from the top left): a white core,
+    # a diamond, and thin tips reaching three pixels out (four looks like a
+    # crosshair)
+    for y in range(16):
+        for x in range(16):
+            dist = abs(x - 7) + abs(y - 7)
+            if dist <= 1:
+                px[x, y] = WHITE
+            elif dist <= 2 or (dist == 3 and (x == 7 or y == 7)):
+                px[x, y] = STAR
+    for x, y in DOTS[:dots]:
+        px[x, y] = WHITE
+    return img
+
+
+for name, (rim, dots) in COINS.items():
+    img = draw(rim, dots)
+    out = os.path.join(OUT_DIR, f'{name}.png')
+    img.save(out)
+    if PREVIEW:
+        img.resize((256, 256), Image.NEAREST).save(os.path.join(PREVIEW, f'{name}_preview.png'))
+    print('wrote', out)

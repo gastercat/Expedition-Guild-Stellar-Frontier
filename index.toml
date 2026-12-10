@@ -254,7 +254,7 @@ hash = "3c557ecca4d012af502ebc6e61b8354b8ec01d4f9178244c7fe2b5c527f91270"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/star_coin.png"
-hash = "85644f6d650a523927b2288f930d768b3037b93dc22cd8a4654375d80d558ce8"
+hash = "6429d71064e382baa97b63a06c44170e1fac42d96e678a4ef1266b51b5fb59fb"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/thunder_bow.png"
@@ -1058,7 +1058,7 @@ hash = "6132109610f8e1b8a261b1d9f07ae9278e4749dfe47df23cd102792215449f96"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_star_coin.js"
-hash = "4167c8beb4ff10a1870de48fc150925d86bebcf001d512a1c2f49006191e6e99"
+hash = "f7eae83cc1c5215a808a367bf2876463eab1e8777177c4a187efab6d37a9abc2"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_thunder_marksman.js"

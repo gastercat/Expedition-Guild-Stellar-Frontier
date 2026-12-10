@@ -12,7 +12,9 @@
 // without replacing the coin.
 //
 // Name from kubejs/assets/egsf/lang; texture egsf:item/star_coin, drawn by
-// scripts/art/build_star_coin.py.
+// scripts/art/build_star_coin.py from a GPT concept (variant 1). Rarity
+// uncommon is part of the denomination scheme: the planned x10 coin is rare
+// and the x100 coin epic, matching their rim colours (see that script).
 //
 // Source: StartupEvents.registry('item') and event.create, as in
 // eg_dragonsteel_items.js.
