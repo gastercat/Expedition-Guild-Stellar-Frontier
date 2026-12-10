@@ -88,12 +88,15 @@ function thunderChain(player, target) {
   }
 }
 
-function thunderStrike(player, target) {
-  const level = target.level
+// The bolt falls where the target was hit, even if the arrow killed it: the
+// heavy arrows (x6) kill most mobs outright, and checking isAlive() first
+// left no lightning at all (Project Maintainer, in game, 2026-12-10).
+function thunderStrike(player, target, level, x, y, z) {
   const bolt = THUNDER_ENTITY_TYPE.LIGHTNING_BOLT.create(level)
   bolt.setVisualOnly(true)
-  bolt.moveTo(target.x, target.y, target.z)
+  bolt.moveTo(x, y, z)
   level.addFreshEntity(bolt)
+  if (!target.isAlive()) return
   target.invulnerableTime = 0
   target.attack(player.damageSources().magic(), THUNDER_BOW.damage)
 }
@@ -129,14 +132,22 @@ function thunderOnHurt(event) {
     const off = player.getOffHandItem()
     if (thunderMatch(hand, THUNDER_GEAR_TAG) !== THUNDER_BOW.gear && thunderMatch(off, THUNDER_GEAR_TAG) !== THUNDER_BOW.gear) return
     if (!thunderReady(player, 'bow', THUNDER_BOW.cooldownMs)) return
-    server.scheduleInTicks(1, () => {
-      try {
-        if (target.isAlive()) thunderStrike(player, target)
-      } catch (e) {
-        console.error(`[Expedition Guild] thunder bow failed: ${e}`)
-      }
-    })
+    thunderScheduleStrike(server, player, target)
   }
+}
+
+function thunderScheduleStrike(server, player, target) {
+  const level = target.level
+  const x = target.x
+  const y = target.y
+  const z = target.z
+  server.scheduleInTicks(1, () => {
+    try {
+      thunderStrike(player, target, level, x, y, z)
+    } catch (e) {
+      console.error(`[Expedition Guild] thunder bow failed: ${e}`)
+    }
+  })
 }
 
 EntityEvents.hurt(event => {
