@@ -86,7 +86,7 @@ hash = "3f7dbd6345a25fc64ba0eb4ea829d26ef7e68763491f7de54de68abe1c5e75ba"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "1f2f3f52473235ad14628490224540a594424c1993884edab33e3cbbd3004323"
+hash = "5a9b6d4d345f1ea044c3a0c093ba335d7dfb4efe3c33e3306e49c7d2e3838908"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -161,6 +161,22 @@ file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
 hash = "6e771efc5ab205f9a46d5ef74675e7b9ceca4703c2b93c1b200cc60b18cbeca8"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow.json"
+hash = "5be48905ad116e6f2075e5cd86637696649cc9e5481023bb9f3728b92be33ec0"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow_pulling_0.json"
+hash = "1e5e079c9b14cdd62d29030e2c0d42f18cea5fbcc8b97905027da709ec9c23e6"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow_pulling_1.json"
+hash = "ed87e62bae401014d49b1734f89d6aea99af4129480aac5a4a57f164e6159bf9"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow_pulling_2.json"
+hash = "01aa4f5138078a414473d660b4ca9670782d679493f4562e72bb8c0d84517534"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/gui/spell_icons/elemental_surge.png"
 hash = "dee4ca77a0c365f23f34cdd9865119de6a354cddc9fa0c514d23c4d044f04157"
 
@@ -207,6 +223,14 @@ hash = "975af287c8cae8144496f72e195cfe99fb58be3fd4c7bb388b7c6ccb63563077"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/incomplete_dragonsteel_blank_lightning.png"
 hash = "3c557ecca4d012af502ebc6e61b8354b8ec01d4f9178244c7fe2b5c527f91270"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/thunder_bow.png"
+hash = "259238b1b1764a4ce404f85ff3f291f0f8f9e2801086f56ef805739fc0dc226b"
+
+[[files]]
+file = "kubejs/assets/iceandfire/models/item/dragonbone_bow.json"
+hash = "e6133a0d6faa04d065ee291762e7a6a2cc59bbe9819b982e04292afce7cf1121"
 
 [[files]]
 file = "kubejs/assets/legendarytooltips/frame_definitions.json"
@@ -394,7 +418,7 @@ hash = "5d87cad8dc4b68824290836692614ec03834b0b8e8717e9af75c748b5ca94b9e"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_bow.mcfunction"
-hash = "02dcf52838b9cf132f3a3a6752574ee2b76f2b71bc63f167621f77920d75c9a4"
+hash = "88271bd74ed648f3c73ff07034d6b22bb1a64217ab05ee5ecef8abdd8bcc2489"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_marksman.mcfunction"
@@ -922,7 +946,7 @@ hash = "56872bfaf5715bc50bbc4b0a8637549a11fe5fa4690005cf54e194421ea33e71"
 
 [[files]]
 file = "kubejs/server_scripts/eg_thunder_guns.js"
-hash = "68052627492281c99553328752f2ec34b4b1bd1297d1e7015890c879d1300156"
+hash = "979a9d0378da91ae37d3b87f20884f9c64a525ff6b4c9fbfff1888d06fc2fa50"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"

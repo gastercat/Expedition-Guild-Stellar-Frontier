@@ -437,7 +437,7 @@ item: {
 - 格子開了，模型也要配合（TaCZ 1.2.0 `BedrockGunModel`，2026-12-09 Yoi 遊戲內發現，日冕軍令）：
   - 配件掛在 `<類型>_pos` 骨骼上（`grip_pos`、`stock_pos` 等），改裝畫面的鏡頭是 `refit_<類型>_view`。
   - 裝上配件時，會藏起名字是 `<類型>_default` 的骨骼（例如 `muzzle_default`、`stock_default`）。原本的零件沒照這個命名，就會跟新配件疊在一起。
-  - 擴充彈匣會把 `mag_standard` 換成 `mag_extended_1`～`3`。模型沒有這些骨骼時，彈匣會消失。
+  - 擴充彈匣會把 `mag_standard` 換成 `mag_extended_1`～`3`。模型沒有這些骨骼時，彈匣會消失。複製時要連子骨骼一起：SCAR-H 的 `mag_standard` 是空的，方塊都在子骨骼 `magazine2`，只複製那一根，彈匣一樣會消失（2026-12-10 Yoi 遊戲內發現並確認修好，蒼雷天威 · 霆鳴）。
   - 狀態機會依擴充等級播 `reload_*_xmag_<等級>`，動畫檔裡沒有這些動畫就換不了彈。Daffa's 的 `ak47_state_machine` 就是這樣。
   - 別的槍包模型缺了這些，就照 `scripts/art/build_corona_decree_model.py` 的做法，從 jar 產生公會自己的模型和狀態機。狀態機放在 `assets/<ns>/scripts/<id>.lua`，`display` 用 `"state_machine": "<ns>:<id>"` 指定。
 - **display 可以引用別的槍包的資源**（例如 `"model": "daffas_arsenal:gun/aksopmod_geo"`），槍包共用同一個資源命名空間。只換 `texture`、`lod.texture`、`slot` 就能做一把換色的槍，不用複製模型。
@@ -567,4 +567,23 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 格式：`customglint:{glowing:1b,layers:[{design:"customglint:textures/glint/<花紋>.png",colors:[I;<色>,...],speed:0.5f,interpolate:1b,scale:1.0f,simultaneous:0b},...]}`，最多 8 層、每層 8 色。花紋名稱是 jar 內 `assets/customglint/textures/glint/*.png` 的檔名。
 - 顏色是 ARGB 的有號 32 位元整數，alpha 是亮度倍率，所以全亮要寫 `0xFF` 開頭，換成有號整數是負數（`#FF3B2F` → `-50385`）。
 - 光澤是疊加混色：顏色越亮、層數越多就越亮。只換顏色不夠亮時，加一層 `sheen` 或 `glow`。
+- 花紋不在主 jar，在內嵌的 `META-INF/jarjar/glint-and-glamour-api-1.9.0.jar` 的 `assets/customglint/textures/glint/`（50 種）。名稱打錯不會報錯，只會沒有光澤。
 - 試色不用重新打包：在測試世界的 `datapacks/` 放一個暫時的資料包，每個版本一個 function，`/reload` 後用 `/function` 拿，指令太長打不進聊天框時也這樣做。
+
+## KubeJS 命中觸發的武器特效（`EntityEvents.hurt`）
+
+2026-12-10 Project Maintainer 遊戲內確認（`kubejs/server_scripts/eg_thunder_guns.js`）：登記成銃士後，蒼雷天威 · 霆鳴的子彈命中會放出連鎖閃電，蒼雷天威 · 雷弦的箭命中會劈下一道雷。
+
+- 判斷武器打中：`event.getSource().getActual()` 是玩家，`getImmediate()` 是投射物，`String(getImmediate().getType())` 是 `tacz:bullet` 或 `minecraft:arrow`。要求有投射物，法術自己打出的傷害就不會再觸發一次。TaCZ 的子彈傷害來源也是這樣組的（`EntityKineticBullet#createDamageSources`，javap）。
+- 特效延後 1 tick（`server.scheduleInTicks(1, ...)`），並先把目標的 `invulnerableTime` 設成 0，不然剛被子彈或箭打中的無敵時間會吃掉追加的傷害。
+- 從命中點施放需要目標的 Iron's 法術：`magic.setAdditionalCastData(new TargetEntityCastData(target))` 再 `onCast`，寫法同 `/irons-spell` 第 3 步。
+- 只有特效的雷：`EntityType.LIGHTNING_BOLT.create(level)`、`setVisualOnly(true)`、`moveTo`、`level.addFreshEntity(bolt)`。不會點火，也不會打到旁邊的人，傷害另外用 `target.attack(player.damageSources().magic(), n)` 補。
+- 只對某個職業觸發的特效，測試前要先登記那個職業。沒登記時什麼都不會發生，也沒有錯誤訊息，看起來像壞掉。
+
+## 原版物品模型的 `custom_model_data` 分支
+
+2026-12-10 寫在 `kubejs/assets/iceandfire/models/item/dragonbone_bow.json`（`scripts/art/build_thunder_bow.py` 產生），**還沒在遊戲內確認**。
+
+- 用 `kubejs/assets` 覆蓋 mod 的物品模型（見上面「KubeJS 覆蓋其他 mod 的 client 資源」），保留它原本的 `overrides`，在後面加 `{"predicate": {"custom_model_data": 1}, "model": "egsf:item/..."}`。後面符合的會蓋過前面的，所以帶 `CustomModelData:1` 的物品會換成我們的模型，一般的不變。
+- 弓的拉弓階段：同一個 `custom_model_data` 再加 `pulling: 1`、`pull: 0.65`、`pull: 0.9`，跟原版弓的切換點一樣。
+- 物品要帶 NBT `CustomModelData:1`，發物品的指令要加上。之前發出去的不會自己變。
