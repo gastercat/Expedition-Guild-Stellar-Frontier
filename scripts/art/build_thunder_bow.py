@@ -47,8 +47,10 @@ STRING = ['#8FB8FF', '#D8ECFF', '#F2FBFF']
 ARROW = ['#3A3550', '#6E6890', '#5CE1FF', '#7A4DFF']
 
 # thickness in model units (z), centred on z = 8
-DEPTH = {'limb': 1.0, 'scale': 1.0, 'bolt': 1.5, 'mount': 1.5, 'crystal': 2.0,
-         'arc': 1.0, 'string': 0.5, 'arrow': 0.5}
+# About 0.6 of the first version, which looked too heavy at 2x in hand
+# (Project Maintainer, in game, 2026-12-10: thinner, but not too thin).
+DEPTH = {'limb': 0.6, 'scale': 0.6, 'bolt': 0.9, 'mount': 0.9, 'crystal': 1.25,
+         'arc': 0.6, 'string': 0.3, 'arrow': 0.3}
 
 # How much bigger than the dragonbone bow it is in hand, on the ground and in
 # a frame. 1.0 was too small next to Rainfall Serenity (Project Maintainer, in

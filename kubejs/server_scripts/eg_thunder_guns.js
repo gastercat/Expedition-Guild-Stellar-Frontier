@@ -9,6 +9,11 @@
 //   arrow that hits calls down a lightning strike on the target, every 6 s:
 //   a visual-only bolt (no fire, no damage to anyone else) plus 8 magic
 //   damage to the target.
+// - 蒼雷天威 · 雷弦 is a heavy bow (Project Maintainer, 2026-12-10): its arrows
+//   leave with x6 base damage, so a full draw hits for about 80 (Power IV,
+//   13.5 before), and a half-drawn shot stays weak, since vanilla scales
+//   arrow damage by speed. The price, -15% movement speed in the main hand,
+//   is an attribute modifier in forge/ch6_thunder_bow.mcfunction.
 // Only for Gunners: anyone else holding the weapon gets no effect (the gun's
 // own damage is already cut by eg_weapon_penalty.js).
 //
@@ -33,7 +38,12 @@
 //   moveTo, addFreshEntity (vanilla 1.20.1, Mojang names work in server
 //   scripts). damageSources().magic() and attack as in eg_elemental_surge.js.
 // - server.scheduleInTicks (kubejs-forge-2001.6.5), as in eg_dragon_finale.js.
-// First use of a visual-only lightning bolt and of invulnerableTime: confirm in game.
+// - Heavy arrows: EntityEvents.spawned fires from Forge's EntityJoinLevelEvent,
+//   after BowItem#releaseUsing has added Power to the base damage, so the
+//   multiplier covers it. AbstractArrow getBaseDamage / setBaseDamage and
+//   getOwner (vanilla 1.20.1). The event also fires when a chunk with an old
+//   arrow loads, so each arrow is tagged once and never multiplied again.
+//   First use: confirm in game.
 
 const THUNDER_GEAR_TAG = /EgGear:"([^"]+)"/
 const THUNDER_GUN_TAG = /GunId:"([^"]+)"/
@@ -44,7 +54,7 @@ const THUNDER_TARGET = Java.loadClass('io.redspace.ironsspellbooks.capabilities.
 const THUNDER_ENTITY_TYPE = Java.loadClass('net.minecraft.world.entity.EntityType')
 
 const THUNDER_ASSAULT = { gun: 'egsf:thunder_assault', spell: 'irons_spellbooks:chain_lightning', level: 5, cooldownMs: 8000 }
-const THUNDER_BOW = { gear: 'thunder_bow', damage: 8, cooldownMs: 6000 }
+const THUNDER_BOW = { gear: 'thunder_bow', damage: 8, cooldownMs: 6000, arrowMultiplier: 6, heavyTag: 'eg_thunder_heavy' }
 const THUNDER_ARROWS = ['minecraft:arrow', 'minecraft:spectral_arrow']
 
 const thunderLast = {}
@@ -135,4 +145,24 @@ EntityEvents.hurt(event => {
   } catch (e) {
     console.error(`[Expedition Guild] thunder weapons failed: ${e}`)
   }
+})
+
+function thunderHeavyArrow(arrow) {
+  if (arrow.getTags().contains(THUNDER_BOW.heavyTag)) return
+  arrow.addTag(THUNDER_BOW.heavyTag)
+  const owner = arrow.getOwner()
+  if (!owner || !owner.isPlayer() || !owner.stages.has('eg.class.gunner')) return
+  if (thunderMatch(owner.getMainHandItem(), THUNDER_GEAR_TAG) !== THUNDER_BOW.gear &&
+      thunderMatch(owner.getOffHandItem(), THUNDER_GEAR_TAG) !== THUNDER_BOW.gear) return
+  arrow.setBaseDamage(arrow.getBaseDamage() * THUNDER_BOW.arrowMultiplier)
+}
+
+THUNDER_ARROWS.forEach(type => {
+  EntityEvents.spawned(type, event => {
+    try {
+      thunderHeavyArrow(event.getEntity())
+    } catch (e) {
+      console.error(`[Expedition Guild] thunder heavy arrow failed: ${e}`)
+    }
+  })
 })
