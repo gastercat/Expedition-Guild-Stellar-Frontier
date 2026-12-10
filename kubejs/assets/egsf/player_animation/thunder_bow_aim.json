@@ -1,0 +1,33 @@
+{
+  "name": "thunder_bow_aim",
+  "author": "Expedition Guild",
+  "description": "Drawing 蒼雷天威 · 雷弦: the bow arm straight out, the drawing hand pulled in to the chest. Played by kubejs/client_scripts/eg_thunder_bow_aim.js.",
+  "emote": {
+    "isLoop": "true",
+    "beginTick": 0,
+    "endTick": 4,
+    "returnTick": 4,
+    "stopTick": 6,
+    "degrees": false,
+    "moves": [
+      {
+        "tick": 4,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightArm": { "pitch": -1.5708, "yaw": -0.15, "roll": 0.0 }
+      },
+      {
+        "tick": 4,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "leftArm": { "pitch": -1.45, "yaw": 0.85, "roll": 0.0, "z": -1.0 }
+      },
+      {
+        "tick": 4,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "torso": { "yaw": 0.15 }
+      }
+    ]
+  }
+}

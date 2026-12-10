@@ -572,7 +572,7 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 
 ## KubeJS 命中觸發的武器特效（`EntityEvents.hurt`）
 
-2026-12-10 Project Maintainer 遊戲內確認（`kubejs/server_scripts/eg_thunder_guns.js`）：登記成銃士後，蒼雷天威 · 霆鳴的子彈命中會放出連鎖閃電，蒼雷天威 · 雷弦的箭命中會劈下一道雷。
+2026-12-10 Project Maintainer 遊戲內確認（`kubejs/server_scripts/eg_thunder_guns.js`）：登記成銃士後，蒼雷天威 · 霆鳴的子彈命中會放出連鎖閃電，蒼雷天威 · 雷弦的箭命中會劈下一道雷，雷弦的箭傷害 ×6（`EntityEvents.spawned` 加 `setBaseDamage`，#216）。
 
 - 判斷武器打中：`event.getSource().getActual()` 是玩家，`getImmediate()` 是投射物，`String(getImmediate().getType())` 是 `tacz:bullet` 或 `minecraft:arrow`。要求有投射物，法術自己打出的傷害就不會再觸發一次。TaCZ 的子彈傷害來源也是這樣組的（`EntityKineticBullet#createDamageSources`，javap）。
 - 特效延後 1 tick（`server.scheduleInTicks(1, ...)`），並先把目標的 `invulnerableTime` 設成 0，不然剛被子彈或箭打中的無敵時間會吃掉追加的傷害。
@@ -582,8 +582,18 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 
 ## 原版物品模型的 `custom_model_data` 分支
 
-2026-12-10 寫在 `kubejs/assets/iceandfire/models/item/dragonbone_bow.json`（`scripts/art/build_thunder_bow.py` 產生），**還沒在遊戲內確認**。
+2026-12-10 Project Maintainer 遊戲內確認（`kubejs/assets/iceandfire/models/item/dragonbone_bow.json`，`scripts/art/build_thunder_bow.py` 產生，#216）：帶 `CustomModelData:1` 的龍骨弓換成雷弦的模型，拉弓四段依序切換，一般的龍骨弓不變。
 
 - 用 `kubejs/assets` 覆蓋 mod 的物品模型（見上面「KubeJS 覆蓋其他 mod 的 client 資源」），保留它原本的 `overrides`，在後面加 `{"predicate": {"custom_model_data": 1}, "model": "egsf:item/..."}`。後面符合的會蓋過前面的，所以帶 `CustomModelData:1` 的物品會換成我們的模型，一般的不變。
 - 弓的拉弓階段：同一個 `custom_model_data` 再加 `pulling: 1`、`pull: 0.65`、`pull: 0.9`，跟原版弓的切換點一樣。
 - 物品要帶 NBT `CustomModelData:1`，發物品的指令要加上。之前發出去的不會自己變。
+- 模型的 `display` 縮放是以模型中心為準。握的地方不在中心時，放大會讓它離開手，平移要依旋轉後的位置補回去（`build_thunder_bow.py` 的 `keep_grip`）。旋轉的順序照 `ItemTransform`：`rotationXYZ` = Rx·Ry·Rz。
+- 每個 override 的模型可以有自己的 `display`。拉弓的模型可以換一個手持角度，例如拉弓時把弓打橫（`DISPLAY_DRAWN`，**還沒在遊戲內確認**）。
+
+## playerAnimator 的玩家動作（KubeJS client script）
+
+2026-12-10 寫在 `kubejs/client_scripts/eg_thunder_bow_aim.js`，**還沒在遊戲內確認**。來源是 player-animation-lib-forge-1.0.2-rc1+1.20 的 javap。
+
+- 動作檔放在 `kubejs/assets/<ns>/player_animation/<檔名>.json`。id 是 `<ns>:<檔案裡 "name" 的小寫>`，不是檔名。格式是 emote JSON：`emote.moves` 每一格寫 `tick`、`easing`，加上身體部位（`rightArm`、`leftArm`、`torso`、`head`、`rightLeg`、`leftLeg`）的 `pitch`／`yaw`／`roll`／`x`／`y`／`z`。`degrees: false` 時角度用弧度。
+- 播放：`PlayerAnimationAccess.getPlayerAnimLayer(player).addAnimLayer(優先度, new ModifierLayer())`，每個玩家只加一次。要播時 `layer.setAnimation(new KeyframeAnimationPlayer(PlayerAnimationRegistry.getAnimation(id)))`，停的時候 `setAnimation(null)`。
+- 只在 client 發生，`ClientEvents.tick` 裡把 `player.level.players()` 每個人都檢查一次，其他玩家的動作才看得到。dedicated server 不載入 client script，本機驗證看不到。
