@@ -42,7 +42,7 @@ def box(name, f, t, mat, rot=None):
 
 Z45 = lambda cx, cy: {'angle': 45, 'axis': 'z', 'origin': [cx, cy, 8]}
 # bottom: ice spike, gem housing, ring
-box('pommel_tip',   [7.5,-17,7.5],[8.5,-14,8.5],'frost')
+box('pommel_tip',   [7.5,-16,7.5],[8.5,-14,8.5],'frost')
 box('pommel_gem',   [7,-14,7],    [9,-12,9],    'steel_gem', Z45(8,-13))
 box('pommel_ring',  [7,-12,7],    [9,-11,9],    'steel')
 # shaft 1x1 with a painted ice spiral
@@ -75,6 +75,14 @@ box('shard_l',      [1,19,7.5],   [2,21,8.5],   'SHARD', Z45(1.5,20))
 box('shard_l2',     [2,15,7.5],   [3,16,8.5],   'SHARD', Z45(2.5,15.5))
 box('shard_r',      [14,20,7.5],  [15,22,8.5],  'SHARD', Z45(14.5,21))
 box('shard_r2',     [13,16,7.5],  [14,17,8.5],  'SHARD', Z45(13.5,16.5))
+
+# Minecraft refuses the whole model if any from/to is outside -16..32
+# (BlockElement$Deserializer: "'from' specifier exceeds the allowed
+# boundaries"); the first build had the pommel tip at y -17 and the staff
+# showed as the missing-model cube in game (2026-12-10).
+for e in E:
+    for v in e['f'] + e['t']:
+        assert -16 <= v <= 32, f"{e['name']} is outside -16..32: {e['f']} {e['t']}"
 
 # ---- static texture painting --------------------------------------------
 sheet = Image.new('RGBA', (SHEET, SHEET), (0,0,0,0))

@@ -591,6 +591,7 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 弓的拉弓階段：同一個 `custom_model_data` 再加 `pulling: 1`、`pull: 0.65`、`pull: 0.9`，跟原版弓的切換點一樣。
 - 物品要帶 NBT `CustomModelData:1`，發物品的指令要加上。之前發出去的不會自己變。
 - 模型的 `display` 縮放是以模型中心為準。握的地方不在中心時，放大會讓它離開手，平移要依旋轉後的位置補回去（`build_thunder_bow.py` 的 `keep_grip`）。旋轉的順序照 `ItemTransform`：`rotationXYZ` = Rx·Ry·Rz。
+- 模型方塊的 `from`／`to` 每個座標都要在 -16 到 32 之間，旋轉角度只能是 -45、-22.5、0、22.5、45。超出範圍時整個模型檔會被拒絕（`'from' specifier exceeds the allowed boundaries`），物品變成紫黑方塊；dedicated server 不載入模型，本機驗證看不到。2026-12-10 冰龍鋼法器的杖尾放到 y -17 就是這樣，`build_frost_staff.py` 現在會先檢查。
 - 每個 override 的模型可以有自己的 `display`。拉弓的模型可以換一個手持角度，例如拉弓時把弓打橫（`DISPLAY_DRAWN`，2026-12-10 Project Maintainer 遊戲內確認，#217）。
 
 ## playerAnimator 的玩家動作（KubeJS client script）
