@@ -78,11 +78,17 @@ function tbaUpdate(player) {
   current.on = true
 }
 
+// const 要放在函式最外層：放在 handler 的 try 裡，Rhino 每個 tick 都會丟
+// redeclaration of var level（2026-12-10 client.log 與 Rhino 探針確認）。
+function tbaTick(event) {
+  const level = event.player ? event.player.level : null
+  if (!level) return
+  level.players().forEach(player => tbaUpdate(player))
+}
+
 ClientEvents.tick(event => {
   try {
-    const level = event.player ? event.player.level : null
-    if (!level) return
-    level.players().forEach(player => tbaUpdate(player))
+    tbaTick(event)
   } catch (e) {
     if (!tbaErrorLogged) {
       tbaErrorLogged = true
