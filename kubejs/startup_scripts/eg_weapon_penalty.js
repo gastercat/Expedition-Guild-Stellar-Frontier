@@ -108,7 +108,8 @@ const WP_STAFF_CHAPTER = {
   'irons_spellbooks:graybeard_staff': 2,
   'irons_spellbooks:artificer_cane': 3,
   'irons_spellbooks:pyrium_staff': 4, 'irons_spellbooks:ice_staff': 4, 'irons_spellbooks:lightning_rod': 4,
-  'egsf:corona_judgment': 5
+  'egsf:corona_judgment': 5,
+  'egsf:ice_dragonsteel_staff': 6
 }
 // Armor set prefix -> chapter, per class. Items are <prefix>_<slot>.
 const WP_ARMOR_SETS = {

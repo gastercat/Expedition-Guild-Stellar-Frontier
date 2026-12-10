@@ -86,7 +86,7 @@ hash = "3f7dbd6345a25fc64ba0eb4ea829d26ef7e68763491f7de54de68abe1c5e75ba"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "5a9b6d4d345f1ea044c3a0c093ba335d7dfb4efe3c33e3306e49c7d2e3838908"
+hash = "320f4643c45fab74387cc9f4b4946edc57a55ad9a1a7178e67c6dfefcfffb028"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -134,7 +134,7 @@ hash = "ea926568a30cc4c97dd9d88861997d6cc7fe7d52bae9488024b54c21c8242157"
 
 [[files]]
 file = "config/itemborders-common.toml"
-hash = "a4655fae06335c53560de1068ce482235cf09c57a61388be5293d5490bfead97"
+hash = "ac9fb00b6f8618786ec83bf4d9b46a2015c6e364c9ccd648c81c90561206769b"
 
 [[files]]
 file = "config/simplyswords_main/loot.json5"
@@ -150,15 +150,19 @@ hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "47eb96e7088ebb80d10fbd401e49e915f7e6bbac18e80543ea748232e206f537"
+hash = "e7e01e3cd2c47164920d2df271cb4ed0b33bf89ac72a83c90970fba43864a44c"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "ec7ccf5f385f2250dea1e90c432935d74ddb11c94cf457b261172fcb457a3563"
+hash = "d48854e7f6435c0d9f194ef32725585ac107ae38d05fe2ffe6a3383e880b8dce"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
 hash = "6e771efc5ab205f9a46d5ef74675e7b9ceca4703c2b93c1b200cc60b18cbeca8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/ice_dragonsteel_staff_model.json"
+hash = "784cc7655ffcf4a52a9df921b23fe5d69f2c3835ad306edad1910e2b36f7a7f7"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/thunder_bow.json"
@@ -217,6 +221,18 @@ file = "kubejs/assets/egsf/textures/item/dragonsteel_blank_lightning.png"
 hash = "fc87e600059feced16df0d82cd5980a1eeaff7762257da13e549edb25873d8db"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/ice_dragonsteel_staff.png"
+hash = "30c350f749077a1494ae9f9f0a3879964f6af299ae65f9ec2394c297d9c67b7d"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/ice_dragonsteel_staff_core.png"
+hash = "35d8586c87a53160a4466b34435a008bedbb6c88f19524847480f38f149697ff"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/ice_dragonsteel_staff_core.png.mcmeta"
+hash = "4c0be797667ed99c0e44e70ad3f7329f6e8a39d9768ba20f8966beb53e0ab317"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/incomplete_dragonsteel_blank_fire.png"
 hash = "2b0e44a6a87b8e3ba6183691964ca10f7c7c5763fcece3d897175e88378824dc"
 
@@ -238,7 +254,7 @@ hash = "e6133a0d6faa04d065ee291762e7a6a2cc59bbe9819b982e04292afce7cf1121"
 
 [[files]]
 file = "kubejs/assets/legendarytooltips/frame_definitions.json"
-hash = "6f2461c94807d0850deeb63cf950b8409b06b85454517f615b446278e960e4e5"
+hash = "ccb74534e85090b8790ff29b05cdcbc5677594e5db087c640ddd87cd3d124ccd"
 
 [[files]]
 file = "kubejs/assets/minecraft/lang/en_us.json"
@@ -419,6 +435,10 @@ hash = "24e6782fa8754ee648dfa0e0e46cd0199a2a0ab4bbbdb847c57d58aaa21f6785"
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_fire_dragonsteel_starforged.mcfunction"
 hash = "dfcb0f9e11012df28667bd9bc0de6aa66adf72e034e2ff09d39729d92df6941e"
+
+[[files]]
+file = "kubejs/data/egsf/functions/forge/ch6_ice_staff.mcfunction"
+hash = "fb8f1efdd293f59aa4e009bd9cd8f2da9964c18bd6add2b788db09a1c47667c6"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_assault.mcfunction"
@@ -885,6 +905,10 @@ file = "kubejs/server_scripts/eg_elemental_surge.js"
 hash = "92485a85242f4d11e1b0666854847b2de85fe05fa9c4f5d60c7b2c915cf261d1"
 
 [[files]]
+file = "kubejs/server_scripts/eg_frost_staff.js"
+hash = "a7f655380d66fd7058f637fcace09667ed4813e9c50b4104f0082a4699235b0c"
+
+[[files]]
 file = "kubejs/server_scripts/eg_gateways.js"
 hash = "f65b4fbba4445f8635366b2043ffd33ef49d8be2e4af35c67dc58ed36888954a"
 
@@ -926,7 +950,7 @@ hash = "e5ed995ea7cec30026553b15889c7fd65edf4052bac9337635c0615aafb57fde"
 
 [[files]]
 file = "kubejs/server_scripts/eg_iss_gates.js"
-hash = "d07479c10875c5d9405f4af1947fa505bf39433a3ac7da3cf145dd41cf3049b2"
+hash = "bdd79c3d9d6931e90e597124c40a14a4fd0ea687f7a79ecfe138391cf803d8f8"
 
 [[files]]
 file = "kubejs/server_scripts/eg_pvp_toggle.js"
@@ -981,6 +1005,10 @@ file = "kubejs/startup_scripts/eg_elemental_surge.js"
 hash = "9806f893246d5e8967fdcff80c0166f7a3ed4f1acb273557c67e676e6d7c8369"
 
 [[files]]
+file = "kubejs/startup_scripts/eg_frost_staff.js"
+hash = "908373c24c717a5f4aa38d3a8d78db90084c08b3fb97bf27c24c134aa8a9306d"
+
+[[files]]
 file = "kubejs/startup_scripts/eg_gunner_stealth.js"
 hash = "7841aeca929ee1adc473f5c04c5f509bade039f0eac2a21083ab6814b4e46bf7"
 
@@ -998,7 +1026,7 @@ hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "5ef9747eb3edc5fc625a99ff3d9086da207aa6fa8c257dfd513cc20c4d5225af"
+hash = "1a6ca719dcf46e7abd670f6e99ebff239700ec1842d6dd31f81c925b99119817"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"

@@ -22,7 +22,7 @@
 // taking the previous staff back, like the Vanguard evolution weapons.
 // - Ch2 Graybeard Staff, Ch3 Artificer's Cane, Ch4 one element staff to match
 //   the robe (Pyrium Staff, Ice Staff, Lightning Rod), Ch5
-//   egsf:corona_judgment.
+//   egsf:corona_judgment, Ch6 egsf:ice_dragonsteel_staff.
 // - The four staff recipes are removed so a staff cannot be crafted ahead of
 //   its chapter. The Lightning Rod has no recipe in the jar.
 // - egsf:ch4_staves lets the Ch5 quest take any one of the three Ch4 staves
