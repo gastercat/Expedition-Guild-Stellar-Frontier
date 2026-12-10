@@ -21,6 +21,15 @@
 		{
 			"image": "egsf:textures/gui/tooltip_frames.png",
 			"index": 3,
+			"startColor": "4_#5FD3FF_#F2FBFF",
+			"endColor": "4_#F2FBFF_#2F7DD1",
+			"bgColor": "#F0061220",
+			"priority": 30,
+			"selectors": [ "egsf:ice_dragonsteel_staff" ]
+		},
+		{
+			"image": "egsf:textures/gui/tooltip_frames.png",
+			"index": 3,
 			"startColor": "4_#FFD54A_#E83A1E",
 			"endColor": "4_#E83A1E_#FFD54A",
 			"bgColor": "#F01C0A06",

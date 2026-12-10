@@ -382,6 +382,33 @@
 		title: "鍛造部：蒼雷天威 · 雷弦"
 		x: 10.5d
 		y: 1.8d
+	}, {
+		can_repeat: true
+		dependencies: ["6D10000000000008"]
+		description: ["冰龍鋼是奧術師的份。帶著日冕聖裁 · 焚天和 2 錠冰龍鋼過來，鍛造部把火冠換成冰龍鋼、芯換成冰龍心，重鑄成霜淵聖諭 · 凜冬：法術強度 +18%、冰系法術強度 +20%、詠唱和冷卻各 -12%，比日冕聖裁全面強一截。火系的加成就沒了，主修火的要想清楚。", "", "它還有一招：拿著它用法術書施法時，腳下會炸開一圈 8 級冰霜波，把身邊看得到的怪凍慢，再刮掉一層皮：冰系傷害基礎 8，吃法術強度，光拿這把杖大約 11，穿冰系法袍更痛。8 秒一次。捲軸不算，那是一次性的東西，鍛造部不想讓你拿便宜捲軸換冰霜波。只有登記成奧術師的人拿著才會發動。", "", "兩樣東西都帶在身上再按完成。少一樣什麼都不收，這個任務也可以重來。"]
+		icon: "egsf:ice_dragonsteel_staff"
+		id: "6D10000000000010"
+		rewards: [{
+			command: "function egsf:forge/ch6_ice_staff"
+			elevate_perms: true
+			icon: "iceandfire:dragonsteel_ice_ingot"
+			id: "6D20000000000015"
+			title: "交日冕聖裁和冰龍鋼給鍛造部"
+			type: "command"
+		}]
+		tasks: [{
+			id: "6D30000000000014"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			id: "6D30000000000015"
+			title: "法杖和冰龍鋼都帶在身上了"
+			type: "checkmark"
+		}]
+		title: "鍛造部：冰龍鋼法器"
+		x: 10.5d
+		y: -1.2d
 	}]
 	title: "【預告】第 6 章：龍族的回應"
 }

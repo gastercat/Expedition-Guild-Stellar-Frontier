@@ -333,6 +333,8 @@ kubejs/assets/twilightforest/shaders/core/aurora/aurora.fsh
 - Rhino：區塊（`if`、`try`、`for` 等的 `{ }`）裡宣告的 `const`，如果被區塊內的箭頭函式（例如 `forEach` 的 callback）引用，同一段程式第二次執行時會丟出 `redeclaration of var`。同樣的 `const` 沒被 closure 引用，或放在函式最外層再被 closure 引用，都正常。做法：需要被 closure 引用的變數，放在一般函式的最外層宣告；handler 的 `try/catch` 只包住呼叫。2026-12-06 在本機 dedicated server 用測試 script 確認三種寫法（`eg_gunner_threat.js` 每分鐘報錯就是這個原因）。2026-12-07 又踩到一次：`EntityEvents.spawned` 的 handler 在 `try` 裡宣告 `const entity`，再被 `scheduleInTicks` 的箭頭函式引用，每一隻生成的怪都報錯。錯誤被 `try/catch` 接住，server 照樣啟動成功，是 smoke test grep `logs/kubejs/server.log` 才抓到的（`eg_gateways.js`）。
 - 更廣的情況（2026-12-10 用探針在本機 server 確認，每種寫法各呼叫兩次）：函式裡**只要任何地方有箭頭函式**，宣告在區塊裡、而且有執行到的 `const`，**第一次執行就會**丟 `redeclaration of var`，就算那個 `const` 沒有被任何 closure 引用、箭頭函式在另一個區塊也一樣。同樣的 `const` 放在函式最外層就正常。`eg_thunder_guns.js` 的雷弦落雷從 #215 起就是這樣一直沒觸發（銃士霆鳴的分支沒有區塊裡的 `const`，所以正常）。dedicated server 的 smoke test 抓不到，要有人射中東西才會跑到。做法：有箭頭函式的函式，`const`／`let` 一律放最外層。
 - 實體的 `moveTo(x, y, z)` 在 server script 會丟 `The choice of Java method ... m_6027_ matching JavaScript argument types (number,number,number) is ambiguous`：`Entity` 有好幾個接三個數字的方法，Rhino 分不出來。改傳一個 `Vec3`：`entity.moveTo(new Vec3(x, y, z))`（`Java.loadClass('net.minecraft.world.phys.Vec3')`）。2026-12-10 本機 server 探針確認（`eg_thunder_guns.js` 的 `thunderStrike`：出現閃電，目標扣 8 點）。
+- 同一類問題也發生在「傳實體」和「傳 `Vec3`」兩種版本並存的方法：KubeJS 會把實體自動轉成座標，Rhino 就分不出來。例如 Iron's 的 `Utils.hasLineOfSight(level, a, b, true)` 丟 `is ambiguous`。用完整簽名在類別上呼叫：`Utils['hasLineOfSight(net.minecraft.world.level.Level,net.minecraft.world.entity.Entity,net.minecraft.world.entity.Entity,boolean)'](level, a, b, true)`。2026-12-10 本機 server 探針確認（`eg_frost_staff.js` 的 `frostDamage`：鐵魔像 100 → 92）。
+- Iron's 的施法事件：server script 用 `ISSEvents.spellOnCast(event => ...)`（KubeJS Iron's Spells），`event.getEntity()` 是施法的玩家，`String(event.getCastSource())` 是 `SPELLBOOK`、`SCROLL`、`SWORD`、`MOB`、`COMMAND` 或 `NONE`。用 `AbstractSpell.onCast` 直接放的法術不會發這個事件。2026-12-10 Project Maintainer 遊戲內確認（#218，`eg_frost_staff.js`：拿著冰龍鋼法器用法術書施法，觸發冰霜波並扣血）。
 - `Math.PI` 是 `undefined`（`Math.random()`、`Math.cos()`、`Math.round()` 都正常）。`Math.random() * 2 * Math.PI` 會變成 NaN，用 NaN 組出來的指令座標無效，指令也不會報錯。要用到 π 就寫常數，例如 `const DRAGON_FULL_TURN = 6.283185307179586`。2026-12-07 `/smoke` 用測試 script 逐項印出確認；RC 時 Ch5 的火龍沒有從遠方飛來就是這個原因（`eg_dragon_finale.js` 的 `summonDragon`）。`node --check` 和靜態檢查都抓不到，只能在 server 上印出來看。
 - KubeJS 的 `event.cancel()`（以及 `exit`、`success` 這類）是靠**丟出 `EventExit` 例外**結束 handler 的。把它放在 `try` 裡面，例外會被自己的 `catch` 接住，事件沒有被取消，log 只會出現 `JavaException: dev.latvian.mods.kubejs.event.EventExit`。`cancel()` 要放在 `try` 外面、handler 的最後一行。2026-12-08 用聊天探針確認。
 - `PlayerEvents.chat` 的 handler 跑在 `Worker-Main` 執行緒，不是 server 主執行緒。要動世界（施法、生成、下指令），用 `server.scheduleInTicks(1, ...)` 排回主執行緒。2026-12-08 從 log 的執行緒名稱確認。
@@ -590,11 +592,12 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 弓的拉弓階段：同一個 `custom_model_data` 再加 `pulling: 1`、`pull: 0.65`、`pull: 0.9`，跟原版弓的切換點一樣。
 - 物品要帶 NBT `CustomModelData:1`，發物品的指令要加上。之前發出去的不會自己變。
 - 模型的 `display` 縮放是以模型中心為準。握的地方不在中心時，放大會讓它離開手，平移要依旋轉後的位置補回去（`build_thunder_bow.py` 的 `keep_grip`）。旋轉的順序照 `ItemTransform`：`rotationXYZ` = Rx·Ry·Rz。
-- 每個 override 的模型可以有自己的 `display`。拉弓的模型可以換一個手持角度，例如拉弓時把弓打橫（`DISPLAY_DRAWN`，**還沒在遊戲內確認**）。
+- 模型方塊的 `from`／`to` 每個座標都要在 -16 到 32 之間，旋轉角度只能是 -45、-22.5、0、22.5、45。超出範圍時整個模型檔會被拒絕（`'from' specifier exceeds the allowed boundaries`），物品變成紫黑方塊；dedicated server 不載入模型，本機驗證看不到。2026-12-10 冰龍鋼法器的杖尾放到 y -17 就是這樣，`build_frost_staff.py` 現在會先檢查。
+- 每個 override 的模型可以有自己的 `display`。拉弓的模型可以換一個手持角度，例如拉弓時把弓打橫（`DISPLAY_DRAWN`，2026-12-10 Project Maintainer 遊戲內確認，#217）。
 
 ## playerAnimator 的玩家動作（KubeJS client script）
 
-2026-12-10 寫在 `kubejs/client_scripts/eg_thunder_bow_aim.js`，**還沒在遊戲內確認**。來源是 player-animation-lib-forge-1.0.2-rc1+1.20 的 javap。
+2026-12-10 寫在 `kubejs/client_scripts/eg_thunder_bow_aim.js`，Project Maintainer 遊戲內確認（#217：拉雷弦時第三人稱的手臂姿勢正確，放開就恢復）。來源是 player-animation-lib-forge-1.0.2-rc1+1.20 的 javap。
 
 - 動作檔放在 `kubejs/assets/<ns>/player_animation/<檔名>.json`。id 是 `<ns>:<檔案裡 "name" 的小寫>`，不是檔名。格式是 emote JSON：`emote.moves` 每一格寫 `tick`、`easing`，加上身體部位（`rightArm`、`leftArm`、`torso`、`head`、`rightLeg`、`leftLeg`）的 `pitch`／`yaw`／`roll`／`x`／`y`／`z`。`degrees: false` 時角度用弧度。
 - 播放：`PlayerAnimationAccess.getPlayerAnimLayer(player).addAnimLayer(優先度, new ModifierLayer())`，每個玩家只加一次。要播時 `layer.setAnimation(new KeyframeAnimationPlayer(PlayerAnimationRegistry.getAnimation(id)))`，停的時候 `setAnimation(null)`。
