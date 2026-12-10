@@ -52,6 +52,7 @@ const THUNDER_MAGIC = Java.loadClass('io.redspace.ironsspellbooks.api.magic.Magi
 const THUNDER_SOURCE = Java.loadClass('io.redspace.ironsspellbooks.api.spells.CastSource')
 const THUNDER_TARGET = Java.loadClass('io.redspace.ironsspellbooks.capabilities.magic.TargetEntityCastData')
 const THUNDER_ENTITY_TYPE = Java.loadClass('net.minecraft.world.entity.EntityType')
+const THUNDER_VEC3 = Java.loadClass('net.minecraft.world.phys.Vec3')
 
 const THUNDER_ASSAULT = { gun: 'egsf:thunder_assault', spell: 'irons_spellbooks:chain_lightning', level: 5, cooldownMs: 8000 }
 const THUNDER_BOW = { gear: 'thunder_bow', damage: 8, cooldownMs: 6000, arrowMultiplier: 6, heavyTag: 'eg_thunder_heavy' }
@@ -94,7 +95,10 @@ function thunderChain(player, target) {
 function thunderStrike(player, target, level, x, y, z) {
   const bolt = THUNDER_ENTITY_TYPE.LIGHTNING_BOLT.create(level)
   bolt.setVisualOnly(true)
-  bolt.moveTo(x, y, z)
+  // One Vec3 argument: moveTo(x, y, z) is ambiguous to Rhino, which sees
+  // several Entity methods taking three numbers (Project Maintainer's log,
+  // 2026-12-10). Entity#moveTo(Vec3), vanilla 1.20.1.
+  bolt.moveTo(new THUNDER_VEC3(x, y, z))
   level.addFreshEntity(bolt)
   if (!target.isAlive()) return
   target.invulnerableTime = 0

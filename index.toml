@@ -954,7 +954,7 @@ hash = "56872bfaf5715bc50bbc4b0a8637549a11fe5fa4690005cf54e194421ea33e71"
 
 [[files]]
 file = "kubejs/server_scripts/eg_thunder_guns.js"
-hash = "5c306981419de36de7349d0f7f3de2765d6954ec69c1c417866d635a98480518"
+hash = "ad4e51b1cc30026ac32b1235f9907187b481e7f8a9d2177c98ff85a1df429efd"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
