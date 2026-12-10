@@ -36,7 +36,7 @@ Repo 寫入以 Project Maintainer（Yoi）在對話中的指示為準，只做�
 ## Git、Pull Request 與發佈
 
 - 一個任務一條 branch。並行工作時，每條 branch 使用獨立的 git worktree。
-- 開 PR 前執行 `scripts/` 的檢查（與 CI 相同）。
+- 開 PR 前執行 `scripts/` 的檢查（與 CI 相同）。改了 KubeJS script 時，`scripts/check_kubejs_rhino.py` 會抓 Rhino 的 `redeclaration of var`。
 - 改動 `mods/` 或 `config/` 後執行 `packwiz refresh`，並一起 commit `index.toml`。
 - `pack.toml` 的 `version` 只在發佈版本時修改。
 - Tag 與 GitHub Release 需要 Yoi 指定版本與完整 commit，例如「`v0.9.0` 用 commit `<full-sha>` 發佈」。流程見 `/release` skill。
