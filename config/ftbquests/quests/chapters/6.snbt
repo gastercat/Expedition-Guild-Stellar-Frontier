@@ -497,6 +497,60 @@
 		title: "重新申請：獄髓巨獸"
 		x: 12.0d
 		y: 1.6d
+	}, {
+		dependencies: ["6D10000000000011", "6D10000000000013"]
+		description: ["火龍的心點燃了公會的第一座龍爐，冰龍和雷龍的心跟著掛上了牆，連下界那兩個大傢伙也被你們拖回來交差。鍛造部說這叫「龍族的回應」，我們說這叫公會加班。", "", "焰魔和獄髓巨獸都打倒以後，這一章就寫進公會紀錄，你們名字前面的牌子會多一顆星，變成 C★ · 曜星。隊友打倒的也算，整隊一起完成。", "", "這次沒有紀念品，你們身上的龍鋼裝備就是最好的紀念。下一站是星界，那是下一本任務書的事。"]
+		icon: "iceandfire:dragonsteel_lightning_ingot"
+		id: "6D10000000000015"
+		rewards: [{
+			auto: "enabled"
+			command: "gamestage add @s eg.chapter.6.mid_gear"
+			elevate_perms: true
+			icon: "iceandfire:dragonsteel_fire_ingot"
+			id: "6D3000000000001A"
+			title: "公會階級升到 C★ · 曜星"
+			type: "command"
+		}, {
+			auto: "disabled"
+			command: "title @s subtitle {\"text\":\"三顆龍心都掛上了公會的牆\",\"color\":\"aqua\"}"
+			elevate_perms: true
+			icon: "iceandfire:dragonsteel_ice_ingot"
+			id: "6D3000000000001B"
+			title: "三顆龍心掛上公會的牆"
+			type: "command"
+		}, {
+			auto: "disabled"
+			command: "title @s title {\"text\":\"龍族的回應\",\"color\":\"gold\",\"bold\":true}"
+			elevate_perms: true
+			icon: "iceandfire:dragonsteel_lightning_ingot"
+			id: "6D3000000000001C"
+			title: "第六章完成！"
+			type: "command"
+		}, {
+			auto: "disabled"
+			command: "tellraw @a [{\"text\":\"[公會公告] \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\":\" 和隊友打倒了焰魔與獄髓巨獸，龍族的回應寫進了公會紀錄。\",\"color\":\"white\"}]"
+			elevate_perms: true
+			icon: "cataclysm:ignitium_ingot"
+			id: "6D3000000000001D"
+			title: "全公會都聽說了"
+			type: "command"
+		}]
+		tasks: [{
+			entity: "cataclysm:ignis"
+			id: "6D2000000000001A"
+			title: "擊敗焰魔"
+			type: "kill"
+			value: 1L
+		}, {
+			entity: "cataclysm:netherite_monstrosity"
+			id: "6D2000000000001B"
+			title: "擊敗獄髓巨獸"
+			type: "kill"
+			value: 1L
+		}]
+		title: "終章：龍族的回應"
+		x: 13.5d
+		y: 0.0d
 	}]
 	title: "【預告】第 6 章：龍族的回應"
 }
