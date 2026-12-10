@@ -51,6 +51,7 @@ jobs:
           python3 -I scripts/check_quests.py
           python3 -I scripts/check_kubejs_rhino.py
           python3 -I scripts/build_gateway_variants.py --check
+          python3 -I scripts/build_contracts.py --check
 
       - uses: actions/cache@v4
         with:

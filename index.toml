@@ -105,6 +105,10 @@ file = "config/ftbquests/quests/chapters/9.snbt"
 hash = "69c5354aea18991510a2787e161baa6e58936cd018669282395e40c1c3c77ab6"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/contracts.snbt"
+hash = "9994f3ad03508433daa989d72f17e6c5a884033ba8ac8889f2636583ba3c6c5a"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
 hash = "3d674e726096c69ed921324bfdb6ab7c38ea993912b571c2e6a70482f2dfceea"
 
@@ -154,11 +158,11 @@ hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "63b4d52521ba8e54302ec238bb73a790236777c76df5f63d7d1fb73600b53b18"
+hash = "fd1fbadd4d56dd5c51019e1e318db40d2455ce2f97d8e6a3c02357d15eb99f1b"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "d144fc22144cf7601becd345e11778dd8407d232a33d3a43a80af94fca2721a1"
+hash = "66ef40082aeaf4815864b7455cef7536d4edb11f9ec4a22c8da48bdf97277f7f"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -247,6 +251,10 @@ hash = "975af287c8cae8144496f72e195cfe99fb58be3fd4c7bb388b7c6ccb63563077"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/incomplete_dragonsteel_blank_lightning.png"
 hash = "3c557ecca4d012af502ebc6e61b8354b8ec01d4f9178244c7fe2b5c527f91270"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/star_coin.png"
+hash = "6429d71064e382baa97b63a06c44170e1fac42d96e678a4ef1266b51b5fb59fb"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/thunder_bow.png"
@@ -1047,6 +1055,10 @@ hash = "7841aeca929ee1adc473f5c04c5f509bade039f0eac2a21083ab6814b4e46bf7"
 [[files]]
 file = "kubejs/startup_scripts/eg_sniffer_lightning.js"
 hash = "6132109610f8e1b8a261b1d9f07ae9278e4749dfe47df23cd102792215449f96"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_star_coin.js"
+hash = "f7eae83cc1c5215a808a367bf2876463eab1e8777177c4a187efab6d37a9abc2"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_thunder_marksman.js"

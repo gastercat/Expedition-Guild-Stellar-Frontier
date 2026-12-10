@@ -1,6 +1,6 @@
 # Progress
 
-最後更新：2026-12-09
+最後更新：2026-12-10
 
 ## 目前版本
 
@@ -79,6 +79,16 @@
 - 2026-12-10 奧術師的「霜淵聖諭 · 凜冬」（`egsf:ice_dragonsteel_staff`，Project Maintainer 同意的名稱）：交日冕聖裁 + 2 錠冰龍鋼。數值全面約 +20%（Project Maintainer 決定）：法術強度 +18%、冰系 +20%（火系 +15% 不保留）、詠唱與冷卻各 -12%、攻擊 9。用法術書施法時放 Iron's 冰霜波 8 級，冷卻 8 秒，捲軸不算；冰霜波原本只上寒冷，另外對同樣的目標補冰系法術傷害 8 × 法術強度（Project Maintainer 決定，只拿這把杖約 11）（Project Maintainer 決定，`eg_frost_staff.js` 用 `ISSEvents.spellOnCast`）。模型由 `scripts/art/build_frost_staff.py` 照 GPT 概念圖產生（A 版，Project Maintainer 挑選）。不是軍需處補發的標準武器，跟銃士的升級一樣弄丟了再換。
 - 2026-12-09 前鋒的「餘燼終誓 · 星焰」（「火龍鋼星鑄」改當工序名稱，Project Maintainer 定名）：沿用 Solaris（作者素材 ARR，不換材質），交日冕誓約 + 2 錠火龍鋼。攻擊 29（DPS 43.5，+21%）、耐久 III（只為附魔光澤）、新名稱漸層與 Legendary Tooltips 外框；砍中敵人時觸發 Iron's 熾焰斬擊 5 級，冷卻 8 秒（`eg_starforged_strike.js`）。Ch5、Ch6 同一個物品 id，用 NBT `EgGear` 區分（`eg_weapon_penalty.js` 的 `wpGearOf`）。Boss 傷害 % 改成法術附加技能（Project Maintainer 決定，熾焰斬擊而不是焰湧，避免跟奧術師的元素湧現重疊）。
 - 2026-12-09 清掉 Ch6 舊的 8 個占位任務（中階裝備方向、武器記憶、神器規範、認證），章節標題改成「龍族的回應」，龍鋼任務整排上移。`eg.chapter.6.mid_gear` 影響公會階級 C★1 和 Ch7 武器的懲罰，2026-12-10 起由終章「龍族的回應」發放。`eg.gate.mid_gear_certified` 沒有東西檢查它。前鋒的 Ch6 裝備定名「火龍鋼星鑄」（原「龍鋼星鑄」）。
+
+## 公會本身（2026-12-10 起）
+
+Project Maintainer 決定先不往 Ch7 做，改補「公會本身」：合約板（`04` §13.7）→ 公會核心（§13.6）→ 研究圖鑑與戰利品殿堂（backlog）。
+
+- 2026-12-10 決定用公會自己的貨幣「星輝幣」（`egsf:star_coin`），不用綠寶石：村民交易所能無限產綠寶石，物價錨不住。實體物品、不帶 NBT，之後要接 Lightman's Currency 的 MasterCoinList 也不用換幣。
+- PR 1（本 PR）：星輝幣＋合約板四個部門 13 張合約，冷卻 1200 秒控制發幣量（之後要開玩家商店與拍賣所）。材質照 GPT 概念圖的版本 1（Project Maintainer 挑選）用 `scripts/art/build_star_coin.py` 逐格重畫：金邊、夜藍幣面、一顆四芒星、1 個小星點。
+- 2026-12-10 面額規則（Project Maintainer 決定，PR 2 再做大面額）：邊框顏色＋小星點數量代表面額，名稱顏色跟著稀有度。星輝幣＝金邊 1 點 uncommon（1）；×10＝冰藍白金邊 2 點 rare；×100＝星界紫邊 3 點 epic。換算 1:10，跟 Lightman's Currency 預設一樣。
+- PR 2（下一步）：花費的地方。討伐令重新申請費改成星輝幣、軍需處商店；屆時再決定要不要加 Lightman's Currency（實體商店、ATM、玩家商店、拍賣所與稅）。
+- 還沒做：討伐課（可重複的擊殺合約）、部門聲望、公會核心。
 
 ## 結構與戰利品盤點（2026-12-09）
 
