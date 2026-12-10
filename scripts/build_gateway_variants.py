@@ -37,6 +37,8 @@ BASE_GATES = [
     "ch5_scorched_vanguard",
     "ch5_fire_dragon",
     "ch6_ice_dragon",
+    "ch6_ignis",
+    "ch6_netherite_monstrosity",
     "ch6_lightning_dragon",
 ]
 

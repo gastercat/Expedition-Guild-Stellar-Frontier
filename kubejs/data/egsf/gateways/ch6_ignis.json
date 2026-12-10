@@ -1,0 +1,113 @@
+{
+  "size": "large",
+  "color": "#FF6A1A",
+  "spawn_algorithm": "gateways:open_field",
+  "rules": {
+    "spawn_range": 8,
+    "leash_range": 24,
+    "player_damage_only": false,
+    "allow_discarding": false,
+    "remove_mobs_on_failure": true
+  },
+  "waves": [
+    {
+      "entities": [
+        {
+          "entity": "minecraft:wither_skeleton",
+          "count": 8
+        },
+        {
+          "entity": "minecraft:magma_cube",
+          "count": 4,
+          "nbt": {
+            "Size": 2
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "gateways:stack",
+          "stack": {
+            "item": "invmod:rift_flux",
+            "count": 2
+          }
+        }
+      ],
+      "max_wave_time": 3600,
+      "setup_time": 400
+    },
+    {
+      "entities": [
+        {
+          "entity": "cataclysm:ignited_berserker",
+          "count": 3
+        },
+        {
+          "entity": "minecraft:skeleton",
+          "count": 6,
+          "nbt": {
+            "ArmorItems": [
+              {},
+              {},
+              {},
+              {
+                "id": "minecraft:leather_helmet",
+                "Count": 1,
+                "tag": {
+                  "Unbreakable": 1
+                }
+              }
+            ],
+            "ArmorDropChances": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "entity": "minecraft:witch",
+          "count": 2
+        }
+      ],
+      "rewards": [
+        {
+          "type": "gateways:stack",
+          "stack": {
+            "item": "invmod:rift_flux",
+            "count": 3
+          }
+        }
+      ],
+      "max_wave_time": 4500,
+      "setup_time": 300
+    },
+    {
+      "entities": [
+        {
+          "entity": "cataclysm:ignis"
+        }
+      ],
+      "rewards": [
+        {
+          "type": "gateways:stack",
+          "stack": {
+            "item": "invmod:rift_flux",
+            "count": 6
+          }
+        }
+      ],
+      "max_wave_time": 9000,
+      "setup_time": 400
+    }
+  ],
+  "rewards": [
+    {
+      "type": "gateways:experience",
+      "experience": 500,
+      "orb_size": 20
+    }
+  ],
+  "failures": []
+}
