@@ -1,0 +1,395 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "contracts"
+	group: "6F00000000000002"
+	icon: "egsf:star_coin"
+	id: "C000000000000001"
+	order_index: 1
+	quest_links: [ ]
+	quests: [{
+		dependencies: ["1A0000000000001B"]
+		description: ["本部大廳的那面軟木板上，釘滿了各部門的訂單。交貨就發星輝幣，公會自己的錢，只有這裡發得出來。每張合約都能重複接，但交完要等一陣子，部門也會跟著章節一個一個開放。"]
+		icon: "minecraft:writable_book"
+		id: "C100000000000001"
+		rewards: [{
+			count: 2
+			id: "C300000000000001"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			id: "C200000000000001"
+			title: "看過合約板"
+			type: "checkmark"
+		}]
+		title: "公會合約板"
+		x: 0.0d
+		y: -4.2d
+	}, {
+		dependencies: ["C100000000000001", "1A0000000000001B"]
+		description: ["炊事部的大鍋從早煮到晚，還是不夠遠征隊吃。交熟食來，一份一份算錢，不賒帳。（Ch1 完成後開放）"]
+		icon: "minecraft:bread"
+		id: "C100000000000002"
+		tasks: [{
+			id: "C200000000000002"
+			title: "讀完炊事部公告"
+			type: "checkmark"
+		}]
+		title: "炊事部公告"
+		x: -8.2d
+		y: -2.4d
+	}, {
+		can_repeat: true
+		dependencies: ["C100000000000002"]
+		description: ["遠征隊出門一趟要扛好幾條麵包。烤好 32 條送來，炊事部按件計酬。報酬 1 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		icon: "minecraft:bread"
+		id: "C100000000000003"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 1
+			id: "C300000000000003"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 32L
+			id: "C200000000000003"
+			item: "minecraft:bread"
+			title: "交出 32 個麵包"
+			type: "item"
+		}]
+		title: "訂單：麵包"
+		x: -10.1d
+		y: -1.7d
+	}, {
+		can_repeat: true
+		dependencies: ["C100000000000002"]
+		description: ["炊事長說烤馬鈴薯是最誠實的食物。32 顆，烤熟的，生的不收。報酬 1 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		icon: "minecraft:baked_potato"
+		id: "C100000000000004"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 1
+			id: "C300000000000004"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 32L
+			id: "C200000000000004"
+			item: "minecraft:baked_potato"
+			title: "交出 32 個烤馬鈴薯"
+			type: "item"
+		}]
+		title: "訂單：烤馬鈴薯"
+		x: -9.0d
+		y: -0.6d
+	}, {
+		can_repeat: true
+		dependencies: ["C100000000000002"]
+		description: ["前鋒吵著要吃肉。16 塊熟牛排，烤得剛好的那種。報酬 2 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		icon: "minecraft:cooked_beef"
+		id: "C100000000000005"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 2
+			id: "C300000000000005"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 16L
+			id: "C200000000000005"
+			item: "minecraft:cooked_beef"
+			title: "交出 16 個熟牛排"
+			type: "item"
+		}]
+		title: "訂單：熟牛排"
+		x: -7.5d
+		y: -0.6d
+	}, {
+		can_repeat: true
+		dependencies: ["C100000000000002"]
+		description: ["碗裝的燉牛肉，守城的時候一碗頂半天。8 碗，碗也要一起交。報酬 3 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		icon: "farmersdelight:beef_stew"
+		id: "C100000000000006"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 3
+			id: "C300000000000006"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 8L
+			id: "C200000000000006"
+			item: "farmersdelight:beef_stew"
+			title: "交出 8 個燉牛肉"
+			type: "item"
+		}]
+		title: "訂單：燉牛肉"
+		x: -6.4d
+		y: -1.7d
+	}, {
+		dependencies: ["C100000000000001", "2A0000000000001D"]
+		description: ["工程部的機器一直在擴建，零件永遠不夠。你家的 Create 產線有多的，就交來換錢。（Ch2 完成後開放）"]
+		icon: "create:andesite_alloy"
+		id: "C100000000000007"
+		tasks: [{
+			id: "C200000000000007"
+			title: "讀完工程部公告"
+			type: "checkmark"
+		}]
+		title: "工程部公告"
+		x: -2.8d
+		y: -2.4d
+	}, {
+		can_repeat: true
+		dependencies: ["C100000000000007"]
+		description: ["工程部所有機器的地基。32 個安山合金，越多越好，但一次只收 32 個。報酬 1 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		icon: "create:andesite_alloy"
+		id: "C100000000000008"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 1
+			id: "C300000000000008"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 32L
+			id: "C200000000000008"
+			item: "create:andesite_alloy"
+			title: "交出 32 個安山合金"
+			type: "item"
+		}]
+		title: "訂單：安山合金"
+		x: -4.6d
+		y: -1.7d
+	}, {
+		can_repeat: true
+		dependencies: ["C100000000000007"]
+		description: ["16 個齒輪。工程部長說齒輪跟隊友一樣，少一個整台就不轉。報酬 2 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		icon: "create:cogwheel"
+		id: "C100000000000009"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 2
+			id: "C300000000000009"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 16L
+			id: "C200000000000009"
+			item: "create:cogwheel"
+			title: "交出 16 個齒輪"
+			type: "item"
+		}]
+		title: "訂單：齒輪"
+		x: -2.8d
+		y: -0.4d
+	}, {
+		can_repeat: true
+		dependencies: ["C100000000000007"]
+		description: ["8 條傳送帶。據點的物流線要拉長了。報酬 2 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		icon: "create:belt_connector"
+		id: "C10000000000000A"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 2
+			id: "C30000000000000A"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 8L
+			id: "C20000000000000A"
+			item: "create:belt_connector"
+			title: "交出 8 個傳送帶"
+			type: "item"
+		}]
+		title: "訂單：傳送帶"
+		x: -0.9d
+		y: -1.7d
+	}, {
+		dependencies: ["C100000000000001", "2A0000000000001D"]
+		description: ["奧術院的學徒每天都在練習抄寫捲軸，墨水和青金石消耗得很兇。（Ch2 完成後開放）"]
+		icon: "minecraft:lapis_lazuli"
+		id: "C10000000000000B"
+		tasks: [{
+			id: "C20000000000000B"
+			title: "讀完奧術院公告"
+			type: "checkmark"
+		}]
+		title: "奧術院公告"
+		x: 2.8d
+		y: -2.4d
+	}, {
+		can_repeat: true
+		dependencies: ["C10000000000000B"]
+		description: ["32 顆青金石。院長說是研究用，學徒說是拿來畫壁畫。報酬 1 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		icon: "minecraft:lapis_lazuli"
+		id: "C10000000000000C"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 1
+			id: "C30000000000000C"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 32L
+			id: "C20000000000000C"
+			item: "minecraft:lapis_lazuli"
+			title: "交出 32 個青金石"
+			type: "item"
+		}]
+		title: "訂單：青金石"
+		x: 0.9d
+		y: -1.7d
+	}, {
+		can_repeat: true
+		dependencies: ["C10000000000000B"]
+		description: ["8 瓶普通墨水。Ch2 的攪拌機產線做得出來，不用去翻箱子。報酬 2 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		icon: "irons_spellbooks:common_ink"
+		id: "C10000000000000D"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 2
+			id: "C30000000000000D"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 8L
+			id: "C20000000000000D"
+			item: "irons_spellbooks:common_ink"
+			title: "交出 8 個普通墨水"
+			type: "item"
+		}]
+		title: "訂單：普通墨水"
+		x: 2.8d
+		y: -0.4d
+	}, {
+		can_repeat: true
+		dependencies: ["C10000000000000B"]
+		description: ["16 份奧術精華。拆捲軸、打法師都拿得到，奧術院照單全收。報酬 3 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		icon: "irons_spellbooks:arcane_essence"
+		id: "C10000000000000E"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 3
+			id: "C30000000000000E"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 16L
+			id: "C20000000000000E"
+			item: "irons_spellbooks:arcane_essence"
+			title: "交出 16 個奧術精華"
+			type: "item"
+		}]
+		title: "訂單：奧術精華"
+		x: 4.6d
+		y: -1.7d
+	}, {
+		dependencies: ["C100000000000001", "4D00000000000001"]
+		description: ["打完死者之王，軍械部的彈藥庫空了一半。子彈線開著的話，順手幫忙補貨。（Ch4 完成後開放）"]
+		icon: "minecraft:gunpowder"
+		id: "C10000000000000F"
+		tasks: [{
+			id: "C20000000000000F"
+			title: "讀完軍械部公告"
+			type: "checkmark"
+		}]
+		title: "軍械部公告"
+		x: 8.2d
+		y: -2.4d
+	}, {
+		can_repeat: true
+		dependencies: ["C10000000000000F"]
+		description: ["32 個火藥。苦力怕或 Create 的加熱攪拌都可以，軍械部不問來源。報酬 1 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		icon: "minecraft:gunpowder"
+		id: "C100000000000010"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 1
+			id: "C300000000000010"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 32L
+			id: "C200000000000010"
+			item: "minecraft:gunpowder"
+			title: "交出 32 個火藥"
+			type: "item"
+		}]
+		title: "訂單：火藥"
+		x: 6.4d
+		y: -1.7d
+	}, {
+		can_repeat: true
+		dependencies: ["C10000000000000F"]
+		description: ["64 個 9mm 彈殼。軍械部自己裝填，你只要把殼壓出來。報酬 2 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		icon: "createtaczauto:casing_9mm"
+		id: "C100000000000011"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 2
+			id: "C300000000000011"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 64L
+			id: "C200000000000011"
+			item: "createtaczauto:casing_9mm"
+			title: "交出 64 個9mm 彈殼"
+			type: "item"
+		}]
+		title: "訂單：9mm 彈殼"
+		x: 8.2d
+		y: -0.4d
+	}, {
+		can_repeat: true
+		dependencies: ["C10000000000000F"]
+		description: ["32 個 5.56 彈殼，步槍用的。比 9mm 大一號，也貴一點。報酬 2 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		icon: "createtaczauto:casing_556x_45mm"
+		id: "C100000000000012"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 2
+			id: "C300000000000012"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 32L
+			id: "C200000000000012"
+			item: "createtaczauto:casing_556x_45mm"
+			title: "交出 32 個5.56 彈殼"
+			type: "item"
+		}]
+		title: "訂單：5.56 彈殼"
+		x: 10.1d
+		y: -1.7d
+	}]
+	title: "公會合約板"
+}
