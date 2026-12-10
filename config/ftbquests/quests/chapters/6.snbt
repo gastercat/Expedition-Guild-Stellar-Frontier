@@ -147,8 +147,8 @@
 	}, {
 		can_repeat: true
 		dependencies: ["6D10000000000006"]
-		description: ["冰龍飛走了、討伐令也沒了？交 16 個綠寶石，公會再發一張冰龍封境討伐令。龍血不夠灌注的話，也可以多打幾場。新的這張一樣照申請當下、隊伍在線的人數發。"]
-		icon: "minecraft:emerald"
+		description: ["冰龍飛走了、討伐令也沒了？交 10 枚星輝幣，公會再發一張冰龍封境討伐令。龍血不夠灌注的話，也可以多打幾場。新的這張一樣照申請當下、隊伍在線的人數發。"]
+		icon: "egsf:star_coin"
 		id: "6D10000000000007"
 		rewards: [{
 			command: "egsf_warrant ch6_ice_dragon"
@@ -159,10 +159,10 @@
 		}]
 		tasks: [{
 			consume_items: true
-			count: 16L
+			count: 10L
 			id: "6D2000000000000A"
-			item: "minecraft:emerald"
-			title: "交 16 個綠寶石"
+			item: "egsf:star_coin"
+			title: "交 10 枚星輝幣"
 			type: "item"
 		}]
 		title: "重新申請：冰龍封境"
@@ -216,8 +216,8 @@
 	}, {
 		can_repeat: true
 		dependencies: ["6D10000000000009"]
-		description: ["雷龍飛走了、討伐令也沒了？交 16 個綠寶石，公會再發一張雷龍空襲討伐令。新的這張一樣照申請當下、隊伍在線的人數發。"]
-		icon: "minecraft:emerald"
+		description: ["雷龍飛走了、討伐令也沒了？交 10 枚星輝幣，公會再發一張雷龍空襲討伐令。新的這張一樣照申請當下、隊伍在線的人數發。"]
+		icon: "egsf:star_coin"
 		id: "6D1000000000000A"
 		rewards: [{
 			command: "egsf_warrant ch6_lightning_dragon"
@@ -228,10 +228,10 @@
 		}]
 		tasks: [{
 			consume_items: true
-			count: 16L
+			count: 10L
 			id: "6D2000000000000E"
-			item: "minecraft:emerald"
-			title: "交 16 個綠寶石"
+			item: "egsf:star_coin"
+			title: "交 10 枚星輝幣"
 			type: "item"
 		}]
 		title: "重新申請：雷龍空襲"
@@ -432,8 +432,8 @@
 	}, {
 		can_repeat: true
 		dependencies: ["6D10000000000011"]
-		description: ["焰魔沒打倒、討伐令也沒了？交 24 個綠寶石，公會再發一張。想多拿幾塊焰魔錠也可以再打。新的這張一樣照申請當下、隊伍在線的人數發。"]
-		icon: "minecraft:emerald"
+		description: ["焰魔沒打倒、討伐令也沒了？交 15 枚星輝幣，公會再發一張。想多拿幾塊焰魔錠也可以再打。新的這張一樣照申請當下、隊伍在線的人數發。"]
+		icon: "egsf:star_coin"
 		id: "6D10000000000012"
 		rewards: [{
 			command: "egsf_warrant ch6_ignis"
@@ -444,10 +444,10 @@
 		}]
 		tasks: [{
 			consume_items: true
-			count: 24L
+			count: 15L
 			id: "6D20000000000017"
-			item: "minecraft:emerald"
-			title: "交 24 個綠寶石"
+			item: "egsf:star_coin"
+			title: "交 15 枚星輝幣"
 			type: "item"
 		}]
 		title: "重新申請：焰魔焚城"
@@ -476,8 +476,8 @@
 	}, {
 		can_repeat: true
 		dependencies: ["6D10000000000013"]
-		description: ["獄髓巨獸沒打倒、討伐令也沒了？交 24 個綠寶石，公會再發一張。新的這張一樣照申請當下、隊伍在線的人數發。"]
-		icon: "minecraft:emerald"
+		description: ["獄髓巨獸沒打倒、討伐令也沒了？交 15 枚星輝幣，公會再發一張。新的這張一樣照申請當下、隊伍在線的人數發。"]
+		icon: "egsf:star_coin"
 		id: "6D10000000000014"
 		rewards: [{
 			command: "egsf_warrant ch6_netherite_monstrosity"
@@ -488,10 +488,10 @@
 		}]
 		tasks: [{
 			consume_items: true
-			count: 24L
+			count: 15L
 			id: "6D20000000000019"
-			item: "minecraft:emerald"
-			title: "交 24 個綠寶石"
+			item: "egsf:star_coin"
+			title: "交 15 枚星輝幣"
 			type: "item"
 		}]
 		title: "重新申請：獄髓巨獸"

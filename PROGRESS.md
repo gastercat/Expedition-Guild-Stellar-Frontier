@@ -75,7 +75,7 @@
   - 弓「蒼雷天威 · 雷弦」（`iceandfire:dragonbone_bow` 帶 `EgGear:"thunder_bow"`）：交普通的弓或十字弓。力量 IV、無限、耐久 III、Glint & Glamour 雷光光澤；射中時劈一道只有特效的雷，加 8 點魔法傷害，冷卻 6 秒。弓線之後接 Celestisynth 的 Rainfall Serenity（Ch7，任務文案先埋伏筆）。
   - 概念圖：Gemini（GPT 被安全機制擋下），材質由 `scripts/art/build_thunder_guns.py` 產生。
   - 2026-12-10 雷弦的立體模型（概念圖 GPT）：`CustomModelData:1` 換成 `scripts/art/build_thunder_bow.py` 產生的模型，拉弓分四段（Project Maintainer 要求，參考 Rainfall Serenity 的段落感）。模型改薄、手持放大 2 倍。改成重弓（Project Maintainer 決定）：箭的基礎傷害 ×6（拉滿約 80，原本約 13.5），主手移動速度 -15%，接 Ch7 的 Rainfall Serenity 時可以表現星界工藝的進步。2026-12-10 平拿拉弓：拉弓的三個模型把弓沿著箭的方向轉 90 度，client script 用 playerAnimator 播自己寫的手臂動作（`eg_thunder_bow_aim.js`）。
-- 2026-12-10 Cataclysm 升階 Boss 討伐令（Project Maintainer 決定）：焰魔焚城（`egsf:ch6_ignis`）、獄髓巨獸（`egsf:ch6_netherite_monstrosity`），兩張都要先完成冰龍鋼與雷龍鋼任務，各三波（護衛兩波＋Boss），重新申請 24 綠寶石。兩隻的傷害上限 ×2、血量 ×6（遊戲內試打後）、不拆方塊（`config/cataclysm-common.toml`、`eg_cataclysm_griefing.js`），掉落照常。會飛的（先驅者、咒翼靈骸）與水中的（利維坦、斯庫拉）不適合放進門，和終界守衛者、遠古遺骸一起留給 Ch7。
+- 2026-12-10 Cataclysm 升階 Boss 討伐令（Project Maintainer 決定）：焰魔焚城（`egsf:ch6_ignis`）、獄髓巨獸（`egsf:ch6_netherite_monstrosity`），兩張都要先完成冰龍鋼與雷龍鋼任務，各三波（護衛兩波＋Boss），重新申請 24 綠寶石（2026-12-10 改成 15 枚星輝幣）。兩隻的傷害上限 ×2、血量 ×6（遊戲內試打後）、不拆方塊（`config/cataclysm-common.toml`、`eg_cataclysm_griefing.js`），掉落照常。會飛的（先驅者、咒翼靈骸）與水中的（利維坦、斯庫拉）不適合放進門，和終界守衛者、遠古遺骸一起留給 Ch7。
 - 2026-12-10 奧術師的「霜淵聖諭 · 凜冬」（`egsf:ice_dragonsteel_staff`，Project Maintainer 同意的名稱）：交日冕聖裁 + 2 錠冰龍鋼。數值全面約 +20%（Project Maintainer 決定）：法術強度 +18%、冰系 +20%（火系 +15% 不保留）、詠唱與冷卻各 -12%、攻擊 9。用法術書施法時放 Iron's 冰霜波 8 級，冷卻 8 秒，捲軸不算；冰霜波原本只上寒冷，另外對同樣的目標補冰系法術傷害 8 × 法術強度（Project Maintainer 決定，只拿這把杖約 11）（Project Maintainer 決定，`eg_frost_staff.js` 用 `ISSEvents.spellOnCast`）。模型由 `scripts/art/build_frost_staff.py` 照 GPT 概念圖產生（A 版，Project Maintainer 挑選）。不是軍需處補發的標準武器，跟銃士的升級一樣弄丟了再換。
 - 2026-12-09 前鋒的「餘燼終誓 · 星焰」（「火龍鋼星鑄」改當工序名稱，Project Maintainer 定名）：沿用 Solaris（作者素材 ARR，不換材質），交日冕誓約 + 2 錠火龍鋼。攻擊 29（DPS 43.5，+21%）、耐久 III（只為附魔光澤）、新名稱漸層與 Legendary Tooltips 外框；砍中敵人時觸發 Iron's 熾焰斬擊 5 級，冷卻 8 秒（`eg_starforged_strike.js`）。Ch5、Ch6 同一個物品 id，用 NBT `EgGear` 區分（`eg_weapon_penalty.js` 的 `wpGearOf`）。Boss 傷害 % 改成法術附加技能（Project Maintainer 決定，熾焰斬擊而不是焰湧，避免跟奧術師的元素湧現重疊）。
 - 2026-12-09 清掉 Ch6 舊的 8 個占位任務（中階裝備方向、武器記憶、神器規範、認證），章節標題改成「龍族的回應」，龍鋼任務整排上移。`eg.chapter.6.mid_gear` 影響公會階級 C★1 和 Ch7 武器的懲罰，2026-12-10 起由終章「龍族的回應」發放。`eg.gate.mid_gear_certified` 沒有東西檢查它。前鋒的 Ch6 裝備定名「火龍鋼星鑄」（原「龍鋼星鑄」）。
@@ -87,7 +87,9 @@ Project Maintainer 決定先不往 Ch7 做，改補「公會本身」：合約�
 - 2026-12-10 決定用公會自己的貨幣「星輝幣」（`egsf:star_coin`），不用綠寶石：村民交易所能無限產綠寶石，物價錨不住。實體物品、不帶 NBT，之後要接 Lightman's Currency 的 MasterCoinList 也不用換幣。
 - PR 1（本 PR）：星輝幣＋合約板四個部門 13 張合約，冷卻 1200 秒控制發幣量（之後要開玩家商店與拍賣所）。材質照 GPT 概念圖的版本 1（Project Maintainer 挑選）用 `scripts/art/build_star_coin.py` 逐格重畫：金邊、夜藍幣面、一顆四芒星、1 個小星點。
 - 2026-12-10 面額規則（Project Maintainer 決定，PR 2 再做大面額）：邊框顏色＋小星點數量代表面額，名稱顏色跟著稀有度。星輝幣＝金邊 1 點 uncommon（1）；×10＝冰藍白金邊 2 點 rare；×100＝星界紫邊 3 點 epic。換算 1:10，跟 Lightman's Currency 預設一樣。
-- PR 2（下一步）：花費的地方。討伐令重新申請費改成星輝幣、軍需處商店；屆時再決定要不要加 Lightman's Currency（實體商店、ATM、玩家商店、拍賣所與稅）。
+- PR 2（本 PR，2026-12-10 Project Maintainer 定價）：原本收綠寶石的 9 個地方改收星輝幣（軍需處補發 Ch1–3 3／5／6、討伐令 Ch4 5／Ch5 8／Ch6 龍 10／Cataclysm 15、催化劑 5），不提供綠寶石兌換；裂隙通量的花費不動（戰鬥的報酬，來源已受控）。加入白金星輝幣（×10）與星界星輝幣（×100），合約板上的兌換櫃檯 1:10 互換。
+- PR 3：軍需處商店（長期回收管道；省時間但不跳關的東西）。兌換櫃檯 PR 2 先放在合約板，PR 3 搬到軍需處的章節（Project Maintainer 2026-12-10 決定：合約板賺錢、軍需處花錢）；任務 ID 不變，進度會保留。
+- PR 4：玩家商店與拍賣所，這時才加 Lightman's Currency（關掉怪物掉幣、箱子出幣、鑄幣、村民改價等），並驗證錢包和銀行裡的幣任務吃不吃得到。
 - 還沒做：討伐課（可重複的擊殺合約）、部門聲望、公會核心。
 
 ## 結構與戰利品盤點（2026-12-09）

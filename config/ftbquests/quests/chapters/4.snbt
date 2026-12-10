@@ -435,8 +435,8 @@
 	}, {
 		can_repeat: true
 		dependencies: ["EE00000000000421"]
-		description: ["裂隙關掉了？討伐令沒了也不用重跑一次手續。交 8 個綠寶石當手續費，公會就再發一張，一樣整個公會共用。想再打一場賺裂隙通量也可以，手續費照收。新的這張一樣照申請當下、隊伍在線的人數發，人數變了想換門也可以來這裡。"]
-		icon: "minecraft:emerald"
+		description: ["裂隙關掉了？討伐令沒了也不用重跑一次手續。交 5 枚星輝幣當手續費，公會就再發一張，一樣整個公會共用。想再打一場賺裂隙通量也可以，手續費照收。新的這張一樣照申請當下、隊伍在線的人數發，人數變了想換門也可以來這裡。"]
+		icon: "egsf:star_coin"
 		id: "4A00000000000050"
 		rewards: [{
 				command: "egsf_warrant ch4_dead_king"
@@ -447,10 +447,10 @@
 			}]
 		tasks: [{
 			consume_items: true
-			count: 8
+			count: 5
 			id: "4A00000000000051"
-			item: "minecraft:emerald"
-			title: "交 8 個綠寶石"
+			item: "egsf:star_coin"
+			title: "交 5 枚星輝幣"
 			type: "item"
 		}]
 		title: "重新申請討伐令"
@@ -912,7 +912,7 @@
 	}, {
 		can_repeat: true
 		dependencies: ["4A00000000000060"]
-		description: ["催化劑用完了？交 8 個綠寶石，公會再發一份，跟重新申請討伐令同一個價。"]
+		description: ["催化劑用完了？交 5 枚星輝幣，公會再發一份，跟重新申請討伐令同一個價。"]
 		icon: "invmod:nexus_catalyst"
 		id: "4A00000000000061"
 		rewards: [{
@@ -922,10 +922,10 @@
 		}]
 		tasks: [{
 			consume_items: true
-			count: 8L
+			count: 5L
 			id: "EE00000000000471"
-			item: "minecraft:emerald"
-			title: "交 8 個綠寶石"
+			item: "egsf:star_coin"
+			title: "交 5 枚星輝幣"
 			type: "item"
 		}]
 		title: "補充催化劑"
