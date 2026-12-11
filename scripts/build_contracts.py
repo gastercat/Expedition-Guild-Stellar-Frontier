@@ -186,6 +186,36 @@ SHOP = [
           ("item", "egsf:shelf_seal_end", 4), 0,
           "終界書架用的。附魔台的上限到 100 級，也就是 Apotheosis 的頂。"),
      ]),
+    # 2026-12-11（Project Maintainer 決定）：前鋒的附魔附魔台本來就打得出來，上限跟著書架印記走，
+    # 所以這裡賣的是「指定要哪一本」，等級壓在原版上限、低於那一章附魔台打得到的。
+    # 冰刺、狂戰士之怒是 Apotheosis 的胸甲附魔（原本上限都是 3，IcyThornsEnchant／
+    # BerserkersFuryEnchant#getMaxLevel），只賣低等級。狂戰士之怒每次發動自傷 2.5^等級
+# （BerserkersFuryEnchant 的 Math.pow(2.5, level)），III 級一次 15.6，所以只賣 I。
+    # 不賣：掃蕩之刃（Better Combat 改了橫掃）、反射／盾擊（只有長劍線拿盾）、
+    # 生命修補（太強，也會搶走金錢修補的用途）。
+    ("前鋒營：第一課", "minecraft:enchanted_book",
+     "前鋒的附魔附魔台都打得出來，這裡賣的是不用碰運氣、指定要哪一本。等級不會超過那一章附魔台打得到的。", [
+         ("鋒利 IV", "minecraft:enchanted_book", 6, CH2, "Ch2",
+          ("book", "minecraft:sharpness", 4, "附魔書：鋒利 IV"), 0, "砍得更痛，什麼都砍。"),
+         ("保護 III", "minecraft:enchanted_book", 6, CH2, "Ch2",
+          ("book", "minecraft:protection", 3, "附魔書：保護 III"), 0, "什麼傷害都少吃一點。"),
+         ("耐久 III", "minecraft:enchanted_book", 6, CH2, "Ch2",
+          ("book", "minecraft:unbreaking", 3, "附魔書：耐久 III"), 0, "大傢伙揮一下就掉一格耐久，這本讓它撐久一點。"),
+         ("火焰附加 II", "minecraft:enchanted_book", 8, CH3, "Ch3",
+          ("book", "minecraft:fire_aspect", 2, "附魔書：火焰附加 II"), 0, "砍中的目標會著火。"),
+     ]),
+    ("前鋒營：第二課", "minecraft:enchanted_book",
+     "站在最前面的人要的東西。胸甲的兩本是 Apotheosis 的附魔，附魔台很難打出來。", [
+         ("鋒利 V", "minecraft:enchanted_book", 12, CH4, "Ch4",
+          ("book", "minecraft:sharpness", 5, "附魔書：鋒利 V"), 0, "原版的頂，再上去要自己去附魔台打。"),
+         ("保護 IV", "minecraft:enchanted_book", 12, CH4, "Ch4",
+          ("book", "minecraft:protection", 4, "附魔書：保護 IV"), 0, "原版的頂，扛 Boss 的基本盤。"),
+         ("冰刺 II", "minecraft:enchanted_book", 12, CH4, "Ch4",
+          ("book", "apotheosis:icy_thorns", 2, "附魔書：冰刺 II"), 0, "胸甲用。打你的人會被凍慢，隊友比較好收尾。"),
+         ("狂戰士之怒", "minecraft:enchanted_book", 16, CH5, "Ch5",
+          ("book", "apotheosis:berserkers_fury", 1, "附魔書：狂戰士之怒"), 0,
+          "胸甲用。挨打的時候會暴怒：自己先掉一顆多心，換來 25 秒的抗性、力量和速度，冷卻 45 秒。"),
+     ]),
 ]
 
 

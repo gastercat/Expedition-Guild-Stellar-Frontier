@@ -123,7 +123,7 @@
 			type: "checkmark"
 		}]
 		title: "補給課"
-		x: -21.0d
+		x: -27.0d
 		y: -2.4d
 	}, {
 		can_repeat: true
@@ -146,7 +146,7 @@
 			type: "item"
 		}]
 		title: "回城卷軸 ×2"
-		x: -23.2d
+		x: -29.2d
 		y: -1.6d
 	}, {
 		can_repeat: true
@@ -169,7 +169,7 @@
 			type: "item"
 		}]
 		title: "經驗瓶 ×16"
-		x: -22.3d
+		x: -28.3d
 		y: -0.5d
 	}, {
 		can_repeat: true
@@ -192,7 +192,7 @@
 			type: "item"
 		}]
 		title: "傳送卷軸"
-		x: -21.0d
+		x: -27.0d
 		y: -0.1d
 	}, {
 		can_repeat: true
@@ -216,7 +216,7 @@
 			type: "item"
 		}]
 		title: "金蘋果 ×2"
-		x: -19.7d
+		x: -25.7d
 		y: -0.5d
 	}, {
 		can_repeat: true
@@ -239,7 +239,7 @@
 			type: "item"
 		}]
 		title: "遺物鑑定：基本池"
-		x: -18.8d
+		x: -24.8d
 		y: -1.6d
 	}, {
 		dependencies: ["C100000000000017"]
@@ -252,7 +252,7 @@
 			type: "checkmark"
 		}]
 		title: "背包工坊"
-		x: -15.0d
+		x: -21.0d
 		y: -2.4d
 	}, {
 		can_repeat: true
@@ -275,7 +275,7 @@
 			type: "item"
 		}]
 		title: "磁吸升級"
-		x: -16.9d
+		x: -22.9d
 		y: -1.7d
 	}, {
 		can_repeat: true
@@ -298,7 +298,7 @@
 			type: "item"
 		}]
 		title: "自動進食升級"
-		x: -15.8d
+		x: -21.8d
 		y: -0.6d
 	}, {
 		can_repeat: true
@@ -321,7 +321,7 @@
 			type: "item"
 		}]
 		title: "進階磁吸升級"
-		x: -14.2d
+		x: -20.2d
 		y: -0.6d
 	}, {
 		can_repeat: true
@@ -344,7 +344,7 @@
 			type: "item"
 		}]
 		title: "進階自動進食升級"
-		x: -13.1d
+		x: -19.1d
 		y: -1.7d
 	}, {
 		dependencies: ["C100000000000017"]
@@ -357,7 +357,7 @@
 			type: "checkmark"
 		}]
 		title: "軍械部：第一課"
-		x: -9.0d
+		x: -15.0d
 		y: -2.4d
 	}, {
 		can_repeat: true
@@ -390,7 +390,7 @@
 			type: "item"
 		}]
 		title: "空尖彈 II"
-		x: -10.9d
+		x: -16.9d
 		y: -1.7d
 	}, {
 		can_repeat: true
@@ -423,7 +423,7 @@
 			type: "item"
 		}]
 		title: "淬毒"
-		x: -9.8d
+		x: -15.8d
 		y: -0.6d
 	}, {
 		can_repeat: true
@@ -456,7 +456,7 @@
 			type: "item"
 		}]
 		title: "輕量化"
-		x: -8.2d
+		x: -14.2d
 		y: -0.6d
 	}, {
 		can_repeat: true
@@ -489,7 +489,7 @@
 			type: "item"
 		}]
 		title: "照明"
-		x: -7.1d
+		x: -13.1d
 		y: -1.7d
 	}, {
 		dependencies: ["C100000000000017"]
@@ -502,7 +502,7 @@
 			type: "checkmark"
 		}]
 		title: "軍械部：第二課"
-		x: -3.0d
+		x: -9.0d
 		y: -2.4d
 	}, {
 		can_repeat: true
@@ -535,7 +535,7 @@
 			type: "item"
 		}]
 		title: "穿甲 III"
-		x: -4.9d
+		x: -10.9d
 		y: -1.7d
 	}, {
 		can_repeat: true
@@ -568,7 +568,7 @@
 			type: "item"
 		}]
 		title: "燃燒彈"
-		x: -3.8d
+		x: -9.8d
 		y: -0.6d
 	}, {
 		can_repeat: true
@@ -601,7 +601,7 @@
 			type: "item"
 		}]
 		title: "震撼彈"
-		x: -2.2d
+		x: -8.2d
 		y: -0.6d
 	}, {
 		can_repeat: true
@@ -634,7 +634,7 @@
 			type: "item"
 		}]
 		title: "重裝 II"
-		x: -1.1d
+		x: -7.1d
 		y: -1.7d
 	}, {
 		dependencies: ["C100000000000017"]
@@ -647,7 +647,7 @@
 			type: "checkmark"
 		}]
 		title: "奧術院：基礎進修"
-		x: 3.0d
+		x: -3.0d
 		y: -2.4d
 	}, {
 		can_repeat: true
@@ -672,7 +672,7 @@
 			type: "item"
 		}]
 		title: "治療術 II"
-		x: 1.1d
+		x: -4.9d
 		y: -1.7d
 	}, {
 		can_repeat: true
@@ -697,7 +697,7 @@
 			type: "item"
 		}]
 		title: "遲緩術 II"
-		x: 3.0d
+		x: -3.0d
 		y: -0.4d
 	}, {
 		can_repeat: true
@@ -722,7 +722,7 @@
 			type: "item"
 		}]
 		title: "魔法飛彈 II"
-		x: 4.9d
+		x: -1.1d
 		y: -1.7d
 	}, {
 		dependencies: ["C100000000000017"]
@@ -735,7 +735,7 @@
 			type: "checkmark"
 		}]
 		title: "奧術院：進階進修"
-		x: 9.0d
+		x: 3.0d
 		y: -2.4d
 	}, {
 		can_repeat: true
@@ -760,7 +760,7 @@
 			type: "item"
 		}]
 		title: "火牆術 II"
-		x: 6.6d
+		x: 0.6d
 		y: -1.5d
 	}, {
 		can_repeat: true
@@ -785,7 +785,7 @@
 			type: "item"
 		}]
 		title: "召喚惱鬼 II"
-		x: 7.3d
+		x: 1.3d
 		y: -0.5d
 	}, {
 		can_repeat: true
@@ -810,7 +810,7 @@
 			type: "item"
 		}]
 		title: "治愈之環 II"
-		x: 8.4d
+		x: 2.4d
 		y: 0.1d
 	}, {
 		can_repeat: true
@@ -835,7 +835,7 @@
 			type: "item"
 		}]
 		title: "雷鳴長槍 II"
-		x: 9.6d
+		x: 3.6d
 		y: 0.1d
 	}, {
 		can_repeat: true
@@ -860,7 +860,7 @@
 			type: "item"
 		}]
 		title: "刺骨寒風 II"
-		x: 10.7d
+		x: 4.7d
 		y: -0.5d
 	}, {
 		can_repeat: true
@@ -885,7 +885,7 @@
 			type: "item"
 		}]
 		title: "神聖守護 II"
-		x: 11.4d
+		x: 5.4d
 		y: -1.5d
 	}, {
 		dependencies: ["C100000000000017"]
@@ -898,7 +898,7 @@
 			type: "checkmark"
 		}]
 		title: "藥劑櫃"
-		x: 15.0d
+		x: 9.0d
 		y: -2.4d
 	}, {
 		can_repeat: true
@@ -921,7 +921,7 @@
 			type: "item"
 		}]
 		title: "橡木皮藥劑"
-		x: 12.8d
+		x: 6.8d
 		y: -1.6d
 	}, {
 		can_repeat: true
@@ -944,7 +944,7 @@
 			type: "item"
 		}]
 		title: "閃避藥劑"
-		x: 13.7d
+		x: 7.7d
 		y: -0.5d
 	}, {
 		can_repeat: true
@@ -967,7 +967,7 @@
 			type: "item"
 		}]
 		title: "隱身藥劑"
-		x: 15.0d
+		x: 9.0d
 		y: -0.1d
 	}, {
 		can_repeat: true
@@ -990,7 +990,7 @@
 			type: "item"
 		}]
 		title: "強效橡木皮藥劑"
-		x: 16.3d
+		x: 10.3d
 		y: -0.5d
 	}, {
 		can_repeat: true
@@ -1013,7 +1013,7 @@
 			type: "item"
 		}]
 		title: "強效閃避藥劑"
-		x: 17.2d
+		x: 11.2d
 		y: -1.6d
 	}, {
 		dependencies: ["C100000000000017"]
@@ -1026,7 +1026,7 @@
 			type: "checkmark"
 		}]
 		title: "書架印記"
-		x: 21.0d
+		x: 15.0d
 		y: -2.4d
 	}, {
 		can_repeat: true
@@ -1049,7 +1049,7 @@
 			type: "item"
 		}]
 		title: "熔潮印記 ×4"
-		x: 19.1d
+		x: 13.1d
 		y: -1.7d
 	}, {
 		can_repeat: true
@@ -1072,7 +1072,7 @@
 			type: "item"
 		}]
 		title: "熾晶印記 ×4"
-		x: 20.2d
+		x: 14.2d
 		y: -0.6d
 	}, {
 		can_repeat: true
@@ -1095,7 +1095,7 @@
 			type: "item"
 		}]
 		title: "深淵印記 ×4"
-		x: 21.8d
+		x: 15.8d
 		y: -0.6d
 	}, {
 		can_repeat: true
@@ -1118,7 +1118,297 @@
 			type: "item"
 		}]
 		title: "終界印記 ×4"
+		x: 16.9d
+		y: -1.7d
+	}, {
+		dependencies: ["C100000000000017"]
+		description: ["前鋒的附魔附魔台都打得出來，這裡賣的是不用碰運氣、指定要哪一本。等級不會超過那一章附魔台打得到的。"]
+		icon: "minecraft:enchanted_book"
+		id: "C100000000000043"
+		tasks: [{
+			id: "C200000000000043"
+			title: "看過前鋒營：第一課"
+			type: "checkmark"
+		}]
+		title: "前鋒營：第一課"
+		x: 21.0d
+		y: -2.4d
+	}, {
+		can_repeat: true
+		dependencies: ["C100000000000043", "2A0000000000001D"]
+		description: ["砍得更痛，什麼都砍。價格 6 枚星輝幣。（Ch2 完成後開放）"]
+		icon: "minecraft:enchanted_book"
+		id: "C100000000000044"
+		rewards: [{
+			id: "C300000000000044"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "minecraft:sharpness"
+						lvl: 4s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：鋒利 IV"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 6L
+			id: "C200000000000044"
+			item: "egsf:star_coin"
+			title: "付 6 枚星輝幣"
+			type: "item"
+		}]
+		title: "鋒利 IV"
+		x: 19.1d
+		y: -1.7d
+	}, {
+		can_repeat: true
+		dependencies: ["C100000000000043", "2A0000000000001D"]
+		description: ["什麼傷害都少吃一點。價格 6 枚星輝幣。（Ch2 完成後開放）"]
+		icon: "minecraft:enchanted_book"
+		id: "C100000000000045"
+		rewards: [{
+			id: "C300000000000045"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "minecraft:protection"
+						lvl: 3s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：保護 III"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 6L
+			id: "C200000000000045"
+			item: "egsf:star_coin"
+			title: "付 6 枚星輝幣"
+			type: "item"
+		}]
+		title: "保護 III"
+		x: 20.2d
+		y: -0.6d
+	}, {
+		can_repeat: true
+		dependencies: ["C100000000000043", "2A0000000000001D"]
+		description: ["大傢伙揮一下就掉一格耐久，這本讓它撐久一點。價格 6 枚星輝幣。（Ch2 完成後開放）"]
+		icon: "minecraft:enchanted_book"
+		id: "C100000000000046"
+		rewards: [{
+			id: "C300000000000046"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "minecraft:unbreaking"
+						lvl: 3s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：耐久 III"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 6L
+			id: "C200000000000046"
+			item: "egsf:star_coin"
+			title: "付 6 枚星輝幣"
+			type: "item"
+		}]
+		title: "耐久 III"
+		x: 21.8d
+		y: -0.6d
+	}, {
+		can_repeat: true
+		dependencies: ["C100000000000043", "3C00000000000001"]
+		description: ["砍中的目標會著火。價格 8 枚星輝幣。（Ch3 完成後開放）"]
+		icon: "minecraft:enchanted_book"
+		id: "C100000000000047"
+		rewards: [{
+			id: "C300000000000047"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "minecraft:fire_aspect"
+						lvl: 2s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：火焰附加 II"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 8L
+			id: "C200000000000047"
+			item: "egsf:star_coin"
+			title: "付 8 枚星輝幣"
+			type: "item"
+		}]
+		title: "火焰附加 II"
 		x: 22.9d
+		y: -1.7d
+	}, {
+		dependencies: ["C100000000000017"]
+		description: ["站在最前面的人要的東西。胸甲的兩本是 Apotheosis 的附魔，附魔台很難打出來。"]
+		icon: "minecraft:enchanted_book"
+		id: "C100000000000048"
+		tasks: [{
+			id: "C200000000000048"
+			title: "看過前鋒營：第二課"
+			type: "checkmark"
+		}]
+		title: "前鋒營：第二課"
+		x: 27.0d
+		y: -2.4d
+	}, {
+		can_repeat: true
+		dependencies: ["C100000000000048", "4D00000000000001"]
+		description: ["原版的頂，再上去要自己去附魔台打。價格 12 枚星輝幣。（Ch4 完成後開放）"]
+		icon: "minecraft:enchanted_book"
+		id: "C100000000000049"
+		rewards: [{
+			id: "C300000000000049"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "minecraft:sharpness"
+						lvl: 5s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：鋒利 V"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 12L
+			id: "C200000000000049"
+			item: "egsf:star_coin"
+			title: "付 12 枚星輝幣"
+			type: "item"
+		}]
+		title: "鋒利 V"
+		x: 25.1d
+		y: -1.7d
+	}, {
+		can_repeat: true
+		dependencies: ["C100000000000048", "4D00000000000001"]
+		description: ["原版的頂，扛 Boss 的基本盤。價格 12 枚星輝幣。（Ch4 完成後開放）"]
+		icon: "minecraft:enchanted_book"
+		id: "C10000000000004A"
+		rewards: [{
+			id: "C30000000000004A"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "minecraft:protection"
+						lvl: 4s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：保護 IV"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 12L
+			id: "C20000000000004A"
+			item: "egsf:star_coin"
+			title: "付 12 枚星輝幣"
+			type: "item"
+		}]
+		title: "保護 IV"
+		x: 26.2d
+		y: -0.6d
+	}, {
+		can_repeat: true
+		dependencies: ["C100000000000048", "4D00000000000001"]
+		description: ["胸甲用。打你的人會被凍慢，隊友比較好收尾。價格 12 枚星輝幣。（Ch4 完成後開放）"]
+		icon: "minecraft:enchanted_book"
+		id: "C10000000000004B"
+		rewards: [{
+			id: "C30000000000004B"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "apotheosis:icy_thorns"
+						lvl: 2s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：冰刺 II"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 12L
+			id: "C20000000000004B"
+			item: "egsf:star_coin"
+			title: "付 12 枚星輝幣"
+			type: "item"
+		}]
+		title: "冰刺 II"
+		x: 27.8d
+		y: -0.6d
+	}, {
+		can_repeat: true
+		dependencies: ["C100000000000048", "5D00000000000001"]
+		description: ["胸甲用。挨打的時候會暴怒：自己先掉一顆多心，換來 25 秒的抗性、力量和速度，冷卻 45 秒。價格 16 枚星輝幣。（Ch5 完成後開放）"]
+		icon: "minecraft:enchanted_book"
+		id: "C10000000000004C"
+		rewards: [{
+			id: "C30000000000004C"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "apotheosis:berserkers_fury"
+						lvl: 1s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：狂戰士之怒"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 16L
+			id: "C20000000000004C"
+			item: "egsf:star_coin"
+			title: "付 16 枚星輝幣"
+			type: "item"
+		}]
+		title: "狂戰士之怒"
+		x: 28.9d
 		y: -1.7d
 	}]
 	title: "軍需處"
