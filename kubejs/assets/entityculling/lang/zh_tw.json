@@ -1,0 +1,4 @@
+{
+  "text.entityculling.solidLeaves": "實心樹葉",
+  "text.entityculling.solidLeaves.tooltip": "開啟時，剔除計算會把樹葉當成實心方塊。可以提升森林裡的效能，但也可能造成畫面問題。適合把「透明樹葉」關掉，或使用茂密樹葉資源包的時候。"
+}

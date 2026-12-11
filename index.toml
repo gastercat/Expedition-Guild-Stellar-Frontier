@@ -197,20 +197,72 @@ file = "defaultconfigs/create-server.toml"
 hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
 
 [[files]]
+file = "kubejs/assets/ad_astra/lang/zh_tw.json"
+hash = "be2538fc6da0a575343f634457554686a1aa43a4e5ee3e8b47259d5809a5f22a"
+
+[[files]]
 file = "kubejs/assets/aggroindicator/lang/zh_tw.json"
 hash = "8bfd7691a6bd83710d7b5c36a9b5da05878d54dabaade916343643fedfd2292b"
+
+[[files]]
+file = "kubejs/assets/apotheosis/lang/zh_tw.json"
+hash = "14809a7c92c021b2ab65ee9dfef181fc2452713c570fa68ca8ade3e7c8c1baaa"
+
+[[files]]
+file = "kubejs/assets/attributeslib/lang/zh_tw.json"
+hash = "37f057695b9c0f931cdaf3b0b5fd59fe2ad82b69e104733e444c32efcdf5135e"
+
+[[files]]
+file = "kubejs/assets/baguettelib/lang/zh_tw.json"
+hash = "a93a5dc6e16ae45848b7676805bccb3fd94d9b31bbb579390d597ee76f51f311"
+
+[[files]]
+file = "kubejs/assets/balm/lang/zh_tw.json"
+hash = "efb7846a4c9690bc318f2ad72d061c2cc465b769c4b1ec385dbed19dd549af9b"
+
+[[files]]
+file = "kubejs/assets/bettercombat/lang/zh_tw.json"
+hash = "2eb8b219ddbdfa31ff400e3ca45eb280576c47922a3c03b92019f9d0fcbfc0a6"
 
 [[files]]
 file = "kubejs/assets/betterzoom/lang/zh_tw.json"
 hash = "828caedcefb6a7f161f12ba7da3b0765dd60da6bfc37258d23ab523a876b9a4b"
 
 [[files]]
+file = "kubejs/assets/bookshelf/lang/zh_tw.json"
+hash = "abef4be801dba31a53048835e93c1951d410fca84aa6399c0ca7038bfa3b045a"
+
+[[files]]
+file = "kubejs/assets/caelus/lang/zh_tw.json"
+hash = "9dc7e3273ec9972ee2207ba3eb109a2d45e45c4d5f6c4dc08a9c8daa2d6f52b7"
+
+[[files]]
+file = "kubejs/assets/cataclysm/lang/zh_tw.json"
+hash = "671fb93fe68e9c2b79cc741d0ce2848d21b58fde92e4e8588b93c923f9f2ddb4"
+
+[[files]]
+file = "kubejs/assets/celestisynth/lang/zh_tw.json"
+hash = "47507b7d6467c4218b3faa94ff4be8323832190cba87dd942eafc8ab79b0ceab"
+
+[[files]]
+file = "kubejs/assets/create/lang/zh_tw.json"
+hash = "b0795fc5e2dea9b2e9c503a237c8a871376268740480fb6fbc2bde761ac35ceb"
+
+[[files]]
 file = "kubejs/assets/createtaczauto/lang/zh_tw.json"
 hash = "c147eb29aa519c63f976428d83969df9658530bc2dab30863ba93afcdcccee93"
 
 [[files]]
+file = "kubejs/assets/curios/lang/zh_tw.json"
+hash = "6afa367687ba1ec0c4f7e491c8a213adf3618978cc9e6cba0a51d2b26f652ee0"
+
+[[files]]
 file = "kubejs/assets/customglint/lang/zh_tw.json"
 hash = "1a7a8f70d11adf7fd43bfec877a7ea5345f0eec6f53b8e88ed0a9deb686d14e3"
+
+[[files]]
+file = "kubejs/assets/defaultoptions/lang/zh_tw.json"
+hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
@@ -341,8 +393,40 @@ file = "kubejs/assets/egsf/textures/item/thunder_bow.png"
 hash = "259238b1b1764a4ce404f85ff3f291f0f8f9e2801086f56ef805739fc0dc226b"
 
 [[files]]
+file = "kubejs/assets/embeddium/lang/zh_tw.json"
+hash = "dc979e35948208fed661ca936134e4cecb3016d04d2380986f8b0ed657664d34"
+
+[[files]]
 file = "kubejs/assets/enchanted_arsenal/lang/zh_tw.json"
 hash = "e6070dbf7456cf3d00cd87f71ac5ddd15a8058c1a208f76e94cde03b41a69f39"
+
+[[files]]
+file = "kubejs/assets/enchdesc/lang/zh_tw.json"
+hash = "e0eb4c09017c5fb0179227ca4324a5aa99867194072ad40972ab56e6c367e845"
+
+[[files]]
+file = "kubejs/assets/enigmaticlegacy/lang/zh_tw.json"
+hash = "97d35016e67322e3a372d02e334b8e174cfddd696eca858c6e3bbae4b9c68873"
+
+[[files]]
+file = "kubejs/assets/entityculling/lang/zh_tw.json"
+hash = "bdc81b8ca53df0a9118bcf66d223c4d22b5f32f7d4ebbcc7a32631f00d74e52d"
+
+[[files]]
+file = "kubejs/assets/farmersdelight/lang/zh_tw.json"
+hash = "4d51cbf168f6c9ea4f2fd797d928c7de1df269904386687b3b1343dfda290978"
+
+[[files]]
+file = "kubejs/assets/ftbchunks/lang/zh_tw.json"
+hash = "f49ec0111d90bb6802913ff561d4f122354d33b13413df98042eb4feda0937c0"
+
+[[files]]
+file = "kubejs/assets/ftblibrary/lang/zh_tw.json"
+hash = "58631184118ead50ba993cd57d58f6e78ef78d4f3ff09242414b22c7f06760a9"
+
+[[files]]
+file = "kubejs/assets/ftbquests/lang/zh_tw.json"
+hash = "54d0e4f7f215ad2e84f68195c07587f29daf62139bfb805e7ccc35051c304bf4"
 
 [[files]]
 file = "kubejs/assets/ftbteams/lang/zh_tw.json"
@@ -353,6 +437,18 @@ file = "kubejs/assets/ftbultimine/lang/zh_tw.json"
 hash = "951404f0fc41e75e0900be5cca3be37f901458d75b27c9ae1a2b5a2394efaa01"
 
 [[files]]
+file = "kubejs/assets/gateways/lang/zh_tw.json"
+hash = "aed8cc361bd0e8dcf14eb1d8ce1788268e6c988d3bd320ed4e9b15ad12c25f4b"
+
+[[files]]
+file = "kubejs/assets/geckolib/lang/zh_tw.json"
+hash = "6395fbc7298de1be8d4920a9a2c847e15146b0e1f7dfcf4a41da3e2d0baeda41"
+
+[[files]]
+file = "kubejs/assets/gnetum/lang/zh_tw.json"
+hash = "3c0721f2c953edb936a33db6390e426234ef15d2a279158cc8bb19f0501301b4"
+
+[[files]]
 file = "kubejs/assets/iceandfire/models/item/dragonbone_bow.json"
 hash = "e6133a0d6faa04d065ee291762e7a6a2cc59bbe9819b982e04292afce7cf1121"
 
@@ -361,8 +457,36 @@ file = "kubejs/assets/invmod/lang/zh_tw.json"
 hash = "d4f9a8f9d1eb2c0b7f3581e4917610d609f7a80ed075d20e903122ae1dd5b690"
 
 [[files]]
+file = "kubejs/assets/irons_lib/lang/zh_tw.json"
+hash = "568dc09d2327baed443948c031addff4f2a265a15e3698fc482367cd9d19ab1f"
+
+[[files]]
+file = "kubejs/assets/irons_patreon_lib/lang/zh_tw.json"
+hash = "cf1000beb64eed9060454ff3d63bb45418b38218cb01422d630a406b231b4fda"
+
+[[files]]
+file = "kubejs/assets/irons_spellbooks/lang/zh_tw.json"
+hash = "a9ab226474ec6393b11e7d24c4372907c185eb239e49f8c2ae0bcfaa7fa495a5"
+
+[[files]]
+file = "kubejs/assets/itemfilters/lang/zh_tw.json"
+hash = "5de193fe67f5ad8293b11ea3599bb5c5f3a21d44d1e1566a38e6f8dd868cbbef"
+
+[[files]]
+file = "kubejs/assets/jamlib/lang/zh_tw.json"
+hash = "c4d9761891ef58b838271ef376b0411349334c1ace81d2a646febbfc9ed559d6"
+
+[[files]]
 file = "kubejs/assets/legendarytooltips/frame_definitions.json"
 hash = "ccb74534e85090b8790ff29b05cdcbc5677594e5db087c640ddd87cd3d124ccd"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/lang/zh_tw.json"
+hash = "ae6cee3e8ba42bf5073034945a622252fe96b150c711653f707b3efd9ecbdb18"
+
+[[files]]
+file = "kubejs/assets/lionfishapi/lang/zh_tw.json"
+hash = "94f2684cfdebe55b4051f4271197520afa2c2cc360ad78f9cdeef84a035f3fe5"
 
 [[files]]
 file = "kubejs/assets/mcwbridges/lang/zh_tw.json"
@@ -397,8 +521,52 @@ file = "kubejs/assets/minecraft/lang/zh_tw.json"
 hash = "ecb68c709196fc808a6a6fc223f4c147fb46dd1b9c8e9ae9d7e049ec5b2b7a38"
 
 [[files]]
+file = "kubejs/assets/modernfix/lang/zh_tw.json"
+hash = "c50d7d881298d98c464ae53dbe070d041e3d6138522c335453d4e18bea8f7aa8"
+
+[[files]]
+file = "kubejs/assets/moonlight/lang/zh_tw.json"
+hash = "25f1792065a0acc3e4f111a0432e6ae8cee28309f7c1a04604033500de053d74"
+
+[[files]]
+file = "kubejs/assets/patchouli/lang/zh_tw.json"
+hash = "1f4acd8bd6ed74f37677af32a495947e03c181a625af27a1223e89d6e67e09db"
+
+[[files]]
+file = "kubejs/assets/placebo/lang/zh_tw.json"
+hash = "47b340754fd23341fe366168ae630d0199077ddbb01323c4663247cd9fcdb8b2"
+
+[[files]]
+file = "kubejs/assets/simplyswords/lang/zh_tw.json"
+hash = "d6eb77158e7620e0b5e85a202c2af9bdf61c53cf748e0ba497c8470a53f01b92"
+
+[[files]]
+file = "kubejs/assets/sodium/lang/zh_tw.json"
+hash = "74d6eb3e9c1667c61a48b2b3f91c5932ce4bc2d389941a8d132e31bf737db574"
+
+[[files]]
+file = "kubejs/assets/terramity/lang/zh_tw.json"
+hash = "2719ddf489cc566771a8c77d70bf7274d54e93efb1988fc2d55aa9114f105382"
+
+[[files]]
+file = "kubejs/assets/twilightforest/lang/zh_tw.json"
+hash = "ead0ca3a44d3519aa8a41a9e88011c4b0d0da49002cd5ee96fecc11583bad66d"
+
+[[files]]
 file = "kubejs/assets/twilightforest/shaders/core/aurora/aurora.fsh"
 hash = "5bc9923f8a40d59414d643b189cace9c44d5521b319f63d80ac0e358002641ac"
+
+[[files]]
+file = "kubejs/assets/voicechat/lang/zh_tw.json"
+hash = "b797776bc133ae94a9ca30159d7cf4738300174f3b7d86907acade39919e1ef9"
+
+[[files]]
+file = "kubejs/assets/waystones/lang/zh_tw.json"
+hash = "b678dcf260ca9991fb31fd49d500c9a4566d21380f61df717716b5e1d8eeea7e"
+
+[[files]]
+file = "kubejs/assets/xaerobetterpvp/lang/zh_tw.json"
+hash = "84785e9dbfd003a6cdb62e9efcb55c0e6307f2d01013ec722acb344b2333eea9"
 
 [[files]]
 file = "kubejs/assets/xaerominimap/lang/zh_tw.json"

@@ -1,0 +1,8 @@
+{
+  "key.categories.placebo": "Placebo",
+  "placebo.toggleTrails": "切換贊助者拖尾",
+  "placebo.toggleWings": "切換贊助者翅膀",
+  "placebo.cmd.serialize_success": "已把 %s 存到 %s。",
+  "placebo.cmd.serialize_failure": "序列化時發生錯誤。",
+  "placebo.cmd.not_found": "找不到 %s。"
+}

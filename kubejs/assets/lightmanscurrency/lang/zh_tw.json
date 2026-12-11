@@ -1,0 +1,6 @@
+{
+  "command.lightmanscurrency.lcbank.check.fail": "%1$s 沒有 %2$s",
+  "command.lightmanscurrency.lcbank.check.success": "%1$s 有 %2$s",
+  "tooltip.lightmanscurrency.wallet.default_sounds.disable": "關閉華麗音效",
+  "tooltip.lightmanscurrency.wallet.default_sounds.enable": "開啟華麗音效"
+}

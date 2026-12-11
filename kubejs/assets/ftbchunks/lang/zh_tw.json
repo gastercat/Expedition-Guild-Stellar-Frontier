@@ -1,0 +1,16 @@
+{
+  "ftbchunks.team_prop_defaults": "隊伍屬性預設值",
+  "ftbchunks.team_prop_defaults.def_fake_players": "允許所有假玩家",
+  "ftbchunks.team_prop_defaults.def_fake_player_ids": "依 ID 允許假玩家",
+  "ftbchunks.team_prop_defaults.def_named_fake_players": "指定名稱的假玩家",
+  "ftbchunks.team_prop_defaults.def_allow_explosions": "允許爆炸破壞",
+  "ftbchunks.team_prop_defaults.def_pvp": "允許 PvP 戰鬥",
+  "ftbchunks.team_prop_defaults.def_mob_griefing": "允許生物破壞",
+  "ftbchunks.team_prop_defaults.def_block_edit_interact": "方塊編輯／互動模式",
+  "ftbchunks.team_prop_defaults.def_block_edit": "方塊編輯模式",
+  "ftbchunks.team_prop_defaults.def_block_interact": "方塊互動模式",
+  "ftbchunks.team_prop_defaults.def_entity_interact": "實體互動模式",
+  "ftbchunks.team_prop_defaults.def_entity_attack": "非生物實體攻擊模式",
+  "ftbchunks.team_prop_defaults.def_player_visibility": "位置可見度",
+  "ftbchunks.team_prop_defaults.def_claim_visibility": "領地可見度"
+}

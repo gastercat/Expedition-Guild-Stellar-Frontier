@@ -1,0 +1,5 @@
+{
+  "key.apotheosis.world_tiers_arent_real": "世界階級錯誤通知",
+  "message.apotheosis.world_tiers_arent_real": "世界階級只有 Minecraft 1.21.1 以上才有。這個版本的 Apotheosis 改用依維度推進的系統。",
+  "text.apotheosis.gems_returned": "合成時會退還寶石"
+}
