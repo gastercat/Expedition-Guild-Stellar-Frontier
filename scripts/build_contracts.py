@@ -69,6 +69,7 @@ CH1 = "1A0000000000001B"  # 本部驗收：E 級
 CH2 = "2A0000000000001D"  # 四個部門都點頭了
 CH3 = "3C00000000000001"  # 討伐：Naga
 CH4 = "4D00000000000001"  # 討伐完成：死者之王
+CH5 = "5D00000000000001"  # 終章：遠征公會
 RELIC_BASIC_TABLE = "7998392938210001057L"  # 遺物鑑定所的基本池
 
 # 商品的獎勵：("item", 物品, 數量) / ("book", 附魔, 等級, 名稱)
@@ -166,6 +167,24 @@ SHOP = [
           ("item", "irons_spellbooks:greater_oakskin_elixir", 1), 0, "效果更強的橡木皮。"),
          ("強效閃避藥劑", "irons_spellbooks:greater_evasion_elixir", 5, CH4, "Ch4",
           ("item", "irons_spellbooks:greater_evasion_elixir", 1), 0, "效果更強的閃避。"),
+     ]),
+    # 2026-12-11（Project Maintainer 決定）：Apotheosis 的書架要公會印記才做得出來，
+    # 附魔台能打多高就跟著章節走（kubejs/server_scripts/eg_shelf_seal_recipes.js）。
+    # 一座滿級的附魔台要十幾座同一階的書架，所以一次賣 4 枚。印記和書架都能跟玩家交易。
+    ("書架印記", "egsf:shelf_seal_tidefire",
+     "Apotheosis 的附魔台要靠書架撐等級，地獄書架以上的書架配方都要一枚公會印記。印記照章節開放，一次 4 枚。", [
+         ("熔潮印記 ×4", "egsf:shelf_seal_tidefire", 6, CH2, "Ch2",
+          ("item", "egsf:shelf_seal_tidefire", 4), 0,
+          "地獄書架、海洋書架用的。附魔台的上限從 30 級拉到 45 級，灌注之後再高一點。"),
+         ("熾晶印記 ×4", "egsf:shelf_seal_blazecrystal", 10, CH3, "Ch3",
+          ("item", "egsf:shelf_seal_blazecrystal", 4), 0,
+          "熾焰、輝光地獄書架，水晶、海心海洋書架用的。附魔台的上限到 60 級。"),
+         ("深淵印記 ×4", "egsf:shelf_seal_abyss", 14, CH4, "Ch4",
+          ("item", "egsf:shelf_seal_abyss", 4), 0,
+          "深淵書架、幽匿書架用的。幽匿書架還要伏守者的觸鬚。附魔台的上限到 80 級。"),
+         ("終界印記 ×4", "egsf:shelf_seal_end", 20, CH5, "Ch5",
+          ("item", "egsf:shelf_seal_end", 4), 0,
+          "終界書架用的。附魔台的上限到 100 級，也就是 Apotheosis 的頂。"),
      ]),
 ]
 
@@ -411,14 +430,15 @@ def build() -> dict[Path, str]:
         desc=("軍需處的櫃檯只收星輝幣。上面一排是兌換櫃檯，大面額在這裡換開；"
               "下面是商店，跟著章節一排一排開放。合約板收的東西這裡不賣，"
               "金蘋果和遺物鑑定這種好東西有限購。"),
-        x=0.0, y=-4.2, deps=[ENTRY_AFTER],
+        # 8 欄時最外側的欄離中間 21 格，入口放高一點，連線才不會擦過隔壁欄的公告
+        x=0.0, y=-5.0, deps=[ENTRY_AFTER],
         tasks=[checkmark_task(qm_t, "看過軍需處")],
         rewards=None,
     ))
     for i, ((eq, et, er), (title, give, give_n, get, get_n, desc)) in enumerate(zip(exchange_ids, EXCHANGES)):
         qm.append(quest_block(
             qid=eq, title=title, icon=get, desc=f"{desc}隨時可以換，沒有等待時間。",
-            x=(i - (len(EXCHANGES) - 1) / 2) * 1.5, y=-6.0,
+            x=(i - (len(EXCHANGES) - 1) / 2) * 1.5, y=-6.4,
             deps=[qm_q], repeat=True, cooldown=0,
             tasks=[item_task(et, f"交出 {give_n} 枚", give, give_n)],
             rewards=[item_reward(er, get, get_n)],
@@ -426,7 +446,7 @@ def build() -> dict[Path, str]:
 
     cols = len(SHOP)
     for col_i, (cat, icon, notice, items) in enumerate(SHOP):
-        hx = (col_i - (cols - 1) / 2) * 5.5
+        hx = (col_i - (cols - 1) / 2) * 6.0
         hy = -2.4
         head_q, head_t, _ = ids()
         qm.append(quest_block(
@@ -435,7 +455,7 @@ def build() -> dict[Path, str]:
             tasks=[checkmark_task(head_t, f"看過{cat}")],
             rewards=None,
         ))
-        radius = 2.0 if len(items) <= 5 else 2.6
+        radius = {4: 2.0, 5: 2.3}.get(len(items), 2.0 if len(items) < 4 else 2.6)
         for i, (title, item_icon, price, gate, gate_name, spec, cooldown, desc) in enumerate(items):
             sq, st, sr = ids()
             x, y = fan(hx, hy, i, len(items), radius)
