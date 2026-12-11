@@ -15,7 +15,7 @@
 // 白金星輝幣 egsf:star_coin_platinum = 10 (rare), 星界星輝幣
 // egsf:star_coin_astral = 100 (epic). The rarity colours the name and matches
 // the rim colour of the texture. Quests only take the base coin; the
-// exchange is on the contract board (scripts/build_contracts.py).
+// exchange is in the 軍需處 chapter (scripts/build_contracts.py).
 //
 // Names from kubejs/assets/egsf/lang; textures egsf:item/<id>, drawn by
 // scripts/art/build_star_coin.py from a GPT concept (variant 1).
@@ -26,10 +26,10 @@
 StartupEvents.registry('item', event => {
   event.create('egsf:star_coin')
     .rarity('uncommon')
-    .tooltip(Text.of({ text: '公會發的薪水。只有合約板發得出來，軍需處和討伐令認得它。', color: 'gray', italic: true }))
+    .tooltip(Text.of({ text: '公會發的薪水。只有合約板發得出來，軍需處的商店和討伐令認得它。', color: 'gray', italic: true }))
   event.create('egsf:star_coin_platinum')
     .rarity('rare')
-    .tooltip(Text.of({ text: '一枚等於 10 枚星輝幣。合約板的兌換櫃檯可以換開或換回來。', color: 'gray', italic: true }))
+    .tooltip(Text.of({ text: '一枚等於 10 枚星輝幣。軍需處的兌換櫃檯可以換開或換回來。', color: 'gray', italic: true }))
   event.create('egsf:star_coin_astral')
     .rarity('epic')
     .tooltip(Text.of({ text: '一枚等於 10 枚白金星輝幣，也就是 100 枚星輝幣。', color: 'gray', italic: true }))

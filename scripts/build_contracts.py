@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""產生公會合約板（`config/ftbquests/quests/chapters/contracts.snbt`）。
+"""產生公會合約板與軍需處（`config/ftbquests/quests/chapters/contracts.snbt`、
+`quartermaster.snbt`）。
 
 合約板是「公會設施」底下的支線章節，跟遺物鑑定所並排。每個部門一排，
 排頭是部門公告，後面是可重複的交貨合約，報酬是星輝幣（`egsf:star_coin`，
 `kubejs/startup_scripts/eg_star_coin.js`）。2026-12-10 跟 Project Maintainer
 定案：第一版只有交物品的合約，討伐課之後再加。
 
-這個檔案是唯一要手改的地方：改合約、改報酬都改下面的表，然後重跑：
+軍需處（2026-12-11）是花星輝幣的地方：兌換櫃檯（從合約板搬過來，ID 不變）
+和商店。商店不賣合約板收的東西，避免兩邊來回套利；有戰力的商品用
+`repeat_cooldown` 限購。兩章共用同一個 ID 計數器。
+
+這個檔案是唯一要手改的地方：改合約、改報酬、改商品都改下面的表，然後重跑：
 
     python3 scripts/build_contracts.py
 
@@ -32,16 +37,18 @@ import sys
 from pathlib import Path
 
 OUT = Path("config/ftbquests/quests/chapters/contracts.snbt")
+QM_OUT = Path("config/ftbquests/quests/chapters/quartermaster.snbt")
 COIN = "egsf:star_coin"
 
 # ID：章節 C000…，任務 C1…，task C2…，reward C3…。
 CHAPTER_ID = "C000000000000001"
+QM_CHAPTER_ID = "C000000000000002"
 GROUP_ID = "6F00000000000002"  # 公會設施（chapter_groups.snbt）
 
 # 合約板入口：Ch1「本部驗收：E 級」之後。
 ENTRY_AFTER = "1A0000000000001B"
 
-# 兌換櫃檯（2026-12-10）：工作台只有 9 格，做不出 10 換 1 的配方，所以用
+# 兌換櫃檯（2026-12-10，2026-12-11 搬到軍需處）：工作台只有 9 格，做不出 10 換 1 的配方，所以用
 # 不冷卻的可重複任務換。(標題, 交出的物品, 數量, 拿到的物品, 數量, 描述)
 PLATINUM = "egsf:star_coin_platinum"
 ASTRAL = "egsf:star_coin_astral"
@@ -55,6 +62,113 @@ EXCHANGES = [
     ("換開星界星輝幣", ASTRAL, 1, PLATINUM, 10,
      "1 枚星界星輝幣換回 10 枚白金星輝幣。"),
 ]
+
+# 軍需處商店（2026-12-11，Project Maintainer 同意的方向：用現有 mod 的東西開店，
+# 附魔 mod 另外評估）。章節的前置任務：
+CH1 = "1A0000000000001B"  # 本部驗收：E 級
+CH2 = "2A0000000000001D"  # 四個部門都點頭了
+CH3 = "3C00000000000001"  # 討伐：Naga
+CH4 = "4D00000000000001"  # 討伐完成：死者之王
+RELIC_BASIC_TABLE = "7998392938210001057L"  # 遺物鑑定所的基本池
+
+# 商品的獎勵：("item", 物品, 數量) / ("book", 附魔, 等級, 名稱)
+# / ("scroll", 法術, 等級, 名稱) / ("random", 獎池)
+# 商品：(標題, 圖示, 價格, 開放的前置, 前置的說明, 獎勵, 冷卻秒數, 描述)
+SHOP = [
+    ("補給課", "waystones:return_scroll",
+     "軍需處的日常補給。金蘋果和遺物鑑定有限購，其他的錢夠就能買。", [
+         ("回城卷軸 ×2", "waystones:return_scroll", 2, CH1, "Ch1",
+          ("item", "waystones:return_scroll", 2), 0,
+          "遠征被圍住的時候，撕一張就回本部。"),
+         ("經驗瓶 ×16", "minecraft:experience_bottle", 3, CH1, "Ch1",
+          ("item", "minecraft:experience_bottle", 16), 0,
+          "修裝備、上附魔都用得到。"),
+         ("傳送卷軸", "waystones:warp_scroll", 4, CH2, "Ch2",
+          ("item", "waystones:warp_scroll", 1), 0,
+          "可以傳到任何一座你啟動過的 Waystone，據點之間跑腿用。"),
+         ("金蘋果 ×2", "minecraft:golden_apple", 6, CH3, "Ch3",
+          ("item", "minecraft:golden_apple", 2), 1200,
+          "打 Boss 的保命糧。公會的存量有限，一個遊戲日只賣一次。"),
+         ("遺物鑑定：基本池", "minecraft:item_frame", 20, CH3, "Ch3",
+          ("random", RELIC_BASIC_TABLE), 3600,
+          "沒有頭像也能鑑定一次，抽的是 Naga、Lich 那個基本池。鑑定師很忙，三個遊戲日只接一次。"),
+     ]),
+    ("背包工坊", "sophisticatedbackpacks:magnet_upgrade",
+     "Sophisticated Backpacks 的升級，自己做得出來，在這裡買省得跑材料。", [
+         ("磁吸升級", "sophisticatedbackpacks:magnet_upgrade", 4, CH1, "Ch1",
+          ("item", "sophisticatedbackpacks:magnet_upgrade", 1), 0,
+          "附近掉在地上的東西會自己飛進背包。"),
+         ("自動進食升級", "sophisticatedbackpacks:feeding_upgrade", 4, CH1, "Ch1",
+          ("item", "sophisticatedbackpacks:feeding_upgrade", 1), 0,
+          "肚子餓了背包會自己餵你，打 Boss 不用分心吃東西。"),
+         ("進階磁吸升級", "sophisticatedbackpacks:advanced_magnet_upgrade", 10, CH3, "Ch3",
+          ("item", "sophisticatedbackpacks:advanced_magnet_upgrade", 1), 0,
+          "範圍更大，還能設定要吸哪些東西。"),
+         ("進階自動進食升級", "sophisticatedbackpacks:advanced_feeding_upgrade", 10, CH3, "Ch3",
+          ("item", "sophisticatedbackpacks:advanced_feeding_upgrade", 1), 0,
+          "可以設定吃什麼、什麼時候吃。"),
+     ]),
+    ("軍械部：第一課", "minecraft:enchanted_book",
+     "軍械改裝第一課的附魔書，公會核發，鐵砧上跟槍合在一起。換了新槍要重新上附魔的時候來這裡補。", [
+         ("空尖彈 II", "minecraft:enchanted_book", 8, CH3, "Ch3",
+          ("book", "enchanted_arsenal:hollow_point", 2, "附魔書：空尖彈 II"), 0, "對沒穿護甲的目標更痛。"),
+         ("淬毒", "minecraft:enchanted_book", 8, CH3, "Ch3",
+          ("book", "enchanted_arsenal:poison_tipped", 1, "附魔書：淬毒"), 0, "子彈帶毒。"),
+         ("輕量化", "minecraft:enchanted_book", 8, CH3, "Ch3",
+          ("book", "enchanted_arsenal:lightweight", 1, "附魔書：輕量化"), 0, "拿著槍走得比較快。"),
+         ("照明", "minecraft:enchanted_book", 8, CH3, "Ch3",
+          ("book", "enchanted_arsenal:illuminating", 1, "附魔書：照明"), 0, "打中的目標會發光。"),
+     ]),
+    ("軍械部：第二課", "minecraft:enchanted_book",
+     "軍械改裝第二課的附魔書，公會核發。", [
+         ("穿甲 III", "minecraft:enchanted_book", 12, CH4, "Ch4",
+          ("book", "enchanted_arsenal:armour_piercing", 3, "附魔書：穿甲 III"), 0, "專打有護甲的目標。"),
+         ("燃燒彈", "minecraft:enchanted_book", 12, CH4, "Ch4",
+          ("book", "enchanted_arsenal:enflamed", 1, "附魔書：燃燒彈"), 0, "打中會著火。"),
+         ("震撼彈", "minecraft:enchanted_book", 12, CH4, "Ch4",
+          ("book", "enchanted_arsenal:shell_shock", 1, "附魔書：震撼彈"), 0, "打中會讓目標暈頭轉向。"),
+         ("重裝 II", "minecraft:enchanted_book", 12, CH4, "Ch4",
+          ("book", "enchanted_arsenal:juggernaught", 2, "附魔書：重裝 II"), 0, "拿著槍比較不容易被打退。"),
+     ]),
+    ("奧術院：基礎進修", "irons_spellbooks:scroll",
+     "第 1 章的三個法術的 2 級捲軸。刻進法術書，會取代原本的 1 級。", [
+         ("治療術 II", "irons_spellbooks:scroll", 6, CH2, "Ch2",
+          ("scroll", "irons_spellbooks:heal", 2, "捲軸：治療術 II"), 0, "補得更多。"),
+         ("遲緩術 II", "irons_spellbooks:scroll", 6, CH2, "Ch2",
+          ("scroll", "irons_spellbooks:slow", 2, "捲軸：遲緩術 II"), 0, "拖得更久。"),
+         ("魔法飛彈 II", "irons_spellbooks:scroll", 6, CH2, "Ch2",
+          ("scroll", "irons_spellbooks:magic_missile", 2, "捲軸：魔法飛彈 II"), 0, "打得更痛。"),
+     ]),
+    ("奧術院：進階進修", "irons_spellbooks:scroll",
+     "第 3、4 章學到的法術的 2 級捲軸。刻進法術書，會取代原本的 1 級。", [
+         ("火牆術 II", "irons_spellbooks:scroll", 10, CH4, "Ch4",
+          ("scroll", "irons_spellbooks:wall_of_fire", 2, "捲軸：火牆術 II"), 0, "牆更長、燒得更久。"),
+         ("召喚惱鬼 II", "irons_spellbooks:scroll", 10, CH4, "Ch4",
+          ("scroll", "irons_spellbooks:summon_vex", 2, "捲軸：召喚惱鬼 II"), 0, "多叫一隻幫手。"),
+         ("治愈之環 II", "irons_spellbooks:scroll", 10, CH4, "Ch4",
+          ("scroll", "irons_spellbooks:healing_circle", 2, "捲軸：治愈之環 II"), 0, "範圍治療補得更多。"),
+         ("雷鳴長槍 II", "irons_spellbooks:scroll", 10, CH4, "Ch4",
+          ("scroll", "irons_spellbooks:lightning_lance", 2, "捲軸：雷鳴長槍 II"), 0, "打得更痛。"),
+         ("刺骨寒風 II", "irons_spellbooks:scroll", 10, CH4, "Ch4",
+          ("scroll", "irons_spellbooks:cone_of_cold", 2, "捲軸：刺骨寒風 II"), 0, "凍得更久。"),
+         ("神聖守護 II", "irons_spellbooks:scroll", 10, CH4, "Ch4",
+          ("scroll", "irons_spellbooks:fortify", 2, "捲軸：神聖守護 II"), 0, "護盾更厚。"),
+     ]),
+    ("藥劑櫃", "irons_spellbooks:oakskin_elixir",
+     "奧術院調的戰鬥藥劑，三個職業都喝得到。", [
+         ("橡木皮藥劑", "irons_spellbooks:oakskin_elixir", 2, CH2, "Ch2",
+          ("item", "irons_spellbooks:oakskin_elixir", 1), 0, "皮膚像樹皮一樣硬，受到的傷害變少。"),
+         ("閃避藥劑", "irons_spellbooks:evasion_elixir", 2, CH2, "Ch2",
+          ("item", "irons_spellbooks:evasion_elixir", 1), 0, "有機會閃開攻擊。"),
+         ("隱身藥劑", "irons_spellbooks:invisibility_elixir", 2, CH2, "Ch2",
+          ("item", "irons_spellbooks:invisibility_elixir", 1), 0, "溜過去或撤退用。"),
+         ("強效橡木皮藥劑", "irons_spellbooks:greater_oakskin_elixir", 5, CH4, "Ch4",
+          ("item", "irons_spellbooks:greater_oakskin_elixir", 1), 0, "效果更強的橡木皮。"),
+         ("強效閃避藥劑", "irons_spellbooks:greater_evasion_elixir", 5, CH4, "Ch4",
+          ("item", "irons_spellbooks:greater_evasion_elixir", 1), 0, "效果更強的閃避。"),
+     ]),
+]
+
 
 # (部門, 開放的前置任務, 前置的說明, 部門公告, 合約…)
 # 合約：(標題, 物品, 數量, 份量 1–3, 描述)
@@ -179,8 +293,72 @@ def item_reward(rid, item, count) -> str:
             "\t\t}")
 
 
-def build() -> str:
-    quests = []
+def shop_reward(rid, spec) -> str:
+    kind = spec[0]
+    if kind == "item":
+        return item_reward(rid, spec[1], spec[2])
+    if kind == "book":
+        _, ench, lvl, title = spec
+        return ("{\n"
+                f"\t\t\tid: {q(rid)}\n"
+                "\t\t\titem: {\n"
+                "\t\t\t\tCount: 1\n"
+                "\t\t\t\tid: \"minecraft:enchanted_book\"\n"
+                "\t\t\t\ttag: {\n"
+                "\t\t\t\t\tStoredEnchantments: [{\n"
+                f"\t\t\t\t\t\tid: {q(ench)}\n"
+                f"\t\t\t\t\t\tlvl: {lvl}s\n"
+                "\t\t\t\t\t}]\n"
+                "\t\t\t\t\tegsf_guild_issued: 1b\n"
+                "\t\t\t\t}\n"
+                "\t\t\t}\n"
+                f"\t\t\ttitle: {q(title)}\n"
+                "\t\t\ttype: \"item\"\n"
+                "\t\t}")
+    if kind == "scroll":
+        _, spell, lvl, title = spec
+        return ("{\n"
+                f"\t\t\tcommand: {q(f'createScroll {spell} {lvl}')}\n"
+                "\t\t\televate_perms: true\n"
+                "\t\t\ticon: \"irons_spellbooks:scroll\"\n"
+                f"\t\t\tid: {q(rid)}\n"
+                f"\t\t\ttitle: {q(title)}\n"
+                "\t\t\ttype: \"command\"\n"
+                "\t\t}")
+    if kind == "random":
+        return ("{\n"
+                f"\t\t\tid: {q(rid)}\n"
+                f"\t\t\ttable_id: {spec[1]}\n"
+                "\t\t\ttype: \"random\"\n"
+                "\t\t}")
+    raise ValueError(spec)
+
+
+def fan(hx, hy, i, k, radius=2.0):
+    """公告下方的扇形位置，每條連線都從公告往外放射。"""
+    angle = math.radians(160 - (140 * i / (k - 1) if k > 1 else 70))
+    return round(hx + radius * math.cos(angle), 1), round(hy + radius * math.sin(angle), 1)
+
+
+def chapter(filename, chapter_id, order, title, quests) -> str:
+    body = ", ".join(block.lstrip("\t") for block in quests)
+    return ("{\n"
+            "\tdefault_hide_dependency_lines: false\n"
+            "\tdefault_quest_shape: \"\"\n"
+            f"\tfilename: {q(filename)}\n"
+            f"\tgroup: {q(GROUP_ID)}\n"
+            f"\ticon: {q(COIN)}\n"
+            f"\tid: {q(chapter_id)}\n"
+            f"\torder_index: {order}\n"
+            "\tquest_links: [ ]\n"
+            f"\tquests: [{body}]\n"
+            f"\ttitle: {q(title)}\n"
+            "}\n")
+
+
+def build() -> dict[Path, str]:
+    contracts = []
+    qm = []
     n = 0
 
     def ids():
@@ -189,83 +367,110 @@ def build() -> str:
         return (f"C1{n:014X}", f"C2{n:014X}", f"C3{n:014X}")
 
     entry_q, entry_t, _ = ids()
-    quests.append(quest_block(
+    contracts.append(quest_block(
         qid=entry_q, title="公會合約板", icon="minecraft:writable_book",
         desc=("本部大廳的那面軟木板上，釘滿了各部門的訂單。交貨就發星輝幣，"
-              "公會自己的錢，只有這裡發得出來。每張合約都能重複接，但交完要等一陣子，部門也會跟著章節一個一個開放。"),
+              "公會自己的錢，只有這裡發得出來。每張合約都能重複接，但交完要等一陣子，部門也會跟著章節一個一個開放。"
+              "星輝幣拿去隔壁的軍需處花，換開大面額也在那裡。"),
         x=0.0, y=-4.2, deps=[ENTRY_AFTER],
         tasks=[checkmark_task(entry_t, "看過合約板")],
         rewards=[item_reward(f"C3{n:014X}", COIN, 2)],
     ))
 
-    # 版面：部門排成一欄一欄，公告在上；合約在公告下方排成扇形，
-    # 每條連線都從公告往外放射，不會穿過同一排的其他合約。
+    # 版面：部門排成一欄一欄，公告在上；合約在公告下方排成扇形。
     cols = len(DEPARTMENTS)
-    for col_i, (dept, after, chapter, notice, contracts) in enumerate(DEPARTMENTS):
+    for col_i, (dept, after, chapter_name, notice, items) in enumerate(DEPARTMENTS):
         hx = (col_i - (cols - 1) / 2) * 5.5
         hy = -2.4
         head_q, head_t, _ = ids()
-        quests.append(quest_block(
-            qid=head_q, title=f"{dept}公告", icon=contracts[0][1],
-            desc=f"{notice}（{chapter} 完成後開放）",
+        contracts.append(quest_block(
+            qid=head_q, title=f"{dept}公告", icon=items[0][1],
+            desc=f"{notice}（{chapter_name} 完成後開放）",
             x=hx, y=hy, deps=[entry_q, after],
             tasks=[checkmark_task(head_t, f"讀完{dept}公告")],
             rewards=None,
         ))
-        k = len(contracts)
-        for i, (title, item, count, effort, desc) in enumerate(contracts):
-            angle = math.radians(160 - (140 * i / (k - 1) if k > 1 else 70))
+        for i, (title, item, count, effort, desc) in enumerate(items):
             cq, ct, cr = ids()
             pay = star_coins(dept, effort)
-            quests.append(quest_block(
+            x, y = fan(hx, hy, i, len(items))
+            contracts.append(quest_block(
                 qid=cq, title=title, icon=item,
                 desc=f"{desc}報酬 {pay} 枚星輝幣。交完要等 {REPEAT_COOLDOWN // 60} 分鐘才能再接。",
-                x=round(hx + 2.0 * math.cos(angle), 1),
-                y=round(hy + 2.0 * math.sin(angle), 1),
-                deps=[head_q], repeat=True,
+                x=x, y=y, deps=[head_q], repeat=True,
                 tasks=[item_task(ct, f"交出 {count} 個{title.split('：')[-1]}", item, count)],
                 rewards=[item_reward(cr, COIN, pay)],
             ))
 
-    # 兌換櫃檯：入口上方一排，不冷卻。
-    for i, (title, give, give_n, get, get_n, desc) in enumerate(EXCHANGES):
-        eq, et, er = ids()
-        quests.append(quest_block(
+    # 兌換櫃檯的 ID 在這裡先配好（跟 2026-12-10 放在合約板時一樣），
+    # 再配軍需處的入口，所以兌換任務要等入口的 ID 出來才組。
+    exchange_ids = [ids() for _ in EXCHANGES]
+    qm_q, qm_t, qm_r = ids()
+    qm.append(quest_block(
+        qid=qm_q, title="軍需處", icon="minecraft:barrel",
+        desc=("軍需處的櫃檯只收星輝幣。上面一排是兌換櫃檯，大面額在這裡換開；"
+              "下面是商店，跟著章節一排一排開放。合約板收的東西這裡不賣，"
+              "金蘋果和遺物鑑定這種好東西有限購。"),
+        x=0.0, y=-4.2, deps=[ENTRY_AFTER],
+        tasks=[checkmark_task(qm_t, "看過軍需處")],
+        rewards=None,
+    ))
+    for i, ((eq, et, er), (title, give, give_n, get, get_n, desc)) in enumerate(zip(exchange_ids, EXCHANGES)):
+        qm.append(quest_block(
             qid=eq, title=title, icon=get, desc=f"{desc}隨時可以換，沒有等待時間。",
             x=(i - (len(EXCHANGES) - 1) / 2) * 1.5, y=-6.0,
-            deps=[entry_q], repeat=True, cooldown=0,
+            deps=[qm_q], repeat=True, cooldown=0,
             tasks=[item_task(et, f"交出 {give_n} 枚", give, give_n)],
             rewards=[item_reward(er, get, get_n)],
         ))
 
-    body = ", ".join(block.lstrip("\t") for block in quests)
-    return ("{\n"
-            "\tdefault_hide_dependency_lines: false\n"
-            "\tdefault_quest_shape: \"\"\n"
-            "\tfilename: \"contracts\"\n"
-            f"\tgroup: {q(GROUP_ID)}\n"
-            f"\ticon: {q(COIN)}\n"
-            f"\tid: {q(CHAPTER_ID)}\n"
-            "\torder_index: 1\n"
-            "\tquest_links: [ ]\n"
-            f"\tquests: [{body}]\n"
-            "\ttitle: \"公會合約板\"\n"
-            "}\n")
+    cols = len(SHOP)
+    for col_i, (cat, icon, notice, items) in enumerate(SHOP):
+        hx = (col_i - (cols - 1) / 2) * 5.5
+        hy = -2.4
+        head_q, head_t, _ = ids()
+        qm.append(quest_block(
+            qid=head_q, title=cat, icon=icon, desc=notice,
+            x=hx, y=hy, deps=[qm_q],
+            tasks=[checkmark_task(head_t, f"看過{cat}")],
+            rewards=None,
+        ))
+        radius = 2.0 if len(items) <= 5 else 2.6
+        for i, (title, item_icon, price, gate, gate_name, spec, cooldown, desc) in enumerate(items):
+            sq, st, sr = ids()
+            x, y = fan(hx, hy, i, len(items), radius)
+            limit = (f"買完要等 {cooldown // 60} 分鐘才能再買。" if cooldown else "")
+            qm.append(quest_block(
+                qid=sq, title=title, icon=item_icon,
+                desc=f"{desc}價格 {price} 枚星輝幣。{limit}（{gate_name} 完成後開放）",
+                x=x, y=y, deps=[head_q, gate] if gate != ENTRY_AFTER else [head_q],
+                repeat=True, cooldown=cooldown,
+                tasks=[item_task(st, f"付 {price} 枚星輝幣", COIN, price)],
+                rewards=[shop_reward(sr, spec)],
+            ))
+
+    return {
+        OUT: chapter("contracts", CHAPTER_ID, 1, "公會合約板", contracts),
+        QM_OUT: chapter("quartermaster", QM_CHAPTER_ID, 2, "軍需處", qm),
+    }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true", help="只比對，不寫檔")
     args = parser.parse_args()
-    text = build()
+    outputs = build()
     if args.check:
-        if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
-            print(f"{OUT} 跟 scripts/build_contracts.py 對不上，請重跑產生器。")
-            return 1
-        print(f"{OUT} OK")
-        return 0
-    OUT.write_text(text, encoding="utf-8")
-    print(f"wrote {OUT}")
+        bad = [p for p, text in outputs.items()
+               if not p.exists() or p.read_text(encoding="utf-8") != text]
+        for p in bad:
+            print(f"{p} 跟 scripts/build_contracts.py 對不上，請重跑產生器。")
+        if not bad:
+            print("contracts.snbt、quartermaster.snbt OK")
+        return 1 if bad else 0
+    for p, text in outputs.items():
+        p.write_text(text, encoding="utf-8")
+        print(f"wrote {p}")
     return 0
 
 

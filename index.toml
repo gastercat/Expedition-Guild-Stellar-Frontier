@@ -106,7 +106,11 @@ hash = "69c5354aea18991510a2787e161baa6e58936cd018669282395e40c1c3c77ab6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/contracts.snbt"
-hash = "7d788b547aabbfa0e489389aac656f6bc60c2d342739ecf3d360a804cc0b4759"
+hash = "5e09c0482ae59e9e4ad3e129dd4f1af2fa7755af2e560616aa7dfd13712165ac"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/quartermaster.snbt"
+hash = "639766e5f09e367fa35eab51744f7713d9f7ed65ffd2141b0b47d354b2f9021c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
@@ -1066,7 +1070,7 @@ hash = "6132109610f8e1b8a261b1d9f07ae9278e4749dfe47df23cd102792215449f96"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_star_coin.js"
-hash = "3b15977aebac0d6c36d821b48d9d833784b28d31277815ebdebcd0ecde2fff69"
+hash = "eb4d7be2339c4055f17ab9fad7572c5c7e806bacbd0cf4c8a58a329f6223c6c3"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_thunder_marksman.js"
