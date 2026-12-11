@@ -121,6 +121,10 @@ file = "config/ftbquests/quests/chapters/9.snbt"
 hash = "2616154e042262a9bae71fdf07ca9263cb25b9231a46531fa5c2131b95f9635c"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/codex.snbt"
+hash = "9aa8b7f4aa08e2c389a3a945b05da1ed308aee6dc955eef5d5f2cdd46bffe979"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/contracts.snbt"
 hash = "7d4b21078ca3ce540e004b6e135fd4dbc0949d92daa2f88d2990c82cf99e4a5c"
 
