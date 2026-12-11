@@ -1,0 +1,15 @@
+{
+  "config.client.renderAlertIcon": "設為 true 才會顯示警示圖示",
+  "config.client.renderRange": "只有在這個距離內的生物會顯示警示圖示",
+  "config.client.xOffset": "調整警示圖示的水平位置",
+  "config.client.yOffset": "調整警示圖示的垂直位置",
+  "config.client.alertIconSize": "調整警示圖示的大小",
+  "config.client.scaleWithMobSize": "警示圖示跟著生物的體型縮放",
+  "config.client.clientMobBlacklist": "這些生物頭上不顯示警示圖示",
+  "config.client.treatBlacklistAsWhitelist": "設為 true 時，把生物黑名單當成白名單",
+  "config.client.clientAggroIconStyle": "仇恨圖示使用的材質",
+  "config.server.clientMobBlacklist": "伺服器不檢查這些生物有沒有鎖定目標",
+  "config.server.clientHideAlertAfterTicks": "生物被看見超過 X tick 後隱藏警示圖示，設為 <= 0 就關閉這個功能",
+  "config.client.clientAlertColorHex": "警示圖示的顏色，用十六進位格式",
+  "config.server.clientPlayAlertSound": "設為 true 時，生物鎖定玩家會播放警示音效"
+}

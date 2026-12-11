@@ -197,6 +197,22 @@ file = "defaultconfigs/create-server.toml"
 hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
 
 [[files]]
+file = "kubejs/assets/aggroindicator/lang/zh_tw.json"
+hash = "8bfd7691a6bd83710d7b5c36a9b5da05878d54dabaade916343643fedfd2292b"
+
+[[files]]
+file = "kubejs/assets/betterzoom/lang/zh_tw.json"
+hash = "828caedcefb6a7f161f12ba7da3b0765dd60da6bfc37258d23ab523a876b9a4b"
+
+[[files]]
+file = "kubejs/assets/createtaczauto/lang/zh_tw.json"
+hash = "c147eb29aa519c63f976428d83969df9658530bc2dab30863ba93afcdcccee93"
+
+[[files]]
+file = "kubejs/assets/customglint/lang/zh_tw.json"
+hash = "1a7a8f70d11adf7fd43bfec877a7ea5345f0eec6f53b8e88ed0a9deb686d14e3"
+
+[[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
 hash = "3a33e246da90c7f5544d122e6e7d5e38afa76eb9b722cd821d352d74c144500d"
 
@@ -325,8 +341,24 @@ file = "kubejs/assets/egsf/textures/item/thunder_bow.png"
 hash = "259238b1b1764a4ce404f85ff3f291f0f8f9e2801086f56ef805739fc0dc226b"
 
 [[files]]
+file = "kubejs/assets/enchanted_arsenal/lang/zh_tw.json"
+hash = "e6070dbf7456cf3d00cd87f71ac5ddd15a8058c1a208f76e94cde03b41a69f39"
+
+[[files]]
+file = "kubejs/assets/ftbteams/lang/zh_tw.json"
+hash = "bbc38ac9771b8437d19965c7afcdb6cec2ccbbe0e0b8223befc3f6f5907687d2"
+
+[[files]]
+file = "kubejs/assets/ftbultimine/lang/zh_tw.json"
+hash = "951404f0fc41e75e0900be5cca3be37f901458d75b27c9ae1a2b5a2394efaa01"
+
+[[files]]
 file = "kubejs/assets/iceandfire/models/item/dragonbone_bow.json"
 hash = "e6133a0d6faa04d065ee291762e7a6a2cc59bbe9819b982e04292afce7cf1121"
+
+[[files]]
+file = "kubejs/assets/invmod/lang/zh_tw.json"
+hash = "d4f9a8f9d1eb2c0b7f3581e4917610d609f7a80ed075d20e903122ae1dd5b690"
 
 [[files]]
 file = "kubejs/assets/legendarytooltips/frame_definitions.json"

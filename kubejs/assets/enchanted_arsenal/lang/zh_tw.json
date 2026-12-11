@@ -1,0 +1,23 @@
+{
+  "enchantment.enchanted_arsenal.lightweight": "輕量化",
+  "enchantment.enchanted_arsenal.lightweight.desc": "拿著槍時移動速度變快。",
+  "enchantment.enchanted_arsenal.hollow_point": "空尖彈",
+  "enchantment.enchanted_arsenal.hollow_point.desc": "有機率多造成半顆心的傷害，等級越高機率越高。",
+  "enchantment.enchanted_arsenal.poison_tipped": "淬毒",
+  "enchantment.enchanted_arsenal.poison_tipped.desc": "被打中的敵人會中毒一小段時間。",
+  "enchantment.enchanted_arsenal.illuminating": "照明",
+  "enchantment.enchanted_arsenal.illuminating.desc": "被打中的敵人會發光一小段時間。",
+  "enchantment.enchanted_arsenal.armour_piercing": "穿甲",
+  "enchantment.enchanted_arsenal.armour_piercing.desc": "打中時會損壞目標的護甲，等級越高損壞越多。",
+  "enchantment.enchanted_arsenal.armour_peircing.desc": "打中時會損壞目標的護甲，等級越高損壞越多。",
+  "enchantment.enchanted_arsenal.enflamed": "燃燒彈",
+  "enchantment.enchanted_arsenal.enflamed.desc": "被打中的敵人會著火一小段時間。",
+  "enchantment.enchanted_arsenal.shell_shock": "震撼彈",
+  "enchantment.enchanted_arsenal.shell_shock.desc": "被打中的目標會視線模糊一小段時間。",
+  "enchantment.enchanted_arsenal.juggernaught": "重裝",
+  "enchantment.enchanted_arsenal.juggernaught.desc": "拿著槍時比較耐打，但移動速度會變慢。",
+  "enchantment.enchanted_arsenal.curse_of_overrecoiling": "過度後座詛咒",
+  "enchantment.enchanted_arsenal.curse_of_overrecoiling.desc": "開槍時後座力偶爾會讓你喘不過氣，暫時變慢。",
+  "enchantment.enchanted_arsenal.curse_of_overpressuring": "膛壓過高詛咒",
+  "enchantment.enchanted_arsenal.curse_of_overpressuring.desc": "開槍時偶爾會噴出火藥煙，暫時看不見。"
+}
