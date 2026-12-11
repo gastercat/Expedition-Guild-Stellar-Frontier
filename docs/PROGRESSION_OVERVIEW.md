@@ -80,6 +80,10 @@
 
 附魔書跟 Ch3、Ch4 的軍械改裝任務發的一樣，帶 `egsf_guild_issued`，所以 `eg_gun_enchant_gates.js` 不會沒收。前鋒還沒有專屬的商品，等附魔 mod 評估完再補。
 
+## 公會圖鑑（「公會設施」群組）
+
+`chapters/codex.snbt`，由 `scripts/build_codex.py` 產生（2026-12-12，只改 script，不要在任務書編輯器裡改）。記錄主線沒要求、但世界裡找得到的結構、怪物與材料，設計見 [`backlog`](design/backlog/EGSF_Hypixel_Style_Life_RPG_Backlog.md) §2.1。一章一頁，第 0 頁一開始就開放，第 N 頁要先完成前一章（`hide_until_deps_complete`，不劇透）。第一版 Ch0–5 共 30 條：結構 task（村莊用 `#minecraft:village` tag）、kill 1 隻、物品 task 不收走東西。每條 1 枚星輝幣，整頁登錄完再發 5 枚，全部約 60 枚，不發物品。Boss 頭像不在圖鑑裡，留給之後的戰利品殿堂。
+
 ## 三職業
 
 Ch1 從三個職業中登記一個。登記會移除另外兩個職業的 stage，所以同時只能有一個職業（`kubejs/server_scripts/eg_classes.js`）。被動加成在登入時重新套用。
