@@ -27,7 +27,7 @@ bash .claude/skills/server-pack/build_server_pack.sh [輸出資料夾，預設 r
 2. 刪掉這次啟動留下的 `world`、`logs`、`local`、玩家名單（`ops.json`、`whitelist.json` 等）和安裝工具的檔案。
 3. 寫入 `server.properties`：`online-mode=true`（正版驗證）、`allow-flight=true`（不然騎龍、噴射背包會被當成飛行踢掉）、`spawn-protection=0`、`difficulty=normal`、`max-players=8`。`user_jvm_args.txt` 設成 `-Xmx6G`（`SERVER_MEMORY` 可改）。
 4. `eula.txt` 保持 `eula=false`：同意 Minecraft EULA 是開服的人自己的事，Agent 不替 Yoi 同意。
-5. 寫入 `EGSF-COMMIT.txt`（完整 commit），壓成 `EGSF-server-<short-sha>.zip`。檔名已被 `.gitignore` 和 `.packwizignore` 排除。
+5. 寫入 `EGSF-COMMIT.txt`（完整 commit），複製開服說明 `SERVER_README.txt` 成 `README-EGSF-SERVER.txt`（改了經濟、開服相關的預設值時，記得同步更新這份說明），壓成 `EGSF-server-<short-sha>.zip`。檔名已被 `.gitignore` 和 `.packwizignore` 排除。
 
 本機網路下載原版 server jar 一直失敗時（Forge installer 報 `invalid checksum`）：先用 `curl` 下載 Forge installer log 裡的 `server.jar` 網址，用 `shasum` 確認 sha1 跟網址裡的一致，再加上 `VANILLA_SERVER_JAR=<路徑>` 重跑。
 

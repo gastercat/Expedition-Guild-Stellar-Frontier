@@ -89,6 +89,7 @@ eula=false
 EOF
 
 echo "$(git -C "$REPO_DIR" rev-parse HEAD)" > EGSF-COMMIT.txt
+cp "$REPO_DIR/.claude/skills/server-pack/SERVER_README.txt" README-EGSF-SERVER.txt
 
 # 4. Zip
 cd "$(dirname "$STAGE_DIR")"

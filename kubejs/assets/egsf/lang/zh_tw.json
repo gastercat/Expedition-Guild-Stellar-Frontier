@@ -43,5 +43,12 @@
   "item.egsf.shelf_seal_tidefire": "熔潮印記",
   "item.egsf.shelf_seal_blazecrystal": "熾晶印記",
   "item.egsf.shelf_seal_abyss": "深淵印記",
-  "item.egsf.shelf_seal_end": "終界印記"
+  "item.egsf.shelf_seal_end": "終界印記",
+  "egsf.money.chain.star_coin": "星輝幣",
+  "item.egsf.star_coin.initial": "星",
+  "item.egsf.star_coin.plural": "星輝幣",
+  "item.egsf.star_coin_platinum.initial": "白",
+  "item.egsf.star_coin_platinum.plural": "白金星輝幣",
+  "item.egsf.star_coin_astral.initial": "界",
+  "item.egsf.star_coin_astral.plural": "星界星輝幣"
 }
