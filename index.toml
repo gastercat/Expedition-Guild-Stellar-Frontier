@@ -1272,6 +1272,11 @@ hash = "c478ba740218e68222019013989751bd018b844b9352870d57d25679f7e7b73f"
 metafile = true
 
 [[files]]
+file = "mods/enchantment-descriptions.pw.toml"
+hash = "60c712cc541a109ebef9675bb441ef20d79eeee8b0395ee28e5e15cce2947223"
+metafile = true
+
+[[files]]
 file = "mods/enigmatic-legacy.pw.toml"
 hash = "2b70464ccf07cddc2faf109091244e5541e03f7b1dc52e0685f9c03e846259f9"
 metafile = true
