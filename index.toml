@@ -161,6 +161,22 @@ file = "config/itemborders-common.toml"
 hash = "ac9fb00b6f8618786ec83bf4d9b46a2015c6e364c9ccd648c81c90561206769b"
 
 [[files]]
+file = "config/lightmanscurrency-common.txt"
+hash = "dae1e9536d07009b9b6467d47b5dd3d5314362beb77ccbb647a457c0c50dce55"
+
+[[files]]
+file = "config/lightmanscurrency-server.txt"
+hash = "6cc557d9b6934f7caa20972d7a2bda2e74104a2bd58797582bb29ecd8d2b01ec"
+
+[[files]]
+file = "config/lightmanscurrency/MasterCoinList.json"
+hash = "d17de432afc429993cab0f4c5a0a0851280aad1d384f546993546be70c86f4eb"
+
+[[files]]
+file = "config/lightmanscurrency/SeasonalEvents.json"
+hash = "8cc4e22e686bb0dff9f03c309d599b72b3d53fdb5bd47052fc5a143505039e3b"
+
+[[files]]
 file = "config/simplyswords_main/loot.json5"
 hash = "6f17d47f31dd2aa872096f296d1d4086fdce2a04981349d94c7e8f743d2b7209"
 
@@ -174,11 +190,11 @@ hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "b82b86c5097813cf2ee22b2cca6c5dff3ce801d7a2cd478b2052c1c672eebffe"
+hash = "de5c2ef545cc71d30efeb1394ba396e3eee4233bc98c8fb75cc39892c4d02419"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "f61ff349fcb7e29eb1060f57fb21782141a01d606ff38ff627382918e1762851"
+hash = "0b5cb23098eb2fcebcad097b941ea4ddd9f0e82fe2dc19e6885e9460bf536372"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -1514,6 +1530,11 @@ metafile = true
 [[files]]
 file = "mods/lesraisins-armor.pw.toml"
 hash = "0bcee3e13a03d5a5133270a8b846ecb8737f73a532bbc783c8a18960b8490977"
+metafile = true
+
+[[files]]
+file = "mods/lightmans-currency.pw.toml"
+hash = "b3663eb41c7a97e5b2a107cf824e493488e00e11bc21ef14b8742b9cc59e9cd4"
 metafile = true
 
 [[files]]
