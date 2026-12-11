@@ -42,6 +42,9 @@ const AL_STRIP_KEYS = ['affixes', 'rarity', 'name']
 
 function alIsGuildGear(stack) {
   if (!stack || stack.isEmpty()) return false
+  // Every TaCZ gun counts: guns come only from guild quests (the gun ladder),
+  // and Modern Ragnarok makes them reforgeable (2026-12-11).
+  if (String(stack.getId()) === 'tacz:modern_kinetic_gun') return true
   const gear = global.EG_GEAR
   return !!(gear && gear.gearOf && gear.gearOf(stack))
 }

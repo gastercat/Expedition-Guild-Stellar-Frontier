@@ -10,7 +10,11 @@ hash = "5485ed3f06ae1970be702623b88666cbc03c1cdb776c18ca471ebe9bb68a936d"
 
 [[files]]
 file = "config/apotheosis/enchantments.cfg"
-hash = "551ba55b59161341d5cd522c81c2143691b675c9f4323a64d7aaf46f9e88822c"
+hash = "61f07f755bfbd6232ecd8d515d8d3506142a31d23975a9570f8c59d6ca94590f"
+
+[[files]]
+file = "config/apotheosis_modern_ragnarok-common.toml"
+hash = "a6c6bb122cd7628e6819c40f569f1adbfc07b074025652c62a42b900a1ee122c"
 
 [[files]]
 file = "config/artifacts/common.json5"
@@ -143,6 +147,10 @@ hash = "0c427bbb87fca32cca25bf5cc2366631abe1bb729339a5bfb064bb0861326de6"
 [[files]]
 file = "config/ftbquests/quests/reward_tables/6f000000000000a3.snbt"
 hash = "d83f51d03f5f579dc6c93702f369cb5d6e0b923494715b1d5e7413df31a23c1b"
+
+[[files]]
+file = "config/gunsmithlib-common.toml"
+hash = "208eb683b450c37573f318cf5493a4ec5627bdde2a4d6cfc191751559a175b12"
 
 [[files]]
 file = "config/iceandfire/iaf-client.json"
@@ -1110,7 +1118,7 @@ hash = "b82b9b99edf27a2234ba6aca2aee9170e1a588b095c96d2e4a6d539dab011dcc"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_gear_affix_lock.js"
-hash = "5ae93017e811e262e4e80c55efc7381fac55f41559fea43420c149272f7d96c1"
+hash = "b5dd4d74f4645bbf53ac577e97a259dcbbc43f830dd25f6494bcb5b3e563fc0d"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_tier.js"
@@ -1206,7 +1214,7 @@ hash = "908373c24c717a5f4aa38d3a8d78db90084c08b3fb97bf27c24c134aa8a9306d"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_gear_sockets.js"
-hash = "d6b781d2343151f9289a5eb56a42d42a734987d98416fdab4b54fd9a16539b4e"
+hash = "02c2c68eb378b952cee6ef43251e21aa7a674f3db31c11b05e61fcf1d5f82a06"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_gunner_stealth.js"
@@ -1244,6 +1252,11 @@ metafile = true
 [[files]]
 file = "mods/aggroindicator.pw.toml"
 hash = "2c578838e9c602dcb0e30474eb08519c81960736bde210d2ff5fb2fc0bb25fd1"
+metafile = true
+
+[[files]]
+file = "mods/apotheosis-modern-ragnarok.pw.toml"
+hash = "722a89bb88d663a8661bb1bd049a2e5555f284a1e88d4dfd8d89ca635692962f"
 metafile = true
 
 [[files]]
