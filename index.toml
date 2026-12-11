@@ -501,6 +501,198 @@ file = "kubejs/assets/lightmanscurrency/lang/zh_tw.json"
 hash = "cc0c55ce7f17f01830357e096516c2140c9bfcd0af444fe1cacf309729818348"
 
 [[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/container/search_field.png"
+hash = "379dc93cbe33f9afe728eea58e8cf67d4c4a289ff7b98c9f8242b5fa2288313f"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/container/slot_green.png"
+hash = "e207760f6b9fa0c0c134b944de2a8305d4d6a309ce84a47d759665d57811e11b"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/container/slot_normal.png"
+hash = "77e4357511f5300a93f4f6605608b4f852817bf21981f4419f0d55620e69b430"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/container/slot_yellow.png"
+hash = "010dc76c058cb753f248d2d353e22b2be02fdc1be2d6e2041fab9ea68c9c84cb"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/button_brown.png"
+hash = "ea922ba0ac1c3e25bd6708789c4e90c6ae7662c35fe6a929b54354e3aac0a1bf"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/button_gray.png"
+hash = "a01ef5eaba9612525c6084c21e3e5de87a25988b7124cadd5b7c0f76af3caeed"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/button_green.png"
+hash = "8f98391da35aa9bb7a8c6a6eab7a0005963b2b7fb68e92d92894b3ed0c580b04"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/button_trade_green.png"
+hash = "015b23bb41f08af83f3039fc4721ae5b88c7386000e8d86dba983a085fdc1457"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/dropdown_entry.png"
+hash = "f1eba49659ddc0692217a49e9e5caca3a5f503fa4e38f22e0b03bca20a252928"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/dropdown_main.png"
+hash = "1eb48bd37c92605cda89dbf1a8685878666de460264091d41549809001229fb5"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/small_tabs/normal_bottom.png"
+hash = "595f12f5b1573229c706f339ed168007c6fabd578628ffc5a7495e5fac0ebd13"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/small_tabs/normal_left.png"
+hash = "853e46ee645c588c720f9ab9e690ae51ec93b02fe638831bd1c2b35457766790"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/small_tabs/normal_right.png"
+hash = "6651ff1ea93f9260e5f450901682db4f70b3f5cf81bbb1995aa0a4abecd7c8d7"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/small_tabs/normal_top.png"
+hash = "bc30db015dd45a93e46702b6e8f7648faa01d7d80c00d8002b6d4af88e36fcd4"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/small_tabs/red_bottom.png"
+hash = "eaa32d925307b59a06aaa5de8d23b0c028c900b5b1d9ea89f6cb7f9c72f33a5c"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/small_tabs/red_left.png"
+hash = "a946fc018135c68838e402c50ec87d7c9b31aa5630e86c71cbeb808e5d03c6a5"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/small_tabs/red_right.png"
+hash = "0885c78c999e8758bd3cd02627ce50cf0ea3546ce5a0cf9f9afa94512c6383db"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/small_tabs/red_top.png"
+hash = "284d542769a3bb04db7b4da8c48fa2f94f713f2908177d663eeea504567865d8"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/small_tabs/yellow_bottom.png"
+hash = "912270efaad46d80aed14b7e5fcf6f7f6dd47a5ce62da3f0370ed20f16a4720d"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/small_tabs/yellow_left.png"
+hash = "5e90268f87a056a1e88b933debdf512b37d3a6f1c1d71d68a08647e2e4fa60d4"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/small_tabs/yellow_right.png"
+hash = "c907cc72d1a5047c31dd27595fe0be1277aa9d5f75512662d811998a61c133d4"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/small_tabs/yellow_top.png"
+hash = "70a608cc364bcd20a877cfcd65d523b85c0568a6093778fb20da246b20f0ad38"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/stack_size_area.png"
+hash = "a52dc6b73db9391ab7285e6c947e2c8d4e06128cb8219b485be791f5a81cd7bc"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/tabs/normal_bottom.png"
+hash = "3734cb6035f9385911222f969b933a9232f184f44e7e25211f5085d1b82c5b6e"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/tabs/normal_left.png"
+hash = "d90868fe804e1b26b649b58085fe197dba504d4a045a2c2e68f90bc964e4dbaa"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/tabs/normal_right.png"
+hash = "8f84343e3175a43f6ff3cc13dbe1ed0460e60eed3f1d6efc2c3d794302bd2bbb"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/tabs/normal_top.png"
+hash = "d9beb8d0218a1b154e603afe0686d536ead99d2380036437714da66f4344fa6d"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/tabs/red_bottom.png"
+hash = "2167fb7ea8d3758bd18ffd527ff07fb3af7e9def4ccf40cecdec09b5de4ca874"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/tabs/red_left.png"
+hash = "1e7752cba9852dbc6693ce27da5e4e2a52f877a7c1b4e9e1ac3a70e1fa76a152"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/tabs/red_right.png"
+hash = "4167e0782d4a3286662c8ea001cddab108b72c8c9a0444cc02433b8e46d6a920"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/tabs/red_top.png"
+hash = "94f562f77b18860f6ef45e0db925de6c9f8622ef656ace6de073ebe63ee2a46a"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/tabs/yellow_bottom.png"
+hash = "4f5d2af8c4f328226700cae2f35ebeff7c94de83ccc0b82476ddbb63d20aaefb"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/tabs/yellow_left.png"
+hash = "39fd7a9d64a6c6966f7854d1f6e8df9bd7fd367637c826174acbfb5ab9ae4033"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/tabs/yellow_right.png"
+hash = "906ea2eae009442037c41b48a7e232424a7dc913fb8aa388a01d2e6f9bee075b"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/tabs/yellow_top.png"
+hash = "5e738120d1fa26f47abfbc6f0258114b6f19b499ce516ae12de828b4b1f566ee"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/container/atm.png"
+hash = "79bb2b693087afda4f230b92a6d993a9448e03fa3f45b13ff9df2fb825521af0"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/container/block_variant.png"
+hash = "91a01cc34e4f3e472c2b026e5c7a94d9574c5a3100ad0acb8b16fc5b08ef9945"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/container/coin_chest.png"
+hash = "cfe3d307a1b5b84e5c45d38e03f93872d145de4a4eec39b14ea59e957f6458ca"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/container/item_filter.png"
+hash = "007e62b8b8c1d8a9f264cc835d294a45aaaa2a63789a32e572133428910ac903"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/container/item_variant.png"
+hash = "9653405542c72b7213b602535cb40e7f6423ba52dde0e422b827ba2d7cf7270d"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/container/network_terminal.png"
+hash = "dc997becee216a49aafde1164244d0f626506d30c059080f8470995e45312d85"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/container/player_trading.png"
+hash = "a63cba35547f6ad53fbf35de35ca892eb56a17692ba962f133db2e8011c0ee08"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/container/player_trading_chat.png"
+hash = "f22f8e0a629bc763714ca4459dc38d437bf7ec3bddba9316228ec38a4b655e79"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/container/player_trading_money.png"
+hash = "db3b8057215de2bbe4c799ccb63619fc6e5a0400be2b6c34f2b2cbded9bd6ace"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/container/trader.png"
+hash = "101884b3aa2ed996bcea3312c44781a5e4d4346920b8cc8d146c0567a94f0905"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/generic_background.png"
+hash = "c5e8dc199f9de628ec73c4ec4bedf4f977613d56c632cef92ad8cd513111d4ae"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/notifications.png"
+hash = "1699034dedfa61606d3fee1d45a1f85b63af98df1c2d6d4bbcc1889b993b8d7d"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/teammanager.png"
+hash = "e74ca89085861d8fad58e9ee3d6848659b9d7b691bdb582edaeb67e7868c2442"
+
+[[files]]
 file = "kubejs/assets/lionfishapi/lang/zh_tw.json"
 hash = "94f2684cfdebe55b4051f4271197520afa2c2cc360ad78f9cdeef84a035f3fe5"
 
