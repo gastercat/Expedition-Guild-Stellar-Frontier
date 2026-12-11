@@ -94,6 +94,7 @@ Project Maintainer 決定先不往 Ch7 做，改補「公會本身」：合約�
 - PR 4（本 PR，2026-12-11）：加 Lightman's Currency，玩家商店與拍賣所。星輝幣三種面額設成它的 `main` 貨幣鏈（原本的銅幣到獄髓幣與綠寶石鏈拿掉），所有會生錢的管道都關掉，拍賣所收刊登費 1 枚、成交抽 5%，手續費直接消失（Project Maintainer 決定）。合約板照發實體幣，兌換櫃檯先保留。pack 會公開給別人開服，經濟規則讓服主改 config：Lightman's 載入時會重寫自己的 config 檔（`ConfigFile.reload` 結尾一律 `writeToFile`），註解留不住，所以建議範圍寫在 server zip 的 `README-EGSF-SERVER.txt`（Project Maintainer 決定不做 OP 任務章節）。待遊戲內確認：錢包裡的幣算不算任務的物品、ATM 換不換得開星輝幣。
 - PR 5（本 PR，2026-12-11）：軍需處加「前鋒營：第一課／第二課」8 本附魔書（Project Maintainer 照草案決定）。前鋒的附魔附魔台本來就打得出來，上限由書架印記控制，所以商店賣的是指定書、等級不超過該章附魔台的上限：Ch2 鋒利 IV／保護 III／耐久 III、Ch3 火焰附加 II、Ch4 鋒利 V／保護 IV／冰刺 II、Ch5 狂戰士之怒 I。不賣掃蕩之刃（Better Combat 改了橫掃）、反射與盾擊（只有長劍線拿盾）、生命修補（太強，也搶走金錢修補的回收用途）。
 - 還沒做：討伐課（可重複的擊殺合約）、部門聲望、公會核心。
+- 2026-12-12 輕量公會系統（原本 2026-11-29 延到 v1.0 之後）四個都做，Project Maintainer 決定方向：獨立的「公會圖鑑」章節、獨立的後勤設施章節、現在加 Touhou Little Maid 做支線、實體的戰利品展示廳。一個系統一個 PR，細節見 [`backlog`](docs/design/backlog/EGSF_Hypixel_Style_Life_RPG_Backlog.md) §2。
 
 ## 結構與戰利品盤點（2026-12-09）
 
@@ -158,7 +159,6 @@ Project Maintainer 依 RC 回饋逐項決定。
 - 終局材料與神格化（Allthemodium、Avaritia，`04` §13.2），Ch10–11。
 - Ch6–11（目前是【預告】，v1.0.0 在任務書中隱藏）。延後到 Ch6 之後的 mod：Celestial Artifacts（Ch6）、Fallout Gunpack（Ch7–8）、Create Big Cannons（rc1 之後）。
 - 設計提案 `08`（Astral Infusion）與 `09`（Seven Curses Backlash）。
-- 輕量公會系統（原 v0.8.x，2026-11-29 延後）：公會研究圖鑑、後勤設施、女僕／遺物夥伴、戰利品大廳。第一版只用 FTB Quests 的文字、打勾與交物品任務，接在 Ch1 本部附近，不加 KubeJS、配方或新 mod。
 - Create 後勤全面整合（彈藥、遠征食物與藥品、守城補給、火箭準備、星界前哨）：一次只做一個子系統，各自研究、MVP、測試與平衡。
 - 魔法後端：Botania 延到 v1.0.x 之後；Forbidden & Arcanus 是禁忌材料與儀式的候選，整合時以 Create 半加工當前置。
 - 後終局（神裝、戰利品大廳擴充、紀錄存檔）先只留任務層，Boss Rush、稱號收集、後終局難度縮放都要 Project Maintainer 明確同意才做。

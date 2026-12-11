@@ -201,7 +201,7 @@
 | Immersive Aircraft | `1.5.0`（Modrinth） | 飛機 | 1.0 後，晚期 | 同上，太早出現會讓探索與 Ad Astra 失去意義 |
 | Tempad | `2.3.4`（Modrinth，2024-07） | 傳送 | 1.0 後，晚期 | 同上；已有 Waystones |
 | Botania | `1.20.1-456`（Modrinth） | 自然魔法與自動化 | 1.0 後 | 原本就延後到 v1.0 之後再審 |
-| Touhou Little Maid | `1.5.3`（Modrinth） | 生活與後勤支援 | 1.0 後 | §6：只當生活支線，不是第四職業或自動戰鬥部隊 |
+| Touhou Little Maid | `1.5.3`（Modrinth） | 生活與後勤支援 | 2026-12-12 改成現在加（[backlog](backlog/EGSF_Hypixel_Style_Life_RPG_Backlog.md) §2），走 `/add-mod` | §6：只當生活支線，不是第四職業或自動戰鬥部隊 |
 | SlashBlade: Resharped | `1.9.6x`（CurseForge） | 拔刀劍 | 待討論 | 有自己的一套近戰系統，可能跟 Better Combat 或 Vanguard 四階路線衝突 |
 | Refined Storage | `1.12.4`（Modrinth，2023-11） | 數位倉儲 | 1.0 後 | 已有 Sophisticated Storage；為了避免數位倉儲重疊已拒絕 AE2（§7.1） |
 
