@@ -1,8 +1,12 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/apotheosis/adventure.cfg"
+hash = "73882c8b605082d53767180872de55f267afa46d3f61252a2a4033f5605bd25a"
+
+[[files]]
 file = "config/apotheosis/apotheosis.cfg"
-hash = "b11a2e1ddfad4813665d1a9f619871a6ce19a3c52463796e543540611a5d4869"
+hash = "5485ed3f06ae1970be702623b88666cbc03c1cdb776c18ca471ebe9bb68a936d"
 
 [[files]]
 file = "config/apotheosis/enchantments.cfg"
@@ -331,6 +335,54 @@ hash = "a72eedb725ad28df4fe955008e182c128b0b460d625d3ca75a930a5e8f04c77c"
 [[files]]
 file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
 hash = "fbc75b96b07d0601c0e0e7f4efcbbd0eb21bd9cb6e1630d4c9c28b679c7c165d"
+
+[[files]]
+file = "kubejs/data/apotheosis/minibosses/overworld/craig.json"
+hash = "0bb396962e590221184d57ec403ec8e8c7580b63865f2d09b69d8cc8cd0e929b"
+
+[[files]]
+file = "kubejs/data/apotheosis/minibosses/overworld/honeyed_archer.json"
+hash = "0bb396962e590221184d57ec403ec8e8c7580b63865f2d09b69d8cc8cd0e929b"
+
+[[files]]
+file = "kubejs/data/apotheosis/minibosses/overworld/undead_knight.json"
+hash = "0bb396962e590221184d57ec403ec8e8c7580b63865f2d09b69d8cc8cd0e929b"
+
+[[files]]
+file = "kubejs/data/apotheosis/minibosses/the_end/fast_enderman.json"
+hash = "0bb396962e590221184d57ec403ec8e8c7580b63865f2d09b69d8cc8cd0e929b"
+
+[[files]]
+file = "kubejs/data/apotheosis/minibosses/the_nether/withering_archer.json"
+hash = "0bb396962e590221184d57ec403ec8e8c7580b63865f2d09b69d8cc8cd0e929b"
+
+[[files]]
+file = "kubejs/data/apotheosis/tags/worldgen/biome/tower_leaf.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/apotheosis/tags/worldgen/biome/tower_main.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/apotheosis/tags/worldgen/biome/tower_sand.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/apotheosis/tags/worldgen/biome/tower_spruce.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
+
+[[files]]
+file = "kubejs/data/apotheosis/wanderer_trades/affix/diamond_epic.json"
+hash = "0bb396962e590221184d57ec403ec8e8c7580b63865f2d09b69d8cc8cd0e929b"
+
+[[files]]
+file = "kubejs/data/apotheosis/wanderer_trades/affix/iron_rare.json"
+hash = "0bb396962e590221184d57ec403ec8e8c7580b63865f2d09b69d8cc8cd0e929b"
+
+[[files]]
+file = "kubejs/data/apotheosis/wanderer_trades/affix/ironwood_rare.json"
+hash = "0bb396962e590221184d57ec403ec8e8c7580b63865f2d09b69d8cc8cd0e929b"
 
 [[files]]
 file = "kubejs/data/artifacts/loot_tables/chests/campsite_chest.json"
@@ -997,6 +1049,10 @@ file = "kubejs/server_scripts/eg_glint_gates.js"
 hash = "b82b9b99edf27a2234ba6aca2aee9170e1a588b095c96d2e4a6d539dab011dcc"
 
 [[files]]
+file = "kubejs/server_scripts/eg_guild_gear_affix_lock.js"
+hash = "5ae93017e811e262e4e80c55efc7381fac55f41559fea43420c149272f7d96c1"
+
+[[files]]
 file = "kubejs/server_scripts/eg_guild_tier.js"
 hash = "765f6bc96cfdaeb5d065585924699b3a6ae57d1c2faf5e31ee304c156de03949"
 
@@ -1087,6 +1143,10 @@ hash = "9806f893246d5e8967fdcff80c0166f7a3ed4f1acb273557c67e676e6d7c8369"
 [[files]]
 file = "kubejs/startup_scripts/eg_frost_staff.js"
 hash = "908373c24c717a5f4aa38d3a8d78db90084c08b3fb97bf27c24c134aa8a9306d"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_guild_gear_sockets.js"
+hash = "d6b781d2343151f9289a5eb56a42d42a734987d98416fdab4b54fd9a16539b4e"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_gunner_stealth.js"
