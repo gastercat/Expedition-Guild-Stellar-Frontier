@@ -249,9 +249,9 @@
 		dependency_requirement: "one_completed"
 		description: ["隊上只要有人完成一項職業演習，這一則就能打勾。"]
 		icon: "minecraft:target"
-		id: "EE00000000000301"
+		id: "6E00000000000301"
 		tasks: [{
-			id: "EE00000000000302"
+			id: "6E00000000000302"
 			title: "確認演習"
 			type: "checkmark"
 		}]
@@ -259,17 +259,17 @@
 		x: 3.0d
 		y: 0.0d
 	}, {
-		dependencies: ["EE00000000000301", "6482124F53E14EF8"]
+		dependencies: ["6E00000000000301", "6482124F53E14EF8"]
 		description: ["這顆鑽石是門票。挖一個 2×2 的水池，四周種滿花，把鑽石丟進水裡，傳送門就會打開。傳送門只放行領過第 2 章「四個部門都點頭了」獎勵的人，還沒領的先回去簽完。"]
 		icon: "minecraft:diamond"
-		id: "EE00000000000306"
+		id: "6E00000000000306"
 		rewards: [{
 			id: "3E0000000000000A"
 			item: "minecraft:diamond"
 			type: "item"
 		}]
 		tasks: [{
-			id: "EE00000000000307"
+			id: "6E00000000000307"
 			title: "領取門票"
 			type: "checkmark"
 		}]
@@ -277,7 +277,7 @@
 		x: 4.5d
 		y: 0.0d
 	}, {
-		dependencies: ["EE00000000000306"]
+		dependencies: ["6E00000000000306"]
 		description: ["把鑽石丟進花圍起來的水池，站進傳送門就會到暮色森林。第一次進去先別亂跑：探險部發的魔法地圖拿在手上按右鍵，會畫出附近的結構，Naga 住的樹籬庭院也在上面。"]
 		icon: "twilightforest:magic_map"
 		id: "3E0000000000000B"
@@ -328,12 +328,12 @@
 		id: "3C00000000000001"
 		rewards: [{
 			count: 3
-			id: "EE00000000000304"
+			id: "6E00000000000304"
 			item: "minecraft:emerald"
 			type: "item"
 		}, {
 			count: 2
-			id: "EE00000000000305"
+			id: "6E00000000000305"
 			item: "minecraft:golden_apple"
 			type: "item"
 		}, {
@@ -369,7 +369,7 @@
 		icon: "simplyswords:righteous_relic"
 		id: "3A00000000000020"
 		rewards: [{
-			id: "EE00000000000322"
+			id: "6E00000000000322"
 			item: {
 				Count: 1
 				id: "simplyswords:righteous_relic"
@@ -400,14 +400,14 @@
 			type: "gamestage"
 		}, {
 			consume_items: true
-			id: "EE00000000000320"
+			id: "6E00000000000320"
 			item: "simplyswords:iron_longsword"
 			title: "交出鐵長劍"
 			type: "item"
 		}, {
 			consume_items: true
 			count: 4
-			id: "EE00000000000321"
+			id: "6E00000000000321"
 			item: "twilightforest:naga_scale"
 			title: "交出 4 片 Naga 鱗片"
 			type: "item"
@@ -421,7 +421,7 @@
 		icon: "simplyswords:soulkeeper"
 		id: "3A00000000000021"
 		rewards: [{
-			id: "EE00000000000325"
+			id: "6E00000000000325"
 			item: {
 				Count: 1
 				id: "simplyswords:soulkeeper"
@@ -452,14 +452,14 @@
 			type: "gamestage"
 		}, {
 			consume_items: true
-			id: "EE00000000000323"
+			id: "6E00000000000323"
 			item: "simplyswords:iron_greathammer"
 			title: "交出鐵巨錘"
 			type: "item"
 		}, {
 			consume_items: true
 			count: 4
-			id: "EE00000000000324"
+			id: "6E00000000000324"
 			item: "twilightforest:naga_scale"
 			title: "交出 4 片 Naga 鱗片"
 			type: "item"
@@ -473,7 +473,7 @@
 		icon: "simplyswords:soulpyre"
 		id: "3A00000000000022"
 		rewards: [{
-			id: "EE00000000000328"
+			id: "6E00000000000328"
 			item: {
 				Count: 1
 				id: "simplyswords:soulpyre"
@@ -504,14 +504,14 @@
 			type: "gamestage"
 		}, {
 			consume_items: true
-			id: "EE00000000000326"
+			id: "6E00000000000326"
 			item: "simplyswords:iron_halberd"
 			title: "交出鐵戟"
 			type: "item"
 		}, {
 			consume_items: true
 			count: 4
-			id: "EE00000000000327"
+			id: "6E00000000000327"
 			item: "twilightforest:naga_scale"
 			title: "交出 4 片 Naga 鱗片"
 			type: "item"
@@ -529,7 +529,7 @@
 			command: "createScroll irons_spellbooks:wall_of_fire 1"
 			elevate_perms: true
 			icon: "irons_spellbooks:scroll"
-			id: "EE0000000000032A"
+			id: "6E0000000000032A"
 			title: "捲軸：火牆術"
 			type: "command"
 		}, {
@@ -537,7 +537,7 @@
 			command: "createScroll irons_spellbooks:summon_vex 1"
 			elevate_perms: true
 			icon: "irons_spellbooks:scroll"
-			id: "EE0000000000032B"
+			id: "6E0000000000032B"
 			title: "捲軸：召喚惱鬼"
 			type: "command"
 		}, {
@@ -545,7 +545,7 @@
 			command: "createScroll irons_spellbooks:healing_circle 1"
 			elevate_perms: true
 			icon: "irons_spellbooks:scroll"
-			id: "EE0000000000032C"
+			id: "6E0000000000032C"
 			title: "捲軸：治愈之環"
 			type: "command"
 		}]
@@ -557,7 +557,7 @@
 		}, {
 			consume_items: true
 			count: 4
-			id: "EE00000000000329"
+			id: "6E00000000000329"
 			item: "twilightforest:naga_scale"
 			title: "交出 4 片 Naga 鱗片"
 			type: "item"
@@ -571,7 +571,7 @@
 		icon: "tacz:ammo_box"
 		id: "3A00000000000024"
 		rewards: [{
-			id: "EE00000000000340"
+			id: "6E00000000000340"
 			item: {
 				Count: 1
 				id: "minecraft:enchanted_book"
@@ -586,10 +586,10 @@
 			title: "附魔書：空尖彈 II"
 			type: "item"
 		}, {
-			id: "EE00000000000341"
+			id: "6E00000000000341"
 			table_data: {
 				rewards: [{
-					id: "EE00000000000342"
+					id: "6E00000000000342"
 					item: {
 						Count: 1
 						id: "minecraft:enchanted_book"
@@ -604,7 +604,7 @@
 					title: "附魔書：淬毒"
 					type: "item"
 				}, {
-					id: "EE00000000000343"
+					id: "6E00000000000343"
 					item: {
 						Count: 1
 						id: "minecraft:enchanted_book"
@@ -619,7 +619,7 @@
 					title: "附魔書：輕量化"
 					type: "item"
 				}, {
-					id: "EE00000000000344"
+					id: "6E00000000000344"
 					item: {
 						Count: 1
 						id: "minecraft:enchanted_book"
@@ -646,7 +646,7 @@
 		}, {
 			consume_items: true
 			count: 4
-			id: "EE00000000000345"
+			id: "6E00000000000345"
 			item: "twilightforest:naga_scale"
 			title: "交出 4 片 Naga 鱗片"
 			type: "item"
@@ -708,7 +708,7 @@
 		x: 9.0d
 		y: 2.4d
 	}, {
-		dependencies: ["EE00000000000301"]
+		dependencies: ["6E00000000000301"]
 		description: ["可選的實習。地底下藏著古老的地城，地面上常常只露出一小座塔或一個入口。走進去練練走位：前鋒開路、銃士顧後面、奧術師看好大家的血。裡面的箱子每個人開都有自己的一份。進到地城裡面就算完成。"]
 		icon: "minecraft:mossy_stone_bricks"
 		id: "3B00000000000003"
@@ -742,25 +742,25 @@
 		icon: "irons_spellbooks:artificer_cane"
 		id: "3A00000000000025"
 		rewards: [{
-			id: "EE00000000000547"
+			id: "6E00000000000547"
 			item: "irons_spellbooks:artificer_cane"
 			type: "item"
 		}]
 		tasks: [{
-			id: "EE00000000000544"
+			id: "6E00000000000544"
 			stage: "eg.class.arcanist"
 			title: "公會認證：奧術師"
 			type: "gamestage"
 		}, {
 			consume_items: true
-			id: "EE00000000000545"
+			id: "6E00000000000545"
 			item: "irons_spellbooks:graybeard_staff"
 			title: "交出長者手杖"
 			type: "item"
 		}, {
 			consume_items: true
 			count: 2
-			id: "EE00000000000546"
+			id: "6E00000000000546"
 			item: "minecraft:gold_ingot"
 			title: "交出 2 個金錠"
 			type: "item"
@@ -775,14 +775,14 @@
 		icon: "minecraft:barrel"
 		id: "3A00000000000026"
 		rewards: [{
-			id: "EE0000000000056C"
+			id: "6E0000000000056C"
 			table_data: {
 				rewards: [{
 					auto: "disabled"
 					command: "function egsf:quartermaster/ch3/vanguard_relic"
 					elevate_perms: true
 					icon: "simplyswords:righteous_relic"
-					id: "EE00000000000566"
+					id: "6E00000000000566"
 					title: "前鋒：重甲與正義遺劍"
 					type: "command"
 				}, {
@@ -790,7 +790,7 @@
 					command: "function egsf:quartermaster/ch3/vanguard_soulkeeper"
 					elevate_perms: true
 					icon: "simplyswords:soulkeeper"
-					id: "EE00000000000567"
+					id: "6E00000000000567"
 					title: "前鋒：重甲與聚魂"
 					type: "command"
 				}, {
@@ -798,7 +798,7 @@
 					command: "function egsf:quartermaster/ch3/vanguard_soulpyre"
 					elevate_perms: true
 					icon: "simplyswords:soulpyre"
-					id: "EE00000000000568"
+					id: "6E00000000000568"
 					title: "前鋒：重甲與魂焰"
 					type: "command"
 				}, {
@@ -806,7 +806,7 @@
 					command: "function egsf:quartermaster/ch3/gunner_m870"
 					elevate_perms: true
 					icon: "lrarmor:attacker_chestplate"
-					id: "EE00000000000569"
+					id: "6E00000000000569"
 					title: "銃士：突擊服與 M870"
 					type: "command"
 				}, {
@@ -814,7 +814,7 @@
 					command: "function egsf:quartermaster/ch3/gunner_m1911"
 					elevate_perms: true
 					icon: "lrarmor:attacker_chestplate"
-					id: "EE0000000000056A"
+					id: "6E0000000000056A"
 					title: "銃士：突擊服與 M1911"
 					type: "command"
 				}, {
@@ -822,7 +822,7 @@
 					command: "function egsf:quartermaster/ch3/arcanist"
 					elevate_perms: true
 					icon: "irons_spellbooks:artificer_cane"
-					id: "EE0000000000056B"
+					id: "6E0000000000056B"
 					title: "奧術師：祭司袍、匠師之杖與捲軸"
 					type: "command"
 				}]
@@ -831,7 +831,7 @@
 			type: "choice"
 		}]
 		tasks: [{
-			id: "EE0000000000056D"
+			id: "6E0000000000056D"
 			title: "填好補發申請"
 			type: "checkmark"
 		}]

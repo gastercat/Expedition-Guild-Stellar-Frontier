@@ -10,15 +10,15 @@
 	quests: [{
 		description: ["公會公告：本章用 FTB Quests 文字與任務結算建立星界前哨站評級占位。E / D / C / B 是本輪 MVP 目標；A 級殖民與 S 級星界兵站是後續占位。完整評級系統、太空電梯與星界兵站網尚未實作。"]
 		icon: "minecraft:paper"
-		id: "8A00000000000001"
+		id: "5800000000000001"
 		rewards: [{
 			count: 4
-			id: "8A00000000000002"
+			id: "5800000000000002"
 			item: "minecraft:paper"
 			type: "item"
 		}]
 		tasks: [{
-			id: "8A00000000000003"
+			id: "5800000000000003"
 			title: "閱讀前哨站評級公告"
 			type: "checkmark"
 		}]
@@ -26,23 +26,23 @@
 		x: 0.0d
 		y: 0.0d
 	}, {
-		dependencies: ["8A00000000000001"]
+		dependencies: ["5800000000000001"]
 		description: ["E 級降落點：標記落點、返航路線與隊友集合點。星界遠征不是抵達後各自挖礦，而是先建立所有人都能找到的臨時據點。"]
 		icon: "minecraft:white_banner"
-		id: "8A00000000000004"
+		id: "5800000000000004"
 		rewards: [{
 			count: 4
-			id: "8A00000000000005"
+			id: "5800000000000005"
 			item: "minecraft:bread"
 			type: "item"
 		}, {
 			count: 8
-			id: "8A00000000000006"
+			id: "5800000000000006"
 			item: "minecraft:torch"
 			type: "item"
 		}]
 		tasks: [{
-			id: "8A00000000000007"
+			id: "5800000000000007"
 			title: "完成 E 級降落點標記"
 			type: "checkmark"
 		}]
@@ -50,40 +50,40 @@
 		x: 1.5d
 		y: 0.0d
 	}, {
-		dependencies: ["8A00000000000004"]
+		dependencies: ["5800000000000004"]
 		description: ["D 級短期生存：前哨站需要能暫存、能照明、能補給，並能讓隊伍等待返航。這不是永久基地，只是安全存活標準。"]
 		icon: "minecraft:campfire"
-		id: "8A00000000000008"
+		id: "5800000000000008"
 		rewards: [{
 			count: 1
-			id: "8A00000000000009"
+			id: "5800000000000009"
 			item: "minecraft:chest"
 			type: "item"
 		}, {
 			count: 4
-			id: "8A0000000000000A"
+			id: "580000000000000A"
 			item: "minecraft:coal"
 			type: "item"
 		}]
 		tasks: [{
-			id: "8A0000000000000B"
+			id: "580000000000000B"
 			item: "minecraft:chest"
 			title: "準備前哨暫存箱"
 			type: "item"
 		}, {
 			count: 16
-			id: "8A0000000000000C"
+			id: "580000000000000C"
 			item: "minecraft:torch"
 			title: "準備前哨照明"
 			type: "item"
 		}, {
 			count: 4
-			id: "8A0000000000000D"
+			id: "580000000000000D"
 			item: "minecraft:bread"
 			title: "準備返航等待補給"
 			type: "item"
 		}, {
-			id: "8A0000000000000E"
+			id: "580000000000000E"
 			item: "minecraft:campfire"
 			title: "準備短期生存營火"
 			type: "item"
@@ -92,28 +92,28 @@
 		x: 3.0d
 		y: 0.0d
 	}, {
-		dependencies: ["8A00000000000008"]
+		dependencies: ["5800000000000008"]
 		description: ["C 級採礦前哨：建立樣本箱、材料標示與回收路線。此任務不給星界礦物，也不跳過實際採集；重點是讓採集結果能回到公會。"]
 		icon: "minecraft:item_frame"
-		id: "8A0000000000000F"
+		id: "580000000000000F"
 		rewards: [{
 			count: 4
-			id: "8A00000000000010"
+			id: "5800000000000010"
 			item: "minecraft:paper"
 			type: "item"
 		}, {
 			count: 1
-			id: "8A00000000000011"
+			id: "5800000000000011"
 			item: "minecraft:item_frame"
 			type: "item"
 		}]
 		tasks: [{
-			id: "8A00000000000012"
+			id: "5800000000000012"
 			item: "minecraft:chest"
 			title: "準備樣本箱"
 			type: "item"
 		}, {
-			id: "8A00000000000013"
+			id: "5800000000000013"
 			item: "minecraft:item_frame"
 			title: "準備材料標示"
 			type: "item"
@@ -122,7 +122,7 @@
 		x: 4.5d
 		y: 0.0d
 	}, {
-		dependencies: ["8A0000000000000F"]
+		dependencies: ["580000000000000F"]
 		description: ["B 級加工前哨：把既有工程師支線提升為前哨站加工能力驗收。規劃水車、傳動、加工與輸出區，讓隊友看得懂也用得上。"]
 		icon: "create:shaft"
 		id: "2D4F8B8195C3A706"
@@ -141,17 +141,17 @@
 		id: "0D5A58C3F7218B44"
 		rewards: [{
 			count: 4
-			id: "8A00000000000014"
+			id: "5800000000000014"
 			item: "minecraft:iron_ingot"
 			type: "item"
 		}, {
 			count: 4
-			id: "8A00000000000015"
+			id: "5800000000000015"
 			item: "minecraft:copper_ingot"
 			type: "item"
 		}, {
 			count: 4
-			id: "8A00000000000016"
+			id: "5800000000000016"
 			item: "create:shaft"
 			type: "item"
 		}]
@@ -173,7 +173,7 @@
 		rewards: [{
 			auto: "enabled"
 			command: "gamestage add @s eg.chapter.8.outpost_rating"
-			id: "8C00000000000001"
+			id: "0C00000000000001"
 			type: "command"
 		}]
 		tasks: [{
@@ -188,15 +188,15 @@
 		dependencies: ["7B89537E26C1F0AD"]
 		description: ["A 級殖民預告占位：火星、溫室與長期殖民會在後續模組與任務補上。本任務只標記未來方向，不代表殖民系統已完成。"]
 		icon: "minecraft:white_banner"
-		id: "8A00000000000017"
+		id: "5800000000000017"
 		rewards: [{
 			count: 1
-			id: "8A00000000000018"
+			id: "5800000000000018"
 			item: "minecraft:white_banner"
 			type: "item"
 		}]
 		tasks: [{
-			id: "8A00000000000019"
+			id: "5800000000000019"
 			title: "閱讀 A 級殖民預告"
 			type: "checkmark"
 		}]
@@ -204,18 +204,18 @@
 		x: 10.5d
 		y: -0.8d
 	}, {
-		dependencies: ["8A00000000000017"]
+		dependencies: ["5800000000000017"]
 		description: ["S 級星界兵站預告占位：星界兵站網、太空電梯與終局物流待後續實作。本任務只是任務書內的遠期目標標記。"]
 		icon: "minecraft:emerald"
-		id: "8A0000000000001A"
+		id: "580000000000001A"
 		rewards: [{
 			count: 1
-			id: "8A0000000000001B"
+			id: "580000000000001B"
 			item: "minecraft:emerald"
 			type: "item"
 		}]
 		tasks: [{
-			id: "8A0000000000001C"
+			id: "580000000000001C"
 			title: "閱讀 S 級兵站預告"
 			type: "checkmark"
 		}]

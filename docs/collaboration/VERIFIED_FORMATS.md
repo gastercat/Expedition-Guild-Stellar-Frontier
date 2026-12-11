@@ -69,7 +69,7 @@ rewards: [{
 ```snbt
 {
   count: 60
-  id: "EE00000000000107"
+  id: "6E00000000000107"
   item: {
     Count: 1
     id: "tacz:ammo"
@@ -121,7 +121,7 @@ tag: {
   id: "1A00000000000007"
   table_data: {
     rewards: [{
-      id: "EE0000000000010B"
+      id: "6E0000000000010B"
       item: "simplyswords:iron_longsword"
       type: "item"
     }]
@@ -199,12 +199,14 @@ tasks: [{
 
 測試時可以用 `locate structure <結構 ID>` 找位置，再 `tp` 過去。
 
-## `/ftbquests change_progress` 指定不到 `8000000000000000` 以上的 ID
+## ID 開頭不能是 `8`–`F`
 
-2026-12-06 `/smoke` 確認：`ftbquests change_progress <玩家> complete 3C00000000000001` 可以用，`… complete EE00000000000301` 回傳 `Invalid Object ID`。原因是 jar 內 `quest/QuestObjectBase#parseCodeString` 用 `Long.parseLong(id, 16)` 解析，這是有正負號的 long，`8000000000000000` 以上會丟例外，例外被吃掉後回傳 0，就找不到物件。任務檔本身照常載入，只是指令指定不到。
+FTB Quests 2001.4.22 的 jar 內 `quest/QuestObjectBase#parseCodeString` 用 `Long.parseLong(id, 16)` 解析 ID（`javap` 確認）。這是有正負號的 long，`8000000000000000` 以上會丟例外，例外被吃掉後回傳 0。
 
-- 測試時要跳過這種任務：OP 打開任務書的編輯模式，在任務上按右鍵改進度。
-- 新任務的 ID 選 `8000000000000000` 以下（例如 `3B…`、`4A…`），之後測試才能用指令跳過。
+- 2026-12-06 `/smoke` 確認：`ftbquests change_progress <玩家> complete 3C00000000000001` 可以用，`… complete EE00000000000301` 回傳 `Invalid Object ID`。
+- 2026-12-12 本機 dedicated server 確認：載入任務檔時，`BaseQuestFile#readID` 拿到 0 就用 `Math.abs(random.nextLong())` 換一個隨機 ID 並 `markDirty`，server 存檔時寫回 snbt。例如章節 `C000000000000002` 變成 `22877C6C907F6027`。pack 更新時 packwiz 用 repo 的版本蓋回去，ID 又重配一次，玩家在這些任務的進度和冷卻就不見了。
+
+所以所有 ID（章節、quest、task、reward、reward table）的第一個字元只能是 `0`–`7`。`scripts/check_quests.py` 會擋開頭 `8`–`F` 的 ID。2026-12-12 已把 repo 裡原本的 `8A…`、`9A…`、`C0…`–`C3…`、`EE…` 等 ID 換掉（`8A`→`58`、`9A`→`59`，其餘清掉最高位元，例如 `EE…`→`6E…`、`C1…`→`41…`）。
 
 ## FTB Quests 指令獎勵發放 mod 物品
 
@@ -215,7 +217,7 @@ tasks: [{
   auto: "disabled"
   command: "createScroll irons_spellbooks:slow 1"
   elevate_perms: true
-  id: "EE00000000000109"
+  id: "6E00000000000109"
   type: "command"
 }
 ```
@@ -523,7 +525,7 @@ item: {
 
 ```snbt
 {
-	id: "EE00000000000416"
+	id: "6E00000000000416"
 	item: {
 		Count: 1
 		id: "gateways:gate_pearl"
