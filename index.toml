@@ -1041,6 +1041,10 @@ file = "kubejs/data/minecraft/tags/functions/load.json"
 hash = "e924e07b8b1d852a5aed5c77d4ba9e268ce5223b01be118625c2453fd7021235"
 
 [[files]]
+file = "kubejs/data/tacz/loot_modifiers/loot_table_injector.json"
+hash = "73817335b1617ef77459f9583c75e4987b66528681096b98cebd143734f41a07"
+
+[[files]]
 file = "kubejs/data/terramity/loot_tables/chests/ancient_outcrop_loot.json"
 hash = "d066ebacc0bd774937dfbc8cc429f6ffd8ec7ed710ee09388934ee55536e706e"
 

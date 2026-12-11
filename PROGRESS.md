@@ -109,6 +109,7 @@ Project Maintainer 決定先不往 Ch7 做，改補「公會本身」：合約�
 - [x] **終界城的鞘翅**（2026-12-09）：不動。終界 Ch5 之後才開，鞘翅掛在終界船的物品展示框，不在箱子表裡。
 - 已經處理過的：Simply Swords 傳說武器（`uniqueLootTableWeight: 0`）、Enigmatic（`CustomDungeonLootEnabled=false`）、Celestisynth 的箱子與結構、Ice and Fire 龍穴、Ad Astra 行星（維度鎖）。
 - 盤點腳本漏抓了 loot modifier 寫在 `forge:loot_table_id` 條件裡的目標（Iron's 注入遠古都市就是這樣被漏掉的）。之後每個 mod 都直接讀 modifier 的 `conditions`。
+- [x] **TaCZ 出生獎勵箱**（2026-12-11）：TaCZ 預設槍包的注入器在出生獎勵箱放一把 Taurus 943 與子彈，單人勾「獎勵箱」第 0 章就有槍。關掉整個 `tacz:loot_table_injector` modifier（`kubejs/data/tacz/`），之後的槍包注入器一起擋。
 - [x] **原版結構**（2026-12-09）：盤點後決定全部不動。遠古都市的高級墨水是 Iron's 注入的，#197 已覆寫；原版表本身的附魔金蘋果、30–50 級附魔鑽石護腿、回響碎片有監守者守著。堡壘遺跡（Ch3）的獄髓錠、遠古殘骸、升級模板保留，獄髓是下界的事。終界城（Ch5）的附魔鑽石裝、要塞圖書館的附魔書照原版。塞進原版箱子的東西：Immersive Armors 已用 `lootChance: 0.0` 關掉；Sophisticated Backpacks（Ch0 最高金背包）、Farmer's Delight 不動；TaCZ 預設槍包只在開了「獎勵箱」時放一把 Taurus 943，不動。
 
 ## rc1 回饋的決定（2026-12-08）
