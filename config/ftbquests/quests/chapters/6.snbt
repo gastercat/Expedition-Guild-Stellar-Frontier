@@ -551,6 +551,30 @@
 		title: "終章：龍族的回應"
 		x: 13.5d
 		y: 0.0d
+	}, {
+		can_repeat: true
+		dependencies: ["6D10000000000015"]
+		description: ["第六章的懸賞比較兇：頭目的血量和攻擊力都加了料，最後一波是衛道士和女巫一起上。交 12 枚星輝幣領一張。打倒頭目會掉牠身上的詞綴裝備，門關上前送一顆稀有以上的寶石，運氣好會是史詩（epic）。頭目身上的裝備最高到稀有（rare），想要更好的，請等之後的懸賞。懸賞令一樣照申請當下、隊伍在線的人數發。"]
+		icon: "apotheosis:gem"
+		id: "6D10000000000016"
+		rewards: [{
+			command: "egsf_warrant ch6_affix_bounty"
+			elevate_perms: true
+			id: "6D3000000000001E"
+			team_reward: true
+			type: "command"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 12L
+			id: "6D2000000000001C"
+			item: "egsf:star_coin"
+			title: "交 12 枚星輝幣"
+			type: "item"
+		}]
+		title: "討伐課：詞綴懸賞（第六章）"
+		x: 15.0d
+		y: 0.0d
 	}]
 	title: "【預告】第 6 章：龍族的回應"
 }

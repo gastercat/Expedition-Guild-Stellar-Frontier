@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "name": "gem",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "apotheosis:random_gem",
+          "weight": 85,
+          "min_rarity": "rare",
+          "max_rarity": "rare"
+        },
+        {
+          "type": "apotheosis:random_gem",
+          "weight": 15,
+          "min_rarity": "epic",
+          "max_rarity": "epic"
+        }
+      ]
+    }
+  ]
+}

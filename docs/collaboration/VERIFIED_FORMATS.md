@@ -565,6 +565,7 @@ Ice and Fire CE 1.2.7 的龍（同一次 `/smoke` 確認，`eg_dragon_finale.js`
 - Entity 層級 `modifiers` 不寫 `type` 時就是 attribute（`WaveModifier` 的 `setDefaultCodec`）。
 - 生成流程（`gate/Wave#spawnWaveEntity`）：建立實體 → 寫入 Forge persistent data 的 `gateways.owner`（門的 UUID）→ 套 modifier、把血補滿 → `finalizeSpawn` → 加進世界。所以 KubeJS 的 `EntityEvents.spawned` 已經讀得到 `entity.nbt.getCompound('ForgeData').contains('gateways.owner')`，用它判斷是不是門的怪（`eg_gateways.js`、`eg_difficulty_tiers.js`）。
 - 門失敗的原因（`GatewayEntity$FailureReason`）：`SPAWN_FAILED`（空間不夠放怪）、`ENTITY_TOO_FAR`、`TIMER_ELAPSED`、`ENTITY_DISCARDED`、`ENTITY_LEFT_DIMENSION`。
+- Apotheosis 的討伐令擴充（Apotheosis `7.4.8` 的 `adventure/compat/GatewaysCompat`，2026-12-11 本機 server 讀到門與獎勵，遊戲內還沒看）：波次 entity `{"type": "apotheosis:boss", "boss": "apotheosis:overworld/zombie"}`，不寫 `boss` 時依維度隨機抽；獎勵 `{"type": "apotheosis:affix", "rarity": "apotheosis:rare"}`。`gateways:loot_table` 獎勵的鍵是 `loot_table`、`rolls`、`desc`（翻譯鍵），產生時會把開門的玩家放進 `THIS_ENTITY`，所以 Apotheosis 的 `random_affix_item`、`random_gem`（`min_rarity`、`max_rarity`）抽得出東西。
 - 指令：`/open_gateway <pos> <gateway> <summoner>`（`command/GatewayCommand`），可以不用珍珠直接開門。
 
 Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#finalizeSpawn` 會數 60 格內的玩家（不含旁觀、創造模式），把最大血量乘上 `1 + 0.4n + 0.1n²`（n 為人數減 1，modifier `player_scale`、`MULTIPLY_TOTAL`）。兩個階段共用同一個血量池，一階的血條只顯示上半段，打到一半時假死再進二階（`DeadKingBoss#tick`）。所以 `eg_gateways.js` 不對它套人數曲線，只限制上限（`GATE_SELF_SCALING`）。

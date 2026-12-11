@@ -110,6 +110,12 @@
       "type": "gateways:experience",
       "experience": 750,
       "orb_size": 20
+    },
+    {
+      "type": "gateways:loot_table",
+      "loot_table": "egsf:gateway_rewards/ch6",
+      "rolls": 2,
+      "desc": "egsf.gateway_reward.ch6"
     }
   ],
   "failures": []

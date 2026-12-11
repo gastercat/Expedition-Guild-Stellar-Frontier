@@ -1,0 +1,157 @@
+{
+  "size": "medium",
+  "color": "#D4A017",
+  "spawn_algorithm": "gateways:open_field",
+  "rules": {
+    "spawn_range": 8,
+    "leash_range": 24,
+    "player_damage_only": false,
+    "allow_discarding": false,
+    "remove_mobs_on_failure": true
+  },
+  "waves": [
+    {
+      "entities": [
+        {
+          "type": "apotheosis:boss",
+          "boss": "apotheosis:overworld/zombie"
+        },
+        {
+          "entity": "minecraft:zombie",
+          "count": 12,
+          "nbt": {
+            "ArmorItems": [
+              {},
+              {},
+              {},
+              {
+                "id": "minecraft:leather_helmet",
+                "Count": 1,
+                "tag": {
+                  "Unbreakable": 1
+                }
+              }
+            ],
+            "ArmorDropChances": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "gateways:stack",
+          "stack": {
+            "item": "invmod:rift_flux",
+            "count": 2
+          }
+        }
+      ],
+      "max_wave_time": 5400,
+      "setup_time": 400
+    },
+    {
+      "entities": [
+        {
+          "type": "apotheosis:boss",
+          "boss": "apotheosis:overworld/skeleton"
+        },
+        {
+          "entity": "minecraft:skeleton",
+          "count": 8,
+          "nbt": {
+            "ArmorItems": [
+              {},
+              {},
+              {},
+              {
+                "id": "minecraft:leather_helmet",
+                "Count": 1,
+                "tag": {
+                  "Unbreakable": 1
+                }
+              }
+            ],
+            "ArmorDropChances": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "gateways:stack",
+          "stack": {
+            "item": "invmod:rift_flux",
+            "count": 2
+          }
+        }
+      ],
+      "max_wave_time": 5400,
+      "setup_time": 400
+    },
+    {
+      "entities": [
+        {
+          "type": "apotheosis:boss",
+          "boss": "apotheosis:overworld/witch"
+        },
+        {
+          "entity": "minecraft:zombie",
+          "count": 8,
+          "nbt": {
+            "ArmorItems": [
+              {},
+              {},
+              {},
+              {
+                "id": "minecraft:leather_helmet",
+                "Count": 1,
+                "tag": {
+                  "Unbreakable": 1
+                }
+              }
+            ],
+            "ArmorDropChances": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "rewards": [
+        {
+          "type": "gateways:stack",
+          "stack": {
+            "item": "invmod:rift_flux",
+            "count": 4
+          }
+        }
+      ],
+      "max_wave_time": 7200,
+      "setup_time": 400
+    }
+  ],
+  "rewards": [
+    {
+      "type": "gateways:experience",
+      "experience": 400,
+      "orb_size": 20
+    },
+    {
+      "type": "gateways:loot_table",
+      "loot_table": "egsf:gateway_rewards/bounty_ch5",
+      "rolls": 2,
+      "desc": "egsf.gateway_reward.bounty_ch5"
+    }
+  ],
+  "failures": []
+}

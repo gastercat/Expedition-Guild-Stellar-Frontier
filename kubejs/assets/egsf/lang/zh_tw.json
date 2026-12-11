@@ -50,5 +50,16 @@
   "item.egsf.star_coin_platinum.initial": "白",
   "item.egsf.star_coin_platinum.plural": "白金星輝幣",
   "item.egsf.star_coin_astral.initial": "界",
-  "item.egsf.star_coin_astral.plural": "星界星輝幣"
+  "item.egsf.star_coin_astral.plural": "星界星輝幣",
+  "egsf.ch5_affix_bounty": "詞綴懸賞：第五章",
+  "egsf.ch5_affix_bounty_squad": "詞綴懸賞：第五章（小隊）",
+  "egsf.ch5_affix_bounty_full": "詞綴懸賞：第五章（滿隊）",
+  "egsf.ch6_affix_bounty": "詞綴懸賞：第六章",
+  "egsf.ch6_affix_bounty_squad": "詞綴懸賞：第六章（小隊）",
+  "egsf.ch6_affix_bounty_full": "詞綴懸賞：第六章（滿隊）",
+  "egsf.gateway_reward.ch4": "一件罕見（uncommon）詞綴裝備",
+  "egsf.gateway_reward.ch5": "一件稀有（rare）詞綴裝備與一顆寶石",
+  "egsf.gateway_reward.ch6": "一件稀有以上的詞綴裝備與一顆寶石",
+  "egsf.gateway_reward.bounty_ch5": "一顆寶石",
+  "egsf.gateway_reward.bounty_ch6": "一顆稀有以上的寶石"
 }

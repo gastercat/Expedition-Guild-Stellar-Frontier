@@ -31,6 +31,7 @@
 - Ch3 的鑽石是刻意的例外：開暮色森林傳送門就是那一章的目標。
 - Ch4 的公告任務一開始就發放 `eg.gate.first_defense_ready`；Ch5 的公告任務發放 `eg.gate.calamity_reported`。
 - Ch5 完成時發放的 stage 沿用 `eg_stages.js` 的舊名 `eg.chapter.5.calamity_foreshadowing`（災變前兆），名稱跟現在的結局內容不一致。
+- 討伐令的詞綴獎勵（Apotheosis，2026-12-11）：每張主線討伐令打完多給一件詞綴裝備，Ch5 起再加一顆寶石（Ch4 uncommon、Ch5 rare、Ch6 rare／小機率 epic）。Ch5、Ch6 終章後可重複申請「詞綴懸賞」（8／12 枚星輝幣），三波詞綴 Boss，掉 Boss 身上的詞綴裝備，打完送一顆寶石。
 - 龍的實作見 `kubejs/server_scripts/eg_dragon_finale.js`。自然生成的龍穴、龍巢與龍的破壞方塊都已關閉（`config/iceandfire/iaf-common.json`），世界上唯一的龍就是這一條。
 
 ## 遺物鑑定所（「公會設施」群組）
