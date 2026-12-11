@@ -40,9 +40,10 @@ OUT = Path("config/ftbquests/quests/chapters/contracts.snbt")
 QM_OUT = Path("config/ftbquests/quests/chapters/quartermaster.snbt")
 COIN = "egsf:star_coin"
 
-# ID：章節 C000…，任務 C1…，task C2…，reward C3…。
-CHAPTER_ID = "C000000000000001"
-QM_CHAPTER_ID = "C000000000000002"
+# ID：章節 4000…，任務 41…，task 42…，reward 43…。開頭不能是 8–F：FTB Quests 用
+# Long.parseLong(s, 16) 讀 ID，超出 signed long 會被換成隨機 ID（2026-12-12 改，原本是 C0…–C3…）。
+CHAPTER_ID = "4000000000000001"
+QM_CHAPTER_ID = "4000000000000002"
 GROUP_ID = "6F00000000000002"  # 公會設施（chapter_groups.snbt）
 
 # 合約板入口：Ch1「本部驗收：E 級」之後。
@@ -413,7 +414,7 @@ def build() -> dict[Path, str]:
     def ids():
         nonlocal n
         n += 1
-        return (f"C1{n:014X}", f"C2{n:014X}", f"C3{n:014X}")
+        return (f"41{n:014X}", f"42{n:014X}", f"43{n:014X}")
 
     entry_q, entry_t, _ = ids()
     contracts.append(quest_block(
@@ -423,7 +424,7 @@ def build() -> dict[Path, str]:
               "星輝幣拿去隔壁的軍需處花，換開大面額也在那裡。"),
         x=0.0, y=-4.2, deps=[ENTRY_AFTER],
         tasks=[checkmark_task(entry_t, "看過合約板")],
-        rewards=[item_reward(f"C3{n:014X}", COIN, 2)],
+        rewards=[item_reward(f"43{n:014X}", COIN, 2)],
     ))
 
     # 版面：部門排成一欄一欄，公告在上；合約在公告下方排成扇形。

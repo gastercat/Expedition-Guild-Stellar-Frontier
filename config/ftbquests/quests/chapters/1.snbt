@@ -225,17 +225,17 @@
 		id: "1A0000000000001F"
 		rewards: [{
 			count: 10
-			id: "EE00000000000111"
+			id: "6E00000000000111"
 			item: "minecraft:copper_ingot"
 			type: "item"
 		}, {
 			count: 2
-			id: "EE00000000000112"
+			id: "6E00000000000112"
 			item: "minecraft:gunpowder"
 			type: "item"
 		}]
 		tasks: [{
-			id: "EE00000000000110"
+			id: "6E00000000000110"
 			item: "tacz:workbench_a"
 			title: "做出彈藥組裝台"
 			type: "item"
@@ -309,9 +309,9 @@
 		dependency_requirement: "one_completed"
 		description: ["隊上只要有人完成 Vanguard、Gunner 或 Arcanist 登記，這一則就能打勾。不過每個人還是要自己去領一個職業。"]
 		icon: "minecraft:writable_book"
-		id: "EE00000000000101"
+		id: "6E00000000000101"
 		tasks: [{
-			id: "EE00000000000102"
+			id: "6E00000000000102"
 			title: "確認登記"
 			type: "checkmark"
 		}]
@@ -319,7 +319,7 @@
 		x: 3.0d
 		y: 3.6d
 	}, {
-		dependencies: ["63D58DCC408EB890", "EE00000000000101", "1A00000000000015"]
+		dependencies: ["63D58DCC408EB890", "6E00000000000101", "1A00000000000015"]
 		description: ["集合點、公共箱子、返航點、職業和補給都到位了。恭喜，公會正式發給你們本部許可，階級也從 F 升到 E · 餘燼：微塵總算點著了。領完獎勵，名字前面的牌子就會換。"]
 		icon: "minecraft:bell"
 		id: "1A0000000000001B"
@@ -451,15 +451,15 @@
 			id: "1A00000000000007"
 			table_data: {
 				rewards: [{
-					id: "EE0000000000010B"
+					id: "6E0000000000010B"
 					item: "simplyswords:iron_longsword"
 					type: "item"
 				}, {
-					id: "EE0000000000010C"
+					id: "6E0000000000010C"
 					item: "simplyswords:iron_greathammer"
 					type: "item"
 				}, {
-					id: "EE0000000000010D"
+					id: "6E0000000000010D"
 					item: "simplyswords:iron_halberd"
 					type: "item"
 				}]
@@ -478,7 +478,7 @@
 		y: 1.2d
 	}, {
 		can_repeat: true
-		dependencies: ["EE00000000000101"]
+		dependencies: ["6E00000000000101"]
 		description: ["選錯職業了？公會可以幫你改登記，但起始裝備不會再發一次。新人試用期：討伐 Naga 之前，每個人可以免費轉一次。過了試用期，每次轉職收 8 個裂隙通量（第 4 章的公會討伐令會掉）。打勾之後在獎勵裡挑新職業，手續費從你自己的背包扣；不夠的話什麼都不會扣，公會會告訴你還缺多少。這張申請可以一直交。"]
 		icon: "minecraft:writable_book"
 		id: "1A0000000000002A"
@@ -547,19 +547,19 @@
 		y: 3.6d
 	}, {
 		can_repeat: true
-		dependencies: ["EE00000000000101"]
+		dependencies: ["6E00000000000101"]
 		description: ["裝備弄丟了、轉職了，還是被苦力怕炸飛了？軍需處照這一章的標準配給再發一份，每份 3 枚星輝幣（公會合約板發的），從按下領取的人自己的背包扣。只發給你現在的職業：職業不對或錢不夠，什麼都不會扣。打勾之後在獎勵裡挑一份，這張單可以一直交。"]
 		icon: "minecraft:barrel"
 		id: "1A00000000000030"
 		rewards: [{
-			id: "EE0000000000055F"
+			id: "6E0000000000055F"
 			table_data: {
 				rewards: [{
 					auto: "disabled"
 					command: "function egsf:quartermaster/ch1/vanguard"
 					elevate_perms: true
 					icon: "minecraft:goat_horn"
-					id: "EE0000000000055C"
+					id: "6E0000000000055C"
 					title: "前鋒：戰號角"
 					type: "command"
 				}, {
@@ -567,7 +567,7 @@
 					command: "function egsf:quartermaster/ch1/gunner"
 					elevate_perms: true
 					icon: "minecraft:spyglass"
-					id: "EE0000000000055D"
+					id: "6E0000000000055D"
 					title: "銃士：格洛克 17 與望遠鏡"
 					type: "command"
 				}, {
@@ -575,7 +575,7 @@
 					command: "function egsf:quartermaster/ch1/arcanist"
 					elevate_perms: true
 					icon: "irons_spellbooks:copper_spell_book"
-					id: "EE0000000000055E"
+					id: "6E0000000000055E"
 					title: "奧術師：法術書與起始捲軸"
 					type: "command"
 				}]
@@ -584,7 +584,7 @@
 			type: "choice"
 		}]
 		tasks: [{
-			id: "EE00000000000560"
+			id: "6E00000000000560"
 			title: "填好補發申請"
 			type: "checkmark"
 		}]

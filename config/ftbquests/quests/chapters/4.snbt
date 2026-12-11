@@ -12,7 +12,7 @@
 		icon: "minecraft:white_banner"
 		id: "4A00000000000001"
 		rewards: [{
-			id: "EE00000000000401"
+			id: "6E00000000000401"
 			item: "minecraft:white_banner"
 			type: "item"
 		}, {
@@ -25,7 +25,7 @@
 			type: "command"
 		}]
 		tasks: [{
-			id: "EE00000000000402"
+			id: "6E00000000000402"
 			title: "讀完公告"
 			type: "checkmark"
 		}]
@@ -38,12 +38,12 @@
 		icon: "create:blaze_burner"
 		id: "4A00000000000030"
 		rewards: [{
-			id: "EE0000000000043E"
+			id: "6E0000000000043E"
 			item: "create:blaze_burner"
 			type: "item"
 		}]
 		tasks: [{
-			id: "EE0000000000043D"
+			id: "6E0000000000043D"
 			title: "領取燃燒室"
 			type: "checkmark"
 		}]
@@ -57,17 +57,17 @@
 		id: "4A00000000000031"
 		rewards: [{
 			count: 8
-			id: "EE00000000000440"
+			id: "6E00000000000440"
 			item: "minecraft:copper_ingot"
 			type: "item"
 		}, {
-			id: "EE00000000000445"
+			id: "6E00000000000445"
 			item: "createtaczauto:casing_9mm"
 			type: "item"
 		}]
 		tasks: [{
 			count: 4
-			id: "EE0000000000043F"
+			id: "6E0000000000043F"
 			item: "create:brass_ingot"
 			title: "拌出 4 個黃銅錠"
 			type: "item"
@@ -82,13 +82,13 @@
 		id: "4A00000000000032"
 		rewards: [{
 			count: 4
-			id: "EE00000000000442"
+			id: "6E00000000000442"
 			item: "minecraft:gunpowder"
 			type: "item"
 		}]
 		tasks: [{
 			count: 12
-			id: "EE00000000000441"
+			id: "6E00000000000441"
 			item: "createtaczauto:casing_9mm"
 			title: "放好過濾格，壓出 12 個 9mm 彈殼"
 			type: "item"
@@ -103,7 +103,7 @@
 		id: "4A00000000000033"
 		rewards: [{
 			count: 60
-			id: "EE00000000000444"
+			id: "6E00000000000444"
 			item: {
 				Count: 1
 				id: "tacz:ammo"
@@ -114,7 +114,7 @@
 			type: "item"
 		}]
 		tasks: [{
-			id: "EE00000000000443"
+			id: "6E00000000000443"
 			title: "通過子彈線驗收"
 			type: "checkmark"
 		}]
@@ -128,25 +128,25 @@
 		id: "618D2C3970690F6B"
 		rewards: [{
 			count: 32
-			id: "EE00000000000403"
+			id: "6E00000000000403"
 			item: "minecraft:stone_bricks"
 			type: "item"
 		}]
 		tasks: [{
 			count: 32
-			id: "EE00000000000404"
+			id: "6E00000000000404"
 			item: "minecraft:stone_bricks"
 			title: "準備 32 塊石磚"
 			type: "item"
 		}, {
 			count: 64
-			id: "EE00000000000405"
+			id: "6E00000000000405"
 			item: "minecraft:cobblestone"
 			title: "準備 64 塊圓石"
 			type: "item"
 		}, {
 			count: 8
-			id: "EE00000000000406"
+			id: "6E00000000000406"
 			item: "minecraft:ladder"
 			title: "準備 8 個梯子"
 			type: "item"
@@ -161,27 +161,27 @@
 		id: "03A37245E774227B"
 		rewards: [{
 			count: 4
-			id: "EE00000000000407"
+			id: "6E00000000000407"
 			item: "minecraft:iron_ingot"
 			type: "item"
 		}, {
-			id: "EE00000000000457"
+			id: "6E00000000000457"
 			item: "immersive_armors:prismarine_helmet"
 			type: "item"
 		}, {
-			id: "EE00000000000458"
+			id: "6E00000000000458"
 			item: "immersive_armors:prismarine_chestplate"
 			type: "item"
 		}, {
-			id: "EE00000000000459"
+			id: "6E00000000000459"
 			item: "immersive_armors:prismarine_leggings"
 			type: "item"
 		}, {
-			id: "EE0000000000045A"
+			id: "6E0000000000045A"
 			item: "immersive_armors:prismarine_boots"
 			type: "item"
 		}, {
-			id: "EE00000000000473"
+			id: "6E00000000000473"
 			item: {
 				Count: 1
 				id: "minecraft:enchanted_book"
@@ -202,7 +202,7 @@
 			title: "公會認證：前鋒"
 			type: "gamestage"
 		}, {
-			id: "EE00000000000408"
+			id: "6E00000000000408"
 			item: "minecraft:shield"
 			title: "帶上一面盾牌"
 			type: "item"
@@ -216,7 +216,7 @@
 		icon: "tacz:ammo_box"
 		id: "4E34859F2D912802"
 		rewards: [{
-			id: "EE00000000000456"
+			id: "6E00000000000456"
 			item: {
 				Count: 1
 				id: "tacz:modern_kinetic_gun"
@@ -229,7 +229,7 @@
 			type: "item"
 		}, {
 			count: 30
-			id: "EE00000000000409"
+			id: "6E00000000000409"
 			item: {
 				Count: 1
 				id: "tacz:ammo"
@@ -239,23 +239,23 @@
 			}
 			type: "item"
 		}, {
-			id: "EE0000000000045B"
+			id: "6E0000000000045B"
 			item: "lrarmor:medical_helmet"
 			type: "item"
 		}, {
-			id: "EE0000000000045C"
+			id: "6E0000000000045C"
 			item: "lrarmor:medical_chestplate"
 			type: "item"
 		}, {
-			id: "EE0000000000045D"
+			id: "6E0000000000045D"
 			item: "lrarmor:medical_leggings"
 			type: "item"
 		}, {
-			id: "EE0000000000045E"
+			id: "6E0000000000045E"
 			item: "lrarmor:medical_boots"
 			type: "item"
 		}, {
-			id: "EE00000000000522"
+			id: "6E00000000000522"
 			item: "createtaczauto:casing_556x_45mm"
 			type: "item"
 		}]
@@ -266,13 +266,13 @@
 			type: "gamestage"
 		}, {
 			count: 10
-			id: "EE0000000000040A"
+			id: "6E0000000000040A"
 			item: "minecraft:copper_ingot"
 			title: "帶來 10 個銅錠"
 			type: "item"
 		}, {
 			count: 2
-			id: "EE0000000000040B"
+			id: "6E0000000000040B"
 			item: "minecraft:gunpowder"
 			title: "帶來 2 個火藥"
 			type: "item"
@@ -287,7 +287,7 @@
 		id: "74D4D89529B627C7"
 		rewards: [{
 			count: 2
-			id: "EE0000000000040C"
+			id: "6E0000000000040C"
 			item: {
 				Count: 1
 				id: "minecraft:potion"
@@ -297,14 +297,14 @@
 			}
 			type: "item"
 		}, {
-			id: "EE0000000000045F"
+			id: "6E0000000000045F"
 			table_data: {
 				rewards: [{
 					auto: "disabled"
 					command: "function egsf:armor/pyromancer"
 					elevate_perms: true
 					icon: "irons_spellbooks:pyromancer_chestplate"
-					id: "EE00000000000460"
+					id: "6E00000000000460"
 					title: "火系法袍（整套）"
 					type: "command"
 				}, {
@@ -312,7 +312,7 @@
 					command: "function egsf:armor/cryomancer"
 					elevate_perms: true
 					icon: "irons_spellbooks:cryomancer_chestplate"
-					id: "EE00000000000461"
+					id: "6E00000000000461"
 					title: "冰系法袍（整套）"
 					type: "command"
 				}, {
@@ -320,7 +320,7 @@
 					command: "function egsf:armor/electromancer"
 					elevate_perms: true
 					icon: "irons_spellbooks:electromancer_chestplate"
-					id: "EE00000000000462"
+					id: "6E00000000000462"
 					title: "雷系法袍（整套）"
 					type: "command"
 				}]
@@ -334,7 +334,7 @@
 			title: "公會認證：奧術師"
 			type: "gamestage"
 		}, {
-			id: "EE0000000000040D"
+			id: "6E0000000000040D"
 			item: "irons_spellbooks:copper_spell_book"
 			title: "帶上法術書"
 			type: "item"
@@ -347,9 +347,9 @@
 		dependency_requirement: "one_completed"
 		description: ["隊上只要有人完成一項職業準備，這一則就能打勾。"]
 		icon: "minecraft:target"
-		id: "EE00000000000420"
+		id: "6E00000000000420"
 		tasks: [{
-			id: "EE0000000000040E"
+			id: "6E0000000000040E"
 			title: "確認就位"
 			type: "checkmark"
 		}]
@@ -363,29 +363,29 @@
 		id: "63D174E951A08B2D"
 		rewards: [{
 			count: 8
-			id: "EE0000000000040F"
+			id: "6E0000000000040F"
 			item: "minecraft:cooked_beef"
 			type: "item"
 		}, {
 			count: 8
-			id: "EE00000000000410"
+			id: "6E00000000000410"
 			item: "minecraft:coal"
 			type: "item"
 		}]
 		tasks: [{
 			count: 6
-			id: "EE00000000000411"
+			id: "6E00000000000411"
 			item: "minecraft:bread"
 			title: "準備 6 個麵包"
 			type: "item"
 		}, {
 			count: 32
-			id: "EE00000000000412"
+			id: "6E00000000000412"
 			item: "minecraft:torch"
 			title: "準備 32 支火把"
 			type: "item"
 		}, {
-			id: "EE00000000000413"
+			id: "6E00000000000413"
 			item: "minecraft:campfire"
 			title: "準備一個營火"
 			type: "item"
@@ -394,18 +394,18 @@
 		x: 1.5d
 		y: 2.4d
 	}, {
-		dependencies: ["618D2C3970690F6B", "EE00000000000420", "63D174E951A08B2D"]
+		dependencies: ["618D2C3970690F6B", "6E00000000000420", "63D174E951A08B2D"]
 		description: ["牆蓋好了、人站好了、飯也有了。最後一步是決定在哪裡開門：裂隙會在門周圍 8 格內放出怪物，所以找一塊平坦的空地，用牆圍起來，把門開在中央，你們站在牆上打。怪物跑太遠會被裂隙拉回去，不會從別的方向繞過來。"]
 		icon: "minecraft:item_frame"
 		id: "1C818FBB695A7FB4"
 		rewards: [{
 			count: 2
-			id: "EE00000000000414"
+			id: "6E00000000000414"
 			item: "minecraft:obsidian"
 			type: "item"
 		}]
 		tasks: [{
-			id: "EE00000000000415"
+			id: "6E00000000000415"
 			title: "確認防線"
 			type: "checkmark"
 		}]
@@ -416,16 +416,16 @@
 		dependencies: ["1C818FBB695A7FB4"]
 		description: ["討伐令只有一張，整個公會共用，誰領都一樣，所以先講好在哪裡開。站在防線中央的空地上，拿著討伐令按右鍵，裂隙就會打開：前四波是亡者的先鋒，第五波死者之王親自出場，還帶著會把人炸上天的苦力怕砲兵，前鋒的靴子沒附「輕盈」就先別開門。每一波都有時間限制，時間到還沒清完、或附近太擠放不下怪物，裂隙就會關掉，討伐令也就沒了。打輸了別慌，回公會付點手續費再申請一張。公會會照你領取當下、隊伍裡在線的人數發門：一個人是單人討伐令，2–3 人是小隊版，4 人以上是滿隊版。人越多，每一波的怪越多、時間越長，裂隙通量也給得越多。"]
 		icon: "gateways:gate_pearl"
-		id: "EE00000000000421"
+		id: "6E00000000000421"
 		rewards: [{
 				command: "egsf_warrant ch4_dead_king"
 				elevate_perms: true
-				id: "EE00000000000416"
+				id: "6E00000000000416"
 				team_reward: true
 				type: "command"
 			}]
 		tasks: [{
-			id: "EE00000000000417"
+			id: "6E00000000000417"
 			title: "領取討伐令"
 			type: "checkmark"
 		}]
@@ -434,7 +434,7 @@
 		y: 0.0d
 	}, {
 		can_repeat: true
-		dependencies: ["EE00000000000421"]
+		dependencies: ["6E00000000000421"]
 		description: ["裂隙關掉了？討伐令沒了也不用重跑一次手續。交 5 枚星輝幣當手續費，公會就再發一張，一樣整個公會共用。想再打一場賺裂隙通量也可以，手續費照收。新的這張一樣照申請當下、隊伍在線的人數發，人數變了想換門也可以來這裡。"]
 		icon: "egsf:star_coin"
 		id: "4A00000000000050"
@@ -457,7 +457,7 @@
 		x: 6.0d
 		y: 1.2d
 	}, {
-		dependencies: ["EE00000000000421"]
+		dependencies: ["6E00000000000421"]
 		description: ["裂隙打到第五波，帶隊的指揮官就會親自出場：死者之王。它會施法、會叫骷髏幫忙，血也厚得多，身邊還跟著三隻苦力怕砲兵，會從遠處把會爆炸的苦力怕打進你的陣地（只炸人，不炸牆）。前鋒吹戰號角把它拉住，銃士先從牆上把砲兵點掉，奧術師負責讓前鋒別倒。擊倒它，這場仗才算贏。萬一沒打贏也別慌，重新申請一張討伐令，打到第五波它還會再來。"]
 		icon: "irons_spellbooks:necronomicon_spell_book"
 		id: "4A00000000000040"
@@ -477,17 +477,17 @@
 		x: 6.75d
 		y: -1.2d
 	}, {
-		dependencies: ["EE00000000000421", "4A00000000000040"]
+		dependencies: ["6E00000000000421", "4A00000000000040"]
 		description: ["每守住一波，裂隙就會吐出裂隙通量，整場打完大約 24 個。帶 8 個回來，再加上死者之王倒下的消息，公會就承認你們守住了。多出來的通量自己留著，可以拿去換武器和法術。領完獎勵再加一顆星：D★ · 弦月。"]
 		icon: "invmod:rift_flux"
 		id: "4D00000000000001"
 		rewards: [{
 			count: 4
-			id: "EE00000000000418"
+			id: "6E00000000000418"
 			item: "minecraft:emerald"
 			type: "item"
 		}, {
-			id: "EE00000000000419"
+			id: "6E00000000000419"
 			item: "minecraft:diamond"
 			type: "item"
 		}, {
@@ -501,7 +501,7 @@
 		}]
 		tasks: [{
 			count: 8
-			id: "EE0000000000041A"
+			id: "6E0000000000041A"
 			item: "invmod:rift_flux"
 			title: "帶回 8 個裂隙通量"
 			type: "item"
@@ -515,7 +515,7 @@
 		icon: "simplyswords:sunfire"
 		id: "4A00000000000020"
 		rewards: [{
-			id: "EE00000000000432"
+			id: "6E00000000000432"
 			item: {
 				Count: 1
 				id: "simplyswords:sunfire"
@@ -546,14 +546,14 @@
 			type: "gamestage"
 		}, {
 			consume_items: true
-			id: "EE00000000000430"
+			id: "6E00000000000430"
 			item: "simplyswords:righteous_relic"
 			title: "交出正義遺劍"
 			type: "item"
 		}, {
 			consume_items: true
 			count: 4
-			id: "EE00000000000431"
+			id: "6E00000000000431"
 			item: "invmod:rift_flux"
 			title: "交出 4 個裂隙通量"
 			type: "item"
@@ -567,7 +567,7 @@
 		icon: "simplyswords:hiveheart"
 		id: "4A00000000000021"
 		rewards: [{
-			id: "EE00000000000435"
+			id: "6E00000000000435"
 			item: {
 				Count: 1
 				id: "simplyswords:hiveheart"
@@ -598,14 +598,14 @@
 			type: "gamestage"
 		}, {
 			consume_items: true
-			id: "EE00000000000433"
+			id: "6E00000000000433"
 			item: "simplyswords:soulkeeper"
 			title: "交出聚魂"
 			type: "item"
 		}, {
 			consume_items: true
 			count: 4
-			id: "EE00000000000434"
+			id: "6E00000000000434"
 			item: "invmod:rift_flux"
 			title: "交出 4 個裂隙通量"
 			type: "item"
@@ -619,7 +619,7 @@
 		icon: "simplyswords:icewhisper"
 		id: "4A00000000000022"
 		rewards: [{
-			id: "EE00000000000438"
+			id: "6E00000000000438"
 			item: {
 				Count: 1
 				id: "simplyswords:icewhisper"
@@ -650,14 +650,14 @@
 			type: "gamestage"
 		}, {
 			consume_items: true
-			id: "EE00000000000436"
+			id: "6E00000000000436"
 			item: "simplyswords:soulpyre"
 			title: "交出魂焰"
 			type: "item"
 		}, {
 			consume_items: true
 			count: 4
-			id: "EE00000000000437"
+			id: "6E00000000000437"
 			item: "invmod:rift_flux"
 			title: "交出 4 個裂隙通量"
 			type: "item"
@@ -675,7 +675,7 @@
 			command: "createScroll irons_spellbooks:lightning_lance 1"
 			elevate_perms: true
 			icon: "irons_spellbooks:scroll"
-			id: "EE0000000000043A"
+			id: "6E0000000000043A"
 			title: "捲軸：雷鳴長槍"
 			type: "command"
 		}, {
@@ -683,7 +683,7 @@
 			command: "createScroll irons_spellbooks:cone_of_cold 1"
 			elevate_perms: true
 			icon: "irons_spellbooks:scroll"
-			id: "EE0000000000043B"
+			id: "6E0000000000043B"
 			title: "捲軸：刺骨寒風"
 			type: "command"
 		}, {
@@ -691,7 +691,7 @@
 			command: "createScroll irons_spellbooks:fortify 1"
 			elevate_perms: true
 			icon: "irons_spellbooks:scroll"
-			id: "EE0000000000043C"
+			id: "6E0000000000043C"
 			title: "捲軸：神聖守護"
 			type: "command"
 		}]
@@ -703,7 +703,7 @@
 		}, {
 			consume_items: true
 			count: 4
-			id: "EE00000000000439"
+			id: "6E00000000000439"
 			item: "invmod:rift_flux"
 			title: "交出 4 個裂隙通量"
 			type: "item"
@@ -717,7 +717,7 @@
 		icon: "tacz:ammo_box"
 		id: "4A00000000000024"
 		rewards: [{
-			id: "EE00000000000450"
+			id: "6E00000000000450"
 			item: {
 				Count: 1
 				id: "minecraft:enchanted_book"
@@ -732,10 +732,10 @@
 			title: "附魔書：穿甲 III"
 			type: "item"
 		}, {
-			id: "EE00000000000451"
+			id: "6E00000000000451"
 			table_data: {
 				rewards: [{
-					id: "EE00000000000452"
+					id: "6E00000000000452"
 					item: {
 						Count: 1
 						id: "minecraft:enchanted_book"
@@ -750,7 +750,7 @@
 					title: "附魔書：燃燒彈"
 					type: "item"
 				}, {
-					id: "EE00000000000453"
+					id: "6E00000000000453"
 					item: {
 						Count: 1
 						id: "minecraft:enchanted_book"
@@ -765,7 +765,7 @@
 					title: "附魔書：震撼彈"
 					type: "item"
 				}, {
-					id: "EE00000000000454"
+					id: "6E00000000000454"
 					item: {
 						Count: 1
 						id: "minecraft:enchanted_book"
@@ -792,7 +792,7 @@
 		}, {
 			consume_items: true
 			count: 4
-			id: "EE00000000000455"
+			id: "6E00000000000455"
 			item: "invmod:rift_flux"
 			title: "交出 4 個裂隙通量"
 			type: "item"
@@ -807,17 +807,17 @@
 		id: "4A00000000000044"
 		rewards: [{
 			count: 2
-			id: "EE00000000000531"
+			id: "6E00000000000531"
 			item: "invmod:rift_flux"
 			type: "item"
 		}, {
-			id: "EE00000000000532"
+			id: "6E00000000000532"
 			type: "xp_levels"
 			xp_levels: 5
 		}]
 		tasks: [{
 			entity: "twilightforest:lich"
-			id: "EE00000000000530"
+			id: "6E00000000000530"
 			title: "擊敗巫妖"
 			type: "kill"
 			value: 1L
@@ -832,7 +832,7 @@
 		id: "4A00000000000043"
 		rewards: [{
 			count: 18
-			id: "EE00000000000526"
+			id: "6E00000000000526"
 			item: {
 				Count: 1
 				id: "tacz:ammo"
@@ -843,7 +843,7 @@
 			type: "item"
 		}, {
 			count: 18
-			id: "EE00000000000527"
+			id: "6E00000000000527"
 			item: {
 				Count: 1
 				id: "tacz:ammo"
@@ -854,7 +854,7 @@
 			type: "item"
 		}, {
 			count: 18
-			id: "EE00000000000528"
+			id: "6E00000000000528"
 			item: {
 				Count: 1
 				id: "tacz:ammo"
@@ -866,19 +866,19 @@
 		}]
 		tasks: [{
 			count: 12
-			id: "EE00000000000523"
+			id: "6E00000000000523"
 			item: "createtaczauto:casing_12g"
 			title: "壓出 12 個 12 鉛徑彈殼"
 			type: "item"
 		}, {
 			count: 12
-			id: "EE00000000000524"
+			id: "6E00000000000524"
 			item: "createtaczauto:casing_45acp"
 			title: "壓出 12 個 .45 彈殼"
 			type: "item"
 		}, {
 			count: 12
-			id: "EE00000000000525"
+			id: "6E00000000000525"
 			item: "createtaczauto:casing_556x_45mm"
 			title: "壓出 12 個 5.56 彈殼"
 			type: "item"
@@ -902,7 +902,7 @@
 			type: "item"
 		}]
 		tasks: [{
-			id: "EE00000000000470"
+			id: "6E00000000000470"
 			title: "領取 Nexus 核心"
 			type: "checkmark"
 		}]
@@ -923,7 +923,7 @@
 		tasks: [{
 			consume_items: true
 			count: 5L
-			id: "EE00000000000471"
+			id: "6E00000000000471"
 			item: "egsf:star_coin"
 			title: "交 5 枚星輝幣"
 			type: "item"
@@ -937,7 +937,7 @@
 		icon: "minecraft:obsidian"
 		id: "4A00000000000062"
 		tasks: [{
-			id: "EE00000000000472"
+			id: "6E00000000000472"
 			title: "知道了，先蓋地基"
 			type: "checkmark"
 		}]
@@ -948,7 +948,7 @@
 		dependencies: ["4A00000000000062"]
 		description: ["工程部把入侵軍挖牆的速度量好了。牠們挖方塊跟你空手挖是同一套算法：方塊越硬越久，石頭、磚這類要用鎬子的方塊，沒拿鎬子要多花三倍多的時間。", "", "空手的殭屍挖一格要多久：", "- 泥土、沙子、礫石、玻璃：不到 1 秒", "- 木板、原木：3 秒，木門 4.5 秒", "- 石頭、石磚：7.5 秒，圓石、紅磚 10 秒", "- 深板岩：15 秒，深板岩圓石 17.5 秒", "- 鐵門、鐵磚：25 秒", "- 黑曜石：約 4 分鐘", "- 挖不動：基岩、梯子、傳送門", "", "拿著鎬子的就不一樣了：豬人工程師帶鐵鎬，挖石頭不到半秒、鐵門 1.25 秒、黑曜石約 42 秒；殭屍礦工帶鑽石鎬，黑曜石也只要 9 秒多。骷髏挖得比殭屍慢一點（多三分之一的時間），蜘蛛慢一倍。最麻煩的是從地底冒出來的：鑽地蟲空手也比殭屍快一倍，鼴鼠會換上鏟子或鎬子，再快三倍。", "", "結論：一層黑曜石能擋殭屍好幾分鐘，但擋不住礦工。牆是拖時間用的，真正守住核心的是你們。看到有怪貼著牆不動，牠多半在挖，趁那幾秒打掉牠。"]
 		icon: "minecraft:iron_pickaxe"
-		id: "98CDD6D397270759"
+		id: "18CDD6D397270759"
 		tasks: [{
 			id: "301F2A2C03D8B248"
 			title: "記下來了"
@@ -963,30 +963,30 @@
 		icon: "irons_spellbooks:pyrium_staff"
 		id: "4A00000000000063"
 		rewards: [{
-			id: "EE0000000000054C"
+			id: "6E0000000000054C"
 			item: "irons_spellbooks:pyrium_staff"
 			type: "item"
 		}]
 		tasks: [{
-			id: "EE00000000000548"
+			id: "6E00000000000548"
 			stage: "eg.class.arcanist"
 			title: "公會認證：奧術師"
 			type: "gamestage"
 		}, {
-			id: "EE00000000000549"
+			id: "6E00000000000549"
 			item: "irons_spellbooks:pyromancer_chestplate"
 			title: "帶著火系法袍的胸甲"
 			type: "item"
 		}, {
 			consume_items: true
-			id: "EE0000000000054A"
+			id: "6E0000000000054A"
 			item: "irons_spellbooks:artificer_cane"
 			title: "交出匠師之杖"
 			type: "item"
 		}, {
 			consume_items: true
 			count: 4
-			id: "EE0000000000054B"
+			id: "6E0000000000054B"
 			item: "invmod:rift_flux"
 			title: "交出 4 個裂隙通量"
 			type: "item"
@@ -1000,30 +1000,30 @@
 		icon: "irons_spellbooks:ice_staff"
 		id: "4A00000000000064"
 		rewards: [{
-			id: "EE00000000000551"
+			id: "6E00000000000551"
 			item: "irons_spellbooks:ice_staff"
 			type: "item"
 		}]
 		tasks: [{
-			id: "EE0000000000054D"
+			id: "6E0000000000054D"
 			stage: "eg.class.arcanist"
 			title: "公會認證：奧術師"
 			type: "gamestage"
 		}, {
-			id: "EE0000000000054E"
+			id: "6E0000000000054E"
 			item: "irons_spellbooks:cryomancer_chestplate"
 			title: "帶著冰系法袍的胸甲"
 			type: "item"
 		}, {
 			consume_items: true
-			id: "EE0000000000054F"
+			id: "6E0000000000054F"
 			item: "irons_spellbooks:artificer_cane"
 			title: "交出匠師之杖"
 			type: "item"
 		}, {
 			consume_items: true
 			count: 4
-			id: "EE00000000000550"
+			id: "6E00000000000550"
 			item: "invmod:rift_flux"
 			title: "交出 4 個裂隙通量"
 			type: "item"
@@ -1037,30 +1037,30 @@
 		icon: "irons_spellbooks:lightning_rod"
 		id: "4A00000000000065"
 		rewards: [{
-			id: "EE00000000000556"
+			id: "6E00000000000556"
 			item: "irons_spellbooks:lightning_rod"
 			type: "item"
 		}]
 		tasks: [{
-			id: "EE00000000000552"
+			id: "6E00000000000552"
 			stage: "eg.class.arcanist"
 			title: "公會認證：奧術師"
 			type: "gamestage"
 		}, {
-			id: "EE00000000000553"
+			id: "6E00000000000553"
 			item: "irons_spellbooks:electromancer_chestplate"
 			title: "帶著雷系法袍的胸甲"
 			type: "item"
 		}, {
 			consume_items: true
-			id: "EE00000000000554"
+			id: "6E00000000000554"
 			item: "irons_spellbooks:artificer_cane"
 			title: "交出匠師之杖"
 			type: "item"
 		}, {
 			consume_items: true
 			count: 4
-			id: "EE00000000000555"
+			id: "6E00000000000555"
 			item: "invmod:rift_flux"
 			title: "交出 4 個裂隙通量"
 			type: "item"
@@ -1075,14 +1075,14 @@
 		icon: "minecraft:barrel"
 		id: "4A00000000000066"
 		rewards: [{
-			id: "EE00000000000575"
+			id: "6E00000000000575"
 			table_data: {
 				rewards: [{
 					auto: "disabled"
 					command: "function egsf:quartermaster/ch4/vanguard_sunfire"
 					elevate_perms: true
 					icon: "simplyswords:sunfire"
-					id: "EE0000000000056E"
+					id: "6E0000000000056E"
 					title: "前鋒：海晶甲與日炎"
 					type: "command"
 				}, {
@@ -1090,7 +1090,7 @@
 					command: "function egsf:quartermaster/ch4/vanguard_hiveheart"
 					elevate_perms: true
 					icon: "simplyswords:hiveheart"
-					id: "EE0000000000056F"
+					id: "6E0000000000056F"
 					title: "前鋒：海晶甲與蜂巢之心"
 					type: "command"
 				}, {
@@ -1098,7 +1098,7 @@
 					command: "function egsf:quartermaster/ch4/vanguard_icewhisper"
 					elevate_perms: true
 					icon: "simplyswords:icewhisper"
-					id: "EE00000000000570"
+					id: "6E00000000000570"
 					title: "前鋒：海晶甲與冰語"
 					type: "command"
 				}, {
@@ -1106,7 +1106,7 @@
 					command: "function egsf:quartermaster/ch4/gunner"
 					elevate_perms: true
 					icon: "lrarmor:medical_chestplate"
-					id: "EE00000000000571"
+					id: "6E00000000000571"
 					title: "銃士：醫護服與 M16A4"
 					type: "command"
 				}, {
@@ -1114,7 +1114,7 @@
 					command: "function egsf:quartermaster/ch4/arcanist_pyromancer"
 					elevate_perms: true
 					icon: "irons_spellbooks:pyrium_staff"
-					id: "EE00000000000572"
+					id: "6E00000000000572"
 					title: "奧術師：火系法袍與熾金魔杖"
 					type: "command"
 				}, {
@@ -1122,7 +1122,7 @@
 					command: "function egsf:quartermaster/ch4/arcanist_cryomancer"
 					elevate_perms: true
 					icon: "irons_spellbooks:ice_staff"
-					id: "EE00000000000573"
+					id: "6E00000000000573"
 					title: "奧術師：冰系法袍與冰霜魔杖"
 					type: "command"
 				}, {
@@ -1130,7 +1130,7 @@
 					command: "function egsf:quartermaster/ch4/arcanist_electromancer"
 					elevate_perms: true
 					icon: "irons_spellbooks:lightning_rod"
-					id: "EE00000000000574"
+					id: "6E00000000000574"
 					title: "奧術師：雷系法袍與雷霆之杖"
 					type: "command"
 				}]
@@ -1139,7 +1139,7 @@
 			type: "choice"
 		}]
 		tasks: [{
-			id: "EE00000000000576"
+			id: "6E00000000000576"
 			title: "填好補發申請"
 			type: "checkmark"
 		}]
