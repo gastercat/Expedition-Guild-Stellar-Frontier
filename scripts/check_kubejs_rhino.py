@@ -12,10 +12,18 @@
 - 不會爆：`let`、`for (let/const x ...)` 迴圈開頭、`catch (e) { }` 裡的 `const`、
   `switch` 的 `case` 後面沒有大括號的 `const`、箭頭函式本身沒有再包箭頭函式。
 
+2026-12-11 推翻了最後一條：KubeJS 裡 `ForgeEvents.onEvent(..., event => { try { const stack = ... } })`
+和 `PlayerEvents.tick(event => { try { const player = ... } })` 的 callback 裡面沒有箭頭函式，
+第一次觸發正常，之後每次都丟 `redeclaration of var`（eg_guild_gear_sockets.js、
+eg_guild_gear_affix_lock.js）。所以另外加一條保守規則：callback 本體（箭頭函式或 function 運算式）
+裡，if／else／for／while／try／catch 或單獨 `{ }` 等巢狀區塊中不准用 `const`／`let` 宣告，
+不管裡面有沒有箭頭函式。
+
 做法：不用 JS parser，自己切 token（跳過字串、樣板字串、註解與 regex），
 再用大括號堆疊判斷每個 `{` 是函式本體、控制區塊還是物件字面量。
 
 修法：把 `const`／`let` 移到函式最外層，或把那段邏輯抽到不含箭頭函式的一般 `function`。
+callback 的情況：把邏輯抽到具名的一般 function，callback 只負責呼叫（外面包 try/catch）。
 
 用法：python3 scripts/check_kubejs_rhino.py [檔案或資料夾 ...]
 （不給參數時掃 kubejs/startup_scripts、server_scripts、client_scripts）
@@ -42,6 +50,12 @@ TRANSPARENT_PAREN_KEYWORDS = {"catch", "switch"}
 REGEX_PRECEDING_KEYWORDS = {
     "return", "typeof", "instanceof", "in", "of", "new", "delete", "void",
     "throw", "case", "do", "else", "yield", "await",
+}
+
+# `function` 前面是這些時，它是 function 運算式（例如傳給事件的 callback），不是宣告。
+EXPRESSION_BEFORE_FUNCTION = {
+    "=", "(", ",", ":", "?", "[", "!", "&&", "||", "??", "=>",
+    "return", "new", "typeof", "void", "yield", "await",
 }
 
 IDENT_RE = re.compile(r"[A-Za-z_$][A-Za-z0-9_$]*")
@@ -183,18 +197,25 @@ def tokenize(src):
 
 
 class Func:
-    __slots__ = ("has_arrow", "line")
+    __slots__ = ("has_arrow", "line", "is_callback")
 
-    def __init__(self, line):
+    def __init__(self, line, is_callback=False):
         # 只看函式「裡面」有沒有箭頭函式；箭頭函式本身不算（探針：沒有內層箭頭的箭頭函式正常）。
         self.has_arrow = False
         self.line = line
+        # 箭頭函式或 function 運算式（例如傳給 KubeJS 事件的 callback），不是具名的 function 宣告。
+        self.is_callback = is_callback
 
 
 def check_source(src):
-    """回傳違規清單：(行號, 變數名, 函式開始行號；0 代表檔案最外層)。"""
+    """回傳違規清單：(規則, 行號, 關鍵字, 變數名, 函式開始行號；0 代表檔案最外層)。
+
+    規則 'arrow'：區塊裡的 const，所在函式裡面含有箭頭函式。
+    規則 'callback'：callback 本體的巢狀區塊（含 catch）裡的 const／let。
+    """
     tokens = tokenize(src)
-    # 大括號堆疊：('func', Func) / ('block', None) / ('object', None)；
+    # 大括號堆疊：('func', Func) / ('block', None) / ('catch', None) / ('object', None)；
+    # 'catch' 是 catch 本體：舊規則當透明，callback 規則當區塊。
     # 最底層是代表檔案最外層的假函式（最外層的區塊 const 在載入時就會爆）。
     braces = [("func", Func(0))]
     # 小括號堆疊：記錄 `(` 前面的 token，用來判斷 `) {` 是控制區塊還是函式本體。
@@ -202,6 +223,7 @@ def check_source(src):
     # 剛關掉的 `)` 前面是什麼。
     last_paren_opener = None
     candidates = []  # (Func, line, name)
+    callback_hits = []  # (line, keyword, name, func line)
 
     def enclosing_funcs():
         return [b[1] for b in braces if b[0] == "func"]
@@ -211,10 +233,10 @@ def check_source(src):
         v = tok.value
 
         if tok.kind == "punct" and v == "(":
-            parens.append(prev.value if prev is not None else None)
+            parens.append((prev.value if prev is not None else None, idx))
             continue
         if tok.kind == "punct" and v == ")":
-            last_paren_opener = parens.pop() if parens else None
+            last_paren_opener, last_paren_idx = parens.pop() if parens else (None, None)
             continue
 
         if tok.kind == "punct" and v == "=>":
@@ -231,7 +253,9 @@ def check_source(src):
             elif prev.value == "=>":
                 kind = "func"
             elif prev.value == ")":
-                if last_paren_opener in TRANSPARENT_PAREN_KEYWORDS:
+                if last_paren_opener == "catch":
+                    kind = "catch"
+                elif last_paren_opener in TRANSPARENT_PAREN_KEYWORDS:
                     kind = "object"
                 elif last_paren_opener in CONTROL_PAREN_KEYWORDS:
                     kind = "block"
@@ -245,7 +269,8 @@ def check_source(src):
                 # `class X {`、`X extends Y {` 之類，或標籤後的區塊。當作不透明的區塊處理。
                 kind = "object" if idx >= 2 and tokens[idx - 2].value in ("class", "extends") else "block"
             if kind == "func":
-                braces.append(("func", Func(tok.line)))
+                is_cb = prev.value == "=>" or _is_function_expression(tokens, last_paren_idx)
+                braces.append(("func", Func(tok.line, is_cb)))
             else:
                 braces.append((kind, None))
             continue
@@ -255,11 +280,25 @@ def check_source(src):
                 braces.pop()
             continue
 
-        if tok.kind == "ident" and v == "const":
+        if tok.kind == "ident" and v in ("const", "let"):
             nxt = tokens[idx + 1] if idx + 1 < len(tokens) else None
             if nxt is None:
                 continue
+            # `let` 也可能是變數名（`let = 1`、`let.x`）；後面接識別字或解構才算宣告。
+            if not (nxt.kind == "ident" or nxt.value in ("{", "[")):
+                continue
             name = nxt.value if nxt.kind == "ident" else "{…}" if nxt.value == "{" else "[…]"
+            # callback 規則：最近的函式是 callback，且中間隔著任何區塊（含 catch 本體）。
+            cb_block = False
+            for kind, obj in reversed(braces):
+                if kind == "func":
+                    if cb_block and obj.is_callback:
+                        callback_hits.append((tok.line, v, name, obj.line))
+                    break
+                if kind in ("block", "catch"):
+                    cb_block = True
+            if v != "const":
+                continue
             # 找最近的函式，以及它和宣告之間有沒有控制區塊。
             in_block = False
             func = None
@@ -273,11 +312,29 @@ def check_source(src):
             if func is not None and in_block:
                 candidates.append((func, tok.line, name))
 
-    return [
-        (line, name, func.line)
-        for func, line, name in candidates
-        if func.has_arrow
-    ]
+    hits = {(line, name): ("callback", line, kw, name, fl) for line, kw, name, fl in callback_hits}
+    for func, line, name in candidates:
+        if func.has_arrow and (line, name) not in hits:
+            hits[(line, name)] = ("arrow", line, "const", name, func.line)
+    return sorted(hits.values(), key=lambda h: h[1])
+
+
+def _is_function_expression(tokens, open_paren_idx):
+    """`) {` 的 `(` 是不是 function 運算式（`function (…) {`、`x = function foo(…) {`）的參數列。
+
+    前面要是會接運算式的符號（`=`、`(`、`,`、`:`、`return` 等）才算。repo 不寫分號，所以
+    不能用「前面不是 `;`」判斷：上一行結尾的 regex 或 `)` 後面換行接的 `function` 是宣告。
+    物件的方法簡寫也不算。
+    """
+    if open_paren_idx is None:
+        return False
+    j = open_paren_idx - 1
+    if j >= 0 and tokens[j].kind == "ident" and tokens[j].value != "function":
+        j -= 1  # 函式名稱
+    if j < 0 or tokens[j].value != "function":
+        return False
+    before = tokens[j - 1] if j > 0 else None
+    return before is not None and before.value in EXPRESSION_BEFORE_FUNCTION
 
 
 def _after_case_label(tokens, colon_idx):
@@ -320,8 +377,15 @@ def main(argv):
             rel = path.resolve().relative_to(ROOT)
         except ValueError:
             rel = path
-        for line, name, func_line in check_source(src):
+        for rule, line, kw, name, func_line in check_source(src):
             failures += 1
+            if rule == "callback":
+                print(
+                    f"{rel}:{line}: callback（第 {func_line} 行開始）的巢狀區塊裡宣告了 `{kw} {name}`，"
+                    f"KubeJS 第二次觸發起會丟 redeclaration of var。把邏輯抽到具名的一般 function，"
+                    f"callback 只負責呼叫（try/catch 包住那一行呼叫）。"
+                )
+                continue
             where = "檔案最外層" if func_line == 0 else f"從第 {func_line} 行開始的函式"
             print(
                 f"{rel}:{line}: 區塊裡的 `const {name}`，所在的{where}含有箭頭函式，"
