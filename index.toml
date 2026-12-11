@@ -550,31 +550,31 @@ hash = "43d600061485c7f7344d6d25b6983c71f5e4fb17d6abb89bd2742dca39e24fd2"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch5_corona_decree.mcfunction"
-hash = "7d7839ccff08893844e17201a5a42bcfec646dbf7546038d4cf142a1b69e05bb"
+hash = "a411f845398ef2f9d5d287ef4e708c8664c579b14ed3e905d65bbdc64fb6e6be"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch5_solaris.mcfunction"
-hash = "24e6782fa8754ee648dfa0e0e46cd0199a2a0ab4bbbdb847c57d58aaa21f6785"
+hash = "777ab7804f5ecc4b29a025654a0c4978e42d1e6d4cf118684852d70a2413925c"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_fire_dragonsteel_starforged.mcfunction"
-hash = "dfcb0f9e11012df28667bd9bc0de6aa66adf72e034e2ff09d39729d92df6941e"
+hash = "69198dc7bcd13192693ec7482cdeed4387e69706565aa16ee14f6425b6ca2432"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_ice_staff.mcfunction"
-hash = "fb8f1efdd293f59aa4e009bd9cd8f2da9964c18bd6add2b788db09a1c47667c6"
+hash = "8667f2e90fb8ad1b81bc0340c7f13e1e50c0f8b6337a0908caaf673957647709"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_assault.mcfunction"
-hash = "5d87cad8dc4b68824290836692614ec03834b0b8e8717e9af75c748b5ca94b9e"
+hash = "af44d9f9566961f1251aa0bc930fa329bfd6e433952ac7d9f016aa7982b7302b"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_bow.mcfunction"
-hash = "88271bd74ed648f3c73ff07034d6b22bb1a64217ab05ee5ecef8abdd8bcc2489"
+hash = "c60f5422f596f21b3df0a7b263eeeca2e5577728018578da93e4f29cf8aa0609"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_marksman.mcfunction"
-hash = "2b0e8b170693cc7bf0d85e9a383df6c9f9f35c81ff0527152369044064262fa1"
+hash = "dafa12d49dfcb6359af68d7787ac3299c3452fb783d220896155ffd7867ae0d9"
 
 [[files]]
 file = "kubejs/data/egsf/functions/load.mcfunction"
@@ -1123,6 +1123,10 @@ hash = "b82b9b99edf27a2234ba6aca2aee9170e1a588b095c96d2e4a6d539dab011dcc"
 [[files]]
 file = "kubejs/server_scripts/eg_guild_gear_affix_lock.js"
 hash = "b5dd4d74f4645bbf53ac577e97a259dcbbc43f830dd25f6494bcb5b3e563fc0d"
+
+[[files]]
+file = "kubejs/server_scripts/eg_guild_gear_gem_refund.js"
+hash = "b63c7f349348bae024e4c3bbc39ed45d2979c54abaffbef05b7ec6ec79fb88e1"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_tier.js"
