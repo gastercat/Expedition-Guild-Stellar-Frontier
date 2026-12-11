@@ -25,6 +25,10 @@ eg_guild_gear_affix_lock.js）。所以另外加一條保守規則：callback �
 修法：把 `const`／`let` 移到函式最外層，或把那段邏輯抽到不含箭頭函式的一般 `function`。
 callback 的情況：把邏輯抽到具名的一般 function，callback 只負責呼叫（外面包 try/catch）。
 
+另一條規則（2026-12-11 加）：KubeJS 不會把某些原版 Minecraft／Forge 方法名稱重新對應，
+執行時會丟 TypeError 或 AbstractMethodError，而且常被 try/catch 吞掉，看起來像「沒效果」。
+已知會失敗的方法列在 UNMAPPED_METHODS，抓 `.方法名(` 的呼叫（註解與字串裡的不算）。
+
 用法：python3 scripts/check_kubejs_rhino.py [檔案或資料夾 ...]
 （不給參數時掃 kubejs/startup_scripts、server_scripts、client_scripts）
 """
@@ -56,6 +60,19 @@ REGEX_PRECEDING_KEYWORDS = {
 EXPRESSION_BEFORE_FUNCTION = {
     "=", "(", ",", ":", "?", "[", "!", "&&", "||", "??", "=>",
     "return", "new", "typeof", "void", "yield", "await",
+}
+
+# KubeJS 執行時叫不到的原版方法：方法名稱 → (建議替代寫法, 發現日期與來源)。
+# 新踩到的坑加在這裡就好。
+UNMAPPED_METHODS = {
+    "getItemBySlot": (
+        "用 `mob.getAllSlots()` 逐一讀裝備欄",
+        "2026-12-11 #230，AbstractMethodError",
+    ),
+    "getTag": (
+        "讀 KubeJS 的 `stack.nbt`（參考 eg_guild_gear_sockets.js 的 gsGunChapter）",
+        "2026-12-11 #236，TypeError 叫不到方法",
+    ),
 }
 
 IDENT_RE = re.compile(r"[A-Za-z_$][A-Za-z0-9_$]*")
@@ -319,6 +336,22 @@ def check_source(src):
     return sorted(hits.values(), key=lambda h: h[1])
 
 
+def check_unmapped_methods(src):
+    """回傳 (行號, 方法名) 清單：`.方法名(` 或 `?.方法名(` 呼叫了 UNMAPPED_METHODS 裡的方法。
+
+    tokenizer 已經丟掉註解、把字串收成一個 token，所以註解和字串裡提到的名稱不會誤報。
+    """
+    tokens = tokenize(src)
+    hits = []
+    for idx in range(1, len(tokens) - 1):
+        tok = tokens[idx]
+        if tok.kind != "ident" or tok.value not in UNMAPPED_METHODS:
+            continue
+        if tokens[idx - 1].value in (".", "?.") and tokens[idx + 1].value == "(":
+            hits.append((tok.line, tok.value))
+    return hits
+
+
 def _is_function_expression(tokens, open_paren_idx):
     """`) {` 的 `(` 是不是 function 運算式（`function (…) {`、`x = function foo(…) {`）的參數列。
 
@@ -371,6 +404,7 @@ def iter_files(args):
 
 def main(argv):
     failures = 0
+    method_failures = 0
     for path in iter_files(argv[1:]):
         src = path.read_text(encoding="utf-8")
         try:
@@ -392,10 +426,20 @@ def main(argv):
                 f"Rhino 會丟 redeclaration of var。把它移到函式最外層，"
                 f"或把這段邏輯抽到不含箭頭函式的一般 function。"
             )
+        for line, method in check_unmapped_methods(src):
+            method_failures += 1
+            fix, source = UNMAPPED_METHODS[method]
+            print(
+                f"{rel}:{line}: 呼叫了 `.{method}(`，KubeJS 不會重新對應這個原版方法，"
+                f"執行時會失敗（常被 try/catch 吞掉，看起來像沒效果）。{fix}。來源：{source}。"
+            )
+    if method_failures:
+        print(f"\n共 {method_failures} 個 KubeJS 叫不到的原版方法呼叫（清單見本 script 的 UNMAPPED_METHODS）。")
     if failures:
         print(f"\n共 {failures} 個 Rhino 區塊宣告問題（規則見 docs/collaboration/VERIFIED_FORMATS.md 的 Rhino 段落）。")
+    if failures or method_failures:
         return 1
-    print("KubeJS Rhino 區塊宣告檢查通過。")
+    print("KubeJS Rhino 區塊宣告與原版方法檢查通過。")
     return 0
 
 
