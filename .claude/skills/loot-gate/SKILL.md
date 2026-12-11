@@ -86,6 +86,7 @@ python3 -I .claude/skills/loot-gate/audit_loot.py <WORK_DIR>/mods --mod <jar 名
 3. 讀 `logs/kubejs/server.log` 的 `[probe]` 行：
    - 結構：關掉的結構 `biomes=0`，對照組（同 tag 的原版結構，或同一個 mod 沒關的結構）要大於 0。
    - 戰利品：用 `LootTable#getRandomItems` 抽樣，會跑 Forge 的 loot modifier，所以注入的東西也算得到。**一定要有一個保證會出目標物品的對照表**，全部是 0 不代表擋住了，可能只是探針數錯。
+   - 有些 mod 的 loot entry 和 loot modifier 要找到玩家才會給東西。Apotheosis 的詞綴與寶石（`GemLootPoolEntry.findPlayer`）依序找 `THIS_ENTITY`、`KILLER_ENTITY` 等參數，沒有玩家就什麼都不給，連對照表也開出 0。這種情況用 `FakePlayerFactory.getMinecraft(level)` 塞進 `THIS_ENTITY`（2026-12-11 驗 Apotheosis Adventure 時踩到）。
 4. 主世界的結構也可以用 RCON 的 `locate structure <id>` 確認，應該回「Could not find」。下界、終界要 `execute in`，不在白名單裡，改用探針。
 5. 驗完刪掉探針，再 `packwiz refresh` 一次。
 
