@@ -40,9 +40,10 @@ OUT = Path("config/ftbquests/quests/chapters/contracts.snbt")
 QM_OUT = Path("config/ftbquests/quests/chapters/quartermaster.snbt")
 COIN = "egsf:star_coin"
 
-# ID：章節 C000…，任務 C1…，task C2…，reward C3…。
-CHAPTER_ID = "C000000000000001"
-QM_CHAPTER_ID = "C000000000000002"
+# ID：章節 4000…，任務 41…，task 42…，reward 43…。開頭不能是 8–F：FTB Quests 用
+# Long.parseLong(s, 16) 讀 ID，超出 signed long 會被換成隨機 ID（2026-12-12 改，原本是 C0…–C3…）。
+CHAPTER_ID = "4000000000000001"
+QM_CHAPTER_ID = "4000000000000002"
 GROUP_ID = "6F00000000000002"  # 公會設施（chapter_groups.snbt）
 
 # 合約板入口：Ch1「本部驗收：E 級」之後。
@@ -185,6 +186,36 @@ SHOP = [
          ("終界印記 ×4", "egsf:shelf_seal_end", 20, CH5, "Ch5",
           ("item", "egsf:shelf_seal_end", 4), 0,
           "終界書架用的。附魔台的上限到 100 級，也就是 Apotheosis 的頂。"),
+     ]),
+    # 2026-12-11（Project Maintainer 決定）：前鋒的附魔附魔台本來就打得出來，上限跟著書架印記走，
+    # 所以這裡賣的是「指定要哪一本」，等級壓在原版上限、低於那一章附魔台打得到的。
+    # 冰刺、狂戰士之怒是 Apotheosis 的胸甲附魔（原本上限都是 3，IcyThornsEnchant／
+    # BerserkersFuryEnchant#getMaxLevel），只賣低等級。狂戰士之怒每次發動自傷 2.5^等級
+# （BerserkersFuryEnchant 的 Math.pow(2.5, level)），III 級一次 15.6，所以只賣 I。
+    # 不賣：掃蕩之刃（Better Combat 改了橫掃）、反射／盾擊（只有長劍線拿盾）、
+    # 生命修補（太強，也會搶走金錢修補的用途）。
+    ("前鋒營：第一課", "minecraft:enchanted_book",
+     "前鋒的附魔附魔台都打得出來，這裡賣的是不用碰運氣、指定要哪一本。等級不會超過那一章附魔台打得到的。", [
+         ("鋒利 IV", "minecraft:enchanted_book", 6, CH2, "Ch2",
+          ("book", "minecraft:sharpness", 4, "附魔書：鋒利 IV"), 0, "砍得更痛，什麼都砍。"),
+         ("保護 III", "minecraft:enchanted_book", 6, CH2, "Ch2",
+          ("book", "minecraft:protection", 3, "附魔書：保護 III"), 0, "什麼傷害都少吃一點。"),
+         ("耐久 III", "minecraft:enchanted_book", 6, CH2, "Ch2",
+          ("book", "minecraft:unbreaking", 3, "附魔書：耐久 III"), 0, "大傢伙揮一下就掉一格耐久，這本讓它撐久一點。"),
+         ("火焰附加 II", "minecraft:enchanted_book", 8, CH3, "Ch3",
+          ("book", "minecraft:fire_aspect", 2, "附魔書：火焰附加 II"), 0, "砍中的目標會著火。"),
+     ]),
+    ("前鋒營：第二課", "minecraft:enchanted_book",
+     "站在最前面的人要的東西。胸甲的兩本是 Apotheosis 的附魔，附魔台很難打出來。", [
+         ("鋒利 V", "minecraft:enchanted_book", 12, CH4, "Ch4",
+          ("book", "minecraft:sharpness", 5, "附魔書：鋒利 V"), 0, "原版的頂，再上去要自己去附魔台打。"),
+         ("保護 IV", "minecraft:enchanted_book", 12, CH4, "Ch4",
+          ("book", "minecraft:protection", 4, "附魔書：保護 IV"), 0, "原版的頂，扛 Boss 的基本盤。"),
+         ("冰刺 II", "minecraft:enchanted_book", 12, CH4, "Ch4",
+          ("book", "apotheosis:icy_thorns", 2, "附魔書：冰刺 II"), 0, "胸甲用。打你的人會被凍慢，隊友比較好收尾。"),
+         ("狂戰士之怒", "minecraft:enchanted_book", 16, CH5, "Ch5",
+          ("book", "apotheosis:berserkers_fury", 1, "附魔書：狂戰士之怒"), 0,
+          "胸甲用。挨打的時候會暴怒：自己先掉一顆多心，換來 25 秒的抗性、力量和速度，冷卻 45 秒。"),
      ]),
 ]
 
@@ -383,7 +414,7 @@ def build() -> dict[Path, str]:
     def ids():
         nonlocal n
         n += 1
-        return (f"C1{n:014X}", f"C2{n:014X}", f"C3{n:014X}")
+        return (f"41{n:014X}", f"42{n:014X}", f"43{n:014X}")
 
     entry_q, entry_t, _ = ids()
     contracts.append(quest_block(
@@ -393,7 +424,7 @@ def build() -> dict[Path, str]:
               "星輝幣拿去隔壁的軍需處花，換開大面額也在那裡。"),
         x=0.0, y=-4.2, deps=[ENTRY_AFTER],
         tasks=[checkmark_task(entry_t, "看過合約板")],
-        rewards=[item_reward(f"C3{n:014X}", COIN, 2)],
+        rewards=[item_reward(f"43{n:014X}", COIN, 2)],
     ))
 
     # 版面：部門排成一欄一欄，公告在上；合約在公告下方排成扇形。

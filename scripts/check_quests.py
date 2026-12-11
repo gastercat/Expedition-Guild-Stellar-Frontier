@@ -3,6 +3,8 @@
 
 結構檢查，所有章節都跑：
 - ID 定義不可重複（chapters/*.snbt 與 data.snbt）。
+- ID 開頭不可是 8–F：FTB Quests 用 Long.parseLong(s, 16) 讀 ID，超出 signed long
+  的 ID 每次啟動都會被換成隨機 ID 並寫回檔案，玩家進度跟著不見。
 - 每個 GameStage 只能由一個任務發放（`gamestage add @s <stage>`）。
 - 依賴必須指向存在的 quest。
 
@@ -33,6 +35,7 @@ NODE_GAP = 1.15
 LINE_CLEAR = 0.55
 
 ID_DEF_RE = re.compile(r'^\s*id: "([0-9A-F]{16})"', re.M)
+ANY_ID_RE = re.compile(r'"([0-9A-F]{16})"')
 STAGE_RE = re.compile(r"gamestage add @s ([a-z0-9_.]+)")
 
 
@@ -122,6 +125,14 @@ def main():
             if qid in seen:
                 errors.append(f"ID 重複定義：{qid}")
             seen.add(qid)
+
+    for p in sorted(QUESTS.rglob("*.snbt")):
+        for qid in sorted(set(ANY_ID_RE.findall(p.read_text(encoding="utf-8")))):
+            if qid[0] in "89ABCDEF":
+                errors.append(
+                    f"{p.relative_to(QUESTS)}: ID {qid} 開頭是 8–F，超出 signed long。"
+                    "FTB Quests 會在啟動時把它換成隨機 ID，請改成開頭 0–7 的 ID"
+                )
 
     stage_owner = {}
     for name, text in texts.items():
