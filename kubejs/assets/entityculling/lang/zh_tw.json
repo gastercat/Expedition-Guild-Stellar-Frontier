@@ -1,4 +1,6 @@
 {
   "text.entityculling.solidLeaves": "實心樹葉",
-  "text.entityculling.solidLeaves.tooltip": "開啟時，剔除計算會把樹葉當成實心方塊。可以提升森林裡的效能，但也可能造成畫面問題。適合把「透明樹葉」關掉，或使用茂密樹葉資源包的時候。"
+  "text.entityculling.solidLeaves.tooltip": "開啟時，剔除計算會把樹葉當成實心方塊。可以提升森林裡的效能，但也可能造成畫面問題。適合把「透明樹葉」關掉，或使用茂密樹葉資源包的時候。",
+  "text.entityculling.forceDisplayCulling": "強制對展示實體剔除",
+  "text.entityculling.forceDisplayCulling.tooltip": "開啟後，將為沒有邊界框的展示實體分配預設邊界框以用於剔除目的。這可以提高未正確設定展示實體的地圖/伺服器的效能，但可能會導致視覺問題。"
 }

@@ -48,5 +48,7 @@
   "tag.item.forge.vegetables.carrot": "胡蘿蔔",
   "tag.item.forge.vegetables.onion": "洋蔥",
   "tag.item.forge.vegetables.potato": "馬鈴薯",
-  "tag.item.forge.vegetables.tomato": "番茄"
+  "tag.item.forge.vegetables.tomato": "番茄",
+  "block.farmersdelight.gleaming_salad_block": "閃亮沙拉",
+  "item.farmersdelight.gleaming_salad": "碗裝閃亮沙拉"
 }

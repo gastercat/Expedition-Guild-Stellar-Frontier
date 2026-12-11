@@ -246,7 +246,11 @@ hash = "47507b7d6467c4218b3faa94ff4be8323832190cba87dd942eafc8ab79b0ceab"
 
 [[files]]
 file = "kubejs/assets/create/lang/zh_tw.json"
-hash = "b0795fc5e2dea9b2e9c503a237c8a871376268740480fb6fbc2bde761ac35ceb"
+hash = "df3db28c9ad515189877a1c63d13074d36c46088721365ecb94a1d74dd3f697c"
+
+[[files]]
+file = "kubejs/assets/create_connected/lang/zh_tw.json"
+hash = "48c0cd8fd754804692c371970d3a8471932e8e78d0bcbe17dd1479a6d0428343"
 
 [[files]]
 file = "kubejs/assets/createtaczauto/lang/zh_tw.json"
@@ -410,11 +414,11 @@ hash = "97d35016e67322e3a372d02e334b8e174cfddd696eca858c6e3bbae4b9c68873"
 
 [[files]]
 file = "kubejs/assets/entityculling/lang/zh_tw.json"
-hash = "bdc81b8ca53df0a9118bcf66d223c4d22b5f32f7d4ebbcc7a32631f00d74e52d"
+hash = "7ea769f167d284517bcdd56f7fcfd2c1b382ddd2ed0006287b34a9e2e53708fe"
 
 [[files]]
 file = "kubejs/assets/farmersdelight/lang/zh_tw.json"
-hash = "4d51cbf168f6c9ea4f2fd797d928c7de1df269904386687b3b1343dfda290978"
+hash = "1e24a8cb3ab7b7df26db1fc79ef837d0c6f3dc320932dae5ceb99fef09d2abae"
 
 [[files]]
 file = "kubejs/assets/ftbchunks/lang/zh_tw.json"
@@ -466,15 +470,23 @@ hash = "cf1000beb64eed9060454ff3d63bb45418b38218cb01422d630a406b231b4fda"
 
 [[files]]
 file = "kubejs/assets/irons_spellbooks/lang/zh_tw.json"
-hash = "a9ab226474ec6393b11e7d24c4372907c185eb239e49f8c2ae0bcfaa7fa495a5"
+hash = "3735cabc2713a5d21b03031ae9f3154193b79f08b224a6a0a88725a2811c0e06"
 
 [[files]]
 file = "kubejs/assets/itemfilters/lang/zh_tw.json"
 hash = "5de193fe67f5ad8293b11ea3599bb5c5f3a21d44d1e1566a38e6f8dd868cbbef"
 
 [[files]]
+file = "kubejs/assets/jade/lang/zh_tw.json"
+hash = "7291064927b14a544d066e0d2365f61da49c65c754ab2ccbf8c872323633c28a"
+
+[[files]]
 file = "kubejs/assets/jamlib/lang/zh_tw.json"
 hash = "c4d9761891ef58b838271ef376b0411349334c1ace81d2a646febbfc9ed559d6"
+
+[[files]]
+file = "kubejs/assets/jei/lang/zh_tw.json"
+hash = "eaa17f1e8bebd4a1a3fd91a841ddbfdc1fd88ecfed1d42892cf8348970ee6dca"
 
 [[files]]
 file = "kubejs/assets/legendarytooltips/frame_definitions.json"
@@ -545,12 +557,20 @@ file = "kubejs/assets/sodium/lang/zh_tw.json"
 hash = "74d6eb3e9c1667c61a48b2b3f91c5932ce4bc2d389941a8d132e31bf737db574"
 
 [[files]]
+file = "kubejs/assets/sophisticatedbackpacks/lang/zh_tw.json"
+hash = "6758395312479a25386d98f6be0aa58b84437b47d6e6d10e2b03d35dac279e5a"
+
+[[files]]
+file = "kubejs/assets/tacz/lang/zh_tw.json"
+hash = "4d87b2d490314b821ed1d976fb60c864cb0e5ff7558fb42fe968e363ec561e30"
+
+[[files]]
 file = "kubejs/assets/terramity/lang/zh_tw.json"
 hash = "2719ddf489cc566771a8c77d70bf7274d54e93efb1988fc2d55aa9114f105382"
 
 [[files]]
 file = "kubejs/assets/twilightforest/lang/zh_tw.json"
-hash = "ead0ca3a44d3519aa8a41a9e88011c4b0d0da49002cd5ee96fecc11583bad66d"
+hash = "f0e302f4aa34cd7d61efc60361ce479e6340376c8bdb9c8bf799a31d86a5ef25"
 
 [[files]]
 file = "kubejs/assets/twilightforest/shaders/core/aurora/aurora.fsh"
@@ -562,7 +582,7 @@ hash = "b797776bc133ae94a9ca30159d7cf4738300174f3b7d86907acade39919e1ef9"
 
 [[files]]
 file = "kubejs/assets/waystones/lang/zh_tw.json"
-hash = "b678dcf260ca9991fb31fd49d500c9a4566d21380f61df717716b5e1d8eeea7e"
+hash = "5c2b9f74e52d1b19281149ef4eb0f1aadab30b2bafb3acbc0a9f1596a1b08ee7"
 
 [[files]]
 file = "kubejs/assets/xaerobetterpvp/lang/zh_tw.json"

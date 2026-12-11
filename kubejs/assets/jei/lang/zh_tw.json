@@ -1,0 +1,16 @@
+{
+  "jei.tooltip.show.all.recipes.hotkey": "按“%s”以顯示所有配方。",
+  "jei.tooltip.liquid.flowing": "%s (流動中)",
+  "jei.tooltip.item.search.aliases": "搜尋別名：",
+  "jei.tooltip.lookupHistory.enable": "顯示JEI查詢歷史",
+  "jei.tooltip.lookupHistory.disable": "隱藏JEI查詢歷史",
+  "jei.tooltip.lookupHistory.usage": "顯示最近用於查詢配方的原料列表。",
+  "gui.jei.category.recipe.crashed": "該配方已崩潰。請檢視客戶端日誌以瞭解詳情。",
+  "description.jei.wooden.door.1": "木門可以阻止怪物進入你的建築。\\n測試用語句。",
+  "description.jei.wooden.door.2": "右擊木門會將其從關閉狀態變為開啟狀態，反之亦然。",
+  "description.jei.wooden.door.3": "可透過紅石電路開/關木門。",
+  "description.jei.debug.formatting.1": "測試%s格式化替換。",
+  "description.jei.debug.formatting.2": "測試%s %s多重格式化替換。",
+  "description.jei.debug.formatting.3": "%s巢狀測試",
+  "jei.alias.panda.spawn.egg": "瀕危物種"
+}
