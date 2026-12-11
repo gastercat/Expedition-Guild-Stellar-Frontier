@@ -1416,9 +1416,9 @@
 		x: 1.5d
 		y: -6.4d
 	}, {
-		dependencies: ["4100000000000050", "3C00000000000001"]
-		description: ["交易終端要用終界之眼做，所以等你下得了地獄再說。打開終端，找到拍賣所，可以看所有人刊登的拍賣、出價，或是自己上架。上架要付 1 枚星輝幣，成交時公會抽 5%。好東西丟拍賣，小東西直接面對面交易就好。（Ch3 完成後開放）"]
-		icon: "lightmanscurrency:terminal"
+		dependencies: ["4100000000000050"]
+		description: ["拍賣台用木頭和玻璃就做得出來，右鍵打開就是全伺服器共用的拍賣所：可以看所有人刊登的拍賣、出價，或是自己上架。上架要付 1 枚星輝幣，成交時公會抽 5%。好東西丟拍賣，小東西直接面對面交易就好。之後用終界之眼做一台交易終端，走到哪都能逛拍賣所和大家的網路販賣機。"]
+		icon: "lightmanscurrency:auction_stand_oak"
 		id: "4100000000000051"
 		rewards: [{
 			count: 1
@@ -1432,10 +1432,10 @@
 				Count: 1
 				id: "itemfilters:tag"
 				tag: {
-					value: "lightmanscurrency:network_terminal"
+					value: "lightmanscurrency:auction_stand"
 				}
 			}
-			title: "背包裡有一台交易終端"
+			title: "背包裡有一座拍賣台"
 			type: "item"
 		}]
 		title: "交易所入門：拍賣所"
