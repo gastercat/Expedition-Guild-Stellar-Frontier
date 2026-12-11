@@ -72,5 +72,16 @@
   "config.waystones.worldGen.forceSpawnInVillages.tooltip": "盡早生成傳送石碑，確保幾乎每個村莊都有一個。這也表示傳送石碑通常會在村莊中央。",
   "config.waystones.client.disableTextGlow.tooltip": "開啟時，傳送石碑上的文字不再永遠以全亮度顯示。",
   "config.waystones.compatibility.displayWaystonesOnJourneyMap.tooltip": "開啟時，每個啟動過的傳送石碑都會建立一個 JourneyMap 路徑點。",
-  "config.waystones.compatibility.preferJourneyMapIntegration.tooltip": "開啟時，只有沒裝「JourneyMap Integration」才會建立 JourneyMap 路徑點。"
+  "config.waystones.compatibility.preferJourneyMapIntegration.tooltip": "開啟時，只有沒裝「JourneyMap Integration」才會建立 JourneyMap 路徑點。",
+  "config.waystones.cooldowns.warpPlateUseTime": "傳送石板充能時間",
+  "config.waystones.compatibility.preferJourneyMapIntegration": "‘JourneyMap Integration’模組更好",
+  "waystones.map.untitled_waystone": "未命名的傳送石碑",
+  "config.jade.plugin_waystones.waystone": "傳送石碑",
+  "config.waystones.cooldowns.inventoryButtonCooldown": "背包按鈕冷卻時間",
+  "config.waystones.inventoryButton": "背包按鈕",
+  "config.waystones.inventoryButton.inventoryButton": "背包按鈕模式",
+  "config.waystones.inventoryButton.warpButtonX": "傳送按鈕X位置",
+  "config.waystones.inventoryButton.warpButtonY": "傳送按鈕Y位置",
+  "config.waystones.inventoryButton.creativeWarpButtonX": "創造模式傳送按鈕X位置",
+  "config.waystones.inventoryButton.creativeWarpButtonY": "創造模式傳送按鈕Y位置"
 }

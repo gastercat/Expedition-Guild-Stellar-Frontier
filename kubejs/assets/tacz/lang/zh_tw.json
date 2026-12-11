@@ -1,0 +1,6 @@
+{
+  "config.tacz.client.render.ocular_inflate_enable": "啟用目鏡方塊膨脹",
+  "config.tacz.client.render.ocular_inflate_enable.desc": "如果開鏡時出現閃爍的黑斑，可以嘗試開啟此項。\n載入第一人稱配件模型時會膨脹目鏡方塊以填補細縫。修改後需過載客戶端資源。",
+  "config.tacz.client.render.ocular_inflate": "目鏡方塊膨脹量",
+  "config.tacz.client.render.ocular_inflate.desc": "在原有 inflate 上追加的膨脹量，使用 Bedrock 模型單位。需啟用目鏡方塊膨脹，修改後需過載客戶端資源。"
+}
