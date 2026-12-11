@@ -909,6 +909,30 @@
 		title: "軍需處：補發配給"
 		x: 1.5d
 		y: -2.4d
+	}, {
+		can_repeat: true
+		dependencies: ["5D00000000000001"]
+		description: ["討伐課開始接懸賞了。野外有幾隻怪不知道從哪弄來一身好裝備，公會花了點功夫把牠們引進門裡，交 8 枚星輝幣就發你一張懸賞令。三波各有一隻詞綴頭目：先是穿重甲的殭屍，再來是拿好弓的骷髏，最後是女巫。打倒頭目會掉牠身上的詞綴裝備，門關上前再送一顆寶石，剛好塞進神裝的寶石孔。頭目的稀有度看運氣，最高到稀有（rare）。找塊平地、用牆圍起來再開門，每一波有時限，打輸了再來申請就好。懸賞令一樣照申請當下、隊伍在線的人數發。"]
+		icon: "apotheosis:gem"
+		id: "5A00000000000038"
+		rewards: [{
+			command: "egsf_warrant ch5_affix_bounty"
+			elevate_perms: true
+			id: "5C00000000000038"
+			team_reward: true
+			type: "command"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 8L
+			id: "EE00000000000586"
+			item: "egsf:star_coin"
+			title: "交 8 枚星輝幣"
+			type: "item"
+		}]
+		title: "討伐課：詞綴懸賞"
+		x: 8.0d
+		y: 0.0d
 	}]
 	title: "第 5 章：災變與龍"
 }

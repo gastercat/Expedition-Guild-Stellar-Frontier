@@ -50,5 +50,16 @@
   "item.egsf.star_coin_platinum.initial": "p",
   "item.egsf.star_coin_platinum.plural": "Platinum Star Coins",
   "item.egsf.star_coin_astral.initial": "a",
-  "item.egsf.star_coin_astral.plural": "Astral Star Coins"
+  "item.egsf.star_coin_astral.plural": "Astral Star Coins",
+  "egsf.ch5_affix_bounty": "Affix Bounty: Chapter 5",
+  "egsf.ch5_affix_bounty_squad": "Affix Bounty: Chapter 5 (Squad)",
+  "egsf.ch5_affix_bounty_full": "Affix Bounty: Chapter 5 (Full Party)",
+  "egsf.ch6_affix_bounty": "Affix Bounty: Chapter 6",
+  "egsf.ch6_affix_bounty_squad": "Affix Bounty: Chapter 6 (Squad)",
+  "egsf.ch6_affix_bounty_full": "Affix Bounty: Chapter 6 (Full Party)",
+  "egsf.gateway_reward.ch4": "An uncommon affix item",
+  "egsf.gateway_reward.ch5": "A rare affix item and a gem",
+  "egsf.gateway_reward.ch6": "A rare or better affix item and a gem",
+  "egsf.gateway_reward.bounty_ch5": "A gem",
+  "egsf.gateway_reward.bounty_ch6": "A rare or better gem"
 }

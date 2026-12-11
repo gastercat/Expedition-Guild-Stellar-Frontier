@@ -40,6 +40,8 @@ BASE_GATES = [
     "ch6_ignis",
     "ch6_netherite_monstrosity",
     "ch6_lightning_dragon",
+    "ch5_affix_bounty",
+    "ch6_affix_bounty",
 ]
 
 # 後綴 -> (怪與獎勵的倍率, 時限倍率)。Project Maintainer 2026-12-08 決定。
@@ -70,6 +72,9 @@ def scale_rewards(rewards: list, factor: float, suffix: str) -> None:
             stack["count"] = scaled(stack["count"], item_factor)
         if "experience" in reward:
             reward["experience"] = scaled(reward["experience"], factor)
+        # loot table 獎勵（例如詞綴裝備、寶石）照人數多抽幾次：單人 1、小隊與滿隊 2。
+        if reward.get("type") == "gateways:loot_table" and "rolls" in reward:
+            reward["rolls"] = scaled(reward["rolls"], factor)
 
 
 def build_variant(base: dict, suffix: str, factor: float, time_factor: float) -> dict:

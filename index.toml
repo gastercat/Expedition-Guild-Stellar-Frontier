@@ -98,11 +98,11 @@ hash = "7500da1e979b7a8069a706e1038ff126373c6ee3f9c21e2918b3cab0d670abd4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "d139201f823dad4b4752eae56d8ebc3e701e29670b3f2b34166c2ef3da982c9c"
+hash = "c3c9abe00089380ef345e1a980fe46677f9d1deb9db4960f01df62e182ec0ec5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "a19e346226019a5d9eb90bda8d97a3e341e197474044eab9b36b001bdb5660dc"
+hash = "cde34f94525e8e8072b98e9dc065a144258003b3c1aab726c7fde965ae1ca4f5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -190,11 +190,11 @@ hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "de5c2ef545cc71d30efeb1394ba396e3eee4233bc98c8fb75cc39892c4d02419"
+hash = "3a33e246da90c7f5544d122e6e7d5e38afa76eb9b722cd821d352d74c144500d"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "0b5cb23098eb2fcebcad097b941ea4ddd9f0e82fe2dc19e6885e9460bf536372"
+hash = "5ba239b36583f5a20a4a9f9416dcdf3ea30bffde186449650c0527a207ca1ec3"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -706,87 +706,131 @@ hash = "94cfa02305f758d3bbd47e6050cc70df87dc60b378dc170e5527d7b546265417"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch4_dead_king.json"
-hash = "82e556feb090a31727836f05841a39903a8beafa5b573a6f94f3c5aada1b3a38"
+hash = "e05824137b5730a1c60efff0dd6be114b79a56292a561a4b23052d4ebd7fd6d5"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch4_dead_king_full.json"
-hash = "19047a415f1bcf80e8d67c5ee57ba11b11d902908a1fad018a98f532b7a5d04e"
+hash = "a88b3598dc9c00e062954e873762c5660b5da525f8fa43db8df4234e6bd7db7f"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch4_dead_king_squad.json"
-hash = "13a88e7d56287dabb26d9fd96a3061bfcaaa63e58aaeeb02759deedcef163706"
+hash = "4ee7dd5d3c1658818c82032ff9ffe9a3d7f1899a95999ff6c16d1ff41dd44930"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch5_affix_bounty.json"
+hash = "fb8b1eee0195fde318969293980fe6f52047a3a90e6a28d2a703d090cf818bbe"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch5_affix_bounty_full.json"
+hash = "919812e4a8d6ce91bda7123964e71b0181172ce069753e1274a8dd3634131c09"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch5_affix_bounty_squad.json"
+hash = "215af7e9bd8df4c27a7ed30b899a2f112c52a3ad2b29bf8502c2a2d6735735b5"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch5_fire_dragon.json"
-hash = "143fb460603e277b7d33169f7ba3695678158d291c68a6ca3de1ea7cd3c5c603"
+hash = "0915e23b9e5791f435af7e6d948bc8874f5e0f74a19b1a8f0fb649ed17cebdd6"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch5_fire_dragon_full.json"
-hash = "c7a0dd5d56cf259f75f49ca50d7de6dfed878194e74cf8de0294aaa0f67e57fe"
+hash = "88aad56942a885e0dbcf5b6ef393b5b08f0429e30593274cf5c235e9d075abe5"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch5_fire_dragon_squad.json"
-hash = "08b70a2441213f26853e81eae8f6ff325a2dcc5f40feec021ecac0c91a1f6a8c"
+hash = "8dcf4e5a294f726171492916cd518587c5b77aff028456aa42a29f928c0ab2c5"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch5_scorched_vanguard.json"
-hash = "031f9566ee0161acab60cf4f99530f5115df9f82fe3e031f45c7ace4278b9683"
+hash = "e61d9245ec1ea59c1e6cca05594a10ed713eb7b06acf356aa60c4bcd63dabcdf"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch5_scorched_vanguard_full.json"
-hash = "de0ef2b906e651b0da78d028c5048400039887462df6ea1e19b845c9d9b1c31d"
+hash = "6a9aa0d7bf65e841c0524d832fd3f0149696671e6cd374a518a8bc2d23226397"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch5_scorched_vanguard_squad.json"
-hash = "4a376a7e4573bc3c16e1fc19e0d13066d41e821f3d69799827e8a34cade81085"
+hash = "90b314a54867e930022fcffb1bc36d7ff91f0405c1057bdccee72e76668dd813"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch6_affix_bounty.json"
+hash = "247a71b536ef7efb1fcaff6269550c823ed907af3824441a07decc2743511505"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch6_affix_bounty_full.json"
+hash = "0a8b4642826be746a3156d78141082a2d1ed56b96cc1465edcddb1f5401c6410"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch6_affix_bounty_squad.json"
+hash = "bb1fa6d324ad8982b3a3b189ad48b9c8928cbc6abef3760f6b6e8fb256759a9b"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_ice_dragon.json"
-hash = "a907120698ca94f8c5f3d584c7638a782585cd6374c501bdc7e72f62f2806a53"
+hash = "6b334e1ca352d70effbfc2bad2856f3bb5afb8c40457cc077b5303315d0d1cb5"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_ice_dragon_full.json"
-hash = "fc6aad1aa09b4514fbb1fee95d64e5870ef985a9d30c9ff3b91f00b132227ce9"
+hash = "1df7b045d47e06426b7698d1b3e8b2768f9ef6ecf5b3cf9c12cd2bc00fd248cb"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_ice_dragon_squad.json"
-hash = "ecf5683523a1ee8be96f61b7879a24433cd4901c719e83a4f3e1f3ac3e1a9922"
+hash = "b77c0b7124a94f372ecfb25cc08992d24cc6770a41f0a59ce82ab853d59cc3ad"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_ignis.json"
-hash = "6b6e71b7e36c0c0711fa8966863dcbfb1137fb7e890290396beca2d78c41d64a"
+hash = "0cb9b8cdbd81b84151214aea40c803a8f4adfe5a174e93a08d916e4caf6136fa"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_ignis_full.json"
-hash = "03fe8ec5c2c63ad1ed9ced795dfde12edbb98be6ea7ab52c88f688e8b05b02ab"
+hash = "e0ac5b674626f8fea92a7f47a1c275ba1d2a549da34482eb5c503b331dec312e"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_ignis_squad.json"
-hash = "4f00f91bbdc99994c2783e75d507aa697fa930b603c864329c230435f2d55f14"
+hash = "de54c4c36d6e93043eb358db0e121771c7a29b013aca17276d0c031c8abfd4ca"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_lightning_dragon.json"
-hash = "81e75ee39f2dd39da5c8b33c71499993a46023c11207d9596891ef2188f93d4e"
+hash = "760d9574353fb065ebedf42b55bb27f535e620cc449e5ec455492f9743fe8cc7"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_lightning_dragon_full.json"
-hash = "7aa6e1e8d77c4807f0a6a0557ee70b724e0f19b03151286cb3d3c95bbf41bad5"
+hash = "beea107dd6ed87ff3bc72da001dfb32f71d621b9d3d1ac6483b520eb329a9372"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_lightning_dragon_squad.json"
-hash = "0416fcea6f0499e8dd7f6487f31aca6944e3468b0d22bd3339bf633a079b3c55"
+hash = "bad8fee762fbb7b560b0b502e1d49fcd62a0589ac173648a7b4a71795a56c207"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_netherite_monstrosity.json"
-hash = "269f8bf9bd608df02f0bde7d1da1dfa712a69d31a16cabf2103af84009fc8f6d"
+hash = "352eda282306a4931497ec9ca05ec5d1b9c754f0b1559c5fc3a8661f338afc9c"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_netherite_monstrosity_full.json"
-hash = "77ac806efb3a1a94b794a64c3496abfc99c83e099a0267b42f6c8c01721fbe0b"
+hash = "14c8dec40fe4fc231c68f257a272eaae67731de73f57e87ca9639fb0dff871d0"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_netherite_monstrosity_squad.json"
-hash = "2ebf180db35ffe26b7d7532ce77896681c63f9f69a805732645e5926645b3118"
+hash = "b6fcaf2eabe6be0cc8d294e5d80f1e4ece44d48b5d258136c361e0c08dc5195c"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/gateway_rewards/bounty_ch5.json"
+hash = "c0889afc2718566a35d197690d9137c7430fb6a30a91fd240058583d34603de9"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/gateway_rewards/bounty_ch6.json"
+hash = "b7b53a8713ea3c02b8bb5ca8d5a844aa1d033a308d72039bc3c682dc20828349"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/gateway_rewards/ch4.json"
+hash = "5c23e22ec2ba7a7c437bd787732669a471abc56f6e77406cc53216ce8ac44da3"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/gateway_rewards/ch5.json"
+hash = "a584e7cef5829731826bc48a1ea3a8b53c2cb3329347ca69c4ec92f0275c1667"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/gateway_rewards/ch6.json"
+hash = "979b5e53e91879ed4a8cf2bcd1ce1470e7cccb6311544775f941deb8940cf955"
 
 [[files]]
 file = "kubejs/data/egsf/loot_tables/iss/better_ink.json"
@@ -1050,7 +1094,7 @@ hash = "589927144f02d8886c75cddc9926a346395b1e91291b48c1a4b8c4b8a5c6962a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gateways.js"
-hash = "f71648a2a475372368e722464f588364cf452e258b4091a2dae088d36ea17fb2"
+hash = "37c8d209c68f468070767f2b3126f3c1ce6d41c6ef0419129ef7e3198fcc51ae"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gear_durability_warning.js"

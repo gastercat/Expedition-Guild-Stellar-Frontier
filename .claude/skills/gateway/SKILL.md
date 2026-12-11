@@ -22,13 +22,14 @@ description: 新增或修改 EG:SF 的公會討伐令（Gateways to Eternity 的
 - **每一波考一個職業**：成群的近戰怪讓前鋒卡位，遠程怪（骷髏、流髑）讓銃士優先處理，女巫這類「看得到的魔法威脅」交給奧術師。魔法和無視護甲的敵人要克制，那是 RC 讓前鋒崩潰的原因。
 - **不要放會飛的怪**（幻翼、惱鬼、龍）：`leash_range` 會一直把牠們拉回去。會飛的 Boss 由 script 在門外召喚，不放進波次。
 - **不要放會爬牆的怪**（蜘蛛）：防線會失去意義。
+- **Apotheosis 的 Boss 先用探針生成一次**：`apotheosis:overworld/stray` 會騎一隻蜘蛛，`createBoss` 回傳的是蜘蛛，等於把會爬牆的怪放進門裡（2026-12-11 踩到）。Boss 的稀有度由它自己的 `min_rarity`～`max_rarity` 決定，門不能指定。
 - **怕太陽的不死族一定要戴頭盔**（殭屍、骷髏、流髑等），寫法見 `VERIFIED_FORMATS.md`。玩家可能白天開門，沒戴的話一出門就被燒。
 - **時限**：`max_wave_time` 到了還沒清完，門就失敗。怪變多時時限要一起拉長；逾時太常發生，先調時限，不要先砍怪。
 - **自訂名稱**：用 `CustomName` 加翻譯鍵，`desc` 用同一個鍵；新的鍵加進 `kubejs/assets/egsf/lang/zh_tw.json` 和 `en_us.json`。門自己的名稱鍵是 ID 把 `:` 換成 `.`。
 
 ## 3. 人數縮放
 
-- 每張討伐令有三道門：`<id>.json` 是單人版，也是唯一要手改的檔案；`<id>_squad.json`（2–3 人）和 `<id>_full.json`（4 人以上）由 `python3 scripts/build_gateway_variants.py` 產生，數量 2 隻以上的怪和獎勵 ×1.5／×2，有加量的那一波時限 ×1.25／×1.5。改完單人版一定要重跑，`--check` 可以確認產生的檔案沒過期。新的討伐令加進 script 的 `BASE_GATES`、`eg_gateways.js` 的 `GATE_WARRANTS`，並在兩個語言檔補 `_squad`、`_full` 的名稱。
+- 每張討伐令有三道門：`<id>.json` 是單人版，也是唯一要手改的檔案；`<id>_squad.json`（2–3 人）和 `<id>_full.json`（4 人以上）由 `python3 scripts/build_gateway_variants.py` 產生，數量 2 隻以上的怪和獎勵 ×1.5／×2，有加量的那一波時限 ×1.25／×1.5；`gateways:loot_table` 獎勵的 `rolls` 也照同樣倍率（1 → 2）。改完單人版一定要重跑，`--check` 可以確認產生的檔案沒過期。新的討伐令加進 script 的 `BASE_GATES`、`eg_gateways.js` 的 `GATE_WARRANTS`，並在兩個語言檔補 `_squad`、`_full` 的名稱。
 - 小怪的血量不再依人數加乘（2026-12-08 起），人多靠怪變多。只有 1 隻的怪（Boss、龍的使者）三道門都一樣。
 - 放進新的 Boss 前，先反編譯它的 `finalizeSpawn`，看它是不是自己就會依人數加血（死者之王會）。會的話，把它的 entity ID 加進 `GATE_SELF_SCALING`，不然血量會被乘兩次。
 - 反編譯用 `python3 scripts/find_in_jars.py --javap <class> --mod <mod> --code`，找 `getPlayers`、`MULTIPLY_TOTAL`、`m_21153_`（`setHealth`）這類呼叫。
