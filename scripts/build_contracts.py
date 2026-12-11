@@ -7,7 +7,7 @@
 `kubejs/startup_scripts/eg_star_coin.js`）。2026-12-10 跟 Project Maintainer
 定案：第一版只有交物品的合約，討伐課之後再加。
 
-軍需處（2026-12-11）是花星輝幣的地方：兌換櫃檯（從合約板搬過來，ID 不變）
+軍需處（2026-12-11）是花星輝幣的地方：交易所入門（2026-12-12 取代兌換櫃檯）
 和商店。商店不賣合約板收的東西，避免兩邊來回套利；有戰力的商品用
 `repeat_cooldown` 限購。兩章共用同一個 ID 計數器。
 
@@ -49,19 +49,38 @@ GROUP_ID = "6F00000000000002"  # 公會設施（chapter_groups.snbt）
 # 合約板入口：Ch1「本部驗收：E 級」之後。
 ENTRY_AFTER = "1A0000000000001B"
 
-# 兌換櫃檯（2026-12-10，2026-12-11 搬到軍需處）：工作台只有 9 格，做不出 10 換 1 的配方，所以用
-# 不冷卻的可重複任務換。(標題, 交出的物品, 數量, 拿到的物品, 數量, 描述)
-PLATINUM = "egsf:star_coin_platinum"
-ASTRAL = "egsf:star_coin_astral"
-EXCHANGES = [
-    ("換成白金星輝幣", COIN, 10, PLATINUM, 1,
-     "10 枚星輝幣換 1 枚白金星輝幣，存起來比較不佔位子。"),
-    ("換開白金星輝幣", PLATINUM, 1, COIN, 10,
-     "1 枚白金星輝幣換回 10 枚星輝幣。軍需處和討伐令只收星輝幣，付錢前先來這裡換開。"),
-    ("換成星界星輝幣", PLATINUM, 10, ASTRAL, 1,
-     "10 枚白金星輝幣換 1 枚星界星輝幣，等於 100 枚星輝幣。"),
-    ("換開星界星輝幣", ASTRAL, 1, PLATINUM, 10,
-     "1 枚星界星輝幣換回 10 枚白金星輝幣。"),
+# 兌換櫃檯（2026-12-10，2026-12-11 搬到軍需處，2026-12-12 拆掉）：Lightman's Currency 的 ATM
+# 換得開三種星輝幣（Project Maintainer 在遊戲裡確認），ATM 用鐵、玻璃片、紅石就做得出來，
+# 櫃檯就多餘了。原本 4 個任務的 ID 還是照順序配掉、不再使用，後面商品的 ID 才不會移位。
+RETIRED_EXCHANGES = 4
+
+# 交易所入門（2026-12-12，Project Maintainer 同意的五步）：Lightman's 自帶的說明書只講錢包
+# 和交易規則，沒教拍賣和玩家交易，所以在軍需處上方排一列教學。物品任務不收走東西，
+# 拿在背包裡就算完成。交易終端要終界之眼，拍賣那一步等 Ch3 拿到下界通行證之後才開。
+# (標題, 圖示, 任務: ("tag", 標籤, 說明) 或 ("check", 說明), 報酬星輝幣, 額外前置, 描述)
+TUTORIAL = [
+    ("交易所入門：錢包", "lightmanscurrency:wallet_copper",
+     ("tag", "lightmanscurrency:wallet", "背包裡有一個錢包"), 1, None,
+     "星輝幣多了很佔格子，做個錢包裝起來。錢包裡的錢在 ATM、玩家商店和拍賣所都能直接付，"
+     "背包左邊會多一個錢包欄，放進去就不佔格子了。"),
+    ("交易所入門：ATM", "lightmanscurrency:atm",
+     ("tag", "lightmanscurrency:atm", "背包裡有一台 ATM"), 1, None,
+     "鐵、玻璃片和紅石就做得出來。打開 ATM 可以換開或湊整星輝幣、白金、星界三種面額，"
+     "也可以把錢存進銀行帳戶，出門打 Boss 就不怕死掉噴錢。"),
+    ("交易所入門：面對面交易", "minecraft:player_head",
+     ("check", "跟夥伴交易過一次"), 1, None,
+     "想跟隊友換東西，在聊天框打 /lctrade 對方的名字，對方點聊天框裡的訊息接受。"
+     "兩邊各放要給的東西和錢，雙方都按確認才會成交，誰也坑不了誰。交易完回來打勾。"),
+    ("交易所入門：開店", "lightmanscurrency:vending_machine",
+     ("tag", "lightmanscurrency:trader", "背包裡有一台販賣機或展示櫃"), 2, None,
+     "人不在線上也能做生意：做一台販賣機擺好，右鍵打開，把貨放進庫存，"
+     "在交易分頁設好每一格的價格。別人投錢就自動成交，錢存在機器裡，回來再收。"
+     "網路販賣機的商品還會出現在大家的交易終端上。"),
+    ("交易所入門：拍賣所", "lightmanscurrency:terminal",
+     ("tag", "lightmanscurrency:network_terminal", "背包裡有一台交易終端"), 1, "CH3",
+     "交易終端要用終界之眼做，所以等你下得了地獄再說。打開終端，找到拍賣所，"
+     "可以看所有人刊登的拍賣、出價，或是自己上架。上架要付 1 枚星輝幣，成交時公會抽 5%。"
+     "好東西丟拍賣，小東西直接面對面交易就好。"),
 ]
 
 # 軍需處商店（2026-12-11，Project Maintainer 同意的方向：用現有 mod 的東西開店，
@@ -334,6 +353,22 @@ def item_task(tid, title, item, count) -> str:
             "\t\t}")
 
 
+def tag_task(tid, title, tag) -> str:
+    # 物品標籤的寫法照 5.snbt 的「交出元素法杖」；不收走物品，拿著就完成。
+    return ("{\n"
+            f"\t\t\tid: {q(tid)}\n"
+            "\t\t\titem: {\n"
+            "\t\t\t\tCount: 1\n"
+            "\t\t\t\tid: \"itemfilters:tag\"\n"
+            "\t\t\t\ttag: {\n"
+            f"\t\t\t\t\tvalue: {q(tag)}\n"
+            "\t\t\t\t}\n"
+            "\t\t\t}\n"
+            f"\t\t\ttitle: {q(title)}\n"
+            "\t\t\ttype: \"item\"\n"
+            "\t\t}")
+
+
 def item_reward(rid, item, count) -> str:
     return ("{\n"
             f"\t\t\tcount: {count}\n"
@@ -421,7 +456,7 @@ def build() -> dict[Path, str]:
         qid=entry_q, title="公會合約板", icon="minecraft:writable_book",
         desc=("本部大廳的那面軟木板上，釘滿了各部門的訂單。交貨就發星輝幣，"
               "公會自己的錢，只有這裡發得出來。每張合約都能重複接，但交完要等一陣子，部門也會跟著章節一個一個開放。"
-              "星輝幣拿去隔壁的軍需處花，換開大面額也在那裡。"),
+              "星輝幣拿去隔壁的軍需處花，換開大面額用 ATM。"),
         x=0.0, y=-4.2, deps=[ENTRY_AFTER],
         tasks=[checkmark_task(entry_t, "看過合約板")],
         rewards=[item_reward(f"43{n:014X}", COIN, 2)],
@@ -452,13 +487,14 @@ def build() -> dict[Path, str]:
                 rewards=[item_reward(cr, COIN, pay)],
             ))
 
-    # 兌換櫃檯的 ID 在這裡先配好（跟 2026-12-10 放在合約板時一樣），
-    # 再配軍需處的入口，所以兌換任務要等入口的 ID 出來才組。
-    exchange_ids = [ids() for _ in EXCHANGES]
+    # 拆掉的兌換櫃檯的 ID 在這裡照樣配掉（跟 2026-12-10 放在合約板時一樣），
+    # 再配軍需處的入口。
+    for _ in range(RETIRED_EXCHANGES):
+        ids()
     qm_q, qm_t, qm_r = ids()
     qm.append(quest_block(
         qid=qm_q, title="軍需處", icon="minecraft:barrel",
-        desc=("軍需處的櫃檯只收星輝幣。上面一排是兌換櫃檯，大面額在這裡換開；"
+        desc=("軍需處的櫃檯只收星輝幣。上面一排是交易所入門，教你錢包、ATM、玩家交易和拍賣所；"
               "下面是商店，跟著章節一排一排開放。合約板收的東西這裡不賣，"
               "金蘋果和遺物鑑定這種好東西有限購。"),
         # 8 欄時最外側的欄離中間 21 格，入口放高一點，連線才不會擦過隔壁欄的公告
@@ -466,15 +502,6 @@ def build() -> dict[Path, str]:
         tasks=[checkmark_task(qm_t, "看過軍需處")],
         rewards=None,
     ))
-    for i, ((eq, et, er), (title, give, give_n, get, get_n, desc)) in enumerate(zip(exchange_ids, EXCHANGES)):
-        qm.append(quest_block(
-            qid=eq, title=title, icon=get, desc=f"{desc}隨時可以換，沒有等待時間。",
-            x=(i - (len(EXCHANGES) - 1) / 2) * 1.5, y=-6.4,
-            deps=[qm_q], repeat=True, cooldown=0,
-            tasks=[item_task(et, f"交出 {give_n} 枚", give, give_n)],
-            rewards=[item_reward(er, get, get_n)],
-        ))
-
     cols = len(SHOP)
     for col_i, (cat, icon, notice, items) in enumerate(SHOP):
         hx = (col_i - (cols - 1) / 2) * 6.0
@@ -499,6 +526,20 @@ def build() -> dict[Path, str]:
                 tasks=[item_task(st, f"付 {price} 枚星輝幣", COIN, price)],
                 rewards=[shop_reward(sr, spec)],
             ))
+
+    # 交易所入門排在所有商品之後，新 ID 接在最後面。
+    prev = qm_q
+    for i, (title, icon, task, pay, extra, desc) in enumerate(TUTORIAL):
+        tq, tt, tr = ids()
+        deps = [prev] + ([CH3] if extra == "CH3" else [])
+        gate = "（Ch3 完成後開放）" if extra == "CH3" else ""
+        qm.append(quest_block(
+            qid=tq, title=title, icon=icon, desc=f"{desc}{gate}",
+            x=(i - (len(TUTORIAL) - 1) / 2) * 1.5, y=-6.4, deps=deps,
+            tasks=[tag_task(tt, task[2], task[1]) if task[0] == "tag" else checkmark_task(tt, task[1])],
+            rewards=[item_reward(tr, COIN, pay)],
+        ))
+        prev = tq
 
     return {
         OUT: chapter("contracts", CHAPTER_ID, 1, "公會合約板", contracts),
