@@ -9,7 +9,7 @@
 	quest_links: [ ]
 	quests: [{
 		dependencies: ["1A0000000000001B"]
-		description: ["軍需處的櫃檯只收星輝幣。上面一排是兌換櫃檯，大面額在這裡換開；下面是商店，跟著章節一排一排開放。合約板收的東西這裡不賣，金蘋果和遺物鑑定這種好東西有限購。"]
+		description: ["軍需處的櫃檯只收星輝幣。上面一排是交易所入門，教你錢包、ATM、玩家交易和拍賣所；下面是商店，跟著章節一排一排開放。合約板收的東西這裡不賣，金蘋果和遺物鑑定這種好東西有限購。"]
 		icon: "minecraft:barrel"
 		id: "4100000000000017"
 		tasks: [{
@@ -20,98 +20,6 @@
 		title: "軍需處"
 		x: 0.0d
 		y: -5.0d
-	}, {
-		can_repeat: true
-		dependencies: ["4100000000000017"]
-		description: ["10 枚星輝幣換 1 枚白金星輝幣，存起來比較不佔位子。隨時可以換，沒有等待時間。"]
-		icon: "egsf:star_coin_platinum"
-		id: "4100000000000013"
-		rewards: [{
-			count: 1
-			id: "4300000000000013"
-			item: "egsf:star_coin_platinum"
-			type: "item"
-		}]
-		tasks: [{
-			consume_items: true
-			count: 10L
-			id: "4200000000000013"
-			item: "egsf:star_coin"
-			title: "交出 10 枚"
-			type: "item"
-		}]
-		title: "換成白金星輝幣"
-		x: -2.2d
-		y: -6.4d
-	}, {
-		can_repeat: true
-		dependencies: ["4100000000000017"]
-		description: ["1 枚白金星輝幣換回 10 枚星輝幣。軍需處和討伐令只收星輝幣，付錢前先來這裡換開。隨時可以換，沒有等待時間。"]
-		icon: "egsf:star_coin"
-		id: "4100000000000014"
-		rewards: [{
-			count: 10
-			id: "4300000000000014"
-			item: "egsf:star_coin"
-			type: "item"
-		}]
-		tasks: [{
-			consume_items: true
-			count: 1L
-			id: "4200000000000014"
-			item: "egsf:star_coin_platinum"
-			title: "交出 1 枚"
-			type: "item"
-		}]
-		title: "換開白金星輝幣"
-		x: -0.8d
-		y: -6.4d
-	}, {
-		can_repeat: true
-		dependencies: ["4100000000000017"]
-		description: ["10 枚白金星輝幣換 1 枚星界星輝幣，等於 100 枚星輝幣。隨時可以換，沒有等待時間。"]
-		icon: "egsf:star_coin_astral"
-		id: "4100000000000015"
-		rewards: [{
-			count: 1
-			id: "4300000000000015"
-			item: "egsf:star_coin_astral"
-			type: "item"
-		}]
-		tasks: [{
-			consume_items: true
-			count: 10L
-			id: "4200000000000015"
-			item: "egsf:star_coin_platinum"
-			title: "交出 10 枚"
-			type: "item"
-		}]
-		title: "換成星界星輝幣"
-		x: 0.8d
-		y: -6.4d
-	}, {
-		can_repeat: true
-		dependencies: ["4100000000000017"]
-		description: ["1 枚星界星輝幣換回 10 枚白金星輝幣。隨時可以換，沒有等待時間。"]
-		icon: "egsf:star_coin_platinum"
-		id: "4100000000000016"
-		rewards: [{
-			count: 10
-			id: "4300000000000016"
-			item: "egsf:star_coin_platinum"
-			type: "item"
-		}]
-		tasks: [{
-			consume_items: true
-			count: 1L
-			id: "4200000000000016"
-			item: "egsf:star_coin_astral"
-			title: "交出 1 枚"
-			type: "item"
-		}]
-		title: "換開星界星輝幣"
-		x: 2.2d
-		y: -6.4d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["軍需處的日常補給。金蘋果和遺物鑑定有限購，其他的錢夠就能買。"]
@@ -1410,6 +1318,129 @@
 		title: "狂戰士之怒"
 		x: 28.9d
 		y: -1.7d
+	}, {
+		dependencies: ["4100000000000017"]
+		description: ["星輝幣多了很佔格子，做個錢包裝起來。錢包裡的錢在 ATM、玩家商店和拍賣所都能直接付，背包左邊會多一個錢包欄，放進去就不佔格子了。"]
+		icon: "lightmanscurrency:wallet_copper"
+		id: "410000000000004D"
+		rewards: [{
+			count: 1
+			id: "430000000000004D"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			id: "420000000000004D"
+			item: {
+				Count: 1
+				id: "itemfilters:tag"
+				tag: {
+					value: "lightmanscurrency:wallet"
+				}
+			}
+			title: "背包裡有一個錢包"
+			type: "item"
+		}]
+		title: "交易所入門：錢包"
+		x: -3.0d
+		y: -6.4d
+	}, {
+		dependencies: ["410000000000004D"]
+		description: ["鐵、玻璃片和紅石就做得出來。打開 ATM 可以換開或湊整星輝幣、白金、星界三種面額，也可以把錢存進銀行帳戶，出門打 Boss 就不怕死掉噴錢。"]
+		icon: "lightmanscurrency:atm"
+		id: "410000000000004E"
+		rewards: [{
+			count: 1
+			id: "430000000000004E"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			id: "420000000000004E"
+			item: {
+				Count: 1
+				id: "itemfilters:tag"
+				tag: {
+					value: "lightmanscurrency:atm"
+				}
+			}
+			title: "背包裡有一台 ATM"
+			type: "item"
+		}]
+		title: "交易所入門：ATM"
+		x: -1.5d
+		y: -6.4d
+	}, {
+		dependencies: ["410000000000004E"]
+		description: ["想跟隊友換東西，在聊天框打 /lctrade 對方的名字，對方點聊天框裡的訊息接受。兩邊各放要給的東西和錢，雙方都按確認才會成交，誰也坑不了誰。交易完回來打勾。"]
+		icon: "minecraft:player_head"
+		id: "410000000000004F"
+		rewards: [{
+			count: 1
+			id: "430000000000004F"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			id: "420000000000004F"
+			title: "跟夥伴交易過一次"
+			type: "checkmark"
+		}]
+		title: "交易所入門：面對面交易"
+		x: 0.0d
+		y: -6.4d
+	}, {
+		dependencies: ["410000000000004F"]
+		description: ["人不在線上也能做生意：做一台販賣機擺好，右鍵打開，把貨放進庫存，在交易分頁設好每一格的價格。別人投錢就自動成交，錢存在機器裡，回來再收。網路販賣機的商品還會出現在大家的交易終端上。"]
+		icon: "lightmanscurrency:vending_machine"
+		id: "4100000000000050"
+		rewards: [{
+			count: 2
+			id: "4300000000000050"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			id: "4200000000000050"
+			item: {
+				Count: 1
+				id: "itemfilters:tag"
+				tag: {
+					value: "lightmanscurrency:trader"
+				}
+			}
+			title: "背包裡有一台販賣機或展示櫃"
+			type: "item"
+		}]
+		title: "交易所入門：開店"
+		x: 1.5d
+		y: -6.4d
+	}, {
+		dependencies: ["4100000000000050", "3C00000000000001"]
+		description: ["交易終端要用終界之眼做，所以等你下得了地獄再說。打開終端，找到拍賣所，可以看所有人刊登的拍賣、出價，或是自己上架。上架要付 1 枚星輝幣，成交時公會抽 5%。好東西丟拍賣，小東西直接面對面交易就好。（Ch3 完成後開放）"]
+		icon: "lightmanscurrency:terminal"
+		id: "4100000000000051"
+		rewards: [{
+			count: 1
+			id: "4300000000000051"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			id: "4200000000000051"
+			item: {
+				Count: 1
+				id: "itemfilters:tag"
+				tag: {
+					value: "lightmanscurrency:network_terminal"
+				}
+			}
+			title: "背包裡有一台交易終端"
+			type: "item"
+		}]
+		title: "交易所入門：拍賣所"
+		x: 3.0d
+		y: -6.4d
 	}]
 	title: "軍需處"
 }
