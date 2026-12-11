@@ -126,7 +126,7 @@ hash = "7d4b21078ca3ce540e004b6e135fd4dbc0949d92daa2f88d2990c82cf99e4a5c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/quartermaster.snbt"
-hash = "c9026836ed7ac098e82847dc7d1648645bdebc64b74167be93ff36635ae34332"
+hash = "b8d3dd6368f21b9db1bee7f5dbf7acf04aa83c0043973594af2d8e800deb589c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
@@ -494,7 +494,7 @@ hash = "ccb74534e85090b8790ff29b05cdcbc5677594e5db087c640ddd87cd3d124ccd"
 
 [[files]]
 file = "kubejs/assets/lightmanscurrency/lang/zh_tw.json"
-hash = "ae6cee3e8ba42bf5073034945a622252fe96b150c711653f707b3efd9ecbdb18"
+hash = "cc0c55ce7f17f01830357e096516c2140c9bfcd0af444fe1cacf309729818348"
 
 [[files]]
 file = "kubejs/assets/lionfishapi/lang/zh_tw.json"
@@ -603,6 +603,10 @@ hash = "3e68be2c1422be22c5248e0a74d11a6eccdd123ae2df7c8d7c4e47d4b4533284"
 [[files]]
 file = "kubejs/client_scripts/eg_gear_tier_tooltip.js"
 hash = "c62a220ec859465ca4acd2bfa193323f319c002f494a3a3bb82271917a7ad637"
+
+[[files]]
+file = "kubejs/client_scripts/eg_lc_simplify.js"
+hash = "0d0e4a81f791beb3d80216f3ac0608c52adfd17d9881a99492664f80f753531d"
 
 [[files]]
 file = "kubejs/client_scripts/eg_spyglass_tooltip.js"
@@ -1413,6 +1417,10 @@ file = "kubejs/server_scripts/eg_iss_gates.js"
 hash = "bdd79c3d9d6931e90e597124c40a14a4fd0ea687f7a79ecfe138391cf803d8f8"
 
 [[files]]
+file = "kubejs/server_scripts/eg_lc_simplify.js"
+hash = "dd9dbd364686bec15c9cd5efb99664fe5df6e23e370430a479be6dd4345cbad8"
+
+[[files]]
 file = "kubejs/server_scripts/eg_pvp_toggle.js"
 hash = "4f441b37c1c7069661deb55fd350b361f63a5908bae3bbc9468c116305ed69ba"
 
@@ -1483,6 +1491,10 @@ hash = "7d713f41ad3ba1e9c21e67e30857a0ba45c7ea2f3db5343315ce03c978dedcf8"
 [[files]]
 file = "kubejs/startup_scripts/eg_gunner_stealth.js"
 hash = "7841aeca929ee1adc473f5c04c5f509bade039f0eac2a21083ab6814b4e46bf7"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_lc_simplify.js"
+hash = "c0f08c120a2c1377914cceb91f3baeb3c62e73a5d13532d2ca9d6c96bf99a637"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_shelf_seals.js"
