@@ -1,0 +1,13 @@
+name = "中文語系橋接模組｜ChineseBridge"
+filename = "ChineseBridge-forge-1.20.x-260731.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "74afa236863ba5c4ae7f75c463e59e5eb4936ea1"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8562508
+project-id = 1636457
