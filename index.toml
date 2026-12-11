@@ -365,6 +365,30 @@ file = "kubejs/assets/legendarytooltips/frame_definitions.json"
 hash = "ccb74534e85090b8790ff29b05cdcbc5677594e5db087c640ddd87cd3d124ccd"
 
 [[files]]
+file = "kubejs/assets/mcwbridges/lang/zh_tw.json"
+hash = "65a98f0e45d2125084fa70e8db5c759396d6aa095abee25ed9e5ca4fdcc494c7"
+
+[[files]]
+file = "kubejs/assets/mcwdoors/lang/zh_tw.json"
+hash = "9783468c3573849e9cf91088a97cf5dd6f4fcc7efe9021178a7533f5c8ee7e3d"
+
+[[files]]
+file = "kubejs/assets/mcwfurnitures/lang/zh_tw.json"
+hash = "10652d1be449ffe4d088de0d8150efcca9331ecbf62f9f1f2f6c668041aee53a"
+
+[[files]]
+file = "kubejs/assets/mcwpaths/lang/zh_tw.json"
+hash = "b565b1ee0d60d54ea088875d02b428d08dd73354f67c4eaaaac0b2e66d38f1f7"
+
+[[files]]
+file = "kubejs/assets/mcwroofs/lang/zh_tw.json"
+hash = "0b170d188dd774471e2e8734d8feb233f9de932b8f46605a7fb509c8306b0774"
+
+[[files]]
+file = "kubejs/assets/mcwwindows/lang/zh_tw.json"
+hash = "3dab2cff39d1a2529eabfed5d15f227d491c1a893a7e257cd6e993b35afcea5f"
+
+[[files]]
 file = "kubejs/assets/minecraft/lang/en_us.json"
 hash = "cca39e554c47669a3911d1d92a9f8a5456fadd035ba3f2cdde1a780179658c94"
 
@@ -375,6 +399,14 @@ hash = "ecb68c709196fc808a6a6fc223f4c147fb46dd1b9c8e9ae9d7e049ec5b2b7a38"
 [[files]]
 file = "kubejs/assets/twilightforest/shaders/core/aurora/aurora.fsh"
 hash = "5bc9923f8a40d59414d643b189cace9c44d5521b319f63d80ac0e358002641ac"
+
+[[files]]
+file = "kubejs/assets/xaerominimap/lang/zh_tw.json"
+hash = "8a8798ec096546c2da0b9239b9c7458c86f842b99a74a43f520d95a9bffebe73"
+
+[[files]]
+file = "kubejs/assets/xaeroworldmap/lang/zh_tw.json"
+hash = "ea3fc2d42ac2a898203eae633477dffd268835a165435a40198c9b7c51b062a5"
 
 [[files]]
 file = "kubejs/client_scripts/eg_chinese_bridge_enable.js"
