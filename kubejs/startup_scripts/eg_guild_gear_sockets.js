@@ -5,6 +5,11 @@
 // the socket count is set by the guild, not by the player:
 //   Ch1-4 0, Ch5-8 1, Ch9-10 2, Ch11 3 (3 is the Sigil of Socketing cap,
 //   data/apotheosis/recipes/add_sockets.json "max_sockets").
+// Guns (Modern Ragnarok, 2026-12-11): every TaCZ gun is one item,
+// tacz:modern_kinetic_gun, told apart by its GunId tag. Its chapter comes from
+// global.EG_GEAR.guns (WP_GUN_CHAPTER); a gun outside that table gets 0. The
+// tag is read with a regex on the SNBT string, like eg_thunder_guns.js, since
+// CompoundTag methods are not remapped here.
 // Players never add sockets themselves; eg_guild_gear_affix_lock.js keeps the
 // sigil, the reforging table and the augmenting table away from guild gear.
 //
@@ -30,6 +35,15 @@ function egSocketCap(chapter) {
   return 0
 }
 
+const GS_GUN_ITEM = 'tacz:modern_kinetic_gun'
+const GS_GUN_ID = /GunId:"([^"]+)"/
+
+// The chapter of a TaCZ gun from the gun ladder, or undefined.
+function gsGunChapter(stack) {
+  const match = GS_GUN_ID.exec(String(stack.nbt))
+  return match ? global.EG_GEAR.guns[match[1]] : undefined
+}
+
 // Item ids that can be guild gear, to skip everything else cheaply:
 // getSockets runs for every equipped item whenever attributes are rebuilt.
 let gsGearIds = null
@@ -51,7 +65,12 @@ global.EG_GEAR_SOCKETS = { cap: egSocketCap }
 // block threw "redeclaration of var stack" on the second call (2026-12-11).
 function gsOnGetSockets(event) {
   const stack = event.getStack()
-  if (!gsIsCandidate(String(stack.getId()))) return
+  const id = String(stack.getId())
+  if (id === GS_GUN_ITEM) {
+    event.setSockets(egSocketCap(gsGunChapter(stack)))
+    return
+  }
+  if (!gsIsCandidate(id)) return
   const g = global.EG_GEAR.gearOf(stack)
   if (!g) return
   event.setSockets(egSocketCap(g.chapter))
