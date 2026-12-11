@@ -1338,6 +1338,11 @@ hash = "b292409ea81c4ad06516df59242f569e57cb4c89894a710a1bf508069aa76cda"
 metafile = true
 
 [[files]]
+file = "mods/chinesebridge.pw.toml"
+hash = "05a571d30cbbb79ceff60132c99455b9ae94aa3b9e1abf5331a996b99b84193e"
+metafile = true
+
+[[files]]
 file = "mods/chunky.pw.toml"
 hash = "0e17f9758f6f67ef87aa6f8d5afc47901521a05904cd8470ef65063b48e69d73"
 metafile = true
