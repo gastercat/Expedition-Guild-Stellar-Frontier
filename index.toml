@@ -1,6 +1,14 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/apotheosis/apotheosis.cfg"
+hash = "b11a2e1ddfad4813665d1a9f619871a6ce19a3c52463796e543540611a5d4869"
+
+[[files]]
+file = "config/apotheosis/enchantments.cfg"
+hash = "551ba55b59161341d5cd522c81c2143691b675c9f4323a64d7aaf46f9e88822c"
+
+[[files]]
 file = "config/artifacts/common.json5"
 hash = "d97a186f23e74423d90232549eae0dc0480697b2e986becae053ff9b778db905"
 
@@ -110,7 +118,7 @@ hash = "5e09c0482ae59e9e4ad3e129dd4f1af2fa7755af2e560616aa7dfd13712165ac"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/quartermaster.snbt"
-hash = "639766e5f09e367fa35eab51744f7713d9f7ed65ffd2141b0b47d354b2f9021c"
+hash = "85f906c70d03011751661abeac9f458bd7767c429acba9dcaaa5e1a083910ebe"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
@@ -162,11 +170,11 @@ hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "cd02df3007fc0ea1a97b1f57d2a635f5f26ab99ae3c017e6e9f011a5573826b5"
+hash = "b82b86c5097813cf2ee22b2cca6c5dff3ce801d7a2cd478b2052c1c672eebffe"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "7925871e04a6b6a8a4a972615b31d78d5c47a0828b851e42a95c3f36565dcc55"
+hash = "f61ff349fcb7e29eb1060f57fb21782141a01d606ff38ff627382918e1762851"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -255,6 +263,22 @@ hash = "975af287c8cae8144496f72e195cfe99fb58be3fd4c7bb388b7c6ccb63563077"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/incomplete_dragonsteel_blank_lightning.png"
 hash = "3c557ecca4d012af502ebc6e61b8354b8ec01d4f9178244c7fe2b5c527f91270"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/shelf_seal_abyss.png"
+hash = "35699c9812b504671cba35d55978e6ee05407d10dc9a703056c496c8dbe552e8"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/shelf_seal_blazecrystal.png"
+hash = "46cafac7c0ca19d2f1297860077029a3612132b2cedeb9d8d9d669ff9ff8a25b"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/shelf_seal_end.png"
+hash = "e23ffb293f1195943c6c73348273758c9b508799ee7aabf60489b1089bc51fb4"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/shelf_seal_tidefire.png"
+hash = "f5dc8e8a3c04734e7bd33e0196912a145573f998f49f94808c3adbb5bf8f3311"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/star_coin.png"
@@ -1005,6 +1029,10 @@ file = "kubejs/server_scripts/eg_pvp_toggle.js"
 hash = "4f441b37c1c7069661deb55fd350b361f63a5908bae3bbc9468c116305ed69ba"
 
 [[files]]
+file = "kubejs/server_scripts/eg_shelf_seal_recipes.js"
+hash = "23ab059ac725c1655ab8d83bfee489c8459102bf90176f1b3de270b6027ecf98"
+
+[[files]]
 file = "kubejs/server_scripts/eg_siege_control.js"
 hash = "4ddc59ef48a23dd1892f95a8c9f1c98b1c4d638bfc89f2cb9bee956443de6f4a"
 
@@ -1065,6 +1093,10 @@ file = "kubejs/startup_scripts/eg_gunner_stealth.js"
 hash = "7841aeca929ee1adc473f5c04c5f509bade039f0eac2a21083ab6814b4e46bf7"
 
 [[files]]
+file = "kubejs/startup_scripts/eg_shelf_seals.js"
+hash = "0125db1809d1944e6fe622e07a527be7d3387b37b88385b871a307a6e88fb660"
+
+[[files]]
 file = "kubejs/startup_scripts/eg_sniffer_lightning.js"
 hash = "6132109610f8e1b8a261b1d9f07ae9278e4749dfe47df23cd102792215449f96"
 
@@ -1092,6 +1124,11 @@ metafile = true
 [[files]]
 file = "mods/aggroindicator.pw.toml"
 hash = "2c578838e9c602dcb0e30474eb08519c81960736bde210d2ff5fb2fc0bb25fd1"
+metafile = true
+
+[[files]]
+file = "mods/apotheosis.pw.toml"
+hash = "9879628ffc31444830369bca2acb00ce0bde37a092ac2ee3f53447b28a6f6f04"
 metafile = true
 
 [[files]]

@@ -19,7 +19,7 @@
 		}]
 		title: "軍需處"
 		x: 0.0d
-		y: -4.2d
+		y: -5.0d
 	}, {
 		can_repeat: true
 		dependencies: ["C100000000000017"]
@@ -42,7 +42,7 @@
 		}]
 		title: "換成白金星輝幣"
 		x: -2.2d
-		y: -6.0d
+		y: -6.4d
 	}, {
 		can_repeat: true
 		dependencies: ["C100000000000017"]
@@ -65,7 +65,7 @@
 		}]
 		title: "換開白金星輝幣"
 		x: -0.8d
-		y: -6.0d
+		y: -6.4d
 	}, {
 		can_repeat: true
 		dependencies: ["C100000000000017"]
@@ -88,7 +88,7 @@
 		}]
 		title: "換成星界星輝幣"
 		x: 0.8d
-		y: -6.0d
+		y: -6.4d
 	}, {
 		can_repeat: true
 		dependencies: ["C100000000000017"]
@@ -111,7 +111,7 @@
 		}]
 		title: "換開星界星輝幣"
 		x: 2.2d
-		y: -6.0d
+		y: -6.4d
 	}, {
 		dependencies: ["C100000000000017"]
 		description: ["軍需處的日常補給。金蘋果和遺物鑑定有限購，其他的錢夠就能買。"]
@@ -123,7 +123,7 @@
 			type: "checkmark"
 		}]
 		title: "補給課"
-		x: -16.5d
+		x: -21.0d
 		y: -2.4d
 	}, {
 		can_repeat: true
@@ -146,8 +146,8 @@
 			type: "item"
 		}]
 		title: "回城卷軸 ×2"
-		x: -18.4d
-		y: -1.7d
+		x: -23.2d
+		y: -1.6d
 	}, {
 		can_repeat: true
 		dependencies: ["C100000000000018"]
@@ -169,8 +169,8 @@
 			type: "item"
 		}]
 		title: "經驗瓶 ×16"
-		x: -17.6d
-		y: -0.8d
+		x: -22.3d
+		y: -0.5d
 	}, {
 		can_repeat: true
 		dependencies: ["C100000000000018", "2A0000000000001D"]
@@ -192,8 +192,8 @@
 			type: "item"
 		}]
 		title: "傳送卷軸"
-		x: -16.5d
-		y: -0.4d
+		x: -21.0d
+		y: -0.1d
 	}, {
 		can_repeat: true
 		dependencies: ["C100000000000018", "3C00000000000001"]
@@ -216,8 +216,8 @@
 			type: "item"
 		}]
 		title: "金蘋果 ×2"
-		x: -15.4d
-		y: -0.8d
+		x: -19.7d
+		y: -0.5d
 	}, {
 		can_repeat: true
 		dependencies: ["C100000000000018", "3C00000000000001"]
@@ -239,8 +239,8 @@
 			type: "item"
 		}]
 		title: "遺物鑑定：基本池"
-		x: -14.6d
-		y: -1.7d
+		x: -18.8d
+		y: -1.6d
 	}, {
 		dependencies: ["C100000000000017"]
 		description: ["Sophisticated Backpacks 的升級，自己做得出來，在這裡買省得跑材料。"]
@@ -252,7 +252,7 @@
 			type: "checkmark"
 		}]
 		title: "背包工坊"
-		x: -11.0d
+		x: -15.0d
 		y: -2.4d
 	}, {
 		can_repeat: true
@@ -275,7 +275,7 @@
 			type: "item"
 		}]
 		title: "磁吸升級"
-		x: -12.9d
+		x: -16.9d
 		y: -1.7d
 	}, {
 		can_repeat: true
@@ -298,7 +298,7 @@
 			type: "item"
 		}]
 		title: "自動進食升級"
-		x: -11.8d
+		x: -15.8d
 		y: -0.6d
 	}, {
 		can_repeat: true
@@ -321,7 +321,7 @@
 			type: "item"
 		}]
 		title: "進階磁吸升級"
-		x: -10.2d
+		x: -14.2d
 		y: -0.6d
 	}, {
 		can_repeat: true
@@ -344,7 +344,7 @@
 			type: "item"
 		}]
 		title: "進階自動進食升級"
-		x: -9.1d
+		x: -13.1d
 		y: -1.7d
 	}, {
 		dependencies: ["C100000000000017"]
@@ -357,7 +357,7 @@
 			type: "checkmark"
 		}]
 		title: "軍械部：第一課"
-		x: -5.5d
+		x: -9.0d
 		y: -2.4d
 	}, {
 		can_repeat: true
@@ -390,7 +390,7 @@
 			type: "item"
 		}]
 		title: "空尖彈 II"
-		x: -7.4d
+		x: -10.9d
 		y: -1.7d
 	}, {
 		can_repeat: true
@@ -423,7 +423,7 @@
 			type: "item"
 		}]
 		title: "淬毒"
-		x: -6.3d
+		x: -9.8d
 		y: -0.6d
 	}, {
 		can_repeat: true
@@ -456,7 +456,7 @@
 			type: "item"
 		}]
 		title: "輕量化"
-		x: -4.7d
+		x: -8.2d
 		y: -0.6d
 	}, {
 		can_repeat: true
@@ -489,7 +489,7 @@
 			type: "item"
 		}]
 		title: "照明"
-		x: -3.6d
+		x: -7.1d
 		y: -1.7d
 	}, {
 		dependencies: ["C100000000000017"]
@@ -502,7 +502,7 @@
 			type: "checkmark"
 		}]
 		title: "軍械部：第二課"
-		x: 0.0d
+		x: -3.0d
 		y: -2.4d
 	}, {
 		can_repeat: true
@@ -535,7 +535,7 @@
 			type: "item"
 		}]
 		title: "穿甲 III"
-		x: -1.9d
+		x: -4.9d
 		y: -1.7d
 	}, {
 		can_repeat: true
@@ -568,7 +568,7 @@
 			type: "item"
 		}]
 		title: "燃燒彈"
-		x: -0.8d
+		x: -3.8d
 		y: -0.6d
 	}, {
 		can_repeat: true
@@ -601,7 +601,7 @@
 			type: "item"
 		}]
 		title: "震撼彈"
-		x: 0.8d
+		x: -2.2d
 		y: -0.6d
 	}, {
 		can_repeat: true
@@ -634,7 +634,7 @@
 			type: "item"
 		}]
 		title: "重裝 II"
-		x: 1.9d
+		x: -1.1d
 		y: -1.7d
 	}, {
 		dependencies: ["C100000000000017"]
@@ -647,7 +647,7 @@
 			type: "checkmark"
 		}]
 		title: "奧術院：基礎進修"
-		x: 5.5d
+		x: 3.0d
 		y: -2.4d
 	}, {
 		can_repeat: true
@@ -672,7 +672,7 @@
 			type: "item"
 		}]
 		title: "治療術 II"
-		x: 3.6d
+		x: 1.1d
 		y: -1.7d
 	}, {
 		can_repeat: true
@@ -697,7 +697,7 @@
 			type: "item"
 		}]
 		title: "遲緩術 II"
-		x: 5.5d
+		x: 3.0d
 		y: -0.4d
 	}, {
 		can_repeat: true
@@ -722,7 +722,7 @@
 			type: "item"
 		}]
 		title: "魔法飛彈 II"
-		x: 7.4d
+		x: 4.9d
 		y: -1.7d
 	}, {
 		dependencies: ["C100000000000017"]
@@ -735,7 +735,7 @@
 			type: "checkmark"
 		}]
 		title: "奧術院：進階進修"
-		x: 11.0d
+		x: 9.0d
 		y: -2.4d
 	}, {
 		can_repeat: true
@@ -760,7 +760,7 @@
 			type: "item"
 		}]
 		title: "火牆術 II"
-		x: 8.6d
+		x: 6.6d
 		y: -1.5d
 	}, {
 		can_repeat: true
@@ -785,7 +785,7 @@
 			type: "item"
 		}]
 		title: "召喚惱鬼 II"
-		x: 9.3d
+		x: 7.3d
 		y: -0.5d
 	}, {
 		can_repeat: true
@@ -810,7 +810,7 @@
 			type: "item"
 		}]
 		title: "治愈之環 II"
-		x: 10.4d
+		x: 8.4d
 		y: 0.1d
 	}, {
 		can_repeat: true
@@ -835,7 +835,7 @@
 			type: "item"
 		}]
 		title: "雷鳴長槍 II"
-		x: 11.6d
+		x: 9.6d
 		y: 0.1d
 	}, {
 		can_repeat: true
@@ -860,7 +860,7 @@
 			type: "item"
 		}]
 		title: "刺骨寒風 II"
-		x: 12.7d
+		x: 10.7d
 		y: -0.5d
 	}, {
 		can_repeat: true
@@ -885,7 +885,7 @@
 			type: "item"
 		}]
 		title: "神聖守護 II"
-		x: 13.4d
+		x: 11.4d
 		y: -1.5d
 	}, {
 		dependencies: ["C100000000000017"]
@@ -898,7 +898,7 @@
 			type: "checkmark"
 		}]
 		title: "藥劑櫃"
-		x: 16.5d
+		x: 15.0d
 		y: -2.4d
 	}, {
 		can_repeat: true
@@ -921,8 +921,8 @@
 			type: "item"
 		}]
 		title: "橡木皮藥劑"
-		x: 14.6d
-		y: -1.7d
+		x: 12.8d
+		y: -1.6d
 	}, {
 		can_repeat: true
 		dependencies: ["C100000000000038", "2A0000000000001D"]
@@ -944,8 +944,8 @@
 			type: "item"
 		}]
 		title: "閃避藥劑"
-		x: 15.4d
-		y: -0.8d
+		x: 13.7d
+		y: -0.5d
 	}, {
 		can_repeat: true
 		dependencies: ["C100000000000038", "2A0000000000001D"]
@@ -967,8 +967,8 @@
 			type: "item"
 		}]
 		title: "隱身藥劑"
-		x: 16.5d
-		y: -0.4d
+		x: 15.0d
+		y: -0.1d
 	}, {
 		can_repeat: true
 		dependencies: ["C100000000000038", "4D00000000000001"]
@@ -990,8 +990,8 @@
 			type: "item"
 		}]
 		title: "強效橡木皮藥劑"
-		x: 17.6d
-		y: -0.8d
+		x: 16.3d
+		y: -0.5d
 	}, {
 		can_repeat: true
 		dependencies: ["C100000000000038", "4D00000000000001"]
@@ -1013,7 +1013,112 @@
 			type: "item"
 		}]
 		title: "強效閃避藥劑"
-		x: 18.4d
+		x: 17.2d
+		y: -1.6d
+	}, {
+		dependencies: ["C100000000000017"]
+		description: ["Apotheosis 的附魔台要靠書架撐等級，地獄書架以上的書架配方都要一枚公會印記。印記照章節開放，一次 4 枚。"]
+		icon: "egsf:shelf_seal_tidefire"
+		id: "C10000000000003E"
+		tasks: [{
+			id: "C20000000000003E"
+			title: "看過書架印記"
+			type: "checkmark"
+		}]
+		title: "書架印記"
+		x: 21.0d
+		y: -2.4d
+	}, {
+		can_repeat: true
+		dependencies: ["C10000000000003E", "2A0000000000001D"]
+		description: ["地獄書架、海洋書架用的。附魔台的上限從 30 級拉到 45 級，灌注之後再高一點。價格 6 枚星輝幣。（Ch2 完成後開放）"]
+		icon: "egsf:shelf_seal_tidefire"
+		id: "C10000000000003F"
+		rewards: [{
+			count: 4
+			id: "C30000000000003F"
+			item: "egsf:shelf_seal_tidefire"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 6L
+			id: "C20000000000003F"
+			item: "egsf:star_coin"
+			title: "付 6 枚星輝幣"
+			type: "item"
+		}]
+		title: "熔潮印記 ×4"
+		x: 19.1d
+		y: -1.7d
+	}, {
+		can_repeat: true
+		dependencies: ["C10000000000003E", "3C00000000000001"]
+		description: ["熾焰、輝光地獄書架，水晶、海心海洋書架用的。附魔台的上限到 60 級。價格 10 枚星輝幣。（Ch3 完成後開放）"]
+		icon: "egsf:shelf_seal_blazecrystal"
+		id: "C100000000000040"
+		rewards: [{
+			count: 4
+			id: "C300000000000040"
+			item: "egsf:shelf_seal_blazecrystal"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 10L
+			id: "C200000000000040"
+			item: "egsf:star_coin"
+			title: "付 10 枚星輝幣"
+			type: "item"
+		}]
+		title: "熾晶印記 ×4"
+		x: 20.2d
+		y: -0.6d
+	}, {
+		can_repeat: true
+		dependencies: ["C10000000000003E", "4D00000000000001"]
+		description: ["深淵書架、幽匿書架用的。幽匿書架還要伏守者的觸鬚。附魔台的上限到 80 級。價格 14 枚星輝幣。（Ch4 完成後開放）"]
+		icon: "egsf:shelf_seal_abyss"
+		id: "C100000000000041"
+		rewards: [{
+			count: 4
+			id: "C300000000000041"
+			item: "egsf:shelf_seal_abyss"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 14L
+			id: "C200000000000041"
+			item: "egsf:star_coin"
+			title: "付 14 枚星輝幣"
+			type: "item"
+		}]
+		title: "深淵印記 ×4"
+		x: 21.8d
+		y: -0.6d
+	}, {
+		can_repeat: true
+		dependencies: ["C10000000000003E", "5D00000000000001"]
+		description: ["終界書架用的。附魔台的上限到 100 級，也就是 Apotheosis 的頂。價格 20 枚星輝幣。（Ch5 完成後開放）"]
+		icon: "egsf:shelf_seal_end"
+		id: "C100000000000042"
+		rewards: [{
+			count: 4
+			id: "C300000000000042"
+			item: "egsf:shelf_seal_end"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 20L
+			id: "C200000000000042"
+			item: "egsf:star_coin"
+			title: "付 20 枚星輝幣"
+			type: "item"
+		}]
+		title: "終界印記 ×4"
+		x: 22.9d
 		y: -1.7d
 	}]
 	title: "軍需處"

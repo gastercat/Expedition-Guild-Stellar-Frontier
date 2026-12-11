@@ -39,5 +39,9 @@
   "name.egsf.lightning_dragon_herald": "Lightning Dragon's Herald",
   "item.egsf.star_coin": "Star Coin",
   "item.egsf.star_coin_platinum": "Platinum Star Coin",
-  "item.egsf.star_coin_astral": "Astral Star Coin"
+  "item.egsf.star_coin_astral": "Astral Star Coin",
+  "item.egsf.shelf_seal_tidefire": "Tidefire Shelf Seal",
+  "item.egsf.shelf_seal_blazecrystal": "Blazecrystal Shelf Seal",
+  "item.egsf.shelf_seal_abyss": "Abyssal Shelf Seal",
+  "item.egsf.shelf_seal_end": "Ender Shelf Seal"
 }
