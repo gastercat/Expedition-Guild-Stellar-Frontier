@@ -377,6 +377,10 @@ file = "kubejs/assets/twilightforest/shaders/core/aurora/aurora.fsh"
 hash = "5bc9923f8a40d59414d643b189cace9c44d5521b319f63d80ac0e358002641ac"
 
 [[files]]
+file = "kubejs/client_scripts/eg_chinese_bridge_enable.js"
+hash = "3e68be2c1422be22c5248e0a74d11a6eccdd123ae2df7c8d7c4e47d4b4533284"
+
+[[files]]
 file = "kubejs/client_scripts/eg_gear_tier_tooltip.js"
 hash = "c62a220ec859465ca4acd2bfa193323f319c002f494a3a3bb82271917a7ad637"
 
