@@ -29,7 +29,7 @@ description: 撰寫或修改 EG:SF 的 KubeJS script（`kubejs/server_scripts/`�
 
 ## 3. 寫的時候逐項對照
 
-- handler 只呼叫一般函式，邏輯放在函式裡。`try/catch` 只包住呼叫。`if`／`try`／`for` 區塊裡的 `const` 不要被箭頭函式（`forEach` 等）引用，第二次執行會丟 `redeclaration of var`；要被 closure 引用的變數，移到一般函式的最外層（見 `VERIFIED_FORMATS.md`）。最常踩到的寫法是在 handler 的 `try` 裡寫 `const entity = event.entity`，再交給 `scheduleInTicks` 或 `forEach` 的箭頭函式；錯誤會被 `try/catch` 接住，server 照樣啟動，只有 `logs/kubejs/server.log` 看得到。寫完跑 `python3 scripts/check_kubejs_rhino.py`，它會列出有問題的檔名、行號與變數名（CI 也會跑）。
+- handler 只呼叫一般函式，邏輯放在函式裡。`try/catch` 只包住呼叫。`if`／`try`／`for` 區塊裡的 `const` 不要被箭頭函式（`forEach` 等）引用，第二次執行會丟 `redeclaration of var`；要被 closure 引用的變數，移到一般函式的最外層（見 `VERIFIED_FORMATS.md`）。最常踩到的寫法是在 handler 的 `try` 裡寫 `const entity = event.entity`，再交給 `scheduleInTicks` 或 `forEach` 的箭頭函式；錯誤會被 `try/catch` 接住，server 照樣啟動，只有 `logs/kubejs/server.log` 看得到。就算 closure 沒引用也一樣：事件 callback（`event => { ... }` 或 `function (event) { ... }`）的 `try`／`catch`／`if`／迴圈區塊裡，不要宣告 `const`／`let`，例如 `ForgeEvents.onEvent(..., event => { try { const stack = ... } })`，第一次觸發正常，之後每次都丟 `redeclaration of var stack`（2026-12-11 `eg_guild_gear_sockets.js`，Ch5 裝備變成 0 孔）。把邏輯抽到具名的一般 function，callback 只負責呼叫。寫完跑 `python3 scripts/check_kubejs_rhino.py`，它會列出有問題的檔名、行號與變數名（CI 也會跑）。
 - 跑指令用 `server.runCommand`，不要用 `runCommandSilent`。後者會把失敗藏起來。
 - 不要用 `Math.PI`，它在這個 Rhino 是 `undefined`，算出來的座標會變成 NaN，組成的指令也不會報錯。要用 π 就寫常數。算出來的數字放進指令前，先用 `console.info` 印一次確認。
 - 對 mod 的實體，不要假設原版的死亡事件、`isAlive()` 或 `/kill` 跟原版生物一樣。Ice and Fire 的龍三個都不一樣（見 `VERIFIED_FORMATS.md`）。
