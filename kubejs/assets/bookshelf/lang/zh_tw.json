@@ -1,0 +1,6 @@
+{
+  "commands.bookshelf.loot_tables": "找到 %2$s 缺少的 %1$d 個戰利品表。",
+  "commands.bookshelf.loot_tables.wildcard": "找到所有 mod 缺少的 %d 個戰利品表。",
+  "argument.bookshelf.unknown_value": "未知的值「%s」。",
+  "text.bookshelf.ticks": "Tick：%s"
+}

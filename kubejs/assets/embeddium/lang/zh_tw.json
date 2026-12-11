@@ -1,0 +1,7 @@
+{
+  "embeddium.search_bar_empty": "搜尋選項…",
+  "embeddium.options.added_by_mod_string": "由 mod 加入：%s",
+  "embeddium.options.fullscreen.resolution.tooltip": "設定全螢幕模式的解析度。",
+  "embeddium.options.use_quad_normals_for_lighting.name": "使用精確的面著色",
+  "embeddium.options.use_quad_normals_for_lighting.tooltip": "開啟時，Embeddium 會依非原版方塊面實際朝向的方向著色，而不是依對齊座標軸的方向。關掉 Forge 實驗性光照管線（建議關掉以取得最佳效能）時，這可以改善光照品質。\n\n開啟實驗性光照管線時沒有作用。"
+}

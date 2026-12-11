@@ -1,0 +1,21 @@
+{
+  "hud.bettercombat.mine_with_weapons_on": "用武器挖掘：是",
+  "hud.bettercombat.mine_with_weapons_off": "用武器挖掘：否",
+  "text.autoconfig.bettercombat.title": "Better Combat",
+  "text.autoconfig.bettercombat.option.client.isAttackInsteadOfMineWhenEnemiesCloseEnabled": "優先攻擊而不是挖掘",
+  "text.autoconfig.bettercombat.option.client.isAttackInsteadOfMineWhenEnemiesCloseEnabled.@Tooltip": "敵人近到打得到時，按左鍵改成攻擊而不是挖掘",
+  "text.autoconfig.bettercombat.option.client.isShowingOtherHandFirstPerson": "第一人稱顯示另一隻手",
+  "text.autoconfig.bettercombat.option.client.isShowingOtherHandFirstPerson.@Tooltip": "第一人稱視角顯示沒在攻擊的那隻手",
+  "text.autoconfig.bettercombat.option.client.weaponSwingSoundVolume": "武器揮動音量 %",
+  "text.autoconfig.bettercombat.option.client.weaponSwingSoundVolume.@Tooltip": "調整武器揮動的音量",
+  "text.autoconfig.bettercombat.option.client.isSweepingParticleEnabled": "顯示橫掃",
+  "text.autoconfig.bettercombat.option.client.isSweepingParticleEnabled.@Tooltip": "顯示劍的橫掃粒子效果",
+  "text.autoconfig.bettercombat.option.client.swingThruGrassBlacklist": "穿草揮擊黑名單",
+  "text.autoconfig.bettercombat.option.client.swingThruGrassBlacklist.@Tooltip": "ID 符合這個正規表示式的武器永遠不會穿過草揮擊",
+  "text.autoconfig.bettercombat.option.client.mineWithWeaponBlacklist": "武器挖掘黑名單",
+  "text.autoconfig.bettercombat.option.client.mineWithWeaponBlacklist.@Tooltip": "ID 符合這個正規表示式的武器永遠不會拿來挖方塊",
+  "text.autoconfig.bettercombat.option.client.isDebugOBBEnabled": "除錯碰撞箱",
+  "text.autoconfig.bettercombat.option.client.isDebugOBBEnabled.@Tooltip": "顯示實體碰撞箱時，一併顯示武器的碰撞箱",
+  "text.autoconfig.bettercombat.option.client.firstPersonAnimations": "第一人稱玩家動作",
+  "text.autoconfig.bettercombat.option.client.firstPersonAnimations.@Tooltip": "要顯示的攻擊動作。只建議在使用自訂鏡頭 mod 時更改。"
+}

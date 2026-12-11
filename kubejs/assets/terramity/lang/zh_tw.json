@@ -1,0 +1,19 @@
+{
+  "item.terramity.ocarina_of_power": "力量陶笛",
+  "gui.terramity.ocarina_of_power_ui.button_0": "1",
+  "gui.terramity.ocarina_of_power_ui.button_1": "2",
+  "gui.terramity.ocarina_of_power_ui.button_2": "3",
+  "gui.terramity.ocarina_of_power_ui.button_4": "4",
+  "subtitles.buff_void": "增益",
+  "key.categories.terramity": "Terramity",
+  "subtitles.buff_holy": "增益",
+  "subtitles.buff_magic": "增益",
+  "subtitles.prelude_to_battle": "《戰鬥前奏》響起",
+  "subtitles.buff_ghostly": "增益",
+  "subtitles.potion_pop": "",
+  "subtitles.elegy_of_the_night": "《夜之輓歌》響起",
+  "subtitles.requiem_of_light": "《光之安魂曲》響起",
+  "subtitles.buff_firey": "增益",
+  "subtitles.symphony_of_storms": "《風暴交響曲》響起",
+  "subtitles.song_of_amplitude": "《振幅之歌》響起"
+}

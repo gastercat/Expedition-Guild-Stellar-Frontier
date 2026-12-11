@@ -1,0 +1,23 @@
+{
+  "modernfix.redirector_installed": "ModernFix 偵測到安裝了 Redirector。Redirector 已知會造成很多奇怪又難以除錯的問題，強烈建議移除。",
+  "modernfix.option.mixin.perf.dynamic_resources.ldlib": "動態資源的 LDLib 相容修補",
+  "modernfix.option.mixin.perf.compress_unihex_font": "更有效率地儲存 Unicode 字型的字形。感謝 @AnAwesomGuy 提供的技巧。",
+  "modernfix.option.mixin.bugfix.missing_block_entities": "Hypixel 送給客戶端的區塊缺少部分方塊實體資料，讓儲物箱等方塊看不見。這個選項會在客戶端補上需要的資料來「修正」。對正常的伺服器或單人遊戲沒有作用。",
+  "modernfix.option.mixin.bugfix.buffer_builder_leak": "嘗試繞過 mod 建立 BufferBuilder 物件造成的記憶體洩漏。少數情況下這可能讓 JVM 崩潰並產生 hs_err_pid 檔。如果遇到這種崩潰，試著關掉這個選項。",
+  "modernfix.option.mixin.bugfix.extra_experimental_screen": "修正以實驗性功能建立的世界，第一次重新開啟時仍會跳出實驗性功能警告的問題。",
+  "modernfix.option.mixin.bugfix.forge_at_inject_error": "修正 Forge 早期錯誤處理的重大疏失：mod 只載入一部分，通常會讓遊戲直接崩潰，而不是顯示應有的錯誤畫面。NeoForge 已修正，夠新的 Forge 最後也修正了。",
+  "modernfix.option.mixin.bugfix.world_screen_skipped": "修正 MC-251068：刪掉最後一個世界後回到空的世界列表。",
+  "modernfix.option.mixin.feature.blockentity_incorrect_thread": "**這是除錯選項，一般遊玩不要開。** 嘗試偵測在錯誤執行緒操作方塊實體的 mod，並帶著更多資訊讓遊戲崩潰，而不是丟出看不懂的 ConcurrentModificationException",
+  "modernfix.option.mixin.feature.cause_lag_by_disabling_threads": "停用遊戲給伺服器和區塊繪製用的工作執行緒。**這在幾乎所有硬體上都會讓效能變差**，只在客戶端、確定自己在做什麼，而且大概只有實體 CPU 核心很少（2 個以下）的硬體才開。這種少數情況下，因為搶有限核心的情況變少，可以減少卡頓。",
+  "modernfix.option.mixin.feature.registry_event_progress": "載入過程的一部分改在背景執行緒跑 Forge 載入畫面，讓註冊內容時也能顯示進度。可能跟某些顯示卡驅動（例如 macOS）不相容，所以整合包不要預設開啟。",
+  "modernfix.option.mixin.feature.remove_chat_signing": "不讓 Minecraft 客戶端取得聊天簽章用的金鑰。這會關掉客戶端簽署聊天訊息的能力（類似 No Chat Reports，但做法比較簡單，也比較不友善）。",
+  "modernfix.option.mixin.feature.remove_telemetry": "不讓 Minecraft 客戶端把遙測資料傳給 Mojang。對模組化的遊戲來說，這些資料本來就沒什麼參考價值。",
+  "modernfix.option.mixin.perf.chunk_meshing": "對原版的區塊網格建立做一些小最佳化（如果有 mod 完全取代了區塊繪製就沒有作用）。",
+  "modernfix.option.mixin.perf.faster_structure_location": "加快尋找埋藏的寶藏這類結構的速度。",
+  "modernfix.option.mixin.perf.forge_registry_alloc": "修正 Forge 更多造成常用註冊表方法大量配置記憶體的疏失。",
+  "modernfix.option.mixin.perf.memoize_creative_tab_build": "改善原版創造模式分頁內容的快取，並配合 JEI／EMI 這類 mod 的時機需求。可以減少整合包第一次打開創造模式物品欄的卡頓。",
+  "modernfix.option.mixin.perf.potential_spawns_alloc": "最佳化 Forge 尋找可生成生物的事件。沒有 mod 修改可生成清單時，減少記憶體配置和重建加權清單的負擔。",
+  "modernfix.option.mixin.perf.ticking_chunk_alloc": "最佳化原版的區塊運算，減少記憶體配置。",
+  "modernfix.option.mixin.perf.worldgen_allocation": "最佳化原版的一些世界生成邏輯，減少物件配置。",
+  "modernfix.option.mixin.feature.suppress_narrator_stacktrace": "在 Linux 上旁白載入失敗時（通常是沒裝 libflite），不讓遊戲寫一大串錯誤堆疊到 log。"
+}

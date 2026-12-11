@@ -1,0 +1,20 @@
+{
+  "config.jamlib.selection_screen_title": "選擇 %s 的設定",
+  "config.jamlib.open": "開啟",
+  "config.jamlib.edit_manually": "手動編輯",
+  "config.jamlib.reset": "重設",
+  "config.jamlib.reset_tooltip": "重設為預設值",
+  "config.jamlib.matches_regex_tooltip": "值必須符合這個正規表示式：%s",
+  "config.jamlib.requires_restart_tooltip": "這個變更要重新啟動才會生效",
+  "config.jamlib.within_range_tooltip": "值必須在 %d 到 %d 之間",
+  "text.jamlib.renamed_1": "以下 mod 檔案被改過名字，這通常代表 mod 被%s。",
+  "text.jamlib.renamed_1.1": "未經允許轉載",
+  "text.jamlib.renamed_2": "像 %s 這類網站%s，也可能被用來%s。mod 的官方來源是 %s 和 %s。",
+  "text.jamlib.renamed_2.1": "9minecraft",
+  "text.jamlib.renamed_2.2": "會傷害 mod 作者",
+  "text.jamlib.renamed_2.3": "散布惡意程式",
+  "text.jamlib.renamed_2.4": "CurseForge",
+  "text.jamlib.renamed_2.5": "Modrinth",
+  "text.jamlib.renamed_3": "這個訊息只會出現一次。%s。",
+  "text.jamlib.renamed_3.1": "如果你認為這是誤判，請聯絡 mod 作者"
+}
