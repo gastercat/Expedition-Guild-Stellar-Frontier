@@ -59,6 +59,7 @@ description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色
 - 要交回前一階的裝備，跟前鋒進化武器、奧術師法杖階梯一樣。
   - 一般物品：`item` task 加 `consume_items: true`；「三把任一把」用 Item Filters 的 tag 過濾（`egsf:ch4_staves`）。
   - TaCZ 的槍都是 `tacz:modern_kinetic_gun`，item task 比不了 NBT 的一部分。改用 `checkmark` task 加 command reward 呼叫 `kubejs/data/egsf/functions/forge/` 下的 mcfunction 收槍、發槍（寫法見 `VERIFIED_FORMATS.md` 的「mcfunction 收費與檢查背包」），任務設 `can_repeat: true`，交失敗時才不會白白用掉任務。
+  - 交回的裝備有寶石孔（Ch5 起，`eg_guild_gear_sockets.js`）時，一定要走 mcfunction，不要用 `consume_items`：每一行 `clear @s <條件> 1` 前面先放一行 `egsf_refund_gems <同一個條件>`，寶石才會退回背包（`eg_guild_gear_gem_refund.js`）。`consume_items` 會連寶石一起吃掉。
 - 文案照 `/quest`：說清楚要交什麼、數值是多少、不夠時會怎樣、能不能重來。
 
 ## 6. 本機驗證

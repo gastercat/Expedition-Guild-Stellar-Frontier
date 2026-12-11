@@ -5,6 +5,7 @@
 # - 換線：另外兩條線的 Ch6 武器（蒼雷天威 · 天罰、蒼雷天威 · 雷弦）任一把＋1 錠雷龍鋼。
 # 先找升級用的舊武器，找不到才看換線；身上有好幾樣時只收第一個找到的。
 # eg_qm_ok：0 = 不收；1..1 = 收第幾種舊武器；11、12 = 收哪一條線的 Ch6 武器。
+# 寶石（Project Maintainer 2026-12-11）：每次 clear 裝備前先 egsf_refund_gems 同一個條件，舊裝備上鑲的寶石退回背包（eg_guild_gear_gem_refund.js）。
 scoreboard players set @s eg_qm_ok 0
 execute store result score @s eg_qm run clear @s iceandfire:dragonsteel_lightning_ingot 0
 execute if score @s eg_qm matches 2.. if entity @s[nbt={Inventory:[{id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:m16a4"}}]}] run scoreboard players set @s eg_qm_ok 1
@@ -12,8 +13,10 @@ execute if score @s eg_qm matches 1.. if score @s eg_qm_ok matches 0 if entity @
 execute if score @s eg_qm matches 1.. if score @s eg_qm_ok matches 0 if entity @s[nbt={Inventory:[{id:"iceandfire:dragonbone_bow",tag:{EgGear:"thunder_bow"}}]}] run scoreboard players set @s eg_qm_ok 12
 execute if score @s eg_qm matches 0 run tellraw @s {"text":"[鍛造部] 雷龍鋼一錠都沒有，什麼都沒收。","color":"red"}
 execute if score @s eg_qm matches 1.. if score @s eg_qm_ok matches 0 run tellraw @s {"text":"[鍛造部] 要升級得帶M16A4和 2 錠雷龍鋼；要換線得帶蒼雷天威 · 天罰或蒼雷天威 · 雷弦和 1 錠雷龍鋼。條件不夠，什麼都沒收。","color":"red"}
+execute if score @s eg_qm_ok matches 1 run egsf_refund_gems tacz:modern_kinetic_gun{GunId:"tacz:m16a4"}
 execute if score @s eg_qm_ok matches 1 run clear @s tacz:modern_kinetic_gun{GunId:"tacz:m16a4"} 1
 execute if score @s eg_qm_ok matches 1..1 run clear @s iceandfire:dragonsteel_lightning_ingot 2
+execute if score @s eg_qm_ok matches 11 run egsf_refund_gems tacz:modern_kinetic_gun{GunId:"egsf:thunder_marksman"}
 execute if score @s eg_qm_ok matches 11 run clear @s tacz:modern_kinetic_gun{GunId:"egsf:thunder_marksman"} 1
 execute if score @s eg_qm_ok matches 12 run clear @s iceandfire:dragonbone_bow{EgGear:"thunder_bow"} 1
 execute if score @s eg_qm_ok matches 11..12 run clear @s iceandfire:dragonsteel_lightning_ingot 1
