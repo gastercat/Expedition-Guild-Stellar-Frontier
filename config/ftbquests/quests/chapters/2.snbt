@@ -620,14 +620,14 @@
 		icon: "minecraft:barrel"
 		id: "2A00000000000054"
 		rewards: [{
-			id: "EE00000000000564"
+			id: "6E00000000000564"
 			table_data: {
 				rewards: [{
 					auto: "disabled"
 					command: "function egsf:quartermaster/ch2/vanguard"
 					elevate_perms: true
 					icon: "immersive_armors:warrior_chestplate"
-					id: "EE00000000000561"
+					id: "6E00000000000561"
 					title: "前鋒：戰士甲"
 					type: "command"
 				}, {
@@ -635,7 +635,7 @@
 					command: "function egsf:quartermaster/ch2/gunner"
 					elevate_perms: true
 					icon: "lrarmor:scout_chestplate"
-					id: "EE00000000000562"
+					id: "6E00000000000562"
 					title: "銃士：MP5A5 與偵察服"
 					type: "command"
 				}, {
@@ -643,7 +643,7 @@
 					command: "function egsf:quartermaster/ch2/arcanist"
 					elevate_perms: true
 					icon: "irons_spellbooks:graybeard_staff"
-					id: "EE00000000000563"
+					id: "6E00000000000563"
 					title: "奧術師：法師袍與長者手杖"
 					type: "command"
 				}]
@@ -652,7 +652,7 @@
 			type: "choice"
 		}]
 		tasks: [{
-			id: "EE00000000000565"
+			id: "6E00000000000565"
 			title: "填好補發申請"
 			type: "checkmark"
 		}]
