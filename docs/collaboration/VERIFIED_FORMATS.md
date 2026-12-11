@@ -645,3 +645,13 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 動作檔放在 `kubejs/assets/<ns>/player_animation/<檔名>.json`。id 是 `<ns>:<檔案裡 "name" 的小寫>`，不是檔名。格式是 emote JSON：`emote.moves` 每一格寫 `tick`、`easing`，加上身體部位（`rightArm`、`leftArm`、`torso`、`head`、`rightLeg`、`leftLeg`）的 `pitch`／`yaw`／`roll`／`x`／`y`／`z`。`degrees: false` 時角度用弧度。
 - 播放：`PlayerAnimationAccess.getPlayerAnimLayer(player).addAnimLayer(優先度, new ModifierLayer())`，每個玩家只加一次。要播時 `layer.setAnimation(new KeyframeAnimationPlayer(PlayerAnimationRegistry.getAnimation(id)))`，停的時候 `setAnimation(null)`。
 - 只在 client 發生，`ClientEvents.tick` 裡把 `player.level.players()` 每個人都檢查一次，其他玩家的動作才看得到。dedicated server 不載入 client script，本機驗證看不到。
+
+## 從 KubeJS 啟用資源包（client script）
+
+2026-12-12 寫在 `kubejs/client_scripts/eg_chinese_bridge_enable.js`，Project Maintainer 用新的實例遊戲內確認（#243）：第一次進世界重新載入一次，ChineseBridge 轉的 Apotheosis 變成中文；退出再進一次不會再重新載入。來源是 kubejs-forge-2001.6.5 `ClientEvents` 的 javap、1.20.1 官方 Mojang mappings，以及 client jar 裡 `Options#updateResourcePacks` 的 bytecode。
+
+- `ClientEvents.loggedIn(event => …)`：玩家進入世界時觸發。這時其他 mod 在背景產生的資源包已經寫好，初始載入也結束了，重新載入不會被吃掉。
+- `Minecraft.getInstance().getResourcePackRepository()` 拿到 `PackRepository`。先 `reload()` 重新掃描 `resourcepacks/`，再用 `getAvailableIds()`、`getSelectedIds()` 查 id。資料夾裡的資源包 id 是 `file/<檔名>`。
+- 已選清單越後面優先度越高。把 id 加到 `new ArrayList(repo.getSelectedIds())` 的最後面再 `repo.setSelected(清單)`，就是放在最上層。
+- 接著呼叫 `mc.options.updateResourcePacks(repo)`：它照已選清單重建 `options.txt` 的 `resourcePacks`、存檔，清單有變才重新載入。只呼叫 `setSelected` 不會存檔，下次啟動就沒了（ChineseBridge 260731 就是這樣）。
+- 這些都是原版方法，在 client script 裡直接用 Mojang 名稱就可以。dedicated server 不載入 client script，本機驗證看不到。
