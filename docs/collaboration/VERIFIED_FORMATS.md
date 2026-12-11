@@ -353,6 +353,10 @@ kubejs/assets/twilightforest/shaders/core/aurora/aurora.fsh
 - Immersive Armors 的防具屬性在建構時就做成不可變的 `ImmutableMultimap`，`ItemEvents.modification` 加不進去。要給穿整套的人加屬性，改成在玩家身上加：每 20 tick 檢查穿著，用 `player.modifyAttribute(..., 'multiply_base')`。2026-12-06 `/smoke` 確認：穿滿戰士甲 `irons_spellbooks:spell_resist` 是 1.1；同一件防具放在 Cosmetic Armor 的裝飾欄不會被算進去（`eg_vanguard_spell_resist.js`，2026-12-08 法術抗性改綁職業後移除，做法仍然有效）。
 - `entity.getPersistentData()` 拿到的是 **KubeJS 自己的資料**，不是 Forge 的 persistent data：KubeJS 用 `@RemapForJS("getPersistentData")` 蓋掉了這個名字（`core/WithPersistentData`）。要讀其他 mod 寫在 Forge persistent data 的值，從實體 NBT 讀：`entity.nbt.getCompound('ForgeData')`（`core/EntityKJS#kjs$getNbt`）。2026-11-30 遊戲內確認：原本的寫法讀不到 Invasion 的 `invmodWaveNumber`，也沒有任何錯誤。
 
+- 讀物品的 NBT 用 KubeJS 的 `.nbt`（`String(stack.nbt)` 再用正規表示式取值），不要用原版的 `getTag()`：在 startup script 的 `ForgeEvents` handler 裡丟 `Cannot find function getTag`。2026-12-11 本機 server 探針確認（`eg_guild_gear_sockets.js` 的 `gsOnCanSocket`，#236）。錯誤被 `try/catch` 接住，結果看起來就像 script 沒效果，要看 `logs/kubejs/startup.log` 的 ERROR。
+- 呼叫 Java 方法、參數要 `ItemStack` 時，`Item.of('id{nbt}')` 把 ID 和 NBT 寫在同一個字串會被整串當成 ID，丟 `Non [a-z0-9/._-] character in path of location`。分開寫：`Item.of('id', '{nbt}')`。2026-12-11 本機 server 探針確認。
+- `new SimpleContainer(3)` 在 Rhino 會配到 `SimpleContainer(ItemStack...)`，做出 1 格的容器。要 3 格就直接傳三個物品：`new SimpleContainer(ItemStack.EMPTY, a, b)`。2026-12-11 本機 server 探針確認。
+
 規則：
 
 - 優先使用 KubeJS 自己的方法（`stages`、`getProfile()`、`getServer()`、`isPlayer()`、`modifyAttribute`）。
@@ -566,10 +570,40 @@ Ice and Fire CE 1.2.7 的龍（同一次 `/smoke` 確認，`eg_dragon_finale.js`
 - Entity 層級 `modifiers` 不寫 `type` 時就是 attribute（`WaveModifier` 的 `setDefaultCodec`）。
 - 生成流程（`gate/Wave#spawnWaveEntity`）：建立實體 → 寫入 Forge persistent data 的 `gateways.owner`（門的 UUID）→ 套 modifier、把血補滿 → `finalizeSpawn` → 加進世界。所以 KubeJS 的 `EntityEvents.spawned` 已經讀得到 `entity.nbt.getCompound('ForgeData').contains('gateways.owner')`，用它判斷是不是門的怪（`eg_gateways.js`、`eg_difficulty_tiers.js`）。
 - 門失敗的原因（`GatewayEntity$FailureReason`）：`SPAWN_FAILED`（空間不夠放怪）、`ENTITY_TOO_FAR`、`TIMER_ELAPSED`、`ENTITY_DISCARDED`、`ENTITY_LEFT_DIMENSION`。
-- Apotheosis 的討伐令擴充（Apotheosis `7.4.8` 的 `adventure/compat/GatewaysCompat`，2026-12-11 本機 server 讀到門與獎勵，遊戲內還沒看）：波次 entity `{"type": "apotheosis:boss", "boss": "apotheosis:overworld/zombie"}`，不寫 `boss` 時依維度隨機抽；獎勵 `{"type": "apotheosis:affix", "rarity": "apotheosis:rare"}`。`gateways:loot_table` 獎勵的鍵是 `loot_table`、`rolls`、`desc`（翻譯鍵），產生時會把開門的玩家放進 `THIS_ENTITY`，所以 Apotheosis 的 `random_affix_item`、`random_gem`（`min_rarity`、`max_rarity`）抽得出東西。
+- Apotheosis 的討伐令擴充（Apotheosis `7.4.8` 的 `adventure/compat/GatewaysCompat`）。2026-12-11 `/smoke` 遊戲內確認（單人，`main` @ `b08168c`，`egsf:ch5_affix_bounty`）：`apotheosis:boss` 生出來的 Boss 頭上有詞綴名稱；門關閉時 `gateways:loot_table`（`egsf:gateway_rewards/bounty_ch5`，`apotheosis:random_gem`）給了一顆寶石；Boss 身上的詞綴裝備一定會掉（這次是 uncommon 皮革頭盔）。`apotheosis:affix` 獎勵與 `random_affix_item` 還沒在遊戲裡看。格式：波次 entity `{"type": "apotheosis:boss", "boss": "apotheosis:overworld/zombie"}`，不寫 `boss` 時依維度隨機抽；獎勵 `{"type": "apotheosis:affix", "rarity": "apotheosis:rare"}`。`gateways:loot_table` 獎勵的鍵是 `loot_table`、`rolls`、`desc`（翻譯鍵），產生時會把開門的玩家放進 `THIS_ENTITY`，所以 Apotheosis 的 `random_affix_item`、`random_gem`（`min_rarity`、`max_rarity`）抽得出東西。
 - 指令：`/open_gateway <pos> <gateway> <summoner>`（`command/GatewayCommand`），可以不用珍珠直接開門。
 
 Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#finalizeSpawn` 會數 60 格內的玩家（不含旁觀、創造模式），把最大血量乘上 `1 + 0.4n + 0.1n²`（n 為人數減 1，modifier `player_scale`、`MULTIPLY_TOTAL`）。兩個階段共用同一個血量池，一階的血條只顯示上半段，打到一半時假死再進二階（`DeadKingBoss#tick`）。所以 `eg_gateways.js` 不對它套人數曲線，只限制上限（`GATE_SELF_SCALING`）。
+
+## Apotheosis 寶石孔與鑲寶石（startup script 的 `ForgeEvents`）
+
+2026-12-11 `/smoke` 遊戲內確認（單人，`main` @ `b08168c`，`kubejs/startup_scripts/eg_guild_gear_sockets.js`）：日冕聖裁（Ch5）的 tooltip 顯示 1 個空孔，三顆寶石都能在鍛造台鑲上；SVD 1 孔、格洛克 0 孔。
+
+- 孔數：`ForgeEvents.onEvent('dev.shadowsoffire.apotheosis.adventure.event.GetItemSocketsEvent', event => …)`，`event.getStack()` 讀物品、`event.setSockets(n)` 設孔數。`SocketHelper#getSockets` 每次讀孔數都會發這個事件，所以不用寫進 NBT，之前發出去的裝備也會跟著變。改了要重開遊戲（startup script）。
+- 鍛造台鑲寶石：模板格空著、中間放裝備、右邊放寶石。
+- 鑲上去的寶石存在裝備的 `affix_data.gems`，是一個 ItemStack 清單（`/data get entity <玩家> SelectedItem` 看得到），寶石本身的 ID 在寶石的 `gem` tag，例如 `{id:"apotheosis:gem", tag:{gem:"irons_spellbooks:blood", affix_data:{rarity:"apotheosis:ancient"}}}`。
+- 創造模式物品欄裡的寶石可以是任何稀有度，測試時注意它跟抽獎表給的不一樣。
+
+只用本機 server 探針確認、還沒在遊戲裡看的：
+
+- 擋某種寶石：`ItemSocketingEvent$CanSocket`（`event.getInputStack()`、`event.getInputGem()`），`event.setResult(Java.loadClass('net.minecraftforge.eventbus.api.Event$Result').DENY)` 就不能鑲；`ALLOW` 會跳過類別檢查，`DEFAULT` 照 `GemInstance#canApplyTo`（`SocketingRecipe#matches`，javap）。2026-12-11 探針：SVD＋鮮血寶石 false、＋ballast true；鑽石頭盔＋鮮血寶石 true（#236）。
+- Modern Ragnarok 8.0.1 的 `EnderSurgeGemCompatMixin` 會把四種槍類別加進所有鍵為 `anything` 的寶石類別。Iron's Spells 的 13 種寶石有 12 種用這個鍵，所以預設鑲得進槍（#236 擋掉）。
+
+## KubeJS 自訂指令的物品條件參數（`ITEM_PREDICATE`）
+
+2026-12-11 `/smoke` 遊戲內確認（`kubejs/server_scripts/eg_guild_gear_gem_refund.js`，#235）：鍛造部 function 呼叫 `egsf_refund_gems egsf:corona_judgment`，鑲在日冕聖裁上的寶石回到背包，聊天欄出現訊息，接著 `clear` 收走法杖、發霜淵聖諭。
+
+- 參數：`Commands.argument('item', Arguments.ITEM_PREDICATE.create(event))`，取值 `Arguments.ITEM_PREDICATE.getResult(ctx, 'item')`，拿到的是原版 `/clear` 用的同一種條件（ID 加部分 NBT，例如 `celestisynth:solaris{AttributeModifiers:[{Name:"eg_evolution_damage",Amount:23.00d}]}`），用 `predicate.test(stack)` 比對。指令註冊的其他寫法見上面討伐令的 `egsf_warrant`。
+- 在 mcfunction 裡跟 `clear` 寫同一個條件，找背包的順序也照 `clear`（slot 0 到 `getContainerSize()`），兩邊會挑到同一件。
+- 放回背包用 `player.getInventory().placeItemBackInInventory(stack)`，滿了會掉在腳邊。
+
+## 停用其他 mod 的 global loot modifier
+
+2026-12-11 Project Maintainer 單人世界確認（#234）：勾「獎勵箱」建新世界，箱子裡沒有 TaCZ 預設槍包的 Taurus 943 和 .22 WMR 子彈。
+
+- 在 `kubejs/data/<mod>/loot_modifiers/<name>.json` 放一份同 ID 的 modifier，保留原本的 `type`，`conditions` 改成永遠不成立：`[{"condition": "minecraft:random_chance", "chance": 0.0}]`。不用改 `forge:loot_modifiers/global_loot_modifiers.json` 的清單。
+- 範例：`kubejs/data/tacz/loot_modifiers/loot_table_injector.json`、`kubejs/data/customglint/loot_modifiers/glint_trim_loot_modifier.json`。每個資料夾放一份 README 說明擋了什麼、要重新開放時刪哪個檔案。
+- 本機驗證：用 `FakePlayerFactory` 塞進 `THIS_ENTITY` 抽戰利品表 300 次（`/loot-gate` skill），抽到的數量要歸零。
 
 ## 公會神裝的自訂光澤（Glint & Glamour 1.9.0）
 
