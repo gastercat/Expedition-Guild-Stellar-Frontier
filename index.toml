@@ -1222,7 +1222,7 @@ hash = "908373c24c717a5f4aa38d3a8d78db90084c08b3fb97bf27c24c134aa8a9306d"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_gear_sockets.js"
-hash = "02c2c68eb378b952cee6ef43251e21aa7a674f3db31c11b05e61fcf1d5f82a06"
+hash = "7d713f41ad3ba1e9c21e67e30857a0ba45c7ea2f3db5343315ce03c978dedcf8"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_gunner_stealth.js"
