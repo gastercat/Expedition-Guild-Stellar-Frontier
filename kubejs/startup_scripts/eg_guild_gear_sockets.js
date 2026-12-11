@@ -83,3 +83,31 @@ ForgeEvents.onEvent('dev.shadowsoffire.apotheosis.adventure.event.GetItemSockets
     console.error(`[Expedition Guild] Guild gear sockets error: ${e}`)
   }
 })
+
+// Iron's Spells gems stay off guns (Project Maintainer 2026-12-11).
+// Modern Ragnarok's EnderSurgeGemCompatMixin adds every gun category to any
+// gem class keyed "anything". Iron's Spells 3.16.4 keys 12 of its 13 gems
+// "anything" (all but spell_resist) while listing only the four armor slots,
+// so spell power, cooldown, cast time, mana and summon damage gems became
+// socketable into guns: useless to a Gunner, and a gem lost once socketed
+// (smoke test 2026-12-11, blood gem in an SVD; probe: blood/fire types gained
+// the four apotheosis_modern_ragnarok:* gun categories, spell_resist did not).
+// SocketingRecipe#matches posts ItemSocketingEvent.CanSocket: ALLOW skips the
+// category check, DENY refuses, DEFAULT falls back to GemInstance#canApplyTo
+// (Apotheosis-1.20.1-7.4.8, javap). The gem's id is its "gem" tag.
+const GS_EVENT_RESULT = Java.loadClass('net.minecraftforge.eventbus.api.Event$Result')
+const GS_GEM_ID = /gem:"([^"]+)"/
+
+function gsOnCanSocket(event) {
+  if (String(event.getInputStack().getId()) !== GS_GUN_ITEM) return
+  const m = GS_GEM_ID.exec(String(event.getInputGem().nbt))
+  if (m && m[1].indexOf('irons_spellbooks:') === 0) event.setResult(GS_EVENT_RESULT.DENY)
+}
+
+ForgeEvents.onEvent('dev.shadowsoffire.apotheosis.adventure.event.ItemSocketingEvent$CanSocket', event => {
+  try {
+    gsOnCanSocket(event)
+  } catch (e) {
+    console.error(`[Expedition Guild] Guild gear socketing check error: ${e}`)
+  }
+})
