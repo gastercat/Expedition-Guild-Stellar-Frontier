@@ -311,6 +311,12 @@ kubejs/assets/twilightforest/shaders/core/aurora/aurora.fsh
 - 覆蓋的是 mod 某個版本的檔案。升級那個 mod 時要重新比對原檔，上游改過就要重做或刪掉這份覆蓋。
 - 複製 mod 的檔案前先確認授權允許修改後散布，並在檔頭註明來源與修改內容。
 
+GUI 材質也一樣可以蓋。2026-12-12 Project Maintainer 遊戲內確認（Lightman's Currency 2.3.0.6，#251）：`scripts/art/build_lc_gui.py` 產生的 48 張 `kubejs/assets/lightmanscurrency/textures/gui/**.png` 取代了原本的灰色介面。販賣機、ATM、交易終端、分頁和按鈕都換成羊皮紙配金框，版面沒有錯位。
+
+- PNG 沒辦法在檔頭寫註解，所以來源、授權和修改內容寫在產生它的 script 開頭，並在 `COMPATIBILITY.md` 那個 mod 的條目註明。
+- 圖檔要跟原圖同尺寸、同版面。mod 用固定座標從圖上切出按鈕和分頁，尺寸或位置一變就會切錯。用 script 從 jar 讀原圖、只換顏色最保險。
+- 換之前先用 javap 查 mod 怎麼畫這張圖：文字顏色（決定底板能多深）、九宮格的邊框寬度（決定角飾能多大）、上下兩半各代表什麼狀態。Lightman's 的查法寫在 `build_lc_gui.py` 開頭。
+
 
 ## 已驗證的實例（v0.7.x）
 
