@@ -14,6 +14,7 @@ description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色
 | 裝備 | 做法 | 檔案 |
 | --- | --- | --- |
 | 日冕聖裁 · 焚天（奧術師 Ch5 法杖，`egsf:corona_judgment`） | KubeJS 註冊的物品，自己的 3D 模型 | `kubejs/startup_scripts/eg_corona_staff.js`、`scripts/art/build_corona_staff.py` |
+| 霜淵聖諭 · 凜冬（奧術師 Ch6 法杖，`egsf:ice_dragonsteel_staff`） | 同上。**外觀的標準**，新武器照它做（[`/weapon-model`](../weapon-model/SKILL.md)） | `kubejs/startup_scripts/eg_frost_staff.js`、`scripts/art/build_frost_staff.py` |
 | 日冕軍令 · 貫日（銃士 Ch5 步槍，`egsf:corona_decree`） | EGSF 自己的 TaCZ 槍包，引用 Daffa's Arsenal 的模型，只換材質和子彈 | `tacz/egsf_armory/`、`scripts/art/build_corona_decree.py`、`scripts/art/tacz_geo.py` |
 
 新的裝備從最接近的那一件開始改。用 `grep -rn '<那件的 id>' kubejs config` 可以一次看到它接到哪些地方，第 4 步的清單就是這樣整理出來的。
@@ -22,7 +23,8 @@ description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色
 
 | 要做的 | 做法 | 格式 |
 | --- | --- | --- |
-| 近戰武器、法杖 | KubeJS startup script 註冊物品，屬性用 `modifyAttribute` | `VERIFIED_FORMATS.md` 的「KubeJS 註冊自訂法杖」 |
+| 法杖 | KubeJS startup script 用 `irons_spells_js:staff` 註冊，屬性寫在 `setTier`。一般物品拿起來是平的 | `VERIFIED_FORMATS.md` 的「KubeJS 註冊自訂法杖」 |
+| 近戰武器 | KubeJS startup script 註冊物品，屬性用 `modifyAttribute` | `VERIFIED_FORMATS.md` 的「KubeJS 註冊自訂法杖」 |
 | 槍 | 在 `tacz/egsf_armory/` 加一把槍，引用已安裝槍包的模型，只放自己的材質 | `VERIFIED_FORMATS.md` 的「TaCZ 自訂槍包」 |
 | 防具 | 還沒做過。先找格式，第一次用的寫法在 PR 註明來源 | |
 
@@ -32,6 +34,8 @@ description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色
 
 ## 3. 美術
 
+法杖、劍、弓的模型照 [`/weapon-model`](../weapon-model/SKILL.md) 做，統一用凜冬的解析度。下面是共通的流程和槍的部分。
+
 1. Yoi 用 GPT 畫概念圖。Claude 先寫一份需求單給 GPT：主題、色票（hex）、哪些部分被模型固定不能改（例如槍的輪廓）、要避免的元素。
 2. Claude 寫 `scripts/art/build_<id>.py` 產生所有圖檔（模型、材質、物品欄圖示），預覽輸出到 scratchpad。**不要手改產生出來的檔案**，要改就改 script 再跑一次。
 3. 一次給 Yoi 兩三個版本並排比較，Yoi 挑完把參數定在 script 裡，再確認輸出和挑中的版本一樣。
@@ -39,7 +43,7 @@ description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色
 
 要跟一般附魔的物品分得出來時，照 [`/glint`](../glint/SKILL.md) 加自訂光澤。槍要多開配件槽時，照 [`/gun-attachments`](../gun-attachments/SKILL.md)。
 
-名稱用烈陽金到熾焰紅這類漸層時，每個字一個顏色：KubeJS 物品用 `formattedDisplayName`，TaCZ 的槍在發槍指令的 `display.Name` 裡寫 JSON。lang 檔的名稱只能是單色。
+名稱用烈陽金到熾焰紅這類漸層時，每個字一個顏色：一般 KubeJS 物品用 `formattedDisplayName`，法杖類型加進 `global.EG_STAFF_NAMES`，TaCZ 的槍在發槍指令的 `display.Name` 裡寫 JSON。lang 檔的名稱只能是單色。
 
 ## 4. 掛鉤清單
 
