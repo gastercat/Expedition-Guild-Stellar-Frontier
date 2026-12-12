@@ -1,0 +1,25 @@
+{
+  "type": "apotheosis:mob_effect",
+  "mob_effect": "minecraft:absorption",
+  "target": "HURT_SELF",
+  "values": {
+    "rare": {
+      "duration": 160,
+      "amplifier": 0,
+      "cooldown": 800
+    },
+    "epic": {
+      "duration": 200,
+      "amplifier": 1,
+      "cooldown": 800
+    },
+    "mythic": {
+      "duration": 240,
+      "amplifier": 2,
+      "cooldown": 800
+    }
+  },
+  "types": [
+    "egsf_staff"
+  ]
+}

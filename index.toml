@@ -106,7 +106,7 @@ hash = "8ca755d2d53f3239fe0815600fc88b7f769f18fdf04db484d95904fff334b870"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "4a9dc96d1d0755c1afd1d9e40cd0af4f805071321dbaa5db43bcc32c2a8e4ee8"
+hash = "dc03f94d939ca88e5ab03275edf9c29e70c14f337fba0f2d947b83977663b2cf"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -298,11 +298,11 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "287e6bc5367e83cbd1c1fef2010cb8298029518d56b7be05761bb4504ff755f4"
+hash = "86c4915d36e90e4d729035858f073c3ed5f0c1960b9b67908f5df396901a1201"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "ac303b7eb228c082b3a033c08f8f9eaa50ae7b25fea5302eb771c8fc5ac67613"
+hash = "b3b18383f3eaee16234f61100da566e3d0f3d95367fec71161f7b842fe800765"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -945,6 +945,94 @@ file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
 hash = "fbc75b96b07d0601c0e0e7f4efcbbd0eb21bd9cb6e1630d4c9c28b679c7c165d"
 
 [[files]]
+file = "kubejs/data/apotheosis/affixes/ranged/attribute/agile.json"
+hash = "960ff8324159c37aba6b4fabba770342c42da3341eef9d39c86e08b336037186"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/ranged/attribute/elven.json"
+hash = "78603f4463d3d59a909275fa9cab623eb24f5225f2109a066f4307bf2e91b9b7"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/ranged/attribute/streamlined.json"
+hash = "ae7028d24c5f3f4996fe0c43ad2d2b2f5749faf25d6687865f4d5e4768d50b87"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/ranged/attribute/windswept.json"
+hash = "8eb9ce132b5034d47b16ff8532484f0e087ef256ab81850f86cfdaeb96a504c8"
+
+[[files]]
+file = "kubejs/data/apotheosis/affixes/sword/special/festive.json"
+hash = "0bb396962e590221184d57ec403ec8e8c7580b63865f2d09b69d8cc8cd0e929b"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/ballast.json"
+hash = "c00806b1241141636d6669485371e5c87683fd580cfe0f3e1492d88e3bbf677c"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/brawlers.json"
+hash = "87f9a41d8826709699cf2e6f97b741a538cb327a54757a3681a001c8bdcde3e4"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/breach.json"
+hash = "17647f951fecb2672cec615580c90e030ae856ae4f1b7e56f7ecffc15f3d0bcf"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/combatant.json"
+hash = "6c959b5d13cb346c5e33c76493c95fcbfa08d828b99488d0b6bcedaa03ce065c"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/guardian.json"
+hash = "6da692d66015975aa394562e9bc78d980cc1596c37263aec240c4f979feaf4eb"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/lunar.json"
+hash = "4d3a3c60cbaa620022e331beb06795e99895fc75cbd0f93e477aa5b3c7bb23a6"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/samurai.json"
+hash = "bd0954861ca10825dbacbf5d16032a6fe17ff5698fc33a9395f293b963a17981"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/solar.json"
+hash = "eaec740d679df7fb1efac04b7de4e78a6280c7dae044f0fba9d878187dc85f6c"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/splendor.json"
+hash = "5a991df9d10f8be31a4476e27f5a5cc6f4e6796dcb14379415af333a97f8668d"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/tyrannical.json"
+hash = "68bd60d165ec4fe3622f247d0074e63cf265986c07a56fa4fd11be23ec4add80"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/core/warlord.json"
+hash = "4d77c4087fa83900e221fe5db38e7f095d8a5cb6a872df6c887c5c86e0bcc15c"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/overworld/earth.json"
+hash = "82e3d72e4a8f4ba19ec498c636163bbe8e660d298e2ff479d4b7ecb954b9d10d"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/the_end/endersurge.json"
+hash = "41a15fdb7eab819b2c9043edc2b3f29af9eaf745bc31e37a1c55b3e8c2c6ab5f"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/the_end/mageslayer.json"
+hash = "4fd9cf4acb6073262e58873071651d275cf4a896fc877d94f590409aeb046db0"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/the_nether/blood_lord.json"
+hash = "90a65eb231b9b8cea2d0e78c208c904a8796d763a3a921ff42fc20830cc8683f"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/the_nether/inferno.json"
+hash = "5ca2927b150236cac2121a1c01da5f1a42ab5a1b3f929d3549c703eba9900945"
+
+[[files]]
+file = "kubejs/data/apotheosis/gems/twilight/forest.json"
+hash = "01f6fcdc2e1768505a4a35352db7057e9f9a7217e2c94092ccb95b6afa5aca05"
+
+[[files]]
 file = "kubejs/data/apotheosis/minibosses/overworld/craig.json"
 hash = "0bb396962e590221184d57ec403ec8e8c7580b63865f2d09b69d8cc8cd0e929b"
 
@@ -991,6 +1079,10 @@ hash = "0bb396962e590221184d57ec403ec8e8c7580b63865f2d09b69d8cc8cd0e929b"
 [[files]]
 file = "kubejs/data/apotheosis/wanderer_trades/affix/ironwood_rare.json"
 hash = "0bb396962e590221184d57ec403ec8e8c7580b63865f2d09b69d8cc8cd0e929b"
+
+[[files]]
+file = "kubejs/data/apotheosis_modern_ragnarok/gems/core/amr/magnum.json"
+hash = "6a581fddf1f115eb66edd46ab56664330ebdd117f0366b593b68f6b44e00afbd"
 
 [[files]]
 file = "kubejs/data/artifacts/loot_tables/chests/campsite_chest.json"
@@ -1259,6 +1351,38 @@ hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
 [[files]]
 file = "kubejs/data/customglint/loot_modifiers/glint_trim_loot_modifier.json"
 hash = "2acf04e787633d0a1ed25dda949f5b130cef9107b444785c6b18fb7b74964c10"
+
+[[files]]
+file = "kubejs/data/egsf/affixes/staff/attribute/cast_time.json"
+hash = "4bc2dd2b018737afff48c84413aba7db9508d75b5fda3fc68a3229dfe30c69a9"
+
+[[files]]
+file = "kubejs/data/egsf/affixes/staff/attribute/cooldown.json"
+hash = "1f6b4831a7022d85e3bb603e122ef44cfd2cf7f9680e8aab15150c20b6d6586f"
+
+[[files]]
+file = "kubejs/data/egsf/affixes/staff/attribute/mana.json"
+hash = "4022304c9b5f4c8fe938ef4c8cf1efccf7e3c505672e57aa0d4a6a32239d3423"
+
+[[files]]
+file = "kubejs/data/egsf/affixes/staff/attribute/mana_regen.json"
+hash = "177ca0e9c8b6a993e931d4cc7a1050209de28b6df3401ba9b280e877ffa5c513"
+
+[[files]]
+file = "kubejs/data/egsf/affixes/staff/attribute/spell_power.json"
+hash = "b903236b1f55787e35cbe6c11e8593787bd0d0e20b9d087164949e937bc7bc63"
+
+[[files]]
+file = "kubejs/data/egsf/affixes/staff/mob_effect/absorption.json"
+hash = "3a9b5b43c22ebf4b060ae23d2c6a88cd2bb33e049739b6ff5dae09cb3dce63fc"
+
+[[files]]
+file = "kubejs/data/egsf/affixes/staff/mob_effect/regeneration.json"
+hash = "64cdcc7c046c58df881980d1c4e56e2a60c44ff7d7ced1f561d70fcceb31b947"
+
+[[files]]
+file = "kubejs/data/egsf/affixes/staff/mob_effect/speed.json"
+hash = "6e2d5f2a01025e2ffbb4441c24bd5315facac627950f96e46f2c8e9f2b2bd01c"
 
 [[files]]
 file = "kubejs/data/egsf/functions/armor/cryomancer.mcfunction"
@@ -1958,7 +2082,7 @@ hash = "b82b9b99edf27a2234ba6aca2aee9170e1a588b095c96d2e4a6d539dab011dcc"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_gear_affix_lock.js"
-hash = "b5dd4d74f4645bbf53ac577e97a259dcbbc43f830dd25f6494bcb5b3e563fc0d"
+hash = "9f987324d74f735f498dd375ad7db6fbeb4c96ff66531adfa457026419086152"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_gear_gem_refund.js"
@@ -2078,7 +2202,7 @@ hash = "093e42072aa792445e24953b6768df89dc5ce54c41418855dbf2649d83a97e0d"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_gear_sockets.js"
-hash = "7d713f41ad3ba1e9c21e67e30857a0ba45c7ea2f3db5343315ce03c978dedcf8"
+hash = "54493d6c37e815f35862de0c51a77158a4e353859e67f73602dd1d1bc4554552"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_gunner_stealth.js"
@@ -2087,6 +2211,10 @@ hash = "7841aeca929ee1adc473f5c04c5f509bade039f0eac2a21083ab6814b4e46bf7"
 [[files]]
 file = "kubejs/startup_scripts/eg_lc_simplify.js"
 hash = "c0f08c120a2c1377914cceb91f3baeb3c62e73a5d13532d2ca9d6c96bf99a637"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_reforge_rules.js"
+hash = "e829a3118013bbb0207e4c5e417c9c37dd24352fa06d2dcf37b779f62074c4b1"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_shelf_seals.js"
@@ -2110,7 +2238,7 @@ hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "5936e017a4229829fd17c9b3d75d107034da13410b3f838c9a7de7bcb9349749"
+hash = "4abadb3087e7dbc37035ee023cfb3e133243e725d0b9fffd8df16a8d5081711a"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"

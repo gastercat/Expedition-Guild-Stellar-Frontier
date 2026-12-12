@@ -112,7 +112,7 @@
 | Aggro mod（Aggro Doll 等） | 拒絕 | 改用 KubeJS 戰吼（`kubejs/server_scripts/eg_vanguard_war_cry.js`），跟職業 stage 綁在一起 |
 | Create: Connected | 已安裝（2026-12-08） | Project Maintainer 要求：Create 的生活品質方塊（齒輪箱、離合器、儲能電池等），讓公會總部與後勤機構更好蓋；沒有世界生成，也不會跳過章節 |
 | Create Big Cannons | 延後 | 等 `v1.0.0-rc1` 測完再加，先強化三職業 |
-| Apotheosis | 已安裝（附魔 2026-12-11、Adventure 2026-12-11） | 附魔台上限由書架決定，高階書架要公會書架印記。Adventure 的詞綴與寶石只從公會管道拿，世界來源全關；公會神裝依章節給寶石孔、不能重鑄。Spawner、Potion、Village、Garden 模組關閉。本體的詞綴不會套用到 TaCZ 的槍，Apotheosis Modern Ragnarok: Zero `8.0.1`（只在 CurseForge，GPL-3.0）2026-12-11 加入，讓槍吃寶石與詞綴屬性；設計對話的決定是「Apotheosis 附屬只加 1 個」，就是它。細節見 `COMPATIBILITY.md` |
+| Apotheosis | 已安裝（附魔 2026-12-11、Adventure 2026-12-11） | 附魔台上限由書架決定，高階書架要公會書架印記。Adventure 的詞綴與寶石只從公會管道拿，世界來源全關；公會神裝依章節給寶石孔，重鑄上限也照章節（2026-12-13）。Spawner、Potion、Village、Garden 模組關閉。本體的詞綴不會套用到 TaCZ 的槍，Apotheosis Modern Ragnarok: Zero `8.0.1`（只在 CurseForge，GPL-3.0）2026-12-11 加入，讓槍吃寶石與詞綴屬性；設計對話的決定是「Apotheosis 附屬只加 1 個」，就是它。細節見 `COMPATIBILITY.md` |
 | Cataclysm、Celestisynth、Re:Avaritia | 方向已定 | Vanguard 中期、後期、大後期的武器來源，見 `03` 的 Vanguard 成長路線 |
 | Yes Steve Model | 拒絕 | 官方說明不支援 macOS，會變成玩家進伺服器的門檻。玩家外觀改用 Customizable Player Models（可選）或職業裝備、飾品處理 |
 | Mahou Tsukai、Malum、Eidolon、Hexerei | 暫不加入 | 魔法 mod 太多會讓 Arcanist 變成全能職業，也會讓任務與玩家理解負擔爆炸。Mahou Tsukai 最多放後終局 |

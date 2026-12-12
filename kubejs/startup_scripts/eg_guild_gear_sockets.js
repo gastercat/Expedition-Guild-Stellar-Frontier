@@ -11,7 +11,8 @@
 // tag is read with a regex on the SNBT string, like eg_thunder_guns.js, since
 // CompoundTag methods are not remapped here.
 // Players never add sockets themselves; eg_guild_gear_affix_lock.js keeps the
-// sigil, the reforging table and the augmenting table away from guild gear.
+// sigil and the augmenting table away from guild gear. Reforging is allowed
+// and writes its own socket count, which this event overrides.
 //
 // How: SocketHelper.getSockets(stack) reads affix_data.sockets and then posts
 // GetItemSocketsEvent on the Forge bus; whatever the handler sets is what
