@@ -687,7 +687,7 @@
 					auto: "disabled"
 					command: "function egsf:quartermaster/ch2/gunner"
 					elevate_perms: true
-					icon: "lrarmor:scout_chestplate"
+					icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:hk_mp5a5"}}
 					id: "6E00000000000562"
 					title: "銃士：MP5A5 與偵察服"
 					type: "command"

@@ -536,7 +536,7 @@
 					auto: "disabled"
 					command: "function egsf:quartermaster/ch1/gunner"
 					elevate_perms: true
-					icon: "minecraft:spyglass"
+					icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:glock_17"}}
 					id: "6E0000000000055D"
 					title: "銃士：格洛克 17 與望遠鏡"
 					type: "command"

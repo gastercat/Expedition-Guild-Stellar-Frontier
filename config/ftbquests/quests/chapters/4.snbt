@@ -444,6 +444,7 @@
 		rewards: [{
 				command: "egsf_warrant ch4_dead_king"
 				elevate_perms: true
+				icon: {Count:1,id:"gateways:gate_pearl",tag:{gateway:"egsf:ch4_dead_king"}}
 				id: "6E00000000000416"
 				team_reward: true
 				type: "command"
@@ -467,6 +468,7 @@
 		rewards: [{
 				command: "egsf_warrant ch4_dead_king"
 				elevate_perms: true
+				icon: {Count:1,id:"gateways:gate_pearl",tag:{gateway:"egsf:ch4_dead_king"}}
 				id: "4A00000000000052"
 				team_reward: true
 				type: "command"
@@ -1165,7 +1167,7 @@
 					auto: "disabled"
 					command: "function egsf:quartermaster/ch4/gunner"
 					elevate_perms: true
-					icon: "lrarmor:medical_chestplate"
+					icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:m16a4"}}
 					id: "6E00000000000571"
 					title: "銃士：醫護服與 M16A4"
 					type: "command"
