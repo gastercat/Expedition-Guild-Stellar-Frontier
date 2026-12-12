@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "name": "engraving",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "egsf:engraving_hunter"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "egsf:engraving_frostfield"
+        }
+      ]
+    }
+  ]
+}
