@@ -5,8 +5,11 @@
 // not hand out. An engraving REPLACES the weapon's own triggered effect
 // (Flaming Strike, Chain Lightning, Frostwave...), it never adds to it: the
 // playstyle changes, the total output should not. First version: Ch6 guild
-// weapons only, one per weapon, and no way to get one without commands yet.
+// weapons only, one per weapon.
 //
+// - Where they come from: the affix bounties (data/egsf/loot_tables/
+//   gateway_rewards/bounty_ch5 and bounty_ch6) and 25 shards at the forge
+//   (data/egsf/functions/forge/engraving_exchange).
 // - Engraving a weapon and the six effects: server_scripts/eg_engravings.js.
 // - The weapon line in the tooltip: client_scripts/eg_engraving_tooltip.js.
 // - The weapons' own effects check global.EG_ENGRAVING.of(stack) and stand
@@ -89,4 +92,8 @@ StartupEvents.registry('item', event => {
       .tooltip(Text.of({ text: '', extra: [{ text: e.who, color: 'aqua' }, { text: '的第 6 章公會武器可以刻。會取代武器原本的特效，刻了就拆不下來。', color: 'dark_gray' }] }))
       .tooltip(Text.of({ text: '主手拿星紋、副手拿武器，蹲下按右鍵。', color: 'yellow' }))
   })
+  event.create('egsf:engraving_shard')
+    .rarity('rare')
+    .tooltip(Text.of({ text: '從星紋上敲下來的一角。湊滿 25 枚，鍛造部幫你拼成一枚自己職業的星紋。', color: 'gray', italic: true }))
+    .tooltip(Text.of({ text: '詞綴懸賞會掉。用不到也可以拿去賣。', color: 'dark_gray' }))
 })
