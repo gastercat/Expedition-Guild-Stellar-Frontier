@@ -169,7 +169,16 @@ const WP_SPELL_CHAPTER = {
   'irons_spellbooks:magic_missile': 1, 'irons_spellbooks:slow': 1, 'irons_spellbooks:heal': 1,
   'irons_spellbooks:wall_of_fire': 3, 'irons_spellbooks:summon_vex': 3, 'irons_spellbooks:healing_circle': 3,
   'irons_spellbooks:lightning_lance': 4, 'irons_spellbooks:cone_of_cold': 4, 'irons_spellbooks:fortify': 4,
-  'irons_spellbooks:thunderstorm': 5
+  'irons_spellbooks:thunderstorm': 5,
+  'egsf:burning_city': 6, 'egsf:hell_quake': 6
+}
+
+// Damage multiplier for the guild's own spells, which deal damage from a
+// script and so never reach wpOnSpellDamage (eg_boss_spells.js).
+global.egSpellChapter = (player, spellId) => {
+  const result = wpCheck(player, { cls: 'eg.class.arcanist', chapter: WP_SPELL_CHAPTER[spellId] })
+  wpNotice(player, result)
+  return result.multiplier
 }
 
 const WP_MELEE_ID = 'eg_weapon_penalty'

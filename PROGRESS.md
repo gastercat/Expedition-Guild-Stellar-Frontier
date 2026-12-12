@@ -103,7 +103,7 @@ Project Maintainer 決定先不往 Ch7 做，改補「公會本身」：合約�
 - PR 5（本 PR，2026-12-11）：軍需處加「前鋒營：第一課／第二課」8 本附魔書（Project Maintainer 照草案決定）。前鋒的附魔附魔台本來就打得出來，上限由書架印記控制，所以商店賣的是指定書、等級不超過該章附魔台的上限：Ch2 鋒利 IV／保護 III／耐久 III、Ch3 火焰附加 II、Ch4 鋒利 V／保護 IV／冰刺 II、Ch5 狂戰士之怒 I。不賣掃蕩之刃（Better Combat 改了橫掃）、反射與盾擊（只有長劍線拿盾）、生命修補（太強，也搶走金錢修補的回收用途）。
 - 星紋（2026-12-12，Project Maintainer 決定，設計見 `04` §13.11）：可交易的稀有打法，刻在 Ch6 公會武器上，取代武器原本的特效。分三個 PR：六種星紋與刻印（指令：`/give @s egsf:engraving_<bloodburn｜gravity｜hunter｜frostfield｜echo｜triad>`）→ 詞綴懸賞掉落、碎片與保底 → 普通重鑄（2026-12-13 開放，見下）。2026-12-13 Project Maintainer 單人測試沒有問題。
   - 2026-12-13 星紋的取得方式：Ch6 詞綴懸賞固定給 1 枚星紋碎片、4% 掉一枚隨機星紋，Ch5 一半機率給 1 枚碎片；Ch6「鍛造部：拼星紋」用 25 枚碎片換自己職業的隨機一枚。2026-12-13 Project Maintainer 在遊戲內測試沒有問題。
-  - 2026-12-13 公會裝備開放重鑄（Project Maintainer 決定）：上限照裝備章節，寶石切割照玩家章節；弓的詞綴調低、停用 Festive、法杖用自己的詞綴。細節見 `COMPATIBILITY.md`。只在本機 server 用探針測過，還沒在遊戲內測。下一步是評估 Cataclysm: Spellbooks。
+  - 2026-12-13 公會裝備開放重鑄（Project Maintainer 決定）：上限照裝備章節，寶石切割照玩家章節；弓的詞綴調低、停用 Festive、法杖用自己的詞綴。細節見 `COMPATIBILITY.md`。只在本機 server 用探針測過，還沒在遊戲內測。Cataclysm: Spellbooks 評估後拒絕（`05` §7.1），改成自製的焚城、震獄，Project Maintainer 2026-12-13 在遊戲內確認。
 - 還沒做：討伐課（可重複的擊殺合約）、部門聲望、公會核心。
 - 2026-12-12 輕量公會系統（原本 2026-11-29 延到 v1.0 之後）四個都做，Project Maintainer 決定方向：獨立的「公會圖鑑」章節、獨立的後勤設施章節、現在加 Touhou Little Maid 做支線、實體的戰利品展示廳。一個系統一個 PR，細節見 [`backlog`](docs/design/backlog/EGSF_Hypixel_Style_Life_RPG_Backlog.md) §2。
 

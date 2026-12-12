@@ -657,6 +657,69 @@
 		x: 12.0d
 		y: 3.0d
 	}, {
+		dependencies: ["6D10000000000011"]
+		description: ["焰魔把整座城燒成一條線，奧術院看完紀錄只說了一句：這招我們也要。帶一個焰魔錠過來，院裡照著上面的餘火抄一張捲軸給你，錠看完就還。", "", "讀條 1.5 秒，火柱從腳邊往前竄 12 格，打中的敵人護甲少 20%，持續 8 秒。所以對 Boss 先放這招，再叫前鋒和銃士動手。火系加成會讓它更痛。隊裡有兩個奧術師的話，錠可以輪流借。"]
+		icon: "cataclysm:ignitium_ingot"
+		id: "6D1000000000001B"
+		rewards: [{
+			auto: "disabled"
+			command: "createScroll egsf:burning_city 1"
+			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
+			id: "6D3000000000001F"
+			title: "捲軸：焚城"
+			type: "command"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "6D20000000000047"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			consume_items: false
+			id: "6D20000000000048"
+			item: "cataclysm:ignitium_ingot"
+			title: "帶一個焰魔錠來（看完就還）"
+			type: "item"
+		}]
+		title: "奧術院：焚城"
+		x: 12.0d
+		y: -2.4d
+	}, {
+		dependencies: ["6D10000000000013"]
+		description: ["獄髓巨獸每次落地，全隊都會飛起來。奧術院認為，該輪到別人飛了。帶一支巨獸犄角過來給院裡量一量，量完就還，換一張捲軸。", "", "讀條半秒，把 8 格內的敵人震飛再緩速 3 秒，給被圍住的時候用。Boss 太重，震不動，只會受傷。強度只看法術強度，穿哪一套法袍都一樣。地板不會壞，工程部特別交代要寫這一句。"]
+		hide_dependency_lines: true
+		icon: "cataclysm:monstrous_horn"
+		id: "6D1000000000001C"
+		rewards: [{
+			auto: "disabled"
+			command: "createScroll egsf:hell_quake 1"
+			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
+			id: "6D30000000000021"
+			title: "捲軸：震獄"
+			type: "command"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "6D20000000000049"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			consume_items: false
+			id: "6D2000000000004A"
+			item: "cataclysm:monstrous_horn"
+			title: "帶一支巨獸犄角來（看完就還）"
+			type: "item"
+		}]
+		title: "奧術院：震獄"
+		x: 13.5d
+		y: -2.4d
+	}, {
 		can_repeat: true
 		dependencies: ["6D10000000000001"]
 		description: ["Ch5 的公會神裝弄丟了，就沒東西拿去龍爐重鑄？軍需處照第 5 章的圖紙再發一把，每份 15 個裂隙通量，從按下領取的人自己的背包扣。只發給你現在的職業：職業不對或錢不夠，什麼都不會扣。打勾之後在獎勵裡挑一份，這張單可以一直交。", "", "銃士注意：雷龍鋼的三條線收的是 Ch4、Ch5 的槍或弓，不收日冕軍令。那些槍到前兩章的軍需處補。"]

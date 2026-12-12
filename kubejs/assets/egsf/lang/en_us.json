@@ -91,5 +91,11 @@
   "affix.egsf:staff/mob_effect/speed": "Fleeting",
   "affix.egsf:staff/mob_effect/speed.suffix": "of Retreat",
   "affix.egsf:staff/mob_effect/regeneration": "Mending",
-  "affix.egsf:staff/mob_effect/regeneration.suffix": "of Renewal"
+  "affix.egsf:staff/mob_effect/regeneration.suffix": "of Renewal",
+  "spell.egsf.burning_city": "Burning City",
+  "spell.egsf.burning_city.guide": "Arcanist only. Flame pillars race 12 blocks ahead and brand every enemy they hit.",
+  "spell.egsf.burning_city.effect": "-20% armor for 8s",
+  "spell.egsf.hell_quake": "Hell Quake",
+  "spell.egsf.hell_quake.guide": "Arcanist only. A stomp that throws back and slows enemies within 8 blocks. Bosses stand their ground.",
+  "spell.egsf.hell_quake.effect": "Knocks back, slows for 3s"
 }

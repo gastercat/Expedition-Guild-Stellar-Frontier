@@ -110,7 +110,7 @@ hash = "dc03f94d939ca88e5ab03275edf9c29e70c14f337fba0f2d947b83977663b2cf"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "0b1d70961a2e531d1a75480e6f1ca8b53da07eb87433330b48eb6f2d200f6f72"
+hash = "01f510a6fb96ac3224015e81adb4890722483f8cd415907c924b7b975961d686"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -298,11 +298,11 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "bdfadc0e50f3207da3092054a464097856567272e8c01a2672208c6f49602e46"
+hash = "86c4915d36e90e4d729035858f073c3ed5f0c1960b9b67908f5df396901a1201"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "30618f97c0c5afd3698ad391b4b2a652a8d669a8c3be375bbd94d9c83b327b3f"
+hash = "b3b18383f3eaee16234f61100da566e3d0f3d95367fec71161f7b842fe800765"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -333,8 +333,16 @@ file = "kubejs/assets/egsf/player_animation/thunder_bow_aim.json"
 hash = "58cf03336dced666b778e2f7373279b25e0948cae03addd4fd5c696952198585"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/gui/spell_icons/burning_city.png"
+hash = "f2b9cccb94c49aff95ec872ff33159c720d9690c3257b56701a258a487b3e20b"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/gui/spell_icons/elemental_surge.png"
 hash = "dee4ca77a0c365f23f34cdd9865119de6a354cddc9fa0c514d23c4d044f04157"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/gui/spell_icons/hell_quake.png"
+hash = "50c4c3a3eeb6035858f42c5a7f4d7dc99fe199f14e590053e02d60d882ccedd7"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/tooltip_frames.png"
@@ -2013,6 +2021,10 @@ file = "kubejs/server_scripts/eg_boss_medals.js"
 hash = "383fce098b883868c26f1ed1b6f61986900ddb8668eaf75d731ae11ad4f279c0"
 
 [[files]]
+file = "kubejs/server_scripts/eg_boss_spells.js"
+hash = "953a58b8b437c2dabbf9a13752451a9715640d99480ba9e00a67e1d23e75dad9"
+
+[[files]]
 file = "kubejs/server_scripts/eg_celestial_artifacts_gates.js"
 hash = "41d620951cff5536ffa96547620ec8f078e9fc61858bcbf26835bbf6115a215c"
 
@@ -2153,6 +2165,10 @@ file = "kubejs/startup_scripts/eg_boss_medals.js"
 hash = "be069259984f2a01e1f6badd72a0e3cf85de127a7f903ba6e36097f2b569ff0b"
 
 [[files]]
+file = "kubejs/startup_scripts/eg_boss_spells.js"
+hash = "0c99cdf83da6819d276be2af88aeccc33ba9dc38bd8b386df4d21044faedf4f7"
+
+[[files]]
 file = "kubejs/startup_scripts/eg_cataclysm_griefing.js"
 hash = "ed8ee58d9b1f853ec050b90323f1ca78d50c0812293c248086df6b9922d4a323"
 
@@ -2222,7 +2238,7 @@ hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "95677f9ea6ba16f4d439bcec26d023a2a912b38296ef44e5ba3abf6341cb83fe"
+hash = "4abadb3087e7dbc37035ee023cfb3e133243e725d0b9fffd8df16a8d5081711a"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"
