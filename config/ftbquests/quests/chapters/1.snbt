@@ -8,7 +8,7 @@
 	quest_links: [ ]
 	quests: [{
 		dependencies: ["32D617E88A77E20B"]
-		description: ["公會需要一個家。這一章要選好本部的位置，並讓每個人登記職業：Vanguard（前鋒）、Gunner（銃士）或 Arcanist（奧術師）。登記當下就會拿到裝備與加成。"]
+		description: ["公會需要一個家。挑一塊靠水、夠大、大家都找得到的地方，之後工坊、觀測台，甚至火箭發射場都會蓋在這附近，別選懸崖邊。", "這一章要做三件事：工程部把本部蓋起來、在本部放一塊 Waystone，還有每個人都去登記職業：Vanguard（前鋒）、Gunner（銃士）或 Arcanist（奧術師），再通過職業試煉。"]
 		icon: "minecraft:white_banner"
 		id: "1A00000000000001"
 		rewards: [{
@@ -29,26 +29,6 @@
 		y: 1.2d
 	}, {
 		dependencies: ["1A00000000000001"]
-		description: ["挑一塊靠水、夠大、大家都找得到的地方。之後工坊、觀測台，甚至火箭發射場都會蓋在這附近，別選懸崖邊。"]
-		icon: "minecraft:campfire"
-		id: "1314AE296D46DF4A"
-		rewards: [{
-			id: "1F00000000000001"
-			type: "xp_levels"
-			xp_levels: 1
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "24DA4480F69D6FC3"
-			title: "選定本部位置"
-			type: "checkmark"
-		}]
-		title: "本部要蓋在哪？"
-		x: 1.5d
-		y: -1.2d
-	}, {
-		dependencies: ["1314AE296D46DF4A"]
 		description: ["工程部負責蓋房子、顧機器，本部的第一件家具也是他們搬來的：一張工作台。現在先拿來整理工具和材料，水車、齒輪那些大玩具要等到下一章。"]
 		icon: "minecraft:crafting_table"
 		id: "76102167B0AA9E42"
@@ -72,8 +52,8 @@
 			type: "item"
 		}]
 		title: "工程部報到"
-		x: 3.0d
-		y: -2.4d
+		x: 1.5d
+		y: -1.2d
 	}, {
 		dependencies: ["76102167B0AA9E42"]
 		description: ["至少擺兩個箱子，一個放建材，一個放食物和工具。東西都塞在自己背包裡的隊伍，下一章找安山岩時會很痛苦。"]
@@ -94,57 +74,21 @@
 			type: "item"
 		}]
 		title: "公共箱子"
-		x: 4.5d
-		y: -2.4d
-	}, {
-		dependencies: ["1314AE296D46DF4A"]
-		description: ["建立或加入公會隊伍，任務、地盤和分工才會算在同一本名冊上。一個人玩的話，直接打勾就好。"]
-		icon: "minecraft:white_banner"
-		id: "74B35743C8533C9A"
-		rewards: [{
-			id: "1F00000000000005"
-			type: "xp_levels"
-			xp_levels: 1
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "74FD55C2D7D5BFC7"
-			title: "登記名冊"
-			type: "checkmark"
-		}]
-		title: "登記公會名冊"
 		x: 3.0d
 		y: -1.2d
 	}, {
-		dependencies: ["74B35743C8533C9A"]
-		description: ["用 FTB Chunks 把本部的核心區塊圈起來，這是公會最基本的保護範圍。先圈本部就好，不用把整座山都包下來。"]
-		icon: "minecraft:filled_map"
-		id: "6062AE3F3B9229B3"
-		rewards: [{
-			id: "1F00000000000006"
-			type: "xp_levels"
-			xp_levels: 1
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "6EB1C9641D311109"
-			title: "圈下核心區塊"
-			type: "checkmark"
-		}]
-		title: "圈下本部"
-		x: 4.5d
-		y: -1.2d
-	}, {
-		dependencies: ["31550D7DB56FA83C", "6062AE3F3B9229B3"]
-		description: ["在本部放一塊 Waystone，讓迷路的隊友有地方回來。名字取清楚，順便記在地圖上。"]
+		dependencies: ["1A00000000000001"]
+		description: ["在本部放一塊 Waystone，讓迷路的隊友有地方回來。名字取清楚，順便在地圖上標起來，再用 FTB Chunks 把本部的核心區塊圈好（怎麼圈看第 0 章的「名冊與地盤」）。放好之後，準心對著它看一秒就算數。"]
 		icon: "waystones:waystone"
 		id: "63CCDEBF567E4DB9"
 		rewards: [{
 			count: 2
 			id: "1F00000000000007"
 			item: "waystones:warp_scroll"
+			type: "item"
+		}, {
+			id: "1F00000000000009"
+			item: "sophisticatedbackpacks:tool_swapper_upgrade"
 			type: "item"
 		}, {
 			id: "1F00000000000008"
@@ -155,33 +99,15 @@
 		size: 0.9d
 		tasks: [{
 			id: "7A1426E0C7BA53E2"
-			item: "waystones:waystone"
-			title: "拿到一塊 Waystone"
-			type: "item"
+			observe_type: 1
+			timer: 20L
+			title: "看著本部的 Waystone"
+			to_observe: "waystones:is_teleport_target"
+			type: "observation"
 		}]
 		title: "本部的 Waystone"
-		x: 6.0d
-		y: -1.2d
-	}, {
-		dependencies: ["63CCDEBF567E4DB9"]
-		description: ["把本部、回程路線和適合看星星的地點標在地圖上。發射場的位置先想想就好，星界的事等第 7 章再說。"]
-		icon: "minecraft:filled_map"
-		id: "63D58DCC408EB890"
-		rewards: [{
-			id: "1F00000000000009"
-			item: "sophisticatedbackpacks:tool_swapper_upgrade"
-			type: "item"
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "289FA607088EB5D0"
-			title: "標好本部座標"
-			type: "checkmark"
-		}]
-		title: "座標歸檔"
-		x: 7.5d
-		y: -1.2d
+		x: 1.5d
+		y: 0.0d
 	}, {
 		dependencies: ["1A00000000000001"]
 		description: ["前鋒的工作是挨打，而且要挨得很穩。登記後血量、護甲與擊退抗性提升，登記當下配一件胸甲、一支戰號角和一個試驗假人，接著到「鍛造部：前鋒武器」挑一把武器。戰號角是前鋒的戰吼：吹下去，12 格內的怪會全部轉頭來找你，你也會硬上幾秒，20 格內的隊友順便回點血。吹完要喘 12 秒才能再吹。起始裝備每人只發一次，就是第一次登記的那個職業。之後想換職業，到「轉職申請」付一筆手續費。"]
@@ -328,13 +254,12 @@
 			type: "item"
 		}]
 		title: "補給官試用"
-		x: 7.5d
-		y: -2.4d
+		x: 4.5d
+		y: -1.2d
 	}, {
-		dependencies: ["1A00000000000006", "1A0000000000000A", "1A0000000000000F"]
+		dependencies: ["1A00000000000040", "1A00000000000042", "1A00000000000044"]
 		dependency_requirement: "one_completed"
-		description: ["隊上只要有人完成 Vanguard、Gunner 或 Arcanist 登記，這一則就能打勾。不過每個人還是要自己去領一個職業。"]
-		hide_dependency_lines: true
+		description: ["隊上只要有人通過任何一個職業試煉，這一則就能打勾。不過每個人還是要自己去領一個職業，試煉最好也每個人跑一次：假人不會還手，怪物會。"]
 		icon: "minecraft:writable_book"
 		id: "6E00000000000101"
 		shape: "diamond"
@@ -344,12 +269,12 @@
 			title: "確認登記"
 			type: "checkmark"
 		}]
-		title: "職業登記完成"
-		x: 4.5d
+		title: "職業試煉通過"
+		x: 6.0d
 		y: 2.4d
 	}, {
-		dependencies: ["63D58DCC408EB890", "6E00000000000101", "1A00000000000015"]
-		description: ["集合點、公共箱子、返航點、職業和補給都到位了。恭喜，公會正式發給你們本部許可，階級也從 F 升到 E · 餘燼：微塵總算點著了。領完獎勵，名字前面的牌子就會換。對了，炊事部吵著要搬進本部：到「公會設施」的「後勤設施」幫他們蓋一間廚房，合約板才會開始收訂單、發星輝幣。"]
+		dependencies: ["63CCDEBF567E4DB9", "6E00000000000101", "1A00000000000015"]
+		description: ["本部、公共箱子、Waystone、職業試煉和補給都到位了。恭喜，公會正式發給你們本部許可，階級也從 F 升到 E · 餘燼：微塵總算點著了。領完獎勵，名字前面的牌子就會換。對了，炊事部吵著要搬進本部：到「公會設施」的「後勤設施」幫他們蓋一間廚房，合約板才會開始收訂單、發星輝幣。"]
 		icon: "minecraft:bell"
 		id: "1A0000000000001B"
 		rewards: [{
@@ -378,7 +303,7 @@
 			type: "checkmark"
 		}]
 		title: "本部驗收：E 級"
-		x: 9.0d
+		x: 7.5d
 		y: 0.0d
 	}, {
 		dependencies: ["76102167B0AA9E42"]
@@ -404,8 +329,8 @@
 			type: "item"
 		}]
 		title: "工程部：總部藍圖"
-		x: 4.5d
-		y: -3.6d
+		x: 3.0d
+		y: -2.4d
 	}, {
 		can_repeat: true
 		dependencies: ["1A00000000000020"]
@@ -429,8 +354,8 @@
 			type: "item"
 		}]
 		title: "建材訂單：石磚"
-		x: 4.5d
-		y: -4.8d
+		x: 3.0d
+		y: -3.6d
 	}, {
 		can_repeat: true
 		dependencies: ["1A00000000000020"]
@@ -454,8 +379,8 @@
 			type: "item"
 		}]
 		title: "建材訂單：裂紋石磚"
-		x: 6.0d
-		y: -4.8d
+		x: 4.5d
+		y: -3.6d
 	}, {
 		dependencies: ["1A00000000000020"]
 		description: ["其他建材自己準備：圓石約 1300、安山岩約 1100（磨製的用切石機切）、深板岩圓石約 700、雲杉原木約 200、梯子約 140、燈籠 25。火藥大約 40 個，1 個能打 400 格，苦力怕會很樂意幫忙。總部蓋好就打勾。以後被怪物拆了牆，把同一張藍圖放回原位再跑一次加農炮，缺的方塊會自己補回去。"]
@@ -479,8 +404,8 @@
 			type: "checkmark"
 		}]
 		title: "公會總部落成"
-		x: 6.0d
-		y: -3.6d
+		x: 4.5d
+		y: -2.4d
 	}, {
 		dependencies: ["1A00000000000006"]
 		description: ["鍛造部是公會的打鐵舖，前鋒的武器和盔甲以後都找他們。這次準備了三把武器讓你挑一把：鐵長劍出手快、鐵巨錘一下比一下重、鐵戟搆得最遠。三把都可以先拿試驗假人砍砍看再決定，不過只能領一把。只有第一次就登記前鋒的人領得到，轉職過來的請自己打一把。"]
@@ -563,7 +488,7 @@
 			type: "checkmark"
 		}]
 		title: "轉職申請"
-		x: 6.0d
+		x: 7.5d
 		y: 3.6d
 	}, {
 		dependencies: ["1A0000000000000F"]
@@ -636,9 +561,108 @@
 			type: "checkmark"
 		}]
 		title: "軍需處：補發配給"
-		x: 6.0d
+		x: 7.5d
 		y: 2.4d
 
+	}, {
+		dependencies: ["1A00000000000006"]
+		description: ["試驗假人不會還手，殭屍會。出去打倒 5 隻殭屍：吹響戰號角把它們拉到你身上，站穩別退。只有前鋒交得了這張單，轉職過來的也算。"]
+		hide_dependency_lines: true
+		icon: "minecraft:shield"
+		id: "1A00000000000040"
+		rewards: [{
+			id: "1C00000000000020"
+			type: "xp_levels"
+			xp_levels: 3
+		}, {
+			count: 8
+			id: "1C00000000000021"
+			item: "minecraft:cooked_beef"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "1F00000000000020"
+			stage: "eg.class.vanguard"
+			title: "公會認證：前鋒"
+			type: "gamestage"
+		}, {
+			entity: "minecraft:zombie"
+			id: "1F00000000000021"
+			title: "打倒 5 隻殭屍"
+			type: "kill"
+			value: 5L
+		}]
+		title: "前鋒試煉：站穩"
+		x: 4.5d
+		y: 1.2d
+	}, {
+		dependencies: ["1A0000000000000A"]
+		description: ["骷髏也會射箭，所以這是一場公平的對決。打倒 5 隻骷髏，先用弱點觀測鏡標起來，打起來會輕鬆很多。只有銃士交得了這張單，轉職過來的也算。"]
+		hide_dependency_lines: true
+		icon: "minecraft:crossbow"
+		id: "1A00000000000042"
+		rewards: [{
+			id: "1C00000000000022"
+			type: "xp_levels"
+			xp_levels: 3
+		}, {
+			count: 32
+			id: "1C00000000000023"
+			item: "minecraft:arrow"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "1F00000000000022"
+			stage: "eg.class.gunner"
+			title: "公會認證：銃士"
+			type: "gamestage"
+		}, {
+			entity: "minecraft:skeleton"
+			id: "1F00000000000023"
+			title: "打倒 5 隻骷髏"
+			type: "kill"
+			value: 5L
+		}]
+		title: "銃士試煉：先開槍"
+		x: 4.5d
+		y: 2.4d
+	}, {
+		dependencies: ["1A0000000000000F"]
+		description: ["苦力怕走到隊友旁邊之前，讓它倒下。打倒 3 隻苦力怕，遲緩和魔法飛彈都很好用。只有奧術師交得了這張單，轉職過來的也算。"]
+		hide_dependency_lines: true
+		icon: "minecraft:creeper_head"
+		id: "1A00000000000044"
+		rewards: [{
+			id: "1C00000000000024"
+			type: "xp_levels"
+			xp_levels: 3
+		}, {
+			count: 8
+			id: "1C00000000000025"
+			item: "minecraft:lapis_lazuli"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "1F00000000000024"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			entity: "minecraft:creeper"
+			id: "1F00000000000025"
+			title: "打倒 3 隻苦力怕"
+			type: "kill"
+			value: 3L
+		}]
+		title: "奧術師試煉：別讓它炸"
+		x: 4.5d
+		y: 3.6d
 	}]
 	title: "第 1 章：職業訓練場"
 }
