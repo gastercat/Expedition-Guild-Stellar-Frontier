@@ -634,6 +634,28 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 擋某種寶石：`ItemSocketingEvent$CanSocket`（`event.getInputStack()`、`event.getInputGem()`），`event.setResult(Java.loadClass('net.minecraftforge.eventbus.api.Event$Result').DENY)` 就不能鑲；`ALLOW` 會跳過類別檢查，`DEFAULT` 照 `GemInstance#canApplyTo`（`SocketingRecipe#matches`，javap）。2026-12-11 探針：SVD＋鮮血寶石 false、＋ballast true；鑽石頭盔＋鮮血寶石 true（#236）。
 - Modern Ragnarok 8.0.1 的 `EnderSurgeGemCompatMixin` 會把四種槍類別加進所有鍵為 `anything` 的寶石類別。Iron's Spells 的 13 種寶石有 12 種用這個鍵，所以預設鑲得進槍（#236 擋掉）。
 
+## KubeJS 註冊自訂法術（KubeJS Iron's Spells）
+
+2026-12-13 Project Maintainer 遊戲內單人測試沒有問題（#281，焚城、震獄，`eg_boss_spells.js`，startup 與 server script 各一支）；倍率與設定值用本機 server 探針核對。多人還沒測。
+
+- `StartupEvents.registry('irons_spellbooks:spells', event => event.create('egsf:<id>')...)`。讀條法術用 `.setCastType('long')` 加 `.setCastTime(<tick>)`；冷卻是 `.setCooldownSeconds(<秒>)`；`.setManaCostPerLevel(0)` 讓魔力固定。
+- 只給任務發的法術：`.setAllowLooting(false)` 不進隨機捲軸戰利品，`.canBeCraftedBy(player => false)` 不能在捲軸鍛造台製作。任務照樣用 `createScroll egsf:<id> 1` 發。
+- 說明框多幾行：`.setUniqueInfo((level, caster) => [Text.translate(...), ...])`，回傳文字的陣列。`caster` 可能是 `null`，要自己處理。
+- 施放條件：`.checkPreCastConditions(ctx => ...)` 回傳 `false` 就放不出來，用 `ctx.getEntity()` 拿施法者。
+- 冷卻、稀有度、學派、最高等級由 Iron's 的法術設定提供，資料包同步時才建立。dedicated server 剛啟動、還沒有玩家進來時讀到的是預設值（冷卻 10 秒、common、evocation）。探針要先呼叫 `server.getPlayerList().reloadResources()`。
+- script 自己造成的傷害不會經過 Iron's 的傷害事件，章節懲罰要自己乘（`global.egSpellChapter`）。
+- 只借用其他 mod 的實體當特效：生成後 `addTag`，在 `EntityEvents.hurt` 用 `event.source.immediate` 認出來並 `event.cancel()`，再用 `scheduleInTicks` 提早 `discard()`。`EntityEvents.spawned` 也擋掉帶著這個 tag 進入世界的實體，避免存檔留下的殘餘（這一項只用本機 server 探針確認）。
+
+## Apotheosis 自訂裝備類別與重鑄上限
+
+2026-12-13 Project Maintainer 遊戲內單人測試沒有問題（#279，`eg_reforge_rules.js`、`eg_guild_gear_affix_lock.js`）。多人還沒測。
+
+- 新的裝備類別：在 `StartupEvents.postInit` 呼叫 `LootCategory.register(LootCategory.SWORD, '<名稱>', Ingredient.of(ids), [EquipmentSlot.MAINHAND])`，會排在第一個參數的類別前面，物品歸到第一個符合的類別。顯示名稱是語言檔的 `text.apotheosis.category.<名稱>` 與 `.plural`，寶石說明用 `gem_class.<名稱>`。
+- 這個類別的詞綴放 `kubejs/data/<ns>/affixes/`，`types` 填類別名稱；`apotheosis:attribute` 可以直接用其他 mod 的屬性（例如 `irons_spellbooks:spell_power`）。
+- 換了類別後，寶石要另外補上新類別的加成，不然鑲上去的寶石會失效。直接改寶石的 JSON；兩個注入同一顆寶石的檔案會互相覆蓋。
+- 重鑄與切割的上限：`PlayerEvents.tick` 用 `player.containerMenu.getClass().getName()` 認出選單，再檢查輸入格，超過上限就退回背包。只能動輸入格；重鑄的 3–5 格和鍛造台的結果格是預覽，搬走會複製物品。
+- 材料的稀有度：`RarityRegistry.getMaterialRarity(stack.getItem())`，先看 `isBound()` 再用 `getId()`。
+
 ## KubeJS 自訂指令的物品條件參數（`ITEM_PREDICATE`）
 
 2026-12-11 `/smoke` 遊戲內確認（`kubejs/server_scripts/eg_guild_gear_gem_refund.js`，#235）：鍛造部 function 呼叫 `egsf_refund_gems egsf:corona_judgment`，鑲在日冕聖裁上的寶石回到背包，聊天欄出現訊息，接著 `clear` 收走法杖、發霜淵聖諭。
