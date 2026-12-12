@@ -77,10 +77,10 @@ function frostShouldTrigger(event) {
   return source === 'SPELLBOOK'
 }
 
-function frostDamage(player, spell) {
+function frostDamage(player, spell, multiplier) {
   const level = player.level
   const radius = spell.getRadius(FROST_LEVEL, player)
-  const amount = FROST_DAMAGE * spell.getEntityPowerMultiplier(player)
+  const amount = FROST_DAMAGE * multiplier * spell.getEntityPowerMultiplier(player)
   const source = spell.getDamageSource(player)
   const box = player.getBoundingBox().inflate(radius)
   let hits = 0
@@ -95,11 +95,12 @@ function frostDamage(player, spell) {
   return hits
 }
 
-function frostCast(player) {
+// multiplier: on the damage only; the 三重奏 engraving (eg_engravings.js) uses 2.
+function frostCast(player, multiplier) {
   const spell = FROST_SPELLS['getSpell(java.lang.String)'](FROST_SPELL)
   const magic = FROST_MAGIC.getPlayerMagicData(player)
   spell.onCast(player.level, FROST_LEVEL, player, FROST_SOURCE.COMMAND, magic)
-  return frostDamage(player, spell)
+  return frostDamage(player, spell, multiplier)
 }
 
 function frostOnCast(event) {
@@ -108,13 +109,15 @@ function frostOnCast(event) {
   if (String(player.getMainHandItem().id) !== FROST_STAFF) return
   if (!player.stages.has('eg.class.arcanist')) return
   if (!frostShouldTrigger(event)) return
+  // A 星紋 replaces the staff's own effect (eg_engravings.js).
+  if (global.EG_ENGRAVING.of(player.getMainHandItem())) return
   const key = String(player.getStringUuid())
   const now = Date.now()
   if (frostLastCast[key] && now - frostLastCast[key] < FROST_COOLDOWN_MS) return
   frostLastCast[key] = now
   player.getServer().scheduleInTicks(1, () => {
     try {
-      if (player.isAlive()) frostCast(player)
+      if (player.isAlive()) frostCast(player, 1)
     } catch (e) {
       console.error(`[Expedition Guild] frost staff cast failed: ${e}`)
     }
