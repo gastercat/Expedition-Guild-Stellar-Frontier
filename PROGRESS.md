@@ -72,7 +72,7 @@
 - Server log 確認：輸入口登記與燃燒室供能、冰龍與雷龍 15000 血、火龍仍是 10000 血、三種龍打倒後都清掉使者。
 - 還沒測：Create 機器實際跑前處理（測試時直接給成品）、只有一般燃料時爐子不燒（log 時間差符合，client 沒特別看）、前鋒戰號角拉冰龍與雷龍、小隊／滿隊的龍血數量、Ch6 任務書、冰龍與雷龍的實際難度（測試用 `/damage` 扣血）。
 - 2026-12-12 Ch6 終章改成每人發一枚紫討伐獎章（`egsf:boss_medal_astral`），在遺物鑑定所抽一次星界池（Celestial Artifacts，Project Maintainer 決定）。紫章之後要由哪些 Boss 發還沒決定。
-- 2026-12-10 Ch6 終章「龍族的回應」（Project Maintainer 決定）：不加收尾 Boss，打倒焰魔和獄髓巨獸後發 `eg.chapter.6.mid_gear`（C★ · 曜星），只發 stage 和標題、不發物品。Ch6 內容到此完成，章節仍隱藏。
+- 2026-12-10 Ch6 終章「龍族的回應」（Project Maintainer 決定）：不加收尾 Boss，打倒焰魔和獄髓巨獸後發 `eg.chapter.6.mid_gear`（C★ · 曜星），只發 stage 和標題（2026-12-12 起另外每人發一枚紫討伐獎章，見上一條）。Ch6 內容到此完成，2026-12-12 開放，隨 `v1.1.0` 發佈。
 - 2026-12-10 銃士 Ch6 分三條線（Project Maintainer 決定）：突擊、精準、弓，各交前面的武器＋2 錠雷龍鋼；換線交另外兩條線的 Ch6 武器＋1 錠。日冕軍令不收，留著當紀念。
   - 突擊「蒼雷天威 · 霆鳴」（`egsf:thunder_assault`）：交 Ch4 M16A4。Daffa's SCAR-H 重畫材質，18 傷害／600 射速／25 發，命中觸發 Iron's 連鎖閃電 5 級，冷卻 8 秒（`eg_thunder_guns.js`）。
   - 精準「蒼雷天威 · 天罰」（`egsf:thunder_marksman`）：交 Ch5 SVD／SKS／SCAR Mk 20。Daffa's WA2000 重畫材質，32 傷害／175 射速／6 發，打空中目標 ×1.5（`eg_thunder_marksman.js`）。
