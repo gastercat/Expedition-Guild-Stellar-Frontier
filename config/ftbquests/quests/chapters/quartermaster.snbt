@@ -146,7 +146,7 @@
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000018", "3C00000000000001"]
-		description: ["沒有頭像也能鑑定一次，抽的是 Naga、Lich 那個基本池。鑑定師很忙，三個遊戲日只接一次。價格 20 枚星輝幣。買完要等 60 分鐘才能再買。（Ch3 完成後開放）"]
+		description: ["沒有獎章也能鑑定一次，抽的是銅討伐獎章那個基本池。鑑定師很忙，三個遊戲日只接一次。價格 20 枚星輝幣。買完要等 60 分鐘才能再買。（Ch3 完成後開放）"]
 		hide_dependency_lines: true
 		icon: "minecraft:item_frame"
 		id: "410000000000001D"

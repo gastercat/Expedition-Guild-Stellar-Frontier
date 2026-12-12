@@ -6,8 +6,8 @@
 `docs/design/backlog/EGSF_Hypixel_Style_Life_RPG_Backlog.md` §2.3）：
 
 - 只收擺得出來的戰利品（方塊或實體）：FTB Quests 檢查不了展示框裡放了什麼。
-- 擺過就算：擺好、看著它一秒就完成。之後要留著展示，還是挖起來拿去遺物鑑定所，
-  玩家自己選（Naga、Lich 的頭像鑑定所也收，Boss 不會重生）。
+- 擺過就算：擺好、看著它一秒就完成。
+- 2026-12-12 起遺物鑑定所改收 Boss 討伐獎章，不再收頭像，頭像專門留著展示。
 - 先不發物品，只給職員評語。Project Maintainer 之後再評估要發什麼。
 - 殿堂由玩家自己在本部蓋，任務只引導、不檢查位置。
 
@@ -61,7 +61,7 @@ EXHIBITS = [
     ("展示：Naga 頭像", CH2, "twilightforest:naga_trophy",
      ("tag", "naga", ["twilightforest:naga_trophy", "twilightforest:naga_wall_trophy"]),
      "暮色森林的第一個 Boss。把 Naga 頭像擺在殿堂裡，放地上或掛牆上都可以，看著它一秒就算展示過。"
-     "之後要留著，還是挖起來拿去遺物鑑定所換抽獎，你們自己決定。"),
+     "鑑定所現在改收討伐獎章，頭像就安心留在牆上吧。"),
     ("展示：凋零骷髏頭顱", CH2, "minecraft:wither_skeleton_skull",
      ("tag", "wither_skull", ["minecraft:wither_skeleton_skull", "minecraft:wither_skeleton_wall_skull"]),
      "地獄要塞的凋零骷髏偶爾會掉頭顱。擺一顆在殿堂裡，看著它一秒就算展示過。"
@@ -69,7 +69,7 @@ EXHIBITS = [
     ("展示：Lich 頭像", CH3, "twilightforest:lich_trophy",
      ("tag", "lich", ["twilightforest:lich_trophy", "twilightforest:lich_wall_trophy"]),
      "巫妖塔頂的那位。把 Lich 頭像擺在殿堂裡，看著它一秒就算展示過。"
-     "鑑定所也收這顆頭像，擺完要不要挖起來，一樣你們決定。"),
+     "這顆頭像摸起來冷冰冰的，擺在通風好一點的地方。"),
     ("展示：火龍頭骨", CH4, "iceandfire:dragon_skull_fire",
      ("entity", "iceandfire:dragon_skull"),
      "屠龍之後，從火龍身上取下頭骨，擺在殿堂裡（地上或牆上都行），看著它一秒就算展示過。"

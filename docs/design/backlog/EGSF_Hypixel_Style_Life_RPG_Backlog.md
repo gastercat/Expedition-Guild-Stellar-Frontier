@@ -35,7 +35,7 @@
 
 - 定位：主線記「做了什麼」，圖鑑記「見過什麼」。只收主線沒要求、但世界裡找得到的結構、怪物與材料，不重複登錄主線已經有的任務（例如 Naga 庭院、擊敗巫妖）。
 - 版面：一章一列，每列四格（地點 `structure`／`dimension`、生物 `kill` 1 隻、材料 `item`、遺跡紀念 `item`），每格 1–2 條，最後一格「整頁完成」依賴前面全部。
-- 登錄不收走：`item` task 不寫 `consume_items`，照 `data.snbt` 的 `default_consume_items: false`，持有就算完成。同一顆 Boss 頭像可以先登錄、再拿去遺物鑑定所交掉。
+- 登錄不收走：`item` task 不寫 `consume_items`，照 `data.snbt` 的 `default_consume_items: false`，持有就算完成。（2026-12-12 起鑑定所改收討伐獎章，頭像不會被收走。）
 - 解鎖：跟著章節開放，第 N 章那一列依賴前一章的完成任務（照 `scripts/build_contracts.py` 的 `CH1`–`CH5` 寫法），不劇透後面的地點。
 - 獎勵：每條 1 枚星輝幣，整頁完成 5 枚，加一行職員評語，不發物品（不會跳章）。Ch0–5 約 40 條，全部做完約 70 枚。
 - 第一個 PR 做 Ch0–Ch5。Ch6 等章節解除隱藏再補。
@@ -79,7 +79,7 @@
 ### 2.3 戰利品殿堂（2026-12-12，Project Maintainer 定案）
 
 - 只收擺得出來的戰利品（方塊或實體）：FTB Quests 檢查不了物品展示框裡放了什麼。用 `observation` task，頭像用 `BLOCK_TAG`（地上和牆上是不同方塊，每件一個 `egsf:hall/<名稱>` tag），火龍頭骨用 `ENTITY_TYPE`（`iceandfire:dragon_skull`）。
-- 擺過就算：擺好、看著它一秒就完成。之後要留著展示，還是挖起來拿去遺物鑑定所，玩家自己選（Naga、Lich 的頭像鑑定所也收，暮色森林的 Boss 不會重生）。
+- 擺過就算：擺好、看著它一秒就完成。2026-12-12 起鑑定所改收 Boss 討伐獎章，頭像專門留著展示。
 - 先不發物品，只給職員評語，Project Maintainer 之後再評估要發什麼。
 - 殿堂由玩家自己在本部蓋，任務只引導、不檢查位置，不改總部藍圖。
 - 第一版：Naga 頭像、凋零骷髏頭顱（Ch2 完成後）、Lich 頭像（Ch3 完成後）、火龍頭骨（Ch4 完成後）。死者之王沒有頭像，不收。
@@ -103,7 +103,7 @@
 已經做好、可以直接接上的公會內容（2026-12-12）：
 
 - 合約板（`contracts.snbt`）：炊事部、工程部、軍械部、奧術院的可重複訂單，發星輝幣。後勤設施可以從這些部門長出來。
-- 遺物鑑定所（`relic_appraisal.snbt`）：交 Boss 頭像換飾品。戰利品殿堂可以從這裡延伸。
+- 遺物鑑定所（`relic_appraisal.snbt`）：交 Boss 討伐獎章換飾品（2026-12-12 起，之前收頭像與 Terramity 靈魂）。
 - 軍需處（`quartermaster.snbt`）：用星輝幣買補給、附魔書與印記。
 
 mod：
@@ -111,7 +111,7 @@ mod：
 - 暮色森林：支線遠征的發現紀錄。
 - Terramity：異常樣本、災厄風格的支線。
 - Touhou Little Maid：支援與生活內容。現況：2026-12-12 已安裝（1.5.3），戰鬥模式跟著章節開，支線任務還沒做。
-- Artifacts 與 Curios：遺物收藏與 Build 多樣性。現況：遺物鑑定所已經用 Boss 頭像與 Terramity 素材換飾品，戰利品殿堂可以從這裡延伸。
+- Artifacts 與 Curios：遺物收藏與 Build 多樣性。現況：遺物鑑定所用 Boss 討伐獎章換飾品，頭像留給戰利品殿堂。
 - Simply Swords：武器展示或軍械庫進度。
 - Lootr 與地城內容：戰利品殿堂或遠征紀念。
 

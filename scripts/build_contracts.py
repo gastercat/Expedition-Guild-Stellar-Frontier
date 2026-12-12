@@ -113,7 +113,7 @@ SHOP = [
           "打 Boss 的保命糧。公會的存量有限，一個遊戲日只賣一次。"),
          ("遺物鑑定：基本池", "minecraft:item_frame", 20, CH3, "Ch3",
           ("random", RELIC_BASIC_TABLE), 3600,
-          "沒有頭像也能鑑定一次，抽的是 Naga、Lich 那個基本池。鑑定師很忙，三個遊戲日只接一次。"),
+          "沒有獎章也能鑑定一次，抽的是銅討伐獎章那個基本池。鑑定師很忙，三個遊戲日只接一次。"),
      ]),
     ("背包工坊", "sophisticatedbackpacks:magnet_upgrade",
      "Sophisticated Backpacks 的升級，自己做得出來，在這裡買省得跑材料。", [

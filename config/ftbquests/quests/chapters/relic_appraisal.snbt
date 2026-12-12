@@ -3,12 +3,12 @@
 	default_quest_shape: ""
 	filename: "relic_appraisal"
 	group: "6F00000000000002"
-	icon: "twilightforest:naga_trophy"
+	icon: "egsf:boss_medal_gold"
 	id: "6F00000000000001"
 	order_index: 0
 	quest_links: [ ]
 	quests: [{
-		description: ["暮色森林的 Boss 倒下時，會留下一座戰利品頭像（Trophy）。鑑定師說上面附著舊時代的魔力，一座頭像可以換一次飾品抽獎：Naga 和 Lich 抽基本池，中段的 Boss 抽進階池，Alpha Yeti 和 Snow Queen 抽秘藏池。進階池偶爾會開出一件蒸氣龐克裝甲，護腿能二段跳、靴子不會摔傷，四件湊齊要靠運氣。秘藏池裡的遺物外面找不到，只有鑑定所換得到。同一隻 Boss 打幾次就能換幾次。抽到的飾品戴在飾品欄，背包介面旁邊的按鈕可以打開。"]
+		description: ["公會現在發 Boss 討伐獎章：Boss 倒下時，48 格內的每位隊員都會拿到一枚，不用再搶那一座頭像。鑑定師說獎章上附著那場仗的魔力，一枚換一次飾品抽獎：銅章（Naga、Lich）抽基本池；銀章（暮色森林的 Minoshroom、Knight Phantom、Hydra、Ur-Ghast，Terramity 的 Gob、Super Sniffer）抽進階池；金章（Alpha Yeti、Snow Queen、Warden，Terramity 的暗影巫師、Ultra Sniffer）抽秘藏池。進階池偶爾會開出一件蒸氣龐克裝甲，護腿能二段跳、靴子不會摔傷，四件湊齊要靠運氣。秘藏池裡的遺物外面找不到，只有鑑定所換得到。頭像就留著，擺進戰利品殿堂。抽到的飾品戴在飾品欄，背包介面旁邊的按鈕可以打開。"]
 		icon: "minecraft:item_frame"
 		id: "7E00000000000001"
 		rewards: [{
@@ -26,309 +26,76 @@
 		}]
 		title: "遺物鑑定所"
 		x: 0.0d
-		y: 0.0d
+		y: -1.4d
 	}, {
 		can_repeat: true
 		dependencies: ["7E00000000000001"]
-		description: ["Naga 的頭像，鱗片的光澤還在。鑑定師看了一眼就說：「基本池，下一位。」"]
-		icon: "twilightforest:naga_trophy"
+		description: ["打倒 Naga 或 Lich 拿到的銅章。鑑定師看了一眼就說：「基本池，下一位。」"]
+		icon: "egsf:boss_medal_bronze"
 		id: "7E00000000000010"
 		rewards: [{
 			id: "7F00000000000030"
 			table_id: 7998392938210001057L
 			type: "random"
 		}]
-		shape: "circle"
-		size: 0.8d
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			consume_items: true
 			id: "7F00000000000010"
-			item: "twilightforest:naga_trophy"
-			title: "交出 Naga 頭像"
+			item: "egsf:boss_medal_bronze"
+			title: "交出 1 枚銅討伐獎章"
 			type: "item"
 		}]
-		title: "鑑定：Naga"
-		x: 3.0d
-		y: -4.2d
+		title: "鑑定：銅討伐獎章"
+		x: -1.6d
+		y: 0.6d
 	}, {
 		can_repeat: true
 		dependencies: ["7E00000000000001"]
-		description: ["Lich 的頭像摸起來冷冰冰的。鑑定師戴上手套才肯收，換一次基本池。"]
-		icon: "twilightforest:lich_trophy"
-		id: "7E00000000000011"
-		rewards: [{
-			id: "7F00000000000031"
-			table_id: 7998392938210001057L
-			type: "random"
-		}]
-		shape: "circle"
-		size: 0.8d
-		tasks: [{
-			consume_items: true
-			id: "7F00000000000011"
-			item: "twilightforest:lich_trophy"
-			title: "交出 Lich 頭像"
-			type: "item"
-		}]
-		title: "鑑定：Lich"
-		x: 3.0d
-		y: -3.0d
-	}, {
-		can_repeat: true
-		dependencies: ["7E00000000000001"]
-		description: ["迷宮最深處的牛頭蘑菇人。頭像上還沾著燉菜的味道，換一次進階池。"]
-		icon: "twilightforest:minoshroom_trophy"
+		description: ["迷宮、要塞、九頭蛇沼澤、暗塔，或是地精王和超級嗅探獸，這幾場打下來的銀章。鑑定師會先用布擦一擦再收，換一次進階池。"]
+		icon: "egsf:boss_medal_silver"
 		id: "7E00000000000012"
 		rewards: [{
 			id: "7F00000000000032"
 			table_id: 7998392938210001058L
 			type: "random"
 		}]
-		shape: "circle"
-		size: 0.8d
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			consume_items: true
 			id: "7F00000000000012"
-			item: "twilightforest:minoshroom_trophy"
-			title: "交出 Minoshroom 頭像"
+			item: "egsf:boss_medal_silver"
+			title: "交出 1 枚銀討伐獎章"
 			type: "item"
 		}]
-		title: "鑑定：Minoshroom"
-		x: 3.0d
-		y: -1.8d
-	}, {
-		can_repeat: true
-		dependencies: ["7E00000000000001"]
-		description: ["幽靈騎士的頭像在要塞最裡面的寶箱。整隊騎士打下來不容易，換一次進階池。"]
-		icon: "twilightforest:knight_phantom_trophy"
-		id: "7E00000000000013"
-		rewards: [{
-			id: "7F00000000000033"
-			table_id: 7998392938210001058L
-			type: "random"
-		}]
-		shape: "circle"
-		size: 0.8d
-		tasks: [{
-			consume_items: true
-			id: "7F00000000000013"
-			item: "twilightforest:knight_phantom_trophy"
-			title: "交出 Knight Phantom 頭像"
-			type: "item"
-		}]
-		title: "鑑定：Knight Phantom"
-		x: 3.0d
+		title: "鑑定：銀討伐獎章"
+		x: 0.0d
 		y: 0.6d
 	}, {
 		can_repeat: true
 		dependencies: ["7E00000000000001"]
-		description: ["九頭蛇的頭像只有一顆頭，鑑定師說這樣比較好收納。換一次進階池。"]
-		icon: "twilightforest:hydra_trophy"
-		id: "7E00000000000014"
-		rewards: [{
-			id: "7F00000000000034"
-			table_id: 7998392938210001058L
-			type: "random"
-		}]
-		shape: "circle"
-		size: 0.8d
-		tasks: [{
-			consume_items: true
-			id: "7F00000000000014"
-			item: "twilightforest:hydra_trophy"
-			title: "交出 Hydra 頭像"
-			type: "item"
-		}]
-		title: "鑑定：Hydra"
-		x: 3.0d
-		y: -0.6d
-	}, {
-		can_repeat: true
-		dependencies: ["7E00000000000001"]
-		description: ["暗塔頂端那隻哭個不停的巨大惡魂。頭像在牠倒下後的寶箱裡，換一次進階池。"]
-		icon: "twilightforest:ur_ghast_trophy"
-		id: "7E00000000000015"
-		rewards: [{
-			id: "7F00000000000035"
-			table_id: 7998392938210001058L
-			type: "random"
-		}]
-		shape: "circle"
-		size: 0.8d
-		tasks: [{
-			consume_items: true
-			id: "7F00000000000015"
-			item: "twilightforest:ur_ghast_trophy"
-			title: "交出 Ur-Ghast 頭像"
-			type: "item"
-		}]
-		title: "鑑定：Ur-Ghast"
-		x: 3.0d
-		y: 1.8d
-	}, {
-		can_repeat: true
-		dependencies: ["7E00000000000001"]
-		description: ["雪怪首領的頭像，毛還沒乾。鑑定師把它收進後面的保險櫃，換一次秘藏池。"]
-		icon: "twilightforest:alpha_yeti_trophy"
+		description: ["冰雪高原、遠古城市的 Warden，或下界頂上的暗影巫師，打回來的金章。鑑定師把它收進後面的保險櫃，換一次秘藏池。"]
+		icon: "egsf:boss_medal_gold"
 		id: "7E00000000000016"
 		rewards: [{
 			id: "7F00000000000036"
 			table_id: 7998392938210001059L
 			type: "random"
 		}]
-		shape: "circle"
-		size: 0.8d
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			consume_items: true
 			id: "7F00000000000016"
-			item: "twilightforest:alpha_yeti_trophy"
-			title: "交出 Alpha Yeti 頭像"
+			item: "egsf:boss_medal_gold"
+			title: "交出 1 枚金討伐獎章"
 			type: "item"
 		}]
-		title: "鑑定：Alpha Yeti"
-		x: 3.0d
-		y: 3.0d
-	}, {
-		can_repeat: true
-		dependencies: ["7E00000000000001"]
-		description: ["冰雪女王的頭像，放在櫃台上整間鑑定所都變冷了。換一次秘藏池。"]
-		icon: "twilightforest:snow_queen_trophy"
-		id: "7E00000000000017"
-		rewards: [{
-			id: "7F00000000000037"
-			table_id: 7998392938210001059L
-			type: "random"
-		}]
-		shape: "circle"
-		size: 0.8d
-		tasks: [{
-			consume_items: true
-			id: "7F00000000000017"
-			item: "twilightforest:snow_queen_trophy"
-			title: "交出 Snow Queen 頭像"
-			type: "item"
-		}]
-		title: "鑑定：Snow Queen"
-		x: 3.0d
-		y: 4.2d
-	}, {
-		can_repeat: true
-		dependencies: ["7E00000000000001"]
-		description: ["Lost Soul 會出現在陵墓裡，Duskrok 和試煉尖塔的怪也會掉。鑑定師說這是「別的世界漏進來的東西」，一次收 16 團，換一次基本池。"]
-		icon: "terramity:lost_soul"
-		id: "7E00000000000018"
-		rewards: [{
-			id: "7F00000000000038"
-			table_id: 7998392938210001057L
-			type: "random"
-		}]
-		shape: "circle"
-		size: 0.8d
-		tasks: [{
-			consume_items: true
-			count: 16
-			id: "7F00000000000039"
-			item: "terramity:lost_soul"
-			title: "交出 16 個 Lost Soul"
-			type: "item"
-		}]
-		title: "鑑定：Lost Soul"
-		x: -2.0d
-		y: -2.2d
-	}, {
-		can_repeat: true
-		dependencies: ["7E00000000000001"]
-		description: ["Chthonic Crystal 藏在下界的 brimslag 裡，玄武岩三角洲最多，要用 Terramity 的高階鎬（virentium 以上）才挖得動。摸起來是熱的，鑑定師戴手套收 16 個，換一次基本池。"]
-		icon: "terramity:chthonic_crystal"
-		id: "7E00000000000019"
-		rewards: [{
-			id: "7F0000000000003A"
-			table_id: 7998392938210001057L
-			type: "random"
-		}]
-		shape: "circle"
-		size: 0.8d
-		tasks: [{
-			consume_items: true
-			count: 16
-			id: "7F0000000000003B"
-			item: "terramity:chthonic_crystal"
-			title: "交出 16 個 Chthonic Crystal"
-			type: "item"
-		}]
-		title: "鑑定：Chthonic Crystal"
-		x: -2.7d
-		y: -1.2d
-	}, {
-		can_repeat: true
-		dependencies: ["7E00000000000001"]
-		description: ["打破怪物生成器就會掉一團 Accursed Soul，裡面像有東西在敲。生成器到處都是，所以鑑定師只肯一次收 16 團換基本池，收完馬上去洗手。"]
-		icon: "terramity:accursed_soul"
-		id: "7E0000000000001A"
-		rewards: [{
-			id: "7F0000000000003C"
-			table_id: 7998392938210001057L
-			type: "random"
-		}]
-		shape: "circle"
-		size: 0.8d
-		tasks: [{
-			consume_items: true
-			count: 16
-			id: "7F0000000000003D"
-			item: "terramity:accursed_soul"
-			title: "交出 16 個 Accursed Soul"
-			type: "item"
-		}]
-		title: "鑑定：Accursed Soul"
-		x: -3.0d
-		y: 0.0d
-	}, {
-		can_repeat: true
-		dependencies: ["7E00000000000001"]
-		description: ["Spectral Soul 要自己合成：Lost Soul、Accursed Soul、Spiteful Soul（殺村民或 Hellrok 會掉）再加上銥和虹彩碎片，配方用 JEI 查得到。三種靈魂湊齊代表你把這個世界的怪地方都跑過一輪了，鑑定師收 1 個換一次進階池。"]
-		icon: "terramity:spectral_soul"
-		id: "7E0000000000001B"
-		rewards: [{
-			id: "7F0000000000003E"
-			table_id: 7998392938210001058L
-			type: "random"
-		}]
-		shape: "circle"
-		size: 0.8d
-		tasks: [{
-			consume_items: true
-			id: "7F0000000000003F"
-			item: "terramity:spectral_soul"
-			title: "交出 1 個 Spectral Soul"
-			type: "item"
-		}]
-		title: "鑑定：Spectral Soul"
-		x: -2.7d
-		y: 1.2d
-	}, {
-		can_repeat: true
-		dependencies: ["7E00000000000001"]
-		description: ["打倒 Warden 才拿得到 Warden Soul。鑑定師聽到這個名字就把聲音壓得很低：「你真的去古城把那個東西打倒了？」收 1 個換一次秘藏池。"]
-		icon: "terramity:warden_soul"
-		id: "7E0000000000001C"
-		rewards: [{
-			id: "7F00000000000040"
-			table_id: 7998392938210001059L
-			type: "random"
-		}]
-		shape: "circle"
-		size: 0.8d
-		tasks: [{
-			consume_items: true
-			id: "7F00000000000041"
-			item: "terramity:warden_soul"
-			title: "交出 1 個 Warden Soul"
-			type: "item"
-		}]
-		title: "鑑定：Warden Soul"
-		x: -2.0d
-		y: 2.2d
+		title: "鑑定：金討伐獎章"
+		x: 1.6d
+		y: 0.6d
 	}]
 	title: "遺物鑑定所"
 }
