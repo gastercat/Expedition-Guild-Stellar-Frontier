@@ -1,0 +1,57 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "name": "affix",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "apotheosis:random_affix_item",
+          "weight": 85,
+          "min_rarity": "rare",
+          "max_rarity": "rare"
+        },
+        {
+          "type": "apotheosis:random_affix_item",
+          "weight": 15,
+          "min_rarity": "epic",
+          "max_rarity": "epic"
+        }
+      ]
+    },
+    {
+      "name": "gem",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "apotheosis:random_gem",
+          "weight": 85,
+          "min_rarity": "rare",
+          "max_rarity": "rare"
+        },
+        {
+          "type": "apotheosis:random_gem",
+          "weight": 15,
+          "min_rarity": "epic",
+          "max_rarity": "epic"
+        }
+      ]
+    },
+    {
+      "name": "rare_engraving",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.01
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "egsf:engravings/rare"
+        }
+      ]
+    }
+  ]
+}

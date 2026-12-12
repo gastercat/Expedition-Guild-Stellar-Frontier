@@ -12,7 +12,7 @@ function etLines(stack, text) {
   const key = global.EG_ENGRAVING ? global.EG_ENGRAVING.of(stack) : null
   if (!key) return
   const e = global.EG_ENGRAVING.list[key]
-  text.add(Text.of({ text: '', italic: false, extra: [{ text: '星紋：', color: 'gray' }, { text: e.name, color: 'light_purple' }] }))
+  text.add(Text.of({ text: '', italic: false, extra: [{ text: '星紋：', color: 'gray' }, { text: e.name, color: e.rare ? 'gold' : 'light_purple' }] }))
   text.add(Text.of({ text: e.desc, color: 'dark_purple', italic: true }))
 }
 

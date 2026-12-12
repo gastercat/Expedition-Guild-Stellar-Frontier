@@ -1,5 +1,6 @@
 // Expedition Guild: 星紋 (star engravings), engraving a weapon and the effects
 //
+// The three rare ones have their effects in eg_rare_engravings.js.
 // What they are, the shared tables and the items:
 // kubejs/startup_scripts/eg_engravings.js. Every number to balance is in EN_FX.
 //
@@ -178,6 +179,8 @@ function enOnHurt(event) {
   if (targetId === uuid || target.isPlayer()) return
   const hit = enHitWith(player, projectile)
   if (!hit || !hit.key) return
+  // The rare ones: eg_rare_engravings.js.
+  if (global.EG_ENGRAVING.list[hit.key].rare) return
   const cls = global.EG_ENGRAVING.list[hit.key].cls
   if (!player.stages.has('eg.class.' + cls)) return
   // A blade engraving answers to melee hits only, a gun's to shots only.

@@ -1,0 +1,13 @@
+name = "Apprentice's Codex"
+filename = "apprentice_codex-1.0.1.1+mc1.20.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/MYxjEv5n/versions/DwR93grH/apprentice_codex-1.0.1.1%2Bmc1.20.1.jar"
+hash-format = "sha512"
+hash = "6b067469d50b09e1ab27b6db05651e42284076f0e92ef13b147690006c10baf5eb6e7b0c7f80c24e7cc3bd49a5c19989d17b483461ac8d8fc5da21ae04e52b79"
+
+[update]
+[update.modrinth]
+mod-id = "MYxjEv5n"
+version = "DwR93grH"

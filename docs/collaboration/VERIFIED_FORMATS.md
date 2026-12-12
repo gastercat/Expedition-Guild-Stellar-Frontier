@@ -700,6 +700,17 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 只有特效的雷：`EntityType.LIGHTNING_BOLT.create(level)`、`setVisualOnly(true)`、`moveTo`、`level.addFreshEntity(bolt)`。不會點火，也不會打到旁邊的人，傷害另外用 `target.attack(player.damageSources().magic(), n)` 補。
 - 只對某個職業觸發的特效，測試前要先登記那個職業。沒登記時什麼都不會發生，也沒有錯誤訊息，看起來像壞掉。
 
+## KubeJS 直接生成其他 mod 的法術實體、換彈事件
+
+2026-12-13 Project Maintainer 在遊戲內確認（稀有星紋），實例在 `kubejs/server_scripts/eg_rare_engravings.js`：
+
+- 法術做不到想要的樣子時（例如引導型、一次只出一把），用 `Java.loadClass` 載入實體 class，`new` 出來、設好傷害再 `level.addFreshEntity(entity)`。type 從 mod 的 `EntityRegistry.<NAME>.get()` 拿。
+- 這種實體會打到動物、村民和玩家：先 `entity.addTag(...)`，再用 `EntityEvents.hurt` 看 `event.source.immediate` 的 tag，對不該打的目標 `event.cancel()`（放在 `try` 外面）。
+- 換彈用 `TimelessGunEvents.gunReload(event => ...)`，`event.getEntity()`、`event.getGunItemStack()`。單人遊戲的 client 端也會觸發，要用 `player.getServer()` 判斷。剩餘子彈看 NBT 的 `GunCurrentAmmoCount` 和 `HasBulletInBarrel`。
+- `level.playSound(null, ...)` 在 Rhino 會因為多載而報 ambiguous，改跑 `playsound` 指令。
+
+只在本機 server 確認：startup script 最外層不能 `Java.loadClass` Iron's 的 `IronConfigParameters`，它的 static 區塊要讀學派註冊表，太早載入會丟 `ExceptionInInitializerError`。改成第一次觸發事件時才載入，實例在 `kubejs/startup_scripts/eg_apprentice_codex.js`。
+
 ## 原版物品模型的 `custom_model_data` 分支
 
 2026-12-10 Project Maintainer 遊戲內確認（`kubejs/assets/iceandfire/models/item/dragonbone_bow.json`，`scripts/art/build_thunder_bow.py` 產生，#216）：帶 `CustomModelData:1` 的龍骨弓換成雷弦的模型，拉弓四段依序切換，一般的龍骨弓不變。
