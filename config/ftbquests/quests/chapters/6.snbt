@@ -1,5 +1,4 @@
 {
-	always_invisible: true
 	default_hide_dependency_lines: false
 	default_quest_shape: ""
 	filename: "6"
@@ -18,6 +17,8 @@
 			item: "create:iron_sheet"
 			type: "item"
 		}]
+		shape: "octagon"
+		size: 1.4d
 		tasks: [{
 			id: "6D20000000000001"
 			title: "聽完鍛造部的計畫"
@@ -37,6 +38,8 @@
 			item: "create:andesite_alloy"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			count: 9L
 			id: "6D20000000000002"
@@ -58,6 +61,8 @@
 			item: "minecraft:iron_ingot"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			count: 29L
 			id: "6D20000000000003"
@@ -85,6 +90,8 @@
 			item: "create:blaze_cake"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6D20000000000005"
 			item: "iceandfire:dragonforge_fire_core_disabled"
@@ -110,6 +117,8 @@
 			item: "minecraft:experience_bottle"
 			type: "item"
 		}]
+		shape: "diamond"
+		size: 0.95d
 		tasks: [{
 			id: "6D20000000000007"
 			item: "egsf:dragonsteel_blank_fire"
@@ -136,6 +145,8 @@
 			team_reward: true
 			type: "command"
 		}]
+		shape: "hexagon"
+		size: 1.1d
 		tasks: [{
 			id: "6D20000000000009"
 			title: "領取討伐令"
@@ -143,7 +154,7 @@
 		}]
 		title: "公會討伐令：冰龍封境"
 		x: 7.5d
-		y: -0.6d
+		y: -1.2d
 	}, {
 		can_repeat: true
 		dependencies: ["6D10000000000006"]
@@ -157,6 +168,8 @@
 			team_reward: true
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			consume_items: true
 			count: 10L
@@ -167,7 +180,7 @@
 		}]
 		title: "重新申請：冰龍封境"
 		x: 7.5d
-		y: -1.6d
+		y: -2.4d
 	}, {
 		dependencies: ["6D10000000000006"]
 		description: ["對冰龍的屍體按右鍵解剖，冰龍心才拿得到。照火龍爐的做法，用藍、白、藍寶石、銀色的冰龍鱗做冰龍爐磚和胚料，冰龍心做爐芯，冰龍血灌注。冰龍鋼是奧術師的，控場和護盾的人最懂怎麼用冷的東西。"]
@@ -179,6 +192,8 @@
 			item: "minecraft:experience_bottle"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6D2000000000000B"
 			item: "iceandfire:ice_dragon_heart"
@@ -192,7 +207,7 @@
 		}]
 		title: "冰龍鋼：奧術師的份"
 		x: 9.0d
-		y: -0.6d
+		y: -1.2d
 	}, {
 		dependencies: ["6D10000000000005"]
 		description: ["工程部的機器日夜轟鳴，好像引來了不該來的客人：一條雷龍最近老在工廠上空打轉。雷龍空襲討伐令只有一張，整個公會共用。第一波是骷髏和掠奪者，遠程對遠程，銃士先把他們點掉；第二波門邊的使者會叫雷龍過來。雷龍飛得最快，銃士負責對空，前鋒找機會用戰號角把牠拉下來。十分鐘內打倒就完成，門會吐出雷龍血。公會會照你領取當下、隊伍裡在線的人數發門：一個人是單人討伐令，2–3 人是小隊版，4 人以上是滿隊版；人越多，怪越多、時間越長，龍血也給得越多（2／4／6 瓶）。"]
@@ -205,6 +220,8 @@
 			team_reward: true
 			type: "command"
 		}]
+		shape: "hexagon"
+		size: 1.1d
 		tasks: [{
 			id: "6D2000000000000D"
 			title: "領取討伐令"
@@ -212,7 +229,7 @@
 		}]
 		title: "公會討伐令：雷龍空襲"
 		x: 7.5d
-		y: 0.6d
+		y: 1.2d
 	}, {
 		can_repeat: true
 		dependencies: ["6D10000000000009"]
@@ -226,6 +243,8 @@
 			team_reward: true
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			consume_items: true
 			count: 10L
@@ -236,7 +255,7 @@
 		}]
 		title: "重新申請：雷龍空襲"
 		x: 7.5d
-		y: 1.6d
+		y: 2.4d
 	}, {
 		dependencies: ["6D10000000000009"]
 		description: ["解剖雷龍的屍體拿雷龍心。用電光、紫水晶、銅、黑色的雷龍鱗做雷龍爐磚和胚料，雷龍心做爐芯，雷龍血灌注。雷龍鋼是銃士的，軍械部已經在畫彈道核心的圖了。"]
@@ -248,6 +267,8 @@
 			item: "minecraft:experience_bottle"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6D2000000000000F"
 			item: "iceandfire:lightning_dragon_heart"
@@ -261,7 +282,7 @@
 		}]
 		title: "雷龍鋼：銃士的份"
 		x: 9.0d
-		y: 0.6d
+		y: 1.2d
 	}, {
 		can_repeat: true
 		dependencies: ["6D10000000000005"]
@@ -276,6 +297,8 @@
 			title: "交日冕誓約和火龍鋼給鍛造部"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6D3000000000000C"
 			stage: "eg.class.vanguard"
@@ -288,7 +311,7 @@
 		}]
 		title: "鍛造部：火龍鋼星鑄"
 		x: 6.0d
-		y: -1.5d
+		y: -1.2d
 	}, {
 		can_repeat: true
 		dependencies: ["6D1000000000000B"]
@@ -309,6 +332,8 @@
 			title: "突擊線：M16A4＋雷龍鋼"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6D3000000000000E"
 			stage: "eg.class.gunner"
@@ -320,8 +345,8 @@
 			type: "checkmark"
 		}]
 		title: "鍛造部：蒼雷天威 · 霆鳴"
-		x: 10.5d
-		y: 0.0d
+		x: 7.5d
+		y: 3.6d
 	}, {
 		can_repeat: true
 		dependencies: ["6D1000000000000B"]
@@ -342,6 +367,8 @@
 			title: "精準線：Ch5 的槍＋雷龍鋼"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6D30000000000010"
 			stage: "eg.class.gunner"
@@ -353,8 +380,8 @@
 			type: "checkmark"
 		}]
 		title: "鍛造部：蒼雷天威 · 天罰"
-		x: 10.5d
-		y: 0.9d
+		x: 9.0d
+		y: 3.6d
 	}, {
 		can_repeat: true
 		dependencies: ["6D1000000000000B"]
@@ -369,6 +396,8 @@
 			title: "弓線：弓＋雷龍鋼"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6D30000000000012"
 			stage: "eg.class.gunner"
@@ -381,7 +410,7 @@
 		}]
 		title: "鍛造部：蒼雷天威 · 雷弦"
 		x: 10.5d
-		y: 1.8d
+		y: 3.6d
 	}, {
 		can_repeat: true
 		dependencies: ["6D10000000000008"]
@@ -396,6 +425,8 @@
 			title: "交日冕聖裁和冰龍鋼給鍛造部"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6D30000000000014"
 			stage: "eg.class.arcanist"
@@ -407,8 +438,8 @@
 			type: "checkmark"
 		}]
 		title: "鍛造部：冰龍鋼法器"
-		x: 10.5d
-		y: -1.2d
+		x: 9.0d
+		y: -2.4d
 	}, {
 		dependencies: ["6D10000000000008", "6D1000000000000B"]
 		description: ["冰龍和雷龍都倒了，公會在下界的探子回報：熔岩海深處有個披著火焰鎧甲的東西醒了，牠叫焰魔。公會發一張焰魔焚城討伐令，整隊共用一張。", "", "找一塊平坦的空地，四周用牆圍起來再開門，怪只會從門邊出來、跑太遠會被拉回去。第一波是凋零骷髏和岩漿怪，前鋒頂在前面；第二波是燃燼劍魂、骷髏和女巫，銃士先清遠程，奧術師盯著女巫；最後焰魔親自出場。每一波都有時限，超時就算失敗、討伐令消失，要重新申請。", "", "焰魔很硬：不管你打多痛，牠每一下最多只吃 40 點、每秒最多 28 點，血又有 2700，最快也要打一分半，所以拼的是撐得夠久，不是一刀秒。牠的攻擊會扣你最大血量的一定比例，血再厚也會痛。好消息是公會跟鍛造部打過招呼，牠不會把你們的據點拆掉。打倒牠會掉焰魔錠，可以拿去做焰魔盔甲。"]
@@ -421,14 +452,16 @@
 			team_reward: true
 			type: "command"
 		}]
+		shape: "hexagon"
+		size: 1.1d
 		tasks: [{
 			id: "6D20000000000016"
 			title: "領取討伐令"
 			type: "checkmark"
 		}]
 		title: "公會討伐令：焰魔焚城"
-		x: 12.0d
-		y: -0.6d
+		x: 10.5d
+		y: -1.2d
 	}, {
 		can_repeat: true
 		dependencies: ["6D10000000000011"]
@@ -442,6 +475,8 @@
 			team_reward: true
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			consume_items: true
 			count: 15L
@@ -451,8 +486,8 @@
 			type: "item"
 		}]
 		title: "重新申請：焰魔焚城"
-		x: 12.0d
-		y: -1.6d
+		x: 10.5d
+		y: -2.4d
 	}, {
 		dependencies: ["6D10000000000008", "6D1000000000000B"]
 		description: ["下界那邊還有第二個麻煩：一頭獄髓巨獸在玄武岩三角洲裡橫衝直撞，噴熔岩彈、整個身體撞過來。公會發一張獄髓巨獸討伐令，整隊共用一張。", "", "一樣找平坦空地、圍牆再開門。第一波是豬布林蠻兵和岩漿怪，第二波是凋零骷髏、骷髏和女巫，最後是獄髓巨獸。每一波都有時限，超時討伐令就沒了。", "", "牠每一下最多只吃 50 點、每秒最多 40 點，血有 3600，最快也要打一分半，是場耐力戰。熔岩彈落地會燒一陣子，別站在火裡。牠一樣不會拆據點。打倒牠一定會掉煉獄鍛錘和巨獸犄角，犄角可以做巨獸頭盔。"]
@@ -465,14 +500,16 @@
 			team_reward: true
 			type: "command"
 		}]
+		shape: "hexagon"
+		size: 1.1d
 		tasks: [{
 			id: "6D20000000000018"
 			title: "領取討伐令"
 			type: "checkmark"
 		}]
 		title: "公會討伐令：獄髓巨獸"
-		x: 12.0d
-		y: 0.6d
+		x: 10.5d
+		y: 1.2d
 	}, {
 		can_repeat: true
 		dependencies: ["6D10000000000013"]
@@ -486,6 +523,8 @@
 			team_reward: true
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			consume_items: true
 			count: 15L
@@ -495,8 +534,8 @@
 			type: "item"
 		}]
 		title: "重新申請：獄髓巨獸"
-		x: 12.0d
-		y: 1.6d
+		x: 10.5d
+		y: 2.4d
 	}, {
 		dependencies: ["6D10000000000011", "6D10000000000013"]
 		description: ["火龍的心點燃了公會的第一座龍爐，冰龍和雷龍的心跟著掛上了牆，連下界那兩個大傢伙也被你們拖回來交差。鍛造部說這叫「龍族的回應」，我們說這叫公會加班。", "", "焰魔和獄髓巨獸都打倒以後，這一章就寫進公會紀錄，你們名字前面的牌子會多一顆星，變成 C★ · 曜星。隊友打倒的也算，整隊一起完成。", "", "這次沒有紀念品，你們身上的龍鋼裝備就是最好的紀念。下一站是星界，那是下一本任務書的事。"]
@@ -535,6 +574,8 @@
 			title: "全公會都聽說了"
 			type: "command"
 		}]
+		shape: "octagon"
+		size: 1.4d
 		tasks: [{
 			entity: "cataclysm:ignis"
 			id: "6D2000000000001A"
@@ -549,7 +590,7 @@
 			value: 1L
 		}]
 		title: "終章：龍族的回應"
-		x: 13.5d
+		x: 12.0d
 		y: 0.0d
 	}, {
 		can_repeat: true
@@ -564,6 +605,8 @@
 			team_reward: true
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			consume_items: true
 			count: 12L
@@ -573,8 +616,9 @@
 			type: "item"
 		}]
 		title: "討伐課：詞綴懸賞（第六章）"
-		x: 15.0d
-		y: 0.0d
+		x: 12.0d
+		y: 1.5d
+
 	}]
-	title: "【預告】第 6 章：龍族的回應"
+	title: "第 6 章：龍族的回應"
 }

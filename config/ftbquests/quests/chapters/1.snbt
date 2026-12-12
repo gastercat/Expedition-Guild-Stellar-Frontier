@@ -17,6 +17,8 @@
 			item: "minecraft:bread"
 			type: "item"
 		}]
+		shape: "octagon"
+		size: 1.4d
 		tasks: [{
 			id: "1A00000000000003"
 			title: "讀完公告"
@@ -35,6 +37,8 @@
 			type: "xp_levels"
 			xp_levels: 1
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "24DA4480F69D6FC3"
 			title: "選定本部位置"
@@ -59,6 +63,8 @@
 			item: "minecraft:coal"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "79D5F4AD34F10827"
 			item: "minecraft:crafting_table"
@@ -78,6 +84,8 @@
 			item: "sophisticatedstorage:chest"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			count: 2
 			id: "5060546B714EDC27"
@@ -98,6 +106,8 @@
 			type: "xp_levels"
 			xp_levels: 1
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "74FD55C2D7D5BFC7"
 			title: "登記名冊"
@@ -116,6 +126,8 @@
 			type: "xp_levels"
 			xp_levels: 1
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6EB1C9641D311109"
 			title: "圈下核心區塊"
@@ -139,6 +151,8 @@
 			type: "xp_levels"
 			xp_levels: 1
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "7A1426E0C7BA53E2"
 			item: "waystones:waystone"
@@ -158,6 +172,8 @@
 			item: "sophisticatedbackpacks:tool_swapper_upgrade"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "289FA607088EB5D0"
 			title: "標好本部座標"
@@ -180,6 +196,8 @@
 			title: "前鋒起始裝備"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "1A00000000000009"
 			item: "minecraft:shield"
@@ -203,6 +221,8 @@
 			title: "銃士起始裝備"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "1A0000000000000D"
 			item: "minecraft:bow"
@@ -234,6 +254,8 @@
 			item: "minecraft:gunpowder"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6E00000000000110"
 			item: "tacz:workbench_a"
@@ -257,6 +279,8 @@
 			title: "奧術師起始裝備"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "1A00000000000012"
 			item: "minecraft:book"
@@ -282,6 +306,8 @@
 			item: "farmersdelight:skillet"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			count: 4
 			id: "1A00000000000018"
@@ -310,6 +336,8 @@
 		description: ["隊上只要有人完成 Vanguard、Gunner 或 Arcanist 登記，這一則就能打勾。不過每個人還是要自己去領一個職業。"]
 		icon: "minecraft:writable_book"
 		id: "6E00000000000101"
+		shape: "diamond"
+		size: 0.95d
 		tasks: [{
 			id: "6E00000000000102"
 			title: "確認登記"
@@ -341,6 +369,8 @@
 			title: "公會階級升到 E · 餘燼"
 			type: "command"
 		}]
+		shape: "octagon"
+		size: 1.4d
 		tasks: [{
 			id: "1A0000000000001E"
 			title: "通過本部驗收"
@@ -364,6 +394,8 @@
 			item: "create:empty_schematic"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "1A00000000000021"
 			item: "create:schematic_table"
@@ -385,6 +417,8 @@
 			item: "minecraft:stone_bricks"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			consume_items: true
 			count: 1152
@@ -408,6 +442,8 @@
 			item: "minecraft:cracked_stone_bricks"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			consume_items: true
 			count: 576
@@ -434,6 +470,8 @@
 			item: "minecraft:lantern"
 			type: "item"
 		}]
+		shape: "diamond"
+		size: 0.95d
 		tasks: [{
 			id: "1A00000000000027"
 			title: "總部落成"
@@ -467,6 +505,8 @@
 			title: "挑一把前鋒武器"
 			type: "choice"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "1A00000000000029"
 			stage: "eg.class.first.vanguard"
@@ -514,6 +554,8 @@
 			title: "挑一個新職業"
 			type: "choice"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "1A0000000000002B"
 			title: "填好轉職申請"
@@ -536,6 +578,8 @@
 			title: "元素湧現捲軸"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "1A0000000000002E"
 			stage: "eg.class.arcanist"
@@ -583,6 +627,8 @@
 			title: "挑一份配給"
 			type: "choice"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6E00000000000560"
 			title: "填好補發申請"
@@ -591,6 +637,7 @@
 		title: "軍需處：補發配給"
 		x: 4.5d
 		y: 4.8d
+
 	}]
 	title: "第 1 章：職業訓練場"
 }

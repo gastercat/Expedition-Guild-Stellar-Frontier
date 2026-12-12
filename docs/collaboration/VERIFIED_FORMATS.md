@@ -216,6 +216,20 @@ tasks: [{
 
 只確認玩家看過那個方塊，不檢查方塊擺在哪裡。
 
+## FTB Quests 任務形狀與大小（`shape`、`size`、`hide_dependency_lines`）
+
+2026-12-12 Project Maintainer 遊戲內確認（ftb-quests-forge-2001.4.22，PR #259 的「公會設施」版面）：形狀、大小和隱藏連線都照設定顯示。鍵名來自 jar 的 `Quest#readData`；形狀名稱是 jar 內 `textures/shapes/` 的資料夾名稱（`circle`、`diamond`、`gear`、`heart`、`hexagon`、`none`、`octagon`、`pentagon`、`rsquare`、`square`）。
+
+```snbt
+		hide_dependency_lines: true
+		shape: "hexagon"
+		size: 1.2d
+```
+
+- `hide_dependency_lines: true` 只是不畫連到這個任務的線，依賴照舊。
+- 公會設施用三層：入口 `octagon` 1.6、分類 `hexagon` 1.2、項目 `circle` 0.8（`scripts/build_contracts.py` 的 `SHAPES`）。主線 Ch0–6 用四層：開頭與終章 `octagon` 1.4、Boss 與討伐令 `hexagon` 1.1、驗收等里程碑 `diamond` 0.95、其他 `circle` 0.9。
+- `scripts/check_quests.py` 的重疊與連線檢查會照 `size` 縮放，並略過 `hide_dependency_lines` 的任務。
+
 ## ID 開頭不能是 `8`–`F`
 
 FTB Quests 2001.4.22 的 jar 內 `quest/QuestObjectBase#parseCodeString` 用 `Long.parseLong(id, 16)` 解析 ID（`javap` 確認）。這是有正負號的 long，`8000000000000000` 以上會丟例外，例外被吃掉後回傳 0。
@@ -639,6 +653,14 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 光澤是疊加混色：顏色越亮、層數越多就越亮。只換顏色不夠亮時，加一層 `sheen` 或 `glow`。
 - 花紋不在主 jar，在內嵌的 `META-INF/jarjar/glint-and-glamour-api-1.9.0.jar` 的 `assets/customglint/textures/glint/`（50 種）。名稱打錯不會報錯，只會沒有光澤。
 - 試色不用重新打包：在測試世界的 `datapacks/` 放一個暫時的資料包，每個版本一個 function，`/reload` 後用 `/function` 拿，指令太長打不進聊天框時也這樣做。
+
+## KubeJS Boss 死亡時發東西（`EntityEvents.death`）
+
+2026-12-12 Project Maintainer 遊戲內確認（`kubejs/server_scripts/eg_boss_medals.js`，PR #260）：打倒 Boss 後，附近的玩家拿到討伐獎章。事件名稱 `death` 來自 kubejs-forge-2001.6.5 的 `bindings/event/EntityEvents`，`event.entity` 是死掉的實體（`LivingEntityDeathEventJS#getEntity`）。
+
+- `String(boss.type)` 是實體 ID，用它查表就不用每種 Boss 各註冊一次。
+- Twilight Forest 的 Boss 用 `/kill` 也會觸發（本機 server 探針確認 Naga、Lich、Knight Phantom）。Ice and Fire 的龍不會觸發（`eg_dragon_finale.js` 的說明）。
+- 一場戰鬥有好幾個 Boss 實體時（Knight Phantom 6 隻、Terramity 的暗影巫師 3 隻），在 64 格內數還活著的同組實體，最後一隻倒下才發。Lich 的影分身也是 `twilightforest:lich`，用 `isShadowClone()` 排除。
 
 ## KubeJS 命中觸發的武器特效（`EntityEvents.hurt`）
 

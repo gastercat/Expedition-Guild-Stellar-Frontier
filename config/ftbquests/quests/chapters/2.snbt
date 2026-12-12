@@ -17,6 +17,8 @@
 			item: "minecraft:bread"
 			type: "item"
 		}]
+		shape: "octagon"
+		size: 1.4d
 		tasks: [{
 			id: "2A00000000000003"
 			title: "讀完公告"
@@ -36,6 +38,8 @@
 			item: "minecraft:andesite"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			count: 16
 			id: "5E1A42C76FEE32D0"
@@ -62,6 +66,8 @@
 			item: "minecraft:copper_ingot"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			count: 4
 			id: "178399D52B019774"
@@ -83,6 +89,8 @@
 			item: "create:shaft"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			count: 8
 			id: "4DE8BC9742B8A725"
@@ -104,6 +112,8 @@
 			item: "create:cogwheel"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			count: 4
 			id: "329A2E106F020514"
@@ -125,6 +135,8 @@
 			item: "minecraft:oak_planks"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "01FC52954BD28F0D"
 			item: "create:water_wheel"
@@ -145,6 +157,8 @@
 			item: "minecraft:iron_ingot"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "51028098F0667F6E"
 			item: "create:mechanical_press"
@@ -175,6 +189,8 @@
 			item: "minecraft:coal"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "76CF00D27B784266"
 			item: "create:iron_sheet"
@@ -200,6 +216,8 @@
 			item: "minecraft:slime_ball"
 			type: "item"
 		}]
+		shape: "diamond"
+		size: 0.95d
 		tasks: [{
 			id: "2A0000000000000B"
 			title: "通過加工線驗收"
@@ -218,6 +236,8 @@
 			item: "minecraft:anvil"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "2A00000000000010"
 			item: "minecraft:shield"
@@ -243,6 +263,8 @@
 			item: "farmersdelight:cooking_pot"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			count: 6
 			id: "2A00000000000015"
@@ -275,6 +297,8 @@
 			item: "sophisticatedbackpacks:stack_upgrade_tier_1"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			count: 4
 			id: "2A0000000000001B"
@@ -321,6 +345,8 @@
 			title: "下一站：暮色森林"
 			type: "command"
 		}]
+		shape: "octagon"
+		size: 1.4d
 		tasks: [{
 			id: "2A00000000000020"
 			title: "送出討伐申請"
@@ -345,6 +371,8 @@
 			item: "minecraft:redstone"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "2A00000000000022"
 			item: "create:mechanical_mixer"
@@ -370,6 +398,8 @@
 			item: "minecraft:paper"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			count: 2
 			id: "2A00000000000027"
@@ -391,6 +421,8 @@
 			item: "minecraft:bread"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "2A0000000000002A"
 			item: "create:millstone"
@@ -420,6 +452,8 @@
 			item: "create:wrench"
 			type: "item"
 		}]
+		shape: "diamond"
+		size: 0.95d
 		tasks: [{
 			id: "2A0000000000002E"
 			title: "通過補給線驗收"
@@ -457,6 +491,8 @@
 			}
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "2A00000000000032"
 			stage: "eg.class.gunner"
@@ -495,6 +531,8 @@
 			item: "immersive_armors:warrior_boots"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "2A00000000000037"
 			stage: "eg.class.vanguard"
@@ -533,6 +571,8 @@
 			item: "lrarmor:scout_boots"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "2A0000000000003E"
 			stage: "eg.class.gunner"
@@ -571,6 +611,8 @@
 			item: "irons_spellbooks:wandering_magician_boots"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "2A00000000000045"
 			stage: "eg.class.arcanist"
@@ -597,6 +639,8 @@
 			item: "irons_spellbooks:graybeard_staff"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "2A00000000000051"
 			stage: "eg.class.arcanist"
@@ -651,6 +695,8 @@
 			title: "挑一份配給"
 			type: "choice"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6E00000000000565"
 			title: "填好補發申請"
@@ -659,6 +705,7 @@
 		title: "軍需處：補發配給"
 		x: 0.0d
 		y: 1.5d
+
 	}]
 	title: "第 2 章：討伐前準備"
 }

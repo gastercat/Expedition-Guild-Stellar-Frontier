@@ -63,7 +63,7 @@
 
 ## Ch6 龍鋼灌注（2026-12-09，1.0 後）
 
-設計見 `04` §13.3「龍鋼灌注」，PR #204。Ch6 仍隱藏。2026-12-09 `/smoke` 單人 `PARTIAL`，commit `ce267891447edcb6572475d5f1be280d4b3686b5`，本機 server、OP 帳號：
+設計見 `04` §13.3「龍鋼灌注」，PR #204。2026-12-12 開放給玩家（Project Maintainer 決定）。2026-12-09 `/smoke` 單人 `PARTIAL`，commit `ce267891447edcb6572475d5f1be280d4b3686b5`，本機 server、OP 帳號：
 
 - Project Maintainer 在 client 確認：7 個新物品的材質、名稱與說明；JEI 的 Create 前處理與龍爐配方，IaF 龍鋼工具與盔甲查不到配方；蓋火龍爐、超熱燃燒室供能、灌注出火龍鋼；冰龍、雷龍、火龍討伐令打倒龍後各掉 2 瓶對應的龍血。
 - Server log 確認：輸入口登記與燃燒室供能、冰龍與雷龍 15000 血、火龍仍是 10000 血、三種龍打倒後都清掉使者。
@@ -157,7 +157,7 @@ Project Maintainer 依 RC 回饋逐項決定。
 - 大數字顯示（`04` §13.4）。
 - Ad Astra 行星分階段、前哨站評級、據點部署與交通分級（`04` §13.8–13.9），Ch7 之後。
 - 終局材料與神格化（Allthemodium、Avaritia，`04` §13.2），Ch10–11。
-- Ch6–11（目前是【預告】，v1.0.0 在任務書中隱藏）。延後到 Ch6 之後的 mod：Celestial Artifacts（Ch6）、Fallout Gunpack（Ch7–8）、Create Big Cannons（rc1 之後）。
+- Ch7–11（目前是【預告】，在任務書中隱藏；Ch6 已於 2026-12-12 開放）。延後到 Ch6 之後的 mod：Celestial Artifacts（Ch6）、Fallout Gunpack（Ch7–8）、Create Big Cannons（rc1 之後）。
 - 設計提案 `08`（Astral Infusion）與 `09`（Seven Curses Backlash）。
 - Create 後勤全面整合（彈藥、遠征食物與藥品、守城補給、火箭準備、星界前哨）：一次只做一個子系統，各自研究、MVP、測試與平衡。
 - 魔法後端：Botania 延到 v1.0.x 之後；Forbidden & Arcanus 是禁忌材料與儀式的候選，整合時以 Create 半加工當前置。

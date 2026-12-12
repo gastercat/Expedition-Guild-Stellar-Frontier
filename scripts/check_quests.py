@@ -25,9 +25,9 @@ ROOT = Path(__file__).resolve().parents[1]
 QUESTS = ROOT / "config" / "ftbquests" / "quests"
 CHAPTERS = QUESTS / "chapters"
 
-# 1.0 隱藏的預告章節（Ch6–11），內容是占位。重新開放前從這裡拿掉，
+# 隱藏的預告章節（Ch7–11，Ch6 於 2026-12-12 開放），內容是占位。重新開放前從這裡拿掉，
 # 補上 elevate_perms 並整理版面。
-HIDDEN_CHAPTERS = {"6", "7", "8", "9", "10", "11"}
+HIDDEN_CHAPTERS = {"7", "8", "9", "10", "11"}
 
 # 節點大小是 1：中心距離小於 NODE_GAP 就會碰在一起。有 `size` 的節點照兩個節點的
 # 平均大小等比例放大或縮小（公會設施的版面用到，2026-12-12）。

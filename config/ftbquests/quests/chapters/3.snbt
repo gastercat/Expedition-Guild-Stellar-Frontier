@@ -17,6 +17,8 @@
 			item: "minecraft:paper"
 			type: "item"
 		}]
+		shape: "octagon"
+		size: 1.4d
 		tasks: [{
 			id: "3A00000000000003"
 			title: "接下討伐令"
@@ -66,6 +68,8 @@
 			item: "immersive_armors:heavy_boots"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "3F00000000000001"
 			stage: "eg.class.vanguard"
@@ -152,6 +156,8 @@
 			item: "createtaczauto:casing_45acp"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "3F00000000000005"
 			stage: "eg.class.gunner"
@@ -192,6 +198,8 @@
 			item: "irons_spellbooks:priest_boots"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "3F00000000000007"
 			stage: "eg.class.arcanist"
@@ -217,6 +225,8 @@
 			item: "waystones:return_scroll"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "20BFB1F21F4B504A"
 			item: "minecraft:chest"
@@ -250,6 +260,8 @@
 		description: ["隊上只要有人完成一項職業演習，這一則就能打勾。"]
 		icon: "minecraft:target"
 		id: "6E00000000000301"
+		shape: "diamond"
+		size: 0.95d
 		tasks: [{
 			id: "6E00000000000302"
 			title: "確認演習"
@@ -268,6 +280,8 @@
 			item: "minecraft:diamond"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6E00000000000307"
 			title: "領取門票"
@@ -286,6 +300,8 @@
 			item: "twilightforest:magic_map"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			dimension: "twilightforest:twilight_forest"
 			id: "3E0000000000000D"
@@ -312,6 +328,8 @@
 			}
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "3E00000000000010"
 			structure: "twilightforest:naga_courtyard"
@@ -353,6 +371,8 @@
 			title: "新人試用期結束"
 			type: "command"
 		}]
+		shape: "octagon"
+		size: 1.4d
 		tasks: [{
 			entity: "twilightforest:naga"
 			id: "3C00000000000002"
@@ -393,6 +413,8 @@
 			}
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "3F00000000000002"
 			stage: "eg.class.vanguard"
@@ -445,6 +467,8 @@
 			}
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "3F00000000000003"
 			stage: "eg.class.vanguard"
@@ -497,6 +521,8 @@
 			}
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "3F00000000000004"
 			stage: "eg.class.vanguard"
@@ -549,6 +575,8 @@
 			title: "捲軸：治愈之環"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "3F00000000000008"
 			stage: "eg.class.arcanist"
@@ -638,6 +666,8 @@
 			title: "挑一本特色附魔書"
 			type: "choice"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "3F00000000000006"
 			stage: "eg.class.gunner"
@@ -668,6 +698,8 @@
 			title: "下界通行證"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "3D00000000000002"
 			title: "領取下界通行證"
@@ -675,7 +707,7 @@
 		}]
 		title: "探險部：下界通行證"
 		x: 9.0d
-		y: 1.2d
+		y: 1.5d
 	}, {
 		dependencies: ["3B00000000000001"]
 		description: ["可選的出差。工程部的燃燒室永遠不夠用，下界有烈焰人和石英。帶 6 根烈焰棒和 16 個下界石英回來，工程部回送兩個空的烈焰人燃燒室：放在烈焰人生成籠旁邊，對烈焰人右鍵就能把牠裝進去，多蓋幾座加熱攪拌機。"]
@@ -691,6 +723,8 @@
 			type: "xp_levels"
 			xp_levels: 5
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			count: 6
 			id: "3D00000000000003"
@@ -706,7 +740,7 @@
 		}]
 		title: "探險部：下界勘查"
 		x: 9.0d
-		y: 2.4d
+		y: 2.7d
 	}, {
 		dependencies: ["6E00000000000301"]
 		description: ["可選的實習。地底下藏著古老的地城，地面上常常只露出一小座塔或一個入口。走進去練練走位：前鋒開路、銃士顧後面、奧術師看好大家的血。裡面的箱子每個人開都有自己的一份。進到地城裡面就算完成。"]
@@ -727,6 +761,8 @@
 			type: "xp_levels"
 			xp_levels: 3
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "3D00000000000007"
 			structure: "dungeoncrawl:dungeon"
@@ -746,6 +782,8 @@
 			item: "irons_spellbooks:artificer_cane"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6E00000000000544"
 			stage: "eg.class.arcanist"
@@ -830,6 +868,8 @@
 			title: "挑一份配給"
 			type: "choice"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6E0000000000056D"
 			title: "填好補發申請"
@@ -837,7 +877,8 @@
 		}]
 		title: "軍需處：補發配給"
 		x: 0.0d
-		y: 1.2d
+		y: 1.5d
+
 	}]
 	title: "第 3 章：第一討伐令"
 }

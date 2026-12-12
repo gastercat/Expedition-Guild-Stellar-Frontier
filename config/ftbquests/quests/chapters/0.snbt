@@ -20,6 +20,8 @@
 			item: "minecraft:bread"
 			type: "item"
 		}]
+		shape: "octagon"
+		size: 1.4d
 		tasks: [{
 			id: "05545E3497CBD54C"
 			title: "翻開任務書"
@@ -38,6 +40,8 @@
 			type: "xp_levels"
 			xp_levels: 1
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "09F25811DB8318D4"
 			title: "查一次配方"
@@ -60,6 +64,8 @@
 			item: "minecraft:stone_axe"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "0B5A581FFFC2A61C"
 			title: "認出一個東西"
@@ -83,6 +89,8 @@
 			item: "minecraft:torch"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "02B05C0A80AEB5CF"
 			title: "做出第一個標記"
@@ -115,6 +123,8 @@
 			title: "正式成為公會成員"
 			type: "command"
 		}]
+		shape: "diamond"
+		size: 0.95d
 		tasks: [{
 			id: "44E7B2C98A0F1D63"
 			title: "讀完入職手冊"
@@ -134,6 +144,8 @@
 			item: "waystones:return_scroll"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "7B1A58E36D9C204F"
 			title: "記住返航規則"
@@ -153,6 +165,8 @@
 			item: "minecraft:chest"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "35F0C6A7E91D482B"
 			title: "確認隊伍與地盤"
@@ -171,6 +185,8 @@
 			type: "xp_levels"
 			xp_levels: 1
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "56427B268923ACD9"
 			title: "圈好公會的第一塊地"
@@ -189,6 +205,8 @@
 			type: "xp_levels"
 			xp_levels: 1
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "638D2F1A0B4C75E9"
 			title: "完成通訊檢查"
@@ -212,6 +230,8 @@
 			item: "minecraft:coal"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "0D95B8E41A6C3F72"
 			title: "記下效能小撇步"
@@ -248,6 +268,8 @@
 			title: "下一站：職業訓練場"
 			type: "command"
 		}]
+		shape: "octagon"
+		size: 1.4d
 		tasks: [{
 			count: 8
 			id: "19F07E93324B405E"
@@ -294,6 +316,8 @@
 			title: "全公會的死亡規則"
 			type: "choice"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "0B00000000000002"
 			title: "隊伍講好了"
@@ -332,6 +356,8 @@
 			title: "全公會的切磋規則"
 			type: "choice"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "0B00000000000007"
 			title: "隊伍講好了"
@@ -340,6 +366,7 @@
 		title: "公會切磋規則"
 		x: 1.5d
 		y: -2.4d
+
 	}]
 	title: "第 0 章：遠征啟程"
 }
