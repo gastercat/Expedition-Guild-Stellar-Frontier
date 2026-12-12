@@ -32,54 +32,14 @@
 		y: 0.0d
 	}, {
 		dependencies: ["5323818AFD57B584"]
-		description: ["看到不認識的東西，先別問隊友，問 JEI。試著搜一下 Create、Ad Astra 和 Macaw's 家具，之後會常用到。"]
-		icon: "minecraft:book"
+		description: ["公會有三件工具，新人第一天就要會用。", "", "- JEI：看到不認識的東西，先別問隊友，問 JEI。按 R 看配方、按 U 看它能拿來做什麼。試著搜一下 Create、Ad Astra 和 Macaw's 家具，之後會常用到。", "- Jade：準心對準任何方塊或生物，Jade 會告訴你它叫什麼、來自哪個模組。拆東西之前先看一眼，可以少挨很多罵。", "- Xaero 的地圖：替集合點、資源和危險地點做記號。最重要的記號只有一個：回家的路。"]
+		icon: "minecraft:compass"
 		id: "4C2B2C99F742D0A1"
 		rewards: [{
 			id: "0F00000000000003"
 			type: "xp_levels"
 			xp_levels: 1
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "09F25811DB8318D4"
-			title: "查一次配方"
-			type: "checkmark"
-		}]
-		title: "公會資料庫：JEI"
-		x: 1.5d
-		y: -1.2d
-	}, {
-		dependencies: ["5323818AFD57B584"]
-		description: ["把準心對準任何方塊或生物，Jade 會告訴你它叫什麼、來自哪個模組。拆東西之前先看一眼，可以少挨很多罵。"]
-		icon: "minecraft:ender_eye"
-		id: "2F9C47CC7893F1E8"
-		rewards: [{
-			id: "0F00000000000004"
-			item: "minecraft:stone_pickaxe"
-			type: "item"
 		}, {
-			id: "0F00000000000005"
-			item: "minecraft:stone_axe"
-			type: "item"
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "0B5A581FFFC2A61C"
-			title: "認出一個東西"
-			type: "checkmark"
-		}]
-		title: "鑑識眼鏡：Jade"
-		x: 1.5d
-		y: 0.0d
-	}, {
-		dependencies: ["5323818AFD57B584"]
-		description: ["打開 Xaero 的小地圖或世界地圖，替集合點、資源和危險地點做記號。最重要的記號只有一個：回家的路。"]
-		icon: "minecraft:map"
-		id: "7D17E7834C36E91D"
-		rewards: [{
 			id: "0F00000000000006"
 			item: "minecraft:compass"
 			type: "item"
@@ -92,16 +52,16 @@
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
-			id: "02B05C0A80AEB5CF"
-			title: "做出第一個標記"
+			id: "09F25811DB8318D4"
+			title: "三件工具都試過了"
 			type: "checkmark"
 		}]
-		title: "畫一張路線圖"
+		title: "公會的三件工具"
 		x: 1.5d
-		y: 1.2d
+		y: 0.0d
 	}, {
-		dependencies: ["4C2B2C99F742D0A1", "2F9C47CC7893F1E8", "7D17E7834C36E91D"]
-		description: ["公會的出勤習慣：遇到新東西，先查 JEI、再看 Jade、標上地圖，最後回任務書回報。做完這一則，你就是正式成員了。名字前面那塊灰灰的 [F · 微塵] 是你的公會階級：打倒大 Boss 換字母，其他章節加一顆星，大家一眼就看得出你走到哪了。"]
+		dependencies: ["4C2B2C99F742D0A1"]
+		description: ["公會的入職考核只有一題：會挖、會燒。做一把石鎬、一座熔爐拿來給櫃台看，你就是正式成員了。不會做的話，JEI 裡查一下。", "名字前面那塊灰灰的 [F · 微塵] 是你的公會階級：打倒大 Boss 換字母，其他章節加一顆星，大家一眼就看得出你走到哪了。"]
 		icon: "minecraft:writable_book"
 		id: "6A5D13B0E91C4F27"
 		rewards: [{
@@ -127,39 +87,28 @@
 		size: 0.95d
 		tasks: [{
 			id: "44E7B2C98A0F1D63"
-			title: "讀完入職手冊"
-			type: "checkmark"
+			item: "minecraft:stone_pickaxe"
+			title: "做一把石鎬"
+			type: "item"
+		}, {
+			id: "0F00000000000020"
+			item: "minecraft:furnace"
+			title: "做一座熔爐"
+			type: "item"
 		}]
 		title: "公會入職手冊"
 		x: 3.0d
 		y: 0.0d
 	}, {
 		dependencies: ["6A5D13B0E91C4F27"]
-		description: ["迷路是遠征隊最常見的死因。Waystones 放在安全的地方、取個大家看得懂的名字，別叫它「這裡」。"]
-		icon: "waystones:waystone"
-		id: "1C7E9A42D0B5F836"
+		description: ["先用 FTB Teams 組隊：隊友會共用任務進度，公會階級也一起升。共用箱子和機器的規矩，最好一開始就講清楚。一個人玩的話，直接圈地就好。", "", "公會的地要先登記，不然被路人拆了、箱子被翻了，誰也說不清。圈起來的區塊，隊伍以外的人不能拆、不能放方塊，也開不了你的箱子（除非你把他們設成盟友）。", "", "怎麼圈：打開背包，左上角那排小按鈕裡，滑鼠移上去會寫「FTB Chunks: Claim Manager」的那顆，點下去就是圈地畫面（介面是英文的，別慌）。也可以先打開 FTB Chunks 的大地圖，再按 C。", "", "- 左鍵拖曳：圈地。右鍵拖曳：取消圈地。", "- Shift + 左鍵拖曳：強制載入，你走遠了機器也照樣跑；Shift + 右鍵拖曳取消。在強制載入的區塊上滾滾輪，可以設定多久之後自動解除。", "- 每個人最多圈 500 格、強制載入 25 格。強制載入只在隊伍裡有人在線時有效，大家都下線了一樣會停。", "", "Create 的機器和農場適合放在強制載入的區塊裡，出門遠征也不會停工。不過強制載入很吃伺服器，只圈真的需要一直跑的那幾格，伺服器會記得你的好。"]
+		icon: "minecraft:filled_map"
+		id: "2ACAE79F82D3099F"
 		rewards: [{
-			count: 2
-			id: "0F0000000000000A"
-			item: "waystones:return_scroll"
-			type: "item"
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "7B1A58E36D9C204F"
-			title: "記住返航規則"
-			type: "checkmark"
-		}]
-		title: "回家的路：Waystones"
-		x: 4.5d
-		y: -1.2d
-	}, {
-		dependencies: ["6A5D13B0E91C4F27"]
-		description: ["用 FTB Teams 組隊，隊友會共用任務進度，公會階級也一起升。地盤怎麼圈，看下一張「地盤登記：FTB Chunks」。共用箱子和機器的規矩，最好一開始就講清楚。"]
-		icon: "minecraft:white_banner"
-		id: "2D4B8F03A6C9175E"
-		rewards: [{
+			id: "080F7E03AC502949"
+			type: "xp_levels"
+			xp_levels: 1
+		}, {
 			count: 2
 			id: "0F0000000000000B"
 			item: "minecraft:chest"
@@ -168,62 +117,22 @@
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
-			id: "35F0C6A7E91D482B"
-			title: "確認隊伍與地盤"
+			id: "56427B268923ACD9"
+			title: "組好隊、圈好第一塊地"
 			type: "checkmark"
 		}]
 		title: "名冊與地盤"
 		x: 4.5d
-		y: 0.0d
-	}, {
-		dependencies: ["2D4B8F03A6C9175E"]
-		description: ["公會的地要先登記，不然被路人拆了、箱子被翻了，誰也說不清。圈起來的區塊，隊伍以外的人不能拆、不能放方塊，也開不了你的箱子（除非你把他們設成盟友）。", "", "怎麼圈：打開背包，左上角那排小按鈕裡，滑鼠移上去會寫「FTB Chunks: Claim Manager」的那顆，點下去就是圈地畫面（介面是英文的，別慌）。也可以先打開 FTB Chunks 的大地圖，再按 C。", "", "- 左鍵拖曳：圈地。右鍵拖曳：取消圈地。", "- Shift + 左鍵拖曳：強制載入，你走遠了機器也照樣跑；Shift + 右鍵拖曳取消。在強制載入的區塊上滾滾輪，可以設定多久之後自動解除。", "- 每個人最多圈 500 格、強制載入 25 格。強制載入只在隊伍裡有人在線時有效，大家都下線了一樣會停。", "", "Create 的機器和農場適合放在強制載入的區塊裡，出門遠征也不會停工。不過強制載入很吃伺服器，只圈真的需要一直跑的那幾格，伺服器會記得你的好。"]
-		icon: "minecraft:filled_map"
-		id: "2ACAE79F82D3099F"
-		rewards: [{
-			id: "080F7E03AC502949"
-			type: "xp_levels"
-			xp_levels: 1
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "56427B268923ACD9"
-			title: "圈好公會的第一塊地"
-			type: "checkmark"
-		}]
-		title: "地盤登記：FTB Chunks"
-		x: 6.0d
 		y: -1.2d
 	}, {
 		dependencies: ["6A5D13B0E91C4F27"]
-		description: ["Simple Voice Chat 是遠征隊的無線電。出發前先建好語音群組、調好麥克風和音量，不然打 Boss 時只會聽到有人在打字。"]
+		description: ["出發前最後兩件事。", "", "- 無線電：Simple Voice Chat 是遠征隊的無線電。按 V 建好語音群組、調好麥克風和音量，不然打 Boss 時只會聽到有人在打字。", "- 電腦：電腦開始喘的時候，先把視距調低、關掉吃效能的畫面設定。真的閃退了，記得把 latest.log 留下來給公會，它比你的描述更誠實。"]
 		icon: "minecraft:note_block"
 		id: "55E2A7F64C9130BD"
 		rewards: [{
 			id: "0F0000000000000C"
 			type: "xp_levels"
 			xp_levels: 1
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "638D2F1A0B4C75E9"
-			title: "完成通訊檢查"
-			type: "checkmark"
-		}]
-		title: "通訊檢查：喂喂？"
-		x: 4.5d
-		y: 1.2d
-	}, {
-		dependencies: ["1C7E9A42D0B5F836", "2D4B8F03A6C9175E", "55E2A7F64C9130BD"]
-		description: ["電腦開始喘的時候，先把視距調低、關掉吃效能的畫面設定。真的閃退了，記得把 latest.log 留下來給公會，它比你的描述更誠實。"]
-		icon: "minecraft:anvil"
-		id: "7290E4C35B8A16FD"
-		rewards: [{
-			id: "0F0000000000000D"
-			item: "minecraft:furnace"
-			type: "item"
 		}, {
 			count: 8
 			id: "0F0000000000000E"
@@ -233,19 +142,24 @@
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
-			id: "0D95B8E41A6C3F72"
-			title: "記下效能小撇步"
+			id: "638D2F1A0B4C75E9"
+			title: "無線電和電腦都檢查過了"
 			type: "checkmark"
 		}]
-		title: "公會的電腦小叮嚀"
-		x: 6.0d
+		title: "出發前檢查"
+		x: 4.5d
 		y: 0.0d
 	}, {
-		dependencies: ["7290E4C35B8A16FD"]
-		description: ["帶上照明和口糧，櫃台會再補一點集合用的物資，夠你們撐過第一晚。之後的物資，就得靠你們自己生出來了。"]
+		dependencies: ["2ACAE79F82D3099F", "55E2A7F64C9130BD"]
+		description: ["第一晚是新人的期末考。帶上照明和口糧，天黑以後出去打倒 3 隻殭屍，證明你撐得過夜晚。櫃台會再補一點集合用的物資，之後的物資，就得靠你們自己生出來了。"]
 		icon: "minecraft:torch"
 		id: "32D617E88A77E20B"
 		rewards: [{
+			count: 2
+			id: "0F00000000000022"
+			item: "waystones:return_scroll"
+			type: "item"
+		}, {
 			id: "0F0000000000000F"
 			item: "minecraft:white_bed"
 			type: "item"
@@ -282,9 +196,15 @@
 			item: "minecraft:bread"
 			title: "帶上口糧"
 			type: "item"
+		}, {
+			entity: "minecraft:zombie"
+			id: "0F00000000000021"
+			title: "打倒 3 隻殭屍"
+			type: "kill"
+			value: 3L
 		}]
 		title: "第一晚的補給"
-		x: 7.5d
+		x: 6.0d
 		y: 0.0d
 	}, {
 		can_repeat: true
@@ -325,7 +245,7 @@
 		}]
 		title: "公會死亡保險"
 		x: 3.0d
-		y: -1.2d
+		y: 1.2d
 	}, {
 		can_repeat: true
 		dependencies: ["6A5D13B0E91C4F27"]
@@ -364,8 +284,8 @@
 			type: "checkmark"
 		}]
 		title: "公會切磋規則"
-		x: 1.5d
-		y: -2.4d
+		x: 4.5d
+		y: 1.2d
 
 	}]
 	title: "第 0 章：遠征啟程"

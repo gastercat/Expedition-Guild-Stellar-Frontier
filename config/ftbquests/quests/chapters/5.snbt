@@ -93,7 +93,7 @@
 		y: 0.0d
 	}, {
 		dependencies: ["5A00000000000001"]
-		description: ["這一戰可能打很久。熱食要夠，金蘋果留給快倒的人。"]
+		description: ["這一戰可能打很久，出發前炊事部要辦一場宴席。烤全雞和蜜汁火腿擺上桌，拿碗對著它按右鍵就能盛一份，整隊都吃得到。金蘋果留給快倒的人。"]
 		icon: "minecraft:golden_apple"
 		id: "404FB0539DF1497E"
 		rewards: [{
@@ -105,10 +105,14 @@
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
-			count: 16
 			id: "6E0000000000050A"
-			item: "minecraft:cooked_beef"
-			title: "準備 16 塊熟牛肉"
+			item: "farmersdelight:roast_chicken_block"
+			title: "做一隻烤全雞"
+			type: "item"
+		}, {
+			id: "6E000000000005F0"
+			item: "farmersdelight:honey_glazed_ham_block"
+			title: "做一份蜜汁火腿"
 			type: "item"
 		}]
 		title: "炊事部：決戰糧食"
