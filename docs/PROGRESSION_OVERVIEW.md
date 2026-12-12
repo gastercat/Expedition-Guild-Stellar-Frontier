@@ -95,6 +95,17 @@
 | 抄寫室 | `irons_spellbooks:inscription_table`（法術抄寫台） | Ch2「四個部門都點頭了」 | 奧術院合約 |
 | 軍械庫 | `tacz:gun_pegboard`（穿孔板） | Ch4「討伐完成：死者之王」 | 軍械部合約 |
 
+## 戰利品殿堂（「公會設施」群組）
+
+`chapters/hall.snbt` 與 `kubejs/data/egsf/tags/blocks/hall/*.json`，由 `scripts/build_hall.py` 產生（2026-12-12，只改 script）。玩家在本部自己蓋展示牆，擺好 Boss 的頭像或頭骨、看著它 1 秒就完成（`observation` task），不發物品。擺完可以挖起來拿去遺物鑑定所。
+
+| 展示品 | 偵測 | 前置 |
+| --- | --- | --- |
+| Naga 頭像 | tag `egsf:hall/naga` | Ch2「四個部門都點頭了」 |
+| 凋零骷髏頭顱 | tag `egsf:hall/wither_skull` | Ch2「四個部門都點頭了」 |
+| Lich 頭像 | tag `egsf:hall/lich` | Ch3「討伐：Naga」 |
+| 火龍頭骨 | 實體 `iceandfire:dragon_skull` | Ch4「討伐完成：死者之王」 |
+
 ## 三職業
 
 Ch1 從三個職業中登記一個。登記會移除另外兩個職業的 stage，所以同時只能有一個職業（`kubejs/server_scripts/eg_classes.js`）。被動加成在登入時重新套用。

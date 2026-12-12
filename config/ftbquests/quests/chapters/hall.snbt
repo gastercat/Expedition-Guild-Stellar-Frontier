@@ -1,0 +1,89 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "hall"
+	group: "6F00000000000002"
+	icon: "twilightforest:naga_trophy"
+	id: "4000000000000005"
+	order_index: 5
+	quest_links: [ ]
+	quests: [{
+		dependencies: ["2A0000000000001D"]
+		description: ["打倒的 Boss 不能只活在聊天紀錄裡。在本部騰一面牆或一個房間當殿堂，把頭像、頭骨擺出來，讓之後來報到的人一進門就看得到。每件戰利品擺好、看著它一秒就算展示過，擺完要不要留著由你們決定。"]
+		icon: "minecraft:item_frame"
+		id: "5400000000000001"
+		tasks: [{
+			id: "5700000000000001"
+			title: "看過殿堂的規劃"
+			type: "checkmark"
+		}]
+		title: "戰利品殿堂"
+		x: 0.0d
+		y: -2.4d
+	}, {
+		dependencies: ["5400000000000001", "2A0000000000001D"]
+		description: ["暮色森林的第一個 Boss。把 Naga 頭像擺在殿堂裡，放地上或掛牆上都可以，看著它一秒就算展示過。之後要留著，還是挖起來拿去遺物鑑定所換抽獎，你們自己決定。總務說牆上終於有點東西了，雖然 Naga 的眼神一直在看他。"]
+		icon: "twilightforest:naga_trophy"
+		id: "5400000000000002"
+		tasks: [{
+			id: "5700000000000002"
+			observe_type: 1
+			timer: 20L
+			title: "看著殿堂裡的Naga 頭像"
+			to_observe: "egsf:hall/naga"
+			type: "observation"
+		}]
+		title: "展示：Naga 頭像"
+		x: -4.5d
+		y: 0.0d
+	}, {
+		dependencies: ["5400000000000001", "2A0000000000001D"]
+		description: ["地獄要塞的凋零骷髏偶爾會掉頭顱。擺一顆在殿堂裡，看著它一秒就算展示過。公會不建議湊滿三顆，理由你們應該知道。炊事部路過的時候繞了一大圈。"]
+		icon: "minecraft:wither_skeleton_skull"
+		id: "5400000000000003"
+		tasks: [{
+			id: "5700000000000003"
+			observe_type: 1
+			timer: 20L
+			title: "看著殿堂裡的凋零骷髏頭顱"
+			to_observe: "egsf:hall/wither_skull"
+			type: "observation"
+		}]
+		title: "展示：凋零骷髏頭顱"
+		x: -1.5d
+		y: 0.0d
+	}, {
+		dependencies: ["5400000000000001", "3C00000000000001"]
+		description: ["巫妖塔頂的那位。把 Lich 頭像擺在殿堂裡，看著它一秒就算展示過。鑑定所也收這顆頭像，擺完要不要挖起來，一樣你們決定。奧術院的學徒輪流來看，說是研究，其實是在比誰敢摸。"]
+		icon: "twilightforest:lich_trophy"
+		id: "5400000000000004"
+		tasks: [{
+			id: "5700000000000004"
+			observe_type: 1
+			timer: 20L
+			title: "看著殿堂裡的Lich 頭像"
+			to_observe: "egsf:hall/lich"
+			type: "observation"
+		}]
+		title: "展示：Lich 頭像"
+		x: 1.5d
+		y: 0.0d
+	}, {
+		dependencies: ["5400000000000001", "4D00000000000001"]
+		description: ["屠龍之後，從火龍身上取下頭骨，擺在殿堂裡（地上或牆上都行），看著它一秒就算展示過。這一件大概會是整面牆最顯眼的東西。這一件擺上去以後，新人報到第一個問的都是它。公會很滿意。"]
+		icon: "iceandfire:dragon_skull_fire"
+		id: "5400000000000005"
+		tasks: [{
+			id: "5700000000000005"
+			observe_type: 5
+			timer: 20L
+			title: "看著殿堂裡的火龍頭骨"
+			to_observe: "iceandfire:dragon_skull"
+			type: "observation"
+		}]
+		title: "展示：火龍頭骨"
+		x: 4.5d
+		y: 0.0d
+	}]
+	title: "戰利品殿堂"
+}

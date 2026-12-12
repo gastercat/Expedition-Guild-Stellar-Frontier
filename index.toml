@@ -133,6 +133,10 @@ file = "config/ftbquests/quests/chapters/facilities.snbt"
 hash = "8e7479d641d8becd067d77c8f21fb91a30ea00b4cdd411730699861c3008ed8f"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/hall.snbt"
+hash = "ccfb22dda860c7dcc32066fb6b795f9a81500db2df86c8107710f16288c7cd4c"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/quartermaster.snbt"
 hash = "b61cd277e078ba004bcca6f76f4e75b06cd2208394388afffd3411e88f6df808"
 
@@ -1319,6 +1323,18 @@ hash = "9d21b92fe19244a292cdc282b6d9ed397176599f0a4eb68e75154cad26bf2d89"
 [[files]]
 file = "kubejs/data/egsf/predicates/forge/tempered_chance.json"
 hash = "b142ef110fde07b42cfd9d9cfa495924391accfe18237ea61d4c56e8e76dfd13"
+
+[[files]]
+file = "kubejs/data/egsf/tags/blocks/hall/lich.json"
+hash = "a5edb87017d10d5d5ed3a05190b403b428212f925cf3a0f399ba9c8c483259c4"
+
+[[files]]
+file = "kubejs/data/egsf/tags/blocks/hall/naga.json"
+hash = "1cd14df857be578c99482528122dcf77194f34e27fed1c941e6661a911b8f719"
+
+[[files]]
+file = "kubejs/data/egsf/tags/blocks/hall/wither_skull.json"
+hash = "a79efd912c812c8baf6ce3eb4baaa68e0166373b70b347b84741ad48c1ed75a1"
 
 [[files]]
 file = "kubejs/data/iceandfire/loot_tables/chest/mausoleum_chest.json"
