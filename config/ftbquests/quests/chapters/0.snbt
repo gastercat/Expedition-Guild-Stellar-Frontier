@@ -217,12 +217,12 @@
 			title: "記下效能小撇步"
 			type: "checkmark"
 		}]
-		title: "工程部的電腦小叮嚀"
+		title: "公會的電腦小叮嚀"
 		x: 6.0d
 		y: 0.0d
 	}, {
 		dependencies: ["7290E4C35B8A16FD"]
-		description: ["帶上照明和口糧，櫃台會再補一點集合用的物資，夠你們撐過第一晚。之後的物資，得靠工程部自己生出來。"]
+		description: ["帶上照明和口糧，櫃台會再補一點集合用的物資，夠你們撐過第一晚。之後的物資，就得靠你們自己生出來了。"]
 		icon: "minecraft:torch"
 		id: "32D617E88A77E20B"
 		rewards: [{
