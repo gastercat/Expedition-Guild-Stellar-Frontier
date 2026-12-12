@@ -18,7 +18,7 @@
 		[client.options.manual_borders]
 			"#E06D3B" = [
 				"&GunId=tacz:glock_17", "&GunId=tacz:hk_mp5a5",
-				"irons_spellbooks:copper_spell_book",
+				"irons_spellbooks:copper_spell_book", "irons_spellbooks:graybeard_staff",
 				"immersive_armors:warrior_helmet", "immersive_armors:warrior_chestplate", "immersive_armors:warrior_leggings", "immersive_armors:warrior_boots",
 				"irons_spellbooks:wandering_magician_helmet", "irons_spellbooks:wandering_magician_chestplate", "irons_spellbooks:wandering_magician_leggings", "irons_spellbooks:wandering_magician_boots",
 				"lrarmor:scout_helmet", "lrarmor:scout_chestplate", "lrarmor:scout_leggings", "lrarmor:scout_boots"
@@ -28,7 +28,8 @@
 				"&egsf_guild_issued",
 				"simplyswords:righteous_relic", "simplyswords:soulkeeper", "simplyswords:soulpyre",
 				"simplyswords:sunfire", "simplyswords:hiveheart", "simplyswords:icewhisper",
-				"irons_spellbooks:iron_spell_book",
+				"irons_spellbooks:iron_spell_book", "irons_spellbooks:artificer_cane",
+				"irons_spellbooks:pyrium_staff", "irons_spellbooks:ice_staff", "irons_spellbooks:lightning_rod",
 				"immersive_armors:heavy_helmet", "immersive_armors:heavy_chestplate", "immersive_armors:heavy_leggings", "immersive_armors:heavy_boots",
 				"irons_spellbooks:priest_helmet", "irons_spellbooks:priest_chestplate", "irons_spellbooks:priest_leggings", "irons_spellbooks:priest_boots",
 				"lrarmor:attacker_helmet", "lrarmor:attacker_chestplate", "lrarmor:attacker_leggings", "lrarmor:attacker_boots",
@@ -47,7 +48,7 @@
 			]
 			"#FFD166" = [
 				"&GunId=tacz:svd", "&GunId=tacz:sks_tactical", "&GunId=tacz:scar_mk20", "&GunId=egsf:corona_decree", "&GunId=egsf:corona_decree_tempered",
-				"&GunId=egsf:thunder_assault", "&GunId=egsf:thunder_marksman", "&EgGear=thunder_bow", "egsf:ice_dragonsteel_staff",
+				"&GunId=egsf:thunder_assault", "&GunId=egsf:thunder_marksman", "&EgGear=thunder_bow", "egsf:corona_judgment", "egsf:ice_dragonsteel_staff",
 				"simplyswords:awakened_lichblade", "simplyswords:hearthflame", "simplyswords:thunderbrand", "celestisynth:solaris",
 				"immersive_armors:divine_helmet", "immersive_armors:divine_chestplate", "immersive_armors:divine_leggings", "immersive_armors:divine_boots",
 				"lrarmor:defender_helmet", "lrarmor:defender_chestplate", "lrarmor:defender_leggings", "lrarmor:defender_boots",
