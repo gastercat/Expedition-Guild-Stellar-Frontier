@@ -1,0 +1,89 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "facilities"
+	group: "6F00000000000002"
+	icon: "minecraft:crafting_table"
+	id: "4000000000000004"
+	order_index: 4
+	quest_links: [ ]
+	quests: [{
+		dependencies: ["1A0000000000001B"]
+		description: ["各部門都想在本部有自己的房間。後勤部負責分配：哪個部門的設施蓋好了，那個部門就搬進來，合約板才會開始收他們的訂單。設施擺在本部裡，走到它前面看著一秒，就算部門進駐了。"]
+		icon: "minecraft:crafting_table"
+		id: "4500000000000001"
+		tasks: [{
+			id: "4600000000000001"
+			title: "看過設施規劃"
+			type: "checkmark"
+		}]
+		title: "後勤設施"
+		x: 0.0d
+		y: -2.4d
+	}, {
+		dependencies: ["4500000000000001", "1A0000000000001B"]
+		description: ["炊事部一直在走廊上煮飯，味道飄得全公會都是。幫他們在本部隔一間廚房，擺上一個烹飪鍋，炊事部就會搬進來，合約板也開始收他們的熟食訂單。"]
+		icon: "farmersdelight:cooking_pot"
+		id: "4500000000000002"
+		tasks: [{
+			id: "4600000000000002"
+			observe_type: 0
+			timer: 20L
+			title: "看著本部的烹飪鍋"
+			to_observe: "farmersdelight:cooking_pot"
+			type: "observation"
+		}]
+		title: "廚房：炊事部進駐"
+		x: -4.5d
+		y: 0.0d
+	}, {
+		dependencies: ["4500000000000001", "2A0000000000001D"]
+		description: ["工程部的零件堆滿了倉庫門口。在本部留一間工坊，擺上一台機械衝壓機，工程部就會搬進來，開始收安山合金、齒輪和傳送帶。"]
+		icon: "create:mechanical_press"
+		id: "4500000000000003"
+		tasks: [{
+			id: "4600000000000003"
+			observe_type: 0
+			timer: 20L
+			title: "看著本部的機械衝壓機"
+			to_observe: "create:mechanical_press"
+			type: "observation"
+		}]
+		title: "工坊：工程部進駐"
+		x: -1.5d
+		y: 0.0d
+	}, {
+		dependencies: ["4500000000000001", "2A0000000000001D"]
+		description: ["奧術院的學徒抄捲軸抄到地板上了。在本部整理一間抄寫室，擺上一張法術抄寫台，奧術院就會搬進來，開始收青金石、墨水和奧術精華。"]
+		icon: "irons_spellbooks:inscription_table"
+		id: "4500000000000004"
+		tasks: [{
+			id: "4600000000000004"
+			observe_type: 0
+			timer: 20L
+			title: "看著本部的法術抄寫台"
+			to_observe: "irons_spellbooks:inscription_table"
+			type: "observation"
+		}]
+		title: "抄寫室：奧術院進駐"
+		x: 1.5d
+		y: 0.0d
+	}, {
+		dependencies: ["4500000000000001", "4D00000000000001"]
+		description: ["死者之王打完，軍械部的槍沒地方掛了。在本部騰一間軍械庫，牆上釘一塊穿孔板，軍械部就會搬進來，開始收火藥和彈殼。"]
+		icon: "tacz:gun_pegboard"
+		id: "4500000000000005"
+		tasks: [{
+			id: "4600000000000005"
+			observe_type: 0
+			timer: 20L
+			title: "看著本部的穿孔板"
+			to_observe: "tacz:gun_pegboard"
+			type: "observation"
+		}]
+		title: "軍械庫：軍械部進駐"
+		x: 4.5d
+		y: 0.0d
+	}]
+	title: "後勤設施"
+}

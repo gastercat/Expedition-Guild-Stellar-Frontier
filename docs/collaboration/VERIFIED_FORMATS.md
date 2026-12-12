@@ -199,6 +199,23 @@ tasks: [{
 
 測試時可以用 `locate structure <結構 ID>` 找位置，再 `tp` 過去。
 
+## FTB Quests 看著方塊（`observation`）
+
+2026-12-12 Project Maintainer 遊戲內確認（ftb-quests-forge-2001.4.22，branch `claude/logistics-facilities` 的 `72f8e55`）：擺好方塊，準星對著它約 1 秒，任務自動打勾。鍵名來自 jar 的 `ObservationTask#writeData`：`timer` 是 long（tick），`observe_type` 是 `ObserveType` 的序號（`BLOCK` = 0、`BLOCK_TAG` = 1），`to_observe` 是方塊 ID。「後勤設施」的進駐任務（`scripts/build_facilities.py`）：
+
+```snbt
+tasks: [{
+	id: "4600000000000002"
+	observe_type: 0
+	timer: 20L
+	title: "看著本部的烹飪鍋"
+	to_observe: "farmersdelight:cooking_pot"
+	type: "observation"
+}]
+```
+
+只確認玩家看過那個方塊，不檢查方塊擺在哪裡。
+
 ## ID 開頭不能是 `8`–`F`
 
 FTB Quests 2001.4.22 的 jar 內 `quest/QuestObjectBase#parseCodeString` 用 `Long.parseLong(id, 16)` 解析 ID（`javap` 確認）。這是有正負號的 long，`8000000000000000` 以上會丟例外，例外被吃掉後回傳 0。

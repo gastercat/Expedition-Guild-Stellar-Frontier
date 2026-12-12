@@ -62,14 +62,14 @@
 - 窗口（3 個）：軍需處、遺物鑑定所、圖鑑室。
 - 合併：補給部 → 炊事部；討伐部 → 討伐課；軍需處的「前鋒營」課程 → 鍛造部（三職業各對應一個部門）。Ch0 不出現部門。隱藏中的 Ch6–11 解除隱藏時再照這份名冊改。
 - 出場：不加新的報到任務，在部門第一次出場的那題補一句它管什麼。Ch1 每個職業只先認識自己的部門；Ch2 公告點名四個部門；後勤部在「後勤部：攪拌器」介紹。
-- 後勤設施（第二個 PR）：「公會設施」分組的新章節，用 script 產生並加 `--check`。每個有合約的部門一題進駐任務，用 `observation` task 看著擺好的方塊（第一次使用，鍵名 `to_observe`、`observe_type`、`timer` 從 jar 的 `ObservationTask` 查到）。進駐不另發獎勵，合約板對應部門的前置改成進駐任務。
+- 後勤設施（第二個 PR，`scripts/build_facilities.py`）：「公會設施」分組的新章節，用 script 產生並加 `--check`。每個有合約的部門一題進駐任務，用 `observation` task 看著擺好的方塊（第一次使用，鍵名 `to_observe`、`observe_type`、`timer` 從 jar 的 `ObservationTask` 查到）。進駐不另發獎勵，合約板對應部門的前置改成進駐任務。
 
 | 設施 | 方塊 | 什麼時候開 | 開放 |
 | --- | --- | --- | --- |
 | 廚房 | `farmersdelight:cooking_pot` | Ch1 完成 | 炊事部合約 |
 | 工坊 | `create:mechanical_press` | Ch2 完成 | 工程部合約 |
-| 抄寫室 | Iron's 的刻印台（動工時從 jar 查 ID） | Ch2 完成 | 奧術院合約 |
-| 軍械庫 | `tacz:workbench_a` | Ch4 完成 | 軍械部合約 |
+| 抄寫室 | `irons_spellbooks:inscription_table` | Ch2 完成 | 奧術院合約 |
+| 軍械庫 | `tacz:gun_pegboard`（原本想用彈藥組裝台，但銃士 Ch1 就做過了，改用掛槍的穿孔板） | Ch4 完成 | 軍械部合約 |
 
   - 星輝幣只有合約板發得出來，所以沒蓋廚房就賺不到錢。Ch1 結尾要提醒。
   - 已經在玩的存檔，合約會重新鎖住，要蓋了設施才開。
