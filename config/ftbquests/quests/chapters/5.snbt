@@ -122,6 +122,7 @@
 		rewards: [{
 			command: "egsf_warrant ch5_fire_dragon"
 			elevate_perms: true
+			icon: {Count:1,id:"gateways:gate_pearl",tag:{gateway:"egsf:ch5_fire_dragon"}}
 			id: "5C00000000000032"
 			team_reward: true
 			type: "command"
@@ -711,6 +712,7 @@
 		rewards: [{
 			command: "egsf_warrant ch5_scorched_vanguard"
 			elevate_perms: true
+			icon: {Count:1,id:"gateways:gate_pearl",tag:{gateway:"egsf:ch5_scorched_vanguard"}}
 			id: "5C00000000000030"
 			team_reward: true
 			type: "command"
@@ -734,6 +736,7 @@
 		rewards: [{
 			command: "egsf_warrant ch5_scorched_vanguard"
 			elevate_perms: true
+			icon: {Count:1,id:"gateways:gate_pearl",tag:{gateway:"egsf:ch5_scorched_vanguard"}}
 			id: "5C00000000000031"
 			team_reward: true
 			type: "command"
@@ -760,6 +763,7 @@
 		rewards: [{
 			command: "egsf_warrant ch5_fire_dragon"
 			elevate_perms: true
+			icon: {Count:1,id:"gateways:gate_pearl",tag:{gateway:"egsf:ch5_fire_dragon"}}
 			id: "5C00000000000033"
 			team_reward: true
 			type: "command"
@@ -821,12 +825,12 @@
 		can_repeat: true
 		dependencies: ["222D5CC7873F2922"]
 		description: ["火龍一倒，鍛造部的爐子就沒熄過。帶一把第 5 章的槍（SVD、SKS Tactical、SCAR Mk 20 哪一把都行）和 8 根龍骨過來，他們拿龍骨做槍托、把熔岩封進槍身的裂縫，打出公會的第一把全自動步槍：日冕軍令 · 貫日。每分鐘 550 發，一發 17 點、無視一半護甲，打中的東西會燒 4 秒。", "", "東西放在自己背包裡，打勾之後按領取，鍛造部會收一把槍和 8 根龍骨。少了哪樣都不會收。槍弄丟了可以再來打一把，材料照收。"]
-		icon: "iceandfire:dragonbone"
+		icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunId:"egsf:corona_decree"}}
 		id: "5A00000000000036"
 		rewards: [{
 			command: "function egsf:forge/ch5_corona_decree"
 			elevate_perms: true
-			icon: "iceandfire:dragonbone"
+			icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunId:"egsf:corona_decree"}}
 			id: "6E00000000000580"
 			title: "交槍和龍骨給鍛造部"
 			type: "command"
@@ -855,7 +859,7 @@
 		rewards: [{
 			command: "function egsf:forge/ch5_solaris"
 			elevate_perms: true
-			icon: "iceandfire:dragonbone"
+			icon: "celestisynth:solaris"
 			id: "6E00000000000583"
 			title: "交武器和龍骨給鍛造部"
 			type: "command"
@@ -912,7 +916,7 @@
 					auto: "disabled"
 					command: "function egsf:quartermaster/ch5/gunner_svd"
 					elevate_perms: true
-					icon: "lrarmor:defender_chestplate"
+					icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:svd"}}
 					id: "6E0000000000057A"
 					title: "銃士：防禦服與 SVD"
 					type: "command"
@@ -920,7 +924,7 @@
 					auto: "disabled"
 					command: "function egsf:quartermaster/ch5/gunner_sks_tactical"
 					elevate_perms: true
-					icon: "lrarmor:defender_chestplate"
+					icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:sks_tactical"}}
 					id: "6E0000000000057B"
 					title: "銃士：防禦服與 SKS Tactical"
 					type: "command"
@@ -928,7 +932,7 @@
 					auto: "disabled"
 					command: "function egsf:quartermaster/ch5/gunner_scar_mk20"
 					elevate_perms: true
-					icon: "lrarmor:defender_chestplate"
+					icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:scar_mk20"}}
 					id: "6E0000000000057C"
 					title: "銃士：防禦服與 SCAR Mk 20"
 					type: "command"
@@ -964,6 +968,7 @@
 		rewards: [{
 			command: "egsf_warrant ch5_affix_bounty"
 			elevate_perms: true
+			icon: {Count:1,id:"gateways:gate_pearl",tag:{gateway:"egsf:ch5_affix_bounty"}}
 			id: "5C00000000000038"
 			team_reward: true
 			type: "command"
