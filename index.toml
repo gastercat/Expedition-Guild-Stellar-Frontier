@@ -201,6 +201,10 @@ file = "config/simplyswords_main/loot.json5"
 hash = "6f17d47f31dd2aa872096f296d1d4086fdce2a04981349d94c7e8f743d2b7209"
 
 [[files]]
+file = "config/touhou_little_maid-common.toml"
+hash = "49a51c34e14fd823ba2fb532f1dbf119343bfcfd00c075d58197375add61d1d0"
+
+[[files]]
 file = "config/twilightforest-common.toml"
 hash = "91faecb986bfe8210b06d6a1fe62167a7fd2c341f62fbab97ccd1c1f4315ccaa"
 
@@ -1625,6 +1629,10 @@ file = "kubejs/server_scripts/eg_lc_simplify.js"
 hash = "dd9dbd364686bec15c9cd5efb99664fe5df6e23e370430a479be6dd4345cbad8"
 
 [[files]]
+file = "kubejs/server_scripts/eg_maid_combat.js"
+hash = "f3b532add66e2813c25f3c8bdc8410bdfe1f77dc3a0395524daacc6068f29097"
+
+[[files]]
 file = "kubejs/server_scripts/eg_pvp_toggle.js"
 hash = "4f441b37c1c7069661deb55fd350b361f63a5908bae3bbc9468c116305ed69ba"
 
@@ -2237,6 +2245,11 @@ metafile = true
 [[files]]
 file = "mods/timeless-and-classics-zero.pw.toml"
 hash = "849e15667d1d13988f773ceae2cc9ba8e090381d45a3815f42366b50e8258c06"
+metafile = true
+
+[[files]]
+file = "mods/touhou-little-maid.pw.toml"
+hash = "b8045b5cd3b12a300913a6fc066fb4d7a0c9c9ece468dcf604a5648d4c283d59"
 metafile = true
 
 [[files]]
