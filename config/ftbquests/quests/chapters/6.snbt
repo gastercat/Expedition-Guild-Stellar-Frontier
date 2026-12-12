@@ -632,6 +632,110 @@
 		x: 12.0d
 		y: 1.5d
 
+	}, {
+		can_repeat: true
+		dependencies: ["6D10000000000001"]
+		description: ["Ch5 的公會神裝弄丟了，就沒東西拿去龍爐重鑄？軍需處照第 5 章的圖紙再發一把，每份 15 個裂隙通量，從按下領取的人自己的背包扣。只發給你現在的職業：職業不對或錢不夠，什麼都不會扣。打勾之後在獎勵裡挑一份，這張單可以一直交。", "", "銃士注意：雷龍鋼的三條線收的是 Ch4、Ch5 的槍或弓，不收日冕軍令。那些槍到前兩章的軍需處補。"]
+		icon: "minecraft:barrel"
+		id: "6D10000000000017"
+		rewards: [{
+			id: "6D20000000000040"
+			table_data: {
+				rewards: [{
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch6/vanguard"
+					elevate_perms: true
+					icon: "celestisynth:solaris"
+					id: "6D20000000000041"
+					title: "前鋒：日冕誓約 · 燎原"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch6/gunner"
+					elevate_perms: true
+					icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunId:"egsf:corona_decree"}}
+					id: "6D20000000000042"
+					title: "銃士：日冕軍令 · 貫日"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch6/arcanist"
+					elevate_perms: true
+					icon: "egsf:corona_judgment"
+					id: "6D20000000000043"
+					title: "奧術師：日冕聖裁"
+					type: "command"
+				}]
+			}
+			title: "挑一份配給"
+			type: "choice"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "6D30000000000040"
+			title: "填好補發申請"
+			type: "checkmark"
+		}]
+		title: "軍需處：補發配給"
+		x: 0.0d
+		y: -1.5d
+	}, {
+		dependencies: ["6D10000000000001"]
+		description: ["冰龍會把人凍成冰棒，雷龍會把人電到頭髮站起來。炊事部說兩種都要靠一頓熱飯撐住：牧羊人派和壽司拼盤擺上桌，拿碗對著它按右鍵就能盛一份，整隊都吃得到。牧羊人派要烤羊肉、馬鈴薯泥和洋蔥，壽司拼盤要海帶捲和鮭魚、鱈魚捲，做法 JEI 都查得到。"]
+		icon: "farmersdelight:shepherds_pie_block"
+		id: "6D10000000000018"
+		rewards: [{
+			count: 4
+			id: "6D20000000000044"
+			item: "minecraft:golden_apple"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "6D30000000000041"
+			item: "farmersdelight:shepherds_pie_block"
+			title: "做一份牧羊人派"
+			type: "item"
+		}, {
+			id: "6D30000000000042"
+			item: "farmersdelight:rice_roll_medley_block"
+			title: "做一份壽司拼盤"
+			type: "item"
+		}]
+		title: "炊事部：屠龍宴"
+		x: 0.0d
+		y: 1.5d
+	}, {
+		dependencies: ["6D10000000000001"]
+		description: ["雷龍一來，本部的屋頂就是最高的避雷目標。工程部要在本部插幾根避雷針，再備一批深板岩圓石，冰龍凍裂、焰魔燒掉的牆才補得回來。避雷針用 3 個銅錠直排就做得出來。"]
+		icon: "minecraft:lightning_rod"
+		id: "6D10000000000019"
+		rewards: [{
+			count: 32
+			id: "6D20000000000045"
+			item: "minecraft:scaffolding"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			count: 4
+			id: "6D30000000000043"
+			item: "minecraft:lightning_rod"
+			title: "做 4 根避雷針"
+			type: "item"
+		}, {
+			count: 64
+			id: "6D30000000000044"
+			item: "minecraft:cobbled_deepslate"
+			title: "備好 64 塊深板岩圓石"
+			type: "item"
+		}]
+		title: "工程部：避雷與補牆"
+		x: 1.5d
+		y: 1.5d
 	}]
 	title: "第 6 章：龍族的回應"
 }
