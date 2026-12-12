@@ -1,98 +1,138 @@
-"""Draws the 16x16 textures for the 星輝幣 coins.
+"""Draws the 32x32 textures for the 星輝幣 coins.
 
 Usage, from the repo root:
   python3 -I scripts/art/build_star_coin.py [preview dir]
 
-Design: GPT concept sheet, variant 1 (a gold coin, navy face, one large
-four-pointed star), picked by the Project Maintainer on 2026-12-10. GPT's
-"16x16" preview is not a true pixel grid, so the coin is redrawn here with
-GPT's palette instead of being sampled.
+Design: the GPT concept sheet of 2026-12-10, three coins side by side. The
+first version used only the left one, at 16x16. On 2026-12-13 the Project
+Maintainer asked for a redraw without the 16x16 limit, in the style of the 星紋
+(build_engravings.py). Sampling the sheet the way that script does left the
+stars cream and the small sparkles grey, so the coins are drawn here with the
+sheet's palette.
 
-Denominations (decided 2026-12-10): the rim colour and the number of small
-star dots mark the value, and match the item rarity colour of the name.
-  star_coin           星輝幣      gold rim,          1 dot,  uncommon = 1
-  star_coin_platinum  白金星輝幣  ice-platinum rim,  2 dots, rare     = 10
-  star_coin_astral    星界星輝幣  astral violet rim, 3 dots, epic     = 100
-To add one, add a RIMS entry and a COINS entry; the dots are placed in DOTS
-order."""
-import os, sys
+Denominations: each has its own face, left to right on the sheet, and its own
+rim colour, which matches the item rarity colour of the name.
+  star_coin           星輝幣      star, 2 sparkles, gold rim,           uncommon = 1
+  star_coin_platinum  白金星輝幣  star in a broken orbit, ice-platinum, rare     = 10
+  star_coin_astral    星界星輝幣  eight-ray star, astral violet,        epic     = 100
+
+The coin is 31 pixels wide around pixel (15, 15), so that the star has a true
+middle pixel and one-pixel tips; the last row and column stay empty.
+"""
+import math
+import os
+import sys
 from PIL import Image
 
 OUT_DIR = 'kubejs/assets/egsf/textures/item'
-PREVIEW = sys.argv[1] if len(sys.argv) > 1 else None
+SIZE = 32
+C = 15
+COIN, RIM, FACE = 15.4, 14.2, 10.7
 
-OUTLINE = (0x4A, 0x2E, 0x12, 255)
-FACE_EDGE = (0x0A, 0x1A, 0x33, 255)
-FACE = (0x22, 0x40, 0x6C, 255)
-STAR = (0xC4, 0xE8, 0xFF, 255)
-WHITE = (0xFF, 0xFF, 0xFF, 255)
 
-# rim: (lit top-left, middle, shaded bottom-right, outline)
+def hexes(text):
+    return [tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) + (255,) for c in text.split()]
+
+
+# outline, shaded, middle, lit, highlight
 RIMS = {
-    'gold': ((0xFF, 0xD6, 0x5C, 255), (0xE8, 0xAC, 0x38, 255), (0xB0, 0x74, 0x20, 255), OUTLINE),
-    'platinum': ((0xF2, 0xFB, 0xFF, 255), (0xBC, 0xD8, 0xEC, 255), (0x7C, 0x9C, 0xBC, 255), (0x2C, 0x3C, 0x50, 255)),
-    'astral': ((0xD8, 0xB4, 0xFF, 255), (0xA0, 0x6C, 0xF0, 255), (0x64, 0x38, 0xB0, 255), (0x2A, 0x14, 0x50, 255)),
+    'star_coin': hexes('2E1A08 B07420 E8AC38 FFD65C FFF0A8'),
+    'star_coin_platinum': hexes('1A2638 7090B4 AECBE2 DCEFFA FFFFFF'),
+    'star_coin_astral': hexes('1C0C3A 6438B0 A06CF0 C79CFF EEDCFF'),
 }
-# file name -> (rim, number of small dots)
-COINS = {
-    'star_coin': ('gold', 1),
-    'star_coin_platinum': ('platinum', 2),
-    'star_coin_astral': ('astral', 3),
-}
-# small sparkle positions, in the order dots are added
-DOTS = [(10, 4), (4, 10), (10, 10)]
-
-# O outline, L/M/D rim (lit, middle, shaded), e face edge, f face
-SHAPE = [
-    "....OOOOOOOO....",
-    "..OOLLLLLLLMOO..",
-    ".OLLLLMMMMMMMDO.",
-    ".OLLMeeeeeeMMDO.",
-    "OLLMeffffffeMDDO",
-    "OLMeffffffffeMDO",
-    "OLMeffffffffeMDO",
-    "OLMeffffffffeDDO",
-    "OLMeffffffffeDDO",
-    "OMMeffffffffeDDO",
-    "OMMeffffffffeDDO",
-    "OMMMeffffffeDDDO",
-    ".OMMDeeeeeeDDDO.",
-    ".OMDDDDDDDDDDDO.",
-    "..OODDDDDDDDOO..",
-    "....OOOOOOOO....",
-]
+# face: shadow under the rim, dark, navy, lit navy
+NIGHT = hexes('050D1E 0A1A33 12294D 22406C')
+GLOW, BLUE, ICE, WHITE = hexes('2F6BA8 7CC4F4 C4E8FF FFFFFF')
 
 
-def draw(rim, dots):
-    light, mid, dark, outline = RIMS[rim]
-    colours = {'O': outline, 'L': light, 'M': mid, 'D': dark, 'e': FACE_EDGE, 'f': FACE}
-    img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+def coin(ramp):
+    img = Image.new('RGBA', (SIZE, SIZE), (0, 0, 0, 0))
     px = img.load()
-    for y, row in enumerate(SHAPE):
-        assert len(row) == 16, row
-        for x, ch in enumerate(row):
-            if ch in colours:
-                px[x, y] = colours[ch]
-    # large four-pointed star centred on pixel (7, 7), half a pixel up-left of
-    # the coin centre (the light comes from the top left): a white core,
-    # a diamond, and thin tips reaching three pixels out (four looks like a
-    # crosshair)
-    for y in range(16):
-        for x in range(16):
-            dist = abs(x - 7) + abs(y - 7)
-            if dist <= 1:
-                px[x, y] = WHITE
-            elif dist <= 2 or (dist == 3 and (x == 7 or y == 7)):
-                px[x, y] = STAR
-    for x, y in DOTS[:dots]:
-        px[x, y] = WHITE
+    for y in range(SIZE):
+        for x in range(SIZE):
+            dx, dy = x - C, y - C
+            r = math.hypot(dx, dy)
+            if r > COIN:
+                continue
+            # 1 towards the light (top left), -1 away from it
+            light = -(dx + dy) / (r * math.sqrt(2)) if r else 0
+            if r > RIM:
+                px[x, y] = ramp[0]
+            elif r > FACE:
+                # a raised rim: the inner slope is lit from the other side
+                if r < FACE + 1:
+                    light = -light * 0.8
+                px[x, y] = ramp[4 if light > 0.93 else 3 if light > 0.3 else 2 if light > -0.45 else 1]
+            elif r > FACE - 1.2:
+                px[x, y] = NIGHT[0 if light > -0.2 else 1]
+            else:
+                px[x, y] = NIGHT[3 if dx + dy > 7 else 2 if dx + dy > -5 else 1]
     return img
 
 
-for name, (rim, dots) in COINS.items():
-    img = draw(rim, dots)
-    out = os.path.join(OUT_DIR, f'{name}.png')
-    img.save(out)
-    if PREVIEW:
-        img.resize((256, 256), Image.NEAREST).save(os.path.join(PREVIEW, f'{name}_preview.png'))
-    print('wrote', out)
+def put(px, dx, dy, colour):
+    px[C + dx, C + dy] = colour
+
+
+def star(px, reach, body):
+    """Four thin rays around a diamond: white inside, ice, then a blue glow."""
+    for dy in range(-reach, reach + 1):
+        for dx in range(-reach, reach + 1):
+            a, b = sorted((abs(dx), abs(dy)))
+            if a + b <= body - 2 or (a == 0 and b <= reach - 3):
+                put(px, dx, dy, WHITE)
+            elif a + b <= body or (a == 0 and b <= reach - 1) or (a == 1 and b <= body):
+                put(px, dx, dy, ICE)
+            elif a == 0:
+                put(px, dx, dy, BLUE)
+            elif a + b <= body + 1 or (a == 1 and b <= body + 1):
+                put(px, dx, dy, GLOW)
+
+
+def sparkle(px, dx, dy, arms=BLUE):
+    put(px, dx, dy, WHITE)
+    for ax, ay in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        put(px, dx + ax, dy + ay, arms)
+
+
+def star_coin(px):
+    star(px, 8, 4)
+    sparkle(px, 5, -5, ICE)
+    sparkle(px, -5, 5, ICE)
+
+
+def star_coin_platinum(px):
+    for dy in range(-9, 10):
+        for dx in range(-9, 10):
+            if 7.5 <= math.hypot(dx, dy) < 8.5 and min(abs(dx), abs(dy)) >= 3:
+                put(px, dx, dy, ICE if dx + dy < 0 else BLUE)
+    star(px, 6, 4)
+    for dx, dy in ((0, -8), (0, 8), (-8, 0), (8, 0)):
+        put(px, dx, dy, WHITE)
+
+
+def star_coin_astral(px):
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            for i, colour in ((3, ICE), (4, ICE), (5, BLUE), (6, GLOW)):
+                put(px, sx * i, sy * i, colour)
+            for a, b in ((3, 4), (4, 3)):
+                put(px, sx * a, sy * b, GLOW)
+    star(px, 9, 4)
+
+
+def main():
+    preview = Image.new('RGBA', (len(RIMS) * 330, 370), (139, 139, 139, 255))
+    for i, draw in enumerate((star_coin, star_coin_platinum, star_coin_astral)):
+        name = draw.__name__
+        img = coin(RIMS[name])
+        draw(img.load())
+        img.save(os.path.join(OUT_DIR, f'{name}.png'))
+        preview.alpha_composite(img.resize((320, 320), Image.NEAREST), (i * 330 + 5, 5))
+        preview.alpha_composite(img, (i * 330 + 149, 332))
+    if len(sys.argv) > 1:
+        preview.save(os.path.join(sys.argv[1], 'star_coins_preview.png'))
+
+
+if __name__ == '__main__':
+    main()
