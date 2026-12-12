@@ -72,5 +72,11 @@
   "egsf.gateway_reward.ch5": "一件稀有（rare）詞綴裝備與一顆寶石",
   "egsf.gateway_reward.ch6": "一件稀有以上的詞綴裝備與一顆寶石",
   "egsf.gateway_reward.bounty_ch5": "一顆寶石，一半機率多一枚星紋碎片",
-  "egsf.gateway_reward.bounty_ch6": "一顆稀有以上的寶石、一枚星紋碎片，極少數時候掉一枚星紋"
+  "egsf.gateway_reward.bounty_ch6": "一顆稀有以上的寶石、一枚星紋碎片，極少數時候掉一枚星紋",
+  "spell.egsf.burning_city": "焚城",
+  "spell.egsf.burning_city.guide": "奧術師專用。火柱從腳邊往前竄 12 格，打中的敵人會中烈焰詛咒。",
+  "spell.egsf.burning_city.effect": "護甲 -20%，持續 8 秒",
+  "spell.egsf.hell_quake": "震獄",
+  "spell.egsf.hell_quake.guide": "奧術師專用。重重一踏，把身邊 8 格內的敵人震飛並緩速。震不動 Boss。",
+  "spell.egsf.hell_quake.effect": "震飛，緩速 3 秒"
 }
