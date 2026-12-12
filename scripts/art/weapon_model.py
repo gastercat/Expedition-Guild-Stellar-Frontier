@@ -159,8 +159,8 @@ class WeaponModel:
         e['faces'] = faces
         self.elements.append(e)
 
-    def relief(self, name, mask, half, at, left, top, tex='#0', glow=False, cell=CELL):
-        """Boxes for a cell mask, half units thick each way around z 8. at: the
+    def relief(self, name, mask, half, at, left, top, tex='#0', glow=False, cell=CELL, z=8):
+        """Boxes for a cell mask, half units thick each way around z. at: the
         art's place on its sheet; left, top: the art's corner in the model.
         Side faces stretch the colour of the pixel they touch."""
         h, w = mask.shape
@@ -179,14 +179,15 @@ class WeaponModel:
                 if open_:
                     faces[side] = self.face(tex, *strip[side])
             s = cell / D
-            self.add(f'{name}_{i}', [left + x0 * s, top - y1 * s, 8 - half],
-                     [left + x1 * s, top - y0 * s, 8 + half], faces, glow)
+            self.add(f'{name}_{i}', [left + x0 * s, top - y1 * s, z - half],
+                     [left + x1 * s, top - y0 * s, z + half], faces, glow)
 
-    def gem(self, name, w, h, at, left, top, flat=0.6, tex='#1', glow=True):
-        """An octahedron of stacked boxes around w x h texels of art."""
+    def gem(self, name, w, h, at, left, top, flat=0.6, tex='#1', glow=True, swell=1):
+        """An octahedron of stacked boxes around w x h texels of art. swell
+        above 1 cuts its side corners off, for a rounder gem."""
         for i in range(h // 2):
             mid = (i * 2 + 1) / h
-            half = max(1, round(w / 2 * (1 - abs(2 * mid - 1))))
+            half = max(1, round(w / 2 * min(1, swell * (1 - abs(2 * mid - 1)))))
             a, b, v0, v1 = w // 2 - half, w // 2 + half, i * 2, i * 2 + 2
             u0, u1, t0, t1 = at[0] + a, at[0] + b, at[1] + v0, at[1] + v1
             depth = half / D * flat
