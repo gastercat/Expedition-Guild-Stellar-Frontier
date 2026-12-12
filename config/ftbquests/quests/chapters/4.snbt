@@ -24,6 +24,8 @@
 			title: "公會核准：發出討伐令"
 			type: "command"
 		}]
+		shape: "octagon"
+		size: 1.4d
 		tasks: [{
 			id: "6E00000000000402"
 			title: "讀完公告"
@@ -42,6 +44,8 @@
 			item: "create:blaze_burner"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6E0000000000043D"
 			title: "領取燃燒室"
@@ -65,6 +69,8 @@
 			item: "createtaczauto:casing_9mm"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			count: 4
 			id: "6E0000000000043F"
@@ -86,6 +92,8 @@
 			item: "minecraft:gunpowder"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			count: 12
 			id: "6E00000000000441"
@@ -113,6 +121,8 @@
 			}
 			type: "item"
 		}]
+		shape: "diamond"
+		size: 0.95d
 		tasks: [{
 			id: "6E00000000000443"
 			title: "通過子彈線驗收"
@@ -132,6 +142,8 @@
 			item: "minecraft:stone_bricks"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			count: 32
 			id: "6E00000000000404"
@@ -196,6 +208,8 @@
 			title: "附魔書：爆炸保護 III"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "4F00000000000001"
 			stage: "eg.class.vanguard"
@@ -259,6 +273,8 @@
 			item: "createtaczauto:casing_556x_45mm"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "4F00000000000005"
 			stage: "eg.class.gunner"
@@ -328,6 +344,8 @@
 			title: "挑一套元素法袍"
 			type: "choice"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "4F00000000000007"
 			stage: "eg.class.arcanist"
@@ -348,6 +366,8 @@
 		description: ["隊上只要有人完成一項職業準備，這一則就能打勾。"]
 		icon: "minecraft:target"
 		id: "6E00000000000420"
+		shape: "diamond"
+		size: 0.95d
 		tasks: [{
 			id: "6E0000000000040E"
 			title: "確認就位"
@@ -372,6 +392,8 @@
 			item: "minecraft:coal"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			count: 6
 			id: "6E00000000000411"
@@ -404,6 +426,8 @@
 			item: "minecraft:obsidian"
 			type: "item"
 		}]
+		shape: "diamond"
+		size: 0.95d
 		tasks: [{
 			id: "6E00000000000415"
 			title: "確認防線"
@@ -424,6 +448,8 @@
 				team_reward: true
 				type: "command"
 			}]
+		shape: "hexagon"
+		size: 1.1d
 		tasks: [{
 			id: "6E00000000000417"
 			title: "領取討伐令"
@@ -445,6 +471,8 @@
 				team_reward: true
 				type: "command"
 			}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			consume_items: true
 			count: 5
@@ -466,6 +494,8 @@
 			type: "xp_levels"
 			xp_levels: 5
 		}]
+		shape: "hexagon"
+		size: 1.1d
 		tasks: [{
 			entity: "irons_spellbooks:dead_king"
 			id: "4A00000000000041"
@@ -475,7 +505,7 @@
 		}]
 		title: "第五波：死者之王"
 		x: 6.75d
-		y: -1.2d
+		y: -1.5d
 	}, {
 		dependencies: ["6E00000000000421", "4A00000000000040"]
 		description: ["每守住一波，裂隙就會吐出裂隙通量，整場打完大約 24 個。帶 8 個回來，再加上死者之王倒下的消息，公會就承認你們守住了。多出來的通量自己留著，可以拿去換武器和法術。領完獎勵再加一顆星：D★ · 弦月。"]
@@ -499,6 +529,8 @@
 			title: "公會階級升到 D★ · 弦月"
 			type: "command"
 		}]
+		shape: "octagon"
+		size: 1.4d
 		tasks: [{
 			count: 8
 			id: "6E0000000000041A"
@@ -539,6 +571,8 @@
 			}
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "4F00000000000002"
 			stage: "eg.class.vanguard"
@@ -591,6 +625,8 @@
 			}
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "4F00000000000003"
 			stage: "eg.class.vanguard"
@@ -643,6 +679,8 @@
 			}
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "4F00000000000004"
 			stage: "eg.class.vanguard"
@@ -695,6 +733,8 @@
 			title: "捲軸：神聖守護"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "4F00000000000008"
 			stage: "eg.class.arcanist"
@@ -784,6 +824,8 @@
 			title: "挑一本特色附魔書"
 			type: "choice"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "4F00000000000006"
 			stage: "eg.class.gunner"
@@ -815,6 +857,8 @@
 			type: "xp_levels"
 			xp_levels: 5
 		}]
+		shape: "hexagon"
+		size: 1.1d
 		tasks: [{
 			entity: "twilightforest:lich"
 			id: "6E00000000000530"
@@ -824,7 +868,7 @@
 		}]
 		title: "支線討伐：巫妖"
 		x: 0.0d
-		y: -1.2d
+		y: -1.5d
 	}, {
 		dependencies: ["4A00000000000033"]
 		description: ["子彈線不是只會做 9mm。所有彈殼都是一顆黃銅粒壓出來的，壓哪一種全看工作盆過濾格裡放的樣品，換個樣品就換口徑。M870、M1911、M16A4 領槍時都附了樣品；樣品弄丟的話，拿一個過濾器打開來，從 JEI 把彈殼拖進去，再把過濾器放進過濾格也行。三種各壓 12 個彈殼交給後勤部看看，回送你每種 18 發。"]
@@ -864,6 +908,8 @@
 			}
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			count: 12
 			id: "6E00000000000523"
@@ -901,6 +947,8 @@
 			item: "invmod:nexus_catalyst"
 			type: "item"
 		}]
+		shape: "hexagon"
+		size: 1.1d
 		tasks: [{
 			id: "6E00000000000470"
 			title: "領取 Nexus 核心"
@@ -908,7 +956,7 @@
 		}]
 		title: "支線：裂隙防衛戰"
 		x: 7.5d
-		y: 1.2d
+		y: 1.5d
 	}, {
 		can_repeat: true
 		dependencies: ["4A00000000000060"]
@@ -920,6 +968,8 @@
 			item: "invmod:nexus_catalyst"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			consume_items: true
 			count: 5L
@@ -930,12 +980,14 @@
 		}]
 		title: "補充催化劑"
 		x: 7.5d
-		y: 2.4d
+		y: 2.7d
 	}, {
 		dependencies: ["4A00000000000060"]
 		description: ["入侵軍不走大門，會從四面八方、甚至從地底挖過來，牆蓋得再漂亮，核心底下是泥土也等於沒蓋。把核心放在地表的平地，別貼著洞穴，底下和四周用石材或黑曜石包兩三層（泥土和礫石一下就被挖穿）。入侵期間連附近晚上冒出來的殭屍、骷髏都會被裂隙感染，所有 Invasion 的怪都會發光，隔著牆也看得到：銃士站高處，盯著光點從哪裡冒出來。"]
 		icon: "minecraft:obsidian"
 		id: "4A00000000000062"
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6E00000000000472"
 			title: "知道了，先蓋地基"
@@ -949,6 +1001,8 @@
 		description: ["工程部把入侵軍挖牆的速度量好了。牠們挖方塊跟你空手挖是同一套算法：方塊越硬越久，石頭、磚這類要用鎬子的方塊，沒拿鎬子要多花三倍多的時間。", "", "空手的殭屍挖一格要多久：", "- 泥土、沙子、礫石、玻璃：不到 1 秒", "- 木板、原木：3 秒，木門 4.5 秒", "- 石頭、石磚：7.5 秒，圓石、紅磚 10 秒", "- 深板岩：15 秒，深板岩圓石 17.5 秒", "- 鐵門、鐵磚：25 秒", "- 黑曜石：約 4 分鐘", "- 挖不動：基岩、梯子、傳送門", "", "拿著鎬子的就不一樣了：豬人工程師帶鐵鎬，挖石頭不到半秒、鐵門 1.25 秒、黑曜石約 42 秒；殭屍礦工帶鑽石鎬，黑曜石也只要 9 秒多。骷髏挖得比殭屍慢一點（多三分之一的時間），蜘蛛慢一倍。最麻煩的是從地底冒出來的：鑽地蟲空手也比殭屍快一倍，鼴鼠會換上鏟子或鎬子，再快三倍。", "", "結論：一層黑曜石能擋殭屍好幾分鐘，但擋不住礦工。牆是拖時間用的，真正守住核心的是你們。看到有怪貼著牆不動，牠多半在挖，趁那幾秒打掉牠。"]
 		icon: "minecraft:iron_pickaxe"
 		id: "18CDD6D397270759"
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "301F2A2C03D8B248"
 			title: "記下來了"
@@ -967,6 +1021,8 @@
 			item: "irons_spellbooks:pyrium_staff"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6E00000000000548"
 			stage: "eg.class.arcanist"
@@ -1004,6 +1060,8 @@
 			item: "irons_spellbooks:ice_staff"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6E0000000000054D"
 			stage: "eg.class.arcanist"
@@ -1041,6 +1099,8 @@
 			item: "irons_spellbooks:lightning_rod"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6E00000000000552"
 			stage: "eg.class.arcanist"
@@ -1138,6 +1198,8 @@
 			title: "挑一份配給"
 			type: "choice"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6E00000000000576"
 			title: "填好補發申請"
@@ -1146,6 +1208,7 @@
 		title: "軍需處：補發配給"
 		x: -1.5d
 		y: 1.2d
+
 	}]
 	title: "第 4 章：守城演習"
 }

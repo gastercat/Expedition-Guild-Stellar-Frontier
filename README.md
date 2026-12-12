@@ -11,7 +11,7 @@ Expedition Guild: Stellar Frontier 是 Minecraft `1.20.1` Forge 的多人戰役�
 ## 目前狀態
 
 - 最新版本是正式版 [`v1.0.0`](https://github.com/gastercat/Expedition-Guild-Stellar-Frontier/releases/tag/v1.0.0)（2026-12-09）。
-- `v1.0.0` 的範圍是 Ch0–5，以 Ice and Fire CE 的火龍作為結局。Ch6–11（星界遠征、職業融合、終局）留到 1.0 之後，目前在任務書裡隱藏。
+- `v1.0.0` 的範圍是 Ch0–5，以 Ice and Fire CE 的火龍作為結局。Ch6「龍族的回應」已開放；Ch7–11（星界遠征、職業融合、終局）留到之後，目前在任務書裡隱藏。
 - 單人測試過一部分，多人連線、非 OP 帳號與 Windows 內顯還沒完整測過（測試狀態 `PARTIAL`）。遇到問題請照下面「回報問題」回報。
 - 進度、待辦與已知問題以 [`PROGRESS.md`](PROGRESS.md) 為準。
 

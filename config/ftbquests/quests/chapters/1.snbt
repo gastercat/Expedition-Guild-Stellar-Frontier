@@ -17,6 +17,8 @@
 			item: "minecraft:bread"
 			type: "item"
 		}]
+		shape: "octagon"
+		size: 1.4d
 		tasks: [{
 			id: "1A00000000000003"
 			title: "讀完公告"
@@ -35,6 +37,8 @@
 			type: "xp_levels"
 			xp_levels: 1
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "24DA4480F69D6FC3"
 			title: "選定本部位置"
@@ -42,7 +46,7 @@
 		}]
 		title: "本部要蓋在哪？"
 		x: 1.5d
-		y: 0.0d
+		y: -1.2d
 	}, {
 		dependencies: ["1314AE296D46DF4A"]
 		description: ["工程部負責蓋房子、顧機器，本部的第一件家具也是他們搬來的：一張工作台。現在先拿來整理工具和材料，水車、齒輪那些大玩具要等到下一章。"]
@@ -59,6 +63,8 @@
 			item: "minecraft:coal"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "79D5F4AD34F10827"
 			item: "minecraft:crafting_table"
@@ -67,7 +73,7 @@
 		}]
 		title: "工程部報到"
 		x: 3.0d
-		y: -1.2d
+		y: -2.4d
 	}, {
 		dependencies: ["76102167B0AA9E42"]
 		description: ["至少擺兩個箱子，一個放建材，一個放食物和工具。東西都塞在自己背包裡的隊伍，下一章找安山岩時會很痛苦。"]
@@ -78,6 +84,8 @@
 			item: "sophisticatedstorage:chest"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			count: 2
 			id: "5060546B714EDC27"
@@ -87,7 +95,7 @@
 		}]
 		title: "公共箱子"
 		x: 4.5d
-		y: -1.2d
+		y: -2.4d
 	}, {
 		dependencies: ["1314AE296D46DF4A"]
 		description: ["建立或加入公會隊伍，任務、地盤和分工才會算在同一本名冊上。一個人玩的話，直接打勾就好。"]
@@ -98,6 +106,8 @@
 			type: "xp_levels"
 			xp_levels: 1
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "74FD55C2D7D5BFC7"
 			title: "登記名冊"
@@ -105,7 +115,7 @@
 		}]
 		title: "登記公會名冊"
 		x: 3.0d
-		y: 0.0d
+		y: -1.2d
 	}, {
 		dependencies: ["74B35743C8533C9A"]
 		description: ["用 FTB Chunks 把本部的核心區塊圈起來，這是公會最基本的保護範圍。先圈本部就好，不用把整座山都包下來。"]
@@ -116,6 +126,8 @@
 			type: "xp_levels"
 			xp_levels: 1
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6EB1C9641D311109"
 			title: "圈下核心區塊"
@@ -123,7 +135,7 @@
 		}]
 		title: "圈下本部"
 		x: 4.5d
-		y: 0.0d
+		y: -1.2d
 	}, {
 		dependencies: ["31550D7DB56FA83C", "6062AE3F3B9229B3"]
 		description: ["在本部放一塊 Waystone，讓迷路的隊友有地方回來。名字取清楚，順便記在地圖上。"]
@@ -139,6 +151,8 @@
 			type: "xp_levels"
 			xp_levels: 1
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "7A1426E0C7BA53E2"
 			item: "waystones:waystone"
@@ -147,7 +161,7 @@
 		}]
 		title: "本部的 Waystone"
 		x: 6.0d
-		y: 0.0d
+		y: -1.2d
 	}, {
 		dependencies: ["63CCDEBF567E4DB9"]
 		description: ["把本部、回程路線和適合看星星的地點標在地圖上。發射場的位置先想想就好，星界的事等第 7 章再說。"]
@@ -158,6 +172,8 @@
 			item: "sophisticatedbackpacks:tool_swapper_upgrade"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "289FA607088EB5D0"
 			title: "標好本部座標"
@@ -165,7 +181,7 @@
 		}]
 		title: "座標歸檔"
 		x: 7.5d
-		y: 0.0d
+		y: -1.2d
 	}, {
 		dependencies: ["1A00000000000001"]
 		description: ["前鋒的工作是挨打，而且要挨得很穩。登記後血量、護甲與擊退抗性提升，登記當下配一件胸甲、一支戰號角和一個試驗假人，接著到「鍛造部：前鋒武器」挑一把武器。戰號角是前鋒的戰吼：吹下去，12 格內的怪會全部轉頭來找你，你也會硬上幾秒，20 格內的隊友順便回點血。吹完要喘 12 秒才能再吹。起始裝備每人只發一次，就是第一次登記的那個職業。之後想換職業，到「轉職申請」付一筆手續費。"]
@@ -180,6 +196,8 @@
 			title: "前鋒起始裝備"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "1A00000000000009"
 			item: "minecraft:shield"
@@ -203,6 +221,8 @@
 			title: "銃士起始裝備"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "1A0000000000000D"
 			item: "minecraft:bow"
@@ -234,6 +254,8 @@
 			item: "minecraft:gunpowder"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6E00000000000110"
 			item: "tacz:workbench_a"
@@ -257,6 +279,8 @@
 			title: "奧術師起始裝備"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "1A00000000000012"
 			item: "minecraft:book"
@@ -282,6 +306,8 @@
 			item: "farmersdelight:skillet"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			count: 4
 			id: "1A00000000000018"
@@ -302,22 +328,25 @@
 			type: "item"
 		}]
 		title: "補給官試用"
-		x: 6.0d
-		y: 1.2d
+		x: 7.5d
+		y: -2.4d
 	}, {
 		dependencies: ["1A00000000000006", "1A0000000000000A", "1A0000000000000F"]
 		dependency_requirement: "one_completed"
 		description: ["隊上只要有人完成 Vanguard、Gunner 或 Arcanist 登記，這一則就能打勾。不過每個人還是要自己去領一個職業。"]
+		hide_dependency_lines: true
 		icon: "minecraft:writable_book"
 		id: "6E00000000000101"
+		shape: "diamond"
+		size: 0.95d
 		tasks: [{
 			id: "6E00000000000102"
 			title: "確認登記"
 			type: "checkmark"
 		}]
 		title: "職業登記完成"
-		x: 3.0d
-		y: 3.6d
+		x: 4.5d
+		y: 2.4d
 	}, {
 		dependencies: ["63D58DCC408EB890", "6E00000000000101", "1A00000000000015"]
 		description: ["集合點、公共箱子、返航點、職業和補給都到位了。恭喜，公會正式發給你們本部許可，階級也從 F 升到 E · 餘燼：微塵總算點著了。領完獎勵，名字前面的牌子就會換。對了，炊事部吵著要搬進本部：到「公會設施」的「後勤設施」幫他們蓋一間廚房，合約板才會開始收訂單、發星輝幣。"]
@@ -341,6 +370,8 @@
 			title: "公會階級升到 E · 餘燼"
 			type: "command"
 		}]
+		shape: "octagon"
+		size: 1.4d
 		tasks: [{
 			id: "1A0000000000001E"
 			title: "通過本部驗收"
@@ -348,7 +379,7 @@
 		}]
 		title: "本部驗收：E 級"
 		x: 9.0d
-		y: 1.2d
+		y: 0.0d
 	}, {
 		dependencies: ["76102167B0AA9E42"]
 		description: ["公會總部的藍圖寄到了，就差一張桌子和一門砲。做一張藍圖桌（上排三個木半磚，下面兩格中間各一個平滑石），工程部就把藍圖加農炮和空白藍圖交給你。空白藍圖放進藍圖桌，選 eg_guild_hq，拿到藍圖後對地面右鍵擺好位置。總部占地 63×64、高 48 格，先清出一塊平地，別蓋在懸崖邊。最後把藍圖放進加農炮，旁邊擺箱子裝建材和火藥，按下開始就會自己蓋。"]
@@ -364,6 +395,8 @@
 			item: "create:empty_schematic"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "1A00000000000021"
 			item: "create:schematic_table"
@@ -372,7 +405,7 @@
 		}]
 		title: "工程部：總部藍圖"
 		x: 4.5d
-		y: -2.4d
+		y: -3.6d
 	}, {
 		can_repeat: true
 		dependencies: ["1A00000000000020"]
@@ -385,6 +418,8 @@
 			item: "minecraft:stone_bricks"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			consume_items: true
 			count: 1152
@@ -394,8 +429,8 @@
 			type: "item"
 		}]
 		title: "建材訂單：石磚"
-		x: 6.0d
-		y: -2.4d
+		x: 4.5d
+		y: -4.8d
 	}, {
 		can_repeat: true
 		dependencies: ["1A00000000000020"]
@@ -408,6 +443,8 @@
 			item: "minecraft:cracked_stone_bricks"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			consume_items: true
 			count: 576
@@ -418,7 +455,7 @@
 		}]
 		title: "建材訂單：裂紋石磚"
 		x: 6.0d
-		y: -3.6d
+		y: -4.8d
 	}, {
 		dependencies: ["1A00000000000020"]
 		description: ["其他建材自己準備：圓石約 1300、安山岩約 1100（磨製的用切石機切）、深板岩圓石約 700、雲杉原木約 200、梯子約 140、燈籠 25。火藥大約 40 個，1 個能打 400 格，苦力怕會很樂意幫忙。總部蓋好就打勾。以後被怪物拆了牆，把同一張藍圖放回原位再跑一次加農炮，缺的方塊會自己補回去。"]
@@ -434,6 +471,8 @@
 			item: "minecraft:lantern"
 			type: "item"
 		}]
+		shape: "diamond"
+		size: 0.95d
 		tasks: [{
 			id: "1A00000000000027"
 			title: "總部落成"
@@ -441,7 +480,7 @@
 		}]
 		title: "公會總部落成"
 		x: 6.0d
-		y: -1.2d
+		y: -3.6d
 	}, {
 		dependencies: ["1A00000000000006"]
 		description: ["鍛造部是公會的打鐵舖，前鋒的武器和盔甲以後都找他們。這次準備了三把武器讓你挑一把：鐵長劍出手快、鐵巨錘一下比一下重、鐵戟搆得最遠。三把都可以先拿試驗假人砍砍看再決定，不過只能領一把。只有第一次就登記前鋒的人領得到，轉職過來的請自己打一把。"]
@@ -467,6 +506,8 @@
 			title: "挑一把前鋒武器"
 			type: "choice"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "1A00000000000029"
 			stage: "eg.class.first.vanguard"
@@ -514,14 +555,16 @@
 			title: "挑一個新職業"
 			type: "choice"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "1A0000000000002B"
 			title: "填好轉職申請"
 			type: "checkmark"
 		}]
 		title: "轉職申請"
-		x: 3.0d
-		y: 4.8d
+		x: 6.0d
+		y: 3.6d
 	}, {
 		dependencies: ["1A0000000000000F"]
 		description: ["奧術院是公會法師念書的地方，捲軸、墨水和藥劑都歸他們管。院裡的招牌法術「元素湧現」，只有奧術師念得出來。施放時隨機放出一種元素：火是一圈熱浪，冰是凍住周圍的冰霜波，雷是在敵人之間亂跳的連鎖閃電（不用瞄準），聖光是打在所有敵人身上的神聖打擊，不死族吃雙倍，身邊的隊友還會多一層巫妖護盾，擋掉下一次攻擊。每次放完，畫面下方會預告下一次是什麼，看準時機再放。穿上對應元素的法袍，那個元素就會更強。捲軸一樣要在法術抄寫台裝進書裡。轉職過來的奧術師也領得到。"]
@@ -536,6 +579,8 @@
 			title: "元素湧現捲軸"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "1A0000000000002E"
 			stage: "eg.class.arcanist"
@@ -543,7 +588,7 @@
 			type: "gamestage"
 		}]
 		title: "奧術院：元素湧現"
-		x: 0.0d
+		x: 3.0d
 		y: 3.6d
 	}, {
 		can_repeat: true
@@ -583,14 +628,17 @@
 			title: "挑一份配給"
 			type: "choice"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6E00000000000560"
 			title: "填好補發申請"
 			type: "checkmark"
 		}]
 		title: "軍需處：補發配給"
-		x: 4.5d
-		y: 4.8d
+		x: 6.0d
+		y: 2.4d
+
 	}]
 	title: "第 1 章：職業訓練場"
 }

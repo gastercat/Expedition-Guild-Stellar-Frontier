@@ -20,6 +20,8 @@
 			title: "火龍已經盯上公會"
 			type: "command"
 		}]
+		shape: "octagon"
+		size: 1.4d
 		tasks: [{
 			id: "6E00000000000501"
 			title: "讀完公告"
@@ -45,6 +47,8 @@
 			}
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6E00000000000504"
 			item: "minecraft:shield"
@@ -70,6 +74,8 @@
 			item: "minecraft:water_bucket"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6E00000000000507"
 			item: "minecraft:water_bucket"
@@ -96,6 +102,8 @@
 			item: "minecraft:golden_apple"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			count: 16
 			id: "6E0000000000050A"
@@ -118,6 +126,8 @@
 			team_reward: true
 			type: "command"
 		}]
+		shape: "hexagon"
+		size: 1.1d
 		tasks: [{
 			id: "6E0000000000050B"
 			title: "領取討伐令"
@@ -142,6 +152,8 @@
 			item: "minecraft:emerald"
 			type: "item"
 		}]
+		shape: "hexagon"
+		size: 1.1d
 		tasks: [{
 			id: "6E0000000000050E"
 			item: "iceandfire:fire_dragon_heart"
@@ -225,6 +237,8 @@
 			title: "全公會都聽說了"
 			type: "command"
 		}]
+		shape: "octagon"
+		size: 1.4d
 		tasks: [{
 			id: "6E00000000000511"
 			title: "寫進公會紀錄"
@@ -247,6 +261,8 @@
 			title: "捲軸：雷暴"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "5F00000000000001"
 			stage: "eg.class.arcanist"
@@ -293,6 +309,8 @@
 			}
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "5F00000000000003"
 			stage: "eg.class.vanguard"
@@ -345,6 +363,8 @@
 			}
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "5F00000000000007"
 			stage: "eg.class.vanguard"
@@ -397,6 +417,8 @@
 			}
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "5F0000000000000B"
 			stage: "eg.class.vanguard"
@@ -480,6 +502,8 @@
 			item: "createtaczauto:casing_308"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "5F00000000000012"
 			stage: "eg.class.gunner"
@@ -518,6 +542,8 @@
 			item: "immersive_armors:divine_boots"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "5F00000000000014"
 			stage: "eg.class.vanguard"
@@ -556,6 +582,8 @@
 			item: "lrarmor:defender_boots"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "5F0000000000001A"
 			stage: "eg.class.gunner"
@@ -594,6 +622,8 @@
 			item: "irons_spellbooks:electromancer_boots"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "5F00000000000020"
 			stage: "eg.class.arcanist"
@@ -649,6 +679,8 @@
 			}
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			count: 12
 			id: "5F00000000000029"
@@ -683,6 +715,8 @@
 			team_reward: true
 			type: "command"
 		}]
+		shape: "hexagon"
+		size: 1.1d
 		tasks: [{
 			id: "6E00000000000540"
 			title: "領取討伐令"
@@ -704,6 +738,8 @@
 			team_reward: true
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			consume_items: true
 			count: 8L
@@ -728,6 +764,8 @@
 			team_reward: true
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			consume_items: true
 			count: 8L
@@ -749,6 +787,8 @@
 			item: "egsf:corona_judgment"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6E00000000000557"
 			stage: "eg.class.arcanist"
@@ -791,6 +831,8 @@
 			title: "交槍和龍骨給鍛造部"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6E00000000000581"
 			stage: "eg.class.gunner"
@@ -818,6 +860,8 @@
 			title: "交武器和龍骨給鍛造部"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6E00000000000584"
 			stage: "eg.class.vanguard"
@@ -830,7 +874,7 @@
 		}]
 		title: "鍛造部：日冕誓約"
 		x: 6.5d
-		y: 1.2d
+		y: 1.5d
 	}, {
 		can_repeat: true
 		dependencies: ["5A00000000000001"]
@@ -901,6 +945,8 @@
 			title: "挑一份配給"
 			type: "choice"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			id: "6E0000000000057F"
 			title: "填好補發申請"
@@ -922,6 +968,8 @@
 			team_reward: true
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			consume_items: true
 			count: 8L
@@ -933,6 +981,7 @@
 		title: "討伐課：詞綴懸賞"
 		x: 8.0d
 		y: 0.0d
+
 	}]
 	title: "第 5 章：災變與龍"
 }
