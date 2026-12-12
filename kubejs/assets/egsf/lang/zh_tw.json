@@ -50,6 +50,7 @@
   "item.egsf.engraving_frostfield": "星紋：寒域",
   "item.egsf.engraving_echo": "星紋：迴響",
   "item.egsf.engraving_triad": "星紋：三重奏",
+  "item.egsf.engraving_shard": "星紋碎片",
   "item.egsf.shelf_seal_tidefire": "熔潮印記",
   "item.egsf.shelf_seal_blazecrystal": "熾晶印記",
   "item.egsf.shelf_seal_abyss": "深淵印記",
@@ -70,6 +71,6 @@
   "egsf.gateway_reward.ch4": "一件罕見（uncommon）詞綴裝備",
   "egsf.gateway_reward.ch5": "一件稀有（rare）詞綴裝備與一顆寶石",
   "egsf.gateway_reward.ch6": "一件稀有以上的詞綴裝備與一顆寶石",
-  "egsf.gateway_reward.bounty_ch5": "一顆寶石",
-  "egsf.gateway_reward.bounty_ch6": "一顆稀有以上的寶石"
+  "egsf.gateway_reward.bounty_ch5": "一顆寶石，一半機率多一枚星紋碎片",
+  "egsf.gateway_reward.bounty_ch6": "一顆稀有以上的寶石、一枚星紋碎片，極少數時候掉一枚星紋"
 }

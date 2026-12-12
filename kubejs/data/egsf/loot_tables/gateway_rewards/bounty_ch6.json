@@ -18,6 +18,32 @@
           "max_rarity": "epic"
         }
       ]
+    },
+    {
+      "name": "engraving_shard",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "egsf:engraving_shard"
+        }
+      ]
+    },
+    {
+      "name": "engraving",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.04
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "egsf:engravings/any"
+        }
+      ]
     }
   ]
 }

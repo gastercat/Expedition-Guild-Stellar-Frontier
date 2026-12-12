@@ -106,11 +106,11 @@ hash = "8ca755d2d53f3239fe0815600fc88b7f769f18fdf04db484d95904fff334b870"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "f06e19e8d282014f5c6efb01277d85f50f1280a52b364ddcc624142ce9d58373"
+hash = "4a9dc96d1d0755c1afd1d9e40cd0af4f805071321dbaa5db43bcc32c2a8e4ee8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "ae2775aceb253fb43cdd6336c93c32914b530d93a1a1c7aee9e00af42714f20f"
+hash = "8001d4f4870d8a687b2295fc5d4113d99da865ba255199f455b7c95d6cf9cdfb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -298,11 +298,11 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "6ea3fbfe58a22be164ee304a839e1f8a00a7f2907b4ed622b33357a2b974ca0e"
+hash = "128c07063599169690eee019ec6c273ea9e5c214c2be21bc554b634100357612"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "55b67ff9a075fee1ab559a838bf73a80c743dca4a0a309464afbb2ec87d1fb15"
+hash = "000633dfecce78f8bf5f2b67eab0eec0c9513f95c5abaecb709c7f46fbe9917c"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -403,6 +403,10 @@ hash = "728aaec317ba89ae5c0cedf61a59948dc72878bc20fdda949b5928706f39080c"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/engraving_hunter.png"
 hash = "7885c7561324a861b1cdaf50fc831b4f2f89d6ea8dd6dbe50e5133eb20fbd81c"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/engraving_shard.png"
+hash = "9dd2cfff471765783bce9f162dfb74244bb415b2eee62b7e718cd641580bf9c4"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/engraving_triad.png"
@@ -1293,6 +1297,10 @@ file = "kubejs/data/egsf/functions/forge/ch6_thunder_marksman.mcfunction"
 hash = "dafa12d49dfcb6359af68d7787ac3299c3452fb783d220896155ffd7867ae0d9"
 
 [[files]]
+file = "kubejs/data/egsf/functions/forge/engraving_exchange.mcfunction"
+hash = "05fddbf26e703902fb29aa3d147a9e9bca330cff0e310258fa86cceaae44e31e"
+
+[[files]]
 file = "kubejs/data/egsf/functions/load.mcfunction"
 hash = "4e01175c6783a822bd8f28bd907eae830429427f7df56952d4504e1c5d0c7e84"
 
@@ -1553,12 +1561,28 @@ file = "kubejs/data/egsf/gateways/ch6_netherite_monstrosity_squad.json"
 hash = "b6fcaf2eabe6be0cc8d294e5d80f1e4ece44d48b5d258136c361e0c08dc5195c"
 
 [[files]]
+file = "kubejs/data/egsf/loot_tables/engravings/any.json"
+hash = "d92d5fb1f3194af7a299c3b15952d3602949cd721bb1de56715adb83cb8a97ab"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/engravings/arcanist.json"
+hash = "250095cf61fe55857add4ff95b2a1cd7cc8f368c09b41c11fe184c4e14421ec6"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/engravings/gunner.json"
+hash = "fe0d3ad21d725186ab7e692c949d30a8e9fe8f4301864abe27126dc7ea216ae3"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/engravings/vanguard.json"
+hash = "50ad79f8e6984428fc4b99256a5416f23a5a984e5f0fbdc4d47f9df56a196ce4"
+
+[[files]]
 file = "kubejs/data/egsf/loot_tables/gateway_rewards/bounty_ch5.json"
-hash = "c0889afc2718566a35d197690d9137c7430fb6a30a91fd240058583d34603de9"
+hash = "9f3a59a432b6cfbd683c9d72d7fb3d2f263a18c8b7f642c7c72edacb0d6699e4"
 
 [[files]]
 file = "kubejs/data/egsf/loot_tables/gateway_rewards/bounty_ch6.json"
-hash = "b7b53a8713ea3c02b8bb5ca8d5a844aa1d033a308d72039bc3c682dc20828349"
+hash = "43db0691b92e50cd95e5959e04f8e2609b14030cfb1b307009d6673d5f959349"
 
 [[files]]
 file = "kubejs/data/egsf/loot_tables/gateway_rewards/ch4.json"
@@ -1986,7 +2010,7 @@ hash = "9806f893246d5e8967fdcff80c0166f7a3ed4f1acb273557c67e676e6d7c8369"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_engravings.js"
-hash = "6ea1e0aa39795a5c0592e9f450d6d8643330b6a0f26e6846a919cfa9a2fa7522"
+hash = "15baed3855ab463903ae67608a810fefd6f610d9e639d940aaec1019f63c91c4"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_frost_staff.js"

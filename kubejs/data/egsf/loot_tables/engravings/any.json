@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "name": "engraving",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "egsf:engraving_bloodburn"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "egsf:engraving_gravity"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "egsf:engraving_hunter"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "egsf:engraving_frostfield"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "egsf:engraving_echo"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "egsf:engraving_triad"
+        }
+      ]
+    }
+  ]
+}

@@ -100,7 +100,8 @@ Project Maintainer 決定先不往 Ch7 做，改補「公會本身」：合約�
 - 接下來：軍需處補前鋒那一排（近戰、防具附魔書，例如狂戰士之怒、生命修補、神祕抵禦）。
 - PR 4（本 PR，2026-12-11）：加 Lightman's Currency，玩家商店與拍賣所。星輝幣三種面額設成它的 `main` 貨幣鏈（原本的銅幣到獄髓幣與綠寶石鏈拿掉），所有會生錢的管道都關掉，拍賣所收刊登費 1 枚、成交抽 5%，手續費直接消失（Project Maintainer 決定）。合約板照發實體幣，兌換櫃檯先保留。pack 會公開給別人開服，經濟規則讓服主改 config：Lightman's 載入時會重寫自己的 config 檔（`ConfigFile.reload` 結尾一律 `writeToFile`），註解留不住，所以建議範圍寫在 server zip 的 `README-EGSF-SERVER.txt`（Project Maintainer 決定不做 OP 任務章節）。待遊戲內確認：錢包裡的幣算不算任務的物品、ATM 換不換得開星輝幣。
 - PR 5（本 PR，2026-12-11）：軍需處加「前鋒營：第一課／第二課」8 本附魔書（Project Maintainer 照草案決定）。前鋒的附魔附魔台本來就打得出來，上限由書架印記控制，所以商店賣的是指定書、等級不超過該章附魔台的上限：Ch2 鋒利 IV／保護 III／耐久 III、Ch3 火焰附加 II、Ch4 鋒利 V／保護 IV／冰刺 II、Ch5 狂戰士之怒 I。不賣掃蕩之刃（Better Combat 改了橫掃）、反射與盾擊（只有長劍線拿盾）、生命修補（太強，也搶走金錢修補的回收用途）。
-- 星紋（2026-12-12，Project Maintainer 決定，設計見 `04` §13.11）：可交易的稀有打法，刻在 Ch6 公會武器上，取代武器原本的特效。分三個 PR：六種星紋與刻印（本 PR，只能用指令拿：`/give @s egsf:engraving_<bloodburn｜gravity｜hunter｜frostfield｜echo｜triad>`）→ 詞綴懸賞掉落、碎片與保底 → 普通重鑄（等多人測試的輸出基準）。2026-12-13 Project Maintainer 單人測試沒有問題。
+- 星紋（2026-12-12，Project Maintainer 決定，設計見 `04` §13.11）：可交易的稀有打法，刻在 Ch6 公會武器上，取代武器原本的特效。分三個 PR：六種星紋與刻印（指令：`/give @s egsf:engraving_<bloodburn｜gravity｜hunter｜frostfield｜echo｜triad>`）→ 詞綴懸賞掉落、碎片與保底 → 普通重鑄（等多人測試的輸出基準）。2026-12-13 Project Maintainer 單人測試沒有問題。
+  - 2026-12-13 星紋的取得方式：Ch6 詞綴懸賞固定給 1 枚星紋碎片、4% 掉一枚隨機星紋，Ch5 一半機率給 1 枚碎片；Ch6「鍛造部：拼星紋」用 25 枚碎片換自己職業的隨機一枚。還沒在遊戲內測。
 - 還沒做：討伐課（可重複的擊殺合約）、部門聲望、公會核心。
 - 2026-12-12 輕量公會系統（原本 2026-11-29 延到 v1.0 之後）四個都做，Project Maintainer 決定方向：獨立的「公會圖鑑」章節、獨立的後勤設施章節、現在加 Touhou Little Maid 做支線、實體的戰利品展示廳。一個系統一個 PR，細節見 [`backlog`](docs/design/backlog/EGSF_Hypixel_Style_Life_RPG_Backlog.md) §2。
 
