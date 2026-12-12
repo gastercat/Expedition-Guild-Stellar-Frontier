@@ -1,0 +1,40 @@
+{
+  "type": "apotheosis:attribute",
+  "attribute": "irons_spellbooks:cooldown_reduction",
+  "operation": "MULTIPLY_BASE",
+  "values": {
+    "common": {
+      "min": 0.02,
+      "steps": 4,
+      "step": 0.0025
+    },
+    "uncommon": {
+      "min": 0.03,
+      "steps": 4,
+      "step": 0.0025
+    },
+    "rare": {
+      "min": 0.04,
+      "steps": 4,
+      "step": 0.0075
+    },
+    "epic": {
+      "min": 0.07,
+      "steps": 4,
+      "step": 0.0075
+    },
+    "mythic": {
+      "min": 0.09,
+      "steps": 4,
+      "step": 0.01
+    },
+    "ancient": {
+      "min": 0.13,
+      "steps": 4,
+      "step": 0.0075
+    }
+  },
+  "types": [
+    "egsf_staff"
+  ]
+}

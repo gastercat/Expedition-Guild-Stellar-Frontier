@@ -163,7 +163,7 @@ function wpGearOf(stack) {
   return WP_GEAR[String(stack.getId())]
 }
 
-global.EG_GEAR = { items: WP_GEAR, nbtItems: WP_NBT_GEAR, gearOf: wpGearOf, guns: WP_GUN_CHAPTER, penalty: WP_PENALTY }
+global.EG_GEAR = { items: WP_GEAR, nbtItems: WP_NBT_GEAR, gearOf: wpGearOf, guns: WP_GUN_CHAPTER, penalty: WP_PENALTY, finishedChapter: player => wpFinishedChapter(player) }
 
 const WP_SPELL_CHAPTER = {
   'irons_spellbooks:magic_missile': 1, 'irons_spellbooks:slow': 1, 'irons_spellbooks:heal': 1,

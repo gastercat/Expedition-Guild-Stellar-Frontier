@@ -9,3 +9,9 @@ Project Maintainer 2026-12-11 決定：詞綴裝備、寶石和 Apotheosis 的 B
 - `minibosses/**.json`：jar 裡 5 個 miniboss（主世界 3 個、下界 1 個、終界 1 個）改成 `conditions: forge:false`，Placebo 的 dynamic registry 會跳過這個檔案。miniboss 是自然生成的怪物有機率被換成帶裝備的強化版。
 
 只對新生成的區塊有效；已經生成的塔還在。要重新開放某個來源時，刪掉對應的檔案。
+
+## 詞綴與寶石的調整（2026-12-13）
+
+- `affixes/ranged/attribute/*.json`：弓、弩、三叉戟的 4 個屬性詞綴調低。箭的傷害是基礎傷害 × 箭速，兩個詞綴會相乘，原版數值會讓弓遠遠超過其他武器。
+- `affixes/sword/special/festive.json`：用 `forge:false` 停用。它有機率把怪的掉落物複製很多份。
+- `gems/`：劍用的寶石加上法杖類別 `egsf_staff`。由 `scripts/build_staff_affixes.py` 產生，不要手改。
