@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- 奧術師的「霜淵聖諭 · 凜冬」重新打造外觀：龍爪、冠座和杖身的冰帶都有了細節，中間的龍心和飄浮的碎冰會發光。數值不變。
+
 ## v1.1.0
 
 發佈：2026-12-12，GitHub 正式 release（非 pre-release），commit `1598aac`，asset `EGSF-v1.1.0.mrpack`（55 MB）。
