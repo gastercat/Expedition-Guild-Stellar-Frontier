@@ -306,7 +306,7 @@ hash = "000633dfecce78f8bf5f2b67eab0eec0c9513f95c5abaecb709c7f46fbe9917c"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
-hash = "6e771efc5ab205f9a46d5ef74675e7b9ceca4703c2b93c1b200cc60b18cbeca8"
+hash = "125a0e148e6e345bff289fb3a537632c0fdea69a33a5c348806fb865aadd823a"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/ice_dragonsteel_staff_model.json"
@@ -358,15 +358,15 @@ hash = "e199c228dadbb85ca1d648cd4e7d833ce1dfda24d3418549e6a7c5e8aacb4391"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/corona_judgment.png"
-hash = "bc7cb962c3f74af9350a679a8f4d4101f4b1050db95218b14ee67c29fa9e271a"
+hash = "d42a0fe90abf2f2307dbeb3be8d94a4a8272682b5bad0c88d7354c202cc3d7b0"
 
 [[files]]
-file = "kubejs/assets/egsf/textures/item/corona_judgment_ember.png"
-hash = "5be1074493a63e51f6a0d0868eb27c010539313e6794231d2b453e40b711a5a3"
+file = "kubejs/assets/egsf/textures/item/corona_judgment_core.png"
+hash = "eae6d4d3ba58626b95210297c5e8e69e181b24d89365618cf554a59c9d4fdc22"
 
 [[files]]
-file = "kubejs/assets/egsf/textures/item/corona_judgment_ember.png.mcmeta"
-hash = "4c0be797667ed99c0e44e70ad3f7329f6e8a39d9768ba20f8966beb53e0ab317"
+file = "kubejs/assets/egsf/textures/item/corona_judgment_core.png.mcmeta"
+hash = "a13695c99e26d22baef4caa3fa7283578b579f861f346c153499ca66a99aa0f1"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/dragonbone_dust.png"
@@ -1994,7 +1994,7 @@ hash = "332a520a25f0df191993169c1cc67b9bc30ad22e6a39f2f17adec0313299dd0b"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_corona_staff.js"
-hash = "90424b184ef3282c97f588534d70e62af4129db2bc1a21d50c195cd52516f5b6"
+hash = "81fab017cc86a09d04ffed7754483a528f367e937ae83069060588785c43572b"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dimension_gates.js"
