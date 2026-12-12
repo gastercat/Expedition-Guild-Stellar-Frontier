@@ -110,7 +110,7 @@ hash = "f06e19e8d282014f5c6efb01277d85f50f1280a52b364ddcc624142ce9d58373"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "ae2775aceb253fb43cdd6336c93c32914b530d93a1a1c7aee9e00af42714f20f"
+hash = "389c9ff2715e1bc02eb7332e928164ab6d93e913b9c47e550819f72df8ab575e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -314,19 +314,19 @@ hash = "dce6069b182544ca0b0cf062d8e65e28786b7bbceeb1346c597c1add9ab20eac"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/thunder_bow.json"
-hash = "af715561cf1c765cef643583b49505984956684b8c184942d072629864408558"
+hash = "42c0e06f9ce6edd26e4c1f420cac4bd3bd682b23be63909ca6d263c5a5e00129"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/thunder_bow_pulling_0.json"
-hash = "268739ab425ac41c3ed6a77312828551611efbbe564f0a6958ee998d7c55f19f"
+hash = "c2559649c62ed02d30b037dcc756b4b1f9defbd5744b1b10f37076e0d99d5c33"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/thunder_bow_pulling_1.json"
-hash = "7121d065e084029e94fd6a94739b504ee5ea1cc83cf3c225af3d9e8f69df2229"
+hash = "926c25d1dcb9e7d7304b57b36c0c66b2a50e145bcc681172612ead796297e03a"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/thunder_bow_pulling_2.json"
-hash = "3a3d8cb73e0845424dd58d04e4d750fd645091f516293975aa02a56a1b98cc92"
+hash = "55d47a63dda070aba1b8318c8571da8ab841ed9358b4c30ed7a1724f84940782"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/thunder_bow_aim.json"
@@ -1330,7 +1330,7 @@ hash = "af44d9f9566961f1251aa0bc930fa329bfd6e433952ac7d9f016aa7982b7302b"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_bow.mcfunction"
-hash = "c60f5422f596f21b3df0a7b263eeeca2e5577728018578da93e4f29cf8aa0609"
+hash = "668c7d44bede3b259b9e3ae5bb835f105ba618b4035e4326eeeceb32d13582e7"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_marksman.mcfunction"

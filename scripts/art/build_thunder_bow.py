@@ -16,9 +16,7 @@ It replaces the palette-coloured bow of 2026-12-10, at the standard of 凜冬
 
 How it is made:
 - Upright, at the size it has in hand: x toward the pull, y along the string,
-  the crystal's centre at CRYSTAL. The old models lay diagonally at half the
-  size and were scaled by 2, so `display` below turns and scales the new ones
-  to put the crystal exactly where the old one was.
+  the crystal's centre at CRYSTAL. `display` below turns it into the hand.
 - Each step of the pull moves the limbs' texel rows toward the pull, more at
   the tips, and has its own textures. The string is a chain of small diamonds
   from tip to tip, with the big one where the arrow is nocked.
@@ -226,12 +224,19 @@ def build(step, display):
     model.write(display, CREDIT, breath=(20, 45, 20, 0) if full else (0, 10, 22, 10), frametime=2 if full else 5, model=STATES[step], limit=MAX_BOXES)
 
 
-# ---- display: where the old bow was ----------------------------------------
-# The old models: half the size, turned 45 degrees (the pull to the bottom
-# right), shown at HAND_SIZE. Kept so the numbers confirmed in game still rule.
-HAND_SIZE, WORLD_SIZE = 2.0, 1.5
-OLD_UNIT = 0.5
-OLD_GRIP = np.array([CRYSTAL[0] / math.sqrt(2) * OLD_UNIT, -CRYSTAL[0] / math.sqrt(2) * OLD_UNIT, 0.0])
+# ---- display: in the hand like Rainfall Serenity ---------------------------
+# Where the crystal's centre sits in the hand's own space (what `translation`
+# is measured in), and how large the bow is. Directions are those of Ice and
+# Fire's dragonbone bow (vanilla's bow), turned 45 degrees because these
+# models are upright.
+# Project Maintainer, in game, 2026-12-13: hold it as low as Rainfall
+# Serenity. That bow is shallow, this one is 16 units from crystal to tips, so
+# with the crystal in the palm its tips stood above the shoulder. The hand now
+# holds the mount's inner edge, the crystal below and ahead of it, and the bow
+# is as long as Rainfall (0.75 x 42 units).
+THIRD = {'crystal': (-0.95, -1.69, -4.0), 'scale': 0.9}
+FIRST = {'crystal': (0.6, 1.2, -7.0), 'scale': 0.6}
+WORLD_SIZE = 0.75
 MIRROR = np.diag([-1.0, 1, 1])
 
 
@@ -256,32 +261,29 @@ def euler(m):
     return found
 
 
-def placed(rotation, translation, scale, size, roll=0.0, left=False):
-    """The old transform for the new models. size: how much larger than the
-    dragonbone bow, growing around the grip. roll: degrees about the arrow.
-    Minecraft mirrors a left-hand transform (ItemTransform#apply: x of the
-    translation and the y and z angles change sign), so turns that belong to
-    the model are mirrored back first."""
-    old = matrix(rotation)
-    grip = MIRROR @ OLD_GRIP if left else OLD_GRIP
-    moved = np.array(translation, float) - old @ grip * scale * (size - 1)
-    model = turn((1, -1, 0), roll) @ turn((0, 0, 1), -45)
+def placed(rotation, view, roll=0.0, left=False):
+    """A hand transform that puts the crystal at view['crystal']. roll:
+    degrees about the arrow. Minecraft mirrors a left-hand transform
+    (ItemTransform#apply: x of the translation and the y and z angles change
+    sign), so what belongs to the model is mirrored back first."""
+    model, crystal = turn((1, -1, 0), roll) @ turn((0, 0, 1), -45), np.array([*CRYSTAL, 0.0])
     if left:
-        model = MIRROR @ model @ MIRROR
-    return {'rotation': euler(old @ model), 'translation': [round(float(v), 3) for v in moved],
-            'scale': [round(scale * size * OLD_UNIT, 4)] * 3}
+        model, crystal = MIRROR @ model @ MIRROR, MIRROR @ crystal
+    whole = matrix(rotation) @ model
+    moved = np.array(view['crystal']) - whole @ crystal * view['scale']
+    return {'rotation': euler(whole), 'translation': [round(float(v), 3) for v in moved], 'scale': [view['scale']] * 3}
 
 
 def displays(roll):
     """Ice and Fire's hand transforms (vanilla's bow), vanilla's for the rest."""
     return {
-        'thirdperson_righthand': placed([-80, 260, -40], [-1, -2, 2.5], 1.0, HAND_SIZE, roll),
-        'thirdperson_lefthand': placed([-80, -280, 40], [-1, -2, 2.5], 1.0, HAND_SIZE, roll, True),
-        'firstperson_righthand': placed([0, -90, 25], [1.13, 3.2, 1.13], 0.68, HAND_SIZE, roll),
-        'firstperson_lefthand': placed([0, 90, -25], [1.13, 3.2, 1.13], 0.68, HAND_SIZE, roll, True),
-        'ground': {'rotation': [0, 0, -45], 'translation': [0, 2, 0], 'scale': [0.5 * WORLD_SIZE * OLD_UNIT] * 3},
-        'head': {'rotation': euler(matrix([0, 180, 0]) @ turn((0, 0, 1), -45)), 'translation': [0, 13, 7], 'scale': [OLD_UNIT] * 3},
-        'fixed': {'rotation': euler(matrix([0, 180, 0]) @ turn((0, 0, 1), -45)), 'translation': [0, 0, 0], 'scale': [WORLD_SIZE * OLD_UNIT] * 3},
+        'thirdperson_righthand': placed([-80, 260, -40], THIRD, roll),
+        'thirdperson_lefthand': placed([-80, -280, 40], THIRD, roll, True),
+        'firstperson_righthand': placed([0, -90, 25], FIRST, roll),
+        'firstperson_lefthand': placed([0, 90, -25], FIRST, roll, True),
+        'ground': {'rotation': [0, 0, -45], 'translation': [0, 2, 0], 'scale': [WORLD_SIZE / 2] * 3},
+        'head': {'rotation': euler(matrix([0, 180, 0]) @ turn((0, 0, 1), -45)), 'translation': [0, 13, 7], 'scale': [0.5] * 3},
+        'fixed': {'rotation': euler(matrix([0, 180, 0]) @ turn((0, 0, 1), -45)), 'translation': [0, 0, 0], 'scale': [WORLD_SIZE] * 3},
         'gui': {'rotation': [0, 0, -45], 'translation': [0, 0, 0], 'scale': [0.46] * 3},
     }
 

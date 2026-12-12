@@ -84,7 +84,7 @@
   - 2026-12-13 凜冬換新模型（概念圖 GPT，Project Maintainer 看過對照圖同意）：每單位 4 像素、115 個方塊，龍心與碎片用 Forge 的 `forge_data` 發光（第一次用）。由 `scripts/art/build_frost_staff.py` 從概念圖產生。2026-12-13 Project Maintainer 在遊戲內看過第一人稱、第三人稱與物品欄，同意合併。
   - 2026-12-13 焚天與凜冬改用 `irons_spells_js:staff` 註冊（Iron's 的 `StaffItem`）：直立拿，按右鍵施放選中的法術，數值不變。2026-12-13 Project Maintainer 單人測試沒有問題。
   - 2026-12-13 焚天換新模型（`/weapon-model` 的標準，`scripts/art/build_corona_staff.py`）。Project Maintainer 看過預覽圖同意，還沒在遊戲內看過。
-  - 2026-12-13 雷弦換新模型（四個拉弓階段，`scripts/art/build_thunder_bow.py`）。Project Maintainer 看過預覽圖同意，還沒在遊戲內看過；要看拉弓的手有沒有對準弦、附魔光澤會不會太花。
+  - 2026-12-13 雷弦換新模型（四個拉弓階段，`scripts/art/build_thunder_bow.py`）。Project Maintainer 看過預覽圖同意，Project Maintainer 進遊戲測過後，握的位置改得跟 Rainfall Serenity 一樣低，副手也減速 15%，加上 `Unbreakable`；這次的調整還沒在遊戲內看過。
 - 2026-12-09 前鋒的「餘燼終誓 · 星焰」（「火龍鋼星鑄」改當工序名稱，Project Maintainer 定名）：沿用 Solaris（作者素材 ARR，不換材質），交日冕誓約 + 2 錠火龍鋼。攻擊 29（DPS 43.5，+21%）、耐久 III（只為附魔光澤）、新名稱漸層與 Legendary Tooltips 外框；砍中敵人時觸發 Iron's 熾焰斬擊 5 級，冷卻 8 秒（`eg_starforged_strike.js`）。Ch5、Ch6 同一個物品 id，用 NBT `EgGear` 區分（`eg_weapon_penalty.js` 的 `wpGearOf`）。Boss 傷害 % 改成法術附加技能（Project Maintainer 決定，熾焰斬擊而不是焰湧，避免跟奧術師的元素湧現重疊）。
 - 2026-12-09 清掉 Ch6 舊的 8 個占位任務（中階裝備方向、武器記憶、神器規範、認證），章節標題改成「龍族的回應」，龍鋼任務整排上移。`eg.chapter.6.mid_gear` 影響公會階級 C★1 和 Ch7 武器的懲罰，2026-12-10 起由終章「龍族的回應」發放。`eg.gate.mid_gear_certified` 沒有東西檢查它。前鋒的 Ch6 裝備定名「火龍鋼星鑄」（原「龍鋼星鑄」）。
 
