@@ -43,6 +43,7 @@
 | 基本池（`reward_tables/6f000000000000a1.snbt`） | 銅（Naga、Lich） | 28 種 Artifacts 生活、探索與輕度戰鬥飾品；整蠱坐墊權重 0.5，當作「銘謝惠顧」 |
 | 進階池（`reward_tables/6f000000000000a2.snbt`） | 銀（Minoshroom、Knight Phantom、Hydra、Ur-Ghast、Gob、Super Sniffer） | 12 種直接影響戰鬥或機動的 Artifacts 飾品，例如雲朵瓶、生命水晶、吸血手套、隱身圍巾 |
 | 秘藏池（`reward_tables/6f000000000000a3.snbt`） | 金（Alpha Yeti、Snow Queen、Warden、暗影巫師、Ultra Sniffer） | 13 種 Enigmatic Legacy 遺物：5 顆法術石（魔像之心、星雲之眼、虛空珍珠、海洋意志、天使之祝）、神秘護身符、怪物獵人勳章、獵寶者護符、磁力之戒、錯位之戒、末影之戒、永恆智慧卷軸、死後召回卷軸。Enigmatic Legacy 其他取得方式全部關閉，這些遺物只能從這裡拿到 |
+| 星界池（`reward_tables/6f000000000000a4.snbt`，2026-12-12） | 紫（目前只有 Ch6 終章「龍族的回應」每人發一枚，之後再選 Boss） | 20 種 Celestial Artifacts 飾品：前鋒（末影庇佑者、騎士庇護、水蛭劍鞘、泰坦劍鞘）、銃士（精靈項鍊、精靈花冠、精靈箭袋）、奧術師（天使珍珠、天使之心、珍鑽手環）、通用（星星項鍊、毒牙項鍊、珍鑽項鍊、眷蝶之戒、紫水晶戒指、神聖項鍊、叢林披風）、生活（家傳項鍊、旅行者卷軸、小黃鴨） |
 
 刻意不放進獎池：永恆牛排、持久牛肉（無限食物會讓炊事部與麵團線失去意義）、下沉護符（沒用）、寶箱怪生怪蛋（不是飾品）；Enigmatic Legacy 的烈焰之核（免疫火焰，會讓 Ch5 火龍失去威脅）、只有戴七詛咒之戒才能用的遺物、等於飛行的鞘翅與卷軸、創造之心。Celestial Artifacts 只在 CurseForge，`.mrpack` 放不進去，還沒加入。
 

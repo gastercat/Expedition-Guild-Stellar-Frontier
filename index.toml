@@ -25,6 +25,10 @@ file = "config/cataclysm-common.toml"
 hash = "7a0848bc9d80f70ba2e5cbc8e1058b2e19dc84cd8625d2fc6e3a3110ea315798"
 
 [[files]]
+file = "config/celestial_configs/celestial_artifacts-common.toml"
+hash = "2711c041db1b530190e2c44a5a117ba3071e4ae30966362cda854aa73e332367"
+
+[[files]]
 file = "config/cosmeticarmorreworked-common.toml"
 hash = "dd31558c1e5c9b2e679519323a197ff718c12a7f134a2fc10fbbf851449e6254"
 
@@ -106,7 +110,7 @@ hash = "f06e19e8d282014f5c6efb01277d85f50f1280a52b364ddcc624142ce9d58373"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "66df0b3d8ffcc45f10044baa6cc4e7d3a5c75ed20efc39f18ab9895ebea05124"
+hash = "ef3a589eeb389a7413e1a91aadd6bb47c97af9a2729d74deabb46d78cf0f50e3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -142,7 +146,7 @@ hash = "70bf2490a3f8f391ed5f813010dd0ee0790914183699644b40a4e349c387c1f4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
-hash = "669cfd31976065684b4b39847e28212d330e49fcab69baa4ff4afaeec40d651a"
+hash = "ec35a097004fc6719697ea2f94b370d6857f383517a5147a625030c31abad40b"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -159,6 +163,10 @@ hash = "0c427bbb87fca32cca25bf5cc2366631abe1bb729339a5bfb064bb0861326de6"
 [[files]]
 file = "config/ftbquests/quests/reward_tables/6f000000000000a3.snbt"
 hash = "d83f51d03f5f579dc6c93702f369cb5d6e0b923494715b1d5e7413df31a23c1b"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/6f000000000000a4.snbt"
+hash = "695d9b47bbc3b5d8dff355d6ffe0d5e4447a8392b08f7078d94dcbb4aa008f47"
 
 [[files]]
 file = "config/gunsmithlib-common.toml"
@@ -290,11 +298,11 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "0d3594d26c901fe46b61bba8b9618a96432ad1d9af56376f8b52f7316691e0eb"
+hash = "9cebe2abebb6c1ac3b779e167020ac3a47db635019862ba2aba4d9c673b01eae"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "76f05dee5a88c27783c0e5dbb7e5ecb51e57a3d778a07158e6c3a2d3285b2322"
+hash = "a98e52fafca1996327f0872f302b084fdaa7a40b26f5bdfeb9e2366a020274cc"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -331,6 +339,10 @@ hash = "dee4ca77a0c365f23f34cdd9865119de6a354cddc9fa0c514d23c4d044f04157"
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/tooltip_frames.png"
 hash = "29439704261e839a26c9fc2a82f1be495cfcc923812d481085eac7cad0b05ec2"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/boss_medal_astral.png"
+hash = "624e3274ba05895a85367ecc738accdd7569058ed4f1399ebf26c8780c3854ce"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/boss_medal_bronze.png"
@@ -939,6 +951,194 @@ hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
 [[files]]
 file = "kubejs/data/cataclysm/worldgen/structure/amethyst_nest.json"
 hash = "2c1c5b65e0090dbe5d6a026269454d9a6141e120f65527837b3c6f0b8c60f7a3"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/chests/abandoned_mineshaft.json"
+hash = "d2a49d449d85f4c09e8ad925e1c2dc02f062aae8d18cd4550684b839111b6932"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/chests/ancient_city.json"
+hash = "37b7baa533c39ea448b243866e0db2b473fe496e186a2fb7504b6ca7874dcc18"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/chests/bastion_treasure.json"
+hash = "53f0b0ae1ce46d011cd31665442ecc4db09f1f48a9eb3d0f45d474132e790c9c"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/chests/desert_pyramid.json"
+hash = "396a13c5a13bc7d9cc53a24d1e53262158a506d767baa4e25478c535e255eea2"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/chests/end_city_treasure.json"
+hash = "0dfd7d32f029d0daa7220e27887e9325129f600397c229acd144b537da04eac3"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/chests/fishing_treasure.json"
+hash = "acc4216e878fef309913b9d7264abf48411daa857770baa5f36a25ebba125d3d"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/chests/jungle_temple.json"
+hash = "1118c1c103cb15f858d61979930a2f70ccfa6b0c33fad15b2acf854b8bb17beb"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/chests/nether_bridge.json"
+hash = "45c72036baac98f6f6b481f07dda2005860d99daab0b5aaf2e811622ccc89814"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/chests/underwater_ruin_big.json"
+hash = "aaa0226075b289f66c665a2dc6dc4b6490f7ab80a53337fedf4dbd99ff3065fa"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/chests/village_plains_house.json"
+hash = "4df52afef36eda55809bda1d0e19c8799b0914324e35aaaa6458023acc641982"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/drops/chaotic_etching.json"
+hash = "b923c38c920be673fca662b0b0e20bc181f8f923a7656a4f055b7e05bbab09d0"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/drops/charming_bracelet.json"
+hash = "e2a0704f3a9b052a26bdcf3c937bcc090f7962196720acccb7961e1bbbb46f98"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/drops/demon_curse.json"
+hash = "f7f1908660b249fa64f8b58716830770bd9ddcc6a20262abf4bf9bb796dc9a5c"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/drops/desire_etching.json"
+hash = "e78cae470bcdccecdb83332a104a28dd6784af991932e17097dad2d12bc60650"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/drops/end_etching.json"
+hash = "806248c50eaf4e99f0f7716a98f5e7ff8498194ffa6faddf9ec769afece9e5bf"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/drops/guardian_eye.json"
+hash = "15a4b7890f67b5cbc31249132f86c954228d1f95f8ed760dede4e7d50f399158"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/drops/life_etching.json"
+hash = "78f3ede73e7a7201671ba165fd367c4db410ecbe8f618f592aa7489c92c43994"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/drops/nihility_etching.json"
+hash = "1c6c46c6ee09f29c5da3f59467dcfdb036efce1750750798aea30218774513bb"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/drops/origin_etching.json"
+hash = "82eaffb0548a0b5facc6743e6f43162d1d83bf87c98535d1273739e2d6350531"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/drops/the_end_dust.json"
+hash = "f24fd533c9cc86cc792b4d4c612edadd5308d61e1276acaccc241e5283957239"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/drops/truth_etching.json"
+hash = "d6e0a95190e977253b286e8a9b3b33ec6230ae19234880c13809054cdecd0544"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/drops/twisted_brain.json"
+hash = "d7bb11ba61d43bc2da5128183a3e72154df42fbe0d56b7cbe7e8e15b5c273ba0"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/drops/twisted_heart.json"
+hash = "b6202abc436d360461f9aa61971fb03e55f08ca499b8b9427f42fe2a77eb03c3"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/fishing_box/desert_pyramid_loot_box.json"
+hash = "7b48e75e73e072f9082bfbd4e4cb8b1ef2f08c621e0ec14b39967237f639067b"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/fishing_box/igloo_loot_box.json"
+hash = "57d51961bafc6c6947f0deca71499dabb25061c1f0945253b1f8f424267c7b6c"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/fishing_box/jungle_pyramid_loot_box.json"
+hash = "e5336863306d1a259cd131a7f57fe77edcbcdb1779757515e61a0883de5f4b26"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/fishing_box/manson_loot_box.json"
+hash = "2d3f8258982499bd2573bb5e1c9b62e70d5edc4ff0e8fa75332fdb4a59f47fcc"
+
+[[files]]
+file = "kubejs/data/celestial_artifacts/loot_modifiers/fishing_box/pillager_outpost_loot_box.json"
+hash = "9fb5367a3a1eb75e328785e1ce8e15e334ea33005094cc7d8a5cf8dc250365b1"
+
+[[files]]
+file = "kubejs/data/celestial_core/loot_modifiers/chests/abandoned_mineshaft.json"
+hash = "bbc6fd512c3407563e785468e4c276aabcbc0542b8fc76153df713aaf3e21b79"
+
+[[files]]
+file = "kubejs/data/celestial_core/loot_modifiers/chests/end_city_treasure.json"
+hash = "5766c27d98a68fb22b3c55ff96d604565a15381ef684f7da53eadbfcb7b6e0d3"
+
+[[files]]
+file = "kubejs/data/celestial_core/loot_modifiers/drops/death_essence.json"
+hash = "f5e3ef72283c48344e9dd50434cab02d43d6f6d5c2b41bf6c0f2656a03b0e9b7"
+
+[[files]]
+file = "kubejs/data/celestial_core/loot_modifiers/drops/elder_guardian_spike.json"
+hash = "828cd0705863f9ee2b0f3558fb0bfa4881ebd711c49ee60357f25591492ae232"
+
+[[files]]
+file = "kubejs/data/celestial_core/loot_modifiers/drops/fire_essence.json"
+hash = "97e34d8a25facbb3237cf80c85d049100667e1143c391246acfa9f8336b3f1f6"
+
+[[files]]
+file = "kubejs/data/celestial_core/loot_modifiers/drops/guardian_spike.json"
+hash = "828cd0705863f9ee2b0f3558fb0bfa4881ebd711c49ee60357f25591492ae232"
+
+[[files]]
+file = "kubejs/data/celestial_core/loot_modifiers/drops/heart_fragment.json"
+hash = "f5cdd7a409997d5565ffaafbb524199d6e569a2dbfcf88a39e5d0f9528e534e0"
+
+[[files]]
+file = "kubejs/data/celestial_core/loot_modifiers/drops/light_fragment.json"
+hash = "c573b8a5086878b04b835e7b2adbb27574b9f42baf023d94c8d8dd027fb97db1"
+
+[[files]]
+file = "kubejs/data/celestial_core/loot_modifiers/drops/midnight_fragment.json"
+hash = "e0f5ac872d066b9ef1ec4d59e08e655e0a522fd9598f7f3f33625d332b4d1cce"
+
+[[files]]
+file = "kubejs/data/celestial_core/loot_modifiers/drops/ocean_essence.json"
+hash = "3283a4df805bdb93fb8b97526757f4e7bd5505453e6fd73b48c1303bc309bc5e"
+
+[[files]]
+file = "kubejs/data/celestial_core/loot_modifiers/drops/pure_nether_star.json"
+hash = "1425bda696d5ef615f979b96108d87b00c0bbec378848b23a3073fd871b1404d"
+
+[[files]]
+file = "kubejs/data/celestial_core/loot_modifiers/drops/sakura_fragment.json"
+hash = "5b92d868aa3dbdd2e25ecb14b0a1b4312acc33ca82dcd56ee228bcbec4fffc18"
+
+[[files]]
+file = "kubejs/data/celestial_core/loot_modifiers/drops/shulker_scrap.json"
+hash = "cb5fa06af01554dc0970340e4b5f47b502db9ee51cab2dda1b86aa2a299d1f2a"
+
+[[files]]
+file = "kubejs/data/celestial_core/loot_modifiers/drops/soaring_wings.json"
+hash = "2f98304770b247addef2b303b083b44807ed26f91f5aea57196d66af40a4608c"
+
+[[files]]
+file = "kubejs/data/celestial_core/loot_modifiers/drops/virtual_gold_chest.json"
+hash = "fa7da2a5f584d7f87a215cc13eb8e103a3f8e5ecc8bda7354d09e0adab5c9989"
+
+[[files]]
+file = "kubejs/data/celestial_core/loot_modifiers/drops/virtual_gold_feet.json"
+hash = "fa7da2a5f584d7f87a215cc13eb8e103a3f8e5ecc8bda7354d09e0adab5c9989"
+
+[[files]]
+file = "kubejs/data/celestial_core/loot_modifiers/drops/virtual_gold_head.json"
+hash = "fa7da2a5f584d7f87a215cc13eb8e103a3f8e5ecc8bda7354d09e0adab5c9989"
+
+[[files]]
+file = "kubejs/data/celestial_core/loot_modifiers/drops/virtual_gold_legs.json"
+hash = "fa7da2a5f584d7f87a215cc13eb8e103a3f8e5ecc8bda7354d09e0adab5c9989"
+
+[[files]]
+file = "kubejs/data/celestial_core/loot_modifiers/drops/warden_sclerite.json"
+hash = "0f2ec5a2d4c146699a751f5a076395d58efec7d38107aaeaa04ea1431b09f7a9"
 
 [[files]]
 file = "kubejs/data/celestisynth/forge/biome_modifier/lunar_crater.json"
@@ -1573,6 +1773,10 @@ file = "kubejs/server_scripts/eg_boss_medals.js"
 hash = "383fce098b883868c26f1ed1b6f61986900ddb8668eaf75d731ae11ad4f279c0"
 
 [[files]]
+file = "kubejs/server_scripts/eg_celestial_artifacts_gates.js"
+hash = "41d620951cff5536ffa96547620ec8f078e9fc61858bcbf26835bbf6115a215c"
+
+[[files]]
 file = "kubejs/server_scripts/eg_celestisynth_gates.js"
 hash = "bec78f7d08a0b7e9a7d0192701295ee0ab2abb9476bca5a1ec07df3db03173fd"
 
@@ -1702,7 +1906,7 @@ hash = "1600203135a4e2995af9090a1883833617ff84c305315a1e70d648bc75854538"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_boss_medals.js"
-hash = "e5d7b5afbb4e115cae11328b9a1da8f298852d9efe77bc64a943eb95a02e6e21"
+hash = "be069259984f2a01e1f6badd72a0e3cf85de127a7f903ba6e36097f2b569ff0b"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_cataclysm_griefing.js"
@@ -1846,6 +2050,16 @@ metafile = true
 [[files]]
 file = "mods/caelus.pw.toml"
 hash = "8a8ea0af79b88d9c192d208aa5be4bacd934e2b92d4721566e2e796eb9761e10"
+metafile = true
+
+[[files]]
+file = "mods/celestial-artifacts.pw.toml"
+hash = "521e2cb1953de9c2be01a67e6da46314e7efcbfa0b208e1b8a8409dc03a18b93"
+metafile = true
+
+[[files]]
+file = "mods/celestial-core.pw.toml"
+hash = "509d6eb92fe5562345c5deb4de19986ad63f9fe02a320ab3a3c0d3a0cd416707"
 metafile = true
 
 [[files]]
@@ -2101,6 +2315,11 @@ metafile = true
 [[files]]
 file = "mods/kubejs.pw.toml"
 hash = "ed086cdfde6ba4bb175468a76f3df3b9517aea3fe95b09bed0f1fa70f7caeb6a"
+metafile = true
+
+[[files]]
+file = "mods/l2library.pw.toml"
+hash = "1a511b7855dd61afa9fd9aa1be3360fdae83ef2f6a95b3f98d9c23cdb6163052"
 metafile = true
 
 [[files]]

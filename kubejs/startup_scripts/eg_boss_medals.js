@@ -30,4 +30,9 @@ StartupEvents.registry('item', event => {
   event.create('egsf:boss_medal_gold')
     .rarity('epic')
     .tooltip(Text.of({ text: '打倒 Alpha Yeti、Snow Queen、Warden，或 Terramity 的暗影巫師、Ultra Sniffer 時發的。遺物鑑定所拿它抽秘藏池。', color: 'gray', italic: true }))
+  // Violet (2026-12-12): the astral pool (Celestial Artifacts). For now the
+  // chapter 6 finale hands out one; which bosses drop it is decided later.
+  event.create('egsf:boss_medal_astral')
+    .rarity('epic')
+    .tooltip(Text.of({ text: '第 6 章終章「龍族的回應」發的。之後更強的 Boss 也會發。遺物鑑定所拿它抽星界池。', color: 'gray', italic: true }))
 })

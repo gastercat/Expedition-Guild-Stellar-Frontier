@@ -1,0 +1,13 @@
+{
+  "type": "celestial_core:fishing_cooldown",
+  "chance": "celestial_configs/celestial_artifacts-common.toml/necklace.treasureHunterNecklaceChance",
+  "condition": "celestial_artifacts:treasure_hunter_necklace",
+  "conditions": [
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.0
+    }
+  ],
+  "cooldown": "celestial_configs/celestial_artifacts-common.toml/necklace.treasureHunterNecklaceCoolDown",
+  "result": "celestial_core:igloo_loot_box"
+}
