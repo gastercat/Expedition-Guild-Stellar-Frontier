@@ -78,7 +78,7 @@ hash = "d4afce03398a6b90f844439be390a407653ca4379f812023ede086bba8f25d98"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "c37e6999cc86d1e41c81af93573f9fde88900b27d9502240f102830cbda2941c"
+hash = "c392b1731b6d63f30bb4b69de9f144f9b320a03ffec79b453bdc3cc43921a918"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -126,7 +126,11 @@ hash = "9aa8b7f4aa08e2c389a3a945b05da1ed308aee6dc955eef5d5f2cdd46bffe979"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/contracts.snbt"
-hash = "7d4b21078ca3ce540e004b6e135fd4dbc0949d92daa2f88d2990c82cf99e4a5c"
+hash = "f9445b5e817843e7366116da365c660d03a812d1c69019fba35bfc78a1fce546"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/facilities.snbt"
+hash = "8e7479d641d8becd067d77c8f21fb91a30ea00b4cdd411730699861c3008ed8f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/quartermaster.snbt"

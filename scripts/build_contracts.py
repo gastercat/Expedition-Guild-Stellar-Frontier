@@ -241,10 +241,12 @@ SHOP = [
 ]
 
 
-# (部門, 開放的前置任務, 前置的說明, 部門公告, 合約…)
+# (部門, 開放的前置任務, 進駐的設施, 部門公告, 合約…)
+# 前置是後勤設施的進駐任務（scripts/build_facilities.py，2026-12-12 起）：設施蓋好、
+# 部門搬進本部，才開始收訂單。那邊的 ID 照產生順序編，這裡跟著寫死。
 # 合約：(標題, 物品, 數量, 份量 1–3, 描述)
 DEPARTMENTS = [
-    ("炊事部", "1A0000000000001B", "Ch1",
+    ("炊事部", "4500000000000002", "廚房",
      "炊事部的大鍋從早煮到晚，還是不夠遠征隊吃。交熟食來，一份一份算錢，不賒帳。",
      [
          ("訂單：麵包", "minecraft:bread", 32, 1,
@@ -256,7 +258,7 @@ DEPARTMENTS = [
          ("訂單：燉牛肉", "farmersdelight:beef_stew", 8, 3,
           "碗裝的燉牛肉，守城的時候一碗頂半天。8 碗，碗也要一起交。"),
      ]),
-    ("工程部", "2A0000000000001D", "Ch2",
+    ("工程部", "4500000000000003", "工坊",
      "工程部的機器一直在擴建，零件永遠不夠。你家的 Create 產線有多的，就交來換錢。",
      [
          ("訂單：安山合金", "create:andesite_alloy", 32, 1,
@@ -266,7 +268,7 @@ DEPARTMENTS = [
          ("訂單：傳送帶", "create:belt_connector", 8, 2,
           "8 條傳送帶。據點的物流線要拉長了。"),
      ]),
-    ("奧術院", "2A0000000000001D", "Ch2",
+    ("奧術院", "4500000000000004", "抄寫室",
      "奧術院的學徒每天都在練習抄寫捲軸，墨水和青金石消耗得很兇。",
      [
          ("訂單：青金石", "minecraft:lapis_lazuli", 32, 1,
@@ -276,7 +278,7 @@ DEPARTMENTS = [
          ("訂單：奧術精華", "irons_spellbooks:arcane_essence", 16, 3,
           "16 份奧術精華。拆捲軸、打法師都拿得到，奧術院照單全收。"),
      ]),
-    ("軍械部", "4D00000000000001", "Ch4",
+    ("軍械部", "4500000000000005", "軍械庫",
      "打完死者之王，軍械部的彈藥庫空了一半。子彈線開著的話，順手幫忙補貨。",
      [
          ("訂單：火藥", "minecraft:gunpowder", 32, 1,
@@ -457,7 +459,7 @@ def build() -> dict[Path, str]:
     contracts.append(quest_block(
         qid=entry_q, title="公會合約板", icon="minecraft:writable_book",
         desc=("本部大廳的那面軟木板上，釘滿了各部門的訂單。交貨就發星輝幣，"
-              "公會自己的錢，只有這裡發得出來。每張合約都能重複接，但交完要等一陣子，部門也會跟著章節一個一個開放。"
+              "公會自己的錢，只有這裡發得出來。每張合約都能重複接，但交完要等一陣子，部門要等自己的設施在本部蓋好、搬進來，才開始接單（見「後勤設施」）。"
               "星輝幣拿去隔壁的軍需處花，換開大面額用 ATM。"),
         x=0.0, y=-4.2, deps=[ENTRY_AFTER],
         tasks=[checkmark_task(entry_t, "看過合約板")],
@@ -466,13 +468,13 @@ def build() -> dict[Path, str]:
 
     # 版面：部門排成一欄一欄，公告在上；合約在公告下方排成扇形。
     cols = len(DEPARTMENTS)
-    for col_i, (dept, after, chapter_name, notice, items) in enumerate(DEPARTMENTS):
+    for col_i, (dept, after, facility, notice, items) in enumerate(DEPARTMENTS):
         hx = (col_i - (cols - 1) / 2) * 5.5
         hy = -2.4
         head_q, head_t, _ = ids()
         contracts.append(quest_block(
             qid=head_q, title=f"{dept}公告", icon=items[0][1],
-            desc=f"{notice}（{chapter_name} 完成後開放）",
+            desc=f"{notice}（「後勤設施」的{facility}蓋好、{dept}進駐後開放）",
             x=hx, y=hy, deps=[entry_q, after],
             tasks=[checkmark_task(head_t, f"讀完{dept}公告")],
             rewards=None,
