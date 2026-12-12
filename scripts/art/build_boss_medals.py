@@ -16,6 +16,8 @@ number of dots marks the tier, and the metal matches the item rarity:
   boss_medal_bronze  銅討伐獎章  copper,  1 dot, uncommon
   boss_medal_silver  銀討伐獎章  silver,  2 dots, rare
   boss_medal_gold    金討伐獎章  gold,    3 dots, epic
+  boss_medal_astral  紫討伐獎章  violet,  4 dots, epic (2026-12-12, the
+                     astral pool; violet is the guild rank colour #C77DFF)
 The silhouette is kept apart from the coins (round) and the shelf seals
 (a round badge with ribbons hanging below): ribbon on top, shield below."""
 import os, sys
@@ -41,15 +43,17 @@ METALS = {
     'copper': ((0xF4, 0xA8, 0x78, 255), (0xC8, 0x68, 0x3A, 255), (0x8A, 0x3E, 0x1E, 255)),
     'silver': ((0xF2, 0xF6, 0xFA, 255), (0xB4, 0xC0, 0xCC, 255), (0x6E, 0x7C, 0x8C, 255)),
     'gold': ((0xFF, 0xD6, 0x5C, 255), (0xE8, 0xAC, 0x38, 255), (0xB0, 0x74, 0x20, 255)),
+    'violet': ((0xEA, 0xC4, 0xFF, 255), (0xC7, 0x7D, 0xFF, 255), (0x7A, 0x3C, 0xB8, 255)),
 }
 # file name -> (metal, number of star dots)
 MEDALS = {
     'boss_medal_bronze': ('copper', 1),
     'boss_medal_silver': ('silver', 2),
     'boss_medal_gold': ('gold', 3),
+    'boss_medal_astral': ('violet', 4),
 }
 # star dots on the face (row, col), in the order they are added
-DOTS = [(7, 7), (10, 4), (11, 10)]
+DOTS = [(7, 7), (10, 4), (11, 10), (8, 4)]
 
 # O outline, R ribbon, r ribbon shade, S/s ribbon stripe (metal mid / lit),
 # C clasp (metal mid), L/M/D rim (lit, middle, shaded), f face, F face lit,

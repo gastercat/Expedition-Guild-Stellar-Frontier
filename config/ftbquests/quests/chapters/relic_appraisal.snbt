@@ -48,7 +48,7 @@
 			type: "item"
 		}]
 		title: "鑑定：銅討伐獎章"
-		x: -1.6d
+		x: -2.4d
 		y: 0.6d
 	}, {
 		can_repeat: true
@@ -71,7 +71,7 @@
 			type: "item"
 		}]
 		title: "鑑定：銀討伐獎章"
-		x: 0.0d
+		x: -0.8d
 		y: 0.6d
 	}, {
 		can_repeat: true
@@ -94,7 +94,30 @@
 			type: "item"
 		}]
 		title: "鑑定：金討伐獎章"
-		x: 1.6d
+		x: 0.8d
+		y: 0.6d
+	}, {
+		can_repeat: true
+		dependencies: ["7E00000000000001"]
+		description: ["紫章是公會最新的獎章，現在只有第 6 章的終章會發，之後打倒更強的 Boss 也拿得到。鑑定師戴上手套才肯碰，換一次星界池：Celestial Artifacts 的飾品，有前鋒的劍鞘和騎士庇護、銃士的精靈套組、奧術師的天使珍珠，也有小黃鴨。"]
+		icon: "egsf:boss_medal_astral"
+		id: "7E00000000000018"
+		rewards: [{
+			id: "7F00000000000038"
+			table_id: 7998392938210001060L
+			type: "random"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			consume_items: true
+			id: "7F00000000000018"
+			item: "egsf:boss_medal_astral"
+			title: "交出 1 枚紫討伐獎章"
+			type: "item"
+		}]
+		title: "鑑定：紫討伐獎章"
+		x: 2.4d
 		y: 0.6d
 	}]
 	title: "遺物鑑定所"

@@ -1,0 +1,28 @@
+{
+	id: "6F000000000000A4"
+	loot_size: 1
+	order_index: 3
+	rewards: [
+		{ item: "celestial_artifacts:ender_protector" }
+		{ item: "celestial_artifacts:knight_shelter" }
+		{ item: "celestial_artifacts:leech_scabbard" }
+		{ item: "celestial_artifacts:titan_scabbard" }
+		{ item: "celestial_artifacts:spirit_necklace" }
+		{ item: "celestial_artifacts:spirit_crown" }
+		{ item: "celestial_artifacts:spirit_arrow_bag" }
+		{ item: "celestial_artifacts:angel_pearl" }
+		{ item: "celestial_artifacts:angel_heart" }
+		{ item: "celestial_artifacts:precious_bracelet" }
+		{ item: "celestial_artifacts:star_necklace" }
+		{ item: "celestial_artifacts:fang_necklace" }
+		{ item: "celestial_artifacts:precious_necklace" }
+		{ item: "celestial_artifacts:nostalgic_butterfly_ring" }
+		{ item: "celestial_artifacts:amethyst_ring" }
+		{ item: "celestial_artifacts:holy_necklace" }
+		{ item: "celestial_artifacts:forest_cloak" }
+		{ item: "celestial_artifacts:heirloom_necklace" }
+		{ item: "celestial_artifacts:traveler_scroll" }
+		{ item: "celestial_artifacts:yellow_duck" }
+	]
+	title: "遺物鑑定所：星界池"
+}

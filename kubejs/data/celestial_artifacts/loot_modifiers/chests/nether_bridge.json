@@ -1,0 +1,10 @@
+{
+  "type": "celestial_core:add_loot_table",
+  "conditions": [
+    {
+      "condition": "minecraft:random_chance",
+      "chance": 0.0
+    }
+  ],
+  "lootTable": "celestial_artifacts:chests/nether_bridge"
+}
