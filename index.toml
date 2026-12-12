@@ -310,7 +310,7 @@ hash = "6e771efc5ab205f9a46d5ef74675e7b9ceca4703c2b93c1b200cc60b18cbeca8"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/ice_dragonsteel_staff_model.json"
-hash = "ffe701c1442661a176f03ce5d1729f746a2881beb1c75d3b51c08d1d687a32ff"
+hash = "dce6069b182544ca0b0cf062d8e65e28786b7bbceeb1346c597c1add9ab20eac"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/thunder_bow.json"
@@ -410,15 +410,15 @@ hash = "4e0ec34932d7a81ec0c4d855657e0ae7f15cac90632df351ca3dd5c6254fb662"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/ice_dragonsteel_staff.png"
-hash = "0d1f28d4f68b8cc113a849dae311c19f46f801dc52f6e80a882c939f923106dd"
+hash = "72f717069dc5e3060de713dbbd79185eac4eadddef0060c8a4e6f13e59406cc7"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/ice_dragonsteel_staff_core.png"
-hash = "35d8586c87a53160a4466b34435a008bedbb6c88f19524847480f38f149697ff"
+hash = "5796a6e81b18d1dbc8d57d4e6f8e133cf6c946ef5fcef35cd81b57f5e50dd780"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/ice_dragonsteel_staff_core.png.mcmeta"
-hash = "4c0be797667ed99c0e44e70ad3f7329f6e8a39d9768ba20f8966beb53e0ab317"
+hash = "a13695c99e26d22baef4caa3fa7283578b579f861f346c153499ca66a99aa0f1"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/incomplete_dragonsteel_blank_fire.png"

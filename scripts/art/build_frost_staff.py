@@ -1,184 +1,306 @@
 """Builds the Ch6 Arcanist staff 霜淵聖諭 · 凜冬 (egsf:ice_dragonsteel_staff).
 
 Writes the block model (kubejs/assets/egsf/models/item/ice_dragonsteel_staff_model.json),
-a static 64x64 texture (#0), a 4-frame animated 16x16 core/shard texture (#1)
-with its .mcmeta, and a front/side preview render.
+a static texture (#0) and a 4-frame animated texture for the glowing heart and
+shards (#1, with its .mcmeta).
 
-Usage, from the repo root:
-  python3 -I scripts/art/build_frost_staff.py <preview dir>
+Usage, from the repo root (needs Pillow and numpy):
+  python3 scripts/art/build_frost_staff.py <concept sheet>
 
-Shape from a GPT concept image the Project Maintainer approved (2026-12-10):
-a dark navy 1x1 shaft wound with a pale ice spiral, a ringed spike pommel with
-a small gem, a spiked crown with a gem, two stepped ice-dragonsteel claws per
-side holding a tall diamond ice dragon heart, and loose ice shards beside it.
-Built the same way as scripts/art/build_corona_staff.py (the Ch5 staff it
-replaces), and with the same display transforms, so it sits in the hand like
-the other staves. Element rotations follow the Minecraft model rule
-(right-handed, counter-clockwise seen from +z, multiples of 22.5 degrees);
-the preview uses the same rule. Edit this file and re-run it; do not
-hand-edit the generated files."""
-import json, math, os, sys
+Design: GPT detail sheet from the Project Maintainer (2026-12-13), 1536x1024
+on white: the head close up, the whole staff, and the winding on the shaft.
+The sheet is not in the repo. It refines the concept approved 2026-12-10; the
+length, the 1x1 shaft and the display transforms are unchanged, so the staff
+sits in the hand as before.
+
+How it is made:
+- Head and pommel are sampled from the sheet at D texels per model unit, cut
+  out, and turned into boxes on a half-unit grid: one layer for the whole
+  outline and thicker ones for its inside, so edges step like a bevel. Side
+  faces stretch the colour of the pixel they touch.
+- The shaft is painted here: one ribbon running around all four faces, on a
+  second, slightly larger box that is transparent elsewhere (like the outer
+  layer of a player skin), so the ice stands off the shaft.
+- The heart is a stack of boxes forming an octahedron. Heart and shards are
+  full bright through forge_data (ForgeFaceData: block_light, sky_light; read
+  for elements in BlockElement$Deserializer, Forge 47.4.10, javap).
+
+Edit this file and re-run it; do not hand-edit the generated files."""
+import json, sys
+import numpy as np
 from PIL import Image
 
-PREVIEW = sys.argv[1] if len(sys.argv) > 1 else '.'
 NAME = 'ice_dragonsteel_staff'
 MODELS = 'kubejs/assets/egsf/models/item'
 TEXTURES = 'kubejs/assets/egsf/textures/item'
-SHEET = 64
-PX = 1  # texels per model unit
+D = 4            # texels per model unit
+CELL = 2         # texels per box grid cell (half a unit)
+SHEET = 128
+GAMMA = 0.82
+CORE = 32        # one frame of the animated texture
+NAVY = [(13, 22, 52), (22, 38, 84), (34, 58, 118), (50, 82, 152)]
+ICE = [(38, 78, 160), (74, 130, 214), (120, 180, 242), (172, 218, 252), (232, 248, 255)]
 
-PAL = {
-    'navy':  [(10,26,51),(22,44,92),(34,66,130),(52,92,160)],     # 夜藍 #0A1A33 to 深冰藍
-    'steel': [(47,125,209),(70,160,230),(95,211,255),(170,232,255)],  # 深冰藍 #2F7DD1, 冰龍鋼藍 #5FD3FF
-    'frost': [(120,170,230),(170,214,250),(214,238,255),(242,251,255)],  # to 霜白 #F2FBFF
-    'violet':[(70,70,170),(100,120,230),(122,156,255),(200,210,255)],    # #7A9CFF
-}
-OUTLINE = (10,26,51)
+# ---- the sheet -----------------------------------------------------------
+img = Image.open(sys.argv[1]).convert('RGB')
+assert img.size == (1536, 1024), img.size
+rgb = np.array(img).astype(int)
+yy, xx = np.mgrid[:1024, :1536]
+low = rgb.min(2)
+HEART = (428, 281, 112, 170)   # centre x, y and half width, height
+heart_mask = abs(xx - HEART[0]) / HEART[2] + abs(yy - HEART[1]) / HEART[3] <= 1
+# White paper and the violet glow are light with red close to blue.
+solid = (low < 200) | (rgb[..., 2] - rgb[..., 0] > 38)
 
-# ---- elements: name, from, to, material, rotation(optional) -------------
-E = []
-def box(name, f, t, mat, rot=None):
-    E.append(dict(name=name, f=f, t=t, mat=mat, rot=rot))
 
-Z45 = lambda cx, cy: {'angle': 45, 'axis': 'z', 'origin': [cx, cy, 8]}
-# bottom: ice spike, gem housing, ring
-box('pommel_tip',   [7.5,-16,7.5],[8.5,-14,8.5],'frost')
-box('pommel_gem',   [7,-14,7],    [9,-12,9],    'steel_gem', Z45(8,-13))
-box('pommel_ring',  [7,-12,7],    [9,-11,9],    'steel')
-# shaft 1x1 with a painted ice spiral
-box('shaft',        [7.5,-11,7.5],[8.5,13,8.5], 'shaft')
-box('upper_ring',   [7,10,7],     [9,12,9],     'steel')
-# crown: band, spiked plate with a gem, side spikes
-box('neck_band',    [7,12,7],     [9,13,9],     'steel')
-box('crown',        [5.5,13,6.5], [10.5,16,9.5],'steel_gem')
-box('crown_spike_l',[4,14,7.5],   [5.5,15,8.5], 'steel', {'angle':22.5,'axis':'z','origin':[5.5,14.5,8]})
-box('crown_spike_r',[10.5,14,7.5],[12,15,8.5],  'steel', {'angle':-22.5,'axis':'z','origin':[10.5,14.5,8]})
-box('crown_tip',    [7.5,16,7.5], [8.5,17,8.5], 'steel')
-# claws: two per side, stepped, curling out then in over the heart
-box('claw_l1',      [4,16,7.5],   [6,18,8.5],   'steel')
-box('claw_l2',      [3,18,7.5],   [5,22,8.5],   'steel')
-box('claw_l3',      [4,22,7.5],   [6,24,8.5],   'frost')
-box('claw_l4',      [6,24,7.5],   [7,25,8.5],   'frost')
-box('claw_li',      [6,17,7],     [7,20,7.5],   'navy')
-box('claw_r1',      [10,16,7.5],  [12,18,8.5],  'steel')
-box('claw_r2',      [11,18,7.5],  [13,22,8.5],  'steel')
-box('claw_r3',      [10,22,7.5],  [12,24,8.5],  'frost')
-box('claw_r4',      [9,24,7.5],   [10,25,8.5],  'frost')
-box('claw_ri',      [9,17,7],     [10,20,7.5],  'navy')
-# the ice dragon heart (animated texture #1): a diamond made of a cube turned
-# 45 degrees, with a tip above and below to stretch it
-box('heart',        [6,18,7],     [10,22,9],    'CORE', Z45(8,20))
-box('heart_top',    [7.5,22.5,7.5],[8.5,24.5,8.5],'SHARD')
-box('heart_bottom', [7.5,16.5,7.5],[8.5,17.5,8.5],'SHARD')
-# loose shards, turned 45 degrees
-box('shard_l',      [1,19,7.5],   [2,21,8.5],   'SHARD', Z45(1.5,20))
-box('shard_l2',     [2,15,7.5],   [3,16,8.5],   'SHARD', Z45(2.5,15.5))
-box('shard_r',      [14,20,7.5],  [15,22,8.5],  'SHARD', Z45(14.5,21))
-box('shard_r2',     [13,16,7.5],  [14,17,8.5],  'SHARD', Z45(13.5,16.5))
-
-# Minecraft refuses the whole model if any from/to is outside -16..32
-# (BlockElement$Deserializer: "'from' specifier exceeds the allowed
-# boundaries"); the first build had the pommel tip at y -17 and the staff
-# showed as the missing-model cube in game (2026-12-10).
-for e in E:
-    for v in e['f'] + e['t']:
-        assert -16 <= v <= 32, f"{e['name']} is outside -16..32: {e['f']} {e['t']}"
-
-# ---- static texture painting --------------------------------------------
-sheet = Image.new('RGBA', (SHEET, SHEET), (0,0,0,0))
-cursor = [0, 0, 0]  # x, y, row height
-
-def alloc(w, h):
-    w, h = max(1, w), max(1, h)
-    if cursor[0] + w > SHEET:
-        cursor[0] = 0; cursor[1] += cursor[2]; cursor[2] = 0
-    x, y = cursor[0], cursor[1]
-    cursor[0] += w; cursor[2] = max(cursor[2], h)
-    assert y + h <= SHEET, 'texture sheet full'
-    return x, y
-
-def paint(mat, face, w, h, x0, y0):
-    for v in range(h):
-        for u in range(w):
-            edge = u == 0 or v == 0 or u == w-1 or v == h-1
-            if mat == 'shaft':
-                fi = 'nesw'.index(face[0]) if face[0] in 'nesw' else 0
-                k = (v + u + fi * 2) % 6
-                if k == 0:
-                    c = PAL['frost'][3]
-                elif k == 1:
-                    c = PAL['steel'][2]
-                else:
-                    c = PAL['navy'][2 if u == 0 else 1] if w > 1 else PAL['navy'][2]
-            elif mat == 'steel_gem':
-                c = PAL['steel'][1] if edge else PAL['steel'][2]
-                if face in ('north','south') and abs(u - (w-1)/2) <= 0.5 and abs(v - (h-1)/2) <= 0.5:
-                    c = PAL['violet'][3]
-                elif face in ('north','south') and abs(u - (w-1)/2) + abs(v - (h-1)/2) <= 1.5 and w > 2:
-                    c = PAL['violet'][1]
-            else:
-                p = PAL[mat]
-                c = p[1] if edge else p[2]
-                if not edge and (u + v) % 5 == 0:
-                    c = p[3]
-            sheet.putpixel((x0 + u, y0 + v), c if len(c) == 4 else c + (255,))
-
-FACE_DIMS = {  # face -> (width axis, height axis)
-    'north': (0, 1), 'south': (0, 1), 'east': (2, 1), 'west': (2, 1),
-    'up': (0, 2), 'down': (0, 2),
-}
-
-model_elements = []
-uvmap = {}
-for e in E:
-    size = [e['t'][i] - e['f'][i] for i in range(3)]
-    faces = {}
-    for face, (a, b) in FACE_DIMS.items():
-        w, h = round(size[a] * PX), round(size[b] * PX)
-        if e['mat'] in ('CORE', 'SHARD'):
-            region = {'CORE': (0, 0), 'SHARD': (4, 0)}[e['mat']]
-            w, h = min(w, 4 if e['mat'] == 'CORE' else 1), min(h, 4 if e['mat'] == 'CORE' else 2)
-            uv = [region[0], region[1], region[0] + w, region[1] + h]
-            faces[face] = {'uv': uv, 'texture': '#1'}
-            uvmap[(e['name'], face)] = ('anim', uv)
+def components(mask):
+    """4-connected components as arrays of (y, x)."""
+    seen = ~mask
+    for sy, sx in zip(*np.nonzero(mask)):
+        if seen[sy, sx]:
             continue
-        x, y = alloc(w, h)
-        paint(e['mat'], face, w, h, x, y)
-        uv = [x * 16 / SHEET, y * 16 / SHEET, (x + w) * 16 / SHEET, (y + h) * 16 / SHEET]
-        faces[face] = {'uv': uv, 'texture': '#0'}
-        uvmap[(e['name'], face)] = ('static', (x, y, w, h))
-    el = {'name': e['name'], 'from': e['f'], 'to': e['t'], 'faces': faces}
-    if e['rot']:
-        el['rotation'] = e['rot']
-    model_elements.append(el)
+        seen[sy, sx] = True
+        stack, found = [(sy, sx)], []
+        while stack:
+            y, x = stack.pop()
+            found.append((y, x))
+            for ny, nx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= ny < mask.shape[0] and 0 <= nx < mask.shape[1] and not seen[ny, nx]:
+                    seen[ny, nx] = True
+                    stack.append((ny, nx))
+        yield np.array(found)
 
-# ---- animated heart / shard texture (#1): 16x16, 4 frames ----------------
-ICE = [(60,70,170),(122,156,255),(150,210,255),(214,238,255),(255,255,255)]
+
+def cut(x0, y0, x1, y1, without=None, hole=2500):
+    """RGB and filled mask of a region; highlights inside count as solid."""
+    mask = (solid & (low < 232))[y0:y1, x0:x1].copy()
+    if without is not None:
+        mask &= ~without[y0:y1, x0:x1]
+    for part in components(~mask):
+        edge = (part == 0).any() or (part[:, 0] == y1 - y0 - 1).any() or (part[:, 1] == x1 - x0 - 1).any()
+        if not edge and len(part) < hole:
+            mask[part[:, 0], part[:, 1]] = True
+    return rgb[y0:y1, x0:x1], mask
+
+
+def sample(colour, mask, w, h):
+    """Average the solid pixels into w x h texels; returns colour, coverage."""
+    m = Image.fromarray((mask * 255).astype('uint8')).resize((w, h), Image.BOX)
+    cover = np.array(m) / 255
+    out = np.zeros((h, w, 3))
+    for c in range(3):
+        chan = Image.fromarray((colour[..., c] * mask).astype('float32'))
+        out[..., c] = np.array(chan.resize((w, h), Image.BOX)) / np.maximum(cover, 0.01)
+    # a little more contrast: averaging flattens the facets
+    mean = out[cover > 0.5].mean(0)
+    out = np.clip(mean + (out - mean) * 1.12, 0, 255)
+    # the game shades item faces, so lift the dark half a little
+    return 255 * (out / 255) ** GAMMA, cover
+
+
+def bleed(colour, cover):
+    """Give uncovered texels the colour of their nearest covered one."""
+    ys, xs = np.nonzero(cover > 0.35)
+    out = colour.copy()
+    for y, x in zip(*np.nonzero(cover <= 0.35)):
+        k = np.argmin((ys - y) ** 2 + (xs - x) ** 2)
+        out[y, x] = colour[ys[k], xs[k]]
+    return out
+
+
+# ---- texture sheets and boxes --------------------------------------------
+sheet = np.zeros((SHEET, SHEET, 4), 'uint8')
+core = np.zeros((CORE, CORE, 4), 'uint8')
+elements = []
+OPPOSITE = {'east': (1, 0), 'west': (-1, 0), 'up': (0, -1), 'down': (0, 1)}
+
+
+def put(target, art, x, y):
+    h, w = art.shape[:2]
+    assert x + w <= target.shape[1] and y + h <= target.shape[0], 'texture sheet full'
+    target[y:y + h, x:x + w, :3] = np.rint(art[..., :3])
+    target[y:y + h, x:x + w, 3] = art[..., 3] if art.shape[2] == 4 else 255
+
+
+def add(name, f, t, faces, glow=False):
+    f, t = [round(float(v), 3) for v in f], [round(float(v), 3) for v in t]
+    # Minecraft refuses the whole model if any value is outside -16..32
+    # (missing-model cube in game, 2026-12-10).
+    assert all(-16 <= v <= 32 for v in f + t), (name, f, t)
+    e = {'name': name, 'from': f, 'to': t}
+    if glow:
+        e['forge_data'] = {'block_light': 15, 'sky_light': 15}
+    e['faces'] = faces
+    elements.append(e)
+
+
+def face(tex, size, x0, y0, x1, y1):
+    k = 16 / size
+    return {'uv': [round(v * k, 4) for v in (x0, y0, x1, y1)], 'texture': tex}
+
+
+def rectangles(mask):
+    """Greedy split of a cell mask into rectangles (x0, y0, x1, y1)."""
+    left = mask.copy()
+    for y in range(mask.shape[0]):
+        for x in range(mask.shape[1]):
+            if not left[y, x]:
+                continue
+            x1 = x
+            while x1 < mask.shape[1] and left[y, x1]:
+                x1 += 1
+            y1 = y + 1
+            while y1 < mask.shape[0] and left[y1, x:x1].all():
+                y1 += 1
+            left[y:y1, x:x1] = False
+            yield x, y, x1, y1
+
+
+def relief(name, mask, half, at, left, top, tex='#0', size=SHEET, glow=False, cell=CELL):
+    """Boxes for a cell mask, half units thick each way around z 8. at: the
+    art's place on its sheet; left, top: the art's corner in the model."""
+    h, w = mask.shape
+    for i, (x0, y0, x1, y1) in enumerate(rectangles(mask)):
+        u0, v0, u1, v1 = at[0] + x0 * cell, at[1] + y0 * cell, at[0] + x1 * cell, at[1] + y1 * cell
+        faces = {'south': face(tex, size, u0, v0, u1, v1), 'north': face(tex, size, u1, v0, u0, v1)}
+        strip = {'east': (u1 - 1, v0, u1, v1), 'west': (u0, v0, u0 + 1, v1),
+                 'up': (u0, v0, u1, v0 + 1), 'down': (u0, v1 - 1, u1, v1)}
+        for side, (dx, dy) in OPPOSITE.items():
+            if dx:
+                x = x1 if dx > 0 else x0 - 1
+                open_ = x < 0 or x >= w or not mask[y0:y1, x].all()
+            else:
+                y = y1 if dy > 0 else y0 - 1
+                open_ = y < 0 or y >= h or not mask[y, x0:x1].all()
+            if open_:
+                faces[side] = face(tex, size, *strip[side])
+        s = cell / D
+        add(f'{name}_{i}', [left + x0 * s, top - y1 * s, 8 - half], [left + x1 * s, top - y0 * s, 8 + half], faces, glow)
+
+
+def cells(cover, share=0.5):
+    h, w = cover.shape[0] // CELL, cover.shape[1] // CELL
+    return cover[:h * CELL, :w * CELL].reshape(h, CELL, w, CELL).mean((1, 3)) >= share
+
+
+def shrink(mask):
+    p = np.pad(mask, 1)
+    return mask & p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]
+
+
+# ---- head: claws, crown and rings ----------------------------------------
+TOP = 26                         # model y of the claw tips
+SCALE = 55                       # sheet pixels per unit
+HX, HY = 438 - 5.5 * SCALE, 62   # 11 x 16 units around the crown's middle
+x0, y0 = int(HX), int(HY)
+colour, mask = cut(x0, y0, x0 + 11 * SCALE, y0 + 16 * SCALE, without=heart_mask)
+# only the big connected shape: no loose shards, no sparkles, and no shaft
+keep = np.zeros_like(mask)
+part = max(components(mask), key=len)
+keep[part[:, 0], part[:, 1]] = True
+keep[898 - y0:] = False
+head, cover = sample(colour, keep, 11 * D, 16 * D)
+put(sheet, bleed(head, cover), 0, 0)
+grid = cells(cover)
+left = 8 - 5.5
+relief('head', grid, 0.55, (0, 0), left, TOP)
+inner = shrink(grid)
+relief('head_in', inner, 0.85, (0, 0), left, TOP)
+# crown plate and rings are round, so they get real depth
+row = np.arange(grid.shape[0])[:, None] * CELL / D
+col = abs((np.arange(grid.shape[1])[None, :] + 0.5) * CELL / D - 5.5)
+relief('crown', grid & (row >= 8.5) & (row < 12) & (col < 2), 1.5, (0, 0), left, TOP)
+relief('crown_front', grid & (row >= 9) & (row < 11.5) & (col < 1), 1.8, (0, 0), left, TOP)
+relief('ring', grid & (row >= 13) & (col < 1.5), 1.2, (0, 0), left, TOP)
+
+# ---- heart: a glowing octahedron -----------------------------------------
+cx, cy, hw, hh = HEART
+hl, ht = 8 + (cx - hw - 438) / SCALE, TOP - (cy - hh - HY) / SCALE
+w, h = 16, 24                    # texels: 4 x 6 units
+box = (cx - hw, cy - hh, cx + hw, cy + hh)
+heart = rgb[box[1]:box[3], box[0]:box[2]]
+hart, hcov = sample(heart, heart_mask[box[1]:box[3], box[0]:box[2]], w, h)
+put(core, bleed(hart, hcov), 0, 0)
+hl, ht = round(hl * 4) / 4, round(ht * 4) / 4
+for i in range(h // 2):
+    mid = (i * 2 + 1) / h
+    half = max(1, round(w / 2 * (1 - abs(2 * mid - 1))))
+    u0, u1, v0, v1 = w // 2 - half, w // 2 + half, i * 2, i * 2 + 2
+    depth = half / D * 0.6
+    faces = {'south': face('#1', CORE, u0, v0, u1, v1), 'north': face('#1', CORE, u1, v0, u0, v1),
+             'east': face('#1', CORE, u1 - 1, v0, u1, v1), 'west': face('#1', CORE, u0, v0, u0 + 1, v1),
+             'up': face('#1', CORE, u0, v0, u1, v0 + 1), 'down': face('#1', CORE, u0, v1 - 1, u1, v1)}
+    add(f'heart_{i}', [hl + u0 / D, ht - v1 / D, 8 - depth], [hl + u1 / D, ht - v0 / D, 8 + depth], faces, True)
+
+# ---- loose shards, also glowing ------------------------------------------
+SHARDS = [(56, 276, 140, 422), (128, 446, 198, 574), (722, 212, 760, 280), (706, 400, 776, 518)]
+for i, region in enumerate(SHARDS):
+    colour, mask = cut(*region)
+    uw, uh = (max(3, round((region[k + 2] - region[k]) / SCALE * D)) for k in (0, 1))
+    piece, pc = sample(colour, mask, uw, uh)
+    at = (16 + (i % 2) * 8, (i // 2) * 14)
+    put(core, bleed(piece, pc), *at)
+    relief(f'shard_{i}', pc >= 0.5, 0.3, at, 8 + (region[0] - 438) / SCALE, TOP - (region[1] - HY) / SCALE, '#1', CORE, True, cell=1)
+
+# ---- pommel, from the whole staff on the sheet ---------------------------
+PW, PH = 4, 6
+px = (938 + 1030) / 2
+ps = 169 / 5.5
+region = (int(px - PW / 2 * ps), 828, int(px + PW / 2 * ps), int(828 + PH * ps))
+colour, mask = cut(*region)
+pommel, pcov = sample(colour, mask, PW * D, PH * D)
+put(sheet, bleed(pommel, pcov), 48, 0)
+pgrid = cells(pcov)
+POMMEL_TOP = -10
+relief('pommel', pgrid, 0.55, (48, 0), 8 - PW / 2, POMMEL_TOP)
+relief('pommel_in', shrink(pgrid), 0.95, (48, 0), 8 - PW / 2, POMMEL_TOP)
+
+# ---- shaft ---------------------------------------------------------------
+SHAFT_LOW, SHAFT_HIGH = -11, 11
+length = (SHAFT_HIGH - SHAFT_LOW) * D
+AROUND = ['south', 'east', 'north', 'west']   # left to right, seen from outside
+wood = np.zeros((length, 4 * D, 3))
+ribbon = np.zeros((length, 4 * D, 4))
+COLUMNS = [NAVY[2], NAVY[1], NAVY[1], NAVY[0]]
+TURN = 20                        # texels of length per turn
+BANDS = [ICE[4], ICE[3], ICE[3], ICE[2], ICE[1], ICE[0]]
+for v in range(length):
+    for u in range(4 * D):
+        wood[v, u] = COLUMNS[u % D]
+        t = (v + u * TURN / (4 * D)) % TURN
+        if t < len(BANDS):
+            c = np.array(BANDS[int(t)], float)
+            # facets: each half of a face catches the light differently
+            ribbon[v, u, :3] = np.clip(c * (1.06 if u % D < D // 2 else 0.9), 0, 255)
+            ribbon[v, u, 3] = 255
+        elif t < len(BANDS) + 2:
+            wood[v, u] = NAVY[0]     # shadow under the ribbon
+put(sheet, wood, 64, 0)
+put(sheet, ribbon, 84, 0)
+
+
+def column(name, x, grow):
+    faces = {s: face('#0', SHEET, x + i * D, 0, x + (i + 1) * D, length) for i, s in enumerate(AROUND)}
+    add(name, [7.5 - grow, SHAFT_LOW, 7.5 - grow], [8.5 + grow, SHAFT_HIGH, 8.5 + grow], faces)
+
+
+column('shaft', 64, 0)
+column('shaft_ice', 84, 0.2)
+
+# ---- write ---------------------------------------------------------------
 frames = []
-for f in range(4):
-    fr = Image.new('RGBA', (16, 16), (0,0,0,0))
-    # heart 4x4 at (0,0): white core that pulses, violet rim
-    for v in range(4):
-        for u in range(4):
-            d = abs(u - 1.5) + abs(v - 1.5)
-            lvl = 4 if d <= 1 else 2 if d <= 2 else 1
-            if d <= 1 and f in (1, 3) and (u + v + f) % 2: lvl = 3
-            if d > 2 and f == 2: lvl = 0
-            fr.putpixel((u, v), ICE[lvl] + (255,))
-    # shard 1x2 at (4,0): glints
-    for v in range(2):
-        fr.putpixel((4, v), ICE[[3, 2][v] if f % 2 else [2, 3][v]] + (255,))
-    frames.append(fr)
-anim = Image.new('RGBA', (16, 64), (0,0,0,0))
-for i, fr in enumerate(frames):
-    anim.paste(fr, (0, i * 16))
-
-# ---- write assets --------------------------------------------------------
+for lift in (0, 10, 22, 10):     # the heart breathes
+    f = core.copy()
+    f[..., :3] = np.clip(f[..., :3].astype(int) + (f[..., 3:] > 0) * lift, 0, 255)
+    frames.append(f)
+Image.fromarray(sheet).save(f'{TEXTURES}/{NAME}.png')
+Image.fromarray(np.vstack(frames)).save(f'{TEXTURES}/{NAME}_core.png')
+json.dump({'animation': {'frametime': 6, 'interpolate': True}}, open(f'{TEXTURES}/{NAME}_core.png.mcmeta', 'w'), indent=2)
 model = {
     'credit': 'Expedition Guild: Stellar Frontier, generated by scripts/art/build_frost_staff.py',
     'texture_size': [SHEET, SHEET],
     'textures': {'0': f'egsf:item/{NAME}', '1': f'egsf:item/{NAME}_core', 'particle': f'egsf:item/{NAME}'},
-    'elements': model_elements,
+    'elements': elements,
     'display': {
         'thirdperson_righthand': {'translation': [0, 3, 1.25]},
         'thirdperson_lefthand': {'translation': [0, 3, 1.25]},
@@ -189,64 +311,5 @@ model = {
         'fixed': {'translation': [0, 1.75, -0.75], 'scale': [0.55, 0.55, 0.55]},
     },
 }
-for d in (MODELS, TEXTURES, PREVIEW):
-    os.makedirs(d, exist_ok=True)
-json.dump(model, open(f'{MODELS}/{NAME}_model.json', 'w'), indent=2)
-sheet.save(f'{TEXTURES}/{NAME}.png')
-anim.save(f'{TEXTURES}/{NAME}_core.png')
-json.dump({'animation': {'frametime': 3, 'interpolate': False}}, open(f'{TEXTURES}/{NAME}_core.png.mcmeta', 'w'), indent=2)
-
-# ---- preview: orthographic front (from +z) and side (from +x) -------------
-S = 10                      # screen pixels per model unit
-X0, Y0, Y1 = -1, -18, 27    # model-space window
-def face_texel(e, face, u, v, frame=0):
-    kind, info = uvmap[(e['name'], face)]
-    if kind == 'anim':
-        x0, y0 = info[0], info[1]
-        return frames[frame].getpixel((x0 + u, y0 + v))
-    x, y, w, h = info
-    return sheet.getpixel((x + u, y + v))
-
-def render(view):
-    W = (18 if view == 'front' else 14) * S
-    H = (Y1 - Y0) * S
-    img = Image.new('RGBA', (W, H), (96, 96, 96, 255))
-    zbuf = [[-1e9] * W for _ in range(H)]
-    for e in E:
-        f, t = e['f'], e['t']
-        face = 'south' if view == 'front' else 'east'
-        wa = 0 if view == 'front' else 2
-        depth_axis = 2 if view == 'front' else 0
-        w, h = round((t[wa] - f[wa]) * PX), round((t[1] - f[1]) * PX)
-        depth = t[depth_axis]
-        rot = e['rot']
-        for v in range(h):
-            for u in range(w):
-                c = face_texel(e, face, u, v)
-                if c[3] == 0: continue
-                for sy in range(4):
-                    for sx in range(4):
-                        mx = f[wa] + (u + (sx + .5) / 4) / PX
-                        my = t[1] - (v + (sy + .5) / 4) / PX
-                        if view == 'front' and rot and rot['axis'] == 'z':
-                            ox, oy = rot['origin'][0], rot['origin'][1]
-                            a = math.radians(rot['angle'])
-                            dx, dy = mx - ox, my - oy
-                            mx, my = ox + dx * math.cos(a) - dy * math.sin(a), oy + dx * math.sin(a) + dy * math.cos(a)
-                        if view == 'side' and rot and rot['axis'] == 'z':
-                            oy = rot['origin'][1]
-                            my = oy + (my - oy) * math.cos(math.radians(rot['angle']))
-                        px = int((mx - X0) * S) if view == 'front' else int((mx + 2) * S)
-                        py = int((Y1 - my) * S)
-                        for yy in range(py, py + S // 4 + 1):
-                            for xx in range(px, px + S // 4 + 1):
-                                if 0 <= xx < W and 0 <= yy < H and depth >= zbuf[yy][xx]:
-                                    zbuf[yy][xx] = depth
-                                    img.putpixel((xx, yy), c)
-    return img
-
-front, side = render('front'), render('side')
-prev = Image.new('RGBA', (front.width + side.width + 20, front.height), (96, 96, 96, 255))
-prev.paste(front, (0, 0)); prev.paste(side, (front.width + 20, 0))
-prev.save(f'{PREVIEW}/{NAME}_preview.png')
-print('elements', len(E))
+json.dump(model, open(f'{MODELS}/{NAME}_model.json', 'w'), separators=(',', ':'))
+print('elements', len(elements), 'faces', sum(len(e['faces']) for e in elements))
