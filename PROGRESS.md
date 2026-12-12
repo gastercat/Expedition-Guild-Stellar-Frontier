@@ -83,8 +83,8 @@
 - 2026-12-10 奧術師的「霜淵聖諭 · 凜冬」（`egsf:ice_dragonsteel_staff`，Project Maintainer 同意的名稱）：交日冕聖裁 + 2 錠冰龍鋼。數值全面約 +20%（Project Maintainer 決定）：法術強度 +18%、冰系 +20%（火系 +15% 不保留）、詠唱與冷卻各 -12%、攻擊 9。用法術書施法時放 Iron's 冰霜波 8 級，冷卻 8 秒，捲軸不算；冰霜波原本只上寒冷，另外對同樣的目標補冰系法術傷害 8 × 法術強度（Project Maintainer 決定，只拿這把杖約 11）（Project Maintainer 決定，`eg_frost_staff.js` 用 `ISSEvents.spellOnCast`）。模型由 `scripts/art/build_frost_staff.py` 照 GPT 概念圖產生（A 版，Project Maintainer 挑選）。不是軍需處補發的標準武器，跟銃士的升級一樣弄丟了再換。
   - 2026-12-13 凜冬換新模型（概念圖 GPT，Project Maintainer 看過對照圖同意）：每單位 4 像素、115 個方塊，龍心與碎片用 Forge 的 `forge_data` 發光（第一次用）。由 `scripts/art/build_frost_staff.py` 從概念圖產生。2026-12-13 Project Maintainer 在遊戲內看過第一人稱、第三人稱與物品欄，同意合併。
   - 2026-12-13 焚天與凜冬改用 `irons_spells_js:staff` 註冊（Iron's 的 `StaffItem`）：直立拿，按右鍵施放選中的法術，數值不變。2026-12-13 Project Maintainer 單人測試沒有問題。
-  - 2026-12-13 焚天換新模型（`/weapon-model` 的標準，`scripts/art/build_corona_staff.py`）。Project Maintainer 看過預覽圖同意，還沒在遊戲內看過。
-  - 2026-12-13 雷弦換新模型（四個拉弓階段，`scripts/art/build_thunder_bow.py`）。Project Maintainer 看過預覽圖同意，Project Maintainer 進遊戲測過後，握的位置改得跟 Rainfall Serenity 一樣低，副手也減速 15%，加上 `Unbreakable`；這次的調整還沒在遊戲內看過。
+  - 2026-12-13 焚天換新模型（`/weapon-model` 的標準，`scripts/art/build_corona_staff.py`）。2026-12-13 Project Maintainer 在遊戲內測試沒有問題。
+  - 2026-12-13 雷弦換新模型（四個拉弓階段，`scripts/art/build_thunder_bow.py`）。Project Maintainer 進遊戲測過第一版後，握的位置改得跟 Rainfall Serenity 一樣低，副手也減速 15%，加上 `Unbreakable`；2026-12-13 Project Maintainer 再測一次沒有問題。
 - 2026-12-09 前鋒的「餘燼終誓 · 星焰」（「火龍鋼星鑄」改當工序名稱，Project Maintainer 定名）：沿用 Solaris（作者素材 ARR，不換材質），交日冕誓約 + 2 錠火龍鋼。攻擊 29（DPS 43.5，+21%）、耐久 III（只為附魔光澤）、新名稱漸層與 Legendary Tooltips 外框；砍中敵人時觸發 Iron's 熾焰斬擊 5 級，冷卻 8 秒（`eg_starforged_strike.js`）。Ch5、Ch6 同一個物品 id，用 NBT `EgGear` 區分（`eg_weapon_penalty.js` 的 `wpGearOf`）。Boss 傷害 % 改成法術附加技能（Project Maintainer 決定，熾焰斬擊而不是焰湧，避免跟奧術師的元素湧現重疊）。
 - 2026-12-09 清掉 Ch6 舊的 8 個占位任務（中階裝備方向、武器記憶、神器規範、認證），章節標題改成「龍族的回應」，龍鋼任務整排上移。`eg.chapter.6.mid_gear` 影響公會階級 C★1 和 Ch7 武器的懲罰，2026-12-10 起由終章「龍族的回應」發放。`eg.gate.mid_gear_certified` 沒有東西檢查它。前鋒的 Ch6 裝備定名「火龍鋼星鑄」（原「龍鋼星鑄」）。
 
@@ -102,7 +102,7 @@ Project Maintainer 決定先不往 Ch7 做，改補「公會本身」：合約�
 - PR 4（本 PR，2026-12-11）：加 Lightman's Currency，玩家商店與拍賣所。星輝幣三種面額設成它的 `main` 貨幣鏈（原本的銅幣到獄髓幣與綠寶石鏈拿掉），所有會生錢的管道都關掉，拍賣所收刊登費 1 枚、成交抽 5%，手續費直接消失（Project Maintainer 決定）。合約板照發實體幣，兌換櫃檯先保留。pack 會公開給別人開服，經濟規則讓服主改 config：Lightman's 載入時會重寫自己的 config 檔（`ConfigFile.reload` 結尾一律 `writeToFile`），註解留不住，所以建議範圍寫在 server zip 的 `README-EGSF-SERVER.txt`（Project Maintainer 決定不做 OP 任務章節）。待遊戲內確認：錢包裡的幣算不算任務的物品、ATM 換不換得開星輝幣。
 - PR 5（本 PR，2026-12-11）：軍需處加「前鋒營：第一課／第二課」8 本附魔書（Project Maintainer 照草案決定）。前鋒的附魔附魔台本來就打得出來，上限由書架印記控制，所以商店賣的是指定書、等級不超過該章附魔台的上限：Ch2 鋒利 IV／保護 III／耐久 III、Ch3 火焰附加 II、Ch4 鋒利 V／保護 IV／冰刺 II、Ch5 狂戰士之怒 I。不賣掃蕩之刃（Better Combat 改了橫掃）、反射與盾擊（只有長劍線拿盾）、生命修補（太強，也搶走金錢修補的回收用途）。
 - 星紋（2026-12-12，Project Maintainer 決定，設計見 `04` §13.11）：可交易的稀有打法，刻在 Ch6 公會武器上，取代武器原本的特效。分三個 PR：六種星紋與刻印（指令：`/give @s egsf:engraving_<bloodburn｜gravity｜hunter｜frostfield｜echo｜triad>`）→ 詞綴懸賞掉落、碎片與保底 → 普通重鑄（等多人測試的輸出基準）。2026-12-13 Project Maintainer 單人測試沒有問題。
-  - 2026-12-13 星紋的取得方式：Ch6 詞綴懸賞固定給 1 枚星紋碎片、4% 掉一枚隨機星紋，Ch5 一半機率給 1 枚碎片；Ch6「鍛造部：拼星紋」用 25 枚碎片換自己職業的隨機一枚。還沒在遊戲內測。
+  - 2026-12-13 星紋的取得方式：Ch6 詞綴懸賞固定給 1 枚星紋碎片、4% 掉一枚隨機星紋，Ch5 一半機率給 1 枚碎片；Ch6「鍛造部：拼星紋」用 25 枚碎片換自己職業的隨機一枚。2026-12-13 Project Maintainer 在遊戲內測試沒有問題。
 - 還沒做：討伐課（可重複的擊殺合約）、部門聲望、公會核心。
 - 2026-12-12 輕量公會系統（原本 2026-11-29 延到 v1.0 之後）四個都做，Project Maintainer 決定方向：獨立的「公會圖鑑」章節、獨立的後勤設施章節、現在加 Touhou Little Maid 做支線、實體的戰利品展示廳。一個系統一個 PR，細節見 [`backlog`](docs/design/backlog/EGSF_Hypixel_Style_Life_RPG_Backlog.md) §2。
 
