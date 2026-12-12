@@ -257,6 +257,10 @@ function enOnUse(event, key) {
   player.tell(Text.gold(enEngrave(player, event.getItem(), key)))
 }
 
+function enHoldsEngraving(player) {
+  return String(player.getMainHandItem().id).indexOf('egsf:engraving_') === 0
+}
+
 Object.keys(global.EG_ENGRAVING.list).forEach(key => {
   ItemEvents.rightClicked('egsf:engraving_' + key, event => {
     try {
@@ -273,6 +277,13 @@ EntityEvents.hurt(event => {
   } catch (e) {
     console.error(`[Expedition Guild] engravings (hit) failed: ${e}`)
   }
+})
+
+// Right-clicking with the engraving also uses the staff in the off hand, which
+// would cast the selected spell (CastingItem#use). No casting while the main
+// hand holds an engraving.
+ISSEvents.spellPreCast(event => {
+  if (enHoldsEngraving(event.getEntity())) event.cancel()
 })
 
 ISSEvents.spellOnCast(event => {

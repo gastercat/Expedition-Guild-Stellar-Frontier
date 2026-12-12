@@ -474,6 +474,12 @@ item: {
 - 3D 模型放 `kubejs/assets/<ns>/models/item/<id>_model.json`，物品用 `.parentModel('<ns>:item/<id>_model')` 指過去。KubeJS 會自己產生物品模型，所以不要用跟物品同名的模型檔。
 - 動畫材質：`<name>.png` 把每格直向排列，旁邊放 `<name>.png.mcmeta`（`{"animation":{"frametime":3}}`）。
 
+法杖類型（2026-12-13 Project Maintainer 遊戲內單人測試沒有問題，數值用本機 server 探針核對；`eg_corona_staff.js`、`eg_frost_staff.js`）：
+
+- 法杖用 `event.create('<id>', 'irons_spells_js:staff')` 註冊（KubeJS Iron's Spells 的 `CustomStaff`，繼承 Iron's 的 `StaffItem`）。一般 KubeJS 物品拿起來是平的；這個類型會直立拿，按右鍵施放選中的法術。
+- 屬性寫在 `.setTier(tier => tier.setDamage(8).setSpeed(-2.5).addAttribute('<屬性 id>', 0.18, 'multiply_base'))`。`modifyAttribute` 和 `formattedDisplayName` 只對一般 KubeJS 物品有效，名稱要寫在語言檔。
+- 說明框的漸層名稱在 client script 用 `addAdvanced` 的 `text.set(0, <Component>)` 換掉第一行（`eg_staff_names.js`）。
+
 一般材料用的物品（2026-12-09 `/smoke` 確認，`eg_dragonsteel_items.js`）：`event.create('egsf:<id>')` 不指定模型時，KubeJS 自己用 `kubejs/assets/egsf/textures/item/<id>.png` 當材質，名稱讀語言檔的 `item.egsf.<id>`；`.rarity('rare')` 與 `.tooltip(Text.of({...}))` 都有效。
 
 ## TaCZ 自訂槍包（`tacz/<pack>/`）
