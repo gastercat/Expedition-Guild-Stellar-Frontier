@@ -74,11 +74,11 @@ hash = "ac1a59b0e5a659aa8eb531834e2f6a813e87b86eb511f6d148df6c3c8d3a23d7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/0.snbt"
-hash = "325f94eadf4f77d79ac07f13516687e90368153215a9389238e5da56caed1dd1"
+hash = "d4afce03398a6b90f844439be390a407653ca4379f812023ede086bba8f25d98"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "9ba14d298372aafc0643e9ac2966fa9b35ff174f199c9d4a2229088ec3858632"
+hash = "c37e6999cc86d1e41c81af93573f9fde88900b27d9502240f102830cbda2941c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -90,7 +90,7 @@ hash = "46996c759015fe863abc8d11543461fc7fce1a0636e354764ff86fc36c54361e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/2.snbt"
-hash = "a588dbeedcc3e3cbfb05672a6b3c2a31f6bec340b356fb3c80df269565ee3c2a"
+hash = "810e5cb8f3fa3d0b89ba522c3f96785dd2ad0b528d5f2a535845fbb07c728558"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
@@ -98,11 +98,11 @@ hash = "8cb069fd2781c145456a07928aafb17ff595c8a0dee2b265c64447242a860c00"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "94d8751858d65cda0b41bb63c3d7d6da829c1eb86c48ed170440dfb37909619d"
+hash = "01f3878e6c78540e89f5b5ce5378ecdb7a06c217faca36086ef787ce1a412824"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "79c49c6b677d1f3ea24af5aa934fd7cefdefc6db66bd3d61e98f625c23b967a7"
+hash = "f20201ee5e19c38fada196294794292d9705a7c2ebad2f3a1fa923211aa1ed04"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -130,7 +130,7 @@ hash = "7d4b21078ca3ce540e004b6e135fd4dbc0949d92daa2f88d2990c82cf99e4a5c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/quartermaster.snbt"
-hash = "b8d3dd6368f21b9db1bee7f5dbf7acf04aa83c0043973594af2d8e800deb589c"
+hash = "b61cd277e078ba004bcca6f76f4e75b06cd2208394388afffd3411e88f6df808"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
@@ -1670,7 +1670,7 @@ hash = "22f4317cea8de5523da665864d3285f132b90af226ab0ad323ec771a49001ecd"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dimension_gates.js"
-hash = "ff61f7148c27c11e523dc60edece7c6de3a9ba45f2286757845b5b20f73bda96"
+hash = "fc62974eca77037d845943cd2f9e7203f142468c2d4306a7d1172ad4ed2140ea"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dragonsteel_items.js"

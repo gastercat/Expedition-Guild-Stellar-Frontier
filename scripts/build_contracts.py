@@ -215,7 +215,7 @@ SHOP = [
 # （BerserkersFuryEnchant 的 Math.pow(2.5, level)），III 級一次 15.6，所以只賣 I。
     # 不賣：掃蕩之刃（Better Combat 改了橫掃）、反射／盾擊（只有長劍線拿盾）、
     # 生命修補（太強，也會搶走金錢修補的用途）。
-    ("前鋒營：第一課", "minecraft:enchanted_book",
+    ("鍛造部：第一課", "minecraft:enchanted_book",
      "前鋒的附魔附魔台都打得出來，這裡賣的是不用碰運氣、指定要哪一本。等級不會超過那一章附魔台打得到的。", [
          ("鋒利 IV", "minecraft:enchanted_book", 6, CH2, "Ch2",
           ("book", "minecraft:sharpness", 4, "附魔書：鋒利 IV"), 0, "砍得更痛，什麼都砍。"),
@@ -226,7 +226,7 @@ SHOP = [
          ("火焰附加 II", "minecraft:enchanted_book", 8, CH3, "Ch3",
           ("book", "minecraft:fire_aspect", 2, "附魔書：火焰附加 II"), 0, "砍中的目標會著火。"),
      ]),
-    ("前鋒營：第二課", "minecraft:enchanted_book",
+    ("鍛造部：第二課", "minecraft:enchanted_book",
      "站在最前面的人要的東西。胸甲的兩本是 Apotheosis 的附魔，附魔台很難打出來。", [
          ("鋒利 V", "minecraft:enchanted_book", 12, CH4, "Ch4",
           ("book", "minecraft:sharpness", 5, "附魔書：鋒利 V"), 0, "原版的頂，再上去要自己去附魔台打。"),

@@ -41,7 +41,7 @@ const DIMENSION_GATES = [
   {
     matches: dimension => dimension === 'twilightforest:twilight_forest',
     stage: 'eg.gate.first_hunt_ready',
-    message: '§e[公會] 討伐部還沒收到你們的申請。先完成第 2 章「四個部門都點頭了」並領取獎勵，傳送門才會放行。'
+    message: '§e[公會] 討伐課還沒收到你們的申請。先完成第 2 章「四個部門都點頭了」並領取獎勵，傳送門才會放行。'
   },
   {
     matches: dimension => dimension === 'minecraft:the_nether',
