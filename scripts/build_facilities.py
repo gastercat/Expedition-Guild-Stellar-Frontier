@@ -75,13 +75,21 @@ def num(value: float) -> str:
     return f"{value:.1f}d"
 
 
-def quest_block(*, qid, title, icon, desc, x, y, deps=None, tasks) -> str:
+# 形狀跟合約板、軍需處同一套（scripts/build_contracts.py 的 SHAPES 說明）：入口八角、項目六角。
+SHAPES = {"entry": ("octagon", 1.6), "head": ("hexagon", 1.2)}
+
+
+def quest_block(*, qid, title, icon, desc, x, y, deps=None, kind=None, tasks) -> str:
     lines = ["\t{"]
     if deps:
         lines.append("\t\tdependencies: [" + ", ".join(q(d) for d in deps) + "]")
     lines.append(f"\t\tdescription: [{q(desc)}]")
     lines.append(f"\t\ticon: {q(icon)}")
     lines.append(f"\t\tid: {q(qid)}")
+    if kind in SHAPES:
+        shape, size = SHAPES[kind]
+        lines.append(f"\t\tshape: {q(shape)}")
+        lines.append(f"\t\tsize: {num(size)}")
     lines.append("\t\ttasks: [" + ", ".join(tasks) + "]")
     lines.append(f"\t\ttitle: {q(title)}")
     lines.append(f"\t\tx: {num(x)}")
@@ -140,7 +148,7 @@ def build() -> dict[Path, str]:
         desc=("各部門都想在本部有自己的房間。後勤部負責分配：哪個部門的設施蓋好了，"
               "那個部門就搬進來，合約板才會開始收他們的訂單。設施擺在本部裡，"
               "走到它前面看著一秒，就算部門進駐了。"),
-        x=0.0, y=-2.4, deps=[CH1],
+        x=0.0, y=-2.4, kind="entry", deps=[CH1],
         tasks=[checkmark_task(intro_t, "看過設施規劃")],
     ))
 
@@ -149,7 +157,7 @@ def build() -> dict[Path, str]:
         fq, ft = ids()
         quests.append(quest_block(
             qid=fq, title=title, icon=block, desc=desc,
-            x=(col_i - (cols - 1) / 2) * 3.0, y=0.0, deps=[intro_q, gate],
+            x=(col_i - (cols - 1) / 2) * 3.0, y=0.0, deps=[intro_q, gate], kind="head",
             tasks=[observation_task(ft, block, f"看著本部的{block_name}")],
         ))
 

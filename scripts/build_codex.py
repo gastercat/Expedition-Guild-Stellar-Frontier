@@ -34,7 +34,6 @@
 from __future__ import annotations
 
 import argparse
-import math
 import sys
 from pathlib import Path
 
@@ -153,18 +152,38 @@ def num(value: float) -> str:
     return f"{value:.1f}d"
 
 
-def quest_block(*, qid, title, icon, desc, x, y, deps=None, hide=None,
+# 版面與形狀跟合約板、軍需處同一套（scripts/build_contracts.py 的 SHAPES 說明）：
+# 一頁一列，整頁完成在左，條目往右排；整頁完成依賴條目，連線藏起來。
+SHAPES = {"entry": ("octagon", 1.6), "head": ("hexagon", 1.2), "item": ("circle", 0.8)}
+HIDE_LINES = {"head", "item"}
+ROW = 1.4
+HEAD_GAP = 1.5
+STEP = 1.1
+
+
+def row_pos(ox, oy, r, i=None):
+    y = oy + r * ROW
+    return (ox, y) if i is None else (round(ox + HEAD_GAP + i * STEP, 2), y)
+
+
+def quest_block(*, qid, title, icon, desc, x, y, deps=None, hide=None, kind=None,
                 tasks, rewards) -> str:
     lines = ["\t{"]
     if deps:
         lines.append("\t\tdependencies: [" + ", ".join(q(d) for d in deps) + "]")
     lines.append(f"\t\tdescription: [{q(desc)}]")
+    if kind in HIDE_LINES:
+        lines.append("\t\thide_dependency_lines: true")
     if hide:
         lines.append(f"\t\t{hide}: true")
     lines.append(f"\t\ticon: {q(icon)}")
     lines.append(f"\t\tid: {q(qid)}")
     if rewards:
         lines.append("\t\trewards: [" + ", ".join(rewards) + "]")
+    if kind in SHAPES:
+        shape, size = SHAPES[kind]
+        lines.append(f"\t\tshape: {q(shape)}")
+        lines.append(f"\t\tsize: {num(size)}")
     lines.append("\t\ttasks: [" + ", ".join(tasks) + "]")
     lines.append(f"\t\ttitle: {q(title)}")
     lines.append(f"\t\tx: {num(x)}")
@@ -209,12 +228,6 @@ def item_reward(rid, item, count) -> str:
             "\t\t}")
 
 
-def fan(hx, hy, i, k, radius=2.2):
-    """頁首下方的扇形位置，每條連線都從條目往頁首放射。"""
-    angle = math.radians(160 - (140 * i / (k - 1) if k > 1 else 70))
-    return round(hx + radius * math.cos(angle), 1), round(hy + radius * math.sin(angle), 1)
-
-
 def chapter(quests) -> str:
     body = ", ".join(block.lstrip("\t") for block in quests)
     return ("{\n"
@@ -250,23 +263,20 @@ def build() -> dict[Path, str]:
         desc=("公會的圖鑑室專門記錄大家在外面看過的東西：走進一座結構、打倒一種怪、"
               "撿回一樣材料，都可以來登錄。每條發 1 枚星輝幣，一整頁登錄完再加發 5 枚。"
               "東西不會收走，帶在身上就算。每一章開始時，圖鑑就多開一頁。"),
-        x=0.0, y=-4.2,
+        x=0.0, y=-2.6, kind="entry",
         tasks=[checkmark_task(intro_t, "翻開圖鑑")],
         rewards=[],
     ))
 
-    cols = len(PAGES)
-    for col_i, (name, gate, icon, entries) in enumerate(PAGES):
-        hx = (col_i - (cols - 1) / 2) * 7.0
-        hy = -1.6
+    for row_i, (name, gate, icon, entries) in enumerate(PAGES):
+        hx, hy = row_pos(-3.4, -1.0, row_i)
         entry_ids = []
         for i, (kind, target, title, e_icon, desc) in enumerate(entries):
             eq, et, er = ids()
             entry_ids.append(eq)
-            # 六條的頁扇形拉大一點，相鄰條目才不會重疊。
-            x, y = fan(hx, hy, i, len(entries), radius=3.0 if len(entries) >= 6 else 2.2)
+            x, y = row_pos(-3.4, -1.0, row_i, i)
             quests.append(quest_block(
-                qid=eq, title=title, icon=e_icon, desc=desc, x=x, y=y,
+                qid=eq, title=title, icon=e_icon, desc=desc, x=x, y=y, kind="item",
                 deps=[gate] if gate else None,
                 hide="hide_until_deps_complete" if gate else None,
                 tasks=[entry_task(et, kind, target, title.removeprefix("登錄："))],
@@ -275,7 +285,7 @@ def build() -> dict[Path, str]:
         pq, pt, pr = ids()
         quests.append(quest_block(
             qid=pq, title=f"整頁完成：{name.split('：', 1)[1]}", icon=icon,
-            desc=PAGE_REMARKS[name], x=hx, y=hy, deps=entry_ids,
+            desc=PAGE_REMARKS[name], x=hx, y=hy, deps=entry_ids, kind="head",
             hide="hide_until_deps_visible" if gate else None,
             tasks=[checkmark_task(pt, "交給圖鑑室歸檔")],
             rewards=[item_reward(pr, COIN, PAGE_PAY)],

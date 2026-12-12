@@ -29,9 +29,11 @@ CHAPTERS = QUESTS / "chapters"
 # 補上 elevate_perms 並整理版面。
 HIDDEN_CHAPTERS = {"6", "7", "8", "9", "10", "11"}
 
-# 節點大小是 1：中心距離小於 NODE_GAP 就會碰在一起。
+# 節點大小是 1：中心距離小於 NODE_GAP 就會碰在一起。有 `size` 的節點照兩個節點的
+# 平均大小等比例放大或縮小（公會設施的版面用到，2026-12-12）。
 NODE_GAP = 1.15
-# 連線離其他節點中心小於 LINE_CLEAR，看起來就像也連到那個節點。
+# 連線離其他節點中心小於 LINE_CLEAR（乘上那個節點的 size），看起來就像也連到那個節點。
+# 寫了 `hide_dependency_lines: true` 的任務不畫連到它的線，不檢查。
 LINE_CLEAR = 0.55
 
 ID_DEF_RE = re.compile(r'^\s*id: "([0-9A-F]{16})"', re.M)
@@ -53,11 +55,14 @@ def parse_quests(text):
         x = re.search(r"\n\t\tx: (-?[0-9.]+)d", block)
         y = re.search(r"\n\t\ty: (-?[0-9.]+)d", block)
         deps = re.search(r"\n\t\tdependencies: \[(.*?)\]", block, re.S)
+        size = re.search(r"\n\t\tsize: (-?[0-9.]+)d", block)
         quests[qid.group(1)] = {
             "title": title.group(1) if title else qid.group(1),
             "x": float(x.group(1)) if x else 0.0,
             "y": float(y.group(1)) if y else 0.0,
             "deps": re.findall(r'"([0-9A-F]{16})"', deps.group(1)) if deps else [],
+            "size": float(size.group(1)) if size else 1.0,
+            "hide_lines": "\n\t\thide_dependency_lines: true" in block,
         }
     return quests
 
@@ -81,12 +86,14 @@ def check_layout(name, quests):
         for b in ids[i + 1:]:
             qa, qb = quests[a], quests[b]
             d = math.hypot(qa["x"] - qb["x"], qa["y"] - qb["y"])
-            if d < NODE_GAP:
+            if d < NODE_GAP * (qa["size"] + qb["size"]) / 2:
                 errors.append(
                     f"{name}: 節點重疊（距離 {d:.2f}）：{qa['title']} ({qa['x']}, {qa['y']}) / "
                     f"{qb['title']} ({qb['x']}, {qb['y']})"
                 )
     for cid, child in quests.items():
+        if child["hide_lines"]:
+            continue
         for pid in child["deps"]:
             parent = quests.get(pid)
             if parent is None:
@@ -95,7 +102,7 @@ def check_layout(name, quests):
                 if oid in (cid, pid):
                     continue
                 d = seg_dist((other["x"], other["y"]), (parent["x"], parent["y"]), (child["x"], child["y"]))
-                if d < LINE_CLEAR:
+                if d < LINE_CLEAR * other["size"]:
                     errors.append(
                         f"{name}: 連線 {parent['title']} → {child['title']} 穿過 "
                         f"{other['title']} ({other['x']}, {other['y']})，距離 {d:.2f}"

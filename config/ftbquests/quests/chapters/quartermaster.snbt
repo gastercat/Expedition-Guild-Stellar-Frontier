@@ -12,6 +12,8 @@
 		description: ["軍需處的櫃檯只收星輝幣。上面一排是交易所入門，教你錢包、ATM、玩家交易和拍賣所；下面是商店，跟著章節一排一排開放。合約板收的東西這裡不賣，金蘋果和遺物鑑定這種好東西有限購。"]
 		icon: "minecraft:barrel"
 		id: "4100000000000017"
+		shape: "octagon"
+		size: 1.6d
 		tasks: [{
 			id: "4200000000000017"
 			title: "看過軍需處"
@@ -19,24 +21,28 @@
 		}]
 		title: "軍需處"
 		x: 0.0d
-		y: -5.0d
+		y: -4.4d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["軍需處的日常補給。金蘋果和遺物鑑定有限購，其他的錢夠就能買。"]
+		hide_dependency_lines: true
 		icon: "waystones:return_scroll"
 		id: "4100000000000018"
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "4200000000000018"
 			title: "看過補給課"
 			type: "checkmark"
 		}]
 		title: "補給課"
-		x: -27.0d
-		y: -2.4d
+		x: -6.4d
+		y: -1.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000018"]
 		description: ["遠征被圍住的時候，撕一張就回本部。價格 2 枚星輝幣。（Ch1 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "waystones:return_scroll"
 		id: "4100000000000019"
 		rewards: [{
@@ -45,6 +51,8 @@
 			item: "waystones:return_scroll"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 2L
@@ -54,12 +62,13 @@
 			type: "item"
 		}]
 		title: "回城卷軸 ×2"
-		x: -29.2d
-		y: -1.6d
+		x: -4.9d
+		y: -1.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000018"]
 		description: ["修裝備、上附魔都用得到。價格 3 枚星輝幣。（Ch1 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:experience_bottle"
 		id: "410000000000001A"
 		rewards: [{
@@ -68,6 +77,8 @@
 			item: "minecraft:experience_bottle"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 3L
@@ -77,12 +88,13 @@
 			type: "item"
 		}]
 		title: "經驗瓶 ×16"
-		x: -28.3d
-		y: -0.5d
+		x: -3.8d
+		y: -1.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000018", "2A0000000000001D"]
 		description: ["可以傳到任何一座你啟動過的 Waystone，據點之間跑腿用。價格 4 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "waystones:warp_scroll"
 		id: "410000000000001B"
 		rewards: [{
@@ -91,6 +103,8 @@
 			item: "waystones:warp_scroll"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 4L
@@ -100,12 +114,13 @@
 			type: "item"
 		}]
 		title: "傳送卷軸"
-		x: -27.0d
-		y: -0.1d
+		x: -2.7d
+		y: -1.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000018", "3C00000000000001"]
 		description: ["打 Boss 的保命糧。公會的存量有限，一個遊戲日只賣一次。價格 6 枚星輝幣。買完要等 20 分鐘才能再買。（Ch3 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:golden_apple"
 		id: "410000000000001C"
 		repeat_cooldown: 1200
@@ -115,6 +130,8 @@
 			item: "minecraft:golden_apple"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 6L
@@ -124,12 +141,13 @@
 			type: "item"
 		}]
 		title: "金蘋果 ×2"
-		x: -25.7d
-		y: -0.5d
+		x: -1.6d
+		y: -1.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000018", "3C00000000000001"]
 		description: ["沒有頭像也能鑑定一次，抽的是 Naga、Lich 那個基本池。鑑定師很忙，三個遊戲日只接一次。價格 20 枚星輝幣。買完要等 60 分鐘才能再買。（Ch3 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:item_frame"
 		id: "410000000000001D"
 		repeat_cooldown: 3600
@@ -138,6 +156,8 @@
 			table_id: 7998392938210001057L
 			type: "random"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 20L
@@ -147,25 +167,29 @@
 			type: "item"
 		}]
 		title: "遺物鑑定：基本池"
-		x: -24.8d
-		y: -1.6d
+		x: -0.5d
+		y: -1.2d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["Sophisticated Backpacks 的升級，自己做得出來，在這裡買省得跑材料。"]
+		hide_dependency_lines: true
 		icon: "sophisticatedbackpacks:magnet_upgrade"
 		id: "410000000000001E"
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "420000000000001E"
 			title: "看過背包工坊"
 			type: "checkmark"
 		}]
 		title: "背包工坊"
-		x: -21.0d
-		y: -2.4d
+		x: -6.4d
+		y: 0.2d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000001E"]
 		description: ["附近掉在地上的東西會自己飛進背包。價格 4 枚星輝幣。（Ch1 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "sophisticatedbackpacks:magnet_upgrade"
 		id: "410000000000001F"
 		rewards: [{
@@ -174,6 +198,8 @@
 			item: "sophisticatedbackpacks:magnet_upgrade"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 4L
@@ -183,12 +209,13 @@
 			type: "item"
 		}]
 		title: "磁吸升級"
-		x: -22.9d
-		y: -1.7d
+		x: -4.9d
+		y: 0.2d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000001E"]
 		description: ["肚子餓了背包會自己餵你，打 Boss 不用分心吃東西。價格 4 枚星輝幣。（Ch1 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "sophisticatedbackpacks:feeding_upgrade"
 		id: "4100000000000020"
 		rewards: [{
@@ -197,6 +224,8 @@
 			item: "sophisticatedbackpacks:feeding_upgrade"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 4L
@@ -206,12 +235,13 @@
 			type: "item"
 		}]
 		title: "自動進食升級"
-		x: -21.8d
-		y: -0.6d
+		x: -3.8d
+		y: 0.2d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000001E", "3C00000000000001"]
 		description: ["範圍更大，還能設定要吸哪些東西。價格 10 枚星輝幣。（Ch3 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "sophisticatedbackpacks:advanced_magnet_upgrade"
 		id: "4100000000000021"
 		rewards: [{
@@ -220,6 +250,8 @@
 			item: "sophisticatedbackpacks:advanced_magnet_upgrade"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 10L
@@ -229,12 +261,13 @@
 			type: "item"
 		}]
 		title: "進階磁吸升級"
-		x: -20.2d
-		y: -0.6d
+		x: -2.7d
+		y: 0.2d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000001E", "3C00000000000001"]
 		description: ["可以設定吃什麼、什麼時候吃。價格 10 枚星輝幣。（Ch3 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "sophisticatedbackpacks:advanced_feeding_upgrade"
 		id: "4100000000000022"
 		rewards: [{
@@ -243,6 +276,8 @@
 			item: "sophisticatedbackpacks:advanced_feeding_upgrade"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 10L
@@ -252,25 +287,29 @@
 			type: "item"
 		}]
 		title: "進階自動進食升級"
-		x: -19.1d
-		y: -1.7d
+		x: -1.6d
+		y: 0.2d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["軍械改裝第一課的附魔書，公會核發，鐵砧上跟槍合在一起。換了新槍要重新上附魔的時候來這裡補。"]
+		hide_dependency_lines: true
 		icon: "minecraft:enchanted_book"
 		id: "4100000000000023"
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "4200000000000023"
 			title: "看過軍械部：第一課"
 			type: "checkmark"
 		}]
 		title: "軍械部：第一課"
-		x: -15.0d
-		y: -2.4d
+		x: 1.6d
+		y: 1.6d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000023", "3C00000000000001"]
 		description: ["對沒穿護甲的目標更痛。價格 8 枚星輝幣。（Ch3 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:enchanted_book"
 		id: "4100000000000024"
 		rewards: [{
@@ -289,6 +328,8 @@
 			title: "附魔書：空尖彈 II"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 8L
@@ -298,12 +339,13 @@
 			type: "item"
 		}]
 		title: "空尖彈 II"
-		x: -16.9d
-		y: -1.7d
+		x: 3.1d
+		y: 1.6d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000023", "3C00000000000001"]
 		description: ["子彈帶毒。價格 8 枚星輝幣。（Ch3 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:enchanted_book"
 		id: "4100000000000025"
 		rewards: [{
@@ -322,6 +364,8 @@
 			title: "附魔書：淬毒"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 8L
@@ -331,12 +375,13 @@
 			type: "item"
 		}]
 		title: "淬毒"
-		x: -15.8d
-		y: -0.6d
+		x: 4.2d
+		y: 1.6d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000023", "3C00000000000001"]
 		description: ["拿著槍走得比較快。價格 8 枚星輝幣。（Ch3 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:enchanted_book"
 		id: "4100000000000026"
 		rewards: [{
@@ -355,6 +400,8 @@
 			title: "附魔書：輕量化"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 8L
@@ -364,12 +411,13 @@
 			type: "item"
 		}]
 		title: "輕量化"
-		x: -14.2d
-		y: -0.6d
+		x: 5.3d
+		y: 1.6d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000023", "3C00000000000001"]
 		description: ["打中的目標會發光。價格 8 枚星輝幣。（Ch3 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:enchanted_book"
 		id: "4100000000000027"
 		rewards: [{
@@ -388,6 +436,8 @@
 			title: "附魔書：照明"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 8L
@@ -397,25 +447,29 @@
 			type: "item"
 		}]
 		title: "照明"
-		x: -13.1d
-		y: -1.7d
+		x: 6.4d
+		y: 1.6d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["軍械改裝第二課的附魔書，公會核發。"]
+		hide_dependency_lines: true
 		icon: "minecraft:enchanted_book"
 		id: "4100000000000028"
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "4200000000000028"
 			title: "看過軍械部：第二課"
 			type: "checkmark"
 		}]
 		title: "軍械部：第二課"
-		x: -9.0d
-		y: -2.4d
+		x: 1.6d
+		y: 3.0d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000028", "4D00000000000001"]
 		description: ["專打有護甲的目標。價格 12 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:enchanted_book"
 		id: "4100000000000029"
 		rewards: [{
@@ -434,6 +488,8 @@
 			title: "附魔書：穿甲 III"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 12L
@@ -443,12 +499,13 @@
 			type: "item"
 		}]
 		title: "穿甲 III"
-		x: -10.9d
-		y: -1.7d
+		x: 3.1d
+		y: 3.0d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000028", "4D00000000000001"]
 		description: ["打中會著火。價格 12 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:enchanted_book"
 		id: "410000000000002A"
 		rewards: [{
@@ -467,6 +524,8 @@
 			title: "附魔書：燃燒彈"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 12L
@@ -476,12 +535,13 @@
 			type: "item"
 		}]
 		title: "燃燒彈"
-		x: -9.8d
-		y: -0.6d
+		x: 4.2d
+		y: 3.0d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000028", "4D00000000000001"]
 		description: ["打中會讓目標暈頭轉向。價格 12 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:enchanted_book"
 		id: "410000000000002B"
 		rewards: [{
@@ -500,6 +560,8 @@
 			title: "附魔書：震撼彈"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 12L
@@ -509,12 +571,13 @@
 			type: "item"
 		}]
 		title: "震撼彈"
-		x: -8.2d
-		y: -0.6d
+		x: 5.3d
+		y: 3.0d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000028", "4D00000000000001"]
 		description: ["拿著槍比較不容易被打退。價格 12 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:enchanted_book"
 		id: "410000000000002C"
 		rewards: [{
@@ -533,6 +596,8 @@
 			title: "附魔書：重裝 II"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 12L
@@ -542,25 +607,29 @@
 			type: "item"
 		}]
 		title: "重裝 II"
-		x: -7.1d
-		y: -1.7d
+		x: 6.4d
+		y: 3.0d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["第 1 章的三個法術的 2 級捲軸。刻進法術書，會取代原本的 1 級。"]
+		hide_dependency_lines: true
 		icon: "irons_spellbooks:scroll"
 		id: "410000000000002D"
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "420000000000002D"
 			title: "看過奧術院：基礎進修"
 			type: "checkmark"
 		}]
 		title: "奧術院：基礎進修"
-		x: -3.0d
-		y: -2.4d
+		x: 1.6d
+		y: 4.4d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000002D", "2A0000000000001D"]
 		description: ["補得更多。價格 6 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "irons_spellbooks:scroll"
 		id: "410000000000002E"
 		rewards: [{
@@ -571,6 +640,8 @@
 			title: "捲軸：治療術 II"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 6L
@@ -580,12 +651,13 @@
 			type: "item"
 		}]
 		title: "治療術 II"
-		x: -4.9d
-		y: -1.7d
+		x: 3.1d
+		y: 4.4d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000002D", "2A0000000000001D"]
 		description: ["拖得更久。價格 6 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "irons_spellbooks:scroll"
 		id: "410000000000002F"
 		rewards: [{
@@ -596,6 +668,8 @@
 			title: "捲軸：遲緩術 II"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 6L
@@ -605,12 +679,13 @@
 			type: "item"
 		}]
 		title: "遲緩術 II"
-		x: -3.0d
-		y: -0.4d
+		x: 4.2d
+		y: 4.4d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000002D", "2A0000000000001D"]
 		description: ["打得更痛。價格 6 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "irons_spellbooks:scroll"
 		id: "4100000000000030"
 		rewards: [{
@@ -621,6 +696,8 @@
 			title: "捲軸：魔法飛彈 II"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 6L
@@ -630,25 +707,29 @@
 			type: "item"
 		}]
 		title: "魔法飛彈 II"
-		x: -1.1d
-		y: -1.7d
+		x: 5.3d
+		y: 4.4d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["第 3、4 章學到的法術的 2 級捲軸。刻進法術書，會取代原本的 1 級。"]
+		hide_dependency_lines: true
 		icon: "irons_spellbooks:scroll"
 		id: "4100000000000031"
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "4200000000000031"
 			title: "看過奧術院：進階進修"
 			type: "checkmark"
 		}]
 		title: "奧術院：進階進修"
-		x: 3.0d
-		y: -2.4d
+		x: 1.6d
+		y: 5.8d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
 		description: ["牆更長、燒得更久。價格 10 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "irons_spellbooks:scroll"
 		id: "4100000000000032"
 		rewards: [{
@@ -659,6 +740,8 @@
 			title: "捲軸：火牆術 II"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 10L
@@ -668,12 +751,13 @@
 			type: "item"
 		}]
 		title: "火牆術 II"
-		x: 0.6d
-		y: -1.5d
+		x: 3.1d
+		y: 5.8d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
 		description: ["多叫一隻幫手。價格 10 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "irons_spellbooks:scroll"
 		id: "4100000000000033"
 		rewards: [{
@@ -684,6 +768,8 @@
 			title: "捲軸：召喚惱鬼 II"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 10L
@@ -693,12 +779,13 @@
 			type: "item"
 		}]
 		title: "召喚惱鬼 II"
-		x: 1.3d
-		y: -0.5d
+		x: 4.2d
+		y: 5.8d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
 		description: ["範圍治療補得更多。價格 10 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "irons_spellbooks:scroll"
 		id: "4100000000000034"
 		rewards: [{
@@ -709,6 +796,8 @@
 			title: "捲軸：治愈之環 II"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 10L
@@ -718,12 +807,13 @@
 			type: "item"
 		}]
 		title: "治愈之環 II"
-		x: 2.4d
-		y: 0.1d
+		x: 5.3d
+		y: 5.8d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
 		description: ["打得更痛。價格 10 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "irons_spellbooks:scroll"
 		id: "4100000000000035"
 		rewards: [{
@@ -734,6 +824,8 @@
 			title: "捲軸：雷鳴長槍 II"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 10L
@@ -743,12 +835,13 @@
 			type: "item"
 		}]
 		title: "雷鳴長槍 II"
-		x: 3.6d
-		y: 0.1d
+		x: 6.4d
+		y: 5.8d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
 		description: ["凍得更久。價格 10 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "irons_spellbooks:scroll"
 		id: "4100000000000036"
 		rewards: [{
@@ -759,6 +852,8 @@
 			title: "捲軸：刺骨寒風 II"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 10L
@@ -768,12 +863,13 @@
 			type: "item"
 		}]
 		title: "刺骨寒風 II"
-		x: 4.7d
-		y: -0.5d
+		x: 7.5d
+		y: 5.8d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
 		description: ["護盾更厚。價格 10 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "irons_spellbooks:scroll"
 		id: "4100000000000037"
 		rewards: [{
@@ -784,6 +880,8 @@
 			title: "捲軸：神聖守護 II"
 			type: "command"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 10L
@@ -793,25 +891,29 @@
 			type: "item"
 		}]
 		title: "神聖守護 II"
-		x: 5.4d
-		y: -1.5d
+		x: 8.6d
+		y: 5.8d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["奧術院調的戰鬥藥劑，三個職業都喝得到。"]
+		hide_dependency_lines: true
 		icon: "irons_spellbooks:oakskin_elixir"
 		id: "4100000000000038"
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "4200000000000038"
 			title: "看過藥劑櫃"
 			type: "checkmark"
 		}]
 		title: "藥劑櫃"
-		x: 9.0d
-		y: -2.4d
+		x: -6.4d
+		y: 1.6d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000038", "2A0000000000001D"]
 		description: ["皮膚像樹皮一樣硬，受到的傷害變少。價格 2 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "irons_spellbooks:oakskin_elixir"
 		id: "4100000000000039"
 		rewards: [{
@@ -820,6 +922,8 @@
 			item: "irons_spellbooks:oakskin_elixir"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 2L
@@ -829,12 +933,13 @@
 			type: "item"
 		}]
 		title: "橡木皮藥劑"
-		x: 6.8d
-		y: -1.6d
+		x: -4.9d
+		y: 1.6d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000038", "2A0000000000001D"]
 		description: ["有機會閃開攻擊。價格 2 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "irons_spellbooks:evasion_elixir"
 		id: "410000000000003A"
 		rewards: [{
@@ -843,6 +948,8 @@
 			item: "irons_spellbooks:evasion_elixir"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 2L
@@ -852,12 +959,13 @@
 			type: "item"
 		}]
 		title: "閃避藥劑"
-		x: 7.7d
-		y: -0.5d
+		x: -3.8d
+		y: 1.6d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000038", "2A0000000000001D"]
 		description: ["溜過去或撤退用。價格 2 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "irons_spellbooks:invisibility_elixir"
 		id: "410000000000003B"
 		rewards: [{
@@ -866,6 +974,8 @@
 			item: "irons_spellbooks:invisibility_elixir"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 2L
@@ -875,12 +985,13 @@
 			type: "item"
 		}]
 		title: "隱身藥劑"
-		x: 9.0d
-		y: -0.1d
+		x: -2.7d
+		y: 1.6d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000038", "4D00000000000001"]
 		description: ["效果更強的橡木皮。價格 5 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "irons_spellbooks:greater_oakskin_elixir"
 		id: "410000000000003C"
 		rewards: [{
@@ -889,6 +1000,8 @@
 			item: "irons_spellbooks:greater_oakskin_elixir"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 5L
@@ -898,12 +1011,13 @@
 			type: "item"
 		}]
 		title: "強效橡木皮藥劑"
-		x: 10.3d
-		y: -0.5d
+		x: -1.6d
+		y: 1.6d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000038", "4D00000000000001"]
 		description: ["效果更強的閃避。價格 5 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "irons_spellbooks:greater_evasion_elixir"
 		id: "410000000000003D"
 		rewards: [{
@@ -912,6 +1026,8 @@
 			item: "irons_spellbooks:greater_evasion_elixir"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 5L
@@ -921,25 +1037,29 @@
 			type: "item"
 		}]
 		title: "強效閃避藥劑"
-		x: 11.2d
-		y: -1.6d
+		x: -0.5d
+		y: 1.6d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["Apotheosis 的附魔台要靠書架撐等級，地獄書架以上的書架配方都要一枚公會印記。印記照章節開放，一次 4 枚。"]
+		hide_dependency_lines: true
 		icon: "egsf:shelf_seal_tidefire"
 		id: "410000000000003E"
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "420000000000003E"
 			title: "看過書架印記"
 			type: "checkmark"
 		}]
 		title: "書架印記"
-		x: 15.0d
-		y: -2.4d
+		x: -6.4d
+		y: 3.0d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000003E", "2A0000000000001D"]
 		description: ["地獄書架、海洋書架用的。附魔台的上限從 30 級拉到 45 級，灌注之後再高一點。價格 6 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "egsf:shelf_seal_tidefire"
 		id: "410000000000003F"
 		rewards: [{
@@ -948,6 +1068,8 @@
 			item: "egsf:shelf_seal_tidefire"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 6L
@@ -957,12 +1079,13 @@
 			type: "item"
 		}]
 		title: "熔潮印記 ×4"
-		x: 13.1d
-		y: -1.7d
+		x: -4.9d
+		y: 3.0d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000003E", "3C00000000000001"]
 		description: ["熾焰、輝光地獄書架，水晶、海心海洋書架用的。附魔台的上限到 60 級。價格 10 枚星輝幣。（Ch3 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "egsf:shelf_seal_blazecrystal"
 		id: "4100000000000040"
 		rewards: [{
@@ -971,6 +1094,8 @@
 			item: "egsf:shelf_seal_blazecrystal"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 10L
@@ -980,12 +1105,13 @@
 			type: "item"
 		}]
 		title: "熾晶印記 ×4"
-		x: 14.2d
-		y: -0.6d
+		x: -3.8d
+		y: 3.0d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000003E", "4D00000000000001"]
 		description: ["深淵書架、幽匿書架用的。幽匿書架還要伏守者的觸鬚。附魔台的上限到 80 級。價格 14 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "egsf:shelf_seal_abyss"
 		id: "4100000000000041"
 		rewards: [{
@@ -994,6 +1120,8 @@
 			item: "egsf:shelf_seal_abyss"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 14L
@@ -1003,12 +1131,13 @@
 			type: "item"
 		}]
 		title: "深淵印記 ×4"
-		x: 15.8d
-		y: -0.6d
+		x: -2.7d
+		y: 3.0d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000003E", "5D00000000000001"]
 		description: ["終界書架用的。附魔台的上限到 100 級，也就是 Apotheosis 的頂。價格 20 枚星輝幣。（Ch5 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "egsf:shelf_seal_end"
 		id: "4100000000000042"
 		rewards: [{
@@ -1017,6 +1146,8 @@
 			item: "egsf:shelf_seal_end"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 20L
@@ -1026,25 +1157,29 @@
 			type: "item"
 		}]
 		title: "終界印記 ×4"
-		x: 16.9d
-		y: -1.7d
+		x: -1.6d
+		y: 3.0d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["前鋒的附魔附魔台都打得出來，這裡賣的是不用碰運氣、指定要哪一本。等級不會超過那一章附魔台打得到的。"]
+		hide_dependency_lines: true
 		icon: "minecraft:enchanted_book"
 		id: "4100000000000043"
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "4200000000000043"
 			title: "看過鍛造部：第一課"
 			type: "checkmark"
 		}]
 		title: "鍛造部：第一課"
-		x: 21.0d
-		y: -2.4d
+		x: 1.6d
+		y: -1.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000043", "2A0000000000001D"]
 		description: ["砍得更痛，什麼都砍。價格 6 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:enchanted_book"
 		id: "4100000000000044"
 		rewards: [{
@@ -1063,6 +1198,8 @@
 			title: "附魔書：鋒利 IV"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 6L
@@ -1072,12 +1209,13 @@
 			type: "item"
 		}]
 		title: "鋒利 IV"
-		x: 19.1d
-		y: -1.7d
+		x: 3.1d
+		y: -1.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000043", "2A0000000000001D"]
 		description: ["什麼傷害都少吃一點。價格 6 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:enchanted_book"
 		id: "4100000000000045"
 		rewards: [{
@@ -1096,6 +1234,8 @@
 			title: "附魔書：保護 III"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 6L
@@ -1105,12 +1245,13 @@
 			type: "item"
 		}]
 		title: "保護 III"
-		x: 20.2d
-		y: -0.6d
+		x: 4.2d
+		y: -1.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000043", "2A0000000000001D"]
 		description: ["大傢伙揮一下就掉一格耐久，這本讓它撐久一點。價格 6 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:enchanted_book"
 		id: "4100000000000046"
 		rewards: [{
@@ -1129,6 +1270,8 @@
 			title: "附魔書：耐久 III"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 6L
@@ -1138,12 +1281,13 @@
 			type: "item"
 		}]
 		title: "耐久 III"
-		x: 21.8d
-		y: -0.6d
+		x: 5.3d
+		y: -1.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000043", "3C00000000000001"]
 		description: ["砍中的目標會著火。價格 8 枚星輝幣。（Ch3 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:enchanted_book"
 		id: "4100000000000047"
 		rewards: [{
@@ -1162,6 +1306,8 @@
 			title: "附魔書：火焰附加 II"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 8L
@@ -1171,25 +1317,29 @@
 			type: "item"
 		}]
 		title: "火焰附加 II"
-		x: 22.9d
-		y: -1.7d
+		x: 6.4d
+		y: -1.2d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["站在最前面的人要的東西。胸甲的兩本是 Apotheosis 的附魔，附魔台很難打出來。"]
+		hide_dependency_lines: true
 		icon: "minecraft:enchanted_book"
 		id: "4100000000000048"
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "4200000000000048"
 			title: "看過鍛造部：第二課"
 			type: "checkmark"
 		}]
 		title: "鍛造部：第二課"
-		x: 27.0d
-		y: -2.4d
+		x: 1.6d
+		y: 0.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000048", "4D00000000000001"]
 		description: ["原版的頂，再上去要自己去附魔台打。價格 12 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:enchanted_book"
 		id: "4100000000000049"
 		rewards: [{
@@ -1208,6 +1358,8 @@
 			title: "附魔書：鋒利 V"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 12L
@@ -1217,12 +1369,13 @@
 			type: "item"
 		}]
 		title: "鋒利 V"
-		x: 25.1d
-		y: -1.7d
+		x: 3.1d
+		y: 0.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000048", "4D00000000000001"]
 		description: ["原版的頂，扛 Boss 的基本盤。價格 12 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:enchanted_book"
 		id: "410000000000004A"
 		rewards: [{
@@ -1241,6 +1394,8 @@
 			title: "附魔書：保護 IV"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 12L
@@ -1250,12 +1405,13 @@
 			type: "item"
 		}]
 		title: "保護 IV"
-		x: 26.2d
-		y: -0.6d
+		x: 4.2d
+		y: 0.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000048", "4D00000000000001"]
 		description: ["胸甲用。打你的人會被凍慢，隊友比較好收尾。價格 12 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:enchanted_book"
 		id: "410000000000004B"
 		rewards: [{
@@ -1274,6 +1430,8 @@
 			title: "附魔書：冰刺 II"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 12L
@@ -1283,12 +1441,13 @@
 			type: "item"
 		}]
 		title: "冰刺 II"
-		x: 27.8d
-		y: -0.6d
+		x: 5.3d
+		y: 0.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000048", "5D00000000000001"]
 		description: ["胸甲用。挨打的時候會暴怒：自己先掉一顆多心，換來 25 秒的抗性、力量和速度，冷卻 45 秒。價格 16 枚星輝幣。（Ch5 完成後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:enchanted_book"
 		id: "410000000000004C"
 		rewards: [{
@@ -1307,6 +1466,8 @@
 			title: "附魔書：狂戰士之怒"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 16L
@@ -1316,8 +1477,8 @@
 			type: "item"
 		}]
 		title: "狂戰士之怒"
-		x: 28.9d
-		y: -1.7d
+		x: 6.4d
+		y: 0.2d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["星輝幣多了很佔格子，做個錢包裝起來。錢包裡的錢在 ATM、玩家商店和拍賣所都能直接付，背包左邊會多一個錢包欄，放進去就不佔格子了。"]
@@ -1343,7 +1504,7 @@
 		}]
 		title: "交易所入門：錢包"
 		x: -3.0d
-		y: -6.4d
+		y: -2.9d
 	}, {
 		dependencies: ["410000000000004D"]
 		description: ["鐵、玻璃片和紅石就做得出來。打開 ATM 可以換開或湊整星輝幣、白金、星界三種面額，也可以把錢存進銀行帳戶，出門打 Boss 就不怕死掉噴錢。"]
@@ -1369,7 +1530,7 @@
 		}]
 		title: "交易所入門：ATM"
 		x: -1.5d
-		y: -6.4d
+		y: -2.9d
 	}, {
 		dependencies: ["410000000000004E"]
 		description: ["想跟隊友換東西，在聊天框打 /lctrade 對方的名字，對方點聊天框裡的訊息接受。兩邊各放要給的東西和錢，雙方都按確認才會成交，誰也坑不了誰。交易完回來打勾。"]
@@ -1388,7 +1549,7 @@
 		}]
 		title: "交易所入門：面對面交易"
 		x: 0.0d
-		y: -6.4d
+		y: -2.9d
 	}, {
 		dependencies: ["410000000000004F"]
 		description: ["人不在線上也能做生意：做一台販賣機擺好，右鍵打開，把貨放進庫存，在交易分頁設好每一格的價格。別人投錢就自動成交，錢存在機器裡，回來再收。網路販賣機的商品還會出現在大家的交易終端上。"]
@@ -1414,7 +1575,7 @@
 		}]
 		title: "交易所入門：開店"
 		x: 1.5d
-		y: -6.4d
+		y: -2.9d
 	}, {
 		dependencies: ["4100000000000050"]
 		description: ["拍賣台用木頭和玻璃就做得出來，右鍵打開就是全伺服器共用的拍賣所：可以看所有人刊登的拍賣、出價，或是自己上架。上架要付 1 枚星輝幣，成交時公會抽 5%。好東西丟拍賣，小東西直接面對面交易就好。之後用終界之眼做一台交易終端，走到哪都能逛拍賣所和大家的網路販賣機。"]
@@ -1440,7 +1601,7 @@
 		}]
 		title: "交易所入門：拍賣所"
 		x: 3.0d
-		y: -6.4d
+		y: -2.9d
 	}]
 	title: "軍需處"
 }
