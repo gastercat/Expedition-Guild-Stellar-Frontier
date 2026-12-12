@@ -256,9 +256,9 @@
 		y: 4.2d
 	}, {
 		dependencies: ["2A00000000000001"]
-		description: ["別等到打 Boss 打到一半才發現肚子餓。麵包、燃料和火把，炊事部都要先看過。"]
+		description: ["別等到打 Boss 打到一半才發現肚子餓。炊事部的遠征便當是漢堡：麵包夾牛肉餅，再加生菜、番茄和洋蔥。牛肉用刀在砧板上切成牛絞肉，丟進 Ch1 發的煎鍋煎成牛肉餅；高麗菜、番茄、洋蔥在野外找得到野生的，敲下來就有種子。做好便當和火把拿來，炊事部就送你一口烹飪鍋，之後的燉菜和麵食都靠它。"]
 		hide_dependency_lines: true
-		icon: "minecraft:cooked_beef"
+		icon: "farmersdelight:hamburger"
 		id: "2A00000000000012"
 		rewards: [{
 			id: "2E00000000000002"
@@ -268,16 +268,10 @@
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
-			count: 6
+			count: 3
 			id: "2A00000000000015"
-			item: "minecraft:bread"
-			title: "準備麵包"
-			type: "item"
-		}, {
-			count: 4
-			id: "2A00000000000016"
-			item: "minecraft:coal"
-			title: "準備燃料"
+			item: "farmersdelight:hamburger"
+			title: "做 3 個漢堡"
 			type: "item"
 		}, {
 			count: 16
@@ -360,7 +354,7 @@
 		y: 3.0d
 	}, {
 		dependencies: ["53EDAF1D0D56C217"]
-		description: ["後勤部專門把各部門要的東西做成產線：奧術院的墨水、炊事部的麵團，以後還有軍械部的子彈。壓力機負責壓，攪拌器負責拌，後勤部要一台機械攪拌器架在工作盆上面，三個職業的補給都要從這裡出來。記得接上水車的動力，不轉的攪拌器只是裝飾品。"]
+		description: ["後勤部專門把各部門要的東西做成產線：奧術院的墨水、炊事部的麵食，以後還有軍械部的子彈。壓力機負責壓，攪拌器負責拌，後勤部要一台機械攪拌器架在工作盆上面，三個職業的補給都要從這裡出來。記得接上水車的動力，不轉的攪拌器只是裝飾品。"]
 		icon: "create:mechanical_mixer"
 		id: "2A00000000000021"
 		rewards: [{
@@ -415,13 +409,13 @@
 		y: -2.4d
 	}, {
 		dependencies: ["2A00000000000021"]
-		description: ["前鋒站在最前面，肚子也餓得最快。小麥丟進石磨磨成小麥粉，再跟一桶水一起倒進工作盆，攪拌器就會拌出麵團。拿去烤一烤，就是量產的遠征便當。"]
-		icon: "create:dough"
+		description: ["前鋒站在最前面，肚子也餓得最快，炊事部決定改吃麵。小麥丟進石磨磨成小麥粉，再跟一桶水一起倒進工作盆，攪拌器就會拌出麵團；麵團放上砧板用刀切，就是生義麵。番茄丟進工作盆，攪拌器也拌得出番茄醬。最後把生義麵、番茄醬和牛絞肉放進烹飪鍋，煮出肉丸義麵，這就是量產的遠征伙食。"]
+		icon: "farmersdelight:pasta_with_meatballs"
 		id: "2A00000000000029"
 		rewards: [{
-			count: 6
+			count: 4
 			id: "2A0000000000002C"
-			item: "minecraft:bread"
+			item: "farmersdelight:hamburger"
 			type: "item"
 		}]
 		shape: "circle"
@@ -437,13 +431,25 @@
 			item: "create:dough"
 			title: "拌出 4 個麵團"
 			type: "item"
+		}, {
+			count: 4
+			id: "2A00000000000060"
+			item: "farmersdelight:raw_pasta"
+			title: "切出 4 份生義麵"
+			type: "item"
+		}, {
+			count: 2
+			id: "2A00000000000061"
+			item: "farmersdelight:pasta_with_meatballs"
+			title: "煮出 2 份肉丸義麵"
+			type: "item"
 		}]
-		title: "後勤部：麵團量產"
+		title: "後勤部：麵食量產"
 		x: 10.5d
 		y: -1.2d
 	}, {
 		dependencies: ["2A00000000000026", "2A00000000000029"]
-		description: ["墨水和便當都能自己生產了。工程部長把備用的護目鏡和扳手交給你，戴上護目鏡就看得到每台機器吃多少應力。銃士先別急，等守城演習時工程部借你們一座燃燒室、做得出黃銅，這條線就能開始做子彈。"]
+		description: ["墨水和麵食都能自己生產了。工程部長把備用的護目鏡和扳手交給你，戴上護目鏡就看得到每台機器吃多少應力。銃士先別急，等守城演習時工程部借你們一座燃燒室、做得出黃銅，這條線就能開始做子彈。"]
 		icon: "create:goggles"
 		id: "2A0000000000002D"
 		rewards: [{
