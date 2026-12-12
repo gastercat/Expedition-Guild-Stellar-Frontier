@@ -1850,7 +1850,7 @@ hash = "92485a85242f4d11e1b0666854847b2de85fe05fa9c4f5d60c7b2c915cf261d1"
 
 [[files]]
 file = "kubejs/server_scripts/eg_engravings.js"
-hash = "bb328b1cec2d5c4b1cbd43967141ac111824b3a047c1b128d4a4c86879ec03c6"
+hash = "f42a1f58086aae3c500482df18db1ae9e0ebff3b8e341efe2e4d0585caabaaae"
 
 [[files]]
 file = "kubejs/server_scripts/eg_frost_staff.js"

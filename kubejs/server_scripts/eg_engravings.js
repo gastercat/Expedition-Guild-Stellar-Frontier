@@ -54,6 +54,7 @@ const EN_FX = {
   triad: { spells: 3, windowMs: 10000, cooldownMs: 8000, multiplier: 2 }
 }
 const EN_CONFIRM_MS = 5000
+const EN_HUNT_MEMORY_MS = 5000
 const EN_SPELL_PASS_MS = 3000   // long enough for a projectile to land
 const EN_RIFT = 'irons_spellbooks:black_hole'
 const EN_ARROWS = ['minecraft:arrow', 'minecraft:spectral_arrow']
@@ -117,18 +118,22 @@ function enFrostfield(player, x, y, z) {
   player.level.addFreshEntity(ball)
 }
 
-// The new count of hits for 追獵 after a hit.
+// The new count of hits for 追獵 after a hit: another target halves it, so one
+// stray shot in a crowd does not waste the hunt, and a pause longer than
+// EN_HUNT_MEMORY_MS ends it (Project Maintainer, 2026-12-12).
 // hunt: the last hit { target, count, at }, or undefined on the first one.
 // targetId: uuid of the mob hit now. now: Date.now().
 function huntCount(hunt, targetId, now) {
-  // TODO(human)
-  return 0
+  if (!hunt || now - hunt.at > EN_HUNT_MEMORY_MS) return 1
+  if (hunt.target !== targetId) return Math.floor(hunt.count / 2) + 1
+  return hunt.count + 1
 }
 
 // weapon: 'assault' | 'marksman' | 'bow'. Returns true when the hunt is full.
 function enHuntFull(uuid, targetId, weapon) {
   const now = Date.now()
-  const count = huntCount(enHunts[uuid], targetId, now)
+  // Capped, so hits made during the cooldown do not carry over to a new target.
+  const count = Math.min(huntCount(enHunts[uuid], targetId, now), EN_FX.hunter.hits[weapon])
   enHunts[uuid] = { target: targetId, count: count, at: now }
   if (count < EN_FX.hunter.hits[weapon] || enCoolingDown(uuid, 'hunter')) return false
   enHunts[uuid].count = 0
