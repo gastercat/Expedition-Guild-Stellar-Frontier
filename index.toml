@@ -10,7 +10,7 @@ hash = "5485ed3f06ae1970be702623b88666cbc03c1cdb776c18ca471ebe9bb68a936d"
 
 [[files]]
 file = "config/apotheosis/enchantments.cfg"
-hash = "61f07f755bfbd6232ecd8d515d8d3506142a31d23975a9570f8c59d6ca94590f"
+hash = "e90687bd4197be0207bb4734846bb8453e42910fc0ed5b1cc08704bd9d9d5a92"
 
 [[files]]
 file = "config/apotheosis_modern_ragnarok-common.toml"
@@ -38,7 +38,7 @@ hash = "cf4b9410c66ff09daeb0d8f4bb8d4150ecc1f769f0098b0cc636cf599c2f61ab"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "7afaabede7ed38163405d83c7dee4af20c53d62137a01220f6b169a34a707a94"
+hash = "18a0c71fd1ecf80a2a29e66ac9ebcbc271978a70c30099af14491cd2d18b6b80"
 
 [[files]]
 file = "config/enigmaticlegacy-common.omniconf"
@@ -110,7 +110,7 @@ hash = "dc03f94d939ca88e5ab03275edf9c29e70c14f337fba0f2d947b83977663b2cf"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "01f510a6fb96ac3224015e81adb4890722483f8cd415907c924b7b975961d686"
+hash = "03d0cfe7dd5e58ec28865f29fcab8801cbcdc49056d3ecb125f7103e7f849e12"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -298,11 +298,11 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "86c4915d36e90e4d729035858f073c3ed5f0c1960b9b67908f5df396901a1201"
+hash = "ea609637f7c2e1efeba4c73d48aa2d05d712fe935530f705dd4e10b8aa04738a"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "b3b18383f3eaee16234f61100da566e3d0f3d95367fec71161f7b842fe800765"
+hash = "f3edb238bb09a312d1b5571af3093c1c0ab933e6e7f76be90779ad733164fd56"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -401,12 +401,20 @@ file = "kubejs/assets/egsf/textures/item/engraving_echo.png"
 hash = "4ba7aae062bc7e1e8841ddc3f493ea0de6a4bbbc5196edd23f25cc95f5e1ddd6"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/engraving_eclipse.png"
+hash = "1fc1efe70c336ce22e6891d53eb3bc8241143e207be00df6904f150eb007d310"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/engraving_frostfield.png"
 hash = "85b02e154ab09aea214c7455fc2bb25c23b43bed646794d1ba5611dfb4c0ea3c"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/engraving_gravity.png"
 hash = "728aaec317ba89ae5c0cedf61a59948dc72878bc20fdda949b5928706f39080c"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/engraving_higan.png"
+hash = "ac021df1121459c1d0a9fb788149a31613a44b5192cba6560b8525a6750fe5ce"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/engraving_hunter.png"
@@ -419,6 +427,10 @@ hash = "9dd2cfff471765783bce9f162dfb74244bb415b2eee62b7e718cd641580bf9c4"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/engraving_triad.png"
 hash = "4e0ec34932d7a81ec0c4d855657e0ae7f15cac90632df351ca3dd5c6254fb662"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/engraving_volley.png"
+hash = "9ce66f8733fab208c6e63d6687932c32aae65acb17ff9ea73e391ee79b7a0b71"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/ice_dragonsteel_staff.png"
@@ -913,12 +925,16 @@ file = "kubejs/assets/xaeroworldmap/lang/zh_tw.json"
 hash = "ea3fc2d42ac2a898203eae633477dffd268835a165435a40198c9b7c51b062a5"
 
 [[files]]
+file = "kubejs/client_scripts/eg_apprentice_codex_jei.js"
+hash = "dcd18bb0f4a87ef803b1394b72b1f1e22d2db9af5f75131815a89520f264d400"
+
+[[files]]
 file = "kubejs/client_scripts/eg_chinese_bridge_enable.js"
 hash = "3e68be2c1422be22c5248e0a74d11a6eccdd123ae2df7c8d7c4e47d4b4533284"
 
 [[files]]
 file = "kubejs/client_scripts/eg_engraving_tooltip.js"
-hash = "907707a8b244ff3e547a90d72dafbe17591eed48929323a9e85516113b8cfa36"
+hash = "4aa78dcc251ff7d6590775c30be32e713fb1d2203ce537eb70dc5397cd769697"
 
 [[files]]
 file = "kubejs/client_scripts/eg_gear_tier_tooltip.js"
@@ -1083,6 +1099,74 @@ hash = "0bb396962e590221184d57ec403ec8e8c7580b63865f2d09b69d8cc8cd0e929b"
 [[files]]
 file = "kubejs/data/apotheosis_modern_ragnarok/gems/core/amr/magnum.json"
 hash = "6a581fddf1f115eb66edd46ab56664330ebdd117f0366b593b68f6b44e00afbd"
+
+[[files]]
+file = "kubejs/data/apprenticecodex/errand_mage_village_houses/default.json"
+hash = "f74498097708215ee46031db7467ce3abed880ed8188eff156e81993d9787e31"
+
+[[files]]
+file = "kubejs/data/apprenticecodex/loot_tables/chests/catacombs_wall_curio_bonus.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/apprenticecodex/loot_tables/chests/dead_king_vault_curio_bonus.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/apprenticecodex/loot_tables/chests/errand_mage_house.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/apprenticecodex/loot_tables/chests/generic_curio_bonus.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/apprenticecodex/loot_tables/chests/good_curio_bonus.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/apprenticecodex/loot_tables/chests/ice_region_curio_bonus.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/apprenticecodex/loot_tables/chests/ice_spider_dungeon_curio_bonus.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/apprenticecodex/loot_tables/chests/irons_tier_two_curio_bonus.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/apprenticecodex/loot_tables/chests/isekai_travel_guidebook_bonus_chest.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/apprenticecodex/loot_tables/chests/library_endgame_curio_bonus.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/apprenticecodex/loot_tables/chests/mountain_tower_curio_bonus.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/apprenticecodex/loot_tables/chests/nature_fire_curio_bonus.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/apprenticecodex/loot_tables/chests/nether_and_trial_curio_bonus.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/apprenticecodex/loot_tables/chests/silver_chunk_special.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/apprenticecodex/loot_tables/chests/treasure_curio_bonus.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
+
+[[files]]
+file = "kubejs/data/apprenticecodex/loot_tables/magic_items/basic_curios_bonus.json"
+hash = "3e92eaba33a8c7fb36b9b4fecac1bc205c3d761e6f1798a90a3cb30ded3d9e83"
 
 [[files]]
 file = "kubejs/data/artifacts/loot_tables/chests/campsite_chest.json"
@@ -1702,15 +1786,15 @@ hash = "b77c0b7124a94f372ecfb25cc08992d24cc6770a41f0a59ce82ab853d59cc3ad"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_ignis.json"
-hash = "0cb9b8cdbd81b84151214aea40c803a8f4adfe5a174e93a08d916e4caf6136fa"
+hash = "f6cdc8fb06d610da82f72dca73c7ccf903e2529c72c0363da51827bd09a80fed"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_ignis_full.json"
-hash = "e0ac5b674626f8fea92a7f47a1c275ba1d2a549da34482eb5c503b331dec312e"
+hash = "efd468411322aebd584f9f8aa5057be5b504a6ae993d5161d674fbb8433e020b"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_ignis_squad.json"
-hash = "de54c4c36d6e93043eb358db0e121771c7a29b013aca17276d0c031c8abfd4ca"
+hash = "218482721fb0c91e49642d15cc0bd633d25a11ac150a5638d11c9f457fc6b7f6"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_lightning_dragon.json"
@@ -1726,15 +1810,15 @@ hash = "bad8fee762fbb7b560b0b502e1d49fcd62a0589ac173648a7b4a71795a56c207"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_netherite_monstrosity.json"
-hash = "352eda282306a4931497ec9ca05ec5d1b9c754f0b1559c5fc3a8661f338afc9c"
+hash = "6b83d88f06c478852431eff3991a6f94ae3b2fff5f9d53d1e7b7dc7104abbf41"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_netherite_monstrosity_full.json"
-hash = "14c8dec40fe4fc231c68f257a272eaae67731de73f57e87ca9639fb0dff871d0"
+hash = "f9766c836b8a288d886de9f4788bc6b2951266abb5eb26aead3c558381a84dc9"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch6_netherite_monstrosity_squad.json"
-hash = "b6fcaf2eabe6be0cc8d294e5d80f1e4ece44d48b5d258136c361e0c08dc5195c"
+hash = "82cc9964a4a5c5dfe2ce1837b348623c94346e722e6edb28b10cb83842a82696"
 
 [[files]]
 file = "kubejs/data/egsf/loot_tables/engravings/any.json"
@@ -1749,6 +1833,10 @@ file = "kubejs/data/egsf/loot_tables/engravings/gunner.json"
 hash = "fe0d3ad21d725186ab7e692c949d30a8e9fe8f4301864abe27126dc7ea216ae3"
 
 [[files]]
+file = "kubejs/data/egsf/loot_tables/engravings/rare.json"
+hash = "042d8e3fb6be54f1506114522483983c9bafc973a78ef3752a810b9c86694607"
+
+[[files]]
 file = "kubejs/data/egsf/loot_tables/engravings/vanguard.json"
 hash = "50ad79f8e6984428fc4b99256a5416f23a5a984e5f0fbdc4d47f9df56a196ce4"
 
@@ -1758,7 +1846,7 @@ hash = "9f3a59a432b6cfbd683c9d72d7fb3d2f263a18c8b7f642c7c72edacb0d6699e4"
 
 [[files]]
 file = "kubejs/data/egsf/loot_tables/gateway_rewards/bounty_ch6.json"
-hash = "43db0691b92e50cd95e5959e04f8e2609b14030cfb1b307009d6673d5f959349"
+hash = "a5e944aa7a2171eea1bcda15d61d6c3b5898d22985c80df83eaa358412ccc9a9"
 
 [[files]]
 file = "kubejs/data/egsf/loot_tables/gateway_rewards/ch4.json"
@@ -1771,6 +1859,10 @@ hash = "a584e7cef5829731826bc48a1ea3a8b53c2cb3329347ca69c4ec92f0275c1667"
 [[files]]
 file = "kubejs/data/egsf/loot_tables/gateway_rewards/ch6.json"
 hash = "979b5e53e91879ed4a8cf2bcd1ce1470e7cccb6311544775f941deb8940cf955"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/gateway_rewards/ch6_boss.json"
+hash = "b87d9d1f8c8629b4b43238efbca41b0c8d5229386a27298fbb00c05970350ff5"
 
 [[files]]
 file = "kubejs/data/egsf/loot_tables/iss/better_ink.json"
@@ -2013,6 +2105,10 @@ file = "kubejs/data/terramity/tags/worldgen/biome/has_structure/trial_spire_biom
 hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
 
 [[files]]
+file = "kubejs/server_scripts/eg_apprentice_codex_gates.js"
+hash = "953ab379ccc5a3ed1325e7e4cdbdc1e558360a501f36e6e536596fec208e63c1"
+
+[[files]]
 file = "kubejs/server_scripts/eg_armor_gates.js"
 hash = "1988d2310e1be745152f1ebd4ff94ee0aa4eb0178d178e979ecbefbc5906b05a"
 
@@ -2058,7 +2154,7 @@ hash = "92485a85242f4d11e1b0666854847b2de85fe05fa9c4f5d60c7b2c915cf261d1"
 
 [[files]]
 file = "kubejs/server_scripts/eg_engravings.js"
-hash = "e7e30df3ac2cefa2675f0b6e4f9547d420bb13a3ef7e4b1d86343d293e128ed3"
+hash = "40fdcec391ad40574e5b7ffad579abf595fed3e832f87501b9babead5678f9b4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_frost_staff.js"
@@ -2129,6 +2225,10 @@ file = "kubejs/server_scripts/eg_pvp_toggle.js"
 hash = "4f441b37c1c7069661deb55fd350b361f63a5908bae3bbc9468c116305ed69ba"
 
 [[files]]
+file = "kubejs/server_scripts/eg_rare_engravings.js"
+hash = "314c4a364a0dc3f7c776098c04bdea4a0f52f5ca04457525997b6feea63b2e2e"
+
+[[files]]
 file = "kubejs/server_scripts/eg_shelf_seal_recipes.js"
 hash = "23ab059ac725c1655ab8d83bfee489c8459102bf90176f1b3de270b6027ecf98"
 
@@ -2159,6 +2259,10 @@ hash = "18f6da028944807126d83796d4510bb4c0e80b4c0cf807c33f398070eea801db"
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
 hash = "1600203135a4e2995af9090a1883833617ff84c305315a1e70d648bc75854538"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_apprentice_codex.js"
+hash = "b794ae9aec735a127fab54c3a904694c9e7cbee4dfdaec2d98b55b2123133954"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_boss_medals.js"
@@ -2194,7 +2298,7 @@ hash = "9806f893246d5e8967fdcff80c0166f7a3ed4f1acb273557c67e676e6d7c8369"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_engravings.js"
-hash = "15baed3855ab463903ae67608a810fefd6f610d9e639d940aaec1019f63c91c4"
+hash = "60f0858000f85c233e379c073dc0b4db8fa915d5daff9c11cba5bd42ec640616"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_frost_staff.js"
@@ -2268,6 +2372,11 @@ metafile = true
 [[files]]
 file = "mods/appleskin.pw.toml"
 hash = "8d0321177fed4a0b48554c40158b43db62f6cdaa768f584ef6a11575dfaa6223"
+metafile = true
+
+[[files]]
+file = "mods/apprentices-codex.pw.toml"
+hash = "34963ba9e314864c2502898ea748047a495842854e321161870aba7ebadf85f3"
 metafile = true
 
 [[files]]

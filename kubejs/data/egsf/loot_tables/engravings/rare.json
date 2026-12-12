@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "name": "engraving",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "egsf:engraving_higan",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{EgNewFind:1b}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "egsf:engraving_volley",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{EgNewFind:1b}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "egsf:engraving_eclipse",
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{EgNewFind:1b}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

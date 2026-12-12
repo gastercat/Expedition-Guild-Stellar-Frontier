@@ -16,6 +16,11 @@
 //   down: eg_starforged_strike.js, eg_thunder_guns.js, eg_frost_staff.js
 //   (server) and eg_thunder_marksman.js (startup).
 //
+// Rare ones (rare: true, Project Maintainer, 2026-12-13): one per class, mixed
+// effects with Apprentice's Codex entities, no shard exchange. They only drop
+// (data/egsf/loot_tables/engravings/rare). Effects and the server-wide notice:
+// server_scripts/eg_rare_engravings.js.
+//
 // Each engraving has its own item id (no shared item told apart by NBT), so
 // shops and the auction house can list and search them. On a weapon it is the
 // string tag EgEngraving, read from String(nbt) with a regex like EgGear in
@@ -32,7 +37,10 @@ const EN_LIST = {
   hunter: { cls: 'gunner', who: '銃士', name: '追獵', desc: '盯著同一個目標打，累積夠了就補上一支穿透的魔法箭。' },
   frostfield: { cls: 'gunner', who: '銃士', name: '寒域', desc: '命中的地方炸開一片寒霜，周圍的怪都會慢下來。幾乎沒有傷害。' },
   echo: { cls: 'arcanist', who: '奧術師', name: '迴響', desc: '用法術書施法時，腳下多一圈治癒之環，站進來的隊友會回血。' },
-  triad: { cls: 'arcanist', who: '奧術師', name: '三重奏', desc: '十秒內用法術書放出三種不同的法術，就會炸開一圈加倍的霜波。' }
+  triad: { cls: 'arcanist', who: '奧術師', name: '三重奏', desc: '十秒內用法術書放出三種不同的法術，就會炸開一圈加倍的霜波。' },
+  higan: { cls: 'vanguard', who: '前鋒', rare: true, name: '彼岸', desc: '揮砍命中時在地上插一把妖刀，把怪吸過來連斬，斬完血光炸開。妖刀造成的傷害有一半變成你的血。' },
+  volley: { cls: 'gunner', who: '銃士', rare: true, name: '齊射', desc: '打空彈匣再換彈，或用弓射中三箭，身邊就會浮出一排魔法火槍輪流開火，最後劈一道連鎖閃電。' },
+  eclipse: { cls: 'arcanist', who: '奧術師', rare: true, name: '月蝕', desc: '法術書每花掉 300 法力，就放出一輪弦月。月亮炸開的地方，還會砸下一隻巨拳。' }
 }
 const EN_TAG = /EgEngraving:"([a-z]+)"/
 const EN_GEAR_TAG = /EgGear:"([^"]+)"/
@@ -85,12 +93,14 @@ global.EG_ENGRAVING = {
 StartupEvents.registry('item', event => {
   Object.keys(EN_LIST).forEach(key => {
     const e = EN_LIST[key]
-    event.create('egsf:engraving_' + key)
+    const item = event.create('egsf:engraving_' + key)
       .rarity('epic')
+      .glow(!!e.rare)
       .maxStackSize(16)
       .tooltip(Text.of({ text: e.desc, color: 'gray', italic: true }))
       .tooltip(Text.of({ text: '', extra: [{ text: e.who, color: 'aqua' }, { text: '的第 6 章公會武器可以刻。會取代武器原本的特效，刻了就拆不下來。', color: 'dark_gray' }] }))
       .tooltip(Text.of({ text: '主手拿星紋、副手拿武器，蹲下按右鍵。', color: 'yellow' }))
+    if (e.rare) item.tooltip(Text.of({ text: '稀有星紋：碎片拼不出來，只有第 6 章的 Boss 討伐令和詞綴懸賞會掉。', color: 'gold' }))
   })
   event.create('egsf:engraving_shard')
     .rarity('rare')

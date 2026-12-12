@@ -204,3 +204,4 @@ key_gnetum.config.keyMapping:key.keyboard.end
 key_cos.key.opencosarmorinventory:key.keyboard.unknown
 key_key.ad_astra.toggle_suit_flight:key.keyboard.v
 key_key.ad_astra.open_radio:key.keyboard.r
+key_key.apprenticecodex.quickcast_cartridge:key.keyboard.unknown
