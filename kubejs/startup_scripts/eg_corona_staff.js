@@ -32,6 +32,16 @@
 //   BuilderBase.formattedDisplayName(Component).
 // - Text.of(map) reads text, color, italic and extra (TextWrapper.of).
 // First use of all of these: confirm the name, lore and stats in game.
+//
+// Item type irons_spells_js:staff (2026-12-13, Project Maintainer: hold it
+// upright like Iron's blood staff): CustomStaff extends Iron's StaffItem, so
+// the arm is raised (StaffArmPose) and right-click casts the selected spell,
+// as with the Ch2-4 staves. setTier takes the attributes; modifyAttribute only
+// works on KubeJS's own BasicItemJS. So does formattedDisplayName, so the name
+// comes from the lang files and kubejs/client_scripts/eg_staff_names.js puts
+// the gradient back in the tooltip. Source: irons_spells_js 6.5-3.16-r3,
+// CustomStaff$Builder, javap. setEnchantmentValue(0): the enchanting table
+// keeps refusing it, as before (the builder's default is 20).
 
 const CORONA_ID = 'egsf:corona_judgment'
 const CORONA_NAME = '日冕聖裁 · 焚天'
@@ -58,19 +68,23 @@ function coronaGradientName() {
   return Text.of({ text: '', italic: false, extra: parts })
 }
 
+global.EG_STAFF_NAMES = global.EG_STAFF_NAMES || {}
+global.EG_STAFF_NAMES[CORONA_ID] = coronaGradientName()
+
 StartupEvents.registry('item', event => {
-  event.create(CORONA_ID)
-    .formattedDisplayName(coronaGradientName())
+  event.create(CORONA_ID, 'irons_spells_js:staff')
     .parentModel('egsf:item/corona_judgment_model')
     .unstackable()
     .rarity('epic')
     .tooltip(Text.of({ text: '日冕燃起之時，裁決便隨烈焰降下。', color: 'gold', italic: true }))
     .tooltip(Text.of({ text: '以火龍之心為芯、龍骨為杖、金冕為冠，', color: 'gray', italic: true }))
     .tooltip(Text.of({ text: '公會只把它交給親眼看著火龍墜落的奧術師。', color: 'gray', italic: true }))
-    .modifyAttribute('minecraft:generic.attack_damage', 'egsf_corona_attack_damage', 7, 'addition')
-    .modifyAttribute('minecraft:generic.attack_speed', 'egsf_corona_attack_speed', -2.5, 'addition')
-    .modifyAttribute('irons_spellbooks:spell_power', 'egsf_corona_spell_power', 0.12, 'multiply_base')
-    .modifyAttribute('irons_spellbooks:fire_spell_power', 'egsf_corona_fire_power', 0.15, 'multiply_base')
-    .modifyAttribute('irons_spellbooks:cast_time_reduction', 'egsf_corona_cast_time', 0.10, 'multiply_base')
-    .modifyAttribute('irons_spellbooks:cooldown_reduction', 'egsf_corona_cooldown', 0.10, 'multiply_base')
+    .setEnchantmentValue(0)
+    .setTier(tier => tier
+      .setDamage(7)
+      .setSpeed(-2.5)
+      .addAttribute('irons_spellbooks:spell_power', 0.12, 'multiply_base')
+      .addAttribute('irons_spellbooks:fire_spell_power', 0.15, 'multiply_base')
+      .addAttribute('irons_spellbooks:cast_time_reduction', 0.10, 'multiply_base')
+      .addAttribute('irons_spellbooks:cooldown_reduction', 0.10, 'multiply_base'))
 })

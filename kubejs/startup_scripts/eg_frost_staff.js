@@ -28,6 +28,16 @@
 // parentModel, unstackable, rarity, tooltip, formattedDisplayName, Text.of.
 // irons_spellbooks:ice_spell_power: Iron's AttributeRegistry (3.16.4).
 // Names are prefixed with frost because startup scripts share one scope.
+//
+// Item type irons_spells_js:staff (2026-12-13, Project Maintainer: hold it
+// upright like Iron's blood staff): CustomStaff extends Iron's StaffItem, so
+// the arm is raised (StaffArmPose) and right-click casts the selected spell,
+// as with the Ch2-4 staves. setTier takes the attributes; modifyAttribute only
+// works on KubeJS's own BasicItemJS. So does formattedDisplayName, so the name
+// comes from the lang files and kubejs/client_scripts/eg_staff_names.js puts
+// the gradient back in the tooltip. Source: irons_spells_js 6.5-3.16-r3,
+// CustomStaff$Builder, javap. setEnchantmentValue(0): the enchanting table
+// keeps refusing it, as before (the builder's default is 20).
 
 const FROST_STAFF_ID = 'egsf:ice_dragonsteel_staff'
 const FROST_STAFF_NAME = '霜淵聖諭 · 凜冬'
@@ -52,19 +62,23 @@ function frostStaffName() {
   return Text.of({ text: '', italic: false, extra: parts })
 }
 
+global.EG_STAFF_NAMES = global.EG_STAFF_NAMES || {}
+global.EG_STAFF_NAMES[FROST_STAFF_ID] = frostStaffName()
+
 StartupEvents.registry('item', event => {
-  event.create(FROST_STAFF_ID)
-    .formattedDisplayName(frostStaffName())
+  event.create(FROST_STAFF_ID, 'irons_spells_js:staff')
     .parentModel('egsf:item/ice_dragonsteel_staff_model')
     .unstackable()
     .rarity('epic')
     .tooltip(Text.of({ text: '冬天不是季節，是它下的命令。', color: 'aqua', italic: true }))
     .tooltip(Text.of({ text: '以冰龍鋼為骨、冰龍心為芯，', color: 'gray', italic: true }))
     .tooltip(Text.of({ text: '每念一道咒，腳下就結一圈霜。', color: 'gray', italic: true }))
-    .modifyAttribute('minecraft:generic.attack_damage', 'egsf_frost_attack_damage', 8, 'addition')
-    .modifyAttribute('minecraft:generic.attack_speed', 'egsf_frost_attack_speed', -2.5, 'addition')
-    .modifyAttribute('irons_spellbooks:spell_power', 'egsf_frost_spell_power', 0.18, 'multiply_base')
-    .modifyAttribute('irons_spellbooks:ice_spell_power', 'egsf_frost_ice_power', 0.20, 'multiply_base')
-    .modifyAttribute('irons_spellbooks:cast_time_reduction', 'egsf_frost_cast_time', 0.12, 'multiply_base')
-    .modifyAttribute('irons_spellbooks:cooldown_reduction', 'egsf_frost_cooldown', 0.12, 'multiply_base')
+    .setEnchantmentValue(0)
+    .setTier(tier => tier
+      .setDamage(8)
+      .setSpeed(-2.5)
+      .addAttribute('irons_spellbooks:spell_power', 0.18, 'multiply_base')
+      .addAttribute('irons_spellbooks:ice_spell_power', 0.20, 'multiply_base')
+      .addAttribute('irons_spellbooks:cast_time_reduction', 0.12, 'multiply_base')
+      .addAttribute('irons_spellbooks:cooldown_reduction', 0.12, 'multiply_base'))
 })

@@ -877,6 +877,10 @@ file = "kubejs/client_scripts/eg_spyglass_tooltip.js"
 hash = "725b37852c530f9089637daa82f6193f51a46189790c338eaa793ac0cccfe3a0"
 
 [[files]]
+file = "kubejs/client_scripts/eg_staff_names.js"
+hash = "835b919bccd8acff122a8c127886769131a12114d556b9752ebc1139b0fa7151"
+
+[[files]]
 file = "kubejs/client_scripts/eg_thunder_bow_aim.js"
 hash = "a72eedb725ad28df4fe955008e182c128b0b460d625d3ca75a930a5e8f04c77c"
 
@@ -1850,7 +1854,7 @@ hash = "92485a85242f4d11e1b0666854847b2de85fe05fa9c4f5d60c7b2c915cf261d1"
 
 [[files]]
 file = "kubejs/server_scripts/eg_engravings.js"
-hash = "f42a1f58086aae3c500482df18db1ae9e0ebff3b8e341efe2e4d0585caabaaae"
+hash = "e7e30df3ac2cefa2675f0b6e4f9547d420bb13a3ef7e4b1d86343d293e128ed3"
 
 [[files]]
 file = "kubejs/server_scripts/eg_frost_staff.js"
@@ -1966,7 +1970,7 @@ hash = "332a520a25f0df191993169c1cc67b9bc30ad22e6a39f2f17adec0313299dd0b"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_corona_staff.js"
-hash = "22f4317cea8de5523da665864d3285f132b90af226ab0ad323ec771a49001ecd"
+hash = "90424b184ef3282c97f588534d70e62af4129db2bc1a21d50c195cd52516f5b6"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dimension_gates.js"
@@ -1986,7 +1990,7 @@ hash = "6ea1e0aa39795a5c0592e9f450d6d8643330b6a0f26e6846a919cfa9a2fa7522"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_frost_staff.js"
-hash = "908373c24c717a5f4aa38d3a8d78db90084c08b3fb97bf27c24c134aa8a9306d"
+hash = "093e42072aa792445e24953b6768df89dc5ce54c41418855dbf2649d83a97e0d"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_gear_sockets.js"
