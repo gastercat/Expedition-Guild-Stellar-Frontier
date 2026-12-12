@@ -97,8 +97,9 @@ def row(model):
     high = np.max([e['to'] for e in model['elements']], 0)
     mid = (low + high) / 2
     top = np.array([mid[0], high[1] - 7.5, mid[2]])
-    parts = [render(model, np.eye(3), 16, (300, 720), mid),
-             render(model, rot('x', 12) @ rot('y', -38), 16, (300, 720), mid),
+    wide = max(300, int((high[0] - low[0]) * 16) + 40)
+    parts = [render(model, np.eye(3), 16, (wide, 720), mid),
+             render(model, rot('x', 12) @ rot('y', -38), 16, (wide, 720), mid),
              render(model, rot('y', -90), 16, (180, 720), mid),
              render(model, rot('x', 10) @ rot('y', -25), 42, (620, 720), top)]
     gui = model.get('display', {}).get('gui', {})
@@ -118,7 +119,7 @@ def row(model):
 
 def main():
     rows = [row(json.load(open(path, encoding='utf-8'))) for path in sys.argv[2:]]
-    out = Image.new('RGB', (rows[0].width, sum(r.height + 8 for r in rows) - 8), (0, 0, 0))
+    out = Image.new('RGB', (max(r.width for r in rows), sum(r.height + 8 for r in rows) - 8), (0, 0, 0))
     y = 0
     for r in rows:
         out.paste(r, (0, y))

@@ -204,10 +204,11 @@ class WeaponModel:
         faces = {s: self.face('#0', x + i * D, 0, x + (i + 1) * D, length) for i, s in enumerate(AROUND)}
         self.add(name, [7.5 - grow, low, 7.5 - grow], [8.5 + grow, high, 8.5 + grow], faces)
 
-    def write(self, display, credit, breath=(0, 10, 22, 10), frametime=6):
+    def write(self, display, credit, breath=(0, 10, 22, 10), frametime=6, model=None, limit=MAX_ELEMENTS):
         """Writes the model and its textures. breath: how much brighter each
-        frame of #1 is. Without anything on #1 there is no animated texture."""
-        assert len(self.elements) <= MAX_ELEMENTS, f'{len(self.elements)} boxes, the limit is {MAX_ELEMENTS}'
+        frame of #1 is. Without anything on #1 there is no animated texture.
+        model: the file's name, <name>_model unless the game looks for another."""
+        assert len(self.elements) <= limit, f'{len(self.elements)} boxes, the limit is {limit}'
         textures = {'0': f'egsf:item/{self.name}'}
         Image.fromarray(self.sheets['#0']).save(f'{TEXTURES}/{self.name}.png')
         core = self.sheets['#1']
@@ -223,8 +224,8 @@ class WeaponModel:
                 json.dump({'animation': {'frametime': frametime, 'interpolate': True}}, out, indent=2)
         textures['particle'] = f'egsf:item/{self.name}'
         size = self.sheets['#0'].shape[0]
-        model = {'credit': credit, 'texture_size': [size, size], 'textures': textures,
-                 'elements': self.elements, 'display': display}
-        with open(f'{MODELS}/{self.name}_model.json', 'w') as out:
-            json.dump(model, out, separators=(',', ':'))
+        data = {'credit': credit, 'texture_size': [size, size], 'textures': textures,
+                'elements': self.elements, 'display': display}
+        with open(f'{MODELS}/{model or self.name + "_model"}.json', 'w') as out:
+            json.dump(data, out, separators=(',', ':'))
         print('elements', len(self.elements), 'faces', sum(len(e['faces']) for e in self.elements))
