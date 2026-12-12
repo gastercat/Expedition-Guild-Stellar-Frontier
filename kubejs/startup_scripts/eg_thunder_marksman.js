@@ -48,6 +48,9 @@ function tmOnGunHurt(event) {
   if (String(event.getGunId()) !== TM_GUN) return
   const target = event.getHurtEntity()
   if (!target || !tmInAir(target)) return
+  // A 星紋 replaces the weapon's own effect (eg_engravings.js).
+  const shooter = event.getAttacker()
+  if (shooter && shooter.isPlayer() && global.EG_ENGRAVING.of(shooter.getMainHandItem())) return
   event.setBaseAmount(event.getBaseAmount() * TM_BONUS)
 }
 

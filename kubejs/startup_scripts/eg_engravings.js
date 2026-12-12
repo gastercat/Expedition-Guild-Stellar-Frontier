@@ -1,0 +1,92 @@
+// Expedition Guild: 星紋 (star engravings), items and shared tables
+//
+// Project Maintainer, 2026-12-12: rare effects that change how a guild weapon
+// plays, as tradeable items, so the player market has something the guild does
+// not hand out. An engraving REPLACES the weapon's own triggered effect
+// (Flaming Strike, Chain Lightning, Frostwave...), it never adds to it: the
+// playstyle changes, the total output should not. First version: Ch6 guild
+// weapons only, one per weapon, and no way to get one without commands yet.
+//
+// - Engraving a weapon and the six effects: server_scripts/eg_engravings.js.
+// - The weapon line in the tooltip: client_scripts/eg_engraving_tooltip.js.
+// - The weapons' own effects check global.EG_ENGRAVING.of(stack) and stand
+//   down: eg_starforged_strike.js, eg_thunder_guns.js, eg_frost_staff.js
+//   (server) and eg_thunder_marksman.js (startup).
+//
+// Each engraving has its own item id (no shared item told apart by NBT), so
+// shops and the auction house can list and search them. On a weapon it is the
+// string tag EgEngraving, read from String(nbt) with a regex like EgGear in
+// eg_weapon_penalty.js, because CompoundTag methods are not remapped here.
+//
+// Textures: scripts/art/build_engravings.py. Names: kubejs/assets/egsf/lang.
+// Source: StartupEvents.registry('item') as in eg_boss_medals.js.
+// Names are prefixed with en because startup scripts share one scope.
+
+// key -> cls (stage suffix), class name, name and effect line for tooltips.
+const EN_LIST = {
+  bloodburn: { cls: 'vanguard', who: '前鋒', name: '燃血', desc: '揮砍命中時燒掉一成的血，斬出一道血刃。血刃打中會補一點回來。' },
+  gravity: { cls: 'vanguard', who: '前鋒', name: '引力', desc: '揮砍命中時在面前撕開一道裂隙，把附近的怪捲成一團。裂隙不痛。' },
+  hunter: { cls: 'gunner', who: '銃士', name: '追獵', desc: '盯著同一個目標打，累積夠了就補上一支穿透的魔法箭。' },
+  frostfield: { cls: 'gunner', who: '銃士', name: '寒域', desc: '命中的地方炸開一片寒霜，周圍的怪都會慢下來。幾乎沒有傷害。' },
+  echo: { cls: 'arcanist', who: '奧術師', name: '迴響', desc: '用法術書施法時，腳下多一圈治癒之環，站進來的隊友會回血。' },
+  triad: { cls: 'arcanist', who: '奧術師', name: '三重奏', desc: '十秒內用法術書放出三種不同的法術，就會炸開一圈加倍的霜波。' }
+}
+const EN_TAG = /EgEngraving:"([a-z]+)"/
+const EN_GEAR_TAG = /EgGear:"([^"]+)"/
+const EN_GUN_TAG = /GunId:"([^"]+)"/
+// The Ch6 guild weapons, by what tells them apart.
+const EN_WEAPONS = {
+  gear: { fire_dragonsteel_starforged: 'vanguard', thunder_bow: 'gunner' },
+  gun: { 'egsf:thunder_assault': 'gunner', 'egsf:thunder_marksman': 'gunner' },
+  item: { 'egsf:ice_dragonsteel_staff': 'arcanist' }
+}
+
+// The class of an engravable weapon, or null for anything else.
+function enWeaponClass(stack) {
+  if (!stack || stack.isEmpty()) return null
+  const byItem = EN_WEAPONS.item[String(stack.getId())]
+  if (byItem) return byItem
+  const nbt = stack.nbt
+  if (!nbt) return null
+  const text = String(nbt)
+  const gear = EN_GEAR_TAG.exec(text)
+  if (gear && EN_WEAPONS.gear[gear[1]]) return EN_WEAPONS.gear[gear[1]]
+  const gun = EN_GUN_TAG.exec(text)
+  return (gun && EN_WEAPONS.gun[gun[1]]) || null
+}
+
+// The engraving key on a weapon, or null.
+function enOf(stack) {
+  if (!stack || stack.isEmpty() || !stack.nbt) return null
+  const match = EN_TAG.exec(String(stack.nbt))
+  return match && EN_LIST[match[1]] ? match[1] : null
+}
+
+// Engravings cast Iron's spells for classes that are not Arcanists, and
+// eg_weapon_penalty.js cuts those to 25%. global.EG_SPELL_EXEMPT only covers
+// the cast itself; Blood Slash and Magic Arrow hit later, as projectiles. So
+// the player gets a short pass for that one spell.
+const enPasses = {}
+function enPassKey(player, spellId) {
+  return String(player.getName()) + '|' + spellId
+}
+
+global.EG_ENGRAVING = {
+  list: EN_LIST,
+  weaponClass: enWeaponClass,
+  of: enOf,
+  allowSpell: (player, spellId, ms) => { enPasses[enPassKey(player, spellId)] = Date.now() + ms },
+  spellAllowed: (player, spellId) => (enPasses[enPassKey(player, spellId)] || 0) > Date.now()
+}
+
+StartupEvents.registry('item', event => {
+  Object.keys(EN_LIST).forEach(key => {
+    const e = EN_LIST[key]
+    event.create('egsf:engraving_' + key)
+      .rarity('epic')
+      .maxStackSize(16)
+      .tooltip(Text.of({ text: e.desc, color: 'gray', italic: true }))
+      .tooltip(Text.of({ text: '', extra: [{ text: e.who, color: 'aqua' }, { text: '的第 6 章公會武器可以刻。會取代武器原本的特效，刻了就拆不下來。', color: 'dark_gray' }] }))
+      .tooltip(Text.of({ text: '主手拿星紋、副手拿武器，蹲下按右鍵。', color: 'yellow' }))
+  })
+})
