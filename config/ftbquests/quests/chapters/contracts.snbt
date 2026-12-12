@@ -18,6 +18,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "octagon"
+		size: 1.6d
 		tasks: [{
 			id: "4200000000000001"
 			title: "看過合約板"
@@ -25,24 +27,28 @@
 		}]
 		title: "公會合約板"
 		x: 0.0d
-		y: -4.2d
+		y: -2.6d
 	}, {
 		dependencies: ["4100000000000001", "4500000000000002"]
 		description: ["炊事部的大鍋從早煮到晚，還是不夠遠征隊吃。交熟食來，一份一份算錢，不賒帳。（「後勤設施」的廚房蓋好、炊事部進駐後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:bread"
 		id: "4100000000000002"
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "4200000000000002"
 			title: "讀完炊事部公告"
 			type: "checkmark"
 		}]
 		title: "炊事部公告"
-		x: -8.2d
-		y: -2.4d
+		x: -2.6d
+		y: -1.0d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000002"]
 		description: ["遠征隊出門一趟要扛好幾條麵包。烤好 32 條送來，炊事部按件計酬。報酬 1 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		hide_dependency_lines: true
 		icon: "minecraft:bread"
 		id: "4100000000000003"
 		repeat_cooldown: 1200
@@ -52,6 +58,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 32L
@@ -61,12 +69,13 @@
 			type: "item"
 		}]
 		title: "訂單：麵包"
-		x: -10.1d
-		y: -1.7d
+		x: -1.1d
+		y: -1.0d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000002"]
 		description: ["炊事長說烤馬鈴薯是最誠實的食物。32 顆，烤熟的，生的不收。報酬 1 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		hide_dependency_lines: true
 		icon: "minecraft:baked_potato"
 		id: "4100000000000004"
 		repeat_cooldown: 1200
@@ -76,6 +85,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 32L
@@ -85,12 +96,13 @@
 			type: "item"
 		}]
 		title: "訂單：烤馬鈴薯"
-		x: -9.0d
-		y: -0.6d
+		x: 0.0d
+		y: -1.0d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000002"]
 		description: ["前鋒吵著要吃肉。16 塊熟牛排，烤得剛好的那種。報酬 2 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		hide_dependency_lines: true
 		icon: "minecraft:cooked_beef"
 		id: "4100000000000005"
 		repeat_cooldown: 1200
@@ -100,6 +112,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 16L
@@ -109,12 +123,13 @@
 			type: "item"
 		}]
 		title: "訂單：熟牛排"
-		x: -7.5d
-		y: -0.6d
+		x: 1.1d
+		y: -1.0d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000002"]
 		description: ["碗裝的燉牛肉，守城的時候一碗頂半天。8 碗，碗也要一起交。報酬 3 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		hide_dependency_lines: true
 		icon: "farmersdelight:beef_stew"
 		id: "4100000000000006"
 		repeat_cooldown: 1200
@@ -124,6 +139,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 8L
@@ -133,25 +150,29 @@
 			type: "item"
 		}]
 		title: "訂單：燉牛肉"
-		x: -6.4d
-		y: -1.7d
+		x: 2.2d
+		y: -1.0d
 	}, {
 		dependencies: ["4100000000000001", "4500000000000003"]
 		description: ["工程部的機器一直在擴建，零件永遠不夠。你家的 Create 產線有多的，就交來換錢。（「後勤設施」的工坊蓋好、工程部進駐後開放）"]
+		hide_dependency_lines: true
 		icon: "create:andesite_alloy"
 		id: "4100000000000007"
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "4200000000000007"
 			title: "讀完工程部公告"
 			type: "checkmark"
 		}]
 		title: "工程部公告"
-		x: -2.8d
-		y: -2.4d
+		x: -2.6d
+		y: 0.4d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000007"]
 		description: ["工程部所有機器的地基。32 個安山合金，越多越好，但一次只收 32 個。報酬 1 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		hide_dependency_lines: true
 		icon: "create:andesite_alloy"
 		id: "4100000000000008"
 		repeat_cooldown: 1200
@@ -161,6 +182,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 32L
@@ -170,12 +193,13 @@
 			type: "item"
 		}]
 		title: "訂單：安山合金"
-		x: -4.6d
-		y: -1.7d
+		x: -1.1d
+		y: 0.4d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000007"]
 		description: ["16 個齒輪。工程部長說齒輪跟隊友一樣，少一個整台就不轉。報酬 2 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		hide_dependency_lines: true
 		icon: "create:cogwheel"
 		id: "4100000000000009"
 		repeat_cooldown: 1200
@@ -185,6 +209,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 16L
@@ -194,12 +220,13 @@
 			type: "item"
 		}]
 		title: "訂單：齒輪"
-		x: -2.8d
-		y: -0.4d
+		x: 0.0d
+		y: 0.4d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000007"]
 		description: ["8 條傳送帶。據點的物流線要拉長了。報酬 2 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		hide_dependency_lines: true
 		icon: "create:belt_connector"
 		id: "410000000000000A"
 		repeat_cooldown: 1200
@@ -209,6 +236,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 8L
@@ -218,25 +247,29 @@
 			type: "item"
 		}]
 		title: "訂單：傳送帶"
-		x: -0.9d
-		y: -1.7d
+		x: 1.1d
+		y: 0.4d
 	}, {
 		dependencies: ["4100000000000001", "4500000000000004"]
 		description: ["奧術院的學徒每天都在練習抄寫捲軸，墨水和青金石消耗得很兇。（「後勤設施」的抄寫室蓋好、奧術院進駐後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:lapis_lazuli"
 		id: "410000000000000B"
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "420000000000000B"
 			title: "讀完奧術院公告"
 			type: "checkmark"
 		}]
 		title: "奧術院公告"
-		x: 2.8d
-		y: -2.4d
+		x: -2.6d
+		y: 1.8d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000000B"]
 		description: ["32 顆青金石。院長說是研究用，學徒說是拿來畫壁畫。報酬 1 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		hide_dependency_lines: true
 		icon: "minecraft:lapis_lazuli"
 		id: "410000000000000C"
 		repeat_cooldown: 1200
@@ -246,6 +279,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 32L
@@ -255,12 +290,13 @@
 			type: "item"
 		}]
 		title: "訂單：青金石"
-		x: 0.9d
-		y: -1.7d
+		x: -1.1d
+		y: 1.8d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000000B"]
 		description: ["8 瓶普通墨水。Ch2 的攪拌機產線做得出來，不用去翻箱子。報酬 2 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		hide_dependency_lines: true
 		icon: "irons_spellbooks:common_ink"
 		id: "410000000000000D"
 		repeat_cooldown: 1200
@@ -270,6 +306,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 8L
@@ -279,12 +317,13 @@
 			type: "item"
 		}]
 		title: "訂單：普通墨水"
-		x: 2.8d
-		y: -0.4d
+		x: 0.0d
+		y: 1.8d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000000B"]
 		description: ["16 份奧術精華。拆捲軸、打法師都拿得到，奧術院照單全收。報酬 3 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		hide_dependency_lines: true
 		icon: "irons_spellbooks:arcane_essence"
 		id: "410000000000000E"
 		repeat_cooldown: 1200
@@ -294,6 +333,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 16L
@@ -303,25 +344,29 @@
 			type: "item"
 		}]
 		title: "訂單：奧術精華"
-		x: 4.6d
-		y: -1.7d
+		x: 1.1d
+		y: 1.8d
 	}, {
 		dependencies: ["4100000000000001", "4500000000000005"]
 		description: ["打完死者之王，軍械部的彈藥庫空了一半。子彈線開著的話，順手幫忙補貨。（「後勤設施」的軍械庫蓋好、軍械部進駐後開放）"]
+		hide_dependency_lines: true
 		icon: "minecraft:gunpowder"
 		id: "410000000000000F"
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "420000000000000F"
 			title: "讀完軍械部公告"
 			type: "checkmark"
 		}]
 		title: "軍械部公告"
-		x: 8.2d
-		y: -2.4d
+		x: -2.6d
+		y: 3.2d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000000F"]
 		description: ["32 個火藥。苦力怕或 Create 的加熱攪拌都可以，軍械部不問來源。報酬 1 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		hide_dependency_lines: true
 		icon: "minecraft:gunpowder"
 		id: "4100000000000010"
 		repeat_cooldown: 1200
@@ -331,6 +376,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 32L
@@ -340,12 +387,13 @@
 			type: "item"
 		}]
 		title: "訂單：火藥"
-		x: 6.4d
-		y: -1.7d
+		x: -1.1d
+		y: 3.2d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000000F"]
 		description: ["64 個 9mm 彈殼。軍械部自己裝填，你只要把殼壓出來。報酬 2 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		hide_dependency_lines: true
 		icon: "createtaczauto:casing_9mm"
 		id: "4100000000000011"
 		repeat_cooldown: 1200
@@ -355,6 +403,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 64L
@@ -364,12 +414,13 @@
 			type: "item"
 		}]
 		title: "訂單：9mm 彈殼"
-		x: 8.2d
-		y: -0.4d
+		x: 0.0d
+		y: 3.2d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000000F"]
 		description: ["32 個 5.56 彈殼，步槍用的。比 9mm 大一號，也貴一點。報酬 2 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		hide_dependency_lines: true
 		icon: "createtaczauto:casing_556x_45mm"
 		id: "4100000000000012"
 		repeat_cooldown: 1200
@@ -379,6 +430,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 32L
@@ -388,8 +441,8 @@
 			type: "item"
 		}]
 		title: "訂單：5.56 彈殼"
-		x: 10.1d
-		y: -1.7d
+		x: 1.1d
+		y: 3.2d
 	}]
 	title: "公會合約板"
 }

@@ -12,6 +12,8 @@
 		description: ["各部門都想在本部有自己的房間。後勤部負責分配：哪個部門的設施蓋好了，那個部門就搬進來，合約板才會開始收他們的訂單。設施擺在本部裡，走到它前面看著一秒，就算部門進駐了。"]
 		icon: "minecraft:crafting_table"
 		id: "4500000000000001"
+		shape: "octagon"
+		size: 1.6d
 		tasks: [{
 			id: "4600000000000001"
 			title: "看過設施規劃"
@@ -25,6 +27,8 @@
 		description: ["炊事部一直在走廊上煮飯，味道飄得全公會都是。幫他們在本部隔一間廚房，擺上一個烹飪鍋，炊事部就會搬進來，合約板也開始收他們的熟食訂單。"]
 		icon: "farmersdelight:cooking_pot"
 		id: "4500000000000002"
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "4600000000000002"
 			observe_type: 0
@@ -41,6 +45,8 @@
 		description: ["工程部的零件堆滿了倉庫門口。在本部留一間工坊，擺上一台機械衝壓機，工程部就會搬進來，開始收安山合金、齒輪和傳送帶。"]
 		icon: "create:mechanical_press"
 		id: "4500000000000003"
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "4600000000000003"
 			observe_type: 0
@@ -57,6 +63,8 @@
 		description: ["奧術院的學徒抄捲軸抄到地板上了。在本部整理一間抄寫室，擺上一張法術抄寫台，奧術院就會搬進來，開始收青金石、墨水和奧術精華。"]
 		icon: "irons_spellbooks:inscription_table"
 		id: "4500000000000004"
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "4600000000000004"
 			observe_type: 0
@@ -73,6 +81,8 @@
 		description: ["死者之王打完，軍械部的槍沒地方掛了。在本部騰一間軍械庫，牆上釘一塊穿孔板，軍械部就會搬進來，開始收火藥和彈殼。"]
 		icon: "tacz:gun_pegboard"
 		id: "4500000000000005"
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "4600000000000005"
 			observe_type: 0

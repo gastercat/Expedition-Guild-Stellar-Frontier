@@ -122,27 +122,27 @@ hash = "2616154e042262a9bae71fdf07ca9263cb25b9231a46531fa5c2131b95f9635c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/codex.snbt"
-hash = "9aa8b7f4aa08e2c389a3a945b05da1ed308aee6dc955eef5d5f2cdd46bffe979"
+hash = "4bbe5d58b1aab2828ae2c4eb2e0d8eec0b15927396ca2f3dc7e6b3e63a4346bd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/contracts.snbt"
-hash = "f9445b5e817843e7366116da365c660d03a812d1c69019fba35bfc78a1fce546"
+hash = "28d1958d0e11817b43a178923b249f96dcf65f8d1d4011d185b50fde8678aca3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/facilities.snbt"
-hash = "8e7479d641d8becd067d77c8f21fb91a30ea00b4cdd411730699861c3008ed8f"
+hash = "c1bb781cf7d4d5ff70528a2463304a17db1586c00ca37fde9439edc374cb9d55"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hall.snbt"
-hash = "ccfb22dda860c7dcc32066fb6b795f9a81500db2df86c8107710f16288c7cd4c"
+hash = "dcbb3f05376ea85a1428293ec550956f1071f63ffb7d70aa07e46d801537e191"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/quartermaster.snbt"
-hash = "b61cd277e078ba004bcca6f76f4e75b06cd2208394388afffd3411e88f6df808"
+hash = "fe872521417f7d7ff9ee9009be27ce6631ada54e17e007f3e9af45b9877aa024"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
-hash = "3d674e726096c69ed921324bfdb6ab7c38ea993912b571c2e6a70482f2dfceea"
+hash = "9508f5b03d4c9ba39a402ccfdb46ede3e9861c89e7940e5565ffd5b7ad94f909"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"

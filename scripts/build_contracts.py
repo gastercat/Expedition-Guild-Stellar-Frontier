@@ -32,7 +32,6 @@
 from __future__ import annotations
 
 import argparse
-import math
 import sys
 from pathlib import Path
 
@@ -241,6 +240,13 @@ SHOP = [
 ]
 
 
+# 軍需處的版面：(分類頭的 x, 由上往下的分類)。左邊是大家都會買的，右邊是三職業的進修。
+QM_LAYOUT = [
+    (-6.4, ["補給課", "背包工坊", "藥劑櫃", "書架印記"]),
+    (1.6, ["鍛造部：第一課", "鍛造部：第二課", "軍械部：第一課", "軍械部：第二課",
+           "奧術院：基礎進修", "奧術院：進階進修"]),
+]
+
 # (部門, 開放的前置任務, 進駐的設施, 部門公告, 合約…)
 # 前置是後勤設施的進駐任務（scripts/build_facilities.py，2026-12-12 起）：設施蓋好、
 # 部門搬進本部，才開始收訂單。那邊的 ID 照產生順序編，這裡跟著寫死。
@@ -316,7 +322,7 @@ def num(value: float) -> str:
 
 
 def quest_block(*, qid, title, icon, desc, x, y, deps=None, repeat=False,
-                cooldown=REPEAT_COOLDOWN,
+                cooldown=REPEAT_COOLDOWN, kind=None,
                 tasks, rewards) -> str:
     lines = ["\t{"]
     if repeat:
@@ -324,12 +330,18 @@ def quest_block(*, qid, title, icon, desc, x, y, deps=None, repeat=False,
     if deps:
         lines.append("\t\tdependencies: [" + ", ".join(q(d) for d in deps) + "]")
     lines.append(f"\t\tdescription: [{q(desc)}]")
+    if kind in HIDE_LINES:
+        lines.append("\t\thide_dependency_lines: true")
     lines.append(f"\t\ticon: {q(icon)}")
     lines.append(f"\t\tid: {q(qid)}")
     if repeat and cooldown:
         lines.append(f"\t\trepeat_cooldown: {cooldown}")
     if rewards:
         lines.append("\t\trewards: [" + ", ".join(rewards) + "]")
+    if kind in SHAPES:
+        shape, size = SHAPES[kind]
+        lines.append(f"\t\tshape: {q(shape)}")
+        lines.append(f"\t\tsize: {num(size)}")
     lines.append("\t\ttasks: [" + ", ".join(tasks) + "]")
     lines.append(f"\t\ttitle: {q(title)}")
     lines.append(f"\t\tx: {num(x)}")
@@ -423,10 +435,22 @@ def shop_reward(rid, spec) -> str:
     raise ValueError(spec)
 
 
-def fan(hx, hy, i, k, radius=2.0):
-    """公告下方的扇形位置，每條連線都從公告往外放射。"""
-    angle = math.radians(160 - (140 * i / (k - 1) if k > 1 else 70))
-    return round(hx + radius * math.cos(angle), 1), round(hy + radius * math.sin(angle), 1)
+# 版面（2026-12-12，Project Maintainer 照草圖定案）：一個分類一列，分類頭在左，項目往右排。
+# 分類增加時往下長，寬度只看項目最多的那一列。列內的連線藏起來（依賴不變），
+# 不然分類頭拉到第 5 個項目的線會穿過前面 4 個。形狀分三層：入口八角、分類六角、項目小圓。
+# 鍵名來自 ftb-quests-forge-2001.4.22 `Quest#readData`（`shape`、`size`、`hide_dependency_lines`），
+# 形狀名稱是 jar 裡 `textures/shapes/` 的資料夾名稱。
+SHAPES = {"entry": ("octagon", 1.6), "head": ("hexagon", 1.2), "item": ("circle", 0.8)}
+HIDE_LINES = {"head", "item"}
+ROW = 1.4        # 列與列的距離
+HEAD_GAP = 1.5   # 分類頭到第一個項目
+STEP = 1.1       # 項目之間
+
+
+def row_pos(ox, oy, r, i=None):
+    """第 r 列的分類頭（i 是 None）或第 i 個項目的座標。"""
+    y = oy + r * ROW
+    return (ox, y) if i is None else (round(ox + HEAD_GAP + i * STEP, 2), y)
 
 
 def chapter(filename, chapter_id, order, title, quests) -> str:
@@ -461,32 +485,30 @@ def build() -> dict[Path, str]:
         desc=("本部大廳的那面軟木板上，釘滿了各部門的訂單。交貨就發星輝幣，"
               "公會自己的錢，只有這裡發得出來。每張合約都能重複接，但交完要等一陣子，部門要等自己的設施在本部蓋好、搬進來，才開始接單（見「後勤設施」）。"
               "星輝幣拿去隔壁的軍需處花，換開大面額用 ATM。"),
-        x=0.0, y=-4.2, deps=[ENTRY_AFTER],
+        x=0.0, y=-2.6, deps=[ENTRY_AFTER], kind="entry",
         tasks=[checkmark_task(entry_t, "看過合約板")],
         rewards=[item_reward(f"43{n:014X}", COIN, 2)],
     ))
 
-    # 版面：部門排成一欄一欄，公告在上；合約在公告下方排成扇形。
-    cols = len(DEPARTMENTS)
-    for col_i, (dept, after, facility, notice, items) in enumerate(DEPARTMENTS):
-        hx = (col_i - (cols - 1) / 2) * 5.5
-        hy = -2.4
+    # 版面：一個部門一列，公告在左，合約往右排。
+    for row_i, (dept, after, facility, notice, items) in enumerate(DEPARTMENTS):
+        hx, hy = row_pos(-2.6, -1.0, row_i)
         head_q, head_t, _ = ids()
         contracts.append(quest_block(
             qid=head_q, title=f"{dept}公告", icon=items[0][1],
             desc=f"{notice}（「後勤設施」的{facility}蓋好、{dept}進駐後開放）",
-            x=hx, y=hy, deps=[entry_q, after],
+            x=hx, y=hy, deps=[entry_q, after], kind="head",
             tasks=[checkmark_task(head_t, f"讀完{dept}公告")],
             rewards=None,
         ))
         for i, (title, item, count, effort, desc) in enumerate(items):
             cq, ct, cr = ids()
             pay = star_coins(dept, effort)
-            x, y = fan(hx, hy, i, len(items))
+            x, y = row_pos(-2.6, -1.0, row_i, i)
             contracts.append(quest_block(
                 qid=cq, title=title, icon=item,
                 desc=f"{desc}報酬 {pay} 枚星輝幣。交完要等 {REPEAT_COOLDOWN // 60} 分鐘才能再接。",
-                x=x, y=y, deps=[head_q], repeat=True,
+                x=x, y=y, deps=[head_q], repeat=True, kind="item",
                 tasks=[item_task(ct, f"交出 {count} 個{title.split('：')[-1]}", item, count)],
                 rewards=[item_reward(cr, COIN, pay)],
             ))
@@ -501,32 +523,35 @@ def build() -> dict[Path, str]:
         desc=("軍需處的櫃檯只收星輝幣。上面一排是交易所入門，教你錢包、ATM、玩家交易和拍賣所；"
               "下面是商店，跟著章節一排一排開放。合約板收的東西這裡不賣，"
               "金蘋果和遺物鑑定這種好東西有限購。"),
-        # 8 欄時最外側的欄離中間 21 格，入口放高一點，連線才不會擦過隔壁欄的公告
-        x=0.0, y=-5.0, deps=[ENTRY_AFTER],
+        x=0.0, y=-4.4, deps=[ENTRY_AFTER], kind="entry",
         tasks=[checkmark_task(qm_t, "看過軍需處")],
         rewards=None,
     ))
-    cols = len(SHOP)
-    for col_i, (cat, icon, notice, items) in enumerate(SHOP):
-        hx = (col_i - (cols - 1) / 2) * 6.0
-        hy = -2.4
+    # 版面：左邊「公共櫃檯」、右邊「職業進修」兩塊，一個分類一列。ID 照 SHOP 的順序配，
+    # 這裡只決定位置，所以 QM_LAYOUT 的順序可以跟 SHOP 不同。
+    placed = {cat: (ox, r) for ox, cats in QM_LAYOUT for r, cat in enumerate(cats)}
+    missing = [cat for cat, *_ in SHOP if cat not in placed]
+    if missing:
+        raise SystemExit("QM_LAYOUT 少了：" + "、".join(missing))
+    for cat, icon, notice, items in SHOP:
+        ox, row_i = placed[cat]
+        hx, hy = row_pos(ox, -1.2, row_i)
         head_q, head_t, _ = ids()
         qm.append(quest_block(
             qid=head_q, title=cat, icon=icon, desc=notice,
-            x=hx, y=hy, deps=[qm_q],
+            x=hx, y=hy, deps=[qm_q], kind="head",
             tasks=[checkmark_task(head_t, f"看過{cat}")],
             rewards=None,
         ))
-        radius = {4: 2.0, 5: 2.3}.get(len(items), 2.0 if len(items) < 4 else 2.6)
         for i, (title, item_icon, price, gate, gate_name, spec, cooldown, desc) in enumerate(items):
             sq, st, sr = ids()
-            x, y = fan(hx, hy, i, len(items), radius)
+            x, y = row_pos(ox, -1.2, row_i, i)
             limit = (f"買完要等 {cooldown // 60} 分鐘才能再買。" if cooldown else "")
             qm.append(quest_block(
                 qid=sq, title=title, icon=item_icon,
                 desc=f"{desc}價格 {price} 枚星輝幣。{limit}（{gate_name} 完成後開放）",
                 x=x, y=y, deps=[head_q, gate] if gate != ENTRY_AFTER else [head_q],
-                repeat=True, cooldown=cooldown,
+                repeat=True, cooldown=cooldown, kind="item",
                 tasks=[item_task(st, f"付 {price} 枚星輝幣", COIN, price)],
                 rewards=[shop_reward(sr, spec)],
             ))
@@ -539,7 +564,7 @@ def build() -> dict[Path, str]:
         gate = "（Ch3 完成後開放）" if extra == "CH3" else ""
         qm.append(quest_block(
             qid=tq, title=title, icon=icon, desc=f"{desc}{gate}",
-            x=(i - (len(TUTORIAL) - 1) / 2) * 1.5, y=-6.4, deps=deps,
+            x=(i - (len(TUTORIAL) - 1) / 2) * 1.5, y=-2.9, deps=deps,
             tasks=[tag_task(tt, task[2], task[1]) if task[0] == "tag" else checkmark_task(tt, task[1])],
             rewards=[item_reward(tr, COIN, pay)],
         ))

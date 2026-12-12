@@ -17,6 +17,8 @@
 			item: "minecraft:item_frame"
 			type: "item"
 		}]
+		shape: "octagon"
+		size: 1.6d
 		tasks: [{
 			id: "7F00000000000001"
 			title: "聽完鑑定師的說明"
@@ -36,6 +38,8 @@
 			table_id: 7998392938210001057L
 			type: "random"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			id: "7F00000000000010"
@@ -57,6 +61,8 @@
 			table_id: 7998392938210001057L
 			type: "random"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			id: "7F00000000000011"
@@ -78,6 +84,8 @@
 			table_id: 7998392938210001058L
 			type: "random"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			id: "7F00000000000012"
@@ -99,6 +107,8 @@
 			table_id: 7998392938210001058L
 			type: "random"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			id: "7F00000000000013"
@@ -120,6 +130,8 @@
 			table_id: 7998392938210001058L
 			type: "random"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			id: "7F00000000000014"
@@ -141,6 +153,8 @@
 			table_id: 7998392938210001058L
 			type: "random"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			id: "7F00000000000015"
@@ -162,6 +176,8 @@
 			table_id: 7998392938210001059L
 			type: "random"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			id: "7F00000000000016"
@@ -183,6 +199,8 @@
 			table_id: 7998392938210001059L
 			type: "random"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			id: "7F00000000000017"
@@ -204,6 +222,8 @@
 			table_id: 7998392938210001057L
 			type: "random"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 16
@@ -226,6 +246,8 @@
 			table_id: 7998392938210001057L
 			type: "random"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 16
@@ -248,6 +270,8 @@
 			table_id: 7998392938210001057L
 			type: "random"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			count: 16
@@ -270,6 +294,8 @@
 			table_id: 7998392938210001058L
 			type: "random"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			id: "7F0000000000003F"
@@ -291,6 +317,8 @@
 			table_id: 7998392938210001059L
 			type: "random"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			consume_items: true
 			id: "7F00000000000041"

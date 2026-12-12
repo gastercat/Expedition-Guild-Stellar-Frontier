@@ -11,6 +11,8 @@
 		description: ["公會的圖鑑室專門記錄大家在外面看過的東西：走進一座結構、打倒一種怪、撿回一樣材料，都可以來登錄。每條發 1 枚星輝幣，一整頁登錄完再加發 5 枚。東西不會收走，帶在身上就算。每一章開始時，圖鑑就多開一頁。"]
 		icon: "minecraft:writable_book"
 		id: "4700000000000001"
+		shape: "octagon"
+		size: 1.6d
 		tasks: [{
 			id: "4800000000000001"
 			title: "翻開圖鑑"
@@ -18,9 +20,10 @@
 		}]
 		title: "公會圖鑑"
 		x: 0.0d
-		y: -4.2d
+		y: -2.6d
 	}, {
 		description: ["平原、沙漠、雪原、針葉林、莽原的村莊都算，走進村子裡就登錄。村民很歡迎公會的人，前提是別亂拿他們的麵包。"]
+		hide_dependency_lines: true
 		icon: "minecraft:bell"
 		id: "4700000000000002"
 		rewards: [{
@@ -29,6 +32,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			id: "4800000000000002"
 			structure: "#minecraft:village"
@@ -36,10 +41,11 @@
 			type: "structure"
 		}]
 		title: "登錄：村莊"
-		x: -19.6d
-		y: -0.8d
+		x: -1.9d
+		y: -1.0d
 	}, {
 		description: ["遠遠看到一座插著旗子的木塔就是了，走進去就登錄。上面的人不太友善，帶好盾牌再靠近。"]
+		hide_dependency_lines: true
 		icon: "minecraft:crossbow"
 		id: "4700000000000003"
 		rewards: [{
@@ -48,6 +54,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			id: "4800000000000003"
 			structure: "minecraft:pillager_outpost"
@@ -55,10 +63,11 @@
 			type: "structure"
 		}]
 		title: "登錄：掠奪者前哨站"
-		x: -18.4d
-		y: 0.4d
+		x: -0.8d
+		y: -1.0d
 	}, {
 		description: ["沼澤小屋和夜晚的野外都遇得到，打倒一隻就登錄。她丟藥水的速度比你喝藥水還快，別跟她比。"]
+		hide_dependency_lines: true
 		icon: "minecraft:glass_bottle"
 		id: "4700000000000004"
 		rewards: [{
@@ -67,6 +76,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			entity: "minecraft:witch"
 			id: "4800000000000004"
@@ -75,10 +86,11 @@
 			value: 1L
 		}]
 		title: "登錄：女巫"
-		x: -16.6d
-		y: 0.4d
+		x: 0.3d
+		y: -1.0d
 	}, {
 		description: ["地底的晶洞裡長滿紫水晶，敲一塊帶在身上就登錄，不會收走。"]
+		hide_dependency_lines: true
 		icon: "minecraft:amethyst_shard"
 		id: "4700000000000005"
 		rewards: [{
@@ -87,6 +99,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			id: "4800000000000005"
 			item: "minecraft:amethyst_shard"
@@ -94,11 +108,12 @@
 			type: "item"
 		}]
 		title: "登錄：紫水晶碎片"
-		x: -15.4d
-		y: -0.8d
+		x: 1.4d
+		y: -1.0d
 	}, {
 		dependencies: ["4700000000000002", "4700000000000003", "4700000000000004", "4700000000000005"]
 		description: ["地表這一頁歸檔了。圖鑑室的老職員說，第一頁寫得最認真的人，通常也是第一個被女巫潑到的人。"]
+		hide_dependency_lines: true
 		icon: "minecraft:map"
 		id: "4700000000000006"
 		rewards: [{
@@ -107,17 +122,20 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "4800000000000006"
 			title: "交給圖鑑室歸檔"
 			type: "checkmark"
 		}]
 		title: "整頁完成：地表踏查"
-		x: -17.5d
-		y: -1.6d
+		x: -3.4d
+		y: -1.0d
 	}, {
 		dependencies: ["32D617E88A77E20B"]
 		description: ["森林、丘陵、平原和沼澤偶爾會冒出一座燒焦的石塔，走進去就登錄。塔主人脾氣很火爆，字面上的意思。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "minecraft:blaze_powder"
 		id: "4700000000000007"
@@ -127,6 +145,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			id: "4800000000000007"
 			structure: "irons_spellbooks:pyromancer_tower"
@@ -134,11 +154,12 @@
 			type: "structure"
 		}]
 		title: "登錄：熾焰術士塔"
-		x: -12.6d
-		y: -0.8d
+		x: -1.9d
+		y: 0.4d
 	}, {
 		dependencies: ["32D617E88A77E20B"]
 		description: ["山地和雪原上的法師塔，走進去就登錄。奧術院說這種塔視野最好，也最難搬家具上去。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "minecraft:lectern"
 		id: "4700000000000008"
@@ -148,6 +169,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			id: "4800000000000008"
 			structure: "irons_spellbooks:mountain_tower"
@@ -155,11 +178,12 @@
 			type: "structure"
 		}]
 		title: "登錄：山頂法師塔"
-		x: -11.4d
+		x: -0.8d
 		y: 0.4d
 	}, {
 		dependencies: ["32D617E88A77E20B"]
 		description: ["熾焰術士塔附近最常見，打倒一位就登錄。站遠一點，他的火球會追人。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "minecraft:fire_charge"
 		id: "4700000000000009"
@@ -169,6 +193,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			entity: "irons_spellbooks:pyromancer"
 			id: "4800000000000009"
@@ -177,11 +203,12 @@
 			value: 1L
 		}]
 		title: "登錄：熾焰術士"
-		x: -9.6d
+		x: 0.3d
 		y: 0.4d
 	}, {
 		dependencies: ["32D617E88A77E20B"]
 		description: ["精靈村裡的小精靈被打到會掉精靈塵，帶一點在身上就登錄。精靈很記仇，拿完快跑。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "iceandfire:pixie_dust"
 		id: "470000000000000A"
@@ -191,6 +218,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			id: "480000000000000A"
 			item: "iceandfire:pixie_dust"
@@ -198,11 +227,12 @@
 			type: "item"
 		}]
 		title: "登錄：精靈塵"
-		x: -8.4d
-		y: -0.8d
+		x: 1.4d
+		y: 0.4d
 	}, {
 		dependencies: ["4700000000000007", "4700000000000008", "4700000000000009", "470000000000000A"]
 		description: ["奧術院看完這一頁很滿意，只是想問一下：塔裡的書，你應該沒有順手帶走吧？"]
+		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: "irons_spellbooks:scroll"
 		id: "470000000000000B"
@@ -212,17 +242,20 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "480000000000000B"
 			title: "交給圖鑑室歸檔"
 			type: "checkmark"
 		}]
 		title: "整頁完成：法師的足跡"
-		x: -10.5d
-		y: -1.6d
+		x: -3.4d
+		y: 0.4d
 	}, {
 		dependencies: ["1A0000000000001B"]
 		description: ["地底那些長長的木頭坑道，走進去就登錄。小心洞穴蜘蛛，牠們比坑道還長。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "minecraft:rail"
 		id: "470000000000000C"
@@ -232,6 +265,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			id: "480000000000000C"
 			structure: "minecraft:mineshaft"
@@ -239,11 +274,12 @@
 			type: "structure"
 		}]
 		title: "登錄：廢棄礦坑"
-		x: -5.6d
-		y: -0.8d
+		x: -1.9d
+		y: 1.8d
 	}, {
 		dependencies: ["1A0000000000001B"]
 		description: ["地精在沼澤和黑森林裡蓋的小王國，走進去就登錄。工程部很想知道牠們的排水系統是誰設計的。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "minecraft:gold_ingot"
 		id: "470000000000000D"
@@ -253,6 +289,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			id: "480000000000000D"
 			structure: "terramity:court_of_gnomes"
@@ -260,11 +298,12 @@
 			type: "structure"
 		}]
 		title: "登錄：地精王庭"
-		x: -4.4d
-		y: 0.4d
+		x: -0.8d
+		y: 1.8d
 	}, {
 		dependencies: ["1A0000000000001B"]
 		description: ["到處都可能遇到的矮個子，地精王庭附近特別多，打倒一隻就登錄。牠們偷東西很快，口袋顧好。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "minecraft:gold_nugget"
 		id: "470000000000000E"
@@ -274,6 +313,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			entity: "terramity:cave_gnome"
 			id: "480000000000000E"
@@ -282,11 +323,12 @@
 			value: 1L
 		}]
 		title: "登錄：地精"
-		x: -2.6d
-		y: 0.4d
+		x: 0.3d
+		y: 1.8d
 	}, {
 		dependencies: ["1A0000000000001B"]
 		description: ["Create 的鋅礦長在地底，挖一塊鋅原礦帶在身上就登錄。之後做黃銅會用到很多，先記住在哪裡挖的。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "create:raw_zinc"
 		id: "470000000000000F"
@@ -296,6 +338,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			id: "480000000000000F"
 			item: "create:raw_zinc"
@@ -303,11 +347,12 @@
 			type: "item"
 		}]
 		title: "登錄：鋅原礦"
-		x: -1.4d
-		y: -0.8d
+		x: 1.4d
+		y: 1.8d
 	}, {
 		dependencies: ["470000000000000C", "470000000000000D", "470000000000000E", "470000000000000F"]
 		description: ["工程部已經把你標的礦坑和鋅礦釘在牆上的地圖了。地精那一條他們不信，說要親眼看到才算。"]
+		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: "minecraft:iron_pickaxe"
 		id: "4700000000000010"
@@ -317,17 +362,20 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "4800000000000010"
 			title: "交給圖鑑室歸檔"
 			type: "checkmark"
 		}]
 		title: "整頁完成：地底與礦脈"
-		x: -3.5d
-		y: -1.6d
+		x: -3.4d
+		y: 1.8d
 	}, {
 		dependencies: ["2A0000000000001D"]
 		description: ["暮色森林裡用樹籬圍成的迷宮，走進去就登錄。帶火把做記號，不然出來的時候會很難看。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "minecraft:oak_leaves"
 		id: "4700000000000011"
@@ -337,6 +385,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			id: "4800000000000011"
 			structure: "twilightforest:hedge_maze"
@@ -344,11 +394,12 @@
 			type: "structure"
 		}]
 		title: "登錄：樹籬迷宮"
-		x: 1.4d
-		y: -0.8d
+		x: -1.9d
+		y: 3.2d
 	}, {
 		dependencies: ["2A0000000000001D"]
 		description: ["下界裡用地獄磚蓋的長廊和高橋，走進去就登錄。烈焰使者和凋零骷髏都住這裡。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "minecraft:nether_bricks"
 		id: "4700000000000012"
@@ -358,6 +409,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			id: "4800000000000012"
 			structure: "minecraft:fortress"
@@ -365,11 +418,12 @@
 			type: "structure"
 		}]
 		title: "登錄：地獄要塞"
-		x: 2.2d
-		y: 0.2d
+		x: -0.8d
+		y: 3.2d
 	}, {
 		dependencies: ["2A0000000000001D"]
 		description: ["暮色森林裡吵吵鬧鬧的小傢伙，打倒一隻就登錄。牠們很愛偷麥子，炊事部很不爽。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "minecraft:wheat"
 		id: "4700000000000013"
@@ -379,6 +433,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			entity: "twilightforest:kobold"
 			id: "4800000000000013"
@@ -387,11 +443,12 @@
 			value: 1L
 		}]
 		title: "登錄：狗頭人"
-		x: 3.5d
-		y: 0.6d
+		x: 0.3d
+		y: 3.2d
 	}, {
 		dependencies: ["2A0000000000001D"]
 		description: ["地獄要塞裡的黑色高個子，打倒一隻就登錄。被砍到會凋零，牛奶帶著。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "minecraft:coal"
 		id: "4700000000000014"
@@ -401,6 +458,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			entity: "minecraft:wither_skeleton"
 			id: "4800000000000014"
@@ -409,11 +468,12 @@
 			value: 1L
 		}]
 		title: "登錄：凋零骷髏"
-		x: 4.8d
-		y: 0.2d
+		x: 1.4d
+		y: 3.2d
 	}, {
 		dependencies: ["2A0000000000001D"]
 		description: ["暮色森林的渡鴉會掉羽毛，撿一根帶在身上就登錄。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "twilightforest:raven_feather"
 		id: "4700000000000015"
@@ -423,6 +483,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			id: "4800000000000015"
 			item: "twilightforest:raven_feather"
@@ -430,11 +492,12 @@
 			type: "item"
 		}]
 		title: "登錄：渡鴉羽毛"
-		x: 5.6d
-		y: -0.8d
+		x: 2.5d
+		y: 3.2d
 	}, {
 		dependencies: ["4700000000000011", "4700000000000012", "4700000000000013", "4700000000000014", "4700000000000015"]
 		description: ["兩個世界一頁寫完，辛苦了。炊事部看到狗頭人那一條，已經開始清點麥子了。"]
+		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: "twilightforest:twilight_portal_miniature_structure"
 		id: "4700000000000016"
@@ -444,17 +507,20 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "4800000000000016"
 			title: "交給圖鑑室歸檔"
 			type: "checkmark"
 		}]
 		title: "整頁完成：暮色與下界"
-		x: 3.5d
-		y: -1.6d
+		x: -3.4d
+		y: 3.2d
 	}, {
 		dependencies: ["3C00000000000001"]
 		description: ["下界深處的黑色大教堂，走進去就登錄。遺物監管局說裡面的東西都不太對勁，看完就出來。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "minecraft:soul_lantern"
 		id: "4700000000000017"
@@ -464,6 +530,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			id: "4800000000000017"
 			structure: "terramity:chthonic_cathedral"
@@ -471,11 +539,12 @@
 			type: "structure"
 		}]
 		title: "登錄：冥府大教堂"
-		x: 7.7d
-		y: -0.6d
+		x: -1.9d
+		y: 4.6d
 	}, {
 		dependencies: ["3C00000000000001"]
 		description: ["主世界地底的廢棄實驗室，走進去就登錄。別亂喝桌上的東西，那不是飲料。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "minecraft:brewing_stand"
 		id: "4700000000000018"
@@ -485,6 +554,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			id: "4800000000000018"
 			structure: "terramity:infested_laboratory"
@@ -492,11 +563,12 @@
 			type: "structure"
 		}]
 		title: "登錄：受感染的實驗室"
-		x: 8.5d
-		y: 0.6d
+		x: -0.8d
+		y: 4.6d
 	}, {
 		dependencies: ["3C00000000000001"]
 		description: ["下界荒地和緋紅森林裡的岩石怪，打倒一隻就登錄。皮很硬，帶好武器。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "minecraft:netherrack"
 		id: "4700000000000019"
@@ -506,6 +578,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			entity: "terramity:hellrok"
 			id: "4800000000000019"
@@ -514,11 +588,12 @@
 			value: 1L
 		}]
 		title: "登錄：地獄洛克"
-		x: 9.8d
-		y: 1.3d
+		x: 0.3d
+		y: 4.6d
 	}, {
 		dependencies: ["3C00000000000001"]
 		description: ["只住在詭異森林裡的大嘴怪，打倒一隻就登錄。名字已經說明一切了，離牠的嘴遠一點。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "minecraft:warped_fungus"
 		id: "470000000000001A"
@@ -528,6 +603,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			entity: "terramity:megabite"
 			id: "480000000000001A"
@@ -536,11 +613,12 @@
 			value: 1L
 		}]
 		title: "登錄：大食"
-		x: 11.2d
-		y: 1.3d
+		x: 1.4d
+		y: 4.6d
 	}, {
 		dependencies: ["3C00000000000001"]
 		description: ["下界的紅寶石礦挖得到，帶一顆在身上就登錄。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "terramity:ruby"
 		id: "470000000000001B"
@@ -550,6 +628,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			id: "480000000000001B"
 			item: "terramity:ruby"
@@ -557,11 +637,12 @@
 			type: "item"
 		}]
 		title: "登錄：紅寶石"
-		x: 12.5d
-		y: 0.6d
+		x: 2.5d
+		y: 4.6d
 	}, {
 		dependencies: ["3C00000000000001"]
 		description: ["主世界的藍寶石礦挖得到，帶一顆在身上就登錄。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "terramity:sapphire"
 		id: "470000000000001C"
@@ -571,6 +652,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			id: "480000000000001C"
 			item: "terramity:sapphire"
@@ -578,11 +661,12 @@
 			type: "item"
 		}]
 		title: "登錄：藍寶石"
-		x: 13.3d
-		y: -0.6d
+		x: 3.6d
+		y: 4.6d
 	}, {
 		dependencies: ["4700000000000017", "4700000000000018", "4700000000000019", "470000000000001A", "470000000000001B", "470000000000001C"]
 		description: ["遺物監管局收下了這一頁，順便把整本圖鑑拿去消毒。冥府大教堂那幾條，他們說先別給新人看。"]
+		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: "terramity:ruby"
 		id: "470000000000001D"
@@ -592,17 +676,20 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "480000000000001D"
 			title: "交給圖鑑室歸檔"
 			type: "checkmark"
 		}]
 		title: "整頁完成：異常樣本"
-		x: 10.5d
-		y: -1.6d
+		x: -3.4d
+		y: 4.6d
 	}, {
 		dependencies: ["4D00000000000001"]
 		description: ["海邊或山腳養著一群羊的大洞穴，走進去就登錄。主人就在裡面，牠很在意那群羊。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "minecraft:mutton"
 		id: "470000000000001E"
@@ -612,6 +699,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			id: "480000000000001E"
 			structure: "iceandfire:cyclops_cave"
@@ -619,11 +708,12 @@
 			type: "structure"
 		}]
 		title: "登錄：獨眼巨人洞穴"
-		x: 14.7d
-		y: -0.6d
+		x: -1.9d
+		y: 6.0d
 	}, {
 		dependencies: ["4D00000000000001"]
 		description: ["海上的小島，聽到歌聲就是了，靠岸就登錄。歌聲會讓人想往海裡走，別聽太久。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "minecraft:prismarine_shard"
 		id: "470000000000001F"
@@ -633,6 +723,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			id: "480000000000001F"
 			structure: "iceandfire:siren_island"
@@ -640,11 +732,12 @@
 			type: "structure"
 		}]
 		title: "登錄：塞壬島"
-		x: 15.5d
-		y: 0.6d
+		x: -0.8d
+		y: 6.0d
 	}, {
 		dependencies: ["4D00000000000001"]
 		description: ["深海裡的巨大海蛇，打倒一隻就登錄。在船上打比在水裡打舒服多了。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "minecraft:heart_of_the_sea"
 		id: "4700000000000020"
@@ -654,6 +747,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			entity: "iceandfire:sea_serpent"
 			id: "4800000000000020"
@@ -662,11 +757,12 @@
 			value: 1L
 		}]
 		title: "登錄：海蟒"
-		x: 16.8d
-		y: 1.3d
+		x: 0.3d
+		y: 6.0d
 	}, {
 		dependencies: ["4D00000000000001"]
 		description: ["莽原和平原上的雞頭蛇尾怪，打倒一隻就登錄。別跟牠對看，真的。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "minecraft:feather"
 		id: "4700000000000021"
@@ -676,6 +772,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			entity: "iceandfire:cockatrice"
 			id: "4800000000000021"
@@ -684,11 +782,12 @@
 			value: 1L
 		}]
 		title: "登錄：雞蛇"
-		x: 18.2d
-		y: 1.3d
+		x: 1.4d
+		y: 6.0d
 	}, {
 		dependencies: ["4D00000000000001"]
 		description: ["塞壬被打倒會掉眼淚，帶一滴在身上就登錄。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "iceandfire:siren_tear"
 		id: "4700000000000022"
@@ -698,6 +797,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			id: "4800000000000022"
 			item: "iceandfire:siren_tear"
@@ -705,11 +806,12 @@
 			type: "item"
 		}]
 		title: "登錄：塞壬之淚"
-		x: 19.5d
-		y: 0.6d
+		x: 2.5d
+		y: 6.0d
 	}, {
 		dependencies: ["4D00000000000001"]
 		description: ["獨眼巨人被打倒會掉眼睛，帶一顆在身上就登錄。工程部說這東西別放冰箱。"]
+		hide_dependency_lines: true
 		hide_until_deps_complete: true
 		icon: "iceandfire:cyclops_eye"
 		id: "4700000000000023"
@@ -719,6 +821,8 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.8d
 		tasks: [{
 			id: "4800000000000023"
 			item: "iceandfire:cyclops_eye"
@@ -726,11 +830,12 @@
 			type: "item"
 		}]
 		title: "登錄：巨人獨眼"
-		x: 20.3d
-		y: -0.6d
+		x: 3.6d
+		y: 6.0d
 	}, {
 		dependencies: ["470000000000001E", "470000000000001F", "4700000000000020", "4700000000000021", "4700000000000022", "4700000000000023"]
 		description: ["海和奇獸都登錄完了，這本圖鑑終於有點遠征公會的樣子。塞壬之淚請收好，別讓它在背包裡唱歌。"]
+		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: "iceandfire:siren_tear"
 		id: "4700000000000024"
@@ -740,14 +845,16 @@
 			item: "egsf:star_coin"
 			type: "item"
 		}]
+		shape: "hexagon"
+		size: 1.2d
 		tasks: [{
 			id: "4800000000000024"
 			title: "交給圖鑑室歸檔"
 			type: "checkmark"
 		}]
 		title: "整頁完成：海與奇獸"
-		x: 17.5d
-		y: -1.6d
+		x: -3.4d
+		y: 6.0d
 	}]
 	title: "公會圖鑑"
 }
