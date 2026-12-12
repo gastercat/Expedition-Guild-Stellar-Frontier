@@ -134,15 +134,15 @@ hash = "c1bb781cf7d4d5ff70528a2463304a17db1586c00ca37fde9439edc374cb9d55"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hall.snbt"
-hash = "dcbb3f05376ea85a1428293ec550956f1071f63ffb7d70aa07e46d801537e191"
+hash = "ef5bd271d96f9652641761fadf6c58a7fb2613aadbc5cd84f80652731280c5e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/quartermaster.snbt"
-hash = "fe872521417f7d7ff9ee9009be27ce6631ada54e17e007f3e9af45b9877aa024"
+hash = "70bf2490a3f8f391ed5f813010dd0ee0790914183699644b40a4e349c387c1f4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
-hash = "9508f5b03d4c9ba39a402ccfdb46ede3e9861c89e7940e5565ffd5b7ad94f909"
+hash = "669cfd31976065684b4b39847e28212d330e49fcab69baa4ff4afaeec40d651a"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -290,11 +290,11 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "3a33e246da90c7f5544d122e6e7d5e38afa76eb9b722cd821d352d74c144500d"
+hash = "0d3594d26c901fe46b61bba8b9618a96432ad1d9af56376f8b52f7316691e0eb"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "5ba239b36583f5a20a4a9f9416dcdf3ea30bffde186449650c0527a207ca1ec3"
+hash = "76f05dee5a88c27783c0e5dbb7e5ecb51e57a3d778a07158e6c3a2d3285b2322"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -331,6 +331,18 @@ hash = "dee4ca77a0c365f23f34cdd9865119de6a354cddc9fa0c514d23c4d044f04157"
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/tooltip_frames.png"
 hash = "29439704261e839a26c9fc2a82f1be495cfcc923812d481085eac7cad0b05ec2"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/boss_medal_bronze.png"
+hash = "c4f4f66e2efd93b7bbb8fa9e8f590d9322bb867f93d1c884bd769ac5ec6a6299"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/boss_medal_gold.png"
+hash = "fca2f888f7882f7ac52f0c3afd046d5390e403b88f5d8e35ba24d0e4343dc3a2"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/boss_medal_silver.png"
+hash = "e199c228dadbb85ca1d648cd4e7d833ce1dfda24d3418549e6a7c5e8aacb4391"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/corona_judgment.png"
@@ -1557,6 +1569,10 @@ file = "kubejs/server_scripts/eg_armor_gates.js"
 hash = "1988d2310e1be745152f1ebd4ff94ee0aa4eb0178d178e979ecbefbc5906b05a"
 
 [[files]]
+file = "kubejs/server_scripts/eg_boss_medals.js"
+hash = "383fce098b883868c26f1ed1b6f61986900ddb8668eaf75d731ae11ad4f279c0"
+
+[[files]]
 file = "kubejs/server_scripts/eg_celestisynth_gates.js"
 hash = "bec78f7d08a0b7e9a7d0192701295ee0ab2abb9476bca5a1ec07df3db03173fd"
 
@@ -1683,6 +1699,10 @@ hash = "ad4e51b1cc30026ac32b1235f9907187b481e7f8a9d2177c98ff85a1df429efd"
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
 hash = "1600203135a4e2995af9090a1883833617ff84c305315a1e70d648bc75854538"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_boss_medals.js"
+hash = "e5d7b5afbb4e115cae11328b9a1da8f298852d9efe77bc64a943eb95a02e6e21"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_cataclysm_griefing.js"
