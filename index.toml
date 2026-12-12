@@ -474,15 +474,15 @@ hash = "f5dc8e8a3c04734e7bd33e0196912a145573f998f49f94808c3adbb5bf8f3311"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/star_coin.png"
-hash = "6429d71064e382baa97b63a06c44170e1fac42d96e678a4ef1266b51b5fb59fb"
+hash = "83a5ee1d160d94020b1169b1b3a58d6502e7abef58c40c4f2068fda99832cd57"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/star_coin_astral.png"
-hash = "d121834ca2dca9946dae60fc2dcdfa9f114fdd3926478d850e7816fd5906b910"
+hash = "8c757815f87a00cff9a5295064a4d274f1c706bbef0c12433b2557e684168189"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/star_coin_platinum.png"
-hash = "c496bad915e7886c6ec642f48a384b64efec5d06ac23ca88dc47413231d5ee32"
+hash = "b3af361dbb70d6671e3c2f4fe5195c23cb93ba75731ae92df8b979a3432105bd"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/thunder_bow.png"
