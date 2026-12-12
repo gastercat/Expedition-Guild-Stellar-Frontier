@@ -1,0 +1,25 @@
+{
+  "type": "apotheosis:mob_effect",
+  "mob_effect": "minecraft:regeneration",
+  "target": "HURT_SELF",
+  "values": {
+    "rare": {
+      "duration": 100,
+      "amplifier": 0,
+      "cooldown": 800
+    },
+    "epic": {
+      "duration": 120,
+      "amplifier": 1,
+      "cooldown": 800
+    },
+    "mythic": {
+      "duration": 160,
+      "amplifier": 1,
+      "cooldown": 700
+    }
+  },
+  "types": [
+    "egsf_staff"
+  ]
+}
