@@ -124,6 +124,8 @@ function thunderOnHurt(event) {
 
   if (kind === 'tacz:bullet') {
     if (thunderMatch(hand, THUNDER_GUN_TAG) !== THUNDER_ASSAULT.gun) return
+    // A 星紋 replaces the weapon's own effect (eg_engravings.js).
+    if (global.EG_ENGRAVING.of(hand)) return
     if (!thunderReady(player, 'assault', THUNDER_ASSAULT.cooldownMs)) return
     server.scheduleInTicks(1, () => {
       try {
@@ -138,6 +140,7 @@ function thunderOnHurt(event) {
 
   if (THUNDER_ARROWS.indexOf(kind) >= 0) {
     if (thunderMatch(hand, THUNDER_GEAR_TAG) !== THUNDER_BOW.gear && thunderMatch(off, THUNDER_GEAR_TAG) !== THUNDER_BOW.gear) return
+    if (global.EG_ENGRAVING.of(thunderMatch(hand, THUNDER_GEAR_TAG) === THUNDER_BOW.gear ? hand : off)) return
     if (!thunderReady(player, 'bow', THUNDER_BOW.cooldownMs)) return
     thunderScheduleStrike(server, player, target)
   }

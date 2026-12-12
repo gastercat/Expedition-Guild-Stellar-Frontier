@@ -74,6 +74,8 @@ function strikeOnHurt(event) {
   if (!attacker || !attacker.isPlayer()) return
   if (event.getEntity() === attacker) return
   if (!strikeHoldsGear(attacker)) return
+  // A 星紋 replaces the weapon's own effect (eg_engravings.js).
+  if (global.EG_ENGRAVING.of(attacker.getMainHandItem())) return
   const key = String(attacker.getStringUuid())
   const now = Date.now()
   if (strikeLastCast[key] && now - strikeLastCast[key] < STRIKE_COOLDOWN_MS) return

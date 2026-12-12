@@ -250,6 +250,9 @@ function wpOnSpellDamage(event) {
   // counts is the server's. kjs$getServer is null on the client.
   if (!player.getServer()) return
   const spellId = String(source.spell().getSpellId())
+  // A 星紋 cast this spell for its holder; projectiles hit after the cast
+  // (kubejs/startup_scripts/eg_engravings.js).
+  if (global.EG_ENGRAVING && global.EG_ENGRAVING.spellAllowed(player, spellId)) return
   const result = wpCheck(player, { cls: 'eg.class.arcanist', chapter: WP_SPELL_CHAPTER[spellId] })
   if (result.multiplier >= 1) return
   event.setAmount(event.getAmount() * result.multiplier)

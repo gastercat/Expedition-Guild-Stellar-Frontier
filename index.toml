@@ -298,11 +298,11 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "9cebe2abebb6c1ac3b779e167020ac3a47db635019862ba2aba4d9c673b01eae"
+hash = "6ea3fbfe58a22be164ee304a839e1f8a00a7f2907b4ed622b33357a2b974ca0e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "a98e52fafca1996327f0872f302b084fdaa7a40b26f5bdfeb9e2366a020274cc"
+hash = "55b67ff9a075fee1ab559a838bf73a80c743dca4a0a309464afbb2ec87d1fb15"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -383,6 +383,30 @@ hash = "cbb238b93103ae1488ad44ca72a01277ab971257169cf1e49d90eece2185e06d"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/dragonsteel_blank_lightning.png"
 hash = "fc87e600059feced16df0d82cd5980a1eeaff7762257da13e549edb25873d8db"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/engraving_bloodburn.png"
+hash = "902e93970dc1083f50d25a1515421a62f092a3990b30448b9212fa040204ea76"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/engraving_echo.png"
+hash = "4ba7aae062bc7e1e8841ddc3f493ea0de6a4bbbc5196edd23f25cc95f5e1ddd6"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/engraving_frostfield.png"
+hash = "85b02e154ab09aea214c7455fc2bb25c23b43bed646794d1ba5611dfb4c0ea3c"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/engraving_gravity.png"
+hash = "728aaec317ba89ae5c0cedf61a59948dc72878bc20fdda949b5928706f39080c"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/engraving_hunter.png"
+hash = "7885c7561324a861b1cdaf50fc831b4f2f89d6ea8dd6dbe50e5133eb20fbd81c"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/engraving_triad.png"
+hash = "4e0ec34932d7a81ec0c4d855657e0ae7f15cac90632df351ca3dd5c6254fb662"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/ice_dragonsteel_staff.png"
@@ -835,6 +859,10 @@ hash = "ea3fc2d42ac2a898203eae633477dffd268835a165435a40198c9b7c51b062a5"
 [[files]]
 file = "kubejs/client_scripts/eg_chinese_bridge_enable.js"
 hash = "3e68be2c1422be22c5248e0a74d11a6eccdd123ae2df7c8d7c4e47d4b4533284"
+
+[[files]]
+file = "kubejs/client_scripts/eg_engraving_tooltip.js"
+hash = "907707a8b244ff3e547a90d72dafbe17591eed48929323a9e85516113b8cfa36"
 
 [[files]]
 file = "kubejs/client_scripts/eg_gear_tier_tooltip.js"
@@ -1821,8 +1849,12 @@ file = "kubejs/server_scripts/eg_elemental_surge.js"
 hash = "92485a85242f4d11e1b0666854847b2de85fe05fa9c4f5d60c7b2c915cf261d1"
 
 [[files]]
+file = "kubejs/server_scripts/eg_engravings.js"
+hash = "f42a1f58086aae3c500482df18db1ae9e0ebff3b8e341efe2e4d0585caabaaae"
+
+[[files]]
 file = "kubejs/server_scripts/eg_frost_staff.js"
-hash = "589927144f02d8886c75cddc9926a346395b1e91291b48c1a4b8c4b8a5c6962a"
+hash = "3fca71bae0b4534e98266fb6763cdacb916266051d7cc83f87c57f41edf7453e"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gateways.js"
@@ -1906,7 +1938,7 @@ hash = "8efcc759157a083778110ded867a79a7eecbab7f149f7bf9b15820fd7e772d95"
 
 [[files]]
 file = "kubejs/server_scripts/eg_starforged_strike.js"
-hash = "1f547286a71ac2d2c84b757b0904a3fc5187100e706a496727b0d33d3f637e1f"
+hash = "170d6e61ad1984940284490c48488d51114867c35d6a1fa954cc73e02f5031b3"
 
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_gates.js"
@@ -1914,7 +1946,7 @@ hash = "56872bfaf5715bc50bbc4b0a8637549a11fe5fa4690005cf54e194421ea33e71"
 
 [[files]]
 file = "kubejs/server_scripts/eg_thunder_guns.js"
-hash = "ad4e51b1cc30026ac32b1235f9907187b481e7f8a9d2177c98ff85a1df429efd"
+hash = "18f6da028944807126d83796d4510bb4c0e80b4c0cf807c33f398070eea801db"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
@@ -1949,6 +1981,10 @@ file = "kubejs/startup_scripts/eg_elemental_surge.js"
 hash = "9806f893246d5e8967fdcff80c0166f7a3ed4f1acb273557c67e676e6d7c8369"
 
 [[files]]
+file = "kubejs/startup_scripts/eg_engravings.js"
+hash = "6ea1e0aa39795a5c0592e9f450d6d8643330b6a0f26e6846a919cfa9a2fa7522"
+
+[[files]]
 file = "kubejs/startup_scripts/eg_frost_staff.js"
 hash = "908373c24c717a5f4aa38d3a8d78db90084c08b3fb97bf27c24c134aa8a9306d"
 
@@ -1978,7 +2014,7 @@ hash = "e8c9f279c5b80f7c5e6a09b3bb6ae8e74623cb86edbdefdee85f2ef9c02fc607"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_thunder_marksman.js"
-hash = "02cb45f8e9aaae7db5ec7eb3a997de4a4cac17c4f91e6fc6c7161662ddc05ea8"
+hash = "01b69ed0c17d15686ebcd391a66da7bff63e1bea293d26df320f9c74e903cbf9"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weak_point_vulnerability.js"
@@ -1986,7 +2022,7 @@ hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "1a6ca719dcf46e7abd670f6e99ebff239700ec1842d6dd31f81c925b99119817"
+hash = "4e3d7a726fd135c2728b34ba23675a2145f7e74c28ea9681e711cef5da66e5c7"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"
