@@ -141,6 +141,7 @@
 		rewards: [{
 			command: "egsf_warrant ch6_ice_dragon"
 			elevate_perms: true
+			icon: {Count:1,id:"gateways:gate_pearl",tag:{gateway:"egsf:ch6_ice_dragon"}}
 			id: "6D30000000000006"
 			team_reward: true
 			type: "command"
@@ -164,6 +165,7 @@
 		rewards: [{
 			command: "egsf_warrant ch6_ice_dragon"
 			elevate_perms: true
+			icon: {Count:1,id:"gateways:gate_pearl",tag:{gateway:"egsf:ch6_ice_dragon"}}
 			id: "6D30000000000007"
 			team_reward: true
 			type: "command"
@@ -216,6 +218,7 @@
 		rewards: [{
 			command: "egsf_warrant ch6_lightning_dragon"
 			elevate_perms: true
+			icon: {Count:1,id:"gateways:gate_pearl",tag:{gateway:"egsf:ch6_lightning_dragon"}}
 			id: "6D30000000000009"
 			team_reward: true
 			type: "command"
@@ -239,6 +242,7 @@
 		rewards: [{
 			command: "egsf_warrant ch6_lightning_dragon"
 			elevate_perms: true
+			icon: {Count:1,id:"gateways:gate_pearl",tag:{gateway:"egsf:ch6_lightning_dragon"}}
 			id: "6D3000000000000A"
 			team_reward: true
 			type: "command"
@@ -292,7 +296,7 @@
 		rewards: [{
 			command: "function egsf:forge/ch6_fire_dragonsteel_starforged"
 			elevate_perms: true
-			icon: "iceandfire:dragonsteel_fire_ingot"
+			icon: {Count:1,id:"celestisynth:solaris",tag:{EgGear:"fire_dragonsteel_starforged",Enchantments:[{id:"minecraft:unbreaking",lvl:3s}]}}
 			id: "6D20000000000011"
 			title: "交日冕誓約和火龍鋼給鍛造部"
 			type: "command"
@@ -327,7 +331,7 @@
 		rewards: [{
 			command: "function egsf:forge/ch6_thunder_assault"
 			elevate_perms: true
-			icon: "iceandfire:dragonsteel_lightning_ingot"
+			icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunId:"egsf:thunder_assault"}}
 			id: "6D20000000000012"
 			title: "突擊線：M16A4＋雷龍鋼"
 			type: "command"
@@ -362,7 +366,7 @@
 		rewards: [{
 			command: "function egsf:forge/ch6_thunder_marksman"
 			elevate_perms: true
-			icon: "iceandfire:dragonsteel_lightning_ingot"
+			icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunId:"egsf:thunder_marksman"}}
 			id: "6D20000000000013"
 			title: "精準線：Ch5 的槍＋雷龍鋼"
 			type: "command"
@@ -391,7 +395,7 @@
 		rewards: [{
 			command: "function egsf:forge/ch6_thunder_bow"
 			elevate_perms: true
-			icon: "iceandfire:dragonsteel_lightning_ingot"
+			icon: {Count:1,id:"iceandfire:dragonbone_bow",tag:{CustomModelData:1,EgGear:"thunder_bow"}}
 			id: "6D20000000000014"
 			title: "弓線：弓＋雷龍鋼"
 			type: "command"
@@ -420,7 +424,7 @@
 		rewards: [{
 			command: "function egsf:forge/ch6_ice_staff"
 			elevate_perms: true
-			icon: "iceandfire:dragonsteel_ice_ingot"
+			icon: "egsf:ice_dragonsteel_staff"
 			id: "6D20000000000015"
 			title: "交日冕聖裁和冰龍鋼給鍛造部"
 			type: "command"
@@ -448,6 +452,7 @@
 		rewards: [{
 			command: "egsf_warrant ch6_ignis"
 			elevate_perms: true
+			icon: {Count:1,id:"gateways:gate_pearl",tag:{gateway:"egsf:ch6_ignis"}}
 			id: "6D30000000000016"
 			team_reward: true
 			type: "command"
@@ -471,6 +476,7 @@
 		rewards: [{
 			command: "egsf_warrant ch6_ignis"
 			elevate_perms: true
+			icon: {Count:1,id:"gateways:gate_pearl",tag:{gateway:"egsf:ch6_ignis"}}
 			id: "6D30000000000017"
 			team_reward: true
 			type: "command"
@@ -496,6 +502,7 @@
 		rewards: [{
 			command: "egsf_warrant ch6_netherite_monstrosity"
 			elevate_perms: true
+			icon: {Count:1,id:"gateways:gate_pearl",tag:{gateway:"egsf:ch6_netherite_monstrosity"}}
 			id: "6D30000000000018"
 			team_reward: true
 			type: "command"
@@ -519,6 +526,7 @@
 		rewards: [{
 			command: "egsf_warrant ch6_netherite_monstrosity"
 			elevate_perms: true
+			icon: {Count:1,id:"gateways:gate_pearl",tag:{gateway:"egsf:ch6_netherite_monstrosity"}}
 			id: "6D30000000000019"
 			team_reward: true
 			type: "command"
@@ -605,6 +613,7 @@
 		rewards: [{
 			command: "egsf_warrant ch6_affix_bounty"
 			elevate_perms: true
+			icon: {Count:1,id:"gateways:gate_pearl",tag:{gateway:"egsf:ch6_affix_bounty"}}
 			id: "6D3000000000001E"
 			team_reward: true
 			type: "command"

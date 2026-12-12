@@ -32,7 +32,7 @@
 		dependencies: ["4100000000000001", "4500000000000002"]
 		description: ["炊事部的大鍋從早煮到晚，還是不夠遠征隊吃。交熟食來，一份一份算錢，不賒帳。（「後勤設施」的廚房蓋好、炊事部進駐後開放）"]
 		hide_dependency_lines: true
-		icon: "minecraft:bread"
+		icon: "farmersdelight:chicken_sandwich"
 		id: "4100000000000002"
 		shape: "hexagon"
 		size: 1.2d
@@ -47,9 +47,9 @@
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000002"]
-		description: ["遠征隊出門一趟要扛好幾條麵包。烤好 32 條送來，炊事部按件計酬。報酬 1 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		description: ["遠征隊出門一趟要扛好幾份午餐。16 個雞肉三明治送來，炊事部按件計酬。報酬 1 枚星輝幣。交完要等 20 分鐘才能再接。"]
 		hide_dependency_lines: true
-		icon: "minecraft:bread"
+		icon: "farmersdelight:chicken_sandwich"
 		id: "4100000000000003"
 		repeat_cooldown: 1200
 		rewards: [{
@@ -62,21 +62,21 @@
 		size: 0.8d
 		tasks: [{
 			consume_items: true
-			count: 32L
+			count: 16L
 			id: "4200000000000003"
-			item: "minecraft:bread"
-			title: "交出 32 個麵包"
+			item: "farmersdelight:chicken_sandwich"
+			title: "交出 16 個雞肉三明治"
 			type: "item"
 		}]
-		title: "訂單：麵包"
+		title: "訂單：雞肉三明治"
 		x: -1.1d
 		y: -1.0d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000002"]
-		description: ["炊事長說烤馬鈴薯是最誠實的食物。32 顆，烤熟的，生的不收。報酬 1 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		description: ["炊事長說菜湯是最誠實的食物。8 碗，碗也要一起交。報酬 1 枚星輝幣。交完要等 20 分鐘才能再接。"]
 		hide_dependency_lines: true
-		icon: "minecraft:baked_potato"
+		icon: "farmersdelight:vegetable_soup"
 		id: "4100000000000004"
 		repeat_cooldown: 1200
 		rewards: [{
@@ -89,21 +89,21 @@
 		size: 0.8d
 		tasks: [{
 			consume_items: true
-			count: 32L
+			count: 8L
 			id: "4200000000000004"
-			item: "minecraft:baked_potato"
-			title: "交出 32 個烤馬鈴薯"
+			item: "farmersdelight:vegetable_soup"
+			title: "交出 8 個菜湯"
 			type: "item"
 		}]
-		title: "訂單：烤馬鈴薯"
+		title: "訂單：菜湯"
 		x: 0.0d
 		y: -1.0d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000002"]
-		description: ["前鋒吵著要吃肉。16 塊熟牛排，烤得剛好的那種。報酬 2 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		description: ["前鋒吵著要吃肉，奧術院吵著要吃麵，肉丸義麵剛好讓兩邊都閉嘴。8 份，後勤部的麵食線派得上用場。報酬 2 枚星輝幣。交完要等 20 分鐘才能再接。"]
 		hide_dependency_lines: true
-		icon: "minecraft:cooked_beef"
+		icon: "farmersdelight:pasta_with_meatballs"
 		id: "4100000000000005"
 		repeat_cooldown: 1200
 		rewards: [{
@@ -116,21 +116,21 @@
 		size: 0.8d
 		tasks: [{
 			consume_items: true
-			count: 16L
+			count: 8L
 			id: "4200000000000005"
-			item: "minecraft:cooked_beef"
-			title: "交出 16 個熟牛排"
+			item: "farmersdelight:pasta_with_meatballs"
+			title: "交出 8 個肉丸義麵"
 			type: "item"
 		}]
-		title: "訂單：熟牛排"
+		title: "訂單：肉丸義麵"
 		x: 1.1d
 		y: -1.0d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000002"]
-		description: ["碗裝的燉牛肉，守城的時候一碗頂半天。8 碗，碗也要一起交。報酬 3 枚星輝幣。交完要等 20 分鐘才能再接。"]
+		description: ["守城那晚要辦慶功宴。兩隻烤全雞，整隻交，炊事部負責切。報酬 3 枚星輝幣。交完要等 20 分鐘才能再接。"]
 		hide_dependency_lines: true
-		icon: "farmersdelight:beef_stew"
+		icon: "farmersdelight:roast_chicken_block"
 		id: "4100000000000006"
 		repeat_cooldown: 1200
 		rewards: [{
@@ -143,13 +143,13 @@
 		size: 0.8d
 		tasks: [{
 			consume_items: true
-			count: 8L
+			count: 2L
 			id: "4200000000000006"
-			item: "farmersdelight:beef_stew"
-			title: "交出 8 個燉牛肉"
+			item: "farmersdelight:roast_chicken_block"
+			title: "交出 2 個烤全雞"
 			type: "item"
 		}]
-		title: "訂單：燉牛肉"
+		title: "訂單：烤全雞"
 		x: 2.2d
 		y: -1.0d
 	}, {

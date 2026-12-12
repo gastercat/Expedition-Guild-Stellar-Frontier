@@ -378,13 +378,13 @@
 		y: 0.0d
 	}, {
 		dependencies: ["4A00000000000001"]
-		description: ["裂隙不會等你回家吃飯。熱食、火把和營火都先擺在牆後面，誰餓了就自己拿。"]
+		description: ["裂隙不會等你回家吃飯。熱湯、火把和營火都先擺在牆後面，誰餓了就自己拿。菜湯用烹飪鍋煮：胡蘿蔔、馬鈴薯、甜菜根加一片高麗菜，碗也要準備好。"]
 		icon: "minecraft:campfire"
 		id: "63D174E951A08B2D"
 		rewards: [{
-			count: 8
+			count: 4
 			id: "6E0000000000040F"
-			item: "minecraft:cooked_beef"
+			item: "farmersdelight:beef_stew"
 			type: "item"
 		}, {
 			count: 8
@@ -395,10 +395,10 @@
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
-			count: 6
+			count: 4
 			id: "6E00000000000411"
-			item: "minecraft:bread"
-			title: "準備 6 個麵包"
+			item: "farmersdelight:vegetable_soup"
+			title: "煮 4 碗菜湯"
 			type: "item"
 		}, {
 			count: 32
@@ -444,6 +444,7 @@
 		rewards: [{
 				command: "egsf_warrant ch4_dead_king"
 				elevate_perms: true
+				icon: {Count:1,id:"gateways:gate_pearl",tag:{gateway:"egsf:ch4_dead_king"}}
 				id: "6E00000000000416"
 				team_reward: true
 				type: "command"
@@ -467,6 +468,7 @@
 		rewards: [{
 				command: "egsf_warrant ch4_dead_king"
 				elevate_perms: true
+				icon: {Count:1,id:"gateways:gate_pearl",tag:{gateway:"egsf:ch4_dead_king"}}
 				id: "4A00000000000052"
 				team_reward: true
 				type: "command"
@@ -1165,7 +1167,7 @@
 					auto: "disabled"
 					command: "function egsf:quartermaster/ch4/gunner"
 					elevate_perms: true
-					icon: "lrarmor:medical_chestplate"
+					icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:m16a4"}}
 					id: "6E00000000000571"
 					title: "銃士：醫護服與 M16A4"
 					type: "command"

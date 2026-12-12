@@ -78,11 +78,11 @@ hash = "ac1a59b0e5a659aa8eb531834e2f6a813e87b86eb511f6d148df6c3c8d3a23d7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/0.snbt"
-hash = "fa91b647f032e03c2d8c1a78aaa0e08e9704d4cce91d9a0fa9bd2c7140241c44"
+hash = "35a80e644b6afce6e1baa237305a278b89268eb96b1f15603dc26ae61bf3f1a2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "ac1a0626a1b169609e8ed82026156836931f0f3acd7cb0ffae13c86d9ca4bab6"
+hash = "7cf51e7da47bcf2cc0b289cbf649f2d9561944c07c172eaa7a95efe675cc474f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -94,23 +94,23 @@ hash = "46996c759015fe863abc8d11543461fc7fce1a0636e354764ff86fc36c54361e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/2.snbt"
-hash = "236fcadd33a59c1d94696156e8e1c61b4a142f5204f95b2a18591cc03deebccb"
+hash = "f6947b8b69467749918a7611a0ffb97f00dbc340cad6beebcbcd797730ec65f2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "7a9d3c1f4991e161ebfe44c0a51cc6652f8003abb4de3e76bfad7fe091820e3f"
+hash = "9b17e733a9aa23bb42017cad27100868a18ddb828cc7daeeb67a70600957601d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "cdb945f4dc8135d64791e2f2e6847821818445fd5b16a80032da9337bbcc21cf"
+hash = "8ca755d2d53f3239fe0815600fc88b7f769f18fdf04db484d95904fff334b870"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "9ea33fca80ac932e2a9c6e7de1e016b9ba8e8daa0f2cb687aa2a7fef6d4bb9b9"
+hash = "f06e19e8d282014f5c6efb01277d85f50f1280a52b364ddcc624142ce9d58373"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "390afca188612b1d770f6d971093bd994ff964be675248dca27f7f0fb033fafc"
+hash = "ef3a589eeb389a7413e1a91aadd6bb47c97af9a2729d74deabb46d78cf0f50e3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -130,7 +130,7 @@ hash = "4bbe5d58b1aab2828ae2c4eb2e0d8eec0b15927396ca2f3dc7e6b3e63a4346bd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/contracts.snbt"
-hash = "28d1958d0e11817b43a178923b249f96dcf65f8d1d4011d185b50fde8678aca3"
+hash = "9c3b3747dd3d9807270df0fa7ab1469f7c0939ee9ece08ba8855bcee8c85c458"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/facilities.snbt"
