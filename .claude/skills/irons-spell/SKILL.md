@@ -13,7 +13,9 @@ description: 處理 EG:SF 和 Iron's Spells 有關的內容時使用：用任務
 
 - 法術進度：奧術師每章用任務發捲軸，不靠法術書的階級擋。用 `grep -rn 'createScroll' config/ftbquests/quests/chapters/*.snbt` 列出每章發了哪些法術。設計依據在 `03` §11.6。
 - 墨水：稀有以上墨水的釀造配方被 `kubejs/server_scripts/eg_iss_gates.js` 移除了。新內容不要繞過這一條。
-- 自訂法術：目前只有元素湧現。`kubejs/startup_scripts/eg_elemental_surge.js` 負責註冊，`kubejs/server_scripts/eg_elemental_surge.js` 負責效果。新的法術照這兩支檔案的結構寫。
+- 自訂法術：元素湧現（`eg_elemental_surge.js`）和 Ch6 Boss 法術焚城、震獄（`eg_boss_spells.js`）。兩者都是 `kubejs/startup_scripts/` 那支負責註冊，`kubejs/server_scripts/` 同名那支負責效果。新的法術照這個結構寫。
+- 自己用 script 造成的傷害不會經過 Iron's 的傷害事件，章節懲罰要自己乘 `global.egSpellChapter(player, spellId)`，並把法術加進 `eg_weapon_penalty.js` 的 `WP_SPELL_CHAPTER`。
+- 圖示放 `kubejs/assets/egsf/textures/gui/spell_icons/<id>.png`（16×16），用 `scripts/art/` 的 script 產生。
 
 ## 2. 決定做法
 
