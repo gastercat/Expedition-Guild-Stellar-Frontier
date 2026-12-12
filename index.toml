@@ -110,7 +110,7 @@ hash = "f06e19e8d282014f5c6efb01277d85f50f1280a52b364ddcc624142ce9d58373"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "ef3a589eeb389a7413e1a91aadd6bb47c97af9a2729d74deabb46d78cf0f50e3"
+hash = "ae2775aceb253fb43cdd6336c93c32914b530d93a1a1c7aee9e00af42714f20f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -1377,6 +1377,18 @@ file = "kubejs/data/egsf/functions/quartermaster/ch5/vanguard_thunderbrand.mcfun
 hash = "8f257dce1975b728870976a623cd8383d294b78a62333a6ba42122ffaea7afb4"
 
 [[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch6/arcanist.mcfunction"
+hash = "90e4e57093bda68b591cebc7ae76ec85874a1a858aeb2258a50ca91c6c280940"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch6/gunner.mcfunction"
+hash = "2b341d4cd28564d10de0e14314d0e288f38f3cff01c23e6ff1638805e5c864d6"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch6/vanguard.mcfunction"
+hash = "efad822d628fe4f4a443f726452304a537771fe4a6edf857e07bfc01e80deb21"
+
+[[files]]
 file = "kubejs/data/egsf/functions/quartermaster/pay/ch1.mcfunction"
 hash = "429389cf5be120ee6df616b8db08ec18999cd099a6b483c16f444f09738ad89a"
 
@@ -1395,6 +1407,10 @@ hash = "f6ae8c448c600a125c6802dec812afc54318592c6e4c539bf974d5cfd0293eeb"
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/pay/ch5.mcfunction"
 hash = "94cfa02305f758d3bbd47e6050cc70df87dc60b378dc170e5527d7b546265417"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/pay/ch6.mcfunction"
+hash = "d7bfeaa705186851c6657b77d7210cca76ab8baa022e33adcdd2b520cfe50d4c"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch4_dead_king.json"
