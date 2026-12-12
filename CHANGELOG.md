@@ -6,9 +6,9 @@
 
 ## v1.1.0
 
-發佈：TBD（closeout 時填入 commit 與 asset）
+發佈：2026-12-12，GitHub 正式 release（非 pre-release），commit `1598aac`，asset `EGSF-v1.1.0.mrpack`（55 MB）。
 
-Runtime 測試：UNVERIFIED（等待 Project Maintainer 依 TESTING_GUIDE.md 測試）
+Runtime 測試：**PARTIAL**。Dedicated server 啟動（CI 與本機）通過；Project Maintainer 以單人 client 測試了部分內容，沒有逐項跑完 `TESTING_GUIDE.md`。各 PR 列出的遊戲內測試項目（例如第 6 章軍需處補發的神裝能否交回鍛造部重鑄、Celestial Artifacts 的飾品欄位、宴席方塊交任務）尚未逐一確認。
 
 第一個內容更新。重點：第 6 章「龍族的回應」開放，公會有了自己的貨幣與經濟，前兩章不再只是一路打勾。
 
