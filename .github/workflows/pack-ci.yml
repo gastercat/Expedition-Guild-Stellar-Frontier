@@ -54,6 +54,7 @@ jobs:
           python3 -I scripts/build_contracts.py --check
           python3 -I scripts/build_codex.py --check
           python3 -I scripts/build_facilities.py --check
+          python3 -I scripts/build_hall.py --check
 
       - uses: actions/cache@v4
         with:
