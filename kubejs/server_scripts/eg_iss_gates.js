@@ -26,7 +26,7 @@
 // - The four staff recipes are removed so a staff cannot be crafted ahead of
 //   its chapter. The Lightning Rod has no recipe in the jar.
 // - egsf:ch4_staves lets the Ch5 quest take any one of the three Ch4 staves
-//   back (an Item Filters tag filter in the item task).
+//   back (functions/forge/ch5_corona_judgment.mcfunction).
 // Sources: data/irons_spellbooks/recipes/{graybeard_staff,artificer_cane,
 // ice_staff,pyrium_staff}.json (minecraft:crafting_shaped/shapeless) in the
 // same jar. ServerEvents.tags and event.add as in eg_invasion_compat.js.

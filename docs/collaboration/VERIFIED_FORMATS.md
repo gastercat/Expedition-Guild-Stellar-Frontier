@@ -51,6 +51,25 @@ rewards: [{
 
 除非另外核准，只使用已知可用的原版生物。模組生物目前驗證過 `twilightforest:naga`（Ch3，2026-11-29）。
 
+## FTB Quests 交「同一類的任一件」（`advancement`，不要用 Item Filters）
+
+`ftb-quests-forge-2001.4.22` 的 `item` task **不認得** Item Filters 的 `itemfilters:tag`。過濾改成由外掛註冊 `ItemFilterAdapter`（`ItemMatchingSystem`，javap），pack 裡沒有 mod 註冊它，過濾器只會跟「另一個過濾器」相符，任務永遠不會完成，也沒有任何錯誤。2026-12-13 Project Maintainer 在遊戲內踩到（軍需處的交易所入門四個任務；Ch5 日冕聖裁也是同一個寫法）。`scripts/check_quests.py` 會擋下這個寫法。
+
+- **身上有就好，不收走**：寫一個沒有 `display` 的進度（`kubejs/data/egsf/advancements/guild/has_<名稱>.json`，`minecraft:inventory_changed` 加 `"items": [{"tag": "<tag>"}]`），任務用 `advancement` task（`AdvancementTask`，javap：每 5 tick 檢查一次玩家的進度）：
+
+```snbt
+{
+  advancement: "egsf:guild/has_wallet"
+  criterion: ""
+  icon: "lightmanscurrency:wallet_copper"
+  id: "420000000000004D"
+  title: "背包裡有一個錢包"
+  type: "advancement"
+}
+```
+
+- **要收走**：用 `checkmark` task 加 command reward 呼叫 mcfunction，`clear @s #<tag> <數量>` 收（`forge/ch5_corona_judgment.mcfunction`）。
+
 ## FTB Quests 依賴：任一完成即可
 
 2026-11-29 在 Ch1、Ch3 遊戲內確認（ftb-quests-forge-2001.4.22）。依賴清單中任一 quest 完成就解鎖：
@@ -697,6 +716,7 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 判斷武器打中：`event.getSource().getActual()` 是玩家，`getImmediate()` 是投射物，`String(getImmediate().getType())` 是 `tacz:bullet` 或 `minecraft:arrow`。要求有投射物，法術自己打出的傷害就不會再觸發一次。TaCZ 的子彈傷害來源也是這樣組的（`EntityKineticBullet#createDamageSources`，javap）。
 - 特效延後 1 tick（`server.scheduleInTicks(1, ...)`），並先把目標的 `invulnerableTime` 設成 0，不然剛被子彈或箭打中的無敵時間會吃掉追加的傷害。
 - 從命中點施放需要目標的 Iron's 法術：`magic.setAdditionalCastData(new TargetEntityCastData(target))` 再 `onCast`，寫法同 `/irons-spell` 第 3 步。
+- `global.EG_SPELL_EXEMPT` 只擋得住 `onCast` 當下就打出傷害的法術（熾焰斬擊）。連鎖閃電、血刃、魔法箭是生成實體，之後幾個 tick 才打中，那時旗標已經關了，會被當成非職業法術扣到 25%。這種法術改用 `global.EG_ENGRAVING.allowSpell(player, spellId, ms)` 給一小段通行時間（2026-12-13 霆鳴）。
 - 只有特效的雷：`EntityType.LIGHTNING_BOLT.create(level)`、`setVisualOnly(true)`、`moveTo`、`level.addFreshEntity(bolt)`。不會點火，也不會打到旁邊的人，傷害另外用 `target.attack(player.damageSources().magic(), n)` 補。
 - 只對某個職業觸發的特效，測試前要先登記那個職業。沒登記時什麼都不會發生，也沒有錯誤訊息，看起來像壞掉。
 

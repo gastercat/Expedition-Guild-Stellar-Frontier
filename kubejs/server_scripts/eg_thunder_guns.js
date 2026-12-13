@@ -26,9 +26,13 @@
 // the bullet or arrow has just hurt it, and vanilla ignores a second hit in
 // the same window.
 //
-// The cast is the weapon's, not the player's, so global.EG_SPELL_EXEMPT is
-// set around it (eg_weapon_penalty.js skips the Arcanist rule), as in
-// eg_starforged_strike.js.
+// The cast is the weapon's, not the player's, so eg_weapon_penalty.js must skip
+// the Arcanist rule. global.EG_SPELL_EXEMPT around the cast is not enough here:
+// onCast only spawns a ChainLightning entity, which does all of its damage in
+// later ticks (every 6 ticks a new jump: ChainLightning#tick, javap), when the
+// flag is off again, so every hit was cut to 25% with the "wrong class" notice
+// (Project Maintainer and a player, 2026-12-13). The player gets a short pass
+// for this one spell instead, the same one the 星紋 use (eg_engravings.js).
 //
 // Sources:
 // - Iron's cast: eg_elemental_surge.js surgeIronCast (TargetEntityCastData,
@@ -54,7 +58,7 @@ const THUNDER_TARGET = Java.loadClass('io.redspace.ironsspellbooks.capabilities.
 const THUNDER_ENTITY_TYPE = Java.loadClass('net.minecraft.world.entity.EntityType')
 const THUNDER_VEC3 = Java.loadClass('net.minecraft.world.phys.Vec3')
 
-const THUNDER_ASSAULT = { gun: 'egsf:thunder_assault', spell: 'irons_spellbooks:chain_lightning', level: 5, cooldownMs: 8000 }
+const THUNDER_ASSAULT = { gun: 'egsf:thunder_assault', spell: 'irons_spellbooks:chain_lightning', level: 5, cooldownMs: 8000, passMs: 5000 }
 const THUNDER_BOW = { gear: 'thunder_bow', damage: 8, cooldownMs: 6000, arrowMultiplier: 6, heavyTag: 'eg_thunder_heavy' }
 const THUNDER_ARROWS = ['minecraft:arrow', 'minecraft:spectral_arrow']
 
@@ -78,14 +82,13 @@ function thunderMatch(stack, regex) {
 function thunderChain(player, target) {
   const spell = THUNDER_SPELLS['getSpell(java.lang.String)'](THUNDER_ASSAULT.spell)
   const magic = THUNDER_MAGIC.getPlayerMagicData(player)
-  global.EG_SPELL_EXEMPT = true
+  global.EG_ENGRAVING.allowSpell(player, THUNDER_ASSAULT.spell, THUNDER_ASSAULT.passMs)
   try {
     target.invulnerableTime = 0
     magic.setAdditionalCastData(new THUNDER_TARGET(target))
     spell.onCast(player.level, THUNDER_ASSAULT.level, player, THUNDER_SOURCE.COMMAND, magic)
   } finally {
     magic.resetAdditionalCastData()
-    global.EG_SPELL_EXEMPT = false
   }
 }
 
@@ -131,7 +134,6 @@ function thunderOnHurt(event) {
       try {
         if (target.isAlive()) thunderChain(player, target)
       } catch (e) {
-        global.EG_SPELL_EXEMPT = false
         console.error(`[Expedition Guild] thunder assault failed: ${e}`)
       }
     })
