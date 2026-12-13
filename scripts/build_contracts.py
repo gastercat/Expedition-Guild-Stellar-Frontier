@@ -57,14 +57,14 @@ RETIRED_EXCHANGES = 4
 # 和交易規則，沒教拍賣和玩家交易，所以在軍需處上方排一列教學。物品任務不收走東西，
 # 拿在背包裡就算完成。拍賣那一步原本等 Ch3（交易終端要終界之眼），2026-12-12 Project Maintainer
 # 決定拍賣所一開始就開放，改成做拍賣台。
-# (標題, 圖示, 任務: ("tag", 標籤, 說明) 或 ("check", 說明), 報酬星輝幣, 額外前置, 描述)
+# (標題, 圖示, 任務: ("advancement", 進度, 說明) 或 ("check", 說明), 報酬星輝幣, 額外前置, 描述)
 TUTORIAL = [
     ("交易所入門：錢包", "lightmanscurrency:wallet_copper",
-     ("tag", "lightmanscurrency:wallet", "背包裡有一個錢包"), 1, None,
+     ("advancement", "egsf:guild/has_wallet", "背包裡有一個錢包"), 1, None,
      "星輝幣多了很佔格子，做個錢包裝起來。錢包裡的錢在 ATM、玩家商店和拍賣所都能直接付，"
      "背包左邊會多一個錢包欄，放進去就不佔格子了。"),
     ("交易所入門：ATM", "lightmanscurrency:atm",
-     ("tag", "lightmanscurrency:atm", "背包裡有一台 ATM"), 1, None,
+     ("advancement", "egsf:guild/has_atm", "背包裡有一台 ATM"), 1, None,
      "鐵、玻璃片和紅石就做得出來。打開 ATM 可以換開或湊整星輝幣、白金、星界三種面額，"
      "也可以把錢存進銀行帳戶，出門打 Boss 就不怕死掉噴錢。"),
     ("交易所入門：面對面交易", "minecraft:player_head",
@@ -72,12 +72,12 @@ TUTORIAL = [
      "想跟隊友換東西，在聊天框打 /lctrade 對方的名字，對方點聊天框裡的訊息接受。"
      "兩邊各放要給的東西和錢，雙方都按確認才會成交，誰也坑不了誰。交易完回來打勾。"),
     ("交易所入門：開店", "lightmanscurrency:vending_machine",
-     ("tag", "lightmanscurrency:trader", "背包裡有一台販賣機或展示櫃"), 2, None,
+     ("advancement", "egsf:guild/has_trader", "背包裡有一台販賣機或展示櫃"), 2, None,
      "人不在線上也能做生意：做一台販賣機擺好，右鍵打開，把貨放進庫存，"
      "在交易分頁設好每一格的價格。別人投錢就自動成交，錢存在機器裡，回來再收。"
      "網路販賣機的商品還會出現在大家的交易終端上。"),
     ("交易所入門：拍賣所", "lightmanscurrency:auction_stand_oak",
-     ("tag", "lightmanscurrency:auction_stand", "背包裡有一座拍賣台"), 1, None,
+     ("advancement", "egsf:guild/has_auction_stand", "背包裡有一座拍賣台"), 1, None,
      "拍賣台用木頭和玻璃就做得出來，右鍵打開就是全伺服器共用的拍賣所："
      "可以看所有人刊登的拍賣、出價，或是自己上架。上架要付 1 枚星輝幣，成交時公會抽 5%。"
      "好東西丟拍賣，小東西直接面對面交易就好。之後用終界之眼做一台交易終端，"
@@ -369,19 +369,16 @@ def item_task(tid, title, item, count) -> str:
             "\t\t}")
 
 
-def tag_task(tid, title, tag) -> str:
-    # 物品標籤的寫法照 5.snbt 的「交出元素法杖」；不收走物品，拿著就完成。
+def advancement_task(tid, title, advancement, icon) -> str:
+    # 拿到某個標籤的任一件物品就完成，不收走。FTB Quests 2001.4.22 不認得 Item Filters 的
+    # 過濾器，所以檢查隱藏進度（kubejs/data/egsf/advancements/guild/），見 VERIFIED_FORMATS.md。
     return ("{\n"
+            f"\t\t\tadvancement: {q(advancement)}\n"
+            "\t\t\tcriterion: \"\"\n"
+            f"\t\t\ticon: {q(icon)}\n"
             f"\t\t\tid: {q(tid)}\n"
-            "\t\t\titem: {\n"
-            "\t\t\t\tCount: 1\n"
-            "\t\t\t\tid: \"itemfilters:tag\"\n"
-            "\t\t\t\ttag: {\n"
-            f"\t\t\t\t\tvalue: {q(tag)}\n"
-            "\t\t\t\t}\n"
-            "\t\t\t}\n"
             f"\t\t\ttitle: {q(title)}\n"
-            "\t\t\ttype: \"item\"\n"
+            "\t\t\ttype: \"advancement\"\n"
             "\t\t}")
 
 
@@ -565,7 +562,7 @@ def build() -> dict[Path, str]:
         qm.append(quest_block(
             qid=tq, title=title, icon=icon, desc=f"{desc}{gate}",
             x=(i - (len(TUTORIAL) - 1) / 2) * 1.5, y=-2.9, deps=deps,
-            tasks=[tag_task(tt, task[2], task[1]) if task[0] == "tag" else checkmark_task(tt, task[1])],
+            tasks=[advancement_task(tt, task[2], task[1], icon) if task[0] == "advancement" else checkmark_task(tt, task[1])],
             rewards=[item_reward(tr, COIN, pay)],
         ))
         prev = tq
