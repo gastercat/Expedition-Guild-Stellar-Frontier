@@ -823,6 +823,106 @@
 		title: "工程部：避雷與補牆"
 		x: 1.5d
 		y: 1.5d
+	}, {
+		can_repeat: true
+		dependencies: ["6D10000000000008"]
+		description: ["三種龍鋼放在同一張桌上會互相排斥，鍛造部的老師傅試了一整晚，發現中間夾一枚星徽就安靜了。於是有了「曜星龍魂鎧甲」：三個職業都能穿的一整套，冰在右邊，火在左邊，雷走金線。先從靴子開始，帶 1 錠火龍鋼和 1 錠冰龍鋼過來。", "", "四件各找一隻第 6 章的 Boss：靴子冰龍、護腿雷龍、頭盔焰魔、胸甲獄髓巨獸。整套護甲 24、韌性 12，穿滿四件受到的傷害少 15%，再照你登記的職業加成：前鋒最大生命 +10，銃士移動速度 +10%，奧術師法術強度 +35%、法力 +500。", "", "第 5 章的防具不用交，留著當備用。", "", "東西放在自己背包裡，打勾之後按領取。少了哪樣都不會收，弄丟了可以再來打一件。"]
+		hide_dependency_lines: true
+		icon: "egsf:dragon_soul_boots"
+		id: "6D1000000000001D"
+		rewards: [{
+			command: "function egsf:forge/ch6_dragon_soul_boots"
+			elevate_perms: true
+			icon: "egsf:dragon_soul_boots"
+			id: "6D30000000000050"
+			title: "交材料給鍛造部"
+			type: "command"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "6D20000000000050"
+			title: "火龍鋼 1 錠、冰龍鋼 1 錠都帶在身上了"
+			type: "checkmark"
+		}]
+		title: "鍛造部：曜星龍魂靴"
+		x: 7.5d
+		y: -4.0d
+	}, {
+		can_repeat: true
+		dependencies: ["6D1000000000000B"]
+		description: ["護腿要走雷線，雷龍鋼拉成絲再包進火龍鋼裡。帶 1 錠火龍鋼和 1 錠雷龍鋼過來。師傅提醒：剛打好的前十分鐘不要碰門把。", "", "東西放在自己背包裡，打勾之後按領取。少了哪樣都不會收，弄丟了可以再來打一件。"]
+		hide_dependency_lines: true
+		icon: "egsf:dragon_soul_leggings"
+		id: "6D1000000000001E"
+		rewards: [{
+			command: "function egsf:forge/ch6_dragon_soul_leggings"
+			elevate_perms: true
+			icon: "egsf:dragon_soul_leggings"
+			id: "6D30000000000051"
+			title: "交材料給鍛造部"
+			type: "command"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "6D20000000000051"
+			title: "火龍鋼 1 錠、雷龍鋼 1 錠都帶在身上了"
+			type: "checkmark"
+		}]
+		title: "鍛造部：曜星龍魂護腿"
+		x: 9.0d
+		y: -4.0d
+	}, {
+		can_repeat: true
+		dependencies: ["6D10000000000011"]
+		description: ["頭盔左邊那道火，普通的火龍鋼燒不出來，師傅指名要焰魔的。帶 1 錠冰龍鋼、1 錠雷龍鋼和 1 個焰魔錠過來。焰魔一次掉 3 個，隊友可以分。", "", "東西放在自己背包裡，打勾之後按領取。少了哪樣都不會收，弄丟了可以再來打一件。"]
+		hide_dependency_lines: true
+		icon: "egsf:dragon_soul_helmet"
+		id: "6D1000000000001F"
+		rewards: [{
+			command: "function egsf:forge/ch6_dragon_soul_helmet"
+			elevate_perms: true
+			icon: "egsf:dragon_soul_helmet"
+			id: "6D30000000000052"
+			title: "交材料給鍛造部"
+			type: "command"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "6D20000000000052"
+			title: "冰龍鋼 1 錠、雷龍鋼 1 錠、焰魔錠 1 個都帶在身上了"
+			type: "checkmark"
+		}]
+		title: "鍛造部：曜星龍魂盔"
+		x: 10.5d
+		y: -4.0d
+	}, {
+		can_repeat: true
+		dependencies: ["6D10000000000013"]
+		description: ["最後一件要讓三條龍的心跳同步，得有東西供電。帶火、冰、雷龍鋼各 1 錠，加上獄髓巨獸掉的 4 個動力熔岩電池過來。牠一次掉 16 到 24 個，整隊都夠用。胸口那顆星亮起來，就代表它認得你的職業了。", "", "東西放在自己背包裡，打勾之後按領取。少了哪樣都不會收，弄丟了可以再來打一件。"]
+		hide_dependency_lines: true
+		icon: "egsf:dragon_soul_chestplate"
+		id: "6D10000000000020"
+		rewards: [{
+			command: "function egsf:forge/ch6_dragon_soul_chestplate"
+			elevate_perms: true
+			icon: "egsf:dragon_soul_chestplate"
+			id: "6D30000000000053"
+			title: "交材料給鍛造部"
+			type: "command"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "6D20000000000053"
+			title: "火龍鋼 1 錠、冰龍鋼 1 錠、雷龍鋼 1 錠、動力熔岩電池 4 個都帶在身上了"
+			type: "checkmark"
+		}]
+		title: "鍛造部：曜星龍魂鎧"
+		x: 12.0d
+		y: -4.0d
 	}]
 	title: "第 6 章：龍族的回應"
 }

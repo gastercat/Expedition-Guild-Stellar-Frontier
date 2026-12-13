@@ -123,11 +123,13 @@ const WP_ARMOR_SETS = {
   arcanist: {
     'irons_spellbooks:wandering_magician': 2, 'irons_spellbooks:priest': 3,
     'irons_spellbooks:pyromancer': 4, 'irons_spellbooks:cryomancer': 4, 'irons_spellbooks:electromancer': 4
-  }
+  },
+  // one set for every class (eg_dragon_soul_armor.js): only the chapter rule
+  all: { 'egsf:dragon_soul': 6 }
 }
 const WP_ARMOR_SLOTS = ['helmet', 'chestplate', 'leggings', 'boots']
 
-// Item id -> { cls: 'vanguard' | 'gunner' | 'arcanist', chapter }.
+// Item id -> { cls: 'vanguard' | 'gunner' | 'arcanist' | 'all', chapter }.
 // Guns are one item (tacz:modern_kinetic_gun) told apart by the GunId tag,
 // so they stay in WP_GUN_CHAPTER.
 function wpBuildGear() {
@@ -214,7 +216,7 @@ function wpMultiplier(wrongClass, tooEarly) {
 // weapon: { cls: '<class stage>', chapter: <number or undefined> }
 // Returns { multiplier, wrongClass, tooEarly }.
 function wpCheck(player, weapon) {
-  const wrongClass = !player.stages.has(weapon.cls)
+  const wrongClass = weapon.cls !== 'eg.class.all' && !player.stages.has(weapon.cls)
   const tooEarly = weapon.chapter !== undefined && wpFinishedChapter(player) < weapon.chapter - 1
   return { multiplier: wpMultiplier(wrongClass, tooEarly), wrongClass: wrongClass, tooEarly: tooEarly }
 }

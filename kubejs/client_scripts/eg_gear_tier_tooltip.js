@@ -32,7 +32,7 @@ const GT_TOOLTIP_RANKS = [
   { letter: 'C', stars: '', title: '曜星', color: 0xFFD166, star: 0xFFFFFF },
   { letter: 'C', stars: '★', title: '曜星', color: 0xFFD166, star: 0xFFFFFF }
 ]
-const GT_TOOLTIP_CLASSES = { vanguard: '前鋒', gunner: '銃士', arcanist: '奧術師' }
+const GT_TOOLTIP_CLASSES = { vanguard: '前鋒', gunner: '銃士', arcanist: '奧術師', all: '全職業' }
 const GT_TOOLTIP_GRAY = 0xAAAAAA
 const GT_TOOLTIP_WHITE = 0xFFFFFF
 
