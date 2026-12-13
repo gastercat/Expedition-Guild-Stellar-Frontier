@@ -106,7 +106,7 @@ hash = "8ca755d2d53f3239fe0815600fc88b7f769f18fdf04db484d95904fff334b870"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "dc03f94d939ca88e5ab03275edf9c29e70c14f337fba0f2d947b83977663b2cf"
+hash = "6be49a4b0713afed250803855d336d40c978d11becbb02605cb319bcb8819c48"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -142,7 +142,7 @@ hash = "ef5bd271d96f9652641761fadf6c58a7fb2613aadbc5cd84f80652731280c5e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/quartermaster.snbt"
-hash = "70bf2490a3f8f391ed5f813010dd0ee0790914183699644b40a4e349c387c1f4"
+hash = "39cf37b6493848a5d7693f3ed8155456dfd4410ac51cbadd88bc63d7e3d4d54e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
@@ -1437,6 +1437,22 @@ file = "kubejs/data/customglint/loot_modifiers/glint_trim_loot_modifier.json"
 hash = "2acf04e787633d0a1ed25dda949f5b130cef9107b444785c6b18fb7b74964c10"
 
 [[files]]
+file = "kubejs/data/egsf/advancements/guild/has_atm.json"
+hash = "a28fade610fd43a3831948943eafc3ec4f930327d4d1a199d66ac2742334044e"
+
+[[files]]
+file = "kubejs/data/egsf/advancements/guild/has_auction_stand.json"
+hash = "11099f3ba972b9852d73fdf3f410f4c853d0c1388ab11ee443249cc6fd2850ee"
+
+[[files]]
+file = "kubejs/data/egsf/advancements/guild/has_trader.json"
+hash = "687c2af0b213f2dd98c7f47fa111299031e49a01c1191bbd516f754288ceff22"
+
+[[files]]
+file = "kubejs/data/egsf/advancements/guild/has_wallet.json"
+hash = "c05a86df3b502a5d253ce6341bda57aba8fe243631e9caa1d90b9aa8fbbffc67"
+
+[[files]]
 file = "kubejs/data/egsf/affixes/staff/attribute/cast_time.json"
 hash = "4bc2dd2b018737afff48c84413aba7db9508d75b5fda3fc68a3229dfe30c69a9"
 
@@ -1531,6 +1547,10 @@ hash = "43d600061485c7f7344d6d25b6983c71f5e4fb17d6abb89bd2742dca39e24fd2"
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch5_corona_decree.mcfunction"
 hash = "a411f845398ef2f9d5d287ef4e708c8664c579b14ed3e905d65bbdc64fb6e6be"
+
+[[files]]
+file = "kubejs/data/egsf/functions/forge/ch5_corona_judgment.mcfunction"
+hash = "836dfa80bdbef21fb94c5aff120a72357a51c022518ef66aca726f69216e61cc"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch5_solaris.mcfunction"
@@ -2210,7 +2230,7 @@ hash = "e5ed995ea7cec30026553b15889c7fd65edf4052bac9337635c0615aafb57fde"
 
 [[files]]
 file = "kubejs/server_scripts/eg_iss_gates.js"
-hash = "bdd79c3d9d6931e90e597124c40a14a4fd0ea687f7a79ecfe138391cf803d8f8"
+hash = "e55f6471a99946cc7dda61a7ce58a424e2a557288c7ec8fcfb7c37bf1eca4459"
 
 [[files]]
 file = "kubejs/server_scripts/eg_lc_simplify.js"
@@ -2254,7 +2274,7 @@ hash = "56872bfaf5715bc50bbc4b0a8637549a11fe5fa4690005cf54e194421ea33e71"
 
 [[files]]
 file = "kubejs/server_scripts/eg_thunder_guns.js"
-hash = "18f6da028944807126d83796d4510bb4c0e80b4c0cf807c33f398070eea801db"
+hash = "51f45af104932c531cd67ac5401aa0e68bfc82ef90fbcb6840e79a357fcdb084"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
@@ -2286,7 +2306,7 @@ hash = "81fab017cc86a09d04ffed7754483a528f367e937ae83069060588785c43572b"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dimension_gates.js"
-hash = "fc62974eca77037d845943cd2f9e7203f142468c2d4306a7d1172ad4ed2140ea"
+hash = "59b0b38bf0352c8d2d2747516c82435021934eea65501d77778d25291ceb04ea"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dragonsteel_items.js"

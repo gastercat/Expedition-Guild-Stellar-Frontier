@@ -1491,16 +1491,12 @@
 			type: "item"
 		}]
 		tasks: [{
+			advancement: "egsf:guild/has_wallet"
+			criterion: ""
+			icon: "lightmanscurrency:wallet_copper"
 			id: "420000000000004D"
-			item: {
-				Count: 1
-				id: "itemfilters:tag"
-				tag: {
-					value: "lightmanscurrency:wallet"
-				}
-			}
 			title: "背包裡有一個錢包"
-			type: "item"
+			type: "advancement"
 		}]
 		title: "交易所入門：錢包"
 		x: -3.0d
@@ -1517,16 +1513,12 @@
 			type: "item"
 		}]
 		tasks: [{
+			advancement: "egsf:guild/has_atm"
+			criterion: ""
+			icon: "lightmanscurrency:atm"
 			id: "420000000000004E"
-			item: {
-				Count: 1
-				id: "itemfilters:tag"
-				tag: {
-					value: "lightmanscurrency:atm"
-				}
-			}
 			title: "背包裡有一台 ATM"
-			type: "item"
+			type: "advancement"
 		}]
 		title: "交易所入門：ATM"
 		x: -1.5d
@@ -1562,16 +1554,12 @@
 			type: "item"
 		}]
 		tasks: [{
+			advancement: "egsf:guild/has_trader"
+			criterion: ""
+			icon: "lightmanscurrency:vending_machine"
 			id: "4200000000000050"
-			item: {
-				Count: 1
-				id: "itemfilters:tag"
-				tag: {
-					value: "lightmanscurrency:trader"
-				}
-			}
 			title: "背包裡有一台販賣機或展示櫃"
-			type: "item"
+			type: "advancement"
 		}]
 		title: "交易所入門：開店"
 		x: 1.5d
@@ -1588,16 +1576,12 @@
 			type: "item"
 		}]
 		tasks: [{
+			advancement: "egsf:guild/has_auction_stand"
+			criterion: ""
+			icon: "lightmanscurrency:auction_stand_oak"
 			id: "4200000000000051"
-			item: {
-				Count: 1
-				id: "itemfilters:tag"
-				tag: {
-					value: "lightmanscurrency:auction_stand"
-				}
-			}
 			title: "背包裡有一座拍賣台"
-			type: "item"
+			type: "advancement"
 		}]
 		title: "交易所入門：拍賣所"
 		x: 3.0d

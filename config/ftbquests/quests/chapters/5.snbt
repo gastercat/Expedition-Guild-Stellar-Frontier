@@ -143,7 +143,7 @@
 		y: 0.0d
 	}, {
 		dependencies: ["77AF87B38C8FDB01"]
-		description: ["打倒火龍後，對著屍體右鍵解剖，龍心才拿得到。把它帶回公會，這是整個戰役最貴重的戰利品。"]
+		description: ["打倒火龍後，對著屍體右鍵解剖，龍心才拿得到。把它帶回公會，這是公會到現在為止最貴重的戰利品。"]
 		icon: "iceandfire:fire_dragon_heart"
 		id: "222D5CC7873F2922"
 		rewards: [{
@@ -170,7 +170,7 @@
 		y: 0.0d
 	}, {
 		dependencies: ["222D5CC7873F2922"]
-		description: ["你們從一塊空地蓋起本部，訓練、討伐 Naga、擊倒死者之王，最後把火龍的心帶了回來。這份紀錄會一直留在公會的牆上，你們名字前面的牌子也換成了 C · 曜星。每個人都能領一面屠龍紀念旗，鑑定所也打開了保險櫃，讓你從秘藏池抽一件遺物。星界的事，之後再說。"]
+		description: ["你們從一塊空地蓋起本部，訓練、討伐 Naga、擊倒死者之王，還把火龍的心帶了回來。這份紀錄會一直留在公會的牆上，你們名字前面的牌子也換成了 C · 曜星。每個人都能領一面屠龍紀念旗，鑑定所也打開了保險櫃，讓你從秘藏池抽一件遺物。", "", "不過先別急著收行李。龍心掛上牆三天了還是燙的，鍛造部的老師傅搬了張椅子坐在下面看，說這東西不該拿來當裝飾。領完獎勵去第 6 章找老師傅，聽聽看這次要做什麼。"]
 		icon: "minecraft:nether_star"
 		id: "5D00000000000001"
 		rewards: [{
@@ -227,15 +227,15 @@
 			type: "command"
 		}, {
 			auto: "disabled"
-			command: "title @s title {\"text\":\"遠征完成\",\"color\":\"gold\",\"bold\":true}"
+			command: "title @s title {\"text\":\"屠龍完成\",\"color\":\"gold\",\"bold\":true}"
 			elevate_perms: true
 			icon: "iceandfire:fire_dragon_heart"
 			id: "5C00000000000011"
-			title: "遠征完成！"
+			title: "屠龍完成！"
 			type: "command"
 		}, {
 			auto: "disabled"
-			command: "tellraw @a [{\"text\":\"[公會公告] \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\":\" 把火龍的心寫進了公會紀錄。第一次遠征，圓滿結束。\",\"color\":\"white\"}]"
+			command: "tellraw @a [{\"text\":\"[公會公告] \",\"color\":\"gold\"},{\"selector\":\"@s\",\"color\":\"yellow\"},{\"text\":\" 把火龍的心寫進了公會紀錄。第一次遠征圓滿結束，但那顆心還是燙的。\",\"color\":\"white\"}]"
 			elevate_perms: true
 			icon: "iceandfire:fire_dragon_heart"
 			id: "5C00000000000012"
@@ -249,7 +249,7 @@
 			title: "寫進公會紀錄"
 			type: "checkmark"
 		}]
-		title: "終章：遠征公會"
+		title: "終章：災變與龍"
 		x: 6.5d
 		y: 0.0d
 	}, {
@@ -786,14 +786,18 @@
 		x: 3.5d
 		y: 1.2d
 	}, {
+		can_repeat: true
 		dependencies: ["222D5CC7873F2922"]
-		description: ["火龍倒下的那一刻，奧術院的人說杖都在發燙。把你的元素法杖（熾金、冰霜、雷霆哪一根都可以）和 8 根龍骨交給鍛造部，他們會用龍骨做杖身、金冕做杖頭，打出公會自己的法杖：日冕聖裁 · 焚天。法術強度 +12%、火系法術強度 +15%，詠唱時間和冷卻各 -10%。龍心照樣掛在牆上，不用交。"]
+		description: ["火龍倒下的那一刻，奧術院的人說杖都在發燙。把你的元素法杖（熾金、冰霜、雷霆哪一根都可以）和 8 根龍骨交給鍛造部，他們會用龍骨做杖身、金冕做杖頭，打出公會自己的法杖：日冕聖裁 · 焚天。法術強度 +12%、火系法術強度 +15%，詠唱時間和冷卻各 -10%。龍心照樣掛在牆上，不用交。", "", "東西放在自己背包裡，打勾之後按領取，鍛造部會收一根法杖和 8 根龍骨。少了哪樣都不會收。杖弄丟了可以再來打一把，材料照收。"]
 		icon: "egsf:corona_judgment"
 		id: "5A00000000000034"
 		rewards: [{
+			command: "function egsf:forge/ch5_corona_judgment"
+			elevate_perms: true
+			icon: "egsf:corona_judgment"
 			id: "6E0000000000055B"
-			item: "egsf:corona_judgment"
-			type: "item"
+			title: "交法杖和龍骨給鍛造部"
+			type: "command"
 		}]
 		shape: "circle"
 		size: 0.9d
@@ -803,24 +807,9 @@
 			title: "公會認證：奧術師"
 			type: "gamestage"
 		}, {
-			consume_items: true
 			id: "6E00000000000558"
-			item: {
-				Count: 1
-				id: "itemfilters:tag"
-				tag: {
-					value: "egsf:ch4_staves"
-				}
-			}
-			title: "交出元素法杖"
-			type: "item"
-		}, {
-			consume_items: true
-			count: 8
-			id: "6E00000000000559"
-			item: "iceandfire:dragonbone"
-			title: "交出 8 根龍骨"
-			type: "item"
+			title: "法杖和龍骨都帶在身上了"
+			type: "checkmark"
 		}]
 		title: "奧術院：日冕聖裁"
 		x: 5.0d

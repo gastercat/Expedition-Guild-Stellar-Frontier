@@ -35,7 +35,7 @@
 ### 任務／進度（Quest／Progression）
 
 - FTB Quests
-- Item Filters
+- Item Filters（2026-12-13：FTB Quests 2001.4.22 不再支援它的過濾器，任務裡不要用，見 `VERIFIED_FORMATS.md`）
 - Game Stages
 - KubeJS
 - Rhino

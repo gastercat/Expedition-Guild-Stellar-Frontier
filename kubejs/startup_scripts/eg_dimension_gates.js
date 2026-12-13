@@ -8,7 +8,7 @@
 //   "探險部：下界通行證" after the Naga (decided 2026-12-06,
 //   closed draft PR #116 §2): the Nether is a side trip, not the way to brass.
 // - The End needs eg.chapter.5.calamity_foreshadowing, granted by Chapter 5
-//   "終章：遠征公會": the Ender Dragon and elytra wait until the campaign's
+//   "終章：災變與龍": the Ender Dragon and elytra wait until the campaign's
 //   own dragon is down.
 // - Every Ad Astra dimension (planets and orbits) needs
 //   eg.gate.astral_license_preapproved. Chapter 7 is still a preview, so no
@@ -51,7 +51,7 @@ const DIMENSION_GATES = [
   {
     matches: dimension => dimension === 'minecraft:the_end',
     stage: 'eg.chapter.5.calamity_foreshadowing',
-    message: '§e[公會] 終界要等公會打完火龍、完成「終章：遠征公會」才開放。'
+    message: '§e[公會] 終界要等公會打完火龍、完成「終章：災變與龍」才開放。'
   },
   {
     matches: dimension => dimension.startsWith('ad_astra:'),

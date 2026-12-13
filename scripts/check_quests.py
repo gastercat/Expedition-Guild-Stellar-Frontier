@@ -7,6 +7,7 @@
   的 ID 每次啟動都會被換成隨機 ID 並寫回檔案，玩家進度跟著不見。
 - 每個 GameStage 只能由一個任務發放（`gamestage add @s <stage>`）。
 - 依賴必須指向存在的 quest。
+- 不可用 Item Filters 的過濾器（`itemfilters:`）：FTB Quests 2001.4.22 不認得，任務永遠不會完成。
 
 玩家看得到才有意義的檢查，跳過 HIDDEN_CHAPTERS：
 - 每個 command reward 都要有 `elevate_perms: true`，非 OP 玩家才執行得了。
@@ -147,6 +148,11 @@ def main():
             if stage in stage_owner:
                 errors.append(f"GameStage {stage} 被多個任務發放（{stage_owner[stage]}.snbt、{name}.snbt）")
             stage_owner.setdefault(stage, name)
+
+    for name, text in texts.items():
+        for i, line in enumerate(text.splitlines(), 1):
+            if '"itemfilters:' in line:
+                errors.append(f"{name}.snbt:{i}: FTB Quests 不認得 Item Filters 的過濾器，改法見 VERIFIED_FORMATS.md")
 
     all_quests = {}
     for name, text in texts.items():
