@@ -4,8 +4,8 @@
 
 ## 目前版本
 
-- `v1.1.0`（GitHub 正式 release，commit `1598aac`，2026-12-12 發佈，asset `EGSF-v1.1.0.mrpack`，runtime 測試 `PARTIAL`：單人 client 測試部分內容，各 PR 的遊戲內測試項目與多人、非 OP、Windows 內顯都還沒逐一確認）。
-- 上一版：`v1.0.0`（GitHub 正式 release，commit `077b047`，2026-12-09）。
+- `v1.2.0`（GitHub 正式 release，commit `9ddec07`，2026-12-13 發佈，asset `EGSF-v1.2.0.mrpack`，runtime 測試 `PARTIAL`：單人測試 PASS，多人、非 OP、Windows 內顯沒有測）。
+- 上一版：`v1.1.0`（GitHub 正式 release，commit `1598aac`，2026-12-12）。
 - 技術基線：Minecraft `1.20.1`、Forge `47.4.10`、Java `17`、Create `1.20.1-6.0.8`、Ad Astra `1.20.1-1.15.20`。
 - Pack CI 在 `main` 上通過。CI 通過只代表 dedicated server 能啟動。
 

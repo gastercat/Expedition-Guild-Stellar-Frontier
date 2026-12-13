@@ -6,11 +6,11 @@
 
 ## v1.2.0
 
-發佈：TBD（closeout 時填入 commit 與 asset）
+發佈：2026-12-13，GitHub 正式 release（非 pre-release），commit `9ddec07`，asset `EGSF-v1.2.0.mrpack`（55 MB）。
 
-Runtime 測試：UNVERIFIED（等待 Project Maintainer 依 TESTING_GUIDE.md 測試）
+Runtime 測試：**PARTIAL**。Dedicated server 啟動（CI 與本機）通過；Project Maintainer 單人測試 PASS，多人連線、非 OP 帳號和 Windows 內顯沒有測。
 
-發佈前，Project Maintainer 已在合併前後的測試包單人試過這版的主要新內容，結果都是 PASS：龍魂鎧甲的外觀、收料與四件效果，法術書升級，「詞綴與寶石」教學，交易所入門的任務，日冕聖裁，霆鳴的連鎖閃電，星輝幣、獎章、印記的新圖，以及稀有星紋的傷害與掉落公告。多人連線、非 OP 帳號和 Windows 內顯沒有測過。
+單人測過的主要新內容：龍魂鎧甲的外觀、收料與四件效果，法術書升級，「詞綴與寶石」教學，交易所入門的任務，日冕聖裁，霆鳴的連鎖閃電，星輝幣、獎章、印記的新圖，以及稀有星紋的傷害與掉落公告。
 
 **更新提醒：這版新增了 Apprentice's Codex（server 和玩家端都要裝），伺服器和每一位玩家要一起換成 v1.2.0。版本不一樣可能連不進去。**
 
