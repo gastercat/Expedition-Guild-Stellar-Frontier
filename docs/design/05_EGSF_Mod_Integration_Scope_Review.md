@@ -111,7 +111,7 @@
 | Epic Fight 與它的附加 mod（例如 Epic Fight Skill - Iron's Spells） | 拒絕 | 跟 Better Combat 都會接管近戰動畫與戰鬥系統，只能二選一；已選 Better Combat |
 | Aggro mod（Aggro Doll 等） | 拒絕 | 改用 KubeJS 戰吼（`kubejs/server_scripts/eg_vanguard_war_cry.js`），跟職業 stage 綁在一起 |
 | Create: Connected | 已安裝（2026-12-08） | Project Maintainer 要求：Create 的生活品質方塊（齒輪箱、離合器、儲能電池等），讓公會總部與後勤機構更好蓋；沒有世界生成，也不會跳過章節 |
-| Create Big Cannons | 延後 | 等 `v1.0.0-rc1` 測完再加，先強化三職業 |
+| Create Big Cannons | 延後 | 等 `v1.0.0-rc1` 測完再加，先強化三職業；2026-12-11 重新評估，見 §7.2 |
 | Apotheosis | 已安裝（附魔 2026-12-11、Adventure 2026-12-11） | 附魔台上限由書架決定，高階書架要公會書架印記。Adventure 的詞綴與寶石只從公會管道拿，世界來源全關；公會神裝依章節給寶石孔，重鑄上限也照章節（2026-12-13）。Spawner、Potion、Village、Garden 模組關閉。本體的詞綴不會套用到 TaCZ 的槍，Apotheosis Modern Ragnarok: Zero `8.0.1`（只在 CurseForge，GPL-3.0）2026-12-11 加入，讓槍吃寶石與詞綴屬性；設計對話的決定是「Apotheosis 附屬只加 1 個」，就是它。細節見 `COMPATIBILITY.md` |
 | Cataclysm、Celestisynth、Re:Avaritia | 方向已定 | Vanguard 中期、後期、大後期的武器來源，見 `03` 的 Vanguard 成長路線 |
 | Yes Steve Model | 拒絕 | 官方說明不支援 macOS，會變成玩家進伺服器的門檻。玩家外觀改用 Customizable Player Models（可選）或職業裝備、飾品處理 |
@@ -194,10 +194,12 @@
 | The Graveyard | `3.1`（CurseForge／Modrinth，2024-02） | 墓地結構與不死生物 | 1.0 後 | Forge 支援到 1.20.1 為止；需要 GeckoLib |
 | Goety | `2.5.61.1`（Modrinth） | 死靈魔法與 Boss | 待討論 | 會成為第二套魔法系統，跟 Iron's Spells 的 Arcanist 重疊 |
 | Create: Alloyed | `2.1.0`（Modrinth，beta） | 鋼與青銅，Create 後勤材料 | 1.0 後 | 作者不再更新 1.20.1 |
-| Create: Steam 'n' Rails | `1.7.3`（Modrinth） | Create 火車擴充，公會據點之間的後勤 | 1.0 後 | 要確認跟 Create 6.0.8 相容 |
-| Ad Astra 附加 mod（例如 Giselle Addon） | `6.20`（Modrinth） | 星界遠征擴充 | 1.0 後，Ch7 起 | 要確認對應的 Ad Astra `1.15.20` |
+| Create: Steam 'n' Rails | `1.7.3`（Modrinth） | Create 火車擴充，公會據點之間的後勤 | 1.0 後 | 版本頁沒有寫 Create 的版本範圍，安裝前先讀 jar 確認跟 Create 6.0.8 相容 |
+| Create Big Cannons | `5.11.0`（Modrinth，2026-02） | 工程部的前哨站防禦，銃士負責校準火力（`04` §13.9） | Ch7 前哨站的守備戰定案後再評估 | changelog 寫明支援 Create 6.0.8，需要 Ritchie's Projectile Library。砲彈會炸方塊、打得到隊友，對 Boss 可能太強 |
+| Create: Copycats+ | 有 1.20.1 Forge 版（Modrinth，版本未查） | 可以套材質的裝飾方塊，幫玩家蓋自己的據點 | 可選 | 純裝飾，但 Create 6 相容性與內顯效能都要先確認 |
+| Ad Astra 附加 mod（例如 Giselle Addon） | `6.20`（Modrinth） | 星界遠征擴充 | 1.0 後，Ch7 起 | 2026-12-11 評估不建議加：主要接 Mekanism 這類已拒絕的科技 mod，也沒有確認到對應 `1.15.20` 的版本。火箭與太空服的進度用 KubeJS 和 Create 半加工做 |
 | Mystical Agriculture | `7.0.24`（Modrinth） | 資源農場 | 1.0 後 | §6：要設門檻，不能種出 Boss、龍鋼、Avaritia 等關卡材料 |
-| Paragliders | `20.1.3`（Modrinth，2025-07） | 探索用滑翔 | 1.0 後 | §6：避免太早無限制飛行 |
+| Paragliders | `20.1.3`（Modrinth，2025-07） | 探索用滑翔，交通分級的第一段 | 2026-12-11 評估優先考慮 | 只能往下滑，不算太早的無限制飛行，但要確認耐力與按鍵會不會跟 Better Combat 衝突 |
 | Small Ships | `2.0.2`（Modrinth） | 海上遠征 | 1.0 後 | 同上，屬於交通分級的一環（§6） |
 | Immersive Aircraft | `1.5.0`（Modrinth） | 飛機 | 1.0 後，晚期 | 同上，太早出現會讓探索與 Ad Astra 失去意義 |
 | Tempad | `2.3.4`（Modrinth，2024-07） | 傳送 | 1.0 後，晚期 | 同上；已有 Waystones |
@@ -281,3 +283,4 @@ Project Maintainer 在 ChatGPT 的設計對話中討論過下面這些 mod，202
 - **遺物與倉儲：** Artifacts（已安裝）、L2 Artifacts、Relics、Enigmatic Legacy 都是飾品或遺物；Sophisticated Storage（已安裝）、Tom's Simple Storage、Storage Drawers、Refined Storage 都是倉儲。同類只挑真的有不同定位的。
 - **魔法：** 設計對話建議的順序是 Familiars → T.O Magic 或 Geomancy+ 二選一 → 1.0 之後再考慮 Ars Nouveau、Occultism、Forbidden & Arcanus。
 - 一次一批，依 §6 分開高風險的組合。
+- **玩家端渲染：** 每加一個改渲染的 mod，都要在 Windows 內顯確認，而這一輪到 `v1.2.0` 都還沒測。
