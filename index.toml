@@ -458,19 +458,19 @@ hash = "3c557ecca4d012af502ebc6e61b8354b8ec01d4f9178244c7fe2b5c527f91270"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/shelf_seal_abyss.png"
-hash = "35699c9812b504671cba35d55978e6ee05407d10dc9a703056c496c8dbe552e8"
+hash = "fc2fb3b97808ac608e094e3f873434e015358748ccc5d02dbb5c33952d112128"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/shelf_seal_blazecrystal.png"
-hash = "46cafac7c0ca19d2f1297860077029a3612132b2cedeb9d8d9d669ff9ff8a25b"
+hash = "ee5d86aac99cfeb1ca093040b0447ab197229b9c066be51678d47ae6a011613e"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/shelf_seal_end.png"
-hash = "e23ffb293f1195943c6c73348273758c9b508799ee7aabf60489b1089bc51fb4"
+hash = "8600ddaea6bafaa043f9500bbe152184a7c342fdb9a050caba2a34ed27293dbb"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/shelf_seal_tidefire.png"
-hash = "f5dc8e8a3c04734e7bd33e0196912a145573f998f49f94808c3adbb5bf8f3311"
+hash = "66997dc593876fd89e690d9b1de8bbb63ab664b03868a6578f2f33f6ed81b965"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/star_coin.png"
