@@ -98,19 +98,19 @@ hash = "f6947b8b69467749918a7611a0ffb97f00dbc340cad6beebcbcd797730ec65f2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "9b17e733a9aa23bb42017cad27100868a18ddb828cc7daeeb67a70600957601d"
+hash = "23c907f2c2a8fa697a5e01d4ec72d4a156d9cccac798b4a11261d52fcfb9011c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "8ca755d2d53f3239fe0815600fc88b7f769f18fdf04db484d95904fff334b870"
+hash = "1b2e158aeac16dff42b800f8065f36af3990a63b8d8eb2c2e8b4d3e81b189677"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "6be49a4b0713afed250803855d336d40c978d11becbb02605cb319bcb8819c48"
+hash = "d00775fff8168f5c928413f245d4e41300d6c7efef2c788ece0120b18dece162"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "2b1892571b75b9d15f36a0844bda7f5b028571ab2e37aa4d9bd1a13fa23d72ac"
+hash = "d1f270fbb3a17d5218f380792cb5ddb65a0ec2f26f7356d4efaf417b7accbd45"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -123,6 +123,10 @@ hash = "6433e0ff9e98d9abbe87efe9ea5c5580d0c30372499be483fb15dc2985977e53"
 [[files]]
 file = "config/ftbquests/quests/chapters/9.snbt"
 hash = "2616154e042262a9bae71fdf07ca9263cb25b9231a46531fa5c2131b95f9635c"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/affix_guide.snbt"
+hash = "42c3e139d5f435a58524ad19e546d121a485006b4b7cd72e2a01304d5c93c7e2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/codex.snbt"
@@ -1686,7 +1690,7 @@ hash = "07372985d896bab285cf2d4eb7f62db0b24080309cd0c6cdb22dc1f4cb548e07"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch3/arcanist.mcfunction"
-hash = "faa9cc240f0593b2fe21ca2e61916687df8af96b0dc8782e01601c33b79277e9"
+hash = "4292fb4a5950e35f4c68bc34d5bb64fc49b608dcf3d3731f9f42de94eca40d22"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch3/gunner_m1911.mcfunction"
@@ -1710,15 +1714,15 @@ hash = "1f97f0e6ecd3e0b9cb4d29f785da22d5d470911c6e819e8196e6805417ba33c7"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch4/arcanist_cryomancer.mcfunction"
-hash = "ccba83a8784b1ff7fdfd2f05914995b1a044a4caa87561e51fc47fc38a874f6d"
+hash = "539a0110ddf840108718147b0a61c2e4b8eeff295a0af33b5168b599fce47892"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch4/arcanist_electromancer.mcfunction"
-hash = "e131b7b1c550ce04f13171364cf4f474c37ae41e1d88a6e820289312a9234d2d"
+hash = "12a3b59bfc9cad6c97b02e5181792e9a9bd9b5b97e582287be24c7f13fb12f00"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch4/arcanist_pyromancer.mcfunction"
-hash = "8638a87b80bd31a98b5c06e8a0e75a952c92283875bb18038829c7b160b0caaf"
+hash = "1cd20a02d4e9bfe6780cd375f79f14d22334805e83cf59467eaee6ee1a7fc2aa"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch4/gunner.mcfunction"
@@ -1738,7 +1742,7 @@ hash = "b808c9672d46022bea86b6f40043236a00cedbb52d8f9b34cb9ab394128fc472"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch5/arcanist.mcfunction"
-hash = "1886a6d66f4cb5a9caaabc3c74a8e76b37594083f315b2adf4c4fe7993902967"
+hash = "3d0ab77b0c4755a6ff9d58392692d06458195a73eca54c953cf5b8818636e53e"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch5/gunner_scar_mk20.mcfunction"

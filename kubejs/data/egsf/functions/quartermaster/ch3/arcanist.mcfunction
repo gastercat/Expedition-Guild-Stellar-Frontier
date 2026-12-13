@@ -9,7 +9,7 @@ execute if score @s eg_qm_ok matches 1 run give @s irons_spellbooks:priest_helme
 execute if score @s eg_qm_ok matches 1 run give @s irons_spellbooks:priest_chestplate
 execute if score @s eg_qm_ok matches 1 run give @s irons_spellbooks:priest_leggings
 execute if score @s eg_qm_ok matches 1 run give @s irons_spellbooks:priest_boots
-execute if score @s eg_qm_ok matches 1 run give @s irons_spellbooks:iron_spell_book
+execute if score @s eg_qm_ok matches 1 run give @s irons_spellbooks:gold_spell_book
 execute if score @s eg_qm_ok matches 1 run give @s irons_spellbooks:artificer_cane
 execute if score @s eg_qm_ok matches 1 run createScroll irons_spellbooks:wall_of_fire 1
 execute if score @s eg_qm_ok matches 1 run createScroll irons_spellbooks:summon_vex 1
