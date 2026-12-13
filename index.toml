@@ -110,7 +110,7 @@ hash = "6be49a4b0713afed250803855d336d40c978d11becbb02605cb319bcb8819c48"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "03d0cfe7dd5e58ec28865f29fcab8801cbcdc49056d3ecb125f7103e7f849e12"
+hash = "2b1892571b75b9d15f36a0844bda7f5b028571ab2e37aa4d9bd1a13fa23d72ac"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -186,7 +186,7 @@ hash = "ea926568a30cc4c97dd9d88861997d6cc7fe7d52bae9488024b54c21c8242157"
 
 [[files]]
 file = "config/itemborders-common.toml"
-hash = "a33f59f1505b2e2db002a8f40a2e6306d9ee4c7517a63c57b77094026794c9ee"
+hash = "1ee097b90b4cba1de8a4acb37877ae4dcc919b642af43cccbfb580ea2432b6dd"
 
 [[files]]
 file = "config/lightmanscurrency-client.txt"
@@ -298,15 +298,31 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "ea609637f7c2e1efeba4c73d48aa2d05d712fe935530f705dd4e10b8aa04738a"
+hash = "dacbc230063eed081184ee30cb3afc078ef5092d0b6218a680e4424713cf0127"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "f3edb238bb09a312d1b5571af3093c1c0ab933e6e7f76be90779ad733164fd56"
+hash = "f752cf37b4079ca121b9825c182e1b65b47dbe1c596b5b2764a4292080638d1e"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
 hash = "125a0e148e6e345bff289fb3a537632c0fdea69a33a5c348806fb865aadd823a"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/dragon_soul_boots.json"
+hash = "6e26d96b308cf7270ba154c8130a387d74ba4d8de0508de86f6ae2453dcdb21e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/dragon_soul_chestplate.json"
+hash = "25b3f5ee7e96b571c412c9944b19f159cdafc1655aa2c129eefebe42f32bd57f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/dragon_soul_helmet.json"
+hash = "ce9497f615ead875ceef49b7caf669f63a4ce5eed04252ff8007a17266c6454f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/dragon_soul_leggings.json"
+hash = "ee3bfbed482af04ae7e164f69bdc8ce9a836a111094c6ac6ff12d92481bd90b5"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/ice_dragonsteel_staff_model.json"
@@ -375,6 +391,22 @@ hash = "eae6d4d3ba58626b95210297c5e8e69e181b24d89365618cf554a59c9d4fdc22"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/corona_judgment_core.png.mcmeta"
 hash = "a13695c99e26d22baef4caa3fa7283578b579f861f346c153499ca66a99aa0f1"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/dragon_soul_boots.png"
+hash = "3f70f436988c9b7ef3d2c97d77d68d5b8d1478414d2872e4efd672f1dddb5a4b"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/dragon_soul_chestplate.png"
+hash = "3805d1612f872b622e4bfaf2e5728c685d2b46b8b1e9ba13c5e10a75ad5cf7df"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/dragon_soul_helmet.png"
+hash = "e63be0ca8e71872373978edc36dd3dcb3390b157ab2360bffd1629d6d672b82f"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/dragon_soul_leggings.png"
+hash = "f0f77b720aba0348b25f2aa10cf3b6b93c2693479eabb22692b1a4cd50ce25ca"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/dragonbone_dust.png"
@@ -626,7 +658,7 @@ hash = "eaa17f1e8bebd4a1a3fd91a841ddbfdc1fd88ecfed1d42892cf8348970ee6dca"
 
 [[files]]
 file = "kubejs/assets/legendarytooltips/frame_definitions.json"
-hash = "ccb74534e85090b8790ff29b05cdcbc5677594e5db087c640ddd87cd3d124ccd"
+hash = "8cf8e38d84c00254c8b43d47d1e11a41cdee30302f287459ba1d065dbfb9a50f"
 
 [[files]]
 file = "kubejs/assets/lightmanscurrency/lang/zh_tw.json"
@@ -829,6 +861,18 @@ file = "kubejs/assets/lionfishapi/lang/zh_tw.json"
 hash = "94f2684cfdebe55b4051f4271197520afa2c2cc360ad78f9cdeef84a035f3fe5"
 
 [[files]]
+file = "kubejs/assets/lrarmor/armor_display/dragon_soul.json"
+hash = "f93bab83641b24638bc19186b3682912a4172b394f4cd0a99e838ba69c3efb33"
+
+[[files]]
+file = "kubejs/assets/lrarmor/geo/item/armor/dragon_soul.geo.json"
+hash = "7945a36a1958e7ec46644da54f0546408e9db0376119e9cda09fafe759668edc"
+
+[[files]]
+file = "kubejs/assets/lrarmor/textures/item/armor/dragon_soul.png"
+hash = "dd563a2d887f433057fd7b51b672253017cbef5a384974d6a5beae5167de20a1"
+
+[[files]]
 file = "kubejs/assets/mcwbridges/lang/zh_tw.json"
 hash = "65a98f0e45d2125084fa70e8db5c759396d6aa095abee25ed9e5ca4fdcc494c7"
 
@@ -933,12 +977,16 @@ file = "kubejs/client_scripts/eg_chinese_bridge_enable.js"
 hash = "3e68be2c1422be22c5248e0a74d11a6eccdd123ae2df7c8d7c4e47d4b4533284"
 
 [[files]]
+file = "kubejs/client_scripts/eg_dragon_soul_tooltip.js"
+hash = "31c662bc068568e69036e817854ef0f0b4bf74424be9ad99e9841413d466778e"
+
+[[files]]
 file = "kubejs/client_scripts/eg_engraving_tooltip.js"
 hash = "4aa78dcc251ff7d6590775c30be32e713fb1d2203ce537eb70dc5397cd769697"
 
 [[files]]
 file = "kubejs/client_scripts/eg_gear_tier_tooltip.js"
-hash = "c62a220ec859465ca4acd2bfa193323f319c002f494a3a3bb82271917a7ad637"
+hash = "93a6c98f20db223df20cec6f5eb407a4bff8119edccc7cec9be2a45bfe81f31f"
 
 [[files]]
 file = "kubejs/client_scripts/eg_lc_simplify.js"
@@ -1485,6 +1533,10 @@ file = "kubejs/data/egsf/affixes/staff/mob_effect/speed.json"
 hash = "6e2d5f2a01025e2ffbb4441c24bd5315facac627950f96e46f2c8e9f2b2bd01c"
 
 [[files]]
+file = "kubejs/data/egsf/armor_data/dragon_soul.json"
+hash = "5643364f5cc77f10328ff9c2bec537ebeee9507132bfcf29cb4332645670e1a9"
+
+[[files]]
 file = "kubejs/data/egsf/functions/armor/cryomancer.mcfunction"
 hash = "971f819c7faa2e5c846be70ab9f5a2eb8c716d4ba67bd0bd0b21f9347694f776"
 
@@ -1555,6 +1607,22 @@ hash = "836dfa80bdbef21fb94c5aff120a72357a51c022518ef66aca726f69216e61cc"
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch5_solaris.mcfunction"
 hash = "777ab7804f5ecc4b29a025654a0c4978e42d1e6d4cf118684852d70a2413925c"
+
+[[files]]
+file = "kubejs/data/egsf/functions/forge/ch6_dragon_soul_boots.mcfunction"
+hash = "5eef6aed750ae156a28f567da14f0ce8bea74f5b4abf9796867c80b5873cc9ac"
+
+[[files]]
+file = "kubejs/data/egsf/functions/forge/ch6_dragon_soul_chestplate.mcfunction"
+hash = "8718a8b0ba2b189541f89b428c96eae1e647a950bf67f23503ed3cf4196e3021"
+
+[[files]]
+file = "kubejs/data/egsf/functions/forge/ch6_dragon_soul_helmet.mcfunction"
+hash = "74d396a0c3453b54eadc3f074d30d9ed80c1fc2c8fadfac9643240449bc9a864"
+
+[[files]]
+file = "kubejs/data/egsf/functions/forge/ch6_dragon_soul_leggings.mcfunction"
+hash = "ae817c729d8336278244ecb85a29f6f591bfdfb8260c732bae288d5dc34bd902"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_fire_dragonsteel_starforged.mcfunction"
@@ -2165,6 +2233,10 @@ file = "kubejs/server_scripts/eg_dragon_finale.js"
 hash = "b813f7c0b8ef95f96cf3b619819b7954804a72156ed3b9a04a18f5fe2eaf8fb9"
 
 [[files]]
+file = "kubejs/server_scripts/eg_dragon_soul_armor.js"
+hash = "1c150bbd7af675ea81dc3c106c199fdc96a044ade6451844b3e7a6f3878000c8"
+
+[[files]]
 file = "kubejs/server_scripts/eg_dragonsteel.js"
 hash = "b742358ea74763c670f1b3a9ee33620b2e17da6287be487fce7636441656d8dc"
 
@@ -2309,6 +2381,10 @@ file = "kubejs/startup_scripts/eg_dimension_gates.js"
 hash = "59b0b38bf0352c8d2d2747516c82435021934eea65501d77778d25291ceb04ea"
 
 [[files]]
+file = "kubejs/startup_scripts/eg_dragon_soul_armor.js"
+hash = "0dbd73fe35fa3061bebd601d46566a08416b61dfafc1275d928948b900858e4b"
+
+[[files]]
 file = "kubejs/startup_scripts/eg_dragonsteel_items.js"
 hash = "83e973818eabb8be3978169005e10f3811b4cc4ed0fe4d3c2e0d8c7d1cb7f7cb"
 
@@ -2362,7 +2438,7 @@ hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "4abadb3087e7dbc37035ee023cfb3e133243e725d0b9fffd8df16a8d5081711a"
+hash = "75ec8983431b1b2a64ecfa40b240950f3ef1cfc4797d499b9935e98d5b740f6a"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"

@@ -501,6 +501,16 @@ item: {
 
 一般材料用的物品（2026-12-09 `/smoke` 確認，`eg_dragonsteel_items.js`）：`event.create('egsf:<id>')` 不指定模型時，KubeJS 自己用 `kubejs/assets/egsf/textures/item/<id>.png` 當材質，名稱讀語言檔的 `item.egsf.<id>`；`.rarity('rare')` 與 `.tooltip(Text.of({...}))` 都有效。
 
+## KubeJS 註冊 3D 防具（借 LesRaisins Armor）
+
+2026-12-13 本機 server 探針確認註冊、數值、耐久與 Apotheosis 分類（`kubejs/startup_scripts/eg_dragon_soul_armor.js`）。**Client 的模型與材質還沒在遊戲內看過。** 來源：`lrarmor-1.20.1-0.1.4.4`、`geckolib-forge-1.20.1-4.8.4` 的 javap。
+
+- 註冊：`StartupEvents.registry('item', ...)` 裡用 `event.createCustom('egsf:<套裝>_helmet', () => new LrArmorItem('<套裝>', ArmorItem$Type.HELMET, new Item$Properties(), null))`，四件各一次。最後一個參數是套裝藥水效果，`null` 就沒有。
+- 數值：`kubejs/data/egsf/armor_data/<套裝>.json`，欄位照 `data/lrarmor/armor_data/defender.json`。物品 ID 必須是 `<namespace>:<檔名>_<slot>`。
+- 外觀固定讀 `lrarmor` 的命名空間：`kubejs/assets/lrarmor/geo/item/armor/<套裝>.geo.json`、`textures/item/armor/<套裝>.png`、`armor_display/<套裝>.json`（穿上時藏起玩家的哪些部位）。骨架名稱是 `armorHead`、`armorBody`、`armorRightArm`…，見 `scripts/art/geo_armor.py`。
+- 物品模型、名稱要自己放（`egsf` 命名空間）；`createCustom` 沒有 tooltip 的設定，改在 client script 加。
+- GeckoLib 會把 x 反過來：檔案裡 `east` 面是穿戴者的右側（-x）。
+
 ## TaCZ 自訂槍包（`tacz/<pack>/`）
 
 2026-12-08 在本機 dedicated server 確認槍包會載入、槍的資料讀得到（TaCZ 1.2.0，`tacz/egsf_armory`）。client 的模型、材質、名稱還沒在遊戲裡看過。來源：`GunPackLoader#discoverExtensions`、`PackMeta`、`BulletData`、`IgniteSerializer`（javap），以及 Daffa's Arsenal 的 `aksopmod` 檔案。

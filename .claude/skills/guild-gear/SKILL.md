@@ -26,7 +26,7 @@ description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色
 | 法杖 | KubeJS startup script 用 `irons_spells_js:staff` 註冊，屬性寫在 `setTier`。一般物品拿起來是平的 | `VERIFIED_FORMATS.md` 的「KubeJS 註冊自訂法杖」 |
 | 近戰武器 | KubeJS startup script 註冊物品，屬性用 `modifyAttribute` | `VERIFIED_FORMATS.md` 的「KubeJS 註冊自訂法杖」 |
 | 槍 | 在 `tacz/egsf_armory/` 加一把槍，引用已安裝槍包的模型，只放自己的材質 | `VERIFIED_FORMATS.md` 的「TaCZ 自訂槍包」 |
-| 防具 | 還沒做過。先找格式，第一次用的寫法在 PR 註明來源 | |
+| 防具 | 借 LesRaisins Armor 的 `LrArmorItem` 註冊，可以放自己的 3D 模型；照 `eg_dragon_soul_armor.js` 和 `scripts/art/build_dragon_soul_armor.py` | `VERIFIED_FORMATS.md` 的「KubeJS 註冊 3D 防具」 |
 
 - **先查授權。** 改作別人的模型或材質前，確認授權允許：TaCZ 預設槍的資源是 CC BY-NC-ND，不能換色；Daffa's Arsenal、edsMCJE 是 CC BY-NC，可以改作，要附出處、說明改了什麼、只限非商業。授權寫在槍包的 `credits.txt`（或物品旁的說明），作者名照原作。
 - **引用，不要複製。** TaCZ 的槍包共用資源命名空間，`display` 可以直接指向別的槍包的模型、動畫和音效，repo 只放自己畫的材質。代價是我們的槍包依賴那個槍包，要寫進 `COMPATIBILITY.md`。

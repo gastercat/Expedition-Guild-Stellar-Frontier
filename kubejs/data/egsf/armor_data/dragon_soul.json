@@ -1,0 +1,46 @@
+{
+  "helmet": {
+    "defense": 4,
+    "toughness": 3,
+    "knockbackResistance": 0,
+    "enchantmentValue": 15,
+    "maxDurability": 500,
+    "sound": "minecraft:item.armor.equip_netherite",
+    "repairIngredient": {
+      "item": "iceandfire:dragonbone"
+    }
+  },
+  "chestplate": {
+    "defense": 10,
+    "toughness": 3,
+    "knockbackResistance": 0,
+    "enchantmentValue": 15,
+    "maxDurability": 740,
+    "sound": "minecraft:item.armor.equip_netherite",
+    "repairIngredient": {
+      "item": "iceandfire:dragonbone"
+    }
+  },
+  "leggings": {
+    "defense": 6,
+    "toughness": 3,
+    "knockbackResistance": 0,
+    "enchantmentValue": 15,
+    "maxDurability": 690,
+    "sound": "minecraft:item.armor.equip_netherite",
+    "repairIngredient": {
+      "item": "iceandfire:dragonbone"
+    }
+  },
+  "boots": {
+    "defense": 4,
+    "toughness": 3,
+    "knockbackResistance": 0,
+    "enchantmentValue": 15,
+    "maxDurability": 600,
+    "sound": "minecraft:item.armor.equip_netherite",
+    "repairIngredient": {
+      "item": "iceandfire:dragonbone"
+    }
+  }
+}

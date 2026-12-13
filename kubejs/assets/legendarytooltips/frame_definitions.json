@@ -3,6 +3,15 @@
 		{
 			"image": "egsf:textures/gui/tooltip_frames.png",
 			"index": 3,
+			"startColor": "4_#5FC4FF_#B084FF",
+			"endColor": "4_#FF9A48_#B084FF",
+			"bgColor": "#F00E0A1E",
+			"priority": 30,
+			"selectors": [ "egsf:dragon_soul_helmet", "egsf:dragon_soul_chestplate", "egsf:dragon_soul_leggings", "egsf:dragon_soul_boots" ]
+		},
+		{
+			"image": "egsf:textures/gui/tooltip_frames.png",
+			"index": 3,
 			"startColor": "4_#7A4DFF_#F2FBFF",
 			"endColor": "4_#5CE1FF_#7A4DFF",
 			"bgColor": "#F00A0C1E",
