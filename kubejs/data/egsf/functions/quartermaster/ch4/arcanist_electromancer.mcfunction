@@ -10,6 +10,7 @@ execute if score @s eg_qm_ok matches 1 run give @s irons_spellbooks:electromance
 execute if score @s eg_qm_ok matches 1 run give @s irons_spellbooks:electromancer_leggings
 execute if score @s eg_qm_ok matches 1 run give @s irons_spellbooks:electromancer_boots
 execute if score @s eg_qm_ok matches 1 run give @s irons_spellbooks:lightning_rod
+execute if score @s eg_qm_ok matches 1 run give @s irons_spellbooks:diamond_spell_book
 execute if score @s eg_qm_ok matches 1 run createScroll irons_spellbooks:lightning_lance 1
 execute if score @s eg_qm_ok matches 1 run createScroll irons_spellbooks:cone_of_cold 1
 execute if score @s eg_qm_ok matches 1 run createScroll irons_spellbooks:fortify 1

@@ -547,7 +547,7 @@
 		y: 0.0d
 	}, {
 		dependencies: ["3C00000000000001"]
-		description: ["奧術院開新課了，學費是 Naga 的鱗片，牠的皮聽說特別會導魔力。交出 4 片 Naga 鱗片（Naga Scale），領三張捲軸：火牆術擋路、召喚惱鬼幫你打、治愈之環救隊友。抄進法術書就是你的了。"]
+		description: ["奧術院開新課了，學費是 Naga 的鱗片，牠的皮聽說特別會導魔力。交出 4 片 Naga 鱗片（Naga Scale），領三張捲軸：火牆術擋路、召喚惱鬼幫你打、治愈之環救隊友。抄進法術書就是你的了。", "", "鐵箍書卷只有 6 格，這下裝不完，所以再送一本學徒法術書：8 格，詠唱快 15%，法力 +50。舊書裡的法術可以在法術抄寫台取出來變回捲軸，再抄進新書，一個都不會少。"]
 		icon: "irons_spellbooks:scroll"
 		id: "3A00000000000023"
 		rewards: [{
@@ -574,6 +574,10 @@
 			id: "6E0000000000032C"
 			title: "捲軸：治愈之環"
 			type: "command"
+		}, {
+			id: "6E00000000000380"
+			item: "irons_spellbooks:gold_spell_book"
+			type: "item"
 		}]
 		shape: "circle"
 		size: 0.9d

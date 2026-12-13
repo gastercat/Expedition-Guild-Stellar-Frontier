@@ -1,0 +1,402 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "affix_guide"
+	group: "6F00000000000002"
+	icon: "apotheosis:simple_reforging_table"
+	id: "7D10000000000001"
+	order_index: 6
+	quest_links: [ ]
+	quests: [{
+		dependencies: ["4D00000000000001"]
+		description: ["死者之王的門裡掉出來的那件裝備，名字有顏色、底下還多了幾行字？那叫詞綴。詞綴影響很大，同一把劍有沒有詞綴，打起來像兩把。鍛造部乾脆開一堂課，先送你 4 份寶石粉當教材。", "", "稀有度看名字的顏色：普通、罕見、珍貴、史詩、神話，越後面詞綴越多、數字越大。公會文件寫的「稀有」，就是遊戲裡藍字的「珍貴」。", "", "這些東西野外撿不到，箱子和怪物都不會給。來源只有公會的討伐令（第 4 章起）和詞綴懸賞（第 5、6 章打完）。上排教重鑄，中間教寶石，下排是規矩和附魔。"]
+		icon: "apotheosis:simple_reforging_table"
+		id: "7D20000000000001"
+		rewards: [{
+			count: 4
+			id: "7D30000000000001"
+			item: "apotheosis:gem_dust"
+			type: "item"
+		}]
+		shape: "octagon"
+		size: 1.6d
+		tasks: [{
+			id: "7D40000000000001"
+			title: "聽完鍛造部的講解"
+			type: "checkmark"
+		}]
+		title: "詞綴與寶石"
+		x: 0.0d
+		y: -1.4d
+	}, {
+		dependencies: ["7D20000000000001"]
+		description: ["用不到的詞綴裝備別丟。放進回收臺，會拆成同稀有度的珍寶材料，一件 1 到 4 份；寶石放進去會變寶石粉。", "", "做法：銅錠、寶石粉、鐵鎬、鐵斧、鍛造台和一桶岩漿，JEI 查得到。拆下去就拿不回來，公會發的裝備不要手滑。"]
+		hide_dependency_lines: true
+		icon: "apotheosis:salvaging_table"
+		id: "7D20000000000002"
+		rewards: [{
+			count: 4
+			id: "7D30000000000002"
+			item: "minecraft:iron_ingot"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			count: 1L
+			icon: "apotheosis:salvaging_table"
+			id: "7D40000000000002"
+			item: "apotheosis:salvaging_table"
+			title: "背包裡有一座回收臺"
+			type: "item"
+		}]
+		title: "回收臺：拆裝備"
+		x: -4.5d
+		y: 0.6d
+	}, {
+		dependencies: ["7D20000000000002"]
+		description: ["拆一件罕見（綠字）裝備就有。每種稀有度有自己的材料：普通是神祕廢金屬，罕見是陳舊布匹，珍貴是發光水晶碎片，史詩是玄奧沙，神話是神鑄珍珠。", "", "用哪一種材料重鑄，出來就是哪一種稀有度，所以先想好要留給誰。"]
+		icon: "apotheosis:uncommon_material"
+		id: "7D20000000000003"
+		rewards: [{
+			count: 4
+			id: "7D30000000000003"
+			item: "apotheosis:gem_dust"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			count: 2L
+			icon: "apotheosis:uncommon_material"
+			id: "7D40000000000003"
+			item: "apotheosis:uncommon_material"
+			title: "拆出 2 份陳舊布匹"
+			type: "item"
+		}]
+		title: "陳舊布匹"
+		x: -3.0d
+		y: 0.6d
+	}, {
+		dependencies: ["7D20000000000003"]
+		description: ["重鑄臺的燃料。1 份寶石粉加 8 塊深板岩做出 8 塊寶石融合板岩，再用 6 塊板岩夾 3 份寶石粉，一次做 6 枚。", "", "寶石粉不夠的話，把用不到的寶石丟進回收臺，或丟在地上讓鐵砧掉下去砸，工程部很愛看這個。"]
+		icon: "apotheosis:sigil_of_rebirth"
+		id: "7D20000000000004"
+		rewards: [{
+			count: 8
+			id: "7D30000000000004"
+			item: "minecraft:experience_bottle"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			count: 1L
+			icon: "apotheosis:sigil_of_rebirth"
+			id: "7D40000000000004"
+			item: "apotheosis:sigil_of_rebirth"
+			title: "做出新生符石"
+			type: "item"
+		}]
+		title: "新生符石"
+		x: -1.5d
+		y: 0.6d
+	}, {
+		dependencies: ["7D20000000000004"]
+		description: ["附魔台、寶石粉、鐵錠和平滑石頭就能做，最高支援到珍貴。沒有詞綴的裝備也能放進去，第一次重鑄就會長出詞綴。"]
+		icon: "apotheosis:simple_reforging_table"
+		id: "7D20000000000005"
+		rewards: [{
+			count: 16
+			id: "7D30000000000005"
+			item: "minecraft:lapis_lazuli"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			count: 1L
+			icon: "apotheosis:simple_reforging_table"
+			id: "7D40000000000005"
+			item: "apotheosis:simple_reforging_table"
+			title: "背包裡有一座簡易重鑄臺"
+			type: "item"
+		}]
+		title: "簡易重鑄臺"
+		x: 0.0d
+		y: 0.6d
+	}, {
+		dependencies: ["7D20000000000005"]
+		description: ["中間放裝備，左上放珍寶材料，右下放新生符石。右邊會給三個結果，滑鼠移上去就看得到詞綴，挑喜歡的按。", "", "第一個選項最便宜：罕見要 2 份材料、1 枚符石、5 級經驗；珍貴要 2 份材料、2 枚符石、15 級。第二個要兩倍，第三個要三倍。三個沒有誰比較強，別因為貴就覺得它好。", "", "重鑄會把舊詞綴整組換掉，寶石和星紋會留著。重鑄完回來打勾。"]
+		icon: "minecraft:diamond_sword"
+		id: "7D20000000000006"
+		rewards: [{
+			count: 16
+			id: "7D30000000000006"
+			item: "minecraft:experience_bottle"
+			type: "item"
+		}]
+		shape: "hexagon"
+		size: 1.1d
+		tasks: [{
+			id: "7D40000000000006"
+			title: "重鑄過一次"
+			type: "checkmark"
+		}]
+		title: "重鑄一件裝備"
+		x: 1.5d
+		y: 0.6d
+	}, {
+		dependencies: ["7D20000000000006"]
+		description: ["拆一件珍貴（藍字）裝備就有，第 5 章以後的討伐令會掉。珍貴以上的裝備會多出「效果類」詞綴，不只加數字，還會改變打法。第 5 章之後的公會裝備就用這個重鑄。"]
+		icon: "apotheosis:rare_material"
+		id: "7D20000000000007"
+		rewards: [{
+			count: 2
+			id: "7D30000000000007"
+			item: "apotheosis:gem_dust"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			count: 2L
+			icon: "apotheosis:rare_material"
+			id: "7D40000000000007"
+			item: "apotheosis:rare_material"
+			title: "拆出 2 份發光水晶碎片"
+			type: "item"
+		}]
+		title: "發光水晶碎片"
+		x: 3.0d
+		y: 0.6d
+	}, {
+		dependencies: ["7D20000000000007"]
+		description: ["簡易重鑄臺的升級版，史詩以上要靠它。材料要 2 份玄奧沙、獄髓錠和地獄磚，玄奧沙得拆史詩裝備，第 6 章的討伐令偶爾會掉。", "", "不急著做：公會裝備要到第 8 章才吃得下史詩，現在只有自己的裝備用得上。"]
+		icon: "apotheosis:reforging_table"
+		id: "7D20000000000008"
+		rewards: [{
+			count: 2
+			id: "7D30000000000008"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			count: 1L
+			icon: "apotheosis:reforging_table"
+			id: "7D40000000000008"
+			item: "apotheosis:reforging_table"
+			title: "背包裡有一座重鑄臺"
+			type: "item"
+		}]
+		title: "重鑄臺"
+		x: 4.5d
+		y: 0.6d
+	}, {
+		dependencies: ["7D20000000000001"]
+		description: ["第 5 章起，主線討伐令打完會多給一顆寶石，詞綴懸賞也有。滑鼠移上去會寫它能鑲在哪種裝備上，鑲在不同的地方效果不一樣，先看清楚再決定。"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"apotheosis:gem",tag:{affix_data:{rarity:"apotheosis:rare"},gem:"apotheosis:core/guardian"}}
+		id: "7D20000000000009"
+		rewards: [{
+			count: 2
+			id: "7D30000000000009"
+			item: "apotheosis:gem_dust"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			count: 1L
+			icon: {Count:1,id:"apotheosis:gem",tag:{affix_data:{rarity:"apotheosis:rare"},gem:"apotheosis:core/guardian"}}
+			id: "7D40000000000009"
+			item: "apotheosis:gem"
+			title: "拿到一顆寶石"
+			type: "item"
+		}]
+		title: "第一顆寶石"
+		x: -4.5d
+		y: 2.0d
+	}, {
+		dependencies: ["7D20000000000009"]
+		description: ["裝備要有孔才能鑲，孔數寫在說明上。到鍛造台（Smithing Table），第一格空著，第二格放裝備，第三格放寶石，就鑲好了。", "", "公會裝備的孔是公會打的：第 5 到 8 章的裝備 1 個，第 9 章起 2 個，第 11 章 3 個。鑲完回來打勾。"]
+		icon: "minecraft:smithing_table"
+		id: "7D2000000000000A"
+		rewards: [{
+			count: 8
+			id: "7D3000000000000A"
+			item: "minecraft:experience_bottle"
+			type: "item"
+		}]
+		shape: "hexagon"
+		size: 1.1d
+		tasks: [{
+			id: "7D4000000000000A"
+			title: "鑲過一顆寶石"
+			type: "checkmark"
+		}]
+		title: "鑲上去"
+		x: -3.0d
+		y: 2.0d
+	}, {
+		dependencies: ["7D2000000000000A"]
+		description: ["兩顆同一種、同稀有度的寶石，加寶石粉和珍寶材料，可以磨成一顆高一階的。介面左邊會寫還缺什麼。", "", "能磨到多高看你打到第幾章，跟公會裝備的重鑄上限同一張表，超過的切割臺會退回來。"]
+		icon: "apotheosis:gem_cutting_table"
+		id: "7D2000000000000B"
+		rewards: [{
+			count: 2
+			id: "7D3000000000000B"
+			item: "apotheosis:gem_dust"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			count: 1L
+			icon: "apotheosis:gem_cutting_table"
+			id: "7D4000000000000B"
+			item: "apotheosis:gem_cutting_table"
+			title: "背包裡有一座寶石切割臺"
+			type: "item"
+		}]
+		title: "寶石切割臺"
+		x: -1.5d
+		y: 2.0d
+	}, {
+		dependencies: ["7D2000000000000B"]
+		description: ["想換寶石，在鍛造台第二格放裝備、第三格放摘除符石，裝備和寶石都會還你，一顆都不會碎。", "", "拿公會裝備去鍛造部升級不用先拆，師傅會把舊裝備上的寶石退回你的背包。"]
+		icon: "apotheosis:sigil_of_withdrawal"
+		id: "7D2000000000000C"
+		rewards: [{
+			count: 4
+			id: "7D3000000000000C"
+			item: "minecraft:ender_pearl"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			count: 1L
+			icon: "apotheosis:sigil_of_withdrawal"
+			id: "7D4000000000000C"
+			item: "apotheosis:sigil_of_withdrawal"
+			title: "做出摘除符石"
+			type: "item"
+		}]
+		title: "摘除符石"
+		x: 0.0d
+		y: 2.0d
+	}, {
+		dependencies: ["7D20000000000001"]
+		description: ["公會發的武器、防具和槍都能重鑄，上限照裝備的章節：第 1 到 4 章罕見，第 5 到 7 章珍貴，第 8、9 章史詩，第 10 章起神話。材料太好的話，重鑄臺會退回來。", "", "兩件事不能做：用強化臺改詞綴、用鑲孔符石自己打孔。放進去會被退回，東西不會少。", "", "去鍛造部升級會拿到一把新的，詞綴不會跟過去。快要換下一階的裝備，材料先省著。"]
+		hide_dependency_lines: true
+		icon: "egsf:corona_judgment"
+		id: "7D2000000000000D"
+		rewards: [{
+			count: 1
+			id: "7D3000000000000D"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "7D4000000000000D"
+			title: "規矩看完了"
+			type: "checkmark"
+		}]
+		title: "公會裝備的規矩"
+		x: -4.5d
+		y: 3.4d
+	}, {
+		dependencies: ["7D2000000000000D"]
+		description: ["前鋒：武器找攻擊力、攻速和吸血，防具找生命、護甲和減傷。你活著，後面的人才有得打。", "", "銃士：槍和弓有自己的詞綴。槍找暴擊率、暴擊傷害，弓找箭的傷害和拉弓速度。公會的槍也有寶石孔，但法術類的寶石鑲不進去，那是幫你省寶石。", "", "奧術師：法杖只會出法師用得到的詞綴，找法術強度、冷卻、詠唱和魔力上限，防具找生命。這些只是建議，鍛造部不會檢查作業。"]
+		icon: "minecraft:target"
+		id: "7D2000000000000E"
+		rewards: [{
+			count: 2
+			id: "7D3000000000000E"
+			item: "apotheosis:gem_dust"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "7D4000000000000E"
+			title: "心裡有底了"
+			type: "checkmark"
+		}]
+		title: "哪個職業該洗什麼"
+		x: -3.0d
+		y: 3.4d
+	}, {
+		dependencies: ["7D2000000000000E"]
+		description: ["想洗詞綴，就要有裝備可以拆。主線討伐令打完會給，重新申請再打一次也有；第 5、6 章打完，終章旁邊會多一張「詞綴懸賞」，8 或 12 枚星輝幣一張，可以一直打。", "", "懸賞每一波都有詞綴頭目，打倒就掉身上那件，最後再給一顆寶石。拿到別的職業的好東西，丟交易所比拆掉划算。"]
+		icon: "egsf:star_coin"
+		id: "7D2000000000000F"
+		rewards: [{
+			count: 2
+			id: "7D3000000000000F"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "7D4000000000000F"
+			title: "知道去哪裡打了"
+			type: "checkmark"
+		}]
+		title: "材料哪裡來"
+		x: -1.5d
+		y: 3.4d
+	}, {
+		dependencies: ["7D2000000000000F"]
+		description: ["附魔和詞綴是兩回事，可以同時有。附魔台的上限看旁邊的書架：原版書架 30 級，地獄或海洋書架 45 級，再往上還有 60、80、100 級。", "", "地獄書架以上的配方都要一枚公會書架印記，軍需處照章節賣。放好書架後打開附魔台，上面會寫目前的等級。"]
+		icon: "apotheosis:hellshelf"
+		id: "7D20000000000010"
+		rewards: [{
+			count: 16
+			id: "7D30000000000010"
+			item: "minecraft:lapis_lazuli"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "7D40000000000010"
+			title: "附魔上限弄懂了"
+			type: "checkmark"
+		}]
+		title: "附魔與書架"
+		x: 0.0d
+		y: 3.4d
+	}, {
+		dependencies: ["7D20000000000010"]
+		description: ["附魔書一堆很佔箱子？放進圖書館，它會把裡面的附魔存成點數，要用的時候再印成你要的等級。等級越高花的點數越多，但鐵砧只要合一次，經驗省很多。", "", "任務完成後擺在本部，全公會一起用。"]
+		icon: "apotheosis:library"
+		id: "7D20000000000011"
+		rewards: [{
+			count: 8
+			id: "7D30000000000011"
+			item: "minecraft:book"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			count: 1L
+			icon: "apotheosis:library"
+			id: "7D40000000000011"
+			item: "apotheosis:library"
+			title: "背包裡有一座魔咒圖書館"
+			type: "item"
+		}]
+		title: "魔咒圖書館"
+		x: 1.5d
+		y: 3.4d
+	}]
+	title: "詞綴與寶石"
+}

@@ -923,6 +923,35 @@
 		title: "鍛造部：曜星龍魂鎧"
 		x: 12.0d
 		y: -4.0d
+	}, {
+		dependencies: ["6D10000000000008"]
+		description: ["冰龍鋼有個沒人料到的用途：壓在書脊上，再厚的書都不會散。交 1 錠冰龍鋼，奧術院拿出鎖在地窖的遠古法典：12 格，所有法術冷卻 -20%，法力 +200。", "", "它跟龍鱗法術書一樣是 12 格，贏在冷卻。舊書裡的法術可以在法術抄寫台取出來變回捲軸，再抄進新書，一個都不會少。院長只有一個要求：不要在上面放飲料。"]
+		hide_dependency_lines: true
+		icon: "irons_spellbooks:netherite_spell_book"
+		id: "6D10000000000021"
+		rewards: [{
+			id: "6D30000000000054"
+			item: "irons_spellbooks:netherite_spell_book"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "6D20000000000054"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			count: 1L
+			id: "6D20000000000055"
+			item: "iceandfire:dragonsteel_ice_ingot"
+			title: "交 1 錠冰龍鋼"
+			type: "item"
+		}]
+		title: "奧術院：遠古法典"
+		x: 9.0d
+		y: -5.3d
 	}]
 	title: "第 6 章：龍族的回應"
 }
