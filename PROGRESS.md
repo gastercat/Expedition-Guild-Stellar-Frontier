@@ -72,9 +72,9 @@
 - Server log 確認：輸入口登記與燃燒室供能、冰龍與雷龍 15000 血、火龍仍是 10000 血、三種龍打倒後都清掉使者。
 - 還沒測：Create 機器實際跑前處理（測試時直接給成品）、只有一般燃料時爐子不燒（log 時間差符合，client 沒特別看）、前鋒戰號角拉冰龍與雷龍、小隊／滿隊的龍血數量、Ch6 任務書、冰龍與雷龍的實際難度（測試用 `/damage` 扣血）。
 - 2026-12-12 Ch6 終章改成每人發一枚紫討伐獎章（`egsf:boss_medal_astral`），在遺物鑑定所抽一次星界池（Celestial Artifacts，Project Maintainer 決定）。紫章之後要由哪些 Boss 發還沒決定。
-  - 2026-12-13 四枚討伐獎章重畫成 32×32（Project Maintainer 決定），造型不變：上方緞帶、下方盾牌、交叉的劍和法杖。盾面小星 1–4 顆對應銅、銀、金、紫。還沒在遊戲內看過。
+  - 2026-12-13 四枚討伐獎章重畫成 32×32（Project Maintainer 決定），造型不變：上方緞帶、下方盾牌、交叉的劍和法杖。盾面小星 1–4 顆對應銅、銀、金、紫。2026-12-13 Project Maintainer 在遊戲內單人測過，PASS；多人還沒測。
 - 2026-12-10 Ch6 終章「龍族的回應」（Project Maintainer 決定）：不加收尾 Boss，打倒焰魔和獄髓巨獸後發 `eg.chapter.6.mid_gear`（C★ · 曜星），只發 stage 和標題（2026-12-12 起另外每人發一枚紫討伐獎章，見上一條）。Ch6 內容到此完成，2026-12-12 開放，隨 `v1.1.0` 發佈。
-- 2026-12-13 Ch6 全職業防具「曜星龍魂鎧甲」（Project Maintainer 定名，並同意門檻與數值）：四件各對應一隻 Ch6 Boss，不收 Ch5 防具。本機 server 用假玩家驗證過收料、數值與套裝效果；**穿在身上的模型、圖示、tooltip 還沒在遊戲內看過**。
+- 2026-12-13 Ch6 全職業防具「曜星龍魂鎧甲」（Project Maintainer 定名，並同意門檻與數值）：四件各對應一隻 Ch6 Boss，不收 Ch5 防具。本機 server 用假玩家驗證過收料、數值與套裝效果；2026-12-13 Project Maintainer 在遊戲內單人測過，PASS；多人還沒測。
 - 2026-12-10 銃士 Ch6 分三條線（Project Maintainer 決定）：突擊、精準、弓，各交前面的武器＋2 錠雷龍鋼；換線交另外兩條線的 Ch6 武器＋1 錠。日冕軍令不收，留著當紀念。
   - 突擊「蒼雷天威 · 霆鳴」（`egsf:thunder_assault`）：交 Ch4 M16A4。Daffa's SCAR-H 重畫材質，18 傷害／600 射速／25 發，命中觸發 Iron's 連鎖閃電 5 級，冷卻 8 秒（`eg_thunder_guns.js`）。
   - 精準「蒼雷天威 · 天罰」（`egsf:thunder_marksman`）：交 Ch5 SVD／SKS／SCAR Mk 20。Daffa's WA2000 重畫材質，32 傷害／175 射速／6 發，打空中目標 ×1.5（`eg_thunder_marksman.js`）。
@@ -97,18 +97,18 @@ Project Maintainer 決定先不往 Ch7 做，改補「公會本身」：合約�
 - 2026-12-10 決定用公會自己的貨幣「星輝幣」（`egsf:star_coin`），不用綠寶石：村民交易所能無限產綠寶石，物價錨不住。實體物品、不帶 NBT，之後要接 Lightman's Currency 的 MasterCoinList 也不用換幣。
 - PR 1（本 PR）：星輝幣＋合約板四個部門 13 張合約，冷卻 1200 秒控制發幣量（之後要開玩家商店與拍賣所）。材質照 GPT 概念圖的版本 1（Project Maintainer 挑選）用 `scripts/art/build_star_coin.py` 逐格重畫：金邊、夜藍幣面、一顆四芒星、1 個小星點。
 - 2026-12-10 面額規則（Project Maintainer 決定，PR 2 再做大面額）：邊框顏色＋小星點數量代表面額，名稱顏色跟著稀有度。星輝幣＝金邊 1 點 uncommon（1）；×10＝冰藍白金邊 2 點 rare；×100＝星界紫邊 3 點 epic。換算 1:10，跟 Lightman's Currency 預設一樣。
-  - 2026-12-13 重畫成 32×32（Project Maintainer 決定，畫法比照星紋）：三種面額各用 GPT 概念圖的一枚，改用圖案分辨，不再數小星點：四芒星、星軌、八芒星。邊框顏色不變。還沒在遊戲內看過。
+  - 2026-12-13 重畫成 32×32（Project Maintainer 決定，畫法比照星紋）：三種面額各用 GPT 概念圖的一枚，改用圖案分辨，不再數小星點：四芒星、星軌、八芒星。邊框顏色不變。2026-12-13 Project Maintainer 在遊戲內單人測過，PASS；多人還沒測。
 - PR 2（本 PR，2026-12-10 Project Maintainer 定價）：原本收綠寶石的 9 個地方改收星輝幣（軍需處補發 Ch1–3 3／5／6、討伐令 Ch4 5／Ch5 8／Ch6 龍 10／Cataclysm 15、催化劑 5），不提供綠寶石兌換；裂隙通量的花費不動（戰鬥的報酬，來源已受控）。加入白金星輝幣（×10）與星界星輝幣（×100），合約板上的兌換櫃檯 1:10 互換。
 - PR 3（本 PR，2026-12-11）：「軍需處」章節，兌換櫃檯從合約板搬過來（Project Maintainer 2026-12-10 決定：合約板賺錢、軍需處花錢；任務 ID 不變）。商店 7 類 31 項，用現有 mod 的東西（Project Maintainer 2026-12-11 決定：名牌、治療藥水、抗火藥水不賣；附魔 mod 另外評估）：補給、背包升級、公會核發的槍械附魔書、法術 2 級捲軸、Iron's 藥劑。合約板收的東西不賣；金蘋果與遺物鑑定限購。細節在 `PROGRESSION_OVERVIEW.md`。
-- 2026-12-13 Project Maintainer 要求：奧術師法術書補上 Ch3–6 的升級，並加「詞綴與寶石」教學章（`affix_guide.snbt`）。本機 server 確認讀得到，**還沒在遊戲內看過**。
+- 2026-12-13 Project Maintainer 要求：奧術師法術書補上 Ch3–6 的升級，並加「詞綴與寶石」教學章（`affix_guide.snbt`）。本機 server 確認讀得到，2026-12-13 Project Maintainer 在遊戲內單人測過，PASS；多人還沒測。
 - Apotheosis（2026-12-11，Project Maintainer 決定）：只開附魔模組。附魔台的上限由書架決定，地獄書架以上的書架配方要公會書架印記，印記在軍需處照章節賣（熔潮、熾晶、深淵、終界），印記和書架都能交易，之後可以上玩家商店。Adventure 模組（詞綴、寶石、Modern Ragnarok 的前置）2026-12-11 開啟，分兩個 PR：PR1（本 PR）開模組、關掉所有世界來源、公會神裝依章節給寶石孔（Ch5–8 1、Ch9–10 2、Ch11 3）且不能重鑄或打孔；PR2（本 PR）主線討伐令依章節多給詞綴裝備與寶石（稀有度階梯：Ch4 uncommon、Ch5 rare、Ch6–7 rare 小機率 epic、Ch8–9 epic、Ch10–11 mythic），詞綴 Boss 放進 Ch5、Ch6 終章後的「詞綴懸賞」可重複討伐令（星輝幣申請），主線 Boss 不加詞綴。Modern Ragnarok（本 PR）：槍照同一張表給寶石孔並上鎖，關掉槍的箱子注入、兩個彈藥附魔與攻擊力加子彈傷害。神裝進化（例如 Ch5 → Ch6）時寶石怎麼搬，還沒處理。
-  - 2026-12-13 四枚書架印記重畫成 32×32（Project Maintainer 再給一次原圖），剪影、星星和配色不變。還沒在遊戲內看過。
+  - 2026-12-13 四枚書架印記重畫成 32×32（Project Maintainer 再給一次原圖），剪影、星星和配色不變。2026-12-13 Project Maintainer 在遊戲內單人測過，PASS；多人還沒測。
 - 接下來：軍需處補前鋒那一排（近戰、防具附魔書，例如狂戰士之怒、生命修補、神祕抵禦）。
 - PR 4（本 PR，2026-12-11）：加 Lightman's Currency，玩家商店與拍賣所。星輝幣三種面額設成它的 `main` 貨幣鏈（原本的銅幣到獄髓幣與綠寶石鏈拿掉），所有會生錢的管道都關掉，拍賣所收刊登費 1 枚、成交抽 5%，手續費直接消失（Project Maintainer 決定）。合約板照發實體幣，兌換櫃檯先保留。pack 會公開給別人開服，經濟規則讓服主改 config：Lightman's 載入時會重寫自己的 config 檔（`ConfigFile.reload` 結尾一律 `writeToFile`），註解留不住，所以建議範圍寫在 server zip 的 `README-EGSF-SERVER.txt`（Project Maintainer 決定不做 OP 任務章節）。待遊戲內確認：錢包裡的幣算不算任務的物品、ATM 換不換得開星輝幣。
 - PR 5（本 PR，2026-12-11）：軍需處加「前鋒營：第一課／第二課」8 本附魔書（Project Maintainer 照草案決定）。前鋒的附魔附魔台本來就打得出來，上限由書架印記控制，所以商店賣的是指定書、等級不超過該章附魔台的上限：Ch2 鋒利 IV／保護 III／耐久 III、Ch3 火焰附加 II、Ch4 鋒利 V／保護 IV／冰刺 II、Ch5 狂戰士之怒 I。不賣掃蕩之刃（Better Combat 改了橫掃）、反射與盾擊（只有長劍線拿盾）、生命修補（太強，也搶走金錢修補的回收用途）。
 - 星紋（2026-12-12，Project Maintainer 決定，設計見 `04` §13.11）：可交易的稀有打法，刻在 Ch6 公會武器上，取代武器原本的特效。分三個 PR：六種星紋與刻印（指令：`/give @s egsf:engraving_<bloodburn｜gravity｜hunter｜frostfield｜echo｜triad>`）→ 詞綴懸賞掉落、碎片與保底 → 普通重鑄（2026-12-13 開放，見下）。2026-12-13 Project Maintainer 單人測試沒有問題。
   - 2026-12-13 星紋的取得方式：Ch6 詞綴懸賞固定給 1 枚星紋碎片、4% 掉一枚隨機星紋，Ch5 一半機率給 1 枚碎片；Ch6「鍛造部：拼星紋」用 25 枚碎片換自己職業的隨機一枚。2026-12-13 Project Maintainer 在遊戲內測試沒有問題。
-  - 第二批是三枚稀有星紋（彼岸、齊射、月蝕，2026-12-13）：每職業一枚、沒有保底，用 Apprentice's Codex 的實體。探針版 Project Maintainer 單人測過沒有問題；正式版（傷害調高、掉落、公告）待測。指令：`/give @s egsf:engraving_<higan｜volley｜eclipse>`，掉落公告用 `/loot spawn ~ ~ ~ loot egsf:engravings/rare`。武器進化時要退還整枚。
+  - 第二批是三枚稀有星紋（彼岸、齊射、月蝕，2026-12-13）：每職業一枚、沒有保底，用 Apprentice's Codex 的實體。探針版 Project Maintainer 單人測過沒有問題；正式版（傷害調高、掉落、公告）2026-12-13 Project Maintainer 在遊戲內單人測過，PASS；多人還沒測。指令：`/give @s egsf:engraving_<higan｜volley｜eclipse>`，掉落公告用 `/loot spawn ~ ~ ~ loot egsf:engravings/rare`。武器進化時要退還整枚。
   - 2026-12-13 公會裝備開放重鑄（Project Maintainer 決定）：上限照裝備章節，寶石切割照玩家章節；弓的詞綴調低、停用 Festive、法杖用自己的詞綴。細節見 `COMPATIBILITY.md`。2026-12-13 Project Maintainer 單人測試沒有問題（含 #280 補上的六把法杖外框）；多人還沒測。Cataclysm: Spellbooks 評估後拒絕（`05` §7.1），改成自製的焚城、震獄，Project Maintainer 2026-12-13 在遊戲內確認。
 - 還沒做：討伐課（可重複的擊殺合約）、部門聲望、公會核心。
 - 2026-12-12 輕量公會系統（原本 2026-11-29 延到 v1.0 之後）四個都做，Project Maintainer 決定方向：獨立的「公會圖鑑」章節、獨立的後勤設施章節、現在加 Touhou Little Maid 做支線、實體的戰利品展示廳。一個系統一個 PR，細節見 [`backlog`](docs/design/backlog/EGSF_Hypixel_Style_Life_RPG_Backlog.md) §2。
