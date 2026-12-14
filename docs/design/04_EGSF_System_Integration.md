@@ -510,6 +510,8 @@ Project Maintainer 2026-12-14 決定，尚未實作。已安裝的 mod 裡還有
 
 - 奧術師抽捲軸而不是法杖，因為沒安排的法杖只剩兩三根，新法術才等於新打法。等級暫定 Ch5 給 4–5 級、Ch6 給 6–7 級，上限較低的法術（火球術與影斬 5 級、法術反制 1 級）另外訂。
 - 2026-12-14 試玩：奧術師清單不用調整，槍的傷害定案，前鋒清單由 Project Maintainer 重新挑選。前鋒武器的原廠傷害只有 4–15，要照攻速調到約同章公會武器的 85%，且不超過公會武器的基礎傷害（23、28）。Simply Swords 用物品 NBT 的 `AttributeModifiers`；Cataclysm 的臂鎧、焚化者、魂裂不認 NBT，改 `config/cataclysm-common.toml` 的 `tool_config`（填面板傷害 +1）。
+- 前鋒武器定案數值（2026-12-14 第三輪試玩，Project Maintainer 確認；傷害是物品 `AttributeModifiers` 的加值，攻速維持原廠）：`stormbringer` 18、`whisperwind` 14、`molten_edge` 15、`arcanethyst` 23、`watcher_claymore` 23、`soulrender` 22、`wickpiercer` 18、`stars_edge` 17、`tempest` 24、`caelestis` 28。發放時寫進物品 NBT。
+- 猩紅神杖定案數值（同日確認）：攻擊 7、攻速 -3、通用法術強度 +15%、血系 +20%、召喚 +25%、冷卻 -10%、施法時間 -10%，一樣寫進物品 NBT。
 - MG3 與雙持 MAC10 改成公會版，以 Daffa's Arsenal 的 `migraine3`、`uji` 為底，之後重畫外觀。MG3 單發由 15 降到 10，雙持 MAC10 只壓低後座力。
 - `daffas_arsenal:ak472nd` 傷害 ×0.75、`tacz:vector45` ×0.9，重型狙擊槍壓到單發約 42–45，數值在 `eg_weapon_penalty.js` 的 `WP_GUN_DAMAGE_SCALE`。
 - 雙持 MAC10 用專屬彈藥 `daffas_arsenal:acp45`，不能和 `tacz:45acp` 共用，發槍時要一起給。`give` 的 `tacz:ammo` 一次最多 100 發，超過整條失敗且不報錯。
@@ -527,7 +529,7 @@ Project Maintainer 2026-12-14 決定，尚未實作。已安裝的 mod 裡還有
 - 先抽職業再抽武器，銃士多一把也不會壓低其他職業的機率。
 - 抽到的武器與碎片都可以交易。公會特許券不能換稀有品。
 - 不放 `irons_spellbooks:staff_of_the_nines`：它沒有法術加成，右鍵是 64 格的射線攻擊。
-- `caelestis` 每 21 秒可以免疫傷害 5 秒，`tempest` 靠疊元素輸出，調數值前都要單獨試玩。
+- `caelestis` 每 21 秒可以免疫傷害 5 秒，`tempest` 靠疊元素輸出。2026-12-14 試玩後維持原本的技能設定。
 - 每場 25% 掉 1 枚碎片，3 枚抽一次；平均 12 場抽一次、36 場抽到自己職業。
 - 待定：掉碎片的 Boss 名單。
 
@@ -535,7 +537,7 @@ Project Maintainer 2026-12-14 決定，尚未實作。已安裝的 mod 裡還有
 
 實作順序：
 
-1. 在測試世界逐把試用清單上的武器與法術。清單是照數值和類型挑的，技能還沒有試過。
+1. 在測試世界逐把試用清單上的武器與法術。（2026-12-14 完成）
 2. 把它們補進 `kubejs/startup_scripts/eg_weapon_penalty.js` 的章節表（槍、前鋒武器與猩紅神杖已補，法術還沒）。沒有列進去的槍只檢查職業、不檢查章節，所以這一步要在戰備箱能掉落之前完成。
 3. 做戰備箱與特許券，再做門與軍需處的兌換。
 
