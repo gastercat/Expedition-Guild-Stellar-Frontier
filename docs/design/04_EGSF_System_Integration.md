@@ -505,10 +505,12 @@ Project Maintainer 2026-12-14 決定，尚未實作。已安裝的 mod 裡還有
 | 職業 | Ch5 | Ch6 |
 | --- | --- | --- |
 | 前鋒（`simplyswords:`） | `emberblade`、`stormbringer`、`bramblethorn`、`toxic_longsword`、`frostfall`、`molten_edge`、`storms_edge` | `watcher_claymore`、`brimstone_claymore`、`arcanethyst`、`livyatan`、`soulrender`、`wickpiercer`、`waxweaver`、`caelestis` |
-| 銃士（未註明的是 `tacz:`） | `ump45`、`p90`、`vector45`、`ak12`、`g36k`、`hk416d`、`spr15hb` | `daffas_arsenal:ak472nd`、`daffas_arsenal:hk417`、`hcar`、`mk14`、`pkm`、`rpk` |
+| 銃士（未註明的是 `tacz:`） | `ump45`、`p90`、`vector45`、`ak12`、`g36k`、`hk416d`、`spr15hb`、`daffas_arsenal:uji`（Dual MAC10） | `daffas_arsenal:ak472nd`、`daffas_arsenal:hk417`、`hcar`、`mk14`、`pkm`、`rpk`、`daffas_arsenal:migraine3`（MG3） |
 | 奧術師（`irons_spellbooks:` 捲軸） | `fire_arrow`、`icicle`、`volt_strike`、`wisp`、`poison_arrow`、`fang_ward`、`oakskin`、`shield` | `fireball`、`ball_lightning`、`ice_spikes`、`ice_tomb`、`ray_of_siphoning`、`blood_needles`、`shadow_slash`、`counterspell`、`guiding_bolt` |
 
 - 奧術師抽捲軸而不是法杖，因為沒安排的法杖只剩兩三根，新法術才等於新打法。等級暫定 Ch5 給 4–5 級、Ch6 給 6–7 級，上限較低的法術（例如火球術 5 級、法術反制 1 級）另外訂。
+- Dual MAC10 用專屬彈藥 `daffas_arsenal:acp45`，不能和 `tacz:45acp` 共用，試玩時要另外準備。
+- MG3 單發 15 低於同章的「蒼雷天威 · 霆鳴」（18），但照射速算的每秒傷害約 225，高於後者的 180。它換彈約 8 秒，重量 11.5，試玩時確認這些代價夠不夠。
 - 焰魔與獄髓巨獸另外低機率掉重型狙擊槍：`tacz:ai_awp`、`tacz:m107`、`tacz:m95`，掉落時全伺服器公告。
 - 不放進來：火箭筒、榴彈、Minigun、搞笑用的槍，以及傳送、隱身、飛行、黑洞這類法術。傳送類會跳過 Ch7 的登月。
 
