@@ -2534,7 +2534,7 @@ hash = "170d6e61ad1984940284490c48488d51114867c35d6a1fa954cc73e02f5031b3"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stolen_arms.js"
-hash = "a61ea5606857d9afab9933c9e625b22d053b4b2f911c5bf3fc8d2ab1307cdee8"
+hash = "324c4f462034bb888609484d96ace23cb751c47ba1592d957496fdf88cfd322d"
 
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_gates.js"

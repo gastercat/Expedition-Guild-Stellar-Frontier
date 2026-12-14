@@ -536,6 +536,14 @@ item: {
 - 不想讓槍出現在創造模式分頁：index 的 `type` 設成 TaCZ 七種分頁（`pistol`、`sniper`、`rifle`、`shotgun`、`smg`、`rpg`、`mg`）以外的值。`AbstractGunItem#fillItemCategory` 只放 `type` 等於分頁名稱的槍。tooltip 的類型那一行會讀 `tacz.type.<type>.name`，要補 lang。多把槍可以共用同一個 `data`，數值就不會分岔。TaCZ 1.2.0 javap 確認，**還沒在遊戲內確認**，JEI 會不會顯示也還沒看（日冕軍令 · 淬火，2026-12-09）。
 - 任務的 item task 比對不了 NBT 的一部分，收特定的槍改用 command reward 呼叫 mcfunction，寫法見下一節。
 
+## KubeJS 右鍵用掉物品、同時給新物品（`ItemEvents.rightClicked`）
+
+2026-12-14 Project Maintainer 在創造模式遇到戰備箱開出來的裝備消失，本機用假玩家走 `ServerPlayerGameMode#useItem` 重現並確認修好（`kubejs/server_scripts/eg_stolen_arms.js`）。
+
+- handler 裡把手上最後一個用掉、又用 `placeItemBackInInventory` 給東西時，新物品可能放進手上那一格。事件沒取消的話，原版會繼續處理這次右鍵；創造模式會把手上物品的數量設回事件後讀到的 0，新物品就消失。生存模式不受影響。
+- 做完一律 `event.cancel()`。它會丟 `EventExit`，要放在 `try/catch` 外面。
+- 測試要走 `player.gameMode.useItem(player, level, stack, hand)`，創造與生存都測。只呼叫自己的函式測不到這個問題。
+
 ## TaCZ 子彈的數量（戰利品表與 `give`）
 
 2026-12-14 本機 dedicated server 探針確認。`tacz:ammo` 沒有 `AmmoId` 時堆疊上限是 1，有了才是彈種的上限（多數 60、`.308` 48、狙擊彈 30）。
