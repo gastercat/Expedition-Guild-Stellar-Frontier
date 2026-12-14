@@ -240,6 +240,7 @@ Project Maintainer 在 ChatGPT 的設計對話中討論過下面這些 mod，202
 | --- | --- | --- | --- |
 | Alshanex's Familiars | CurseForge？ | Arcanist 使魔，補前期弱感 | 對話建議的第一個魔法擴充 |
 | T.O Magic 'n Extras、Geomancy+ | CurseForge？ | Iron's Spells 擴充，二選一 | |
+| Five Celestial Pillars | `1.27.2`（CurseForge，2026-12-13，Modrinth 沒搜到） | Ch9 之後奧術師的進階路線，或借它的 Boss 當章節關卡。有時間、花、聲音、夢、線五個學派，加上五座塔、守護者 Boss 與五套防具 | 2026-12-14 評估：先觀望，不跟 Ch7 一起加。All Rights Reserved。作者說還有三個守護者沒完成；塔會生成在平原、櫻花林等前期到得了的地方，頁面沒提到能用設定關掉；一次多 25 個以上法術，另外兩職業沒有對等內容。還沒下載測試，加入前要實際施放每個法術確認跟 Iron's `3.16.4` 相容 |
 | Ars Nouveau | `4.12.7`（Modrinth） | 魔法工程、自訂法術、儀式 | 1.0 之後；太早加會讓 Arcanist 變全能 |
 | Ars Elemental | CurseForge？ | Ars 的元素分化 | 依賴 Ars Nouveau |
 | Ars 'n Spells | `3.3.5`（Modrinth） | Ars Nouveau 與 Iron's Spells 的橋接 | 依賴兩者 |

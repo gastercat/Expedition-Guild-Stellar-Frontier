@@ -15,7 +15,7 @@
 | 要做的事 | 讀這份 |
 | --- | --- |
 | 職業定位、Guild Tier、Class Setup 簡報、Boss Gate、轉職、副職、融合職業 | [`03`](03_EGSF_Class_Progression_Calamity_Layer.md)。前鋒四階武器路線在 §2；職業限制、轉職、兵裝庫、預留技能、融合職業與連攜技的細節在 §11 |
-| Create 後勤、兵裝進化、龍災、公會核心、威脅與聲望、終局材料、星界後勤 | [`04`](04_EGSF_System_Integration.md)。進化鏈、龍鋼、大數字、稀有度外框、公會核心等級、合約板、行星分階段與前哨站評級的細節在 §13；第 7 章（登月）的完整設計在 §13.12 |
+| Create 後勤、兵裝進化、龍災、公會核心、威脅與聲望、終局材料、星界後勤 | [`04`](04_EGSF_System_Integration.md)。進化鏈、龍鋼、大數字、稀有度外框、公會核心等級、合約板、行星分階段與前哨站評級的細節在 §13；第 7 章（登月）的完整設計在 §13.12，失竊軍械與三職業戰備箱在 §13.13，軌道槍的構想在 §13.14 |
 | 加、移除或升級 mod；任務獎勵會不會跳關 | [`05`](05_EGSF_Mod_Integration_Scope_Review.md)。審核問題 §2、體驗篩選 §4、獎勵節奏 §5；已拒絕、延後與候選的 mod 記在 §7，提案新 mod 前先查 |
 | 星界灌注、Astral-Witnessed 稱號（Ad Astra 進度上的武器紀念） | [`08`](08_EGSF_Astral_Infusion_Design.md)。提案；依賴的武器記憶系統與 Celestisynth 都還沒有 |
 | Forbidden Debt 的世界反噬、七詛咒之戒 | [`09`](09_EGSF_Seven_Curses_Backlash_Design.md)。提案；Enigmatic Legacy 已安裝，但只當秘藏池獎勵 |
