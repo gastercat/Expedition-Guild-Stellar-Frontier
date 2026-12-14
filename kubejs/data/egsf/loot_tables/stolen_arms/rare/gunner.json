@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "egsf:stolen_arms/guns/ai_awp"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "egsf:stolen_arms/guns/m107"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "egsf:stolen_arms/guns/m95"
+        }
+      ]
+    }
+  ]
+}

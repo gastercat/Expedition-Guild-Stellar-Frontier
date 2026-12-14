@@ -1,0 +1,393 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "stolen_arms"
+	group: "6F00000000000002"
+	icon: "egsf:arms_crate_ch6"
+	id: "4000000000000006"
+	order_index: 7
+	quest_links: [ ]
+	quests: [{
+		dependencies: ["5D00000000000001"]
+		description: ["公會押送中的一批軍械被人搶了。討伐課還在追線索，找回來的箱子會先貼上封條，誰打回來的就歸誰開。", "", "&l公會戰備箱&r：拿在手上按右鍵打開。裡面是哪個職業的裝備要看運氣，三個職業機會一樣，抽到用不到的可以拿去交易所賣。箱子本身也能賣。", "", "&l公會特許券&r：收到 10 張，就能在這一頁照自己的職業直接挑一件。", "", "&l稀有軍械碎片&r：焰魔和獄髓巨獸偶爾會掉。湊滿 3 枚，拿在手上按右鍵，會拼出一件稀有軍械。三個職業混在一起抽，沒有保底，軍械部概不退換。"]
+		icon: "egsf:arms_crate_ch5"
+		id: "5B00000000000001"
+		shape: "octagon"
+		size: 1.6d
+		tasks: [{
+			id: "5B00000000000002"
+			title: "看過軍械部的公告"
+			type: "checkmark"
+		}]
+		title: "失竊軍械"
+		x: 0.0d
+		y: -1.6d
+	}, {
+		can_repeat: true
+		dependencies: ["5B00000000000001"]
+		description: ["不想賭運氣的，10 張公會特許券換一件第 5 章的前鋒武器，款式自己挑。數值跟箱子開出來的一樣。這張單可以一直交。", "", "券是從隊伍裡按交出的那個人身上收的，所以請要領的人自己交、自己領。"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"simplyswords:stormbringer",tag:{AttributeModifiers:[{Amount:18.00d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_stolen_arms_0",Operation:0,Slot:"mainhand",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.40d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_stolen_arms_1",Operation:0,Slot:"mainhand",UUID:[I;770002,88124,-99121,55311]}]}}
+		id: "5B00000005010000"
+		rewards: [{
+			id: "5B00000005010001"
+			table_data: {
+				rewards: [{
+					id: "5B00000005010010"
+					item: {Count:1,id:"simplyswords:stormbringer",tag:{AttributeModifiers:[{Amount:18.00d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_stolen_arms_0",Operation:0,Slot:"mainhand",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.40d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_stolen_arms_1",Operation:0,Slot:"mainhand",UUID:[I;770002,88124,-99121,55311]}]}}
+					type: "item"
+				}, {
+					id: "5B00000005010011"
+					item: {Count:1,id:"simplyswords:whisperwind",tag:{AttributeModifiers:[{Amount:14.00d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_stolen_arms_0",Operation:0,Slot:"mainhand",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.00d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_stolen_arms_1",Operation:0,Slot:"mainhand",UUID:[I;770002,88124,-99121,55311]}]}}
+					type: "item"
+				}, {
+					id: "5B00000005010012"
+					item: {Count:1,id:"simplyswords:molten_edge",tag:{AttributeModifiers:[{Amount:15.00d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_stolen_arms_0",Operation:0,Slot:"mainhand",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.10d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_stolen_arms_1",Operation:0,Slot:"mainhand",UUID:[I;770002,88124,-99121,55311]}]}}
+					type: "item"
+				}, {
+					id: "5B00000005010013"
+					item: {Count:1,id:"simplyswords:arcanethyst",tag:{AttributeModifiers:[{Amount:23.00d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_stolen_arms_0",Operation:0,Slot:"mainhand",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.70d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_stolen_arms_1",Operation:0,Slot:"mainhand",UUID:[I;770002,88124,-99121,55311]}]}}
+					type: "item"
+				}, {
+					id: "5B00000005010014"
+					item: {Count:1,id:"simplyswords:watcher_claymore",tag:{AttributeModifiers:[{Amount:23.00d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_stolen_arms_0",Operation:0,Slot:"mainhand",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.80d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_stolen_arms_1",Operation:0,Slot:"mainhand",UUID:[I;770002,88124,-99121,55311]}]}}
+					type: "item"
+				}, {
+					id: "5B00000005010015"
+					item: {Count:1,id:"cataclysm:gauntlet_of_guard"}
+					type: "item"
+				}]
+			}
+			title: "挑一件第 5 章的前鋒武器"
+			type: "choice"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "5B00000005010002"
+			stage: "eg.class.vanguard"
+			title: "公會認證：前鋒"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			count: 10L
+			id: "5B00000005010003"
+			item: "egsf:arms_voucher"
+			title: "交出 10 張公會特許券"
+			type: "item"
+		}]
+		title: "特許券：前鋒（第 5 章）"
+		x: -2.4d
+		y: 0.6d
+	}, {
+		can_repeat: true
+		dependencies: ["5B00000000000001"]
+		description: ["不想賭運氣的，10 張公會特許券換一件第 5 章的銃士武器，款式自己挑。槍裡已經裝滿一個彈匣，備彈請自己準備。這張單可以一直交。", "", "券是從隊伍裡按交出的那個人身上收的，所以請要領的人自己交、自己領。"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:25,GunFireMode:"AUTO",GunId:"tacz:ump45"}}
+		id: "5B00000005020000"
+		rewards: [{
+			id: "5B00000005020001"
+			table_data: {
+				rewards: [{
+					id: "5B00000005020010"
+					item: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:25,GunFireMode:"AUTO",GunId:"tacz:ump45"}}
+					type: "item"
+				}, {
+					id: "5B00000005020011"
+					item: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:50,GunFireMode:"AUTO",GunId:"tacz:p90"}}
+					type: "item"
+				}, {
+					id: "5B00000005020012"
+					item: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:20,GunFireMode:"AUTO",GunId:"tacz:vector45"}}
+					type: "item"
+				}, {
+					id: "5B00000005020013"
+					item: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:30,GunFireMode:"AUTO",GunId:"tacz:ak12"}}
+					type: "item"
+				}, {
+					id: "5B00000005020014"
+					item: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:30,GunFireMode:"AUTO",GunId:"tacz:g36k"}}
+					type: "item"
+				}, {
+					id: "5B00000005020015"
+					item: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:30,GunFireMode:"AUTO",GunId:"tacz:hk416d"}}
+					type: "item"
+				}, {
+					id: "5B00000005020016"
+					item: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:15,GunFireMode:"SEMI",GunId:"tacz:spr15hb"}}
+					type: "item"
+				}]
+			}
+			title: "挑一件第 5 章的銃士武器"
+			type: "choice"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "5B00000005020002"
+			stage: "eg.class.gunner"
+			title: "公會認證：銃士"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			count: 10L
+			id: "5B00000005020003"
+			item: "egsf:arms_voucher"
+			title: "交出 10 張公會特許券"
+			type: "item"
+		}]
+		title: "特許券：銃士（第 5 章）"
+		x: 0.0d
+		y: 0.6d
+	}, {
+		can_repeat: true
+		dependencies: ["5B00000000000001"]
+		description: ["不想賭運氣的，10 張公會特許券換一件第 5 章的奧術師捲軸，款式自己挑。捲軸給的是箱子裡開得到的最高等級。這張單可以一直交。", "", "券是從隊伍裡按交出的那個人身上收的，所以請要領的人自己交、自己領。"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"irons_spellbooks:scroll",tag:{"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:fire_arrow",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}
+		id: "5B00000005030000"
+		rewards: [{
+			id: "5B00000005030001"
+			table_data: {
+				rewards: [{
+					id: "5B00000005030010"
+					item: {Count:1,id:"irons_spellbooks:scroll",tag:{"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:fire_arrow",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}
+					type: "item"
+				}, {
+					id: "5B00000005030011"
+					item: {Count:1,id:"irons_spellbooks:scroll",tag:{"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:icicle",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}
+					type: "item"
+				}, {
+					id: "5B00000005030012"
+					item: {Count:1,id:"irons_spellbooks:scroll",tag:{"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:volt_strike",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}
+					type: "item"
+				}, {
+					id: "5B00000005030013"
+					item: {Count:1,id:"irons_spellbooks:scroll",tag:{"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:wisp",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}
+					type: "item"
+				}, {
+					id: "5B00000005030014"
+					item: {Count:1,id:"irons_spellbooks:scroll",tag:{"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:poison_arrow",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}
+					type: "item"
+				}, {
+					id: "5B00000005030015"
+					item: {Count:1,id:"irons_spellbooks:scroll",tag:{"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:fang_ward",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}
+					type: "item"
+				}, {
+					id: "5B00000005030016"
+					item: {Count:1,id:"irons_spellbooks:scroll",tag:{"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:oakskin",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}
+					type: "item"
+				}, {
+					id: "5B00000005030017"
+					item: {Count:1,id:"irons_spellbooks:scroll",tag:{"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:shield",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}
+					type: "item"
+				}]
+			}
+			title: "挑一件第 5 章的奧術師捲軸"
+			type: "choice"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "5B00000005030002"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			count: 10L
+			id: "5B00000005030003"
+			item: "egsf:arms_voucher"
+			title: "交出 10 張公會特許券"
+			type: "item"
+		}]
+		title: "特許券：奧術師（第 5 章）"
+		x: 2.4d
+		y: 0.6d
+	}, {
+		can_repeat: true
+		dependencies: ["5B00000000000001", "6D10000000000015"]
+		description: ["不想賭運氣的，10 張公會特許券換一件第 6 章的前鋒武器，款式自己挑。數值跟箱子開出來的一樣。這張單可以一直交。", "", "券是從隊伍裡按交出的那個人身上收的，所以請要領的人自己交、自己領。"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"simplyswords:soulrender",tag:{AttributeModifiers:[{Amount:22.00d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_stolen_arms_0",Operation:0,Slot:"mainhand",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.40d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_stolen_arms_1",Operation:0,Slot:"mainhand",UUID:[I;770002,88124,-99121,55311]}]}}
+		id: "5B00000006010000"
+		rewards: [{
+			id: "5B00000006010001"
+			table_data: {
+				rewards: [{
+					id: "5B00000006010010"
+					item: {Count:1,id:"simplyswords:soulrender",tag:{AttributeModifiers:[{Amount:22.00d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_stolen_arms_0",Operation:0,Slot:"mainhand",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.40d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_stolen_arms_1",Operation:0,Slot:"mainhand",UUID:[I;770002,88124,-99121,55311]}]}}
+					type: "item"
+				}, {
+					id: "5B00000006010011"
+					item: {Count:1,id:"simplyswords:wickpiercer",tag:{AttributeModifiers:[{Amount:18.00d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_stolen_arms_0",Operation:0,Slot:"mainhand",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.10d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_stolen_arms_1",Operation:0,Slot:"mainhand",UUID:[I;770002,88124,-99121,55311]}]}}
+					type: "item"
+				}, {
+					id: "5B00000006010012"
+					item: {Count:1,id:"simplyswords:stars_edge",tag:{AttributeModifiers:[{Amount:17.00d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_stolen_arms_0",Operation:0,Slot:"mainhand",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.00d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_stolen_arms_1",Operation:0,Slot:"mainhand",UUID:[I;770002,88124,-99121,55311]}]}}
+					type: "item"
+				}, {
+					id: "5B00000006010013"
+					item: {Count:1,id:"cataclysm:gauntlet_of_maelstrom"}
+					type: "item"
+				}, {
+					id: "5B00000006010014"
+					item: {Count:1,id:"cataclysm:the_incinerator"}
+					type: "item"
+				}, {
+					id: "5B00000006010015"
+					item: {Count:1,id:"cataclysm:soul_render"}
+					type: "item"
+				}]
+			}
+			title: "挑一件第 6 章的前鋒武器"
+			type: "choice"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "5B00000006010002"
+			stage: "eg.class.vanguard"
+			title: "公會認證：前鋒"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			count: 10L
+			id: "5B00000006010003"
+			item: "egsf:arms_voucher"
+			title: "交出 10 張公會特許券"
+			type: "item"
+		}]
+		title: "特許券：前鋒（第 6 章）"
+		x: -2.4d
+		y: 2.6d
+	}, {
+		can_repeat: true
+		dependencies: ["5B00000000000001", "6D10000000000015"]
+		description: ["不想賭運氣的，10 張公會特許券換一件第 6 章的銃士武器，款式自己挑。槍裡已經裝滿一個彈匣，備彈請自己準備。這張單可以一直交。", "", "券是從隊伍裡按交出的那個人身上收的，所以請要領的人自己交、自己領。"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:30,GunFireMode:"AUTO",GunId:"daffas_arsenal:ak472nd"}}
+		id: "5B00000006020000"
+		rewards: [{
+			id: "5B00000006020001"
+			table_data: {
+				rewards: [{
+					id: "5B00000006020010"
+					item: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:30,GunFireMode:"AUTO",GunId:"daffas_arsenal:ak472nd"}}
+					type: "item"
+				}, {
+					id: "5B00000006020011"
+					item: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:20,GunFireMode:"AUTO",GunId:"daffas_arsenal:hk417"}}
+					type: "item"
+				}, {
+					id: "5B00000006020012"
+					item: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:20,GunFireMode:"AUTO",GunId:"tacz:hcar"}}
+					type: "item"
+				}, {
+					id: "5B00000006020013"
+					item: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:10,GunFireMode:"AUTO",GunId:"tacz:mk14"}}
+					type: "item"
+				}, {
+					id: "5B00000006020014"
+					item: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:75,GunFireMode:"AUTO",GunId:"tacz:pkm"}}
+					type: "item"
+				}, {
+					id: "5B00000006020015"
+					item: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:40,GunFireMode:"AUTO",GunId:"tacz:rpk"}}
+					type: "item"
+				}]
+			}
+			title: "挑一件第 6 章的銃士武器"
+			type: "choice"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "5B00000006020002"
+			stage: "eg.class.gunner"
+			title: "公會認證：銃士"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			count: 10L
+			id: "5B00000006020003"
+			item: "egsf:arms_voucher"
+			title: "交出 10 張公會特許券"
+			type: "item"
+		}]
+		title: "特許券：銃士（第 6 章）"
+		x: 0.0d
+		y: 2.6d
+	}, {
+		can_repeat: true
+		dependencies: ["5B00000000000001", "6D10000000000015"]
+		description: ["不想賭運氣的，10 張公會特許券換一件第 6 章的奧術師捲軸，款式自己挑。捲軸給的是箱子裡開得到的最高等級。這張單可以一直交。", "", "券是從隊伍裡按交出的那個人身上收的，所以請要領的人自己交、自己領。"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"irons_spellbooks:scroll",tag:{"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:fireball",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}
+		id: "5B00000006030000"
+		rewards: [{
+			id: "5B00000006030001"
+			table_data: {
+				rewards: [{
+					id: "5B00000006030010"
+					item: {Count:1,id:"irons_spellbooks:scroll",tag:{"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:fireball",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}
+					type: "item"
+				}, {
+					id: "5B00000006030011"
+					item: {Count:1,id:"irons_spellbooks:scroll",tag:{"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:ball_lightning",index:0,level:7,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}
+					type: "item"
+				}, {
+					id: "5B00000006030012"
+					item: {Count:1,id:"irons_spellbooks:scroll",tag:{"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:ice_spikes",index:0,level:7,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}
+					type: "item"
+				}, {
+					id: "5B00000006030013"
+					item: {Count:1,id:"irons_spellbooks:scroll",tag:{"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:ice_tomb",index:0,level:7,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}
+					type: "item"
+				}, {
+					id: "5B00000006030014"
+					item: {Count:1,id:"irons_spellbooks:scroll",tag:{"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:ray_of_siphoning",index:0,level:7,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}
+					type: "item"
+				}, {
+					id: "5B00000006030015"
+					item: {Count:1,id:"irons_spellbooks:scroll",tag:{"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:blood_needles",index:0,level:7,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}
+					type: "item"
+				}, {
+					id: "5B00000006030016"
+					item: {Count:1,id:"irons_spellbooks:scroll",tag:{"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:shadow_slash",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}
+					type: "item"
+				}, {
+					id: "5B00000006030017"
+					item: {Count:1,id:"irons_spellbooks:scroll",tag:{"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:counterspell",index:0,level:1,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}
+					type: "item"
+				}, {
+					id: "5B00000006030018"
+					item: {Count:1,id:"irons_spellbooks:scroll",tag:{"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:guiding_bolt",index:0,level:7,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}
+					type: "item"
+				}]
+			}
+			title: "挑一件第 6 章的奧術師捲軸"
+			type: "choice"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "5B00000006030002"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			count: 10L
+			id: "5B00000006030003"
+			item: "egsf:arms_voucher"
+			title: "交出 10 張公會特許券"
+			type: "item"
+		}]
+		title: "特許券：奧術師（第 6 章）"
+		x: 2.4d
+		y: 2.6d
+	}]
+	title: "失竊軍械"
+}

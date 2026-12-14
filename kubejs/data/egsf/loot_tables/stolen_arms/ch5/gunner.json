@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "egsf:stolen_arms/guns/ump45"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "egsf:stolen_arms/guns/p90"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "egsf:stolen_arms/guns/vector45"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "egsf:stolen_arms/guns/ak12"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "egsf:stolen_arms/guns/g36k"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "egsf:stolen_arms/guns/hk416d"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "egsf:stolen_arms/guns/spr15hb"
+        }
+      ]
+    }
+  ]
+}

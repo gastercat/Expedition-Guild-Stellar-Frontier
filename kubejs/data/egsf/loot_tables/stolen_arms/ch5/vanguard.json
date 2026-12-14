@@ -1,0 +1,70 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "simplyswords:stormbringer",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{AttributeModifiers:[{Amount:18.00d,AttributeName:\"minecraft:generic.attack_damage\",Name:\"eg_stolen_arms_0\",Operation:0,Slot:\"mainhand\",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.40d,AttributeName:\"minecraft:generic.attack_speed\",Name:\"eg_stolen_arms_1\",Operation:0,Slot:\"mainhand\",UUID:[I;770002,88124,-99121,55311]}]}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "simplyswords:whisperwind",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{AttributeModifiers:[{Amount:14.00d,AttributeName:\"minecraft:generic.attack_damage\",Name:\"eg_stolen_arms_0\",Operation:0,Slot:\"mainhand\",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.00d,AttributeName:\"minecraft:generic.attack_speed\",Name:\"eg_stolen_arms_1\",Operation:0,Slot:\"mainhand\",UUID:[I;770002,88124,-99121,55311]}]}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "simplyswords:molten_edge",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{AttributeModifiers:[{Amount:15.00d,AttributeName:\"minecraft:generic.attack_damage\",Name:\"eg_stolen_arms_0\",Operation:0,Slot:\"mainhand\",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.10d,AttributeName:\"minecraft:generic.attack_speed\",Name:\"eg_stolen_arms_1\",Operation:0,Slot:\"mainhand\",UUID:[I;770002,88124,-99121,55311]}]}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "simplyswords:arcanethyst",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{AttributeModifiers:[{Amount:23.00d,AttributeName:\"minecraft:generic.attack_damage\",Name:\"eg_stolen_arms_0\",Operation:0,Slot:\"mainhand\",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.70d,AttributeName:\"minecraft:generic.attack_speed\",Name:\"eg_stolen_arms_1\",Operation:0,Slot:\"mainhand\",UUID:[I;770002,88124,-99121,55311]}]}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "simplyswords:watcher_claymore",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{AttributeModifiers:[{Amount:23.00d,AttributeName:\"minecraft:generic.attack_damage\",Name:\"eg_stolen_arms_0\",Operation:0,Slot:\"mainhand\",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.80d,AttributeName:\"minecraft:generic.attack_speed\",Name:\"eg_stolen_arms_1\",Operation:0,Slot:\"mainhand\",UUID:[I;770002,88124,-99121,55311]}]}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "cataclysm:gauntlet_of_guard",
+          "weight": 2
+        }
+      ]
+    }
+  ]
+}

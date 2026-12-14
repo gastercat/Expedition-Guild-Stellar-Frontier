@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "egsf:stolen_arms/ch5/vanguard"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "egsf:stolen_arms/ch5/gunner"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "egsf:stolen_arms/ch5/arcanist"
+        }
+      ]
+    }
+  ]
+}

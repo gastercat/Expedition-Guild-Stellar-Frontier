@@ -1,0 +1,186 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:scroll",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:fire_arrow\",index:0,level:4,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:scroll",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:fire_arrow\",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:scroll",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:icicle\",index:0,level:4,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:scroll",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:icicle\",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:scroll",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:volt_strike\",index:0,level:4,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:scroll",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:volt_strike\",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:scroll",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:wisp\",index:0,level:4,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:scroll",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:wisp\",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:scroll",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:poison_arrow\",index:0,level:4,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:scroll",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:poison_arrow\",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:scroll",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:fang_ward\",index:0,level:4,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:scroll",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:fang_ward\",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:scroll",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:oakskin\",index:0,level:4,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:scroll",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:oakskin\",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:scroll",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:shield\",index:0,level:4,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:scroll",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:shield\",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

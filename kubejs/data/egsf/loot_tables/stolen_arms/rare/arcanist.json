@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:blood_staff",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{AttributeModifiers:[{Amount:7.00d,AttributeName:\"minecraft:generic.attack_damage\",Name:\"eg_stolen_arms_0\",Operation:0,Slot:\"mainhand\",UUID:[I;770001,88123,-99120,55310]},{Amount:-3.00d,AttributeName:\"minecraft:generic.attack_speed\",Name:\"eg_stolen_arms_1\",Operation:0,Slot:\"mainhand\",UUID:[I;770002,88124,-99121,55311]},{Amount:0.15d,AttributeName:\"irons_spellbooks:spell_power\",Name:\"eg_stolen_arms_2\",Operation:1,Slot:\"mainhand\",UUID:[I;770003,88125,-99122,55312]},{Amount:0.20d,AttributeName:\"irons_spellbooks:blood_spell_power\",Name:\"eg_stolen_arms_3\",Operation:1,Slot:\"mainhand\",UUID:[I;770004,88126,-99123,55313]},{Amount:0.25d,AttributeName:\"irons_spellbooks:summon_damage\",Name:\"eg_stolen_arms_4\",Operation:1,Slot:\"mainhand\",UUID:[I;770005,88127,-99124,55314]},{Amount:0.10d,AttributeName:\"irons_spellbooks:cooldown_reduction\",Name:\"eg_stolen_arms_5\",Operation:1,Slot:\"mainhand\",UUID:[I;770006,88128,-99125,55315]},{Amount:0.10d,AttributeName:\"irons_spellbooks:cast_time_reduction\",Name:\"eg_stolen_arms_6\",Operation:1,Slot:\"mainhand\",UUID:[I;770007,88129,-99126,55316]}]}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "irons_spellbooks:scroll",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{\"irons_spellbooks:spell_container\":{data:[{id:\"irons_spellbooks:summon_swords\",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

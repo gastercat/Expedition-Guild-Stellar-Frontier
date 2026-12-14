@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "egsf:stolen_arms/guns/ak472nd"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "egsf:stolen_arms/guns/hk417"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "egsf:stolen_arms/guns/hcar"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "egsf:stolen_arms/guns/mk14"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "egsf:stolen_arms/guns/pkm"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "egsf:stolen_arms/guns/rpk"
+        }
+      ]
+    }
+  ]
+}
