@@ -55,8 +55,11 @@ def mac_hidden(bones, n):
 GUNS = {
     # art: the gun's outline on the sheet (left, top, right, bottom)
     'mg3': {'geo': 'gun/migraine3_geo', 'uv': 'gun/uv/migraine3', 'hidden': mg3_hidden, 'size': 1024, 'view': 24, 'art': (56, 171, 1509, 478),
+            # the sheet is not drawn to scale everywhere: pull these parts onto their own
+            # drawing. bone: (box on the sheet, also wrap the front and back with it)
+            'fit': {'mag_standard': ((602, 251, 759, 478), True), 'stock': ((56, 197, 283, 400), False)}, 'shift': 6,
             'fallback': ramp(['#0E0F14', '#1E2029', '#33363F', '#565B68']), 'trim': ramp(['#4A2E14', '#A06C2C', '#E0A84C', '#FFE0A0'])},
-    'dual_mac10': {'geo': 'gun/makten_geo', 'uv': 'gun/uv/makten', 'hidden': mac_hidden, 'size': 1024, 'view': 48, 'art': (67, 217, 1489, 815),
+    'dual_mac10': {'geo': 'gun/makten_geo', 'uv': 'gun/uv/makten', 'hidden': mac_hidden, 'size': 1024, 'view': 48, 'fit': {}, 'shift': 0, 'art': (67, 217, 1489, 815),
                    'fallback': ramp(['#0C0B10', '#1B1920', '#2D2A33', '#4C4752']), 'trim': ramp(['#3A373F', '#6C6670', '#A49CA2', '#D8D0D2'])},
 }
 
@@ -71,6 +74,17 @@ def bounds(g, bones, hidden):
                 p = geo.xf(np.array(o, float) + s * np.array(eu) + t * np.array(ev), c, bc)
                 lo, hi = np.minimum(lo, p), np.maximum(hi, p)
     return lo, hi
+
+
+def fit_boxes(g, bones, gun, lo, hi, kx, ky):
+    """bone -> (its box in sheet pixels, its x range in the model, target box, wrap)."""
+    out = {}
+    for bone, (target, wrap) in gun['fit'].items():
+        blo, bhi = bounds(g, bones, lambda b, n: n != bone)
+        x0, y0 = gun['art'][:2]
+        out[bone] = ((x0 + (hi[2] - bhi[2]) * kx, y0 + (hi[1] - bhi[1]) * ky, x0 + (hi[2] - blo[2]) * kx, y0 + (hi[1] - blo[1]) * ky),
+                     (blo[0], bhi[0]), target, wrap)
+    return out
 
 
 def read_art(path):
@@ -93,6 +107,7 @@ def paint(g, bones, src, gun, art, solid):
     x0, y0, x1, y1 = gun['art']
     kx, ky = (x1 - x0) / (hi[2] - lo[2]), (y1 - y0) / (hi[1] - lo[1])
     grow = gun['size'] // src.shape[0]
+    fits = fit_boxes(g, bones, gun, lo, hi, kx, ky)
     src = src.repeat(grow, axis=0).repeat(grow, axis=1)
     H, W = src.shape[:2]
     out, done = src.copy(), np.zeros((H, W))
@@ -127,8 +142,17 @@ def paint(g, bones, src, gun, art, solid):
             p = a + s * du + v * dv
             if side < 0.6:                            # step in from the sheet's dark outline
                 p = p - n * 0.45
-            x = np.clip(x0 + (hi[2] - p[:, 2]) * kx, 0, art.shape[1] - 1).astype(int)
-            y = np.clip(y0 + (hi[1] - p[:, 1]) * ky, 0, art.shape[0] - 1).astype(int)
+            x, y = x0 + (hi[2] - p[:, 2]) * kx, y0 + (hi[1] - p[:, 1]) * ky
+            if name in fits:
+                (bx0, by0, bx1, by1), (wx0, wx1), (tx0, ty0, tx1, ty1), wrap = fits[name]
+                across = (x - bx0) / (bx1 - bx0)
+                if wrap and abs(n[2]) > 0.6:          # looks at the muzzle or the stock
+                    across = (p[:, 0] - wx0) / (wx1 - wx0)
+                x, y = tx0 + across * (tx1 - tx0), ty0 + (y - by0) / (by1 - by0) * (ty1 - ty0)
+            else:
+                y = y + gun['shift']
+            x = np.clip(x, 0, art.shape[1] - 1).astype(int)
+            y = np.clip(y, 0, art.shape[0] - 1).astype(int)
             hit = solid[y, x]
             shade = 1.0 if side >= 0.6 else 1.06 if n[1] > 0.5 else 0.8 if n[1] < -0.5 else 0.92
             # keep a hint of the model's own shading

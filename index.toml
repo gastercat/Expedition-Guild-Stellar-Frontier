@@ -3274,7 +3274,7 @@ hash = "4b518df98cef3c60ff4010db7c8ea1377d69945f22460e7f9480cb04b4717a23"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/mg3.png"
-hash = "286dc2ef484b0119eef4f772e092323c4ee073257b79fc35b220b54365ccac6f"
+hash = "27158783d38b50e0321e440c8901e845109692705531c4c7eea170b850ac5399"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/thunder_assault.png"
@@ -3298,7 +3298,7 @@ hash = "471ebde69a7e09368427ec989ea82d9a5ad01f273ae8a85f9204cec1340b79bf"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/mg3.png"
-hash = "f9a49916a06f982fd60426a7f69d2e072f8d5673644181cda393a8aa9c05ee61"
+hash = "a210f63cf273d87e73820ccee8a53384334f3ee1c589738329aaf63097045378"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/thunder_assault.png"
