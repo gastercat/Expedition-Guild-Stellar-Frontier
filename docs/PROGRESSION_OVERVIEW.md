@@ -111,6 +111,11 @@
 | Lich 頭像 | tag `egsf:hall/lich` | Ch3「討伐：Naga」 |
 | 火龍頭骨 | 實體 `iceandfire:dragon_skull` | Ch4「討伐完成：死者之王」 |
 
+
+## 失竊軍械（「公會設施」群組）
+
+`chapters/stolen_arms.snbt` 與 `kubejs/data/egsf/loot_tables/stolen_arms/`，由 `scripts/build_stolen_arms.py` 產生（2026-12-14，只改 script）。打完 Ch5 終章開放。公會戰備箱（Ch5、Ch6）右鍵開箱，先抽職業再抽裝備；公會特許券 10 張換自己職業自選一件，Ch6 的要打完 Ch6 終章；稀有軍械碎片 3 枚右鍵抽稀有混池，由焰魔、獄髓巨獸的討伐令掉（25%）。戰備箱與特許券的來源（失竊軍械討伐令）還沒做。設計見 [`04`](design/04_EGSF_System_Integration.md) §13.13。
+
 ## 三職業
 
 Ch1 從三個職業中登記一個。登記會移除另外兩個職業的 stage，所以同時只能有一個職業（`kubejs/server_scripts/eg_classes.js`）。被動加成在登入時重新套用。

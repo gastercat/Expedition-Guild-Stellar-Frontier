@@ -52,6 +52,22 @@
           "name": "egsf:engravings/rare"
         }
       ]
+    },
+    {
+      "name": "rare_arms_shard",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.25
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "egsf:rare_arms_shard"
+        }
+      ]
     }
   ]
 }

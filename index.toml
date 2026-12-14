@@ -153,6 +153,10 @@ file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
 hash = "ec35a097004fc6719697ea2f94b370d6857f383517a5147a625030c31abad40b"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/stolen_arms.snbt"
+hash = "426224ee67e33b474b54bb291b4a530e40ca2028d0d394a19557962ff73e7948"
+
+[[files]]
 file = "config/ftbquests/quests/data.snbt"
 hash = "0fef376c367cb165e7b886c03ada2a3d32abee8abce89b7bf351edd0d6e196aa"
 
@@ -302,11 +306,11 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "dacbc230063eed081184ee30cb3afc078ef5092d0b6218a680e4424713cf0127"
+hash = "e47ca92d63ec4659d2e18904398a7852cd90dd643858e11679124277da1fa781"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "f752cf37b4079ca121b9825c182e1b65b47dbe1c596b5b2764a4292080638d1e"
+hash = "8def177dbfd8cebd7eab487c5a62e767fde18a522eb13116d116b9da3ff908fb"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -367,6 +371,18 @@ hash = "50c4c3a3eeb6035858f42c5a7f4d7dc99fe199f14e590053e02d60d882ccedd7"
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/tooltip_frames.png"
 hash = "29439704261e839a26c9fc2a82f1be495cfcc923812d481085eac7cad0b05ec2"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/arms_crate_ch5.png"
+hash = "844fff3d38ab8d66422c0160b452b84f49cb39b9e53a4aee4e7d3a6a63a8d00d"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/arms_crate_ch6.png"
+hash = "f6a495e5a188482361087154885d7ca1d32097a2c69e976ed8be3d805f30773c"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/arms_voucher.png"
+hash = "cdd5bef20659c28000b60fd2efe56a17cc1e3fa7251a5f4b5117613e29548330"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/boss_medal_astral.png"
@@ -491,6 +507,10 @@ hash = "975af287c8cae8144496f72e195cfe99fb58be3fd4c7bb388b7c6ccb63563077"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/incomplete_dragonsteel_blank_lightning.png"
 hash = "3c557ecca4d012af502ebc6e61b8354b8ec01d4f9178244c7fe2b5c527f91270"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/rare_arms_shard.png"
+hash = "fad700e31fa93a266f6eb9977e20ae8a0ed7a71ff578f2982bea5686b69eb35f"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/shelf_seal_abyss.png"
@@ -1954,7 +1974,7 @@ hash = "979b5e53e91879ed4a8cf2bcd1ce1470e7cccb6311544775f941deb8940cf955"
 
 [[files]]
 file = "kubejs/data/egsf/loot_tables/gateway_rewards/ch6_boss.json"
-hash = "b87d9d1f8c8629b4b43238efbca41b0c8d5229386a27298fbb00c05970350ff5"
+hash = "ca11d96958f2c2ca6fb1f7a1b170c0ec0bf185d9cf4ba01fcd2a644eee0fee20"
 
 [[files]]
 file = "kubejs/data/egsf/loot_tables/iss/better_ink.json"
@@ -1963,6 +1983,118 @@ hash = "cf2eab25041c800e26aef64b017db4fe36fb1c2ce14e0c5c8a82366bb0a99b9f"
 [[files]]
 file = "kubejs/data/egsf/loot_tables/iss/poor_ink.json"
 hash = "9d21b92fe19244a292cdc282b6d9ed397176599f0a4eb68e75154cad26bf2d89"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/ch5/arcanist.json"
+hash = "77b6b5f81d848c17935e6629666dc74ed45040202ffa72748e1428d2d064a613"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/ch5/gunner.json"
+hash = "ed152f16ecaf824ebb2586596bcdab6f083e4a5056d434ace8e5ad0baba64d4c"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/ch5/vanguard.json"
+hash = "e9fb7c39f033aaeff9cb9c7f897f1a6f1b3bed776841681dd52b35587c72aee0"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/ch6/arcanist.json"
+hash = "65dd6ee588041d559a9e064af0684ad3ea103676775623b03355f37460d2c500"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/ch6/gunner.json"
+hash = "86190321e5d1a77ec18ad997fa7212cd90a2687220c56da87dd1740b70da9c53"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/ch6/vanguard.json"
+hash = "3825eacca049feeda05461378f0d9ba808de7f344c77a27c4df8662442e7a37d"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/crate_ch5.json"
+hash = "df746898a683e8399dee6f7397dfc46ca6040ead64e1cd207f3aaef84ecba592"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/crate_ch6.json"
+hash = "3328aaa55dd28e3a1bb31f777d7977bbb6c3b85d88a785c331b8f01a7fa5b3b0"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/guns/ai_awp.json"
+hash = "c9f0372557433c665edbd79a6928c919a868c3723c2eb27684aeceb6a46136f6"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/guns/ak12.json"
+hash = "929632b6007ea14729c8f1d6d84a84c2584ded7cf0f5c6b711d882ab8ce906ac"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/guns/ak472nd.json"
+hash = "d961a6711fba55c82eb537a45b8be5f6e6cb45425ddbdabefbe449c2e01a4265"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/guns/g36k.json"
+hash = "3f64fb91eeef6df9c5f54ea662095c40ca0e3bbf2d730608c51c9d8e2941629e"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/guns/hcar.json"
+hash = "6705d2594b95bcb2f5d3e7c669e4fce0f9add422848b894986a0cab61ca0905b"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/guns/hk416d.json"
+hash = "55d519cab66f2c3049150df7b00e6ec44c6f075681f50614d134b071298e4ca1"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/guns/hk417.json"
+hash = "099cb6d3243a48706f380f47ec333748cb1daf1cdf624117935bdc356c3a5e88"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/guns/m107.json"
+hash = "b4112ff2f228b05269424cffe255302a6899ddb1fbbc643799e4eba890c8d152"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/guns/m95.json"
+hash = "34cabe634140c1271f81d81f918fa41d3bd5cec4ee7e90b9d6de8967b3eb3657"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/guns/mk14.json"
+hash = "1a0f94d61deda16c175e62937bf07c933ae67d54eabe180c9297e63dd00ef4ec"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/guns/p90.json"
+hash = "31d50c032a7855373c324d6bcda6e9124e94ae05c472264c873e226c73369fca"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/guns/pkm.json"
+hash = "d559bab85487863035b45637d80af195577261bb27c502d3b0065a28ead57eb7"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/guns/rpk.json"
+hash = "c855fe462823e18b6ef783093d1be4e08a7417190064712c339961ca301fd3a2"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/guns/spr15hb.json"
+hash = "d177c43654629002df5984ebb57dc964ac2c1eab89b4155f76089a7d14fee429"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/guns/ump45.json"
+hash = "8d7d8b0a4dcb36880d58bebda0d38331c8ef0b24f2df95d5e5d4e7b82ef3c165"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/guns/vector45.json"
+hash = "7b33717f308ebc5a96a78de3609388aeece37dc04def2c08e5bd03581a580e20"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/rare.json"
+hash = "824a643d4b2ae61e07422dba6398e659e7338ea66934dbfb42d24b3da342731d"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/rare/arcanist.json"
+hash = "2fb18ee657ac5c89ad05e2f5d4ee663247de20ac123ed198657f2c79129fb1a7"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/rare/gunner.json"
+hash = "b4bc860e5ec2ed57f364b2f536155c97d053b45840c7220e919be5dee4cdf38f"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/stolen_arms/rare/vanguard.json"
+hash = "e0b0b15c13626e9fbb344487d0901a6c3f4559c441448591b7355c3103602b1b"
 
 [[files]]
 file = "kubejs/data/egsf/predicates/forge/tempered_chance.json"
@@ -2349,6 +2481,10 @@ file = "kubejs/server_scripts/eg_starforged_strike.js"
 hash = "170d6e61ad1984940284490c48488d51114867c35d6a1fa954cc73e02f5031b3"
 
 [[files]]
+file = "kubejs/server_scripts/eg_stolen_arms.js"
+hash = "a61ea5606857d9afab9933c9e625b22d053b4b2f911c5bf3fc8d2ab1307cdee8"
+
+[[files]]
 file = "kubejs/server_scripts/eg_tacz_gates.js"
 hash = "56872bfaf5715bc50bbc4b0a8637549a11fe5fa4690005cf54e194421ea33e71"
 
@@ -2435,6 +2571,10 @@ hash = "6132109610f8e1b8a261b1d9f07ae9278e4749dfe47df23cd102792215449f96"
 [[files]]
 file = "kubejs/startup_scripts/eg_star_coin.js"
 hash = "e8c9f279c5b80f7c5e6a09b3bb6ae8e74623cb86edbdefdee85f2ef9c02fc607"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_stolen_arms.js"
+hash = "572df7edc3a97fe23ea319edd585dc3fac1ac8b466b0d203f4bbefa7a90c77b6"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_thunder_marksman.js"

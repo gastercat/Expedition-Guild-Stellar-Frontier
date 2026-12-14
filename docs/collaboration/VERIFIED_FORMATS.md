@@ -535,6 +535,13 @@ item: {
 - 不想讓槍出現在創造模式分頁：index 的 `type` 設成 TaCZ 七種分頁（`pistol`、`sniper`、`rifle`、`shotgun`、`smg`、`rpg`、`mg`）以外的值。`AbstractGunItem#fillItemCategory` 只放 `type` 等於分頁名稱的槍。tooltip 的類型那一行會讀 `tacz.type.<type>.name`，要補 lang。多把槍可以共用同一個 `data`，數值就不會分岔。TaCZ 1.2.0 javap 確認，**還沒在遊戲內確認**，JEI 會不會顯示也還沒看（日冕軍令 · 淬火，2026-12-09）。
 - 任務的 item task 比對不了 NBT 的一部分，收特定的槍改用 command reward 呼叫 mcfunction，寫法見下一節。
 
+## TaCZ 子彈的數量（戰利品表與 `give`）
+
+2026-12-14 本機 dedicated server 探針確認。`tacz:ammo` 沒有 `AmmoId` 時堆疊上限是 1，有了才是彈種的上限（多數 60、`.308` 48、狙擊彈 30）。
+
+- 戰利品表：`set_nbt`（寫 `AmmoId`）要放在 `set_count` 前面，順序反過來只會給 1 發。超過彈種上限的部分會被截掉。
+- `give`：一次最多 100 發，101 發以上整條失敗，log 也沒有錯誤。要多給就分好幾行。
+
 ## mcfunction 收費與檢查背包
 
 原版指令，轉職費（`class/switch/pay.mcfunction`）、軍需處補發（`quartermaster/pay/`）、鍛造部換槍（`forge/ch5_corona_decree.mcfunction`）都用這個寫法。2026-12-08 在本機 dedicated server 確認 function 讀得進去（`Executed N command(s) from function '...'` 的 N 等於指令行數）。**實際扣款和發放還沒在遊戲裡確認**：#90、#166、#170 都還在 `PROGRESS.md` 的待測清單。
