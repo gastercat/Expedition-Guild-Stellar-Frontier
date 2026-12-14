@@ -154,7 +154,7 @@ hash = "ec35a097004fc6719697ea2f94b370d6857f383517a5147a625030c31abad40b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/stolen_arms.snbt"
-hash = "d66e49b40f15bded53167072ff8d0f76a09bfb01d8c4ed06fd8c8b35cb100d75"
+hash = "04f97ce454bc0dd058970dc3e67d37b6becf0446ff4500e703fb6b43e90232b5"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -2438,7 +2438,7 @@ hash = "92485a85242f4d11e1b0666854847b2de85fe05fa9c4f5d60c7b2c915cf261d1"
 
 [[files]]
 file = "kubejs/server_scripts/eg_engravings.js"
-hash = "40fdcec391ad40574e5b7ffad579abf595fed3e832f87501b9babead5678f9b4"
+hash = "7b7ec88ff1cd68db4fe6c7656596fe4633b08c7e2a363af6874862bd7b5019b2"
 
 [[files]]
 file = "kubejs/server_scripts/eg_frost_staff.js"
@@ -2590,7 +2590,7 @@ hash = "9806f893246d5e8967fdcff80c0166f7a3ed4f1acb273557c67e676e6d7c8369"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_engravings.js"
-hash = "60f0858000f85c233e379c073dc0b4db8fa915d5daff9c11cba5bd42ec640616"
+hash = "bc17859bc4f054957c2ce8620c5efdecbb1a2cfa7c9ad25eb18b4ab27e84f628"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_frost_staff.js"

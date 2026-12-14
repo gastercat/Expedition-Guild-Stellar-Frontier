@@ -16,6 +16,8 @@ description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色
 | 日冕聖裁 · 焚天（奧術師 Ch5 法杖，`egsf:corona_judgment`） | KubeJS 註冊的物品，自己的 3D 模型 | `kubejs/startup_scripts/eg_corona_staff.js`、`scripts/art/build_corona_staff.py` |
 | 霜淵聖諭 · 凜冬（奧術師 Ch6 法杖，`egsf:ice_dragonsteel_staff`） | 同上。**外觀的標準**，新武器照它做（[`/weapon-model`](../weapon-model/SKILL.md)） | `kubejs/startup_scripts/eg_frost_staff.js`、`scripts/art/build_frost_staff.py` |
 | 日冕軍令 · 貫日（銃士 Ch5 步槍，`egsf:corona_decree`） | EGSF 自己的 TaCZ 槍包，引用 Daffa's Arsenal 的模型，只換材質和子彈 | `tacz/egsf_armory/`、`scripts/art/build_corona_decree.py`、`scripts/art/tacz_geo.py` |
+| 蒼雷天威 · 霆鳴、天罰（銃士 Ch6，`egsf:thunder_assault`、`egsf:thunder_marksman`） | 同一個槍包，自己的模型與狀態機（多開配件槽），特效寫在 KubeJS | `scripts/art/build_thunder_guns.py`、`scripts/art/build_thunder_models.py`、`kubejs/server_scripts/eg_thunder_guns.js` |
+| 燼魂雙誓 · 叛焰、熔獄機樞 · 轟鳴（銃士，失竊軍械打造，`egsf:dual_mac10`、`egsf:mg3`） | 同上，材質從設計圖投影到模型上。不是神裝，沒有特效，用可重複的任務收材料打造 | `scripts/art/build_stolen_arms_guns.py`、`scripts/art/build_thunder_models.py`、`scripts/build_stolen_arms.py` |
 
 新的裝備從最接近的那一件開始改。用 `grep -rn '<那件的 id>' kubejs config` 可以一次看到它接到哪些地方，第 4 步的清單就是這樣整理出來的。
 
@@ -52,6 +54,11 @@ description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色
 - [ ] `kubejs/startup_scripts/eg_weapon_penalty.js` 的 `WP_GUN_CHAPTER`／`WP_SWORD_CHAPTER`／`WP_STAFF_CHAPTER`：決定描述欄的「裝備等級」「公會權限要求」，以及拿錯職業的懲罰。
 - [ ] `kubejs/assets/legendarytooltips/frame_definitions.json`：公會神裝加進日冕框（index 3）的 `selectors`。物品寫 id，槍寫 `&GunId=<ns>:<id>`。一般裝備靠「裝備等級」自動套框，不用加。
 - [ ] `config/itemborders-common.toml`：加進那一章的顏色清單，槍一樣寫 `&GunId=`。
+- [ ] 星紋：決定這件武器能不能刻，規則見 `docs/design/04` §13.11。能刻的話：
+  - `kubejs/startup_scripts/eg_engravings.js` 的 `EN_WEAPONS`，寫上職業。跟「第 6 章公會武器」不同批時，`enFits` 的文字也要改，它同時用在星紋的描述欄和刻錯時的提示。
+  - 槍還要加進 `kubejs/server_scripts/eg_engravings.js` 的 `EN_GUN_KINDS`，並在 `EN_FX.hunter.hits` 給追獵的命中數。全自動的槍用「180 ÷ 單發傷害」換算，不要直接抄別把槍的次數，射速快的會一直觸發。漏掉的話，一般星紋在那把槍上不會觸發。
+  - 武器自己有觸發特效時，特效的 script 要先檢查 `global.EG_ENGRAVING.of(stack)`，刻了星紋就停用（照 `eg_thunder_guns.js`）。
+  - 用新的物品 ID 時，`kubejs/client_scripts/eg_engraving_tooltip.js` 的 `ET_ITEMS` 也要加，不然描述欄看不到星紋。TaCZ 的槍共用一個 ID，已經有了。
 - [ ] 配方：KubeJS 註冊的物品本來就沒有配方；拿別的 mod 物品當公會裝備時，要在對應的 gates script 移除配方，否則可以提前合成。
 - [ ] 名稱與 lang：`kubejs/assets/egsf/lang/` 或槍包自己的 `assets/egsf/lang/`，`zh_tw.json` 和 `en_us.json` 都要有。
 - [ ] 軍需處補發：`kubejs/data/egsf/functions/quartermaster/ch<N>/<class>.mcfunction`。如果它就是這一章該職業的標準武器（日冕聖裁），補發要給它；如果是拿這一章的武器去換的升級（日冕軍令），就不給，弄丟了再換一次。在 PR 寫出選了哪一種。
@@ -59,7 +66,7 @@ description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色
 
 ## 5. 換裝任務
 
-- 放在打倒 Boss 的任務之後，依賴那個任務，加一個 `gamestage` task 限定職業（`eg.class.<class>`）。
+- 放在打倒 Boss 的任務之後，依賴那個任務（不能依賴可重複的任務，例如討伐令，它領完就重置，後面的任務會鎖回去），加一個 `gamestage` task 限定職業（`eg.class.<class>`）。
 - 要交回前一階的裝備，跟前鋒進化武器、奧術師法杖階梯一樣。
   - 一般物品：`item` task 加 `consume_items: true`；「三把任一把」走 mcfunction，用 `clear @s #<tag>` 收（`forge/ch5_corona_judgment`）。不要用 Item Filters 的過濾器，FTB Quests 已經不認得（`VERIFIED_FORMATS.md`）。
   - TaCZ 的槍都是 `tacz:modern_kinetic_gun`，item task 比不了 NBT 的一部分。改用 `checkmark` task 加 command reward 呼叫 `kubejs/data/egsf/functions/forge/` 下的 mcfunction 收槍、發槍（寫法見 `VERIFIED_FORMATS.md` 的「mcfunction 收費與檢查背包」），任務設 `can_repeat: true`，交失敗時才不會白白用掉任務。

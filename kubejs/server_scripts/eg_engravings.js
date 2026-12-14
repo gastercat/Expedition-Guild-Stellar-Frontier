@@ -49,7 +49,7 @@
 const EN_FX = {
   bloodburn: { spell: 'irons_spellbooks:blood_slash', level: 5, cooldownMs: 3000, healthCost: 0.10 },
   gravity: { spell: 'irons_spellbooks:gravity_fissure', level: 5, cooldownMs: 8000 },
-  hunter: { spell: 'irons_spellbooks:magic_arrow', level: 10, cooldownMs: 4000, hits: { assault: 10, marksman: 4, bow: 2 } },
+  hunter: { spell: 'irons_spellbooks:magic_arrow', level: 10, cooldownMs: 4000, hits: { assault: 10, marksman: 4, mg: 18, dual: 25, bow: 2 } },
   frostfield: { spell: 'irons_spellbooks:snowball', level: 5, cooldownMs: 8000 },
   echo: { spell: 'irons_spellbooks:healing_circle', level: 5, cooldownMs: 12000 },
   triad: { spells: 3, windowMs: 10000, cooldownMs: 8000, multiplier: 2 }
@@ -58,6 +58,14 @@ const EN_CONFIRM_MS = 5000
 const EN_HUNT_MEMORY_MS = 5000
 const EN_SPELL_PASS_MS = 3000   // long enough for a projectile to land
 const EN_RIFT = 'irons_spellbooks:black_hole'
+// Which hunter count a gun uses. The counts follow damage, not shots: about 180
+// for the automatic guns (18 x 10, 10 x 18, 7 x 25), so a faster gun does not
+// hunt faster. Every gun in EN_WEAPONS.gun needs a line here.
+const EN_GUN_KINDS = {
+  'egsf:thunder_assault': 'assault', 'egsf:thunder_marksman': 'marksman',
+  'egsf:mg3': 'mg', 'egsf:dual_mac10': 'dual'
+}
+const EN_HIT_GUN = /GunId:"([^"]+)"/
 const EN_ARROWS = ['minecraft:arrow', 'minecraft:spectral_arrow']
 const EN_SPELLS = Java.loadClass('io.redspace.ironsspellbooks.api.registry.SpellRegistry')
 const EN_MAGIC = Java.loadClass('io.redspace.ironsspellbooks.api.magic.MagicData')
@@ -130,7 +138,7 @@ function huntCount(hunt, targetId, now) {
   return hunt.count + 1
 }
 
-// weapon: 'assault' | 'marksman' | 'bow'. Returns true when the hunt is full.
+// weapon: a key of EN_FX.hunter.hits. Returns true when the hunt is full.
 function enHuntFull(uuid, targetId, weapon) {
   const now = Date.now()
   // Capped, so hits made during the cooldown do not carry over to a new target.
@@ -161,8 +169,9 @@ function enHitWith(player, projectile) {
   }
   const kind = String(projectile.getType())
   if (kind === 'tacz:bullet') {
-    const assault = String(hand.nbt).indexOf('GunId:"egsf:thunder_assault"') >= 0
-    return { key: global.EG_ENGRAVING.of(hand), weapon: assault ? 'assault' : 'marksman' }
+    const gun = EN_HIT_GUN.exec(String(hand.nbt))
+    const gunKind = gun && EN_GUN_KINDS[gun[1]]
+    return gunKind ? { key: global.EG_ENGRAVING.of(hand), weapon: gunKind } : null
   }
   if (EN_ARROWS.indexOf(kind) < 0) return null
   return { key: global.EG_ENGRAVING.of(hand) || global.EG_ENGRAVING.of(player.getOffHandItem()), weapon: 'bow' }
@@ -236,7 +245,7 @@ function enEngrave(player, item, key) {
     return `[鍛造部] 這是${engraving.who}的星紋，你刻不了。拿去交易所問問，總有人要。`
   }
   if (global.EG_ENGRAVING.weaponClass(weapon) !== engraving.cls) {
-    return `[鍛造部] 副手要拿${engraving.who}的第 6 章公會武器，其他的刻不進去。星紋先還你。`
+    return `[鍛造部] 副手要拿${engraving.who}的${global.EG_ENGRAVING.fits(engraving.cls)}，其他的刻不進去。星紋先還你。`
   }
   const old = global.EG_ENGRAVING.of(weapon)
   if (old === key) return '[鍛造部] 這把已經刻了一樣的星紋，再刻一次也不會比較亮。'
