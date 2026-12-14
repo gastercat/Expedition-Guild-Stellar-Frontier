@@ -96,20 +96,44 @@ const WP_GUN_CHAPTER = {
   'egsf:corona_decree': 5,
   'egsf:corona_decree_tempered': 5,  // the 5% easter egg of the same forge trade
   // Ch6 lines (Project Maintainer, 2026-12-10): assault and marksman
-  'egsf:thunder_assault': 6, 'egsf:thunder_marksman': 6
+  'egsf:thunder_assault': 6, 'egsf:thunder_marksman': 6,
+  // Stolen arms crate (docs/design/04 13.13; Project Maintainer, 2026-12-14)
+  'tacz:ump45': 5, 'tacz:p90': 5, 'tacz:vector45': 5, 'tacz:ak12': 5, 'tacz:g36k': 5,
+  'tacz:hk416d': 5, 'tacz:spr15hb': 5, 'egsf:dual_mac10': 5,
+  'daffas_arsenal:ak472nd': 6, 'daffas_arsenal:hk417': 6, 'tacz:hcar': 6, 'tacz:mk14': 6,
+  'tacz:pkm': 6, 'tacz:rpk': 6, 'egsf:mg3': 6,
+  // rare pool (docs/design/04 13.13)
+  'tacz:ai_awp': 6, 'tacz:m107': 6, 'tacz:m95': 6
+}
+// Crate guns that would match or beat the guild's own gun of the same chapter:
+// their bullet damage is scaled for everyone. Scaled here and not in a copied
+// gun pack, because TaCZ's default pack is CC BY-NC-ND. TaCZ's own tooltip
+// still shows the unscaled number, so eg_gear_tier_tooltip.js adds a line.
+const WP_GUN_DAMAGE_SCALE = {
+  'daffas_arsenal:ak472nd': 0.75,
+  'tacz:vector45': 0.9,
+  'tacz:ai_awp': 0.85, 'tacz:m107': 0.85, 'tacz:m95': 0.6  // 42-45 a shot
 }
 const WP_SWORD_CHAPTER = {
   'simplyswords:righteous_relic': 3, 'simplyswords:soulkeeper': 3, 'simplyswords:soulpyre': 3,
   'simplyswords:sunfire': 4, 'simplyswords:hiveheart': 4, 'simplyswords:icewhisper': 4,
   'simplyswords:awakened_lichblade': 5, 'simplyswords:hearthflame': 5, 'simplyswords:thunderbrand': 5,
-  'celestisynth:solaris': 5
+  'celestisynth:solaris': 5,
+  // Stolen arms crate (docs/design/04 13.13; Project Maintainer, 2026-12-14)
+  'simplyswords:stormbringer': 5, 'simplyswords:whisperwind': 5, 'simplyswords:molten_edge': 5,
+  'simplyswords:arcanethyst': 5, 'simplyswords:watcher_claymore': 5, 'cataclysm:gauntlet_of_guard': 5,
+  'simplyswords:soulrender': 6, 'simplyswords:wickpiercer': 6, 'simplyswords:stars_edge': 6,
+  'cataclysm:gauntlet_of_maelstrom': 6, 'cataclysm:the_incinerator': 6, 'cataclysm:soul_render': 6,
+  // rare pool
+  'simplyswords:tempest': 6, 'simplyswords:caelestis': 6
 }
 const WP_STAFF_CHAPTER = {
   'irons_spellbooks:graybeard_staff': 2,
   'irons_spellbooks:artificer_cane': 3,
   'irons_spellbooks:pyrium_staff': 4, 'irons_spellbooks:ice_staff': 4, 'irons_spellbooks:lightning_rod': 4,
   'egsf:corona_judgment': 5,
-  'egsf:ice_dragonsteel_staff': 6
+  'egsf:ice_dragonsteel_staff': 6,
+  'irons_spellbooks:blood_staff': 6  // stolen arms rare pool
 }
 // Armor set prefix -> chapter, per class. Items are <prefix>_<slot>.
 const WP_ARMOR_SETS = {
@@ -165,7 +189,7 @@ function wpGearOf(stack) {
   return WP_GEAR[String(stack.getId())]
 }
 
-global.EG_GEAR = { items: WP_GEAR, nbtItems: WP_NBT_GEAR, gearOf: wpGearOf, guns: WP_GUN_CHAPTER, penalty: WP_PENALTY, finishedChapter: player => wpFinishedChapter(player) }
+global.EG_GEAR = { items: WP_GEAR, nbtItems: WP_NBT_GEAR, gearOf: wpGearOf, guns: WP_GUN_CHAPTER, gunScale: WP_GUN_DAMAGE_SCALE, penalty: WP_PENALTY, finishedChapter: player => wpFinishedChapter(player) }
 
 const WP_SPELL_CHAPTER = {
   'irons_spellbooks:magic_missile': 1, 'irons_spellbooks:slow': 1, 'irons_spellbooks:heal': 1,
@@ -241,8 +265,9 @@ function wpOnGunHurt(event) {
   if (!player || !player.isPlayer()) return
   const gunId = String(event.getGunId())
   const result = wpCheck(player, { cls: 'eg.class.gunner', chapter: WP_GUN_CHAPTER[gunId] })
-  if (result.multiplier >= 1) return
-  event.setBaseAmount(event.getBaseAmount() * result.multiplier)
+  const scale = result.multiplier * (WP_GUN_DAMAGE_SCALE[gunId] || 1)
+  if (scale >= 1) return
+  event.setBaseAmount(event.getBaseAmount() * scale)
   wpNotice(player, result)
 }
 

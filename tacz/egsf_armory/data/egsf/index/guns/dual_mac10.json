@@ -1,0 +1,8 @@
+{
+  "name": "egsf.gun.dual_mac10.name",
+  "display": "egsf:dual_mac10_display",
+  "data": "egsf:dual_mac10_data",
+  "tooltip": "egsf.gun.dual_mac10.desc",
+  "type": "smg",
+  "sort": 304
+}

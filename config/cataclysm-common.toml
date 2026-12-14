@@ -61,7 +61,7 @@
 		[tools_and_abilities.incinerator.tool_config]
 			#Tool attack damage
 			#Range: 0.0 ~ 1000000.0
-			attack_damage = 14.0
+			attack_damage = 26.0
 			#Tool attack speed
 			#Range: 0.0 ~ 1000000.0
 			attack_speed = 1.4
@@ -76,7 +76,7 @@
 		[tools_and_abilities.gauntlet_of_guard.tool_config]
 			#Tool attack damage
 			#Range: 0.0 ~ 1000000.0
-			attack_damage = 11.0
+			attack_damage = 19.0
 			#Tool attack speed
 			#Range: 0.0 ~ 1000000.0
 			attack_speed = 1.6
@@ -102,7 +102,7 @@
 		[tools_and_abilities.gauntlet_of_maelstrom.tool_config]
 			#Tool attack damage
 			#Range: 0.0 ~ 1000000.0
-			attack_damage = 11.0
+			attack_damage = 23.0
 			#Tool attack speed
 			#Range: 0.0 ~ 1000000.0
 			attack_speed = 1.6
@@ -195,7 +195,7 @@
 		[tools_and_abilities.soul_render.tool_config]
 			#Tool attack damage
 			#Range: 0.0 ~ 1000000.0
-			attack_damage = 15.0
+			attack_damage = 29.0
 			#Tool attack speed
 			#Range: 0.0 ~ 1000000.0
 			attack_speed = 1.05

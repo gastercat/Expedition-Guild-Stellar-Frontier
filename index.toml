@@ -22,7 +22,7 @@ hash = "d97a186f23e74423d90232549eae0dc0480697b2e986becae053ff9b778db905"
 
 [[files]]
 file = "config/cataclysm-common.toml"
-hash = "7a0848bc9d80f70ba2e5cbc8e1058b2e19dc84cd8625d2fc6e3a3110ea315798"
+hash = "a0a2d3b03a21b37648058b35bfc299c4b46a3c315b7455d1ef9681579c2bc4da"
 
 [[files]]
 file = "config/celestial_configs/celestial_artifacts-common.toml"
@@ -190,7 +190,7 @@ hash = "ea926568a30cc4c97dd9d88861997d6cc7fe7d52bae9488024b54c21c8242157"
 
 [[files]]
 file = "config/itemborders-common.toml"
-hash = "1ee097b90b4cba1de8a4acb37877ae4dcc919b642af43cccbfb580ea2432b6dd"
+hash = "9c0d00d8d4d97716bd1494c40e2f77c1c9220bf4981001aad9be4c1c3fbb9804"
 
 [[files]]
 file = "config/lightmanscurrency-client.txt"
@@ -990,7 +990,7 @@ hash = "4aa78dcc251ff7d6590775c30be32e713fb1d2203ce537eb70dc5397cd769697"
 
 [[files]]
 file = "kubejs/client_scripts/eg_gear_tier_tooltip.js"
-hash = "93a6c98f20db223df20cec6f5eb407a4bff8119edccc7cec9be2a45bfe81f31f"
+hash = "46735cbcea77da67f6c412aa41b7dd851686a00352d7d611acab2fd14112cd6d"
 
 [[files]]
 file = "kubejs/client_scripts/eg_lc_simplify.js"
@@ -2213,6 +2213,10 @@ file = "kubejs/server_scripts/eg_boss_spells.js"
 hash = "953a58b8b437c2dabbf9a13752451a9715640d99480ba9e00a67e1d23e75dad9"
 
 [[files]]
+file = "kubejs/server_scripts/eg_cataclysm_gates.js"
+hash = "4cb1cbf0cb66b58ce7ba90bd15eba89151c978703972344fcfc992d495c54e6d"
+
+[[files]]
 file = "kubejs/server_scripts/eg_celestial_artifacts_gates.js"
 hash = "41d620951cff5536ffa96547620ec8f078e9fc61858bcbf26835bbf6115a215c"
 
@@ -2442,7 +2446,7 @@ hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "75ec8983431b1b2a64ecfa40b240950f3ef1cfc4797d499b9935e98d5b740f6a"
+hash = "502e076a77b5d5ae92448effce39555de127b3e04fb2c4edfb999bf34dd720b3"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"
@@ -3017,6 +3021,14 @@ file = "tacz/egsf_armory/assets/egsf/display/guns/corona_decree_tempered_display
 hash = "74404473d88359f8c762770ef20745fe387ba4137799e2d1cf84aa9415287cfa"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/display/guns/dual_mac10_display.json"
+hash = "ad3076d89b940c299520c8c525b7f660598b555d76eed799842862e3a63d5dc2"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/display/guns/mg3_display.json"
+hash = "538964dbec0a6a16d4dea706317eccf086f22f4427229d8f41f5b2180275e08d"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/thunder_assault_display.json"
 hash = "b82fb2821f01ac9bd8bd9c740d455eb942a7b8ae811342d269810304f29b853f"
 
@@ -3038,11 +3050,11 @@ hash = "435b4a07be1e45f06f954c23cd7387c775dfc3b4e82d7a485ba10d48fcfffc31"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/en_us.json"
-hash = "3ad56cc646c34377c69607bc4e27d6a7e36edd0f8f49b0b99c67186eef302c8a"
+hash = "28d04c07e8d905c116fdd7198e8b076cdb05687155f11ae0dcc919eaee14e04b"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/zh_tw.json"
-hash = "164a1eb6e2fa1c4e10fdeb292440d4e748b9fa9cf44d3ace1ef3470263e68d18"
+hash = "a2df945d59675f6cd3f19d32c83484bc496a2f07c7c26e2ea9fbfce23bf00c8b"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/corona_decree_state_machine.lua"
@@ -3090,11 +3102,19 @@ hash = "ffdb7b516583ff1f7f4a35cf0ac958b85a8faca4ac3d92c6694cffa4f9043a47"
 
 [[files]]
 file = "tacz/egsf_armory/credits.txt"
-hash = "49bb5343580b6fb0ac4be90d7623f33a4394681febd54aa2f40f73e4bbd21c0f"
+hash = "66edb4c1c4f358cf9a2bea37dc356bd88d5077a3c52262409742a0283773d2fb"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/corona_decree_data.json"
 hash = "7532fe50fd012917d24535df04921724c5bef57c5ad5d6f3ee8df36eb7adf048"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/data/guns/dual_mac10_data.json"
+hash = "73649f20f5eca6c0e957288847fd1380ffae06e0cc3f0f45fbee6bfca2ffdc16"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/data/guns/mg3_data.json"
+hash = "36b578b6f27ba39a34b67a1c8d5e3a26c7fa185f5f6c04c2574cbd28f181cb00"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/thunder_assault_data.json"
@@ -3113,6 +3133,14 @@ file = "tacz/egsf_armory/data/egsf/index/guns/corona_decree_tempered.json"
 hash = "45cd9c6cc1639f5498f1cf2591666aaa2a055167eb25a00838a6e87748cc5417"
 
 [[files]]
+file = "tacz/egsf_armory/data/egsf/index/guns/dual_mac10.json"
+hash = "d62710f1ac9d352a8689be8614197cb3c5184155ce422f5795352c1636d15690"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/index/guns/mg3.json"
+hash = "95b552a51b933117e128ce45e2457c947f6b64bbe0f29bfe78685374c9cfd982"
+
+[[files]]
 file = "tacz/egsf_armory/data/egsf/index/guns/thunder_assault.json"
 hash = "135506e1e34309ac792b649b5c37bc15f2ba1725e692b492a2ff50a6ed181d2d"
 
@@ -3127,6 +3155,10 @@ hash = "7e27d78d048071477910e74bc058fd0f1047c00da3c34e7d7954b3d8ba558d7e"
 [[files]]
 file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/corona_decree_tempered.json"
 hash = "7e27d78d048071477910e74bc058fd0f1047c00da3c34e7d7954b3d8ba558d7e"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/mg3.json"
+hash = "bbc6aca17344c8c6eec302da8b3e06f7c546683faf4110e0192ac411e92ab93e"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/thunder_assault.json"

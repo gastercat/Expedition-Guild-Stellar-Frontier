@@ -8,5 +8,9 @@
   "egsf.gun.thunder_assault.name": "蒼雷天威 · 霆鳴",
   "egsf.gun.thunder_assault.desc": "公會用雷龍鋼重鑄的突擊步槍。槍身一直在放電，打中的東西會把電傳給旁邊的倒楣鬼。",
   "egsf.gun.thunder_marksman.name": "蒼雷天威 · 天罰",
-  "egsf.gun.thunder_marksman.desc": "公會用雷龍鋼重鑄的狙擊槍。一道雷沿著槍管走，專打天上飛的東西。"
+  "egsf.gun.thunder_marksman.desc": "公會用雷龍鋼重鑄的狙擊槍。一道雷沿著槍管走，專打天上飛的東西。",
+  "egsf.gun.mg3.name": "MG3（公會改）",
+  "egsf.gun.mg3.desc": "公會從失竊軍械裡追回來的機槍。扣下去就是一百發，換彈的時候記得躲好。",
+  "egsf.gun.dual_mac10.name": "雙持 MAC10（公會改）",
+  "egsf.gun.dual_mac10.desc": "一手一把，槍匠花了三天才把後座力壓下來。要用專屬的 .45 子彈。"
 }

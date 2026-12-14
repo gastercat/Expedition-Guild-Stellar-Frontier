@@ -8,5 +8,9 @@
   "egsf.gun.thunder_assault.name": "Azure Thunder Majesty · Roar",
   "egsf.gun.thunder_assault.desc": "An assault rifle the guild reforged with lightning dragonsteel. It never stops crackling, and whatever it hits passes the charge to the unlucky one next to it.",
   "egsf.gun.thunder_marksman.name": "Azure Thunder Majesty · Judgment",
-  "egsf.gun.thunder_marksman.desc": "A sniper rifle the guild reforged with lightning dragonsteel. A single bolt runs down the barrel, and it hits flying things hardest."
+  "egsf.gun.thunder_marksman.desc": "A sniper rifle the guild reforged with lightning dragonsteel. A single bolt runs down the barrel, and it hits flying things hardest.",
+  "egsf.gun.mg3.name": "MG3 (Guild Refit)",
+  "egsf.gun.mg3.desc": "A machine gun recovered from the stolen arms. One hundred rounds per belt; find cover before you reload.",
+  "egsf.gun.dual_mac10.name": "Dual MAC10 (Guild Refit)",
+  "egsf.gun.dual_mac10.desc": "One in each hand. The gunsmith spent three days taming the recoil. Uses its own .45 rounds."
 }

@@ -48,6 +48,9 @@
 			]
 			"#FFD166" = [
 				"&GunId=tacz:svd", "&GunId=tacz:sks_tactical", "&GunId=tacz:scar_mk20", "&GunId=egsf:corona_decree", "&GunId=egsf:corona_decree_tempered",
+				"&GunId=tacz:ump45", "&GunId=tacz:p90", "&GunId=tacz:vector45", "&GunId=tacz:ak12", "&GunId=tacz:g36k", "&GunId=tacz:hk416d", "&GunId=tacz:spr15hb", "&GunId=egsf:dual_mac10",
+				"&GunId=daffas_arsenal:ak472nd", "&GunId=daffas_arsenal:hk417", "&GunId=tacz:hcar", "&GunId=tacz:mk14", "&GunId=tacz:pkm", "&GunId=tacz:rpk", "&GunId=egsf:mg3", "&GunId=tacz:ai_awp", "&GunId=tacz:m107", "&GunId=tacz:m95",
+				"simplyswords:stormbringer", "simplyswords:whisperwind", "simplyswords:molten_edge", "simplyswords:arcanethyst", "simplyswords:watcher_claymore", "cataclysm:gauntlet_of_guard", "simplyswords:soulrender", "simplyswords:wickpiercer", "simplyswords:stars_edge", "cataclysm:gauntlet_of_maelstrom", "cataclysm:the_incinerator", "cataclysm:soul_render", "simplyswords:tempest", "simplyswords:caelestis", "irons_spellbooks:blood_staff",
 				"&GunId=egsf:thunder_assault", "&GunId=egsf:thunder_marksman", "&EgGear=thunder_bow", "egsf:corona_judgment", "egsf:ice_dragonsteel_staff",
 				"egsf:dragon_soul_helmet", "egsf:dragon_soul_chestplate", "egsf:dragon_soul_leggings", "egsf:dragon_soul_boots",
 				"simplyswords:awakened_lichblade", "simplyswords:hearthflame", "simplyswords:thunderbrand", "celestisynth:solaris",

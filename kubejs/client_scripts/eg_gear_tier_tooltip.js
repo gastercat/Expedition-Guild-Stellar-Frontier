@@ -58,6 +58,15 @@ function gtTooltipLines(cls, chapter) {
   ]
 }
 
+function gtTooltipScaleLine(scale) {
+  return Text.of({ text: '', italic: false, extra: [
+    { text: '公會限制：', color: GT_TOOLTIP_GRAY },
+    { text: '實際傷害是面板的 ', color: GT_TOOLTIP_WHITE },
+    { text: String(Math.round(scale * 100)), color: GT_TOOLTIP_WHITE },
+    { text: '%', color: GT_TOOLTIP_WHITE }
+  ] })
+}
+
 ItemEvents.tooltip(event => {
   const gear = global.EG_GEAR
   if (!gear) return
@@ -80,8 +89,12 @@ ItemEvents.tooltip(event => {
   event.addAdvanced('tacz:modern_kinetic_gun', (stack, advanced, text) => {
     const nbt = stack.nbt
     if (!nbt) return
-    const chapter = gear.guns[String(nbt.getString('GunId'))]
+    const gunId = String(nbt.getString('GunId'))
+    const chapter = gear.guns[gunId]
     if (chapter === undefined) return
     gtTooltipLines('gunner', chapter).forEach(line => text.add(line))
+    // TaCZ's tooltip shows the gun pack's damage, before the guild's scale.
+    const scale = gear.gunScale ? gear.gunScale[gunId] : undefined
+    if (scale !== undefined) text.add(gtTooltipScaleLine(scale))
   })
 })
