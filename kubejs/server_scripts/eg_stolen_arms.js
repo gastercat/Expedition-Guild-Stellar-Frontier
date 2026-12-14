@@ -7,6 +7,13 @@
 // what came out, and a rare draw can be told to the whole server like the rare
 // engravings (eg_rare_engravings.js).
 //
+// The event is always cancelled, so vanilla never goes on with the click. When
+// the last crate is used up, the gear lands in the hand slot; in creative,
+// ServerPlayerGameMode#useItem then sets whatever is in the hand back to the
+// count it read after the event, which is 0, and the gear is gone (Project
+// Maintainer, 2026-12-14; reproduced on a local server, survival is not
+// affected). event.cancel() throws EventExit, so it stays outside the try.
+//
 // Sources: ItemEvents.rightClicked as in eg_engravings.js. Rolling a table
 // with LootParams: .claude/skills/loot-gate/probe_loot.js. The tables have the
 // type minecraft:command, whose parameter set is LootContextParamSets.COMMAND
@@ -65,7 +72,13 @@ function saOpen(player, held, use) {
   // into the inventory: moving empties it.
   const name = found[0].getDisplayName()
   held.shrink(use.cost)
-  found.forEach(stack => player.getInventory().placeItemBackInInventory(stack))
+  const inventory = player.getInventory()
+  let dropped = false
+  found.forEach(stack => {
+    if (inventory.getFreeSlot() < 0 && inventory.getSlotWithRemainingSpace(stack) < 0) dropped = true
+    inventory.placeItemBackInInventory(stack)
+  })
+  if (dropped) player.tell(Text.red('[軍械部] 你的背包滿了，放不下的掉在腳邊，記得撿。'))
   if (use.rare) {
     saTellEveryone(player, name)
     return
@@ -81,5 +94,6 @@ Object.keys(SA_USES).forEach(id => {
     } catch (e) {
       console.error(`[Expedition Guild] stolen arms: opening ${id} failed: ${e}`)
     }
+    event.cancel()
   })
 })

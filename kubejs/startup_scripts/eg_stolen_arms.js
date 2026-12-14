@@ -7,6 +7,9 @@
 //   (config/ftbquests/quests/chapters/stolen_arms.snbt).
 // - egsf:rare_arms_shard: three, right-click, one draw from the rare pool of
 //   all classes. No pity on purpose.
+// - egsf:soulfire_ember (Ch5 gate) and egsf:prowler_feeder (Ch6 gate): what the
+//   guild needs to build the Dual MAC10 and the MG3. Custom items, because Tyros'
+//   own cinder essence also drops from the knights he keeps summoning.
 // What is inside and every number: scripts/build_stolen_arms.py.
 //
 // Plain items with no NBT, so shops, the auction house and FTB Quests item
@@ -30,4 +33,12 @@ StartupEvents.registry('item', event => {
     .glow(true)
     .tooltip(Text.of({ text: '看得出來是好東西，看不出來是什麼東西。', color: 'gray', italic: true }))
     .tooltip(Text.of({ text: '湊滿 3 枚拿在手上按右鍵：隨機一件稀有軍械，三個職業混抽，沒有保底。', color: 'yellow' }))
+  event.create('egsf:soulfire_ember')
+    .rarity('rare')
+    .tooltip(Text.of({ text: '提洛斯倒下之後還在燒的那一小塊，摸起來是冷的。', color: 'gray', italic: true }))
+    .tooltip(Text.of({ text: '軍械部收 4 枚，打造「燼魂雙誓 · 叛焰」。', color: 'dark_gray' }))
+  event.create('egsf:prowler_feeder')
+    .rarity('epic')
+    .tooltip(Text.of({ text: '徘徊者背上拆下來的。齒輪還會自己轉，手指拿遠一點。', color: 'gray', italic: true }))
+    .tooltip(Text.of({ text: '軍械部收 4 組，加 8 個動力熔岩電池，打造「熔獄機樞 · 轟鳴」。', color: 'dark_gray' }))
 })

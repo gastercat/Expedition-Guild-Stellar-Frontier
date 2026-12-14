@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "name": "crate",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "egsf:arms_crate_ch5"
+        }
+      ]
+    },
+    {
+      "name": "voucher",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "egsf:arms_voucher"
+        }
+      ]
+    },
+    {
+      "name": "material",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "egsf:soulfire_ember"
+        }
+      ]
+    }
+  ]
+}

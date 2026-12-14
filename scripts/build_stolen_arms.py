@@ -23,6 +23,8 @@
 - 槍附一疊子彈：一個 entry 只能給一種物品，所以每把槍有自己的小表（兩個 pool）。
 - `choice` reward 與 `table_data`：`VERIFIED_FORMATS.md`。
 
+獎勵都加 `team_reward`：可重複的任務交一次只能領一份，不然每個隊友都能領。
+
 任務 ID 由章節、職業和清單裡的序號組成：新武器加在那個職業清單的最後面，不要插在中間。
 """
 
@@ -60,8 +62,29 @@ def plain(item):
     return {"id": item}
 
 
-def gun(gun_id, mode, rounds, ammo):
-    return {"id": "tacz:modern_kinetic_gun", "gun": gun_id, "mode": mode, "rounds": rounds, "ammo": ammo}
+def gun(gun_id, mode, rounds, ammo, name=None, stops=None, lore=()):
+    """name、stops：漸層名稱與色票，跟公會神裝一樣寫在 display.Name；lang 檔只能單色。"""
+    out = {"id": "tacz:modern_kinetic_gun", "gun": gun_id, "mode": mode, "rounds": rounds, "ammo": ammo}
+    if name:
+        out["display"] = {"Name": gradient(name, stops), "Lore": [
+            text_json({"text": line, "color": stops[1] if i == 0 else "gray", "italic": True}) for i, line in enumerate(lore)]}
+    return out
+
+
+def text_json(data):
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+
+
+def gradient(text, stops):
+    """每個字一個顏色，在 stops（#RRGGBB）之間內插。"""
+    rgb = [[int(s[i:i + 2], 16) for i in (1, 3, 5)] for s in stops]
+    extra = []
+    for i, char in enumerate(text):
+        at = i / max(1, len(text) - 1) * (len(rgb) - 1)
+        k = min(int(at), len(rgb) - 2)
+        mix = [round(a + (b - a) * (at - k)) for a, b in zip(rgb[k], rgb[k + 1])]
+        extra.append({"text": char, "color": "#%02X%02X%02X" % tuple(mix)})
+    return text_json({"text": "", "italic": False, "extra": extra})
 
 
 def scroll(spell, *levels):
@@ -122,7 +145,13 @@ def tag_of(item, level=None):
             for i, (name, amount, op) in enumerate(item["attrs"]))
         return f"{{AttributeModifiers:[{mods}]}}"
     if "gun" in item:
-        return f'{{GunCurrentAmmoCount:{item["rounds"]},GunFireMode:"{item["mode"]}",GunId:"{item["gun"]}"}}'
+        shown = ""
+        if "display" in item:
+            # json.dumps 的跳脫（\\"）跟 SNBT 的雙引號字串相同
+            quote = lambda s: json.dumps(s, ensure_ascii=False)
+            lore = ",".join(quote(line) for line in item["display"]["Lore"])
+            shown = f',display:{{Name:{quote(item["display"]["Name"])},Lore:[{lore}]}}'
+        return f'{{GunCurrentAmmoCount:{item["rounds"]},GunFireMode:"{item["mode"]}",GunId:"{item["gun"]}"{shown}}}'
     if "spell" in item:
         return (f'{{"irons_spellbooks:spell_container":{{data:[{{id:"{item["spell"]}",index:0,level:{level},'
                 f'locked:1b}}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}}')
@@ -199,14 +228,127 @@ def quest_item(item):
 
 
 INTRO = [
-    "公會押送中的一批軍械被人搶了。討伐課還在追線索，找回來的箱子會先貼上封條，誰打回來的就歸誰開。",
+    "公會押送中的一批軍械被人搶了，而且鎖是從裡面打開的。討伐課找到兩條線索：一條通往一個早該死掉的叛徒，一條通往一頭到處吞鐵的機械獸。打贏就能把箱子搬回來，誰搬回來的就歸誰開。",
     "",
     "&l公會戰備箱&r：拿在手上按右鍵打開。裡面是哪個職業的裝備要看運氣，三個職業機會一樣，抽到用不到的可以拿去交易所賣。箱子本身也能賣。",
     "",
     "&l公會特許券&r：收到 10 張，就能在這一頁照自己的職業直接挑一件。",
     "",
-    "&l稀有軍械碎片&r：焰魔和獄髓巨獸偶爾會掉。湊滿 3 枚，拿在手上按右鍵，會拼出一件稀有軍械。三個職業混在一起抽，沒有保底，軍械部概不退換。",
+    "&l稀有軍械碎片&r：第 6 章的失竊軍械、焰魔和獄髓巨獸偶爾會掉。湊滿 3 枚，拿在手上按右鍵，會拼出一件稀有軍械。三個職業混在一起抽，沒有保底，軍械部概不退換。",
 ]
+
+
+# 討伐令：(章節, 前置, 門, 星輝幣, 標題, 說明)
+WARRANTS = [
+    (5, CH5_DONE, "ch5_stolen_arms", 10, "討伐令：失竊軍械 · 叛焰", [
+        "前三波是搶匪、弩手，和跟著叛逃的術士。最後出來的是提洛斯，很久以前開門放敵人進來的那位。牠會揮鐮刀、撒一地火焰匕首，還會叫騎士出來幫忙；血掉到一半會放一次大招，離遠一點。",
+        "",
+        "交 10 枚星輝幣領一張，照申請當下、隊伍在線的人數發。打贏固定有一個第 5 章的戰備箱、一張特許券和一枚叛焰魂燼，人多的門給雙份。找平坦的空地開，附近沒人打牠的話，牠等一分多鐘就會自己走掉。"]),
+    (6, CH6_DONE, "ch6_stolen_arms", 15, "討伐令：失竊軍械 · 徘徊者", [
+        "搶匪把剩下的箱子藏得很好，可惜藏在一頭吃鐵的東西旁邊。徘徊者會用碎肉鋸橫掃，也會掃雷射、放追蹤飛彈。雷射扣的是最大生命的比例，血再厚都會痛，看到牠站定就躲。",
+        "",
+        "交 15 枚星輝幣領一張。打贏固定有一個第 6 章的戰備箱、一張特許券和一組徘徊者供彈機，四分之一機率多一枚稀有軍械碎片，人多的門給雙份。工程部想知道這東西是誰造的，目前沒有人答得出來。"]),
+]
+
+
+def build_warrants(intro):
+    blocks = []
+    for i, (chapter, done, gate, coins, title, text) in enumerate(WARRANTS):
+        desc = ", ".join(json.dumps(line, ensure_ascii=False) for line in text)
+        deps = f'"{intro}"' if chapter == 5 else f'"{intro}", "{done}"'
+        blocks.append(f'''		can_repeat: true
+		dependencies: [{deps}]
+		description: [{desc}]
+		icon: "egsf:arms_crate_ch{chapter}"
+		id: "{new_id(0, i + 1)}"
+		rewards: [{{
+			command: "egsf_warrant {gate}"
+			elevate_perms: true
+			icon: {{Count:1,id:"gateways:gate_pearl",tag:{{gateway:"egsf:{gate}"}}}}
+			id: "{new_id(0, i + 1, 1)}"
+			team_reward: true
+			title: "領取討伐令"
+			type: "command"
+		}}]
+		shape: "gear"
+		size: 1.4d
+		tasks: [{{
+			consume_items: true
+			count: {coins}L
+			id: "{new_id(0, i + 1, 2)}"
+			item: "egsf:star_coin"
+			title: "交 {coins} 枚星輝幣"
+			type: "item"
+		}}]
+		title: "{title}"
+		x: {-2.4 + i * 4.8:.1f}d
+		y: -1.4d
+''')
+    return blocks
+
+
+# 打造：(槍, 標題, 說明, [(物品, 數量, 名稱)])
+FORGE = [
+    (gun("egsf:dual_mac10", "BURST", 60, "daffas_arsenal:acp45", "燼魂雙誓 · 叛焰", ["#8B8A96", "#2FD3E6", "#E6FFFF"], [
+        "立過兩次誓，背叛過一次。", "提洛斯倒下之後，火變成了青色，", "公會把它封進槍裡，免得它又去開誰家的門。"]),
+     "軍械部：燼魂雙誓 · 叛焰", [
+        "追回來的軍械裡有一對被火燒過的衝鋒槍，原本要報廢。槍匠說裡面那團火還沒死透，再餵幾次就會認主。帶 4 枚叛焰魂燼過來，一手一把帶走。",
+        "",
+        "它只吃專屬的 .45 子彈，彈藥組裝台做得出來，第一疊公會出。這張單可以重複交，隊上每個銃士都能有一對。"],
+     [("egsf:soulfire_ember", 4, "叛焰魂燼")]),
+    (gun("egsf:mg3", "AUTO", 100, "tacz:308", "熔獄機樞 · 轟鳴", ["#D9A24A", "#FF6A1F", "#B3261A"], [
+        "獄髓的熔岩還在裡面滾。", "徘徊者背著它吞掉半座軍械庫，", "槍托上那三道爪痕是牠不肯放手時留的。"]),
+     "軍械部：熔獄機樞 · 轟鳴", [
+        "徘徊者把公會的機槍裝在自己背上用，保養得比我們還好。要裝回人能扛的樣子，得有 4 組供彈機，再加 8 個動力熔岩電池。獄髓巨獸身上的電池，做完胸甲應該還剩一堆。",
+        "",
+        "一條彈鏈一百發，換彈要八秒，換之前先找人擋著。這張單可以重複交。"],
+     [("egsf:prowler_feeder", 4, "徘徊者供彈機"), ("cataclysm:lava_power_cell", 8, "動力熔岩電池")]),
+]
+
+
+def build_forge():
+    blocks = []
+    for i, (item, title, text, costs) in enumerate(FORGE):
+        slot = 3 + i
+        desc = ", ".join(json.dumps(line, ensure_ascii=False) for line in text)
+        tasks = "}, {".join(f'''
+			consume_items: true
+			count: {count}L
+			id: "{new_id(0, slot, 4 + n)}"
+			item: "{cost}"
+			title: "交出 {count} 個{name}"
+			type: "item"
+		''' for n, (cost, count, name) in enumerate(costs))
+        blocks.append(f'''		can_repeat: true
+		dependencies: ["{new_id(0, i + 1)}"]
+		description: [{desc}]
+		icon: {quest_item(item)}
+		id: "{new_id(0, slot)}"
+		rewards: [{{
+			id: "{new_id(0, slot, 1)}"
+			item: {quest_item(item)}
+			team_reward: true
+			type: "item"
+		}}, {{
+			count: {48 if "308" in item["ammo"] else 60}
+			id: "{new_id(0, slot, 2)}"
+			item: {{Count:1,id:"tacz:ammo",tag:{{AmmoId:"{item["ammo"]}"}}}}
+			team_reward: true
+			type: "item"
+		}}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{{
+			id: "{new_id(0, slot, 3)}"
+			stage: "eg.class.gunner"
+			title: "公會認證：銃士"
+			type: "gamestage"
+		}}, {{{tasks}}}]
+		title: "{title}"
+		x: {-2.4 + i * 4.8:.1f}d
+		y: 0.8d
+''')
+    return blocks
 
 
 def build_quests():
@@ -225,8 +367,9 @@ def build_quests():
 		}}]
 		title: "失竊軍械"
 		x: 0.0d
-		y: -1.6d
+		y: -3.4d
 ''']
+    blocks += build_warrants(intro) + build_forge()
     for row, (chapter, done) in enumerate(((5, CH5_DONE), (6, CH6_DONE))):
         for col, (cls, name) in enumerate(CLASSES.items()):
             items = CRATES[chapter][cls]
@@ -250,6 +393,7 @@ def build_quests():
 			table_data: {{
 				rewards: [{{{rewards}}}]
 			}}
+			team_reward: true
 			title: "挑一件第 {chapter} 章的{name}{what}"
 			type: "choice"
 		}}]
@@ -270,7 +414,7 @@ def build_quests():
 		}}]
 		title: "特許券：{name}（第 {chapter} 章）"
 		x: {(col - 1) * 2.4:.1f}d
-		y: {0.6 + row * 2.0:.1f}d
+		y: {3.0 + row * 2.0:.1f}d
 ''')
     body = "\t}, {\n".join(blocks)
     return f'''{{

@@ -22,7 +22,7 @@ hash = "d97a186f23e74423d90232549eae0dc0480697b2e986becae053ff9b778db905"
 
 [[files]]
 file = "config/cataclysm-common.toml"
-hash = "a0a2d3b03a21b37648058b35bfc299c4b46a3c315b7455d1ef9681579c2bc4da"
+hash = "c811650146c6a6011bbafdb2986b6f5eee2ffb53c8b57e9ad75417468d01197d"
 
 [[files]]
 file = "config/celestial_configs/celestial_artifacts-common.toml"
@@ -154,7 +154,7 @@ hash = "ec35a097004fc6719697ea2f94b370d6857f383517a5147a625030c31abad40b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/stolen_arms.snbt"
-hash = "426224ee67e33b474b54bb291b4a530e40ca2028d0d394a19557962ff73e7948"
+hash = "15aa34de05b3b8113c92a533a8fcc96e8a0c19d19db9bdff6a48e597f1b87891"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -306,11 +306,11 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "e47ca92d63ec4659d2e18904398a7852cd90dd643858e11679124277da1fa781"
+hash = "619d00feca80194e590d04d7a56326e47a6fbe073532c74c968df66a18ff7f4e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "8def177dbfd8cebd7eab487c5a62e767fde18a522eb13116d116b9da3ff908fb"
+hash = "c7f17762243c466bf664f2d06619365b61ce927417f1c6114a50a9ba57a45b1a"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -509,6 +509,10 @@ file = "kubejs/assets/egsf/textures/item/incomplete_dragonsteel_blank_lightning.
 hash = "3c557ecca4d012af502ebc6e61b8354b8ec01d4f9178244c7fe2b5c527f91270"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/prowler_feeder.png"
+hash = "aa51051c9ee89a5f9ce241737f0163fbf3879a5f1b9d36688f1c1e31362c86b8"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/rare_arms_shard.png"
 hash = "fad700e31fa93a266f6eb9977e20ae8a0ed7a71ff578f2982bea5686b69eb35f"
 
@@ -527,6 +531,10 @@ hash = "8600ddaea6bafaa043f9500bbe152184a7c342fdb9a050caba2a34ed27293dbb"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/shelf_seal_tidefire.png"
 hash = "66997dc593876fd89e690d9b1de8bbb63ab664b03868a6578f2f33f6ed81b965"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/soulfire_ember.png"
+hash = "e04c43369c3c1156356b8eb8123a0287e68ed0ac32baa8487e83434ab5d5c5c0"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/star_coin.png"
@@ -1873,6 +1881,18 @@ file = "kubejs/data/egsf/gateways/ch5_scorched_vanguard_squad.json"
 hash = "90b314a54867e930022fcffb1bc36d7ff91f0405c1057bdccee72e76668dd813"
 
 [[files]]
+file = "kubejs/data/egsf/gateways/ch5_stolen_arms.json"
+hash = "356ce945091a6f8f904d4d5e76639a427304fcfd54b7003dcc77e518ba049c0d"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch5_stolen_arms_full.json"
+hash = "644b3f60c91dd1223495616ecaddaf0f7e2654b94b16effac9eb8ecc044a3222"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch5_stolen_arms_squad.json"
+hash = "b055e5ce704977a41ab32cd84357ee7298180869a72f32b99db4024bf8700716"
+
+[[files]]
 file = "kubejs/data/egsf/gateways/ch6_affix_bounty.json"
 hash = "247a71b536ef7efb1fcaff6269550c823ed907af3824441a07decc2743511505"
 
@@ -1933,6 +1953,18 @@ file = "kubejs/data/egsf/gateways/ch6_netherite_monstrosity_squad.json"
 hash = "82cc9964a4a5c5dfe2ce1837b348623c94346e722e6edb28b10cb83842a82696"
 
 [[files]]
+file = "kubejs/data/egsf/gateways/ch6_stolen_arms.json"
+hash = "d3ac3bae41dad1d8efb0bd6828393c3cf684a601705d1df3d52145f9ab7e4ae5"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch6_stolen_arms_full.json"
+hash = "e72e71ab7111e17543501d0ce4410aa0dc4ada232cf1055b194c63d4dae9268b"
+
+[[files]]
+file = "kubejs/data/egsf/gateways/ch6_stolen_arms_squad.json"
+hash = "761c8d17f4fe83e0ebb83636f6e0f1e7eb5a71fa53a577c7ef8a3972fbc018da"
+
+[[files]]
 file = "kubejs/data/egsf/loot_tables/engravings/any.json"
 hash = "d92d5fb1f3194af7a299c3b15952d3602949cd721bb1de56715adb83cb8a97ab"
 
@@ -1951,6 +1983,14 @@ hash = "042d8e3fb6be54f1506114522483983c9bafc973a78ef3752a810b9c86694607"
 [[files]]
 file = "kubejs/data/egsf/loot_tables/engravings/vanguard.json"
 hash = "50ad79f8e6984428fc4b99256a5416f23a5a984e5f0fbdc4d47f9df56a196ce4"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/gateway_rewards/arms_ch5.json"
+hash = "585cc78e36f63f6c9651d7f18aeb808c307920503b3c824862fe0ba792b6b534"
+
+[[files]]
+file = "kubejs/data/egsf/loot_tables/gateway_rewards/arms_ch6.json"
+hash = "b81254f464c2c564cb79138e098aca30e05c3fd04d2381e30cf1cfda38e706fc"
 
 [[files]]
 file = "kubejs/data/egsf/loot_tables/gateway_rewards/bounty_ch5.json"
@@ -2249,6 +2289,10 @@ file = "kubejs/data/irons_spellbooks/loot_tables/entities/archevoker.json"
 hash = "db0c300e6dd3ad51b8390aaaaee27f0c1f51c68559f5eac5d00f982c673e2d4d"
 
 [[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/entities/citadel_keeper.json"
+hash = "901e3d1a8d2fcf1d60dc648470b7e458ff9e74823c20130fa1d7ce0e32ccbd86"
+
+[[files]]
 file = "kubejs/data/irons_spellbooks/loot_tables/entities/cryomancer.json"
 hash = "aac04787c86ae8720bbb05449251bf4a2d79436eb24ec284e602f593442ad845"
 
@@ -2259,6 +2303,14 @@ hash = "1dccade97eae2240bd3f50963e4ae52f9088f9472b0ee6b04cebf3787e1fdc32"
 [[files]]
 file = "kubejs/data/irons_spellbooks/loot_tables/entities/dead_king.json"
 hash = "1875ba273fc8bde5802148598b2205e2fac02a26426dbf10b685e44a4246bcb0"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/entities/fire_boss.json"
+hash = "901e3d1a8d2fcf1d60dc648470b7e458ff9e74823c20130fa1d7ce0e32ccbd86"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/loot_tables/entities/fire_boss_per_player.json"
+hash = "901e3d1a8d2fcf1d60dc648470b7e458ff9e74823c20130fa1d7ce0e32ccbd86"
 
 [[files]]
 file = "kubejs/data/irons_spellbooks/loot_tables/entities/priest.json"
@@ -2394,7 +2446,7 @@ hash = "3fca71bae0b4534e98266fb6763cdacb916266051d7cc83f87c57f41edf7453e"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gateways.js"
-hash = "37c8d209c68f468070767f2b3126f3c1ce6d41c6ef0419129ef7e3198fcc51ae"
+hash = "5706f7d84472a3195fab4e08463c3b79a098aa65c1a175ddd9d212f15cfd7018"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gear_durability_warning.js"
@@ -2482,7 +2534,7 @@ hash = "170d6e61ad1984940284490c48488d51114867c35d6a1fa954cc73e02f5031b3"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stolen_arms.js"
-hash = "a61ea5606857d9afab9933c9e625b22d053b4b2f911c5bf3fc8d2ab1307cdee8"
+hash = "324c4f462034bb888609484d96ace23cb751c47ba1592d957496fdf88cfd322d"
 
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_gates.js"
@@ -2574,7 +2626,7 @@ hash = "e8c9f279c5b80f7c5e6a09b3bb6ae8e74623cb86edbdefdee85f2ef9c02fc607"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_stolen_arms.js"
-hash = "572df7edc3a97fe23ea319edd585dc3fac1ac8b466b0d203f4bbefa7a90c77b6"
+hash = "8717c8fdeab29bae276e69764506fb85ee44aa2bbefa3ce0fea59f72d2b2c1ff"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_thunder_marksman.js"
@@ -3162,11 +3214,11 @@ hash = "74404473d88359f8c762770ef20745fe387ba4137799e2d1cf84aa9415287cfa"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/dual_mac10_display.json"
-hash = "abbac709c677ce3ba6e4929a1a48c3ca64f30ecdb837ba7fe71dde73ca56e0df"
+hash = "35e5a4a4ae98b7d312632212311c561b0c1aca374aa210e4434b0e09e7977de8"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/mg3_display.json"
-hash = "7da0dea344afc428a32e76419410ba2be8b42eda1af9f7cea387513eb404591c"
+hash = "f9fe613f0bea99f7a95a800f576686ae147bde9e6671ed7d28c2a29c333c1410"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/thunder_assault_display.json"
@@ -3190,11 +3242,11 @@ hash = "435b4a07be1e45f06f954c23cd7387c775dfc3b4e82d7a485ba10d48fcfffc31"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/en_us.json"
-hash = "28d04c07e8d905c116fdd7198e8b076cdb05687155f11ae0dcc919eaee14e04b"
+hash = "8c7203212fe936b17a6416e8b072063d711a10c85743e5d5c65fa9fb0821b9a9"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/zh_tw.json"
-hash = "a2df945d59675f6cd3f19d32c83484bc496a2f07c7c26e2ea9fbfce23bf00c8b"
+hash = "bf188a4fed6f92acea395ee1b1ce16eaa04da42b70251d0dad43c1111c8b3ff3"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/corona_decree_state_machine.lua"
@@ -3217,6 +3269,14 @@ file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/corona_decree_tempered.pn
 hash = "075463db41538360ef8ad10dd1eb1b6bf04ba23e8702c0f84b4b8f46a326e20c"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/dual_mac10.png"
+hash = "4b518df98cef3c60ff4010db7c8ea1377d69945f22460e7f9480cb04b4717a23"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/mg3.png"
+hash = "27158783d38b50e0321e440c8901e845109692705531c4c7eea170b850ac5399"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/thunder_assault.png"
 hash = "61810756d5098daf0c9e44c3f139bf72b32125e6aeee524fe26a803f136259bf"
 
@@ -3233,6 +3293,14 @@ file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/corona_decree_tempered.png"
 hash = "3c7609816ec2f6131cdeff52ecba6c898be552543ffaca69a0c2f5a2ca6c73ab"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/dual_mac10.png"
+hash = "471ebde69a7e09368427ec989ea82d9a5ad01f273ae8a85f9204cec1340b79bf"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/mg3.png"
+hash = "a210f63cf273d87e73820ccee8a53384334f3ee1c589738329aaf63097045378"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/thunder_assault.png"
 hash = "d98a35da6a549380518ca83f72f3cdc00fa54b24c67c5e66d0ed6f41c6c3090c"
 
@@ -3242,7 +3310,7 @@ hash = "ffdb7b516583ff1f7f4a35cf0ac958b85a8faca4ac3d92c6694cffa4f9043a47"
 
 [[files]]
 file = "tacz/egsf_armory/credits.txt"
-hash = "66edb4c1c4f358cf9a2bea37dc356bd88d5077a3c52262409742a0283773d2fb"
+hash = "76f55b5efd3a43d7c72ef29c7e358af713d99d0cc31acf5aaca1b074ef6f1ada"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/corona_decree_data.json"
