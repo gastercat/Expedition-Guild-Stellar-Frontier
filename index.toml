@@ -3022,11 +3022,11 @@ hash = "74404473d88359f8c762770ef20745fe387ba4137799e2d1cf84aa9415287cfa"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/dual_mac10_display.json"
-hash = "ad3076d89b940c299520c8c525b7f660598b555d76eed799842862e3a63d5dc2"
+hash = "abbac709c677ce3ba6e4929a1a48c3ca64f30ecdb837ba7fe71dde73ca56e0df"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/mg3_display.json"
-hash = "538964dbec0a6a16d4dea706317eccf086f22f4427229d8f41f5b2180275e08d"
+hash = "7da0dea344afc428a32e76419410ba2be8b42eda1af9f7cea387513eb404591c"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/thunder_assault_display.json"
