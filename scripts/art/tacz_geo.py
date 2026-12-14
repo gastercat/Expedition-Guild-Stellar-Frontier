@@ -4,6 +4,13 @@ and bone, and render an orthographic side view (z-buffer, point sampling).
 Rotations: Bedrock geo stores x and y angles negated relative to the usual
 right-handed rotation, so rotm() flips them (checked by rendering aksopmod:
 without the flip its magazine and grip bend the wrong way).
+
+East and west: Bedrock mirrors x when it loads a model, so the face called east
+lies on the file's low x side. faces() puts it on the high side unless
+true_sides is set (found 2026-12-14: the suppressor of makten has slanted
+plates with only one face each, and they ended up inside the tube). Guns
+painted before that use the old way, where it never showed because both sides
+get the same pattern; rerunning them must not change their textures.
 """
 import json, math
 import numpy as np
@@ -28,7 +35,7 @@ def chain(bones, name):
         b = bones[name]; out.append(b); name = b.get('parent')
     return out
 
-def faces(g, bones):
+def faces(g, bones, true_sides=False):
     """Yield (bone_name, chain, cube, face_name, origin, edge_u, edge_v, (u0, v0, uw, vh))."""
     for name, b in bones.items():
         bc = chain(bones, name)
@@ -47,6 +54,9 @@ def faces(g, bones):
                 'up':    ((x1,y2,z1), (w,0,0), (0,0,d)),
                 'down':  ((x1,y1,z2), (w,0,0), (0,0,-d)),
             }
+            if true_sides:
+                fs['east'] = ((x1,y2,z2), (0,0,-d), (0,-h,0))
+                fs['west'] = ((x2,y2,z1), (0,0,d), (0,-h,0))
             for fn, (o, eu, ev) in fs.items():
                 fu = c['uv'].get(fn)
                 if not fu: continue
@@ -63,10 +73,10 @@ def xf(p, cube, bc):
             p = rotm(b['rotation']) @ (p - pv) + pv
     return p
 
-def render(g, bones, color_fn, scale=10, mirror=False):
+def render(g, bones, color_fn, scale=10, mirror=False, true_sides=False):
     """color_fn(bone, face, tex_x, tex_y) -> rgba or None. Returns RGBA array (side view from +x)."""
     pts, cols = [], []
-    for name, bc, c, fn, o, eu, ev, (u0, v0, uw, vh) in faces(g, bones):
+    for name, bc, c, fn, o, eu, ev, (u0, v0, uw, vh) in faces(g, bones, true_sides):
         nu = max(2, int(math.hypot(*eu) * scale * 1.6) + 2)
         nv = max(2, int(math.hypot(*ev) * scale * 1.6) + 2)
         o, eu, ev = np.array(o), np.array(eu), np.array(ev)

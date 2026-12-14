@@ -510,7 +510,7 @@ hash = "3c557ecca4d012af502ebc6e61b8354b8ec01d4f9178244c7fe2b5c527f91270"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/prowler_feeder.png"
-hash = "cddc29294cf9c0a3dd8f722152c958243fce59334d3d91b571d47a1ee6a7b129"
+hash = "aa51051c9ee89a5f9ce241737f0163fbf3879a5f1b9d36688f1c1e31362c86b8"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/rare_arms_shard.png"
@@ -534,7 +534,7 @@ hash = "66997dc593876fd89e690d9b1de8bbb63ab664b03868a6578f2f33f6ed81b965"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/soulfire_ember.png"
-hash = "bfad7d8c494d72a6313cf55441b1c1d92ac582b20896d17dfe4db76edc67a2d1"
+hash = "e04c43369c3c1156356b8eb8123a0287e68ed0ac32baa8487e83434ab5d5c5c0"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/star_coin.png"
@@ -3214,11 +3214,11 @@ hash = "74404473d88359f8c762770ef20745fe387ba4137799e2d1cf84aa9415287cfa"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/dual_mac10_display.json"
-hash = "abbac709c677ce3ba6e4929a1a48c3ca64f30ecdb837ba7fe71dde73ca56e0df"
+hash = "35e5a4a4ae98b7d312632212311c561b0c1aca374aa210e4434b0e09e7977de8"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/mg3_display.json"
-hash = "7da0dea344afc428a32e76419410ba2be8b42eda1af9f7cea387513eb404591c"
+hash = "f9fe613f0bea99f7a95a800f576686ae147bde9e6671ed7d28c2a29c333c1410"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/thunder_assault_display.json"
@@ -3269,6 +3269,14 @@ file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/corona_decree_tempered.pn
 hash = "075463db41538360ef8ad10dd1eb1b6bf04ba23e8702c0f84b4b8f46a326e20c"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/dual_mac10.png"
+hash = "4b518df98cef3c60ff4010db7c8ea1377d69945f22460e7f9480cb04b4717a23"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/mg3.png"
+hash = "286dc2ef484b0119eef4f772e092323c4ee073257b79fc35b220b54365ccac6f"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/thunder_assault.png"
 hash = "61810756d5098daf0c9e44c3f139bf72b32125e6aeee524fe26a803f136259bf"
 
@@ -3285,6 +3293,14 @@ file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/corona_decree_tempered.png"
 hash = "3c7609816ec2f6131cdeff52ecba6c898be552543ffaca69a0c2f5a2ca6c73ab"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/dual_mac10.png"
+hash = "471ebde69a7e09368427ec989ea82d9a5ad01f273ae8a85f9204cec1340b79bf"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/mg3.png"
+hash = "f9a49916a06f982fd60426a7f69d2e072f8d5673644181cda393a8aa9c05ee61"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/thunder_assault.png"
 hash = "d98a35da6a549380518ca83f72f3cdc00fa54b24c67c5e66d0ed6f41c6c3090c"
 
@@ -3294,7 +3310,7 @@ hash = "ffdb7b516583ff1f7f4a35cf0ac958b85a8faca4ac3d92c6694cffa4f9043a47"
 
 [[files]]
 file = "tacz/egsf_armory/credits.txt"
-hash = "66edb4c1c4f358cf9a2bea37dc356bd88d5077a3c52262409742a0283773d2fb"
+hash = "5adecff40166033cf668e6bbcc7d929d7c2f793b6868b2a5831eefcc52c0b250"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/corona_decree_data.json"

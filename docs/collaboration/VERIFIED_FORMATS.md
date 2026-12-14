@@ -528,6 +528,7 @@ item: {
   - 擴充彈匣會把 `mag_standard` 換成 `mag_extended_1`～`3`。模型沒有這些骨骼時，彈匣會消失。複製時要連子骨骼一起：SCAR-H 的 `mag_standard` 是空的，方塊都在子骨骼 `magazine2`，只複製那一根，彈匣一樣會消失（2026-12-10 Yoi 遊戲內發現並確認修好，蒼雷天威 · 霆鳴）。
   - 狀態機會依擴充等級播 `reload_*_xmag_<等級>`，動畫檔裡沒有這些動畫就換不了彈。Daffa's 的 `ak47_state_machine` 就是這樣。
   - 別的槍包模型缺了這些，就照 `scripts/art/build_corona_decree_model.py` 的做法，從 jar 產生公會自己的模型和狀態機。狀態機放在 `assets/<ns>/scripts/<id>.lua`，`display` 用 `"state_machine": "<ns>:<id>"` 指定。
+- **材質可以換成更大的尺寸**：UV 的單位是模型 `description` 的 `texture_width`，不是像素。`makten_geo` 宣告 128、原材質 512，重畫成 1024 時每個 UV 單位就是 8 像素，模型不用改。重畫前先看這個值，不要假設 1 單位等於 1 像素（2026-12-14，`scripts/art/build_stolen_arms_guns.py`；**遊戲內還沒確認**）。
 - **display 可以引用別的槍包的資源**（例如 `"model": "daffas_arsenal:gun/aksopmod_geo"`），槍包共用同一個資源命名空間。只換 `texture`、`lod.texture`、`slot` 就能做一把換色的槍，不用複製模型。
 - 子彈的鍵（`BulletData`）：`life`、`bullet_amount`、`damage`、`extra_damage`（`armor_ignore`、`head_shot_multiplier`、`damage_adjust`）、`speed`、`gravity`、`knockback`、`friction`、`pierce`、`ignite`、`ignite_entity_time`、`tracer_count_interval`、`explosion`。`ignite` 可以是布林值，或 `{ "entity": true, "block": false }`。 `ignite_entity_time` 的單位是秒（`EntityKineticBullet` 把它傳給 `Entity#setSecondsOnFire`），沒寫時是 2。
 - 從 KubeJS 讀槍：`Java.loadClass('com.tacz.guns.api.TimelessAPI').getCommonGunIndex(new ResourceLocation('<ns>:<id>'))` 回傳 `Optional`，`.get().getBulletData().getDamageAmount()`、`.getGunData().getFireModeSet()`、`.getAmmoId()`、`.getRoundsPerMinute()`。 所有槍：`getAllCommonGunIndex()` 回傳 `Set<Map.Entry<ResourceLocation, CommonGunIndex>>`，依 `getKey().getNamespace()` 分組就能數每個槍包讀到幾把。

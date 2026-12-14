@@ -1,12 +1,12 @@
 {
   "model": "daffas_arsenal:gun/migraine3_geo",
-  "texture": "daffas_arsenal:gun/uv/migraine3",
+  "texture": "egsf:gun/uv/mg3",
   "lod": {
     "model": "daffas_arsenal:gun/lod/migraine3_lod_geo",
-    "texture": "daffas_arsenal:gun/uv/migraine3"
+    "texture": "egsf:gun/uv/mg3"
   },
   "hud": "daffas_arsenal:gun/hud/migraine3",
-  "slot": "daffas_arsenal:gun/slot/migraine3",
+  "slot": "egsf:gun/slot/mg3",
   "animation": "daffas_arsenal:migraine3",
   "state_machine": "daffas_arsenal:migraine3_state_machine",
   "default_animation": "daffas_arsenal:daffas_default_2",

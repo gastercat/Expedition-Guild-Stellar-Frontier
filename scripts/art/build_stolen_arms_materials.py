@@ -1,112 +1,105 @@
-"""Draws the two 32x32 boss materials of 失竊軍械.
+"""Turns the GPT sheet into the two 32x32 boss materials of 失竊軍械.
 
 Usage, from the repo root:
-  python3 -I scripts/art/build_stolen_arms_materials.py [preview dir]
+  python3 -I scripts/art/build_stolen_arms_materials.py <sheet> [preview dir]
 
-soulfire_ember: a charred lump split open over blue soulfire (Tyros).
-prowler_feeder: a brass and steel feed unit with a lava window (the Prowler).
-Colours follow the art briefs of the two guns they build.
+Design: GPT sheet given by the Project Maintainer on 2026-12-14 (not in the
+repo), 1774x887: soulfire_ember (Tyros) left, prowler_feeder (the
+Prowler) right. The feeder came out in soulfire blue, like the ember. It builds
+the lava powered MG3, so relight() turns its blue to lava and its bone trim to
+brass, keeping each texel's brightness.
+
+Background: transparent; only the biggest opaque piece stays, so the loose
+sparks are left out. The sheet is drawn on a coarse grid, so each
+texel takes the most common colour of the pixels it covers, not their mean.
 """
-import math
+import colorsys
 import os
 import sys
+from collections import Counter, deque
 from PIL import Image
 
 TEX = 'kubejs/assets/egsf/textures/item'
-LINE = (12, 12, 22)
+HALVES = {'soulfire_ember': (0, 0, 887, 887), 'prowler_feeder': (887, 0, 1774, 887)}
 
 
 def hexes(text):
     return [tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) for c in text.split()]
 
 
-CHAR = hexes('16141C 24222B 383543 56535F')
-SOUL = hexes('0F5C73 1FA0BC 2FD3E6 A8F6FF FFFFFF')
-STEEL = hexes('1C2028 2A2E38 4C5362 7C8698')
-BRASS = hexes('6A4320 A06C30 D9A24A F8DC98')
-LAVA = hexes('7A1A12 D2401A FF8A2C FFE08A')
+LAVA = hexes('4A1010 8E1E14 D2401A FF7A22 FFB84A FFEBA8')
+BRASS = hexes('3E2612 6E451E A87032 D9A24A F0C878 FFE9B4')
 
 
-def outline(cells):
-    for x, y in list(cells):
-        for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-            cells.setdefault(n, LINE)
+def pick(ramp, light):
+    return ramp[min(len(ramp) - 1, int(light * len(ramp)))]
 
 
-def ember():
-    cells = {}
-    for x in range(32):
-        for y in range(32):
-            a = math.atan2(y - 18, x - 16)
-            edge = 10.2 + 1.3 * math.sin(a * 3 + 0.6) + 0.8 * math.sin(a * 7 + 2)
-            r = math.hypot(x - 16, (y - 18) * 1.08)
-            if r < edge:
-                light = (16 - x + 18 - y) / 12 + 0.5 * math.sin(x * 1.7) * math.cos(y * 1.3)
-                cells[x, y] = CHAR[3 if light > 1.1 else 2 if light > 0.2 else 1 if light > -0.9 else 0]
-    # the split, widest in the middle, and two side cracks
-    for y in range(9, 28):
-        cx = 16 + round(2.2 * math.sin(y * 0.55))
-        w = max(0, round(3.2 - abs(y - 18) * 0.42))
-        for dx in range(-w, w + 1):
-            if (cx + dx, y) in cells:
-                cells[cx + dx, y] = SOUL[min(4, 1 + (w - abs(dx)) + (1 if abs(y - 18) < 3 else 0))]
-    for x, y in ((11, 16), (10, 15), (9, 15), (12, 17), (21, 20), (22, 21), (23, 21), (20, 19)):
-        if (x, y) in cells:
-            cells[x, y] = SOUL[1]
-    # a tongue of soulfire above it
-    for y, half, dx in ((8, 2, 0), (7, 2, 0), (6, 2, 1), (5, 1, 1), (4, 1, 2), (3, 0, 2), (2, 0, 2)):
-        for d in range(-half, half + 1):
-            cells[16 + dx + d, y] = SOUL[3 if d == 0 and y > 4 else 2 if abs(d) < 2 else 1]
-    outline(cells)
-    return cells
+def relight(colour):
+    """Cool and bright is soulfire, warm or neutral and bright is trim."""
+    r, g, b = colour[:3]
+    h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+    if g - r > 16 or (b - r > 14 and v > 0.6):
+        return pick(LAVA, (r * 0.55 + g * 0.45) / 255 * 0.95)
+    if min(r, g, b) > 236:                        # the white heart of the window
+        return LAVA[5]
+    if v > 0.36 and r > b - 14 and (r > b + 8 or v > 0.5):
+        return pick(BRASS, v * 0.8)
+    return colour
 
 
-def gear(cells, cx, cy, r, teeth):
-    for x in range(32):
-        for y in range(32):
-            dx, dy = x - cx, y - cy
-            d, a = math.hypot(dx, dy), math.atan2(dy, dx)
-            if d <= r + (1.6 if math.cos(a * teeth) > 0.2 else 0):
-                shade = 3 if dx + dy < -r * 0.7 else 2 if dx + dy < r * 0.5 else 1
-                cells[x, y] = BRASS[shade] if d > r * 0.45 else STEEL[0] if d > r * 0.22 else BRASS[3]
+def cut(sheet, box):
+    img = sheet.crop(box)
+    w, h = img.size
+    px = img.load()
+    left, best = {(x, y) for x in range(w) for y in range(h) if px[x, y][3] > 128}, set()
+    while left:
+        start = left.pop()
+        piece, queue = {start}, deque([start])
+        while queue:
+            x, y = queue.popleft()
+            for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                if n in left:
+                    left.remove(n)
+                    piece.add(n)
+                    queue.append(n)
+        best = max(best, piece, key=len)
+    return px, best
 
 
-def feeder():
-    cells = {}
-    for x in range(4, 28):
-        for y in range(10, 25):
-            cells[x, y] = STEEL[3 if y == 10 else 2 if y < 13 else 1 if y < 23 else 0]
-    for x in (4, 5, 26, 27):
-        for y in range(10, 25):
-            cells[x, y] = BRASS[2 if x in (4, 26) else 1]
-    for x in range(8, 18):                       # lava window
-        for y in range(14, 21):
-            rim = x in (8, 17) or y in (14, 20)
-            heat = math.sin(x * 1.1 + y * 0.7) + math.cos(y * 1.6 - x * 0.4)
-            cells[x, y] = BRASS[1] if rim else LAVA[3 if heat > 1.1 else 2 if heat > 0.1 else 1 if heat > -0.9 else 0]
-    for x, y in ((6, 12), (24, 12), (6, 22), (24, 22)):
-        cells[x, y] = BRASS[3]
-    for i in range(5):                           # the belt leaving at the top
-        x = 7 + i * 3
-        for y in range(5 + (i % 2), 10):
-            cells[x, y] = BRASS[3 if y < 7 else 2]
-            cells[x + 1, y] = BRASS[1]
-    gear(cells, 22, 19, 5, 8)
-    outline(cells)
-    return cells
+def shrink(px, cells, size=32):
+    x0, x1 = min(x for x, _ in cells), max(x for x, _ in cells) + 1
+    y0, y1 = min(y for _, y in cells), max(y for _, y in cells) + 1
+    step = max(x1 - x0, y1 - y0) / size
+    cols, rows = round((x1 - x0) / step), round((y1 - y0) / step)
+    ox, oy = (size - cols) // 2, (size - rows) // 2
+    out = {}
+    for i in range(cols):
+        for j in range(rows):
+            box = [(x, y) for x in range(int(x0 + i * step), int(x0 + (i + 1) * step))
+                   for y in range(int(y0 + j * step), int(y0 + (j + 1) * step))]
+            inside = [px[p] for p in box if p in cells]
+            if not box or len(inside) < len(box) * 0.5:
+                continue
+            common = Counter(tuple(c // 24 for c in p[:3]) for p in inside).most_common(1)[0][0]
+            same = [p for p in inside if tuple(c // 24 for c in p[:3]) == common]
+            out[ox + i, oy + j] = tuple(round(sum(p[k] for p in same) / len(same)) for k in range(3))
+    return out
 
 
 def main():
-    view = Image.new('RGBA', (2 * 330, 330), (139, 139, 139, 255))
-    for i, (name, cells) in enumerate((('soulfire_ember', ember()), ('prowler_feeder', feeder()))):
+    sheet = Image.open(sys.argv[1]).convert('RGBA')
+    view = Image.new('RGBA', (2 * 330, 370), (139, 139, 139, 255))
+    for i, (name, box) in enumerate(HALVES.items()):
+        cells = shrink(*cut(sheet, box))
         img = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
-        for (x, y), colour in cells.items():
-            if 0 <= x < 32 and 0 <= y < 32:
-                img.putpixel((x, y), colour + (255,))
+        for p, colour in cells.items():
+            img.putpixel(p, (relight(colour) if name == 'prowler_feeder' else colour) + (255,))
         img.save(os.path.join(TEX, name + '.png'))
         view.alpha_composite(img.resize((320, 320), Image.NEAREST), (i * 330 + 5, 5))
-    if len(sys.argv) > 1:
-        view.save(os.path.join(sys.argv[1], 'materials.png'))
+        view.alpha_composite(img, (i * 330 + 149, 332))
+    if len(sys.argv) > 2:
+        view.save(os.path.join(sys.argv[2], 'materials.png'))
 
 
 if __name__ == '__main__':

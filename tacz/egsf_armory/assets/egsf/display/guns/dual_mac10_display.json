@@ -1,12 +1,12 @@
 {
   "model": "daffas_arsenal:gun/makten_geo",
-  "texture": "daffas_arsenal:gun/uv/makten",
+  "texture": "egsf:gun/uv/dual_mac10",
   "lod": {
     "model": "daffas_arsenal:gun/lod/doal_mak_geo",
-    "texture": "daffas_arsenal:gun/uv/makten"
+    "texture": "egsf:gun/uv/dual_mac10"
   },
   "hud": "daffas_arsenal:gun/hud/makten_dobel",
-  "slot": "daffas_arsenal:gun/slot/makten_dobel",
+  "slot": "egsf:gun/slot/dual_mac10",
   "animation": "daffas_arsenal:makten",
   "use_default_animation": "rifle",
   "default_animation": "daffas_arsenal:daffas_default",
