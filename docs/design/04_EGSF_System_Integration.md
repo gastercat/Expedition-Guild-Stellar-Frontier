@@ -519,6 +519,7 @@ Project Maintainer 2026-12-14 決定。已實作，清單、數值、戰利品�
 - 前鋒武器定案數值（2026-12-14 第三輪試玩，Project Maintainer 確認；傷害是物品 `AttributeModifiers` 的加值，攻速維持原廠）：`stormbringer` 18、`whisperwind` 14、`molten_edge` 15、`arcanethyst` 23、`watcher_claymore` 23、`soulrender` 22、`wickpiercer` 18、`stars_edge` 17、`tempest` 24、`caelestis` 28。發放時寫進物品 NBT。
 - 猩紅神杖定案數值（同日確認）：攻擊 7、攻速 -3、通用法術強度 +15%、血系 +20%、召喚 +25%、冷卻 -10%、施法時間 -10%，一樣寫進物品 NBT。
 - MG3（`egsf:mg3`，熔獄機樞 · 轟鳴）與雙持 MAC10（`egsf:dual_mac10`，燼魂雙誓 · 叛焰）改成公會版，名稱 2026-12-14 由 Project Maintainer 定案，以 Daffa's Arsenal 的 `migraine3`、`uji` 為底，外觀照設計圖重畫（MG3 是暗鋼、黃銅與熔岩電池，雙持 MAC10 是焦黑金屬與魂火）。MG3 單發由 15 降到 10，雙持 MAC10 只壓低後座力。
+- 2026-12-15 試玩後 Project Maintainer 決定加強：雙持 MAC10 開瞄具、雷射、擴容彈匣（不開槍托、槍口、握把），MG3 開瞄具、槍口、雷射、擴容彈匣（不開握把、槍托），並調小 MG3 的後座力與散布。單發傷害不變。擴容彈匣三級是 80／100／120 與 125／150／200 發，後座力與散布參考 TaCZ 的 PKM、M249；這些數字是 Claude 先訂的，還沒試打。
 - `daffas_arsenal:ak472nd` 傷害 ×0.75、`tacz:vector45` ×0.9，重型狙擊槍壓到單發約 42–45，數值在 `eg_weapon_penalty.js` 的 `WP_GUN_DAMAGE_SCALE`。
 - 雙持 MAC10 用專屬彈藥 `daffas_arsenal:acp45`，不能和 `tacz:45acp` 共用，發槍時要一起給。`give` 的 `tacz:ammo` 一次最多 100 發，超過整條失敗且不報錯。
 - 重型狙擊槍不再由焰魔與獄髓巨獸直接掉落，改放進下面的稀有混池。

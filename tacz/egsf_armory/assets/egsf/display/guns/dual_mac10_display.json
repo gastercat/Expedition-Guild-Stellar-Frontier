@@ -1,8 +1,8 @@
 {
-  "model": "daffas_arsenal:gun/makten_geo",
+  "model": "egsf:gun/dual_mac10_geo",
   "texture": "egsf:gun/uv/dual_mac10",
   "lod": {
-    "model": "daffas_arsenal:gun/lod/doal_mak_geo",
+    "model": "egsf:gun/dual_mac10_geo",
     "texture": "egsf:gun/uv/dual_mac10"
   },
   "hud": "daffas_arsenal:gun/hud/makten_dobel",
@@ -10,7 +10,7 @@
   "animation": "daffas_arsenal:makten",
   "use_default_animation": "rifle",
   "default_animation": "daffas_arsenal:daffas_default",
-  "state_machine": "daffas_arsenal:uji_state_machine",
+  "state_machine": "egsf:dual_mac10_state_machine",
   "third_person_animation": "default",
   "transform": {
     "scale": {

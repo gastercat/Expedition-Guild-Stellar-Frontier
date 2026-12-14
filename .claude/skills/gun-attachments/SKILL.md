@@ -16,6 +16,8 @@ description: 幫 EG:SF 槍包 `tacz/egsf_armory` 的槍多開配件槽（握把�
 | 日冕軍令 · 貫日（`aksopmod`） | 全開 | `scripts/art/build_corona_decree_model.py` |
 | 蒼雷天威 · 霆鳴（`scarhahaha`） | 全開 | `scripts/art/build_thunder_models.py` |
 | 蒼雷天威 · 天罰（`wawan2000`） | 瞄具、槍口、擴容彈匣 | 同上 |
+| 熔獄機樞 · 轟鳴（`migraine3`） | 瞄具、槍口、雷射、擴容彈匣 | 同上 |
+| 燼魂雙誓 · 叛焰（`makten`，雙持） | 瞄具、雷射、擴容彈匣 | 同上，瞄具和雷射的掛點是新加的（`add`），只掛右手那把 |
 
 新的槍從 `build_thunder_models.py` 開始，在 `GUNS` 加一項。
 

@@ -7,6 +7,8 @@
   的 ID 每次啟動都會被換成隨機 ID 並寫回檔案，玩家進度跟著不見。
 - 每個 GameStage 只能由一個任務發放（`gamestage add @s <stage>`）。
 - 依賴必須指向存在的 quest。
+- 依賴不可指向 `can_repeat: true` 的 quest：領完獎勵就重置成未完成，後面的任務會跟著
+  鎖回去（2026-12-15 遊戲內發現，失竊軍械的打造單）。改成依賴它前面的一次性任務。
 - 不可用 Item Filters 的過濾器（`itemfilters:`）：FTB Quests 2001.4.22 不認得，任務永遠不會完成。
 
 玩家看得到才有意義的檢查，跳過 HIDDEN_CHAPTERS：
@@ -63,6 +65,7 @@ def parse_quests(text):
             "y": float(y.group(1)) if y else 0.0,
             "deps": re.findall(r'"([0-9A-F]{16})"', deps.group(1)) if deps else [],
             "size": float(size.group(1)) if size else 1.0,
+            "repeat": "\n\t\tcan_repeat: true" in block,
             "hide_lines": "\n\t\thide_dependency_lines: true" in block,
         }
     return quests
@@ -162,6 +165,11 @@ def main():
             for dep in q["deps"]:
                 if dep not in all_quests:
                     errors.append(f"{name}.snbt: {q['title']} 依賴不存在的 quest {dep}")
+                elif all_quests[dep]["repeat"]:
+                    errors.append(
+                        f"{name}.snbt: {q['title']} 依賴可重複的任務「{all_quests[dep]['title']}」({dep})，"
+                        "它領完就重置，這個任務會跟著鎖回去"
+                    )
 
     for name, text in texts.items():
         if name in HIDDEN_CHAPTERS:

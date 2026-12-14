@@ -1,4 +1,13 @@
 [
   "#tacz:scope",
-  "daffas_arsenal:mgup2"
+  "#tacz:scope_sight",
+  "#tacz:scope_lowsight",
+  "#tacz:muzzle",
+  "daffas_arsenal:mgup2",
+  "#tacz:extended_mag",
+  "#tacz:ar_laser",
+  "#tacz:pistol_laser",
+  "#tacz:ammo_mod_no_he",
+  "#tacz:adapter/pistol_riser",
+  "#tacz:adapter/rail_mid"
 ]

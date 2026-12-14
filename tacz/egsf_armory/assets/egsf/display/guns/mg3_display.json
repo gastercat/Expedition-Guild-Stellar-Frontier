@@ -1,8 +1,8 @@
 {
-  "model": "daffas_arsenal:gun/migraine3_geo",
+  "model": "egsf:gun/mg3_geo",
   "texture": "egsf:gun/uv/mg3",
   "lod": {
-    "model": "daffas_arsenal:gun/lod/migraine3_lod_geo",
+    "model": "egsf:gun/mg3_geo",
     "texture": "egsf:gun/uv/mg3"
   },
   "hud": "daffas_arsenal:gun/hud/migraine3",
