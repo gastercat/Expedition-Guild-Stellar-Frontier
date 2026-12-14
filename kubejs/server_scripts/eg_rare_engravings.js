@@ -52,6 +52,8 @@ const RARE_BLADE = Java.loadClass('jp.aquafactory.apprenticecodex.spell.higanban
 const RARE_MUSKET = Java.loadClass('jp.aquafactory.apprenticecodex.spell.tirovolley.TiroVolleyMusketEntity')
 const RARE_MOON = Java.loadClass('jp.aquafactory.apprenticecodex.spell.uniteluna.UniteLunaMoonEntity')
 const RARE_FIST = Java.loadClass('jp.aquafactory.apprenticecodex.spell.heavenlyfist.HeavenlyFistFistEntity')
+const RARE_GUNS = Java.loadClass('com.tacz.guns.api.TimelessAPI')
+const RARE_ID = Java.loadClass('net.minecraft.resources.ResourceLocation')
 const RARE_HOLE = Java.loadClass('io.redspace.ironsspellbooks.entity.spells.black_hole.BlackHole')
 
 const rareMana = {}     // player uuid -> mana spent since the last moon
@@ -232,15 +234,25 @@ function rareOnHurt(event) {
   }
 }
 
+// Open-bolt guns (Dual MAC10, MG3) have no chamber, but TaCZ can leave
+// HasBulletInBarrel set on them for good and skips it for an empty reload
+// (LivingEntityReload#reload, javap). Found in game, 2026-12-15.
+function rareGunEmpty(gun) {
+  const nbt = String(gun.nbt)
+  const left = /GunCurrentAmmoCount:(\d+)/.exec(nbt)
+  if (left && Number(left[1]) > 0) return false
+  if (nbt.indexOf('HasBulletInBarrel:1b') < 0) return true
+  const id = /GunId:"([^"]+)"/.exec(nbt)
+  const index = id ? RARE_GUNS.getCommonGunIndex(new RARE_ID(id[1])) : null
+  return !!index && index.isPresent() && String(index.get().getGunData().getBolt()) === 'OPEN_BOLT'
+}
+
 function rareOnReload(event) {
   const player = event.getEntity()
   if (!player.isPlayer() || !player.getServer()) return
   const gun = event.getGunItemStack()
   if (global.EG_ENGRAVING.of(gun) !== 'volley' || !rareIsClass(player, 'volley')) return
-  const nbt = String(gun.nbt)
-  const left = /GunCurrentAmmoCount:(\d+)/.exec(nbt)
-  if ((left && Number(left[1]) > 0) || nbt.indexOf('HasBulletInBarrel:1b') >= 0) return
-  rareStartVolley(player)
+  if (rareGunEmpty(gun)) rareStartVolley(player)
 }
 
 function rareOnCast(event) {

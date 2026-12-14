@@ -4,8 +4,8 @@
 // plays, as tradeable items, so the player market has something the guild does
 // not hand out. An engraving REPLACES the weapon's own triggered effect
 // (Flaming Strike, Chain Lightning, Frostwave...), it never adds to it: the
-// playstyle changes, the total output should not. First version: Ch6 guild
-// weapons only, one per weapon.
+// playstyle changes, the total output should not. One per weapon; EN_WEAPONS
+// lists which ones.
 //
 // - Where they come from: the affix bounties (data/egsf/loot_tables/
 //   gateway_rewards/bounty_ch5 and bounty_ch6) and 25 shards at the forge
@@ -45,11 +45,19 @@ const EN_LIST = {
 const EN_TAG = /EgEngraving:"([a-z]+)"/
 const EN_GEAR_TAG = /EgGear:"([^"]+)"/
 const EN_GUN_TAG = /GunId:"([^"]+)"/
-// The Ch6 guild weapons, by what tells them apart.
+// The weapons that take an engraving, by what tells them apart: the Ch6 guild
+// weapons, and the two stolen arms guns (Project Maintainer, 2026-12-15). Those
+// two have no effect of their own to replace, so on them it is a plain bonus.
+// A new gun also needs a line in EN_GUN_KINDS (server_scripts/eg_engravings.js).
 const EN_WEAPONS = {
   gear: { fire_dragonsteel_starforged: 'vanguard', thunder_bow: 'gunner' },
-  gun: { 'egsf:thunder_assault': 'gunner', 'egsf:thunder_marksman': 'gunner' },
+  gun: { 'egsf:thunder_assault': 'gunner', 'egsf:thunder_marksman': 'gunner', 'egsf:mg3': 'gunner', 'egsf:dual_mac10': 'gunner' },
   item: { 'egsf:ice_dragonsteel_staff': 'arcanist' }
+}
+
+// What to call those weapons in front of a player.
+function enFits(cls) {
+  return cls === 'gunner' ? '第 6 章公會武器，或是叛焰、轟鳴' : '第 6 章公會武器'
 }
 
 // The class of an engravable weapon, or null for anything else.
@@ -86,6 +94,7 @@ global.EG_ENGRAVING = {
   list: EN_LIST,
   weaponClass: enWeaponClass,
   of: enOf,
+  fits: enFits,
   allowSpell: (player, spellId, ms) => { enPasses[enPassKey(player, spellId)] = Date.now() + ms },
   spellAllowed: (player, spellId) => (enPasses[enPassKey(player, spellId)] || 0) > Date.now()
 }
@@ -98,7 +107,7 @@ StartupEvents.registry('item', event => {
       .glow(!!e.rare)
       .maxStackSize(16)
       .tooltip(Text.of({ text: e.desc, color: 'gray', italic: true }))
-      .tooltip(Text.of({ text: '', extra: [{ text: e.who, color: 'aqua' }, { text: '的第 6 章公會武器可以刻。會取代武器原本的特效，刻了就拆不下來。', color: 'dark_gray' }] }))
+      .tooltip(Text.of({ text: '', extra: [{ text: e.who, color: 'aqua' }, { text: `的${enFits(e.cls)}可以刻。武器有特效的話會被取代，刻了就拆不下來。`, color: 'dark_gray' }] }))
       .tooltip(Text.of({ text: '主手拿星紋、副手拿武器，蹲下按右鍵。', color: 'yellow' }))
     if (e.rare) item.tooltip(Text.of({ text: '稀有星紋：碎片拼不出來，只有第 6 章的 Boss 討伐令和詞綴懸賞會掉。', color: 'gold' }))
   })
