@@ -287,16 +287,16 @@ def build_warrants(intro):
     return blocks
 
 
-# 打造：(槍, 標題, 說明, [(物品, 數量, 名稱)])
+# 打造：(章節前置, 槍, 標題, 說明, [(物品, 數量, 名稱)])
 FORGE = [
-    (gun("egsf:dual_mac10", "BURST", 60, "daffas_arsenal:acp45", "燼魂雙誓 · 叛焰", ["#8B8A96", "#2FD3E6", "#E6FFFF"], [
+    (CH5_DONE, gun("egsf:dual_mac10", "BURST", 60, "daffas_arsenal:acp45", "燼魂雙誓 · 叛焰", ["#8B8A96", "#2FD3E6", "#E6FFFF"], [
         "立過兩次誓，背叛過一次。", "提洛斯倒下之後，火變成了青色，", "公會把它封進槍裡，免得它又去開誰家的門。"]),
      "軍械部：燼魂雙誓 · 叛焰", [
         "追回來的軍械裡有一對被火燒過的衝鋒槍，原本要報廢。槍匠說裡面那團火還沒死透，再餵幾次就會認主。帶 4 枚叛焰魂燼過來，一手一把帶走。",
         "",
         "它只吃專屬的 .45 子彈，彈藥組裝台做得出來，第一疊公會出。這張單可以重複交，隊上每個銃士都能有一對。"],
      [("egsf:soulfire_ember", 4, "叛焰魂燼")]),
-    (gun("egsf:mg3", "AUTO", 100, "tacz:308", "熔獄機樞 · 轟鳴", ["#D9A24A", "#FF6A1F", "#B3261A"], [
+    (CH6_DONE, gun("egsf:mg3", "AUTO", 100, "tacz:308", "熔獄機樞 · 轟鳴", ["#D9A24A", "#FF6A1F", "#B3261A"], [
         "獄髓的熔岩還在裡面滾。", "徘徊者背著它吞掉半座軍械庫，", "槍托上那三道爪痕是牠不肯放手時留的。"]),
      "軍械部：熔獄機樞 · 轟鳴", [
         "徘徊者把公會的機槍裝在自己背上用，保養得比我們還好。要裝回人能扛的樣子，得有 4 組供彈機，再加 8 個動力熔岩電池。獄髓巨獸身上的電池，做完胸甲應該還剩一堆。",
@@ -308,8 +308,11 @@ FORGE = [
 
 def build_forge():
     blocks = []
-    for i, (item, title, text, costs) in enumerate(FORGE):
+    for i, (done, item, title, text, costs) in enumerate(FORGE):
         slot = 3 + i
+        # 前置不能用討伐令：它可以重複，領完就重置成未完成，打造單會跟著鎖回去
+        # （2026-12-15 Project Maintainer 遊戲內發現）。材料只有討伐令拿得到，已經擋得住。
+        deps = f'"{new_id(slot=1)}"' + (f', "{done}"' if done != CH5_DONE else "")
         desc = ", ".join(json.dumps(line, ensure_ascii=False) for line in text)
         tasks = "}, {".join(f'''
 			consume_items: true
@@ -320,8 +323,9 @@ def build_forge():
 			type: "item"
 		''' for n, (cost, count, name) in enumerate(costs))
         blocks.append(f'''		can_repeat: true
-		dependencies: ["{new_id(0, i + 1)}"]
+		dependencies: [{deps}]
 		description: [{desc}]
+		hide_dependency_lines: true
 		icon: {quest_item(item)}
 		id: "{new_id(0, slot)}"
 		rewards: [{{

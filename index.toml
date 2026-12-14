@@ -110,7 +110,7 @@ hash = "d00775fff8168f5c928413f245d4e41300d6c7efef2c788ece0120b18dece162"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "d1f270fbb3a17d5218f380792cb5ddb65a0ec2f26f7356d4efaf417b7accbd45"
+hash = "380675478445098ef11328991ec49709415af10a08ac5e26130c42bdc88c1266"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -154,7 +154,7 @@ hash = "ec35a097004fc6719697ea2f94b370d6857f383517a5147a625030c31abad40b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/stolen_arms.snbt"
-hash = "15aa34de05b3b8113c92a533a8fcc96e8a0c19d19db9bdff6a48e597f1b87891"
+hash = "d66e49b40f15bded53167072ff8d0f76a09bfb01d8c4ed06fd8c8b35cb100d75"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -3214,11 +3214,11 @@ hash = "74404473d88359f8c762770ef20745fe387ba4137799e2d1cf84aa9415287cfa"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/dual_mac10_display.json"
-hash = "35e5a4a4ae98b7d312632212311c561b0c1aca374aa210e4434b0e09e7977de8"
+hash = "dd4b590d16e699b2acdfd2572efde41279b7f1075f1dad415e1e67615a615401"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/mg3_display.json"
-hash = "f9fe613f0bea99f7a95a800f576686ae147bde9e6671ed7d28c2a29c333c1410"
+hash = "ad0be9f4e79dd18fc0b8a350bdb42e853adb7a0c22cbfd3959eee7372c5e2cf9"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/thunder_assault_display.json"
@@ -3231,6 +3231,14 @@ hash = "816bb568b2bb7b4b26e674dfc0dad6a45e95a3a6d5007d204cfdf518adb7a1bf"
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/gun/corona_decree_geo.json"
 hash = "9ab25ffd133575280025be5c91476804a08846311b1283fd30118bff85a8ffe4"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/geo_models/gun/dual_mac10_geo.json"
+hash = "7b135904c268052b4e3cbfc7b4157961749e431caa87c116ec50e398cfe097db"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/geo_models/gun/mg3_geo.json"
+hash = "7babed48cbc53e148364c8018dbb9b05a5a610aa733f6edc6480ee5fd369a3bc"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/gun/thunder_assault_geo.json"
@@ -3251,6 +3259,10 @@ hash = "bf188a4fed6f92acea395ee1b1ce16eaa04da42b70251d0dad43c1111c8b3ff3"
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/corona_decree_state_machine.lua"
 hash = "c7f68bc2a7d1cb420b2e71ad772d093f544cd98782733f3ca5a2a0c5db88e09e"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/scripts/dual_mac10_state_machine.lua"
+hash = "be129c19fe6359e1b72138bae30392124692ca41380ee5932b4db3fc6c7e3578"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/thunder_assault_state_machine.lua"
@@ -3310,7 +3322,7 @@ hash = "ffdb7b516583ff1f7f4a35cf0ac958b85a8faca4ac3d92c6694cffa4f9043a47"
 
 [[files]]
 file = "tacz/egsf_armory/credits.txt"
-hash = "76f55b5efd3a43d7c72ef29c7e358af713d99d0cc31acf5aaca1b074ef6f1ada"
+hash = "7a6c37c75e71b7accf3ecbddc2a5591cae7b201c782361fbcaefe84fd47003c1"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/corona_decree_data.json"
@@ -3318,11 +3330,11 @@ hash = "7532fe50fd012917d24535df04921724c5bef57c5ad5d6f3ee8df36eb7adf048"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/dual_mac10_data.json"
-hash = "73649f20f5eca6c0e957288847fd1380ffae06e0cc3f0f45fbee6bfca2ffdc16"
+hash = "069a3a146d9b46107f192a43c00c5b0e2b42906106009f5fa95c199a4d0abe3c"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/mg3_data.json"
-hash = "36b578b6f27ba39a34b67a1c8d5e3a26c7fa185f5f6c04c2574cbd28f181cb00"
+hash = "44a5471a6b8bad72419b65e4bd00dc9d0d58e264546e8e131b781d45392dea5f"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/thunder_assault_data.json"
@@ -3365,8 +3377,12 @@ file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/coron
 hash = "7e27d78d048071477910e74bc058fd0f1047c00da3c34e7d7954b3d8ba558d7e"
 
 [[files]]
+file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/dual_mac10.json"
+hash = "f2ab4fa5d7327b6a6cd83d206276ab126f82ab582d3eead48a7c6fc5c3d17d63"
+
+[[files]]
 file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/mg3.json"
-hash = "bbc6aca17344c8c6eec302da8b3e06f7c546683faf4110e0192ac411e92ab93e"
+hash = "3b4950fe90ee6433d4a73ffb31216ecbd4498a0fc445a3fbb5292b143668cbae"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/thunder_assault.json"

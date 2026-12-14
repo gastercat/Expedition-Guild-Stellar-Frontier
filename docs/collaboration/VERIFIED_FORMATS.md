@@ -152,7 +152,7 @@ tag: {
 
 ## FTB Quests 隨機獎勵與共用 reward table
 
-2026-12-02 在「遺物鑑定所」遊戲內確認（ftb-quests-forge-2001.4.22）：交出頭像後從共用的表抽 1 個飾品；`can_repeat: true` 的任務領完獎勵會重置，可以再交一次。
+2026-12-02 在「遺物鑑定所」遊戲內確認（ftb-quests-forge-2001.4.22）：交出頭像後從共用的表抽 1 個飾品；`can_repeat: true` 的任務領完獎勵會重置，可以再交一次。所以**可重複的任務不能當別的任務的前置**：它一重置，後面的任務就跟著鎖回去（2026-12-15 Project Maintainer 遊戲內發現，失竊軍械的打造單；存檔的 `completed` 裡沒有它，`Quest#checkRepeatable` 會呼叫 `forceProgress`）。
 
 表放在 `config/ftbquests/quests/reward_tables/<id 小寫>.snbt`。這是 FTB Quests 自己存檔的寫法（dedicated server 載入再存回後內容完全不變），`type` 省略時就是 `item`，`weight` 預設 1：
 
