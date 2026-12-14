@@ -2510,7 +2510,7 @@ hash = "4f441b37c1c7069661deb55fd350b361f63a5908bae3bbc9468c116305ed69ba"
 
 [[files]]
 file = "kubejs/server_scripts/eg_rare_engravings.js"
-hash = "314c4a364a0dc3f7c776098c04bdea4a0f52f5ca04457525997b6feea63b2e2e"
+hash = "cfd240bc1650a09e28203b130732d05c8048b5985a14596a91ab5ac45c597fff"
 
 [[files]]
 file = "kubejs/server_scripts/eg_shelf_seal_recipes.js"

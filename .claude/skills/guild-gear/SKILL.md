@@ -57,6 +57,7 @@ description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色
 - [ ] 星紋：決定這件武器能不能刻，規則見 `docs/design/04` §13.11。能刻的話：
   - `kubejs/startup_scripts/eg_engravings.js` 的 `EN_WEAPONS`，寫上職業。跟「第 6 章公會武器」不同批時，`enFits` 的文字也要改，它同時用在星紋的描述欄和刻錯時的提示。
   - 槍還要加進 `kubejs/server_scripts/eg_engravings.js` 的 `EN_GUN_KINDS`，並在 `EN_FX.hunter.hits` 給追獵的命中數。全自動的槍用「180 ÷ 單發傷害」換算，不要直接抄別把槍的次數，射速快的會一直觸發。漏掉的話，一般星紋在那把槍上不會觸發。
+  - 判斷槍有沒有打空時，開膛式（data 檔的 `bolt` 是 `open_bolt`）不能看 `HasBulletInBarrel`，它會一直是 1。照 `eg_rare_engravings.js` 的 `rareGunEmpty`。
   - 武器自己有觸發特效時，特效的 script 要先檢查 `global.EG_ENGRAVING.of(stack)`，刻了星紋就停用（照 `eg_thunder_guns.js`）。
   - 用新的物品 ID 時，`kubejs/client_scripts/eg_engraving_tooltip.js` 的 `ET_ITEMS` 也要加，不然描述欄看不到星紋。TaCZ 的槍共用一個 ID，已經有了。
 - [ ] 配方：KubeJS 註冊的物品本來就沒有配方；拿別的 mod 物品當公會裝備時，要在對應的 gates script 移除配方，否則可以提前合成。
