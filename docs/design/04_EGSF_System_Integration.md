@@ -482,7 +482,7 @@ tag 只認物品 ID，不看 NBT，所以星界版必須註冊成新物品，不
 
 ### 13.13 失竊軍械：三職業的戰備箱
 
-Project Maintainer 2026-12-14 決定。武器、戰備箱、特許券與稀有混池已實作，清單、數值與戰利品表由 `scripts/build_stolen_arms.py` 產生；討伐令尚未實作。已安裝的 mod 裡還有很多武器沒有安排，例如約 30 把 Simply Swords 獨特武器、約 116 把 TaCZ 與 Daffa's Arsenal 的槍（含變體）、約 100 個 Iron's Spells 法術。這個系統挑出一部分，讓可重複的討伐令掉落，給玩家主線以外的打法，也讓拍賣所有貨。
+Project Maintainer 2026-12-14 決定。已實作，清單、數值、戰利品表與任務由 `scripts/build_stolen_arms.py` 產生，門是 `kubejs/data/egsf/gateways/ch5_stolen_arms.json`、`ch6_stolen_arms.json`。已安裝的 mod 裡還有很多武器沒有安排，例如約 30 把 Simply Swords 獨特武器、約 116 把 TaCZ 與 Daffa's Arsenal 的槍（含變體）、約 100 個 Iron's Spells 法術。這個系統挑出一部分，讓可重複的討伐令掉落，給玩家主線以外的打法，也讓拍賣所有貨。
 
 可重複的門各有用途，獎勵不互相稀釋：
 
@@ -509,7 +509,7 @@ Project Maintainer 2026-12-14 決定。武器、戰備箱、特許券與稀有�
 | 奧術師（`irons_spellbooks:` 捲軸） | `fire_arrow`、`icicle`、`volt_strike`、`wisp`、`poison_arrow`、`fang_ward`、`oakskin`、`shield` | `fireball`、`ball_lightning`、`ice_spikes`、`ice_tomb`、`ray_of_siphoning`、`blood_needles`、`shadow_slash`、`counterspell`、`guiding_bolt` |
 
 - 奧術師抽捲軸而不是法杖，因為沒安排的法杖只剩兩三根，新法術才等於新打法。等級暫定 Ch5 給 4–5 級、Ch6 給 6–7 級，上限較低的法術（火球術與影斬 5 級、法術反制 1 級）另外訂。
-- 2026-12-14 試玩：奧術師清單不用調整，槍的傷害定案，前鋒清單由 Project Maintainer 重新挑選。前鋒武器的原廠傷害只有 4–15，要照攻速調到約同章公會武器的 85%，且不超過公會武器的基礎傷害（23、28）。Simply Swords 用物品 NBT 的 `AttributeModifiers`；Cataclysm 的臂鎧、焚化者、魂裂不認 NBT，改 `config/cataclysm-common.toml` 的 `tool_config`（填面板傷害 +1）。
+- 2026-12-14 試玩：奧術師清單不用調整，槍的傷害定案，前鋒清單由 Project Maintainer 重新挑選。前鋒武器的原廠傷害只有 4–15，要照攻速調到約同章公會武器的 85%，且不超過公會武器的基礎傷害（23、28）。Simply Swords 用物品 NBT 的 `AttributeModifiers`；Cataclysm 的護臂、炎葬、裂魂咒戟不認 NBT，改 `config/cataclysm-common.toml` 的 `tool_config`（填面板傷害 +1）。
 - 前鋒武器定案數值（2026-12-14 第三輪試玩，Project Maintainer 確認；傷害是物品 `AttributeModifiers` 的加值，攻速維持原廠）：`stormbringer` 18、`whisperwind` 14、`molten_edge` 15、`arcanethyst` 23、`watcher_claymore` 23、`soulrender` 22、`wickpiercer` 18、`stars_edge` 17、`tempest` 24、`caelestis` 28。發放時寫進物品 NBT。
 - 猩紅神杖定案數值（同日確認）：攻擊 7、攻速 -3、通用法術強度 +15%、血系 +20%、召喚 +25%、冷卻 -10%、施法時間 -10%，一樣寫進物品 NBT。
 - MG3 與雙持 MAC10 改成公會版，以 Daffa's Arsenal 的 `migraine3`、`uji` 為底，之後重畫外觀。MG3 單發由 15 降到 10，雙持 MAC10 只壓低後座力。
@@ -531,17 +531,27 @@ Project Maintainer 2026-12-14 決定。武器、戰備箱、特許券與稀有�
 - 不放 `irons_spellbooks:staff_of_the_nines`：它沒有法術加成，右鍵是 64 格的射線攻擊。
 - `caelestis` 每 21 秒可以免疫傷害 5 秒，`tempest` 靠疊元素輸出。2026-12-14 試玩後維持原本的技能設定。
 - 每場 25% 掉 1 枚碎片，3 枚抽一次；平均 12 場抽一次、36 場抽到自己職業。
-- 碎片目前由焰魔、獄髓巨獸的討伐令掉，之後加上 Ch6 版的失竊軍械。Ch5 不掉。
+- 碎片由 Ch6 版的失竊軍械、焰魔、獄髓巨獸的討伐令掉。Ch5 不掉。
 
-**頭目與兩把公會改裝槍**（Project Maintainer 2026-12-14 決定）：雙持 MAC10 與 MG3 移出戰備箱，改用頭目材料打造。Ch5 頭目是提洛斯（`irons_spellbooks:fire_boss`），掉灰燼源質；Ch6 頭目是徘徊者（`cataclysm:the_prowler`），掉供彈機，再加獄髓巨獸剩下的動力熔岩電池。兩隻直接當失竊軍械 Ch5、Ch6 版的頭目，不另外開門。
+**頭目與兩把公會改裝槍**（Project Maintainer 2026-12-14 決定）：雙持 MAC10 與 MG3 移出戰備箱，改用頭目材料打造。兩隻直接當失竊軍械 Ch5、Ch6 版的頭目，不另外開門。
+
+| | Ch5 `ch5_stolen_arms` | Ch6 `ch6_stolen_arms` |
+| --- | --- | --- |
+| 收費 | 10 枚星輝幣 | 15 枚星輝幣 |
+| 頭目 | 提洛斯（`irons_spellbooks:fire_boss`），3500 血，自己會依人數加血 | 徘徊者（`cataclysm:the_prowler`），4500 血，由 `eg_gateways.js` 套同一條公式 |
+| 固定獎勵 | Ch5 戰備箱、特許券、叛焰魂燼 | Ch6 戰備箱、特許券、徘徊者供彈機，25% 稀有軍械碎片 |
+| 打造 | 叛焰魂燼 ×4 → 雙持 MAC10 | 供彈機 ×4 + 動力熔岩電池 ×8 → MG3 |
+
+- 兩隻的血量上限都是 10000。血量、張數與材料數量是 Claude 先訂的，還沒試打。
+- 材料由門的獎勵發，不由頭目掉。原案的灰燼源質改成自訂材料：提洛斯召喚的遠古騎士也會掉灰燼源質，可以一直刷。提洛斯和騎士原本的掉落都清空。
 
 實作順序：
 
 1. 在測試世界逐把試用清單上的武器與法術。（2026-12-14 完成）
 2. 把它們補進 `kubejs/startup_scripts/eg_weapon_penalty.js` 的章節表（槍、前鋒武器與猩紅神杖已補，法術還沒）。沒有列進去的槍只檢查職業、不檢查章節，所以這一步要在戰備箱能掉落之前完成。
-3. 做戰備箱與特許券（2026-12-14 完成），再做門與軍需處的兌換。
+3. 做戰備箱與特許券，再做門。特許券的兌換放在任務書「失竊軍械」，不另外進軍需處。（2026-12-14 完成）
 
-待定：掉落機率、券的張數、掉落的武器要不要自帶詞綴。
+待定：掉落的武器要不要自帶詞綴，MG3 與雙持 MAC10 的新外觀與名稱。
 
 ### 13.14 星界軌道槍：天穹裁決 · 墜星
 

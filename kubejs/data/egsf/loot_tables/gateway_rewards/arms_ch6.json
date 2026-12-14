@@ -1,0 +1,51 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "name": "crate",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "egsf:arms_crate_ch6"
+        }
+      ]
+    },
+    {
+      "name": "voucher",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "egsf:arms_voucher"
+        }
+      ]
+    },
+    {
+      "name": "material",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "egsf:prowler_feeder"
+        }
+      ]
+    },
+    {
+      "name": "rare_arms_shard",
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.25
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "egsf:rare_arms_shard"
+        }
+      ]
+    }
+  ]
+}

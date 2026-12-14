@@ -603,7 +603,7 @@
 	[mobs.prowler]
 		#Range Cap
 		#Range: 1.0 ~ 1000000.0
-		range_cap = 15.0
+		range_cap = 48.0
 		#Wither Homing Missile
 		#Range: 0.0 ~ 1000000.0
 		homing_missile = 5.0

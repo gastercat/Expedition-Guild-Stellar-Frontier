@@ -28,6 +28,12 @@
 //    phases split the same pool: the first boss bar is the top half, and at
 //    half health it fakes a death and comes back for the second half
 //    (DeadKingBoss#tick).
+//    Tyros (FireBossEntity#finalizeSpawn, irons_spellbooks 3.16.4) uses the
+//    same formula, on top of the gate's 3500.
+//    The Prowler (GATE_PARTY_SCALING) neither scales nor caps the damage it
+//    takes, so a full party would melt it in seconds: it gets the Dead King's
+//    formula here, under the same ceiling. The other Cataclysm bosses have a
+//    damage cap instead and stay as they are.
 //
 // Sources:
 // - Wave#spawnWaveEntity writes the gate's UUID under "gateways.owner" in the
@@ -51,11 +57,15 @@
 //   javap). First custom command in this repo: confirm in game.
 
 const GATE_OWNER_KEY = 'gateways.owner'
-const GATE_SELF_SCALING = ['irons_spellbooks:dead_king']
+const GATE_SELF_SCALING = ['irons_spellbooks:dead_king', 'irons_spellbooks:fire_boss']
+const GATE_PARTY_SCALING = ['cataclysm:the_prowler']
+const GATE_PARTY_RANGE = 60
+const GATE_PARTY_KEY = 'egsfGateParty'         // persistent data: the factor it spawned with
+const GATE_PARTY_MODIFIER_ID = 'egsf.gate_party'
 const GATE_BOSS_MAX_HEALTH = 10000   // ceiling for bosses that scale themselves
 const GATE_CAP_MODIFIER_ID = 'egsf.gate_boss_cap'
 // Warrants the quests hand out; egsf_warrant refuses anything else.
-const GATE_WARRANTS = ['ch4_dead_king', 'ch5_scorched_vanguard', 'ch5_fire_dragon', 'ch6_ice_dragon', 'ch6_lightning_dragon', 'ch6_ignis', 'ch6_netherite_monstrosity', 'ch5_affix_bounty', 'ch6_affix_bounty']
+const GATE_WARRANTS = ['ch4_dead_king', 'ch5_scorched_vanguard', 'ch5_fire_dragon', 'ch6_ice_dragon', 'ch6_lightning_dragon', 'ch6_ignis', 'ch6_netherite_monstrosity', 'ch5_affix_bounty', 'ch6_affix_bounty', 'ch5_stolen_arms', 'ch6_stolen_arms']
 const GATE_PARTY_NAMES = { '': '單人', '_squad': '小隊', '_full': '滿隊' }
 const FTBTeamsAPI = Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI')
 
@@ -126,7 +136,33 @@ function gateCapBoss(entity, fresh) {
   console.info(`[Expedition Guild] Gate boss ${entity.type} capped from ${Math.round(max)} to ${GATE_BOSS_MAX_HEALTH} health`)
 }
 
+// Players who can fight within GATE_PARTY_RANGE, at least 1.
+function gatePlayersNear(entity) {
+  let near = 0
+  entity.getServer().getPlayers().forEach(p => {
+    if (p.level === entity.level && !p.isCreative() && !p.isSpectator() && p.distanceToSqr(entity) <= GATE_PARTY_RANGE * GATE_PARTY_RANGE) near++
+  })
+  return Math.max(near, 1)
+}
+
+// KubeJS adds the modifier as a transient one, so the factor is kept in the
+// entity's data and put back whenever it loads.
+function gateScaleByParty(entity) {
+  const data = entity.persistentData
+  const fresh = !data.contains(GATE_PARTY_KEY)
+  if (fresh) {
+    const extra = gatePlayersNear(entity) - 1
+    data.putDouble(GATE_PARTY_KEY, 0.4 * extra + 0.1 * extra * extra)
+  }
+  entity.modifyAttribute('minecraft:generic.max_health', GATE_PARTY_MODIFIER_ID, data.getDouble(GATE_PARTY_KEY), 'multiply_total')
+  gateCapBoss(entity, fresh)
+  if (!fresh) return
+  entity.setHealth(entity.getMaxHealth())
+  console.info(`[Expedition Guild] Gate boss ${entity.type} starts with ${Math.round(entity.getMaxHealth())} health`)
+}
+
 function gateOnSpawn(entity) {
+  if (GATE_PARTY_SCALING.includes(String(entity.type))) gateScaleByParty(entity)
   if (GATE_SELF_SCALING.includes(String(entity.type))) {
     gateCapBoss(entity, entity.getHealth() >= entity.getMaxHealth())
   }

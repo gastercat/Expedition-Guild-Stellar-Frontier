@@ -42,6 +42,8 @@ BASE_GATES = [
     "ch6_lightning_dragon",
     "ch5_affix_bounty",
     "ch6_affix_bounty",
+    "ch5_stolen_arms",
+    "ch6_stolen_arms",
 ]
 
 # 後綴 -> (怪與獎勵的倍率, 時限倍率)。Project Maintainer 2026-12-08 決定。
