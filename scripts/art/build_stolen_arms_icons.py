@@ -1,112 +1,90 @@
-"""Draws the four 32x32 icons of 失竊軍械: two crates, the voucher, the fragment.
+"""Turns the GPT sheet into the four 32x32 icons of 失竊軍械.
 
 Usage, from the repo root:
-  python3 -I scripts/art/build_stolen_arms_icons.py [preview dir]
+  python3 -I scripts/art/build_stolen_arms_icons.py <sheet.png> [preview dir]
 
-Palette: dark steel and brass like the guild's other gear. Chapter 5 glows
-ember orange, chapter 6 lightning blue, the rare fragment violet.
+Design: GPT sheet given by the Project Maintainer on 2026-12-14 (not in the
+repo): chapter 5 crate, chapter 6 crate, voucher, rare fragment, side by side
+on black, 1774x887. The sheet has sparkles and glow around every item; at 32
+pixels they would shrink the item and turn to noise, so they are
+left out. The chapter 6 crate is told apart by its gem.
+
+How: the item's own outline and seams are nearly as black as the sheet, so a
+flood fill leaks into them. OUTLINES traces each item by hand instead.
+Each texel is the mean of the
+pixels it covers, pulled towards the saturated ones so it does not turn grey,
+and a dark outline is drawn back on.
 """
 import os
 import sys
 from PIL import Image, ImageDraw
 
 TEX = 'kubejs/assets/egsf/textures/item'
-LINE = (16, 14, 26)
-STEEL = [(38, 40, 56), (56, 60, 82), (80, 86, 112), (112, 120, 148)]
-BRASS = [(96, 62, 28), (158, 108, 44), (214, 164, 72), (250, 220, 140)]
-EMBER = [(150, 44, 20), (236, 104, 36), (255, 206, 110)]
-STORM = [(38, 70, 170), (70, 150, 255), (190, 240, 255)]
-VIOLET = [(74, 34, 130), (150, 84, 230), (232, 200, 255)]
+LINE = (12, 12, 30, 255)
+# name -> the item's outline on the sheet
+OUTLINES = {
+    'arms_crate_ch5': [(42, 365), (104, 300), (376, 291), (424, 310), (430, 345), (430, 500), (422, 535), (370, 604),
+                       (60, 604), (60, 470), (42, 440)],
+    'arms_crate_ch6': [(502, 368), (568, 294), (806, 287), (862, 312), (864, 440), (856, 548), (796, 604),
+                       (528, 604), (528, 468), (502, 440)],
+    'arms_voucher': [(990, 245), (1040, 234), (1120, 260), (1262, 280), (1300, 270), (1346, 296), (1346, 345), (1312, 366),
+                     (1306, 420), (1264, 590), (1262, 662), (1196, 656), (1184, 610), (1166, 650), (1112, 662),
+                     (1122, 604), (1000, 622), (944, 606), (944, 548), (986, 540), (1030, 330), (988, 306)],
+    'rare_arms_shard': [(1530, 302), (1656, 276), (1670, 345), (1732, 406), (1690, 440), (1688, 482), (1652, 500),
+                        (1645, 562), (1560, 564), (1526, 634), (1502, 562), (1432, 552), (1462, 456), (1464, 428),
+                        (1510, 402), (1494, 352)],
+}
 
 
-def canvas():
-    img = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
-    return img, ImageDraw.Draw(img)
+def cut(sheet, name):
+    """(image, set of the item's pixels)."""
+    mask = Image.new('L', sheet.size, 0)
+    ImageDraw.Draw(mask).polygon(OUTLINES[name], fill=255)
+    box = mask.getbbox()
+    img, m = sheet.crop(box).convert('RGB'), mask.crop(box).load()
+    return img, {(x, y) for x in range(img.size[0]) for y in range(img.size[1]) if m[x, y]}
 
 
-def star(d, cx, cy, r, glow):
-    """The guild's four-point star."""
-    for i in range(r + 1):
-        w = max(0, (r - i) // 2)
-        d.line([(cx - w, cy - i), (cx + w, cy - i)], fill=glow[1])
-        d.line([(cx - w, cy + i), (cx + w, cy + i)], fill=glow[1])
-        d.line([(cx - i, cy - w), (cx - i, cy + w)], fill=glow[1])
-        d.line([(cx + i, cy - w), (cx + i, cy + w)], fill=glow[1])
-    d.rectangle([cx - 1, cy - 1, cx + 1, cy + 1], fill=glow[2])
-
-
-def crate(glow):
-    img, d = canvas()
-    d.rectangle([2, 7, 29, 27], fill=LINE)                 # outline
-    d.rectangle([3, 8, 28, 13], fill=STEEL[2])             # lid
-    d.line([(3, 8), (28, 8)], fill=STEEL[3])
-    d.line([(3, 13), (28, 13)], fill=STEEL[1])
-    d.line([(3, 14), (28, 14)], fill=glow[1])              # the light inside leaks at the seam
-    d.line([(3, 15), (28, 15)], fill=glow[0])
-    d.rectangle([3, 16, 28, 26], fill=STEEL[1])            # body
-    d.line([(3, 26), (28, 26)], fill=STEEL[0])
-    for y in (19, 23):
-        d.line([(8, y), (23, y)], fill=STEEL[0])
-    for x in (5, 24):                                      # brass straps
-        d.rectangle([x, 8, x + 2, 26], fill=BRASS[1])
-        d.line([(x, 8), (x, 26)], fill=BRASS[2])
-        d.line([(x + 2, 8), (x + 2, 26)], fill=BRASS[0])
-        for y in (10, 18, 24):
-            d.point((x + 1, y), fill=BRASS[3])
-    d.rectangle([12, 4, 19, 7], outline=LINE, fill=None)   # handle
-    d.line([(13, 5), (18, 5)], fill=BRASS[2])
-    d.ellipse([10, 11, 21, 22], fill=LINE)                 # seal
-    d.ellipse([11, 12, 20, 21], fill=BRASS[1])
-    d.ellipse([12, 13, 19, 20], fill=STEEL[0])
-    star(d, 15, 16, 3, glow)
-    return img
-
-
-def voucher():
-    img, d = canvas()
-    paper, shade, ink = (236, 220, 180), (200, 176, 128), (110, 84, 54)
-    d.rectangle([4, 5, 27, 26], fill=LINE)
-    d.rectangle([5, 6, 26, 25], fill=paper)
-    d.line([(5, 25), (26, 25)], fill=shade)
-    d.line([(26, 6), (26, 25)], fill=shade)
-    for y in (9, 15, 21):                                  # punched edges
-        d.point([(4, y), (27, y), (4, y + 1), (27, y + 1)], fill=(0, 0, 0, 0))
-        d.point([(5, y), (26, y), (5, y + 1), (26, y + 1)], fill=LINE)
-    d.rectangle([8, 8, 23, 9], fill=BRASS[1])
-    for y, x in ((12, 20), (14, 17), (16, 14)):
-        d.line([(8, y), (x, y)], fill=ink)
-    d.ellipse([15, 14, 25, 24], fill=(96, 22, 26))         # wax seal
-    d.ellipse([16, 15, 24, 23], fill=(176, 42, 40))
-    star(d, 20, 19, 3, [(176, 42, 40), (240, 130, 90), (255, 226, 170)])
-    return img
-
-
-def fragment():
-    img, d = canvas()
-    shape = [(9, 3), (21, 5), (27, 13), (22, 17), (25, 23), (16, 29), (12, 22), (5, 20), (8, 12)]
-    d.polygon(shape, fill=STEEL[1], outline=LINE)
-    d.polygon([(10, 5), (20, 6), (16, 13), (9, 12)], fill=STEEL[2])
-    d.line([(10, 5), (19, 6)], fill=STEEL[3])
-    d.polygon([(12, 22), (16, 27), (23, 22), (18, 18)], fill=STEEL[0])
-    d.line([(8, 12), (12, 14), (14, 18), (19, 18), (22, 17)], fill=BRASS[2])
-    d.line([(8, 13), (12, 15), (14, 19)], fill=BRASS[0])
-    for a, b in (((20, 7), (17, 12)), ((17, 12), (19, 15)), ((13, 20), (16, 25))):
-        d.line([a, b], fill=VIOLET[1])
-        d.point([a, b], fill=VIOLET[2])
-    star(d, 16, 14, 4, VIOLET)
-    return img
+def shrink(img, cells, size):
+    """Fits the item into size - 2 texels and puts the outline around it."""
+    px = img.load()
+    x0, x1 = min(x for x, _ in cells), max(x for x, _ in cells) + 1
+    y0, y1 = min(y for _, y in cells), max(y for _, y in cells) + 1
+    step = max(x1 - x0, y1 - y0) / (size - 2)
+    cols, rows = round((x1 - x0) / step), round((y1 - y0) / step)
+    ox, oy = (size - cols) // 2, (size - rows) // 2
+    out = {}
+    for i in range(cols):
+        for j in range(rows):
+            box = [(x, y) for x in range(int(x0 + i * step), int(x0 + (i + 1) * step))
+                   for y in range(int(y0 + j * step), int(y0 + (j + 1) * step))]
+            inside = [px[p] for p in box if p in cells]
+            if not box or len(inside) < len(box) * 0.5:
+                continue
+            weights = [1 + (max(c) - min(c)) / 64 + max(c) / 128 for c in inside]
+            total = sum(weights)
+            out[ox + i, oy + j] = tuple(round(sum(c[k] * w for c, w in zip(inside, weights)) / total) for k in range(3)) + (255,)
+    icon = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+    for (x, y), colour in out.items():
+        icon.putpixel((x, y), colour)
+        for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if n not in out and 0 <= n[0] < size and 0 <= n[1] < size:
+                icon.putpixel(n, LINE)
+    return icon
 
 
 def main():
-    icons = {'arms_crate_ch5': crate(EMBER), 'arms_crate_ch6': crate(STORM),
-             'arms_voucher': voucher(), 'rare_arms_shard': fragment()}
-    for name, img in icons.items():
-        img.save(os.path.join(TEX, name + '.png'))
-    if len(sys.argv) > 1:
-        view = Image.new('RGBA', (4 * 264, 264), (139, 139, 139, 255))
-        for i, img in enumerate(icons.values()):
-            view.alpha_composite(img.resize((256, 256), Image.NEAREST), (i * 264 + 4, 4))
-        view.save(os.path.join(sys.argv[1], 'stolen_arms_icons.png'))
+    sheet = Image.open(sys.argv[1])
+    preview = Image.new('RGBA', (4 * 330, 700), (139, 139, 139, 255))
+    for i, name in enumerate(OUTLINES):
+        img, cells = cut(sheet, name)
+        icon = shrink(img, cells, 32)
+        icon.save(os.path.join(TEX, name + '.png'))
+        preview.alpha_composite(icon.resize((320, 320), Image.NEAREST), (i * 330 + 5, 5))
+        preview.alpha_composite(shrink(img, cells, 64).resize((320, 320), Image.NEAREST), (i * 330 + 5, 330))
+        preview.alpha_composite(icon, (i * 330 + 149, 660))
+    if len(sys.argv) > 2:
+        preview.save(os.path.join(sys.argv[2], 'stolen_arms_icons.png'))
 
 
 if __name__ == '__main__':

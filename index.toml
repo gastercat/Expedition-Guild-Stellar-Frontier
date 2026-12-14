@@ -374,15 +374,15 @@ hash = "29439704261e839a26c9fc2a82f1be495cfcc923812d481085eac7cad0b05ec2"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/arms_crate_ch5.png"
-hash = "16dfa8731131c735db87833b8ab4ea75bfb3ccb2df9a488ce19173dee0d8805f"
+hash = "844fff3d38ab8d66422c0160b452b84f49cb39b9e53a4aee4e7d3a6a63a8d00d"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/arms_crate_ch6.png"
-hash = "fe57a0f76eb0451476cb50c483d9f68f1fae7e4e292d6d70e5c7fc4f671a592a"
+hash = "f6a495e5a188482361087154885d7ca1d32097a2c69e976ed8be3d805f30773c"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/arms_voucher.png"
-hash = "20c8b084eb5a1de32b0ec93ac5d1ca6726faa7ba5783f3eb4618262124e028c3"
+hash = "cdd5bef20659c28000b60fd2efe56a17cc1e3fa7251a5f4b5117613e29548330"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/boss_medal_astral.png"
@@ -510,7 +510,7 @@ hash = "3c557ecca4d012af502ebc6e61b8354b8ec01d4f9178244c7fe2b5c527f91270"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/rare_arms_shard.png"
-hash = "fd799f11dafee148c74794321a571910c31409e7390c93479f73fbaddabcdae0"
+hash = "fad700e31fa93a266f6eb9977e20ae8a0ed7a71ff578f2982bea5686b69eb35f"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/shelf_seal_abyss.png"
