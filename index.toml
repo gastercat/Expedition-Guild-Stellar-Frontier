@@ -154,7 +154,7 @@ hash = "ec35a097004fc6719697ea2f94b370d6857f383517a5147a625030c31abad40b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/stolen_arms.snbt"
-hash = "c121295c581f3334cf683c6d6febd6101600e63901596c3fa28f8f3c14ae52e7"
+hash = "15aa34de05b3b8113c92a533a8fcc96e8a0c19d19db9bdff6a48e597f1b87891"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -2626,7 +2626,7 @@ hash = "e8c9f279c5b80f7c5e6a09b3bb6ae8e74623cb86edbdefdee85f2ef9c02fc607"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_stolen_arms.js"
-hash = "258e1142d4614cac85b3415fedfd6a56302103f6f301fd2dc837e0c9de4abd89"
+hash = "8717c8fdeab29bae276e69764506fb85ee44aa2bbefa3ce0fea59f72d2b2c1ff"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_thunder_marksman.js"
@@ -3242,11 +3242,11 @@ hash = "435b4a07be1e45f06f954c23cd7387c775dfc3b4e82d7a485ba10d48fcfffc31"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/en_us.json"
-hash = "28d04c07e8d905c116fdd7198e8b076cdb05687155f11ae0dcc919eaee14e04b"
+hash = "8c7203212fe936b17a6416e8b072063d711a10c85743e5d5c65fa9fb0821b9a9"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/zh_tw.json"
-hash = "a2df945d59675f6cd3f19d32c83484bc496a2f07c7c26e2ea9fbfce23bf00c8b"
+hash = "bf188a4fed6f92acea395ee1b1ce16eaa04da42b70251d0dad43c1111c8b3ff3"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/corona_decree_state_machine.lua"
@@ -3310,7 +3310,7 @@ hash = "ffdb7b516583ff1f7f4a35cf0ac958b85a8faca4ac3d92c6694cffa4f9043a47"
 
 [[files]]
 file = "tacz/egsf_armory/credits.txt"
-hash = "5adecff40166033cf668e6bbcc7d929d7c2f793b6868b2a5831eefcc52c0b250"
+hash = "76f55b5efd3a43d7c72ef29c7e358af713d99d0cc31acf5aaca1b074ef6f1ada"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/corona_decree_data.json"

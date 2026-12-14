@@ -49,8 +49,8 @@ egsf:thunder_marksman (蒼雷天威 · 天罰 / Azure Thunder Majesty · Judgmen
   and daffas_arsenal:wawan2000_data with new damage, fire rate and magazine size.
   Shared under CC BY-NC 4.0, non-commercial use only.
 
-egsf:mg3 (MG3（公會改） / MG3 (Guild Refit))
-egsf:dual_mac10 (雙持 MAC10（公會改） / Dual MAC10 (Guild Refit))
+egsf:mg3 (熔獄機樞 · 轟鳴 / Infernal Engine · Roarer)
+egsf:dual_mac10 (燼魂雙誓 · 叛焰 / Cinder Vows · Traitor Flame)
   Model, animation, state machine, HUD image, sounds and muzzle flash: Daffa's Arsenal by DaffaTheOne, CC BY-NC 4.0,
   https://modrinth.com/mod/daffas-arsenal
   These are referenced from the installed mod (daffas_arsenal:...), not copied.

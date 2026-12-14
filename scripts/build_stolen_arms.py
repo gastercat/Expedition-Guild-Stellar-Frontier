@@ -62,8 +62,29 @@ def plain(item):
     return {"id": item}
 
 
-def gun(gun_id, mode, rounds, ammo):
-    return {"id": "tacz:modern_kinetic_gun", "gun": gun_id, "mode": mode, "rounds": rounds, "ammo": ammo}
+def gun(gun_id, mode, rounds, ammo, name=None, stops=None, lore=()):
+    """name、stops：漸層名稱與色票，跟公會神裝一樣寫在 display.Name；lang 檔只能單色。"""
+    out = {"id": "tacz:modern_kinetic_gun", "gun": gun_id, "mode": mode, "rounds": rounds, "ammo": ammo}
+    if name:
+        out["display"] = {"Name": gradient(name, stops), "Lore": [
+            text_json({"text": line, "color": stops[1] if i == 0 else "gray", "italic": True}) for i, line in enumerate(lore)]}
+    return out
+
+
+def text_json(data):
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+
+
+def gradient(text, stops):
+    """每個字一個顏色，在 stops（#RRGGBB）之間內插。"""
+    rgb = [[int(s[i:i + 2], 16) for i in (1, 3, 5)] for s in stops]
+    extra = []
+    for i, char in enumerate(text):
+        at = i / max(1, len(text) - 1) * (len(rgb) - 1)
+        k = min(int(at), len(rgb) - 2)
+        mix = [round(a + (b - a) * (at - k)) for a, b in zip(rgb[k], rgb[k + 1])]
+        extra.append({"text": char, "color": "#%02X%02X%02X" % tuple(mix)})
+    return text_json({"text": "", "italic": False, "extra": extra})
 
 
 def scroll(spell, *levels):
@@ -124,7 +145,13 @@ def tag_of(item, level=None):
             for i, (name, amount, op) in enumerate(item["attrs"]))
         return f"{{AttributeModifiers:[{mods}]}}"
     if "gun" in item:
-        return f'{{GunCurrentAmmoCount:{item["rounds"]},GunFireMode:"{item["mode"]}",GunId:"{item["gun"]}"}}'
+        shown = ""
+        if "display" in item:
+            # json.dumps 的跳脫（\\"）跟 SNBT 的雙引號字串相同
+            quote = lambda s: json.dumps(s, ensure_ascii=False)
+            lore = ",".join(quote(line) for line in item["display"]["Lore"])
+            shown = f',display:{{Name:{quote(item["display"]["Name"])},Lore:[{lore}]}}'
+        return f'{{GunCurrentAmmoCount:{item["rounds"]},GunFireMode:"{item["mode"]}",GunId:"{item["gun"]}"{shown}}}'
     if "spell" in item:
         return (f'{{"irons_spellbooks:spell_container":{{data:[{{id:"{item["spell"]}",index:0,level:{level},'
                 f'locked:1b}}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}}')
@@ -262,12 +289,16 @@ def build_warrants(intro):
 
 # 打造：(槍, 標題, 說明, [(物品, 數量, 名稱)])
 FORGE = [
-    (gun("egsf:dual_mac10", "BURST", 60, "daffas_arsenal:acp45"), "軍械部：雙持 MAC10", [
+    (gun("egsf:dual_mac10", "BURST", 60, "daffas_arsenal:acp45", "燼魂雙誓 · 叛焰", ["#8B8A96", "#2FD3E6", "#E6FFFF"], [
+        "立過兩次誓，背叛過一次。", "提洛斯倒下之後，火變成了青色，", "公會把它封進槍裡，免得它又去開誰家的門。"]),
+     "軍械部：燼魂雙誓 · 叛焰", [
         "追回來的軍械裡有一對被火燒過的衝鋒槍，原本要報廢。槍匠說裡面那團火還沒死透，再餵幾次就會認主。帶 4 枚叛焰魂燼過來，一手一把帶走。",
         "",
         "它只吃專屬的 .45 子彈，彈藥組裝台做得出來，第一疊公會出。這張單可以重複交，隊上每個銃士都能有一對。"],
      [("egsf:soulfire_ember", 4, "叛焰魂燼")]),
-    (gun("egsf:mg3", "AUTO", 100, "tacz:308"), "軍械部：MG3", [
+    (gun("egsf:mg3", "AUTO", 100, "tacz:308", "熔獄機樞 · 轟鳴", ["#D9A24A", "#FF6A1F", "#B3261A"], [
+        "獄髓的熔岩還在裡面滾。", "徘徊者背著它吞掉半座軍械庫，", "槍托上那三道爪痕是牠不肯放手時留的。"]),
+     "軍械部：熔獄機樞 · 轟鳴", [
         "徘徊者把公會的機槍裝在自己背上用，保養得比我們還好。要裝回人能扛的樣子，得有 4 組供彈機，再加 8 個動力熔岩電池。獄髓巨獸身上的電池，做完胸甲應該還剩一堆。",
         "",
         "一條彈鏈一百發，換彈要八秒，換之前先找人擋著。這張單可以重複交。"],
