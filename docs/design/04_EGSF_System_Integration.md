@@ -490,7 +490,7 @@ Project Maintainer 2026-12-14 決定，尚未實作。已安裝的 mod 裡還有
 | --- | --- |
 | 詞綴懸賞 | 改裝材料：詞綴裝備、寶石、星紋碎片 |
 | 失竊軍械（新） | 武器本體：公會戰備箱、公會特許券 |
-| 焰魔、獄髓巨獸 | 稀有品：重型狙擊槍、稀有星紋 |
+| 焰魔、獄髓巨獸 | 稀有品：稀有星紋 |
 
 **門的設計**：公會的戰備箱被搶，玩家去追回來。只開一扇門，不分職業，才不會把隊伍拆開。三波各考一個職業，依序是近戰搶匪、弓弩手、法師，最後由頭目帶著箱子出場。Ch5、Ch6 各一版，收費暫定 10、15 枚星輝幣，人數版本沿用 `scripts/build_gateway_variants.py`。
 
@@ -504,23 +504,44 @@ Project Maintainer 2026-12-14 決定，尚未實作。已安裝的 mod 裡還有
 
 | 職業 | Ch5 | Ch6 |
 | --- | --- | --- |
-| 前鋒（`simplyswords:`） | `emberblade`、`stormbringer`、`bramblethorn`、`toxic_longsword`、`frostfall`、`molten_edge`、`storms_edge` | `watcher_claymore`、`brimstone_claymore`、`arcanethyst`、`livyatan`、`soulrender`、`wickpiercer`、`waxweaver`、`caelestis` |
-| 銃士（未註明的是 `tacz:`） | `ump45`、`p90`、`vector45`、`ak12`、`g36k`、`hk416d`、`spr15hb`、`daffas_arsenal:uji`（Dual MAC10） | `daffas_arsenal:ak472nd`、`daffas_arsenal:hk417`、`hcar`、`mk14`、`pkm`、`rpk`、`daffas_arsenal:migraine3`（MG3） |
+| 前鋒（未註明的是 `simplyswords:`） | `stormbringer`、`whisperwind`、`molten_edge`、`arcanethyst`、`watcher_claymore`、`cataclysm:gauntlet_of_guard` | `soulrender`、`wickpiercer`、`stars_edge`、`cataclysm:gauntlet_of_maelstrom`、`cataclysm:the_incinerator`、`cataclysm:soul_render` |
+| 銃士（未註明的是 `tacz:`） | `ump45`、`p90`、`vector45`、`ak12`、`g36k`、`hk416d`、`spr15hb` | `daffas_arsenal:ak472nd`、`daffas_arsenal:hk417`、`hcar`、`mk14`、`pkm`、`rpk` |
 | 奧術師（`irons_spellbooks:` 捲軸） | `fire_arrow`、`icicle`、`volt_strike`、`wisp`、`poison_arrow`、`fang_ward`、`oakskin`、`shield` | `fireball`、`ball_lightning`、`ice_spikes`、`ice_tomb`、`ray_of_siphoning`、`blood_needles`、`shadow_slash`、`counterspell`、`guiding_bolt` |
 
-- 奧術師抽捲軸而不是法杖，因為沒安排的法杖只剩兩三根，新法術才等於新打法。等級暫定 Ch5 給 4–5 級、Ch6 給 6–7 級，上限較低的法術（例如火球術 5 級、法術反制 1 級）另外訂。
-- Dual MAC10 用專屬彈藥 `daffas_arsenal:acp45`，不能和 `tacz:45acp` 共用，試玩時要另外準備。
-- MG3 單發 15 低於同章的「蒼雷天威 · 霆鳴」（18），但照射速算的每秒傷害約 225，高於後者的 180。它換彈約 8 秒，重量 11.5，試玩時確認這些代價夠不夠。
-- 焰魔與獄髓巨獸另外低機率掉重型狙擊槍：`tacz:ai_awp`、`tacz:m107`、`tacz:m95`，掉落時全伺服器公告。
+- 奧術師抽捲軸而不是法杖，因為沒安排的法杖只剩兩三根，新法術才等於新打法。等級暫定 Ch5 給 4–5 級、Ch6 給 6–7 級，上限較低的法術（火球術與影斬 5 級、法術反制 1 級）另外訂。
+- 2026-12-14 試玩：奧術師清單不用調整，槍的傷害定案，前鋒清單由 Project Maintainer 重新挑選。前鋒武器的原廠傷害只有 4–15，要照攻速調到約同章公會武器的 85%，且不超過公會武器的基礎傷害（23、28）。Simply Swords 用物品 NBT 的 `AttributeModifiers`；Cataclysm 的臂鎧、焚化者、魂裂不認 NBT，改 `config/cataclysm-common.toml` 的 `tool_config`（填面板傷害 +1）。
+- 前鋒武器定案數值（2026-12-14 第三輪試玩，Project Maintainer 確認；傷害是物品 `AttributeModifiers` 的加值，攻速維持原廠）：`stormbringer` 18、`whisperwind` 14、`molten_edge` 15、`arcanethyst` 23、`watcher_claymore` 23、`soulrender` 22、`wickpiercer` 18、`stars_edge` 17、`tempest` 24、`caelestis` 28。發放時寫進物品 NBT。
+- 猩紅神杖定案數值（同日確認）：攻擊 7、攻速 -3、通用法術強度 +15%、血系 +20%、召喚 +25%、冷卻 -10%、施法時間 -10%，一樣寫進物品 NBT。
+- MG3 與雙持 MAC10 改成公會版，以 Daffa's Arsenal 的 `migraine3`、`uji` 為底，之後重畫外觀。MG3 單發由 15 降到 10，雙持 MAC10 只壓低後座力。
+- `daffas_arsenal:ak472nd` 傷害 ×0.75、`tacz:vector45` ×0.9，重型狙擊槍壓到單發約 42–45，數值在 `eg_weapon_penalty.js` 的 `WP_GUN_DAMAGE_SCALE`。
+- 雙持 MAC10 用專屬彈藥 `daffas_arsenal:acp45`，不能和 `tacz:45acp` 共用，發槍時要一起給。`give` 的 `tacz:ammo` 一次最多 100 發，超過整條失敗且不報錯。
+- 重型狙擊槍不再由焰魔與獄髓巨獸直接掉落，改放進下面的稀有混池。
 - 不放進來：火箭筒、榴彈、Minigun、搞笑用的槍，以及傳送、隱身、飛行、黑洞這類法術。傳送類會跳過 Ch7 的登月。
+
+**稀有混池**（Project Maintainer 2026-12-14 決定）：Boss 低機率掉稀有軍械碎片，集滿一定數量抽一次。三個職業混在同一池，沒有保底，會抽到別職業的武器。
+
+| 職業 | 稀有品 |
+| --- | --- |
+| 前鋒 | `simplyswords:tempest`、`simplyswords:caelestis` |
+| 銃士 | `tacz:ai_awp`、`tacz:m107`、`tacz:m95` |
+| 奧術師 | `irons_spellbooks:blood_staff`（調到 Ch6 法杖的強度）、`irons_spellbooks:summon_swords` 5 級捲軸 |
+
+- 先抽職業再抽武器，銃士多一把也不會壓低其他職業的機率。
+- 抽到的武器與碎片都可以交易。公會特許券不能換稀有品。
+- 不放 `irons_spellbooks:staff_of_the_nines`：它沒有法術加成，右鍵是 64 格的射線攻擊。
+- `caelestis` 每 21 秒可以免疫傷害 5 秒，`tempest` 靠疊元素輸出。2026-12-14 試玩後維持原本的技能設定。
+- 每場 25% 掉 1 枚碎片，3 枚抽一次；平均 12 場抽一次、36 場抽到自己職業。
+- 待定：掉碎片的 Boss 名單。
+
+**頭目與兩把公會改裝槍**（Project Maintainer 2026-12-14 決定）：雙持 MAC10 與 MG3 移出戰備箱，改用頭目材料打造。Ch5 頭目是提洛斯（`irons_spellbooks:fire_boss`），掉灰燼源質；Ch6 頭目是徘徊者（`cataclysm:the_prowler`），掉供彈機，再加獄髓巨獸剩下的動力熔岩電池。兩隻直接當失竊軍械 Ch5、Ch6 版的頭目，不另外開門。
 
 實作順序：
 
-1. 在測試世界逐把試用清單上的武器與法術。清單是照數值和類型挑的，技能還沒有試過。
-2. 把它們補進 `kubejs/startup_scripts/eg_weapon_penalty.js` 的章節表。沒有列進去的槍只檢查職業、不檢查章節，所以這一步要在戰備箱能掉落之前完成。
+1. 在測試世界逐把試用清單上的武器與法術。（2026-12-14 完成）
+2. 把它們補進 `kubejs/startup_scripts/eg_weapon_penalty.js` 的章節表（槍、前鋒武器與猩紅神杖已補，法術還沒）。沒有列進去的槍只檢查職業、不檢查章節，所以這一步要在戰備箱能掉落之前完成。
 3. 做戰備箱與特許券，再做門與軍需處的兌換。
 
-待定：掉落機率、券的張數、頭目的種類、掉落的武器要不要自帶詞綴。
+待定：掉落機率、券的張數、掉落的武器要不要自帶詞綴。
 
 ### 13.14 星界軌道槍：天穹裁決 · 墜星
 

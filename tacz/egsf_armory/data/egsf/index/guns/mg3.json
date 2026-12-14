@@ -1,0 +1,8 @@
+{
+  "name": "egsf.gun.mg3.name",
+  "display": "egsf:mg3_display",
+  "data": "egsf:mg3_data",
+  "tooltip": "egsf.gun.mg3.desc",
+  "type": "mg",
+  "sort": 303
+}

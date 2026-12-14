@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- 焚化者（Cataclysm）的傷害從 13 提高到 25，列為第 6 章前鋒武器，同時不能再用焰魔錠合成。之後會改從「失竊軍械」討伐令取得；已經做出來的可以繼續用。
+
 ## v1.2.0
 
 發佈：2026-12-13，GitHub 正式 release（非 pre-release），commit `9ddec07`，asset `EGSF-v1.2.0.mrpack`（55 MB）。
