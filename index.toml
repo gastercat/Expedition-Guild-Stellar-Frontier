@@ -1037,6 +1037,10 @@ file = "kubejs/client_scripts/eg_lc_simplify.js"
 hash = "0d0e4a81f791beb3d80216f3ac0608c52adfd17d9881a99492664f80f753531d"
 
 [[files]]
+file = "kubejs/client_scripts/eg_loot_beam_tiers.js"
+hash = "e3a5f582193052d41b2d24ee10e578aa391d144b2c82c98f25518f4b96879540"
+
+[[files]]
 file = "kubejs/client_scripts/eg_spyglass_tooltip.js"
 hash = "725b37852c530f9089637daa82f6193f51a46189790c338eaa793ac0cccfe3a0"
 

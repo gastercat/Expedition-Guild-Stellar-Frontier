@@ -87,6 +87,7 @@
     - 光柱的判斷順序：Apotheosis 改過稀有度的物品（詞綴裝備、寶石）一律有；`whitelist_by_name` 一律有；其餘在 `only_equipment = true`（預設）時只給裝備。「是裝備」與「史詩以上」不能同時當條件，所以稀有物品改用白名單。
     - `custom_config.toml` 的 `equipmentRegister.by_name`（預設空）：加上 TaCZ 的槍（`tacz:modern_kinetic_gun`）、12 根法杖（與 `eg_reforge_rules.js` 的 `egsf_staff` 相同）和 `curios:spellbook` 標籤裡的 22 本法術書。Loot Beams 只把 `TieredItem`、防具、盾、弓、弩、三叉戟當裝備，這些都不是。
     - `light_config.toml` 的 `whitelist_by_name`：保留預設的 5 項，加上附魔金蘋果、9 枚星紋、稀有軍械碎片、兩種公會戰備箱、叛焰魂燼、徘徊者供彈機和 4 種 Boss 獎章。新的稀有品要光柱時加在這裡。
+    - 公會武器的光柱顏色與稀有度那一行照「裝備等級」（`kubejs/client_scripts/eg_loot_beam_tiers.js`，2026-12-15）：在 Loot Beams 的事件匯流排 `LootBeamsConstants.EVENT_BUS`（Nirvana Lib 自己的匯流排，`ForgeEvents` 接不到）以最高優先權登記稀有度來源，所以重鑄過的公會武器也是 Tier 顏色，不是 Apotheosis 的稀有度顏色。
     - `loot_information_config.toml` 的 `render_tooltips_on_crouch`（預設 `true`）改成 `false`：蹲下時的說明框會印出 Apotheosis 內部的 `APOTH_REMOVE_MARKER`。名稱與稀有度照樣顯示。
 
 ### Create 後勤
