@@ -217,6 +217,18 @@ file = "config/lightmanscurrency/SeasonalEvents.json"
 hash = "8cc4e22e686bb0dff9f03c309d599b72b3d53fdb5bd47052fc5a143505039e3b"
 
 [[files]]
+file = "config/lootbeams/custom_config.toml"
+hash = "caf04efbd37b9f61df448d0d3a2262046543d93e5d5db9b688d67eb706e6cdbc"
+
+[[files]]
+file = "config/lootbeams/light_config.toml"
+hash = "0d7e0731577a0183e9644a354ea5488ed18f7d80ff33ef7fbb9f3bde2207276e"
+
+[[files]]
+file = "config/lootbeams/loot_information_config.toml"
+hash = "96f693329f8b7fae878a00d19f0f7bdef887833018c1a29eacb16820d5e6a95e"
+
+[[files]]
 file = "config/simplyswords_main/loot.json5"
 hash = "6f17d47f31dd2aa872096f296d1d4086fdce2a04981349d94c7e8f743d2b7209"
 

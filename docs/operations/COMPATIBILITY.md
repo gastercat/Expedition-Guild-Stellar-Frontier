@@ -83,7 +83,11 @@
 - Loot Beams: Refork（`Loot Beams Refork-forge-1.20.1-3.4.7.jar`，MIT，Modrinth `loot-beams-refork`／`lJW4wb7b`，2026-07）為 `CURRENTLY_INSTALLED`（2026-12-15）。掉在地上的物品冒出一道光柱，顏色照稀有度，支援 Apotheosis 的詞綴裝備、寶石與稀有材料，Boss 掉落和詞綴懸賞的寶石不容易漏撿。`side = "client"`，有 5 個 mixin 設定，屬於 client 端高風險，需要在 Windows 內顯上測。選它而不是 Loot Beams: Relooted!，因為後者 1.20.1 版 2023-10 後就沒更新，也沒有 Apotheosis 相容；代價是多 4 個前置函式庫。
   - 前置鏈：Nirvana Library（`Nirvana Lib-forge-1.20.1-2.2.0.jar`，MIT，`nirvana-library`／`wzv9dD6L`；Loot Beams 要求 `[2.1.6,)`）→ Fzzy Config（`fzzy_config-0.7.7+1.20.1+forge.jar`，Timefall Development Licence Modified，`fzzy-config`／`53kg5uoF`；Nirvana 要求 `[0.7.6,)`）與 Common Network（`common-networking-forge-1.0.5-1.20.1.jar`，MIT，`common-network`／`FMfO8Pme`；Nirvana 寫 `1.0.5-1.20.1`）→ Kotlin for Forge（`kotlinforforge-4.12.0-all.jar`，LGPL-2.1，`kotlin-for-forge`／`Zsh14XeQ`；Fzzy Config 要求 `[4.11.0,4.99.0]`）。
   - 四個函式庫維持 packwiz 預設的 `side = "both"`：Fzzy Config 與 Common Network 會註冊網路頻道，只裝在玩家端時，多人連線可能因為頻道不符被拒。server 只多載入函式庫，沒有內容。
-  - 沒有覆寫 config，用 Loot Beams 的預設值。
+  - 覆寫 `config/lootbeams/` 三個檔（Fzzy Config 格式，以第一次啟動產生的預設檔為底，只改下面幾項；規則從 jar 的 `Hooker#checkRenderable`、`EquipmentConditions#isEquipment` 確認）：
+    - 光柱的判斷順序：Apotheosis 改過稀有度的物品（詞綴裝備、寶石）一律有；`whitelist_by_name` 一律有；其餘在 `only_equipment = true`（預設）時只給裝備。「是裝備」與「史詩以上」不能同時當條件，所以稀有物品改用白名單。
+    - `custom_config.toml` 的 `equipmentRegister.by_name`（預設空）：加上 TaCZ 的槍（`tacz:modern_kinetic_gun`）、12 根法杖（與 `eg_reforge_rules.js` 的 `egsf_staff` 相同）和 `curios:spellbook` 標籤裡的 22 本法術書。Loot Beams 只把 `TieredItem`、防具、盾、弓、弩、三叉戟當裝備，這些都不是。
+    - `light_config.toml` 的 `whitelist_by_name`：保留預設的 5 項，加上附魔金蘋果、9 枚星紋、稀有軍械碎片、兩種公會戰備箱、叛焰魂燼、徘徊者供彈機和 4 種 Boss 獎章。新的稀有品要光柱時加在這裡。
+    - `loot_information_config.toml` 的 `render_tooltips_on_crouch`（預設 `true`）改成 `false`：蹲下時的說明框會印出 Apotheosis 內部的 `APOTH_REMOVE_MARKER`。名稱與稀有度照樣顯示。
 
 ### Create 後勤
 

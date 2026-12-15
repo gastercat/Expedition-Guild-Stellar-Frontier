@@ -1,0 +1,72 @@
+# Don't change this! Version used to track needed updates.
+version = 0
+
+[equipmentRegister]
+by_name = [
+    "tacz:modern_kinetic_gun",
+    "egsf:corona_judgment",
+    "egsf:ice_dragonsteel_staff",
+    "apprenticecodex:pastel_staff",
+    "apprenticecodex:multicast_echo_staff",
+    "apprenticecodex:zenith_staff",
+    "apprenticecodex:circuit_heat_staff",
+    "irons_spellbooks:graybeard_staff",
+    "irons_spellbooks:pyrium_staff",
+    "irons_spellbooks:artificer_cane",
+    "irons_spellbooks:ice_staff",
+    "irons_spellbooks:lightning_rod",
+    "irons_spellbooks:blood_staff",
+    "apprenticecodex:archivists_grimoire",
+    "apprenticecodex:ender_grimoire",
+    "apprenticecodex:explorers_codex",
+    "apprenticecodex:isekai_travel_guidebook",
+    "apprenticecodex:spellstained_runic_tablet",
+    "celestisynth:celestial_spell_book",
+    "irons_spellbooks:blaze_spell_book",
+    "irons_spellbooks:copper_spell_book",
+    "irons_spellbooks:cursed_doll_spell_book",
+    "irons_spellbooks:diamond_spell_book",
+    "irons_spellbooks:dragonskin_spell_book",
+    "irons_spellbooks:druidic_spell_book",
+    "irons_spellbooks:evoker_spell_book",
+    "irons_spellbooks:gold_spell_book",
+    "irons_spellbooks:ice_spell_book",
+    "irons_spellbooks:iron_spell_book",
+    "irons_spellbooks:legendary_spell_book",
+    "irons_spellbooks:necronomicon_spell_book",
+    "irons_spellbooks:netherite_spell_book",
+    "irons_spellbooks:rotten_spell_book",
+    "irons_spellbooks:villager_spell_book",
+    "irons_spellbooks:wimpy_spell_book"
+]
+by_tag = [
+    "#minecraft:swords",
+    "#minecraft:axes",
+    "#forge:tools/tridents",
+    "#c:spears",
+    "#c:tools/daggers",
+    "#c:tools/clubs",
+    "#c:tools/hammers",
+    "#c:tools/quarterstaves",
+    "#c:tools/spears",
+    "#c:tools/knife",
+    "#c:tools/spear"
+]
+by_modid = [
+    "weaponmod"
+]
+blacklist_by_name = [
+    "weaponmod:bullet",
+    "weaponmod:cannonball",
+    "weaponmod:shot",
+    "weaponmod:bolt",
+    "weaponmod:shell",
+    "weaponmod:musket-ironpart",
+    "weaponmod:blunder-ironpart",
+    "weaponmod:gun-stock",
+    "weaponmod:mortar-ironpart",
+    "weaponmod:dummy"
+]
+
+[rareCondition]
+rare_ordinal_min = 3
