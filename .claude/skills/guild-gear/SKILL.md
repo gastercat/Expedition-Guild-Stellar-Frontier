@@ -61,6 +61,7 @@ description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色
   - 武器自己有觸發特效時，特效的 script 要先檢查 `global.EG_ENGRAVING.of(stack)`，刻了星紋就停用（照 `eg_thunder_guns.js`）。
   - 用新的物品 ID 時，`kubejs/client_scripts/eg_engraving_tooltip.js` 的 `ET_ITEMS` 也要加，不然描述欄看不到星紋。TaCZ 的槍共用一個 ID，已經有了。
 - [ ] 配方：KubeJS 註冊的物品本來就沒有配方；拿別的 mod 物品當公會裝備時，要在對應的 gates script 移除配方，否則可以提前合成。
+- [ ] Loot Beams：掉在地上要有光柱的話，加進 `config/lootbeams/custom_config.toml` 的 `equipmentRegister.by_name`（武器）或 `light_config.toml` 的 `whitelist_by_name`（稀有品）。劍、斧、弓、防具之外的武器（槍、法杖、法術書）它都不認得。
 - [ ] 名稱與 lang：`kubejs/assets/egsf/lang/` 或槍包自己的 `assets/egsf/lang/`，`zh_tw.json` 和 `en_us.json` 都要有。
 - [ ] 軍需處補發：`kubejs/data/egsf/functions/quartermaster/ch<N>/<class>.mcfunction`。如果它就是這一章該職業的標準武器（日冕聖裁），補發要給它；如果是拿這一章的武器去換的升級（日冕軍令），就不給，弄丟了再換一次。在 PR 寫出選了哪一種。
 - [ ] 文件：`docs/PROGRESSION_OVERVIEW.md` 該職業那一列、`CHANGELOG.md`；用到別的 mod 的資源時寫進 `COMPATIBILITY.md`。

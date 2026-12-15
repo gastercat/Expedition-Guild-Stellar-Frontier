@@ -217,6 +217,18 @@ file = "config/lightmanscurrency/SeasonalEvents.json"
 hash = "8cc4e22e686bb0dff9f03c309d599b72b3d53fdb5bd47052fc5a143505039e3b"
 
 [[files]]
+file = "config/lootbeams/custom_config.toml"
+hash = "caf04efbd37b9f61df448d0d3a2262046543d93e5d5db9b688d67eb706e6cdbc"
+
+[[files]]
+file = "config/lootbeams/light_config.toml"
+hash = "0d7e0731577a0183e9644a354ea5488ed18f7d80ff33ef7fbb9f3bde2207276e"
+
+[[files]]
+file = "config/lootbeams/loot_information_config.toml"
+hash = "96f693329f8b7fae878a00d19f0f7bdef887833018c1a29eacb16820d5e6a95e"
+
+[[files]]
 file = "config/simplyswords_main/loot.json5"
 hash = "6f17d47f31dd2aa872096f296d1d4086fdce2a04981349d94c7e8f743d2b7209"
 
@@ -2766,6 +2778,11 @@ hash = "903352ffbd84d4b95fed905893f4715d9c3f88ec9fff6fb06f6e359e0b839dc3"
 metafile = true
 
 [[files]]
+file = "mods/common-network.pw.toml"
+hash = "da5709533d85150e7149c7339729d90e73750a3b6db07254669acf81727d5bf3"
+metafile = true
+
+[[files]]
 file = "mods/cosmetic-armor-reworked.pw.toml"
 hash = "cfa8aa9c0437721dab2057c932c9cf8ec3d3a11f672040601305238d13df85e8"
 metafile = true
@@ -2873,6 +2890,11 @@ metafile = true
 [[files]]
 file = "mods/ftb-ultimine-forge.pw.toml"
 hash = "95b3a27eadc2854462de996ddce5ff2468771e13ac97c46ed96d41a6edaa056e"
+metafile = true
+
+[[files]]
+file = "mods/fzzy-config.pw.toml"
+hash = "dd18fd6bae21df582b4fffc3dd18a4972e783a859c0295e5ea8582a6617dceb5"
 metafile = true
 
 [[files]]
@@ -2986,6 +3008,11 @@ hash = "646e07186d74573a2fbe26164fb39f037ae614c9ddcda21e969603d825d2aae5"
 metafile = true
 
 [[files]]
+file = "mods/kotlin-for-forge.pw.toml"
+hash = "70a4ecd9d0c04ad20aeb976c1ee28933ce48a0a1f43df42deafaeb2ad7235297"
+metafile = true
+
+[[files]]
 file = "mods/kubejs.pw.toml"
 hash = "ed086cdfde6ba4bb175468a76f3df3b9517aea3fe95b09bed0f1fa70f7caeb6a"
 metafile = true
@@ -3018,6 +3045,11 @@ metafile = true
 [[files]]
 file = "mods/lionfish-api.pw.toml"
 hash = "f3b6b7cd660a91a34a4e18010c9eaacaeb7ff306cadfee14431fa25a15b041ec"
+metafile = true
+
+[[files]]
+file = "mods/loot-beams-refork.pw.toml"
+hash = "cf7321ec4185b83c24d7e87a0c60b83c2b239a354eb9e5b965077f639af101ff"
 metafile = true
 
 [[files]]
@@ -3088,6 +3120,11 @@ metafile = true
 [[files]]
 file = "mods/moonlight.pw.toml"
 hash = "0b3e34715f20c9f0d6d19aa043c3a53c5d3bc70a977da2fdf1651bf5c9b72fb3"
+metafile = true
+
+[[files]]
+file = "mods/nirvana-library.pw.toml"
+hash = "0c1ba5a5132fd6edf388ded862b1251e749156702f3e5a1b929b6a10bf7f6660"
 metafile = true
 
 [[files]]
