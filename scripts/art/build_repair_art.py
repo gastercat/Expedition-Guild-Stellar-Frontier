@@ -17,6 +17,9 @@ How (the same idea as build_stolen_arms_icons.py):
 - The rift kit's saturated purples are turned blue; its dark body stays.
 - The bench faces are square panels on the sheet: cropped and sampled the
   same way to 32x32 (KubeJS block textures, egsf:block/<name>).
+- The sheet has no bottom face. The Project Maintainer asked for the steel of
+  the bench's feet, so the bottom is drawn here: four riveted plates in the
+  feet's colours (FOOT_FACE is sampled from the front of the left foot).
 """
 import colorsys
 import sys
@@ -115,6 +118,43 @@ def face(sheet, box):
     return out
 
 
+# the flat front of the bench's left foot on the sheet
+FOOT_FACE = (152, 825, 185, 870)
+
+
+def bottom(sheet):
+    crop = sheet.crop(FOOT_FACE)
+    pixels = [crop.getpixel((x, y)) for y in range(crop.size[1]) for x in range(crop.size[0])]
+    base = tuple(sum(p[i] for p in pixels) // len(pixels) for i in range(3))
+    light = tuple(min(255, int(c * 1.9)) for c in base)
+    shade = tuple(int(c * 0.6) for c in base)
+    seam = tuple(int(c * 0.38) for c in base)
+    out = Image.new('RGBA', (SIZE, SIZE))
+    o = out.load()
+    half = SIZE // 2
+    for x in range(SIZE):
+        for y in range(SIZE):
+            lx, ly = x % half, y % half
+            if lx == half - 1 or ly == half - 1:
+                c = seam
+            elif lx == 0 or ly == 0:
+                c = light
+            elif lx == half - 2 or ly == half - 2:
+                c = shade
+            else:
+                # a faint diagonal grain so the plate is not one flat colour
+                c = base if (x + 2 * y) % 7 else tuple(int(v * 0.9) for v in base)
+            o[x, y] = c + (255,)
+    for px0 in (0, half):
+        for py0 in (0, half):
+            for rx, ry in ((3, 3), (half - 5, 3), (3, half - 5), (half - 5, half - 5)):
+                o[px0 + rx, py0 + ry] = light + (255,)
+                o[px0 + rx + 1, py0 + ry + 1] = seam + (255,)
+                o[px0 + rx + 1, py0 + ry] = shade + (255,)
+                o[px0 + rx, py0 + ry + 1] = shade + (255,)
+    return out
+
+
 def main():
     sheet = Image.open(sys.argv[1]).convert('RGB')
     made = {}
@@ -124,6 +164,8 @@ def main():
     for name, box in FACES.items():
         made[name] = face(sheet, box)
         made[name].save(f'{BLOCK_TEX}/{name}.png')
+    made['guild_repair_bench_bottom'] = bottom(sheet)
+    made['guild_repair_bench_bottom'].save(f'{BLOCK_TEX}/guild_repair_bench_bottom.png')
     if len(sys.argv) > 2:
         scale = 8
         preview = Image.new('RGBA', (len(made) * (SIZE * scale + 10) + 10, SIZE * scale + 20), (40, 40, 52, 255))

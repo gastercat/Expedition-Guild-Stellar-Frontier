@@ -10,8 +10,8 @@
 //   lower gear.
 // Names come from kubejs/assets/egsf/lang. The kit textures and the bench's
 // top and side faces are cut from a GPT sheet by scripts/art/
-// build_repair_art.py (2026-12-19); the bench's bottom reuses Create's
-// andesite casing.
+// build_repair_art.py (2026-12-19), which also draws the bottom in the
+// steel of the bench's feet.
 //
 // Sources: StartupEvents.registry('item') as in eg_dragonsteel_items.js.
 // StartupEvents.registry('block') with textureAll / texture / hardness /
@@ -37,5 +37,5 @@ StartupEvents.registry('block', event => {
     .tagBlock('minecraft:mineable/pickaxe')
     .textureAll('egsf:block/guild_repair_bench_side')
     .texture('up', 'egsf:block/guild_repair_bench_top')
-    .texture('down', 'create:block/andesite_casing')
+    .texture('down', 'egsf:block/guild_repair_bench_bottom')
 })
