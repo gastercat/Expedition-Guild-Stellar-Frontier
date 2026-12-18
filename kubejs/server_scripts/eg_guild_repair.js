@@ -21,7 +21,12 @@
 // Sources:
 // - BlockEvents.rightClicked, event.block.getId(): eg_dragonsteel.js.
 //   event.player / event.item / event.hand / event.cancel() are
-//   BlockRightClickedEventJS in kubejs-forge-2001.6.5 (javap).
+//   BlockRightClickedEventJS in kubejs-forge-2001.6.5 (javap). event.cancel()
+//   throws EventExit to leave the handler, so it is called after the
+//   try/catch, never inside it (found in the 2026-12-19 smoke test: inside,
+//   the catch swallowed it and the repair code after it never ran).
+// - ItemEvents.rightClicked fires before Item#use: eg_gunner_weak_point.js.
+//   getServer().getTickCount(): same file.
 // - getInventory / getContainerSize / getItem / shrink: eg_guild_gear_gem_refund.js,
 //   eg_stolen_arms.js. isDamageableItem / getMaxDamage / getDamageValue:
 //   eg_gear_durability_warning.js; setDamageValue is the vanilla setter
@@ -98,26 +103,28 @@ function rbKitNeeded(chapter) {
   return (fits.length ? fits[0] : RB_KITS[RB_KITS.length - 1]).name
 }
 
+// Returns true when the click was on the bench, so the caller cancels the
+// vanilla interaction. event.cancel() throws EventExit, so it must not run
+// inside the try/catch below.
 function rbRepair(event) {
-  if (String(event.block.getId()) !== RB_BENCH) return
-  if (String(event.hand) !== 'MAIN_HAND') return
+  if (String(event.block.getId()) !== RB_BENCH) return false
+  if (String(event.hand) !== 'MAIN_HAND') return true
   const player = event.player
   const held = event.item
-  event.cancel()
   const chapter = rbChapter(held)
   if (chapter === 0) {
     player.setStatusMessage(Text.gold('[工程部] 拿著受損的公會裝備點維修台，背包裡要有修補包。一般裝備請用鐵砧。'))
-    return
+    return true
   }
   const damage = held.getDamageValue()
   if (damage <= 0) {
     player.setStatusMessage(Text.gold('[工程部] 這把好好的，不用修。'))
-    return
+    return true
   }
   const found = rbFindKit(player, chapter)
   if (!found) {
     player.setStatusMessage(Text.red(`[工程部] 第 ${chapter} 章的裝備要用${rbKitNeeded(chapter)}或更高級的修補包。`))
-    return
+    return true
   }
   const max = held.getMaxDamage()
   const left = Math.max(0, damage - Math.ceil(max * RB_REPAIR_SHARE))
@@ -125,12 +132,39 @@ function rbRepair(event) {
   held.setDamageValue(left)
   player.setStatusMessage(Text.green(`[工程部] 用掉一個${found.kit.name}，耐久 ${max - left}/${max}。`))
   player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run playsound minecraft:block.smithing_table.use block @s ~ ~ ~ 0.8 1.0`)
+  return true
 }
 
+// Cancelling the block click does not stop the item: the client still sends
+// a use-item packet, so a Simply Swords weapon fired its ability (and went on
+// cooldown) when it touched the bench (Project Maintainer smoke test,
+// 2026-12-19). The bench remembers the server tick of each player's click and
+// cancels that player's item use in the same tick or the next one.
+const RB_ITEM_WINDOW = 1
+const rbClickTick = {}
+
 BlockEvents.rightClicked(event => {
+  let handled = false
   try {
-    rbRepair(event)
+    handled = rbRepair(event)
+    if (handled) rbClickTick[String(event.player.getStringUuid())] = event.player.getServer().getTickCount()
   } catch (e) {
     console.error(`[Expedition Guild] Guild repair bench error: ${e}`)
   }
+  if (handled) event.cancel()
+})
+
+function rbJustClickedBench(player) {
+  const last = rbClickTick[String(player.getStringUuid())]
+  return last !== undefined && player.getServer().getTickCount() - last <= RB_ITEM_WINDOW
+}
+
+ItemEvents.rightClicked(event => {
+  let blocked = false
+  try {
+    blocked = rbJustClickedBench(event.player)
+  } catch (e) {
+    console.error(`[Expedition Guild] Guild repair bench item error: ${e}`)
+  }
+  if (blocked) event.cancel()
 })
