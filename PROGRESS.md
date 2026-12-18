@@ -14,7 +14,7 @@
 - `v1.0.0` 已於 2026-12-09 發佈：Ch0–5 小而完整，以 Ice and Fire CE 的火龍作為結局。
 - `v1.1.0` 已於 2026-12-12 發佈：Ch6「龍族的回應」開放、公會經濟（星輝幣、合約板、軍需處、Lightman's Currency）、Ch0／Ch1 改成實際動作與職業試煉、Farmer's Delight 食物線、Celestial Artifacts 星界池。Ch7–11 仍在任務書中隱藏。兩版的 runtime 測試都是 `PARTIAL`。
 - `v1.2.0` 已於 2026-12-13 發佈：補完 Ch6 的防具、星紋、法術與詞綴教學。
-- 2026-12-17 試玩回饋（Project Maintainer 定了實作順序，跟下面 Ch7 的先後還沒定）：Ch2 公會配給（[`12`](docs/design/12_EGSF_Chapter_Content.md) §1，已做）→ 子彈與擴容彈匣（已做，[`11`](docs/design/11_EGSF_Guild_Arsenal.md) §11）→ 公會維修台與槍耐久（`11` §10，維修台已做；槍耐久 mod 跟 TaCZ 不相容已撤掉，待重選；鐵砧與經驗修補還沒關）→ 法術進修（`11` §1）→ 槍的時代外觀與配件課（`11` §11）→ 前鋒單線三型態（`11` §2）→ Create 擴充（[`04`](docs/design/04_EGSF_System_Integration.md) §2）→ 其餘熟練度與 Transmog（`11` §1）。倉儲（Tom's Simple Storage，`04` §3）與食物產線（Central Kitchen，`04` §9）方向已定，還沒排進順序。
+- 2026-12-17 試玩回饋（Project Maintainer 定了實作順序，跟下面 Ch7 的先後還沒定）：Ch2 公會配給（[`12`](docs/design/12_EGSF_Chapter_Content.md) §1，已做）→ 子彈與擴容彈匣（已做，[`11`](docs/design/11_EGSF_Guild_Arsenal.md) §11）→ 公會維修台與槍耐久（`11` §10，維修台已做；槍耐久 mod 跟 TaCZ 不相容已撤掉，待重選；鐵砧修理與經驗修補已關）→ 法術進修（`11` §1）→ 槍的時代外觀與配件課（`11` §11）→ 前鋒單線三型態（`11` §2）→ Create 擴充（[`04`](docs/design/04_EGSF_System_Integration.md) §2）→ 其餘熟練度與 Transmog（`11` §1）。倉儲（Tom's Simple Storage，`04` §3）與食物產線（Central Kitchen，`04` §9）方向已定，還沒排進順序。
 - 下一步（Project Maintainer 2026-12-13 決定先做 Ch7）：
   1. **Ch7「月球上有人在回話」**：造火箭、登月、把月球前哨站修到 C 級，Boss 是先驅者；大數字顯示並行做。設計、要先做的探針與實作順序見 [`12`](docs/design/12_EGSF_Chapter_Content.md) §3，尚未實作。火星以後留給 Ch8，其他 Cataclysm Boss（咒翼靈骸、利維坦、斯庫拉等）還沒排。
   2. **多人測試與修正**：約得到人時再做，用 `/server-pack` 從 `v1.2.0`（`9ddec07`）開服，補完下面「還沒在遊戲內測試」的清單，見「多人測試要做」。

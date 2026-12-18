@@ -2533,6 +2533,10 @@ file = "kubejs/server_scripts/eg_guild_gear_gem_refund.js"
 hash = "b63c7f349348bae024e4c3bbc39ed45d2979c54abaffbef05b7ec6ec79fb88e1"
 
 [[files]]
+file = "kubejs/server_scripts/eg_guild_gear_no_mending.js"
+hash = "bc066414c00573e716bf3ff348e26bea40b321a389ec9becad8d04adefcaafb4"
+
+[[files]]
 file = "kubejs/server_scripts/eg_guild_repair.js"
 hash = "2bf99277f8887b171a2adb7506eafff70bf6f2fd28b3c39f2dadcaf74b8a99ea"
 
@@ -2671,6 +2675,10 @@ hash = "bc17859bc4f054957c2ce8620c5efdecbb1a2cfa7c9ad25eb18b4ab27e84f628"
 [[files]]
 file = "kubejs/startup_scripts/eg_frost_staff.js"
 hash = "49241a5ad1c61da1c6f427b01b41801281ab396a144c064144cda9bf3e69fab2"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_guild_gear_anvil.js"
+hash = "11b532a50a1d434cb043ff77b0d8e757d95d3f72e3c28842fc3d8f6a9e75d1c7"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_gear_sockets.js"
