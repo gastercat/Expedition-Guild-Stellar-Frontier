@@ -340,15 +340,18 @@ TaCZ `1.2.0` 的 KubeJS 事件可以取得子彈打中方塊與生物的時機�
 
 ## 10. 公會裝備維修（2026-12-17 定）
 
-狀態：槍耐久、修補包與公會維修台 2026-12-18 實作（`eg_guild_repair.js`），停用經驗修補與鐵砧修理未實作（下一個 PR）。
+狀態：修補包與公會維修台 2026-12-18 實作（`eg_guild_repair.js`），只修公會裝備。槍耐久撤掉了（見下），停用經驗修補與鐵砧修理未實作。
 
 實作與原設計不同的地方（Project Maintainer 2026-12-18 定）：
 
 - 維修台不接 Create 動力，放下就能用。Create 的部分在修補包：機械手把安山合金裝到鐵板上是鐵製修補包（Ch1–3），再裝裂隙通量是裂隙修補包（Ch4），再裝龍骨粉是龍骨修補包（Ch5–6）。一次修 1/4 耐久，維修台挑背包裡最便宜、修得了的那一種。
-- 槍耐久用 TACZ: Durability（Modrinth `tacz-durability` 2.2.2，mod ID `gundb`），不是 CurseForge 版。它的耐久存在原版 `Damage`，所以維修台修槍跟修公會裝備是同一套邏輯。
-- 配件不磨損。卡彈與數值衰減都改成耐久低於 30% 才開始（預設卡彈 85%、衰減 90%），卡彈機率與最大衰減都是預設的一半，平常的平衡不受影響，只當「該修了」的訊號。它自帶的鐵砧修理用無法取得的修理材料關掉。覆寫在 `kubejs/data/gundb/gundb/`。
-- 維修台由後勤設施「維修間：公會維修台」介紹，前置是工坊。格洛克從 Ch1 就會磨損，所以 Ch2 公會配給每人附兩個鐵製修補包（Project Maintainer 2026-12-18 定）。
-- 下一個 PR 要注意：槍沒有 `EgGear`，但現在也能上經驗修補，鐵砧也可能接受兩把同 `GunId` 的槍合併。停用經驗修補與鐵砧修理時，要把 `tacz:modern_kinetic_gun` 一起算進去。
+- 維修台由後勤設施「維修間：公會維修台」介紹，前置是工坊。Ch2 公會配給每人附兩個鐵製修補包。
+
+槍耐久（2026-12-19 撤掉，待重新選方案）：
+
+- #310 加了 TACZ: Durability 2.2.2（Modrinth `tacz-durability`，mod ID `gundb`），Project Maintainer 第一次開 client 就崩潰：它的 client mixin `InspectKeybindHook` 掛在 TaCZ `InspectKey` 上，預期 `(InputEvent$Key)`，TaCZ 1.2.0-hotfix 是 `onInspectPress()Z`，descriptor 對不上（`InvalidInjectionException`）。Dedicated server 不載 client mixin，所以 CI 與本機 server 都沒抓到。2.1.0 一樣；1.8.2 以前是另一套實作（mod ID `gundurability`、JasonConfig 設定），沒測過。
+- 當時定的參數留作下次參考：配件不磨損；卡彈與數值衰減都從耐久 30% 才開始，機率與最大衰減減半；機槍耐久 2000；沒有排除卡彈動畫的槍不卡彈；耐久存在原版 `Damage`，維修台修槍的程式已經寫好（`rbChapter` 的槍分支）。
+- 下次選方案要注意：先開 client 確認能進主選單；自訂槍種（日冕軍令 · 淬火的 `egsf_relic`）不能讓它丟例外；槍沒有 `EgGear`，停用經驗修補與鐵砧修理時要把 `tacz:modern_kinetic_gun` 算進去。
 
 起因：Project Maintainer 不想讓玩家靠經驗修補修公會裝備。公會裝備多半不能再合成，2026-12-08 起只有耐久警告（`eg_gear_durability_warning.js`）提醒玩家自己去鐵砧修。
 

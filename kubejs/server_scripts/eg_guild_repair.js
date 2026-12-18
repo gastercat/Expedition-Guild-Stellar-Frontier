@@ -4,9 +4,12 @@
 // guild gear and guns are repaired with repair kits at the guild repair
 // bench, not with XP at the anvil. The bench keeps every NBT tag (affixes,
 // gems, EgGear, engravings): only the damage value changes.
-// - What it repairs: TaCZ guns (TACZ: Durability stores their wear in the
-//   vanilla Damage tag) and the guild gear table global.EG_GEAR
+// - What it repairs: the guild gear table global.EG_GEAR
 //   (startup_scripts/eg_weapon_penalty.js). Other gear keeps the anvil.
+//   TaCZ guns are handled too, but only once a mod makes them damageable:
+//   TACZ: Durability 2.2.2 was added on 2026-12-18 and removed on 2026-12-19
+//   (its client mixin crashes on TaCZ 1.2.0-hotfix), so guns have no
+//   durability for now and isDamageableItem() turns them away.
 // - Kit tier by the gear's chapter: Ch1-3 iron, Ch4 rift, Ch5-6 dragon. A
 //   higher kit fixes lower gear; the bench uses the cheapest kit that fits.
 //   A gun no quest hands out counts as Ch1.
@@ -103,7 +106,7 @@ function rbRepair(event) {
   event.cancel()
   const chapter = rbChapter(held)
   if (chapter === 0) {
-    player.setStatusMessage(Text.gold('[工程部] 拿著受損的公會裝備或槍點維修台，背包裡要有修補包。一般裝備請用鐵砧。'))
+    player.setStatusMessage(Text.gold('[工程部] 拿著受損的公會裝備點維修台，背包裡要有修補包。一般裝備請用鐵砧。'))
     return
   }
   const damage = held.getDamageValue()
