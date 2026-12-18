@@ -146,7 +146,7 @@ hash = "ef5bd271d96f9652641761fadf6c58a7fb2613aadbc5cd84f80652731280c5e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/quartermaster.snbt"
-hash = "dda299e80c2100981a71ac32140de368fc90e6efd0384aa5139b3accf7fc0779"
+hash = "e064fe8d2812475aa230fe981f28bb0f52ef92106b3d1684b0a4ff23ad3e2efb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
@@ -2578,7 +2578,11 @@ hash = "811f1445f694a7b8dd3bf05d3aa29916e38ea0b7c98f253c0299917291fa5901"
 
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_gates.js"
-hash = "6f8b7cfdbf81caafddd0ee2ee4648da0866e91bc4d901fd1e0b0f68d3464d591"
+hash = "656710db8aa580fccb9b78c9cb9a6984d98188a2cb7b4a6a7e485b942853b815"
+
+[[files]]
+file = "kubejs/server_scripts/eg_tacz_mags.js"
+hash = "615c17e1c08b829a3112bd5e760e8391a3a2067cb73c4ad5740a6020e612e4b0"
 
 [[files]]
 file = "kubejs/server_scripts/eg_thunder_guns.js"
