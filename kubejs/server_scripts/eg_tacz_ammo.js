@@ -43,7 +43,9 @@ const TINY_GUNPOWDER = { item: 'createtaczauto:tiny_gunpowder_pile' }
 // The Project Maintainer chose the old Ammo Workbench ratios (2026-12-18),
 // scaled down to fit a crafting grid:
 // - 9mm: 10 copper + 2 gunpowder -> 50, so 5 + 1 -> 25.
-// - .45 ACP: 10 copper + 2 gunpowder -> 30, so 5 + 1 -> 15.
+// - .45 ACP: 10 copper + 2 gunpowder -> 30, so 5 + 1 -> 15, plus 1 iron
+//   nugget for the heavier bullet: without it the .45 recipe has exactly the
+//   9mm ingredients and shadows it (Project Maintainer smoke test, 2026-12-19).
 // - 12g: 15 copper + 6 gunpowder + 18 iron nuggets -> 18 is 13 items even at
 //   a third, so the nuggets become 1 iron ingot (9 nuggets instead of 6):
 //   5 + 2 + 1 ingot -> 6. A touch more iron than before, never cheaper.
@@ -54,7 +56,7 @@ const COPPER = { tag: 'forge:ingots/copper' }
 const GUNPOWDER = { tag: 'forge:gunpowder' }
 const HAND_LOADED = [
   ['9mm', 'tacz:9mm', 25, [COPPER, COPPER, COPPER, COPPER, COPPER, GUNPOWDER]],
-  ['45acp', 'tacz:45acp', 15, [COPPER, COPPER, COPPER, COPPER, COPPER, GUNPOWDER]],
+  ['45acp', 'tacz:45acp', 15, [COPPER, COPPER, COPPER, COPPER, COPPER, GUNPOWDER, { tag: 'forge:nuggets/iron' }]],
   ['12g', 'tacz:12g', 6, [COPPER, COPPER, COPPER, COPPER, COPPER, GUNPOWDER, GUNPOWDER, { tag: 'forge:ingots/iron' }]]
 ]
 

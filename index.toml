@@ -98,7 +98,7 @@ hash = "4225774e975d0264f38df6c5b64fb2e5c2e0c97dab0ec2ecae00b9fe4e493a7d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "9179b2af6336edee62effb20294626832e80ea4228ae8cd2a8f4c39960dd746e"
+hash = "1fbe046f6589b60d7ad9908e1867178e209e8ebc4e8762242be19b5e83e79c26"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
@@ -2522,7 +2522,7 @@ hash = "b63c7f349348bae024e4c3bbc39ed45d2979c54abaffbef05b7ec6ec79fb88e1"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_repair.js"
-hash = "e8a4a9b84cc8d185e16459352a28047e08db2223f0e835274a3f14d901cabaea"
+hash = "2bf99277f8887b171a2adb7506eafff70bf6f2fd28b3c39f2dadcaf74b8a99ea"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_tier.js"
@@ -2594,7 +2594,7 @@ hash = "324c4f462034bb888609484d96ace23cb751c47ba1592d957496fdf88cfd322d"
 
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_ammo.js"
-hash = "811f1445f694a7b8dd3bf05d3aa29916e38ea0b7c98f253c0299917291fa5901"
+hash = "4bfa3d1b8424449618bfe83f778ac67a8c1dd5dfa13d07830d814ffd2e3b5982"
 
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_gates.js"
