@@ -29,6 +29,14 @@ callback 的情況：把邏輯抽到具名的一般 function，callback 只負�
 執行時會丟 TypeError 或 AbstractMethodError，而且常被 try/catch 吞掉，看起來像「沒效果」。
 已知會失敗的方法列在 UNMAPPED_METHODS，抓 `.方法名(` 的呼叫（註解與字串裡的不算）。
 
+第三條規則（2026-12-19 加）：`event.cancel()`（以及 `success`、`exit`，帶不帶值都一樣）靠丟
+`dev.latvian.mods.kubejs.event.EventExit` 結束 handler。寫在 `try { }` 裡，例外被自己的 catch
+接住，事件沒有取消，後面的程式也被跳過。這個坑 2026-12-08 就寫進 VERIFIED_FORMATS.md，
+卻又在 kubejs/server_scripts/eg_guild_repair.js（#310）重犯：`rbRepair` 裡的 `event.cancel()`
+在 callback 的 try 裡被呼叫，公會維修台一直沒反應，直到 2026-12-19 的 smoke test 才發現。
+所以除了字面上在 try 本體裡的呼叫，也抓「同檔案的具名 function 會結束事件，又在 try 裡被呼叫」。
+修法：把 `cancel()` 移到 try/catch 後面，例如 handler 最後一行 `if (handled) event.cancel()`。
+
 用法：python3 scripts/check_kubejs_rhino.py [檔案或資料夾 ...]
 （不給參數時掃 kubejs/startup_scripts、server_scripts、client_scripts）
 """
@@ -74,6 +82,12 @@ UNMAPPED_METHODS = {
         "2026-12-11 #236，TypeError 叫不到方法",
     ),
 }
+
+# KubeJS 2001 的 EventJS 裡靠丟 EventExit 結束 handler 的方法（帶不帶值都一樣），
+# 2026-12-19 用 javap 查 kubejs-forge-2001.6.5-build.26.jar 確認。
+EVENT_EXIT_METHODS = {"cancel", "success", "exit"}
+# 接收者名稱像事件才算：`event`、`e`、`ev`、`evt`，或以 event 結尾（`hurtEvent`）。
+EVENT_RECEIVER_RE = re.compile(r"^(e|ev|evt|\w*event)$", re.IGNORECASE)
 
 IDENT_RE = re.compile(r"[A-Za-z_$][A-Za-z0-9_$]*")
 NUMBER_RE = re.compile(r"\d[\w.]*")
@@ -264,27 +278,7 @@ def check_source(src):
             continue
 
         if tok.kind == "punct" and v == "{":
-            kind = "object"
-            if prev is None or prev.value in (";", "{", "}"):
-                kind = "block"
-            elif prev.value == "=>":
-                kind = "func"
-            elif prev.value == ")":
-                if last_paren_opener == "catch":
-                    kind = "catch"
-                elif last_paren_opener in TRANSPARENT_PAREN_KEYWORDS:
-                    kind = "object"
-                elif last_paren_opener in CONTROL_PAREN_KEYWORDS:
-                    kind = "block"
-                else:
-                    kind = "func"
-            elif prev.kind == "ident" and prev.value in CONTROL_BARE_KEYWORDS:
-                kind = "block"
-            elif prev.value == ":" and _after_case_label(tokens, idx - 1):
-                kind = "block"  # switch 的 `case x: { ... }`
-            elif prev.kind == "ident" and prev.value not in REGEX_PRECEDING_KEYWORDS:
-                # `class X {`、`X extends Y {` 之類，或標籤後的區塊。當作不透明的區塊處理。
-                kind = "object" if idx >= 2 and tokens[idx - 2].value in ("class", "extends") else "block"
+            kind = _classify_brace(tokens, idx, last_paren_opener)
             if kind == "func":
                 is_cb = prev.value == "=>" or _is_function_expression(tokens, last_paren_idx)
                 braces.append(("func", Func(tok.line, is_cb)))
@@ -352,6 +346,127 @@ def check_unmapped_methods(src):
     return hits
 
 
+def _classify_brace(tokens, idx, last_paren_opener):
+    """`{` 是函式本體（'func'）、控制區塊（'block'）、catch 本體（'catch'）還是物件字面量（'object'）。
+
+    last_paren_opener：`{` 前面若是 `)`，那組小括號的 `(` 前面是什麼 token。
+    """
+    prev = tokens[idx - 1] if idx > 0 else None
+    if prev is None or prev.value in (";", "{", "}"):
+        return "block"
+    if prev.value == "=>":
+        return "func"
+    if prev.value == ")":
+        if last_paren_opener == "catch":
+            return "catch"
+        if last_paren_opener in TRANSPARENT_PAREN_KEYWORDS:
+            return "object"
+        if last_paren_opener in CONTROL_PAREN_KEYWORDS:
+            return "block"
+        return "func"
+    if prev.kind == "ident" and prev.value in CONTROL_BARE_KEYWORDS:
+        return "block"
+    if prev.value == ":" and _after_case_label(tokens, idx - 1):
+        return "block"  # switch 的 `case x: { ... }`
+    if prev.kind == "ident" and prev.value not in REGEX_PRECEDING_KEYWORDS:
+        # `class X {`、`X extends Y {` 之類，或標籤後的區塊。當作不透明的區塊處理。
+        return "object" if idx >= 2 and tokens[idx - 2].value in ("class", "extends") else "block"
+    return "object"
+
+
+def check_event_exit_in_try(src):
+    """回傳 (行號, 方法名, 經由的函式名稱或 None) 清單：在 `try { }` 本體裡結束事件。
+
+    KubeJS 2001 的 EventJS.cancel／success／exit（帶不帶值都一樣）靠丟 EventExit 結束 handler，
+    在 try 裡會被自己的 catch 接住。兩種情況都抓：
+    - 直接：`event.cancel()` 在字面上位於某個 `try { }` 本體裡（不管中間隔了幾層區塊或 callback）。
+    - 間接：同一個檔案裡的具名 function 宣告（可以再經過其他 function）會結束事件，
+      而它在 `try { }` 本體裡被呼叫（#310 的 rbRepair 就是這樣）。
+    `try` 後面、catch／finally 裡的呼叫不算。只看接收者名稱像事件的呼叫（EVENT_RECEIVER_RE），
+    避免把排程任務之類的 `.cancel()` 誤報。跨檔案呼叫的 helper 抓不到。
+    """
+    tokens = tokenize(src)
+    # 大括號堆疊：(kind, 是否 try 本體, 具名 function 宣告的名稱或 None)。
+    braces = []
+    parens = []
+    last_paren_opener = None
+    last_paren_idx = None
+    direct = []  # (line, method)
+    exits_in = {}  # 函式名稱 → 第一個結束事件的方法名
+    calls_in = {}  # 函式名稱 → 它呼叫的名稱集合
+    calls_in_try = []  # (line, 被呼叫的名稱)
+
+    def in_try():
+        return any(b[1] for b in braces)
+
+    def current_func():
+        for _, _, name in reversed(braces):
+            if name:
+                return name
+        return None
+
+    for idx, tok in enumerate(tokens):
+        prev = tokens[idx - 1] if idx > 0 else None
+        nxt = tokens[idx + 1] if idx + 1 < len(tokens) else None
+        v = tok.value
+        if tok.kind == "punct" and v == "(":
+            parens.append((prev.value if prev is not None else None, idx))
+            continue
+        if tok.kind == "punct" and v == ")":
+            last_paren_opener, last_paren_idx = parens.pop() if parens else (None, None)
+            continue
+        if tok.kind == "punct" and v == "{":
+            kind = _classify_brace(tokens, idx, last_paren_opener)
+            is_try = prev is not None and prev.kind == "ident" and prev.value == "try"
+            name = None
+            if kind == "func" and prev is not None and prev.value == ")" and last_paren_idx is not None:
+                j = last_paren_idx - 1
+                if (j >= 1 and tokens[j].kind == "ident" and tokens[j - 1].value == "function"
+                        and not _is_function_expression(tokens, last_paren_idx)):
+                    name = tokens[j].value
+            braces.append((kind, is_try, name))
+            continue
+        if tok.kind == "punct" and v == "}":
+            if braces:
+                braces.pop()
+            continue
+        if tok.kind != "ident" or nxt is None or nxt.value != "(":
+            continue
+        if (v in EVENT_EXIT_METHODS and prev is not None and prev.value in (".", "?.")
+                and idx >= 2 and tokens[idx - 2].kind == "ident"
+                and EVENT_RECEIVER_RE.match(tokens[idx - 2].value)):
+            if in_try():
+                direct.append((tok.line, v))
+            else:
+                func = current_func()
+                if func:
+                    exits_in.setdefault(func, v)
+            continue
+        if prev is not None and prev.value in (".", "?.", "function"):
+            continue
+        func = current_func()
+        if func:
+            calls_in.setdefault(func, set()).add(v)
+        if in_try():
+            calls_in_try.append((tok.line, v))
+
+    # 會結束事件的函式：自己結束，或呼叫了會結束事件的函式（取到不再增加為止）。
+    changed = True
+    while changed:
+        changed = False
+        for func, callees in calls_in.items():
+            if func in exits_in:
+                continue
+            for callee in callees:
+                if callee in exits_in:
+                    exits_in[func] = exits_in[callee]
+                    changed = True
+                    break
+    hits = [(line, method, None) for line, method in direct]
+    hits += [(line, exits_in[name], name) for line, name in calls_in_try if name in exits_in]
+    return sorted(hits)
+
+
 def _is_function_expression(tokens, open_paren_idx):
     """`) {` 的 `(` 是不是 function 運算式（`function (…) {`、`x = function foo(…) {`）的參數列。
 
@@ -405,6 +520,7 @@ def iter_files(args):
 def main(argv):
     failures = 0
     method_failures = 0
+    exit_failures = 0
     for path in iter_files(argv[1:]):
         src = path.read_text(encoding="utf-8")
         try:
@@ -433,13 +549,24 @@ def main(argv):
                 f"{rel}:{line}: 呼叫了 `.{method}(`，KubeJS 不會重新對應這個原版方法，"
                 f"執行時會失敗（常被 try/catch 吞掉，看起來像沒效果）。{fix}。來源：{source}。"
             )
+        for line, method, via in check_event_exit_in_try(src):
+            exit_failures += 1
+            how = f"`event.{method}()`" if via is None else f"`{via}()`（裡面會呼叫 `event.{method}()`）"
+            print(
+                f"{rel}:{line}: 在 try 本體裡呼叫了 {how}，它會丟 EventExit，被自己的 catch 接住，"
+                f"事件不會被取消，後面的程式也被跳過。把 `{method}()` 移到 try/catch 後面"
+                f"（例如 handler 最後一行 `if (handled) event.{method}()`）。"
+                f"見 docs/collaboration/VERIFIED_FORMATS.md 提到 EventExit 的那一條。"
+            )
+    if exit_failures:
+        print(f"\n共 {exit_failures} 個在 try 裡結束事件的呼叫（cancel／success／exit 會丟 EventExit）。")
     if method_failures:
         print(f"\n共 {method_failures} 個 KubeJS 叫不到的原版方法呼叫（清單見本 script 的 UNMAPPED_METHODS）。")
     if failures:
         print(f"\n共 {failures} 個 Rhino 區塊宣告問題（規則見 docs/collaboration/VERIFIED_FORMATS.md 的 Rhino 段落）。")
-    if failures or method_failures:
+    if failures or method_failures or exit_failures:
         return 1
-    print("KubeJS Rhino 區塊宣告與原版方法檢查通過。")
+    print("KubeJS Rhino 區塊宣告、原版方法與 EventExit 檢查通過。")
     return 0
 
 
