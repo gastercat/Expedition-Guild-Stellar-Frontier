@@ -7,6 +7,7 @@
 | `extended_mag`、`grip`、`laser`、`muzzle`、`scope`、`stock` | 只寫 `"enabled": false` | 配件一次買斷、可以轉手，不磨損 |
 | `pistol`、`smg`、`rifle`、`shotgun`、`sniper`、`mg`、`rpg` | `RepairItem` 改成 `minecraft:barrier` | 關掉它自帶的鐵砧修理，槍只送公會維修台（`kubejs/server_scripts/eg_guild_repair.js`）。`RepairItem` 是必填，不能拿掉 |
 | 同上，有卡彈的槍 | `JamThreshold` 0.3（原本 0.85）、`JamChance` 減半 | 卡彈只當「該修了」的提示。機率是 `JamChance ×((門檻 − 耐久比例)／門檻)²`，耐久比例在門檻以上不會卡 |
+| 同上，全部 `Stats` | `ReductionThreshold` 降到 0.3、`MaxReduction` 減半 | 耐久 30% 以上數值完全不變，跟卡彈同一個門檻 |
 | `mg` | `MaxDurability` 2000（原本 1000） | 轟鳴一條彈鏈 200 發 |
 
 其他欄位照原檔。mod 升級時，要拿新版的原檔重做一次。`data/gundb/gundb/tacz/` 底下 7 把單槍的設定沒有覆寫，那些槍任務不發。

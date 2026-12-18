@@ -7,8 +7,8 @@
   "Stats": [
     {
       "Type": "AmmoSpeed",
-      "ReductionThreshold": 0.75,
-      "MaxReduction": 0.4
+      "ReductionThreshold": 0.3,
+      "MaxReduction": 0.2
     },
     {
       "Type": [
@@ -16,20 +16,20 @@
         "Recoil",
         "ArmorIgnore"
       ],
-      "ReductionThreshold": 0.75,
-      "MaxReduction": 0.5
+      "ReductionThreshold": 0.3,
+      "MaxReduction": 0.25
     },
     {
       "Type": "RPM",
-      "ReductionThreshold": 0.8,
-      "MaxReduction": 0.75
+      "ReductionThreshold": 0.3,
+      "MaxReduction": 0.375
     },
     {
       "Type": [
         "ADS"
       ],
-      "ReductionThreshold": 0.9,
-      "MaxReduction": 0.8
+      "ReductionThreshold": 0.3,
+      "MaxReduction": 0.4
     }
   ]
 }

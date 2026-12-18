@@ -10,8 +10,8 @@
         "AmmoSpeed",
         "Inaccuracy"
       ],
-      "ReductionThreshold": 0.65,
-      "MaxReduction": 0.6
+      "ReductionThreshold": 0.3,
+      "MaxReduction": 0.3
     },
     {
       "Type": [
@@ -20,13 +20,13 @@
         "ArmorIgnore",
         "ADS"
       ],
-      "ReductionThreshold": 0.9,
-      "MaxReduction": 0.5
+      "ReductionThreshold": 0.3,
+      "MaxReduction": 0.25
     },
     {
       "Type": "RPM",
-      "ReductionThreshold": 0.8,
-      "MaxReduction": 0.4
+      "ReductionThreshold": 0.3,
+      "MaxReduction": 0.2
     }
   ],
   "JamThreshold": 0.3

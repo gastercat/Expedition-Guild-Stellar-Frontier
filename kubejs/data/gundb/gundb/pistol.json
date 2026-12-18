@@ -8,28 +8,28 @@
   "Stats": [
     {
       "Type": "AmmoSpeed",
-      "ReductionThreshold": 0.8,
-      "MaxReduction": 0.75
+      "ReductionThreshold": 0.3,
+      "MaxReduction": 0.375
     },
     {
       "Type": [
         "Damage",
         "ADS"
       ],
-      "ReductionThreshold": 0.9,
-      "MaxReduction": 0.4
+      "ReductionThreshold": 0.3,
+      "MaxReduction": 0.2
     },
     {
       "Type": "RPM",
-      "ReductionThreshold": 0.8,
-      "MaxReduction": 0.5
+      "ReductionThreshold": 0.3,
+      "MaxReduction": 0.25
     },
     {
       "Type": [
         "Recoil"
       ],
-      "ReductionThreshold": 0.9,
-      "MaxReduction": 1.0
+      "ReductionThreshold": 0.3,
+      "MaxReduction": 0.5
     }
   ],
   "JamThreshold": 0.3

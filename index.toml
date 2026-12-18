@@ -94,7 +94,7 @@ hash = "46996c759015fe863abc8d11543461fc7fce1a0636e354764ff86fc36c54361e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/2.snbt"
-hash = "42f902465abe7d3a5a1acfa648423df241f36659cb937c1c887336edd8df68cc"
+hash = "d1d39190fe231a831635965edac05c31a0cf587d7c081bf659e2b08e7dac08b5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
@@ -1882,7 +1882,7 @@ hash = "d7bfeaa705186851c6657b77d7210cca76ab8baa022e33adcdd2b520cfe50d4c"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ration/ch2.mcfunction"
-hash = "9676e8fc6e50ccd77ce871ab6a3912b01742d3defda564cf1afb0caba4676785"
+hash = "5145e8abad00e69d4f366b38c2dbd382cf484a5fe18206754677945d3abdd8a9"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch4_dead_king.json"
@@ -2206,39 +2206,39 @@ hash = "a79efd912c812c8baf6ce3eb4baaa68e0166373b70b347b84741ad48c1ed75a1"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/daffas_arsenal/ak472nd.json"
-hash = "7f74375182b0bf5283ecbbf84f35de087f259bc77a66c8469c980de3485235ed"
+hash = "16a5827c75d2c7884910fcbd5307b43892a4e5e2a6875991b722da22f9d48347"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/daffas_arsenal/hk417.json"
-hash = "7f74375182b0bf5283ecbbf84f35de087f259bc77a66c8469c980de3485235ed"
+hash = "16a5827c75d2c7884910fcbd5307b43892a4e5e2a6875991b722da22f9d48347"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/dmr.json"
-hash = "b4a90c98e5bb881c8d1cbe215151b485bf41715addff2e3851520648dde7f07a"
+hash = "09d74c5dc9f3689590a1991d3be42fb20e5d700ee8b1fb2c96409c691e4e6297"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/egsf/corona_decree.json"
-hash = "7f74375182b0bf5283ecbbf84f35de087f259bc77a66c8469c980de3485235ed"
+hash = "16a5827c75d2c7884910fcbd5307b43892a4e5e2a6875991b722da22f9d48347"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/egsf/corona_decree_tempered.json"
-hash = "7f74375182b0bf5283ecbbf84f35de087f259bc77a66c8469c980de3485235ed"
+hash = "16a5827c75d2c7884910fcbd5307b43892a4e5e2a6875991b722da22f9d48347"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/egsf/dual_mac10.json"
-hash = "5a9a0fef7b0f2785ff4a6dd7b06b42ff5222825f0939f1ba10a397a8be3a3afd"
+hash = "d894a55f5cd3bd0a1346d4044ea3f183c6e11dc0aabde0c5fb007af0908c3f46"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/egsf/mg3.json"
-hash = "4989b74482b8505d103acf7f91eb7cd61ec3eae82511a043756e02a01b025c3b"
+hash = "012d30ca4d2168faf21407587f71f7137d6c223dd9dd4c2def1d5b36be6d7a05"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/egsf/thunder_assault.json"
-hash = "7f74375182b0bf5283ecbbf84f35de087f259bc77a66c8469c980de3485235ed"
+hash = "16a5827c75d2c7884910fcbd5307b43892a4e5e2a6875991b722da22f9d48347"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/egsf/thunder_marksman.json"
-hash = "b40730ad6d8faeeef05fddf2b35700980104c64e9ce240beb8ebf1538c5ac4eb"
+hash = "3ac2dd635255519c1f90eef58b494d14a69f7646d00a6a8875ccfcbecae691ea"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/extended_mag.json"
@@ -2254,7 +2254,7 @@ hash = "4a30c9be3f878a9b2ecf59f5e0ada934c9d7e390f09c232597a46d5b4e929a50"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/mg.json"
-hash = "b327e127e658de0386c46bc5f3e0cf43c6fcdf7d8de2def64d7fc27f67dbdeaf"
+hash = "37302a4fed895803f88805779b5e232b0dd9ae56898babfe6e05eae244d8bf4b"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/muzzle.json"
@@ -2262,15 +2262,15 @@ hash = "4a30c9be3f878a9b2ecf59f5e0ada934c9d7e390f09c232597a46d5b4e929a50"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/pistol.json"
-hash = "dcc5e4847ee8933471f1936c93ee4ceba2f01bbf4556888886cc4ddb7f384630"
+hash = "c60a91aa9a97646bf1fd8a99cfed751550d349982299fd6b9ce3c8175800de5d"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/rifle.json"
-hash = "b4a90c98e5bb881c8d1cbe215151b485bf41715addff2e3851520648dde7f07a"
+hash = "09d74c5dc9f3689590a1991d3be42fb20e5d700ee8b1fb2c96409c691e4e6297"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/rpg.json"
-hash = "6a488e5d080f349dc1f3862706aa3c6267f5ee0117dd74bf4e7328053b06138c"
+hash = "a35c11316e625ced43cce34cd0c99e521fb6fe13456b46ccc531aaa495d25f39"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/scope.json"
@@ -2278,15 +2278,15 @@ hash = "4a30c9be3f878a9b2ecf59f5e0ada934c9d7e390f09c232597a46d5b4e929a50"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/shotgun.json"
-hash = "78bf5243738b3c8d9c13291379ee7aaf41322038a7d4181186cf241b2a60fbc8"
+hash = "e01d95784b916d024b13d8d32d474290b9f63228d02ca190b6b910d06d744f00"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/smg.json"
-hash = "2a2e9dd36ad5ba1156938b53cbbadf999506f61196818ac851d00ecd0182f9d8"
+hash = "49f9ace50659814d8d4a4a8b35fa266a7a28d8592e5b3e01347a76e79cb36c1c"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/sniper.json"
-hash = "e9178ddda7bb126eab70fe10c88a77325c3fe4e3b78b5d6b441f1d6781590791"
+hash = "60f4d25de0a37e0dfb1c6fd7aeba4dae9d08ddf195d3b69ef03138e92022a390"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/stock.json"
@@ -2294,23 +2294,23 @@ hash = "4a30c9be3f878a9b2ecf59f5e0ada934c9d7e390f09c232597a46d5b4e929a50"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/tacz/ak12.json"
-hash = "7f74375182b0bf5283ecbbf84f35de087f259bc77a66c8469c980de3485235ed"
+hash = "16a5827c75d2c7884910fcbd5307b43892a4e5e2a6875991b722da22f9d48347"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/tacz/hcar.json"
-hash = "7f74375182b0bf5283ecbbf84f35de087f259bc77a66c8469c980de3485235ed"
+hash = "16a5827c75d2c7884910fcbd5307b43892a4e5e2a6875991b722da22f9d48347"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/tacz/pkm.json"
-hash = "4989b74482b8505d103acf7f91eb7cd61ec3eae82511a043756e02a01b025c3b"
+hash = "012d30ca4d2168faf21407587f71f7137d6c223dd9dd4c2def1d5b36be6d7a05"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/tacz/scar_mk20.json"
-hash = "7f74375182b0bf5283ecbbf84f35de087f259bc77a66c8469c980de3485235ed"
+hash = "16a5827c75d2c7884910fcbd5307b43892a4e5e2a6875991b722da22f9d48347"
 
 [[files]]
 file = "kubejs/data/gundb/gundb/tacz/svd.json"
-hash = "b40730ad6d8faeeef05fddf2b35700980104c64e9ce240beb8ebf1538c5ac4eb"
+hash = "3ac2dd635255519c1f90eef58b494d14a69f7646d00a6a8875ccfcbecae691ea"
 
 [[files]]
 file = "kubejs/data/iceandfire/loot_tables/chest/mausoleum_chest.json"
