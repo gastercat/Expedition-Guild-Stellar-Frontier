@@ -94,7 +94,7 @@ hash = "46996c759015fe863abc8d11543461fc7fce1a0636e354764ff86fc36c54361e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/2.snbt"
-hash = "f6947b8b69467749918a7611a0ffb97f00dbc340cad6beebcbcd797730ec65f2"
+hash = "42f902465abe7d3a5a1acfa648423df241f36659cb937c1c887336edd8df68cc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
@@ -1722,15 +1722,15 @@ hash = "7e3cbce716f0b1b111b76c960d5f28e364828415c3e23c9119ce295fe072ac5a"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch2/arcanist.mcfunction"
-hash = "f178718d497873a023adedbf41c38ec94954f444c30f9d4495446ce6599118f9"
+hash = "ed10820507e621629cecd9c1b534cd4e4a42067d6b19ebb4a701cc859285bfbb"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch2/gunner.mcfunction"
-hash = "8a5498143a8430a06cc7a852c596c0d969794638688fc736864c8e9b27da069d"
+hash = "71d665e93aad13236a791c4078c6fd361aa82bf79e2e4360191e34409755df56"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch2/vanguard.mcfunction"
-hash = "07372985d896bab285cf2d4eb7f62db0b24080309cd0c6cdb22dc1f4cb548e07"
+hash = "75c38e380fceffeff093ffa2ca55c8985c07209fc33a480a1bee4e5a55aacb54"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch3/arcanist.mcfunction"
@@ -1825,6 +1825,18 @@ file = "kubejs/data/egsf/functions/quartermaster/ch6/vanguard.mcfunction"
 hash = "efad822d628fe4f4a443f726452304a537771fe4a6edf857e07bfc01e80deb21"
 
 [[files]]
+file = "kubejs/data/egsf/functions/quartermaster/kit/ch2/arcanist.mcfunction"
+hash = "de3f435be82d4081b3cdc7ea51d10f6f5678f18a6f17526810ed479e7802713a"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/kit/ch2/gunner.mcfunction"
+hash = "8750f345c4df7d0830bdf8f362bc0c5bb2333394e3028330b9ac4cf8a7820157"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/kit/ch2/vanguard.mcfunction"
+hash = "7fb8e4c5dc4ca2dc0cf9a3b4e695d32e944a15ca87d54b2abbdf820bacdc360b"
+
+[[files]]
 file = "kubejs/data/egsf/functions/quartermaster/pay/ch1.mcfunction"
 hash = "429389cf5be120ee6df616b8db08ec18999cd099a6b483c16f444f09738ad89a"
 
@@ -1847,6 +1859,10 @@ hash = "94cfa02305f758d3bbd47e6050cc70df87dc60b378dc170e5527d7b546265417"
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/pay/ch6.mcfunction"
 hash = "d7bfeaa705186851c6657b77d7210cca76ab8baa022e33adcdd2b520cfe50d4c"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ration/ch2.mcfunction"
+hash = "9676e8fc6e50ccd77ce871ab6a3912b01742d3defda564cf1afb0caba4676785"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch4_dead_king.json"

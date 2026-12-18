@@ -8,7 +8,7 @@
 	quest_links: [ ]
 	quests: [{
 		dependencies: ["1A0000000000001B"]
-		description: ["公會的討伐課接了新案子，目標在暮色森林。出發之前，四個部門都要點頭才行：工程部管機器和建築，鍛造部打武器和盔甲，炊事部顧大家的肚子，探險部負責畫地圖、記路線。各職業也先把自己的行頭打點好：前鋒去鍛造部換戰士甲，準備站在最前面挨打；銃士到軍械部領衝鋒槍、到鍛造部拿偵察服，子彈多帶幾匣；奧術師的法師袍也在鍛造部，後勤部的墨水線做起來以後，才有墨水抄新的捲軸。"]
+		description: ["公會的討伐課接了新案子，目標在暮色森林。出發之前，四個部門都要點頭才行：工程部管機器和建築，鍛造部打武器和盔甲，炊事部顧大家的肚子，探險部負責畫地圖、記路線。各職業的行頭公會先發：到「公會配給」簽收，前鋒拿戰士甲準備站在最前面挨打，銃士拿衝鋒槍和偵察服、子彈多帶幾匣，奧術師拿法師袍和手杖。後勤部的墨水線做起來以後，奧術師才有墨水抄新的捲軸。"]
 		icon: "minecraft:white_banner"
 		id: "2A00000000000001"
 		rewards: [{
@@ -202,7 +202,7 @@
 		y: 0.0d
 	}, {
 		dependencies: ["53EDAF1D0D56C217"]
-		description: ["公會已經能用 Create 自己加工金屬了。離真正的工廠還很遠，但至少不用再徒手敲鐵板。"]
+		description: ["公會已經能用 Create 自己加工金屬了。離真正的工廠還很遠，但至少不用再徒手敲鐵板。軍械部說，你們手上那把衝鋒槍的槍管，就是用這種鐵板捲出來的。"]
 		icon: "create:iron_sheet"
 		id: "2A00000000000008"
 		rewards: [{
@@ -227,7 +227,7 @@
 		x: 10.5d
 		y: 0.0d
 	}, {
-		dependencies: ["2A00000000000001"]
+		dependencies: ["2A00000000000062"]
 		description: ["上戰場之前，至少要有一面盾牌和一袋箭。鍛造部不保證你活著回來，只保證你不是空手去。"]
 		hide_dependency_lines: true
 		icon: "minecraft:shield"
@@ -472,200 +472,29 @@
 		x: 12.0d
 		y: -1.8d
 	}, {
-		dependencies: ["2A00000000000008"]
-		description: ["軍械部也盯上你的壓力機了：鐵板拿來做槍管剛剛好。交出 4 片鐵板，換一把 MP5A5 衝鋒槍。它跟格洛克一樣吃 9mm，不用多備一種子彈，但打得快、吃得也快，彈藥組裝台記得多開幾輪。"]
-		icon: "create:iron_sheet"
-		id: "2A00000000000031"
+		dependencies: ["2A00000000000001"]
+		description: ["出發之前，公會先發一份職業配給，不用繳材料：前鋒是一套戰士甲，銃士是 MP5A5 衝鋒槍、60 發 9mm 和一套偵察服，奧術師是流浪法師袍和長者手杖。照你現在登記的職業發，每人一份，隊友各自來領自己的。之後轉職了想要新職業那份，請到軍需處付費補發。"]
+		icon: "minecraft:chest"
+		id: "2A00000000000062"
 		rewards: [{
-			id: "2A00000000000034"
-			item: {
-				Count: 1
-				id: "tacz:modern_kinetic_gun"
-				tag: {
-					GunCurrentAmmoCount: 0
-					GunFireMode: "AUTO"
-					GunId: "tacz:hk_mp5a5"
-				}
-			}
-			type: "item"
-		}, {
-			count: 60
-			id: "2A00000000000035"
-			item: {
-				Count: 1
-				id: "tacz:ammo"
-				tag: {
-					AmmoId: "tacz:9mm"
-				}
-			}
-			type: "item"
+			auto: "disabled"
+			command: "function egsf:quartermaster/ration/ch2"
+			elevate_perms: true
+			icon: "immersive_armors:warrior_chestplate"
+			id: "2A00000000000063"
+			title: "領取這一章的職業裝備"
+			type: "command"
 		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
-			id: "2A00000000000032"
-			stage: "eg.class.gunner"
-			title: "公會認證：銃士"
-			type: "gamestage"
-		}, {
-			consume_items: true
-			count: 4
-			id: "2A00000000000033"
-			item: "create:iron_sheet"
-			title: "交出 4 片鐵板"
-			type: "item"
+			id: "2A00000000000064"
+			title: "簽收配給"
+			type: "checkmark"
 		}]
-		title: "軍械部：衝鋒槍"
-		x: 12.0d
-		y: 0.0d
-	}, {
-		dependencies: ["2A0000000000000C"]
-		description: ["鍛造部說前鋒現在穿的是「會壓壞自己的鐵罐頭」，替你訂做了一整套戰士甲。血越少打得越痛，斧頭也特別順手。交 8 個鐵錠當訂金。"]
-		icon: "immersive_armors:warrior_chestplate"
-		id: "2A00000000000036"
-		rewards: [{
-			id: "2A00000000000039"
-			item: "immersive_armors:warrior_helmet"
-			type: "item"
-		}, {
-			id: "2A0000000000003A"
-			item: "immersive_armors:warrior_chestplate"
-			type: "item"
-		}, {
-			id: "2A0000000000003B"
-			item: "immersive_armors:warrior_leggings"
-			type: "item"
-		}, {
-			id: "2A0000000000003C"
-			item: "immersive_armors:warrior_boots"
-			type: "item"
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "2A00000000000037"
-			stage: "eg.class.vanguard"
-			title: "公會認證：前鋒"
-			type: "gamestage"
-		}, {
-			consume_items: true
-			count: 8
-			id: "2A00000000000038"
-			item: "minecraft:iron_ingot"
-			title: "交出 8 個鐵錠"
-			type: "item"
-		}]
-		title: "鍛造部：戰士甲"
-		x: 4.5d
-		y: 3.0d
-	}, {
-		dependencies: ["2A0000000000000C"]
-		description: ["銃士要的不是硬，是跑得快。鍛造部縫了一套偵察服，穿滿 4 件跑速明顯變快，拉開距離、換位置都輕鬆。交 8 張皮革當布料。"]
-		icon: "lrarmor:scout_chestplate"
-		id: "2A0000000000003D"
-		rewards: [{
-			id: "2A00000000000040"
-			item: "lrarmor:scout_helmet"
-			type: "item"
-		}, {
-			id: "2A00000000000041"
-			item: "lrarmor:scout_chestplate"
-			type: "item"
-		}, {
-			id: "2A00000000000042"
-			item: "lrarmor:scout_leggings"
-			type: "item"
-		}, {
-			id: "2A00000000000043"
-			item: "lrarmor:scout_boots"
-			type: "item"
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "2A0000000000003E"
-			stage: "eg.class.gunner"
-			title: "公會認證：銃士"
-			type: "gamestage"
-		}, {
-			consume_items: true
-			count: 8
-			id: "2A0000000000003F"
-			item: "minecraft:leather"
-			title: "交出 8 張皮革"
-			type: "item"
-		}]
-		title: "鍛造部：偵察服"
-		x: 4.5d
-		y: 4.2d
-	}, {
-		dependencies: ["2A0000000000000C"]
-		description: ["奧術師總不能穿著鐵甲唸咒。鍛造部跟奧術院借了版型，做了一套流浪法師袍，穿上之後法力比較夠用。交 8 顆青金石，算是給奧術院的謝禮。"]
-		icon: "irons_spellbooks:wandering_magician_chestplate"
-		id: "2A00000000000044"
-		rewards: [{
-			id: "2A00000000000047"
-			item: "irons_spellbooks:wandering_magician_helmet"
-			type: "item"
-		}, {
-			id: "2A00000000000048"
-			item: "irons_spellbooks:wandering_magician_chestplate"
-			type: "item"
-		}, {
-			id: "2A00000000000049"
-			item: "irons_spellbooks:wandering_magician_leggings"
-			type: "item"
-		}, {
-			id: "2A0000000000004A"
-			item: "irons_spellbooks:wandering_magician_boots"
-			type: "item"
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "2A00000000000045"
-			stage: "eg.class.arcanist"
-			title: "公會認證：奧術師"
-			type: "gamestage"
-		}, {
-			consume_items: true
-			count: 8
-			id: "2A00000000000046"
-			item: "minecraft:lapis_lazuli"
-			title: "交出 8 顆青金石"
-			type: "item"
-		}]
-		title: "鍛造部：法師袍"
-		x: 4.5d
-		y: 5.4d
-	}, {
-		dependencies: ["2A00000000000044"]
-		description: ["袍子有了，手上總要拿點什麼。奧術院翻出一根長者手杖，前一任主人鬍子長到可以絆倒自己，杖倒是保養得很好。法術強度 +10%、法力回復 +25%，拿在主手才有效。交 2 個鐵錠，算是修杖的工錢。"]
-		icon: "irons_spellbooks:graybeard_staff"
-		id: "2A00000000000050"
-		rewards: [{
-			id: "2A00000000000053"
-			item: "irons_spellbooks:graybeard_staff"
-			type: "item"
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "2A00000000000051"
-			stage: "eg.class.arcanist"
-			title: "公會認證：奧術師"
-			type: "gamestage"
-		}, {
-			consume_items: true
-			count: 2
-			id: "2A00000000000052"
-			item: "minecraft:iron_ingot"
-			title: "交出 2 個鐵錠"
-			type: "item"
-		}]
-		title: "奧術院：長者手杖"
-		x: 3.0d
-		y: 5.4d
+		title: "公會配給：職業裝備"
+		x: 1.5d
+		y: 1.5d
 	}, {
 		can_repeat: true
 		dependencies: ["2A00000000000001"]
