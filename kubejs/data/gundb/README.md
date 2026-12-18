@@ -10,3 +10,9 @@
 | `mg` | `MaxDurability` 2000（原本 1000） | 轟鳴一條彈鏈 200 發 |
 
 其他欄位照原檔。mod 升級時，要拿新版的原檔重做一次。`data/gundb/gundb/tacz/` 底下 7 把單槍的設定沒有覆寫，那些槍任務不發。
+
+## 單槍設定與槍種
+
+- `gundb/<namespace>/<槍>.json` 是單槍設定，蓋過槍種設定。jar 只替 TaCZ 預設槍包的部分槍做了排除卡彈的動畫（`animations/`），任務或戰備箱會發、但沒有這個動畫的 13 把槍（SVD、SCAR Mk 20、AK-12、HCAR、PKM、公會槍、Daffa's 的兩把）都寫了單槍設定，`Jam` 設成 `false`，只磨損不卡彈。新增會發的槍時，先查它在不在 `animations/` 裡。
+- `dmr.json` 是我們加的（jar 沒有），照 `rifle.json`。沒有槍種設定的槍不會磨損。
+- 槍的 `type` 一定要是 TaCZ `GunTabType` 有的值（`pistol`、`sniper`、`rifle`、`shotgun`、`smg`、`rpg`、`mg`、`dmr`）。這個 mod 用 `GunTabType.valueOf` 查槍種，遇到自訂的槍種會丟例外，而且每次判斷耐久都會查。2026-12-18 本機探針在日冕軍令 · 淬火（原本是自訂的 `egsf_relic`「公會珍藏」）上撞到，已改成 `rifle`。

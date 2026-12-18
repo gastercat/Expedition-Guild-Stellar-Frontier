@@ -348,6 +348,7 @@ TaCZ `1.2.0` 的 KubeJS 事件可以取得子彈打中方塊與生物的時機�
 - 槍耐久用 TACZ: Durability（Modrinth `tacz-durability` 2.2.2，mod ID `gundb`），不是 CurseForge 版。它的耐久存在原版 `Damage`，所以維修台修槍跟修公會裝備是同一套邏輯。
 - 配件不磨損，卡彈調低（耐久低於 30% 才可能卡，機率是預設的一半），它自帶的鐵砧修理用無法取得的修理材料關掉。覆寫在 `kubejs/data/gundb/gundb/`。
 - 維修台由後勤設施「維修間：公會維修台」介紹，前置是工坊。
+- 下一個 PR 要注意：槍沒有 `EgGear`，但現在也能上經驗修補，鐵砧也可能接受兩把同 `GunId` 的槍合併。停用經驗修補與鐵砧修理時，要把 `tacz:modern_kinetic_gun` 一起算進去。
 
 起因：Project Maintainer 不想讓玩家靠經驗修補修公會裝備。公會裝備多半不能再合成，2026-12-08 起只有耐久警告（`eg_gear_durability_warning.js`）提醒玩家自己去鐵砧修。
 
