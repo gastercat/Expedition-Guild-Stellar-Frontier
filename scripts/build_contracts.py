@@ -99,6 +99,7 @@ def attachment_icon(attachment_id: str) -> str:
 
 
 # 商品的獎勵：("item", 物品, 數量) / ("ammo", AmmoId, 發數) / ("attachment", AttachmentId)
+# / ("choice", [AttachmentId…], 選單標題)
 # / ("book", 附魔, 等級, 名稱)
 # / ("scroll", 法術, 等級, 名稱) / ("random", 獎池)
 # 商品：(標題, 圖示, 價格, 開放的前置, 前置的說明, 獎勵, 冷卻秒數, 描述)
@@ -278,6 +279,37 @@ SHOP_LATE = [
          ("狙擊槍彈匣", attachment_icon("tacz:sniper_extended_mag_1"), 6, CH4, "Ch4",
           ("attachment", "tacz:sniper_extended_mag_1"), 0, "AWP、M95、M107 這些失竊軍械開得出來的狙擊槍用的。SVD 沒有彈匣格，裝不上。"),
      ]),
+    # 2026-12-19（Project Maintainer 定，`11` §11「配件」）：配件工作台整台拿掉
+    # （kubejs/server_scripts/eg_tacz_attachments.js），配件只從這裡拿。每節是付一次錢、從選單挑一個，
+    # 一次買斷、不設冷卻。清單是精選：每種用途挑 1–3 個數值差得明顯的，都是那類槍在 TaCZ 預設槍包裡
+    # 裝得上的（tacz_tags/attachments/allow_attachments），而且有 index 檔（鴨嘴槍口只出現在 tag 裡，
+    # 槍包沒有這個配件）。Ch4 開基礎配件，Ch5 才開倍鏡。
+    ("軍械部：配件課", attachment_icon("tacz:sight_t2"),
+     "配件工作台收掉了，配件改由軍械部配發。付一次錢、從選單挑一個，買幾次都可以。選單照槍種分，"
+     "只放那類槍裝得上的；倍鏡要打完第 5 章才開課。配件在槍上按改裝鍵裝。", [
+         ("手槍配件", attachment_icon("tacz:sight_rmr_dot"), 3, CH4, "Ch4",
+          ("choice", ["tacz:sight_rmr_dot", "tacz:sight_deltapoint_pistol", "tacz:muzzle_silencer_mirage",
+                      "tacz:muzzle_silencer_wraith", "tacz:laser_compact"], "挑一個手槍配件"), 0,
+          "格洛克用得上全部，M1911 只裝得上消音器。"),
+         ("衝鋒槍配件", attachment_icon("tacz:grip_vertical_military"), 3, CH4, "Ch4",
+          ("choice", ["tacz:sight_t2", "tacz:sight_exp3", "tacz:muzzle_silencer_ursus", "tacz:muzzle_brake_cyclone_d2",
+                      "tacz:muzzle_compensator_trident", "tacz:grip_vertical_military", "tacz:grip_cobra",
+                      "tacz:oem_stock_heavy", "tacz:stock_moe", "tacz:laser_nightstick"], "挑一個衝鋒槍配件"), 0,
+          "MP5 用的，戰備箱開到的 UMP、P90 也大多裝得上。"),
+         ("步槍配件", attachment_icon("tacz:sight_exp3"), 3, CH4, "Ch4",
+          ("choice", ["tacz:sight_t2", "tacz:sight_exp3", "tacz:sight_uh1", "tacz:muzzle_silencer_ursus",
+                      "tacz:muzzle_brake_cyclone_d2", "tacz:muzzle_compensator_trident", "tacz:grip_vertical_military",
+                      "tacz:grip_cobra", "tacz:stock_moe", "tacz:stock_heavy_ctr", "tacz:laser_peq15"], "挑一個步槍配件"), 0,
+          "M16A4、SKS Tactical、SCAR 用的。"),
+         ("霰彈槍配件", attachment_icon("tacz:muzzle_choke_sg"), 3, CH4, "Ch4",
+          ("choice", ["tacz:muzzle_choke_sg", "tacz:muzzle_silencer_sg", "tacz:muzzle_brake_mastiff_sg"],
+           "挑一個霰彈槍槍口"), 0,
+          "M870 只有槍口一格：喉縮讓彈著集中，消音器小聲一點，制退器壓後座。"),
+         ("倍鏡", attachment_icon("tacz:scope_elcan_4x"), 5, CH5, "Ch5",
+          ("choice", ["tacz:scope_acog_ta31", "tacz:scope_elcan_4x", "tacz:scope_lpvo_1_6", "tacz:scope_standard_8x",
+                      "tacz:scope_pso_1", "tacz:scope_mk5hd"], "挑一個倍鏡"), 0,
+          "2 倍到 25 倍都有。步槍和狙擊槍用，PSO-1 是 SVD 的原廠鏡。"),
+     ]),
 ]
 
 
@@ -285,7 +317,7 @@ SHOP_LATE = [
 QM_LAYOUT = [
     (-6.4, ["補給課", "背包工坊", "藥劑櫃", "書架印記"]),
     (1.6, ["鍛造部：第一課", "鍛造部：第二課", "軍械部：第一課", "軍械部：第二課",
-           "軍械部：保底彈藥", "軍械部：擴容彈匣", "奧術院：基礎進修", "奧術院：進階進修"]),
+           "軍械部：保底彈藥", "軍械部：擴容彈匣", "軍械部：配件課", "奧術院：基礎進修", "奧術院：進階進修"]),
 ]
 
 # (部門, 開放的前置任務, 進駐的設施, 部門公告, 合約…)
@@ -461,6 +493,25 @@ def shop_reward(rid, spec) -> str:
                 "\t\t\t\t}\n"
                 "\t\t\t}\n"
                 "\t\t\ttype: \"item\"\n"
+                "\t\t}")
+    if kind == "choice":
+        # 付一次錢、從選單挑一個配件（`VERIFIED_FORMATS.md`「FTB Quests 選擇獎勵」，內嵌 table_data）。
+        # 選項的 ID 是 44 + 這個獎勵 ID 的後 12 碼 + 兩碼序號，跟著獎勵走，不會跟別的撞。
+        _, attachment_ids, title = spec
+        entries = []
+        for i, attachment_id in enumerate(attachment_ids):
+            entries.append("{\n"
+                           f"\t\t\t\t\tid: {q('44' + rid[4:] + f'{i:02X}')}\n"
+                           f"\t\t\t\t\titem: {attachment_icon(attachment_id)}\n"
+                           "\t\t\t\t\ttype: \"item\"\n"
+                           "\t\t\t\t}")
+        return ("{\n"
+                f"\t\t\tid: {q(rid)}\n"
+                "\t\t\ttable_data: {\n"
+                "\t\t\t\trewards: [" + ", ".join(entries) + "]\n"
+                "\t\t\t}\n"
+                f"\t\t\ttitle: {q(title)}\n"
+                "\t\t\ttype: \"choice\"\n"
                 "\t\t}")
     if kind == "book":
         _, ench, lvl, title = spec
