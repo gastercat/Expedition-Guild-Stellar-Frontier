@@ -1,0 +1,32 @@
+{
+  "RepairItem": "minecraft:barrier",
+  "MaxDurability": 1200,
+  "Jam": false,
+  "RepairCost": 6,
+  "XpCost": 1,
+  "Stats": [
+    {
+      "Type": [
+        "AmmoSpeed",
+        "Inaccuracy"
+      ],
+      "ReductionThreshold": 0.3,
+      "MaxReduction": 0.2
+    },
+    {
+      "Type": [
+        "Damage",
+        "Recoil",
+        "ArmorIgnore",
+        "ADS"
+      ],
+      "ReductionThreshold": 0.3,
+      "MaxReduction": 0.325
+    },
+    {
+      "Type": "RPM",
+      "ReductionThreshold": 0.3,
+      "MaxReduction": 0.15
+    }
+  ]
+}
