@@ -93,7 +93,7 @@ CH4 = "4D00000000000001"  # 討伐完成：死者之王
 CH5 = "5D00000000000001"  # 終章：遠征公會
 RELIC_BASIC_TABLE = "7998392938210001057L"  # 遺物鑑定所的基本池
 
-# 商品的獎勵：("item", 物品, 數量) / ("book", 附魔, 等級, 名稱)
+# 商品的獎勵：("item", 物品, 數量) / ("ammo", AmmoId, 發數) / ("book", 附魔, 等級, 名稱)
 # / ("scroll", 法術, 等級, 名稱) / ("random", 獎池)
 # 商品：(標題, 圖示, 價格, 開放的前置, 前置的說明, 獎勵, 冷卻秒數, 描述)
 SHOP = [
@@ -239,12 +239,32 @@ SHOP = [
      ]),
 ]
 
+# 交易所入門之後才加的分類。ID 照順序配，加在 SHOP 裡會讓交易所入門整排位移
+# （已領的星輝幣變成可以再領），所以這些的 ID 接在最後面。之後的新分類也加在這裡的最後。
+SHOP_LATE = [
+    # 2026-12-18（Project Maintainer 定，`11` §11）：彈藥組裝台拿掉後，5.56 以後的子彈靠 Create 子彈線。
+    # 這裡是給單人或不想蓋工廠的銃士的保底，價格刻意比自己做貴，一個遊戲日只賣一次。
+    # 對照：合約板 32 個 5.56 彈殼才付 2 枚。
+    ("軍械部：保底彈藥", "tacz:ammo_box",
+     "子彈線還沒蓋好，或是一個人顧不了工廠，先來這裡買一點撐著。價格比自己做貴很多，量也不多，"
+     "軍械部的意思是：工廠還是要蓋。", [
+         ("5.56 ×30", "createtaczauto:casing_556x_45mm", 4, CH4, "Ch4",
+          ("ammo", "tacz:556x45", 30), 1200, "M16A4 一匣多一點。"),
+         ("7.62x54 ×20", "createtaczauto:casing_762x54", 5, CH5, "Ch5",
+          ("ammo", "tacz:762x54", 20), 1200, "SVD 用的。"),
+         ("7.62x39 ×20", "createtaczauto:casing_762x_39mm", 5, CH5, "Ch5",
+          ("ammo", "tacz:762x39", 20), 1200, "SKS Tactical 用的。"),
+         (".308 ×20", "createtaczauto:casing_308", 5, CH5, "Ch5",
+          ("ammo", "tacz:308", 20), 1200, "SCAR Mk 20 用的。"),
+     ]),
+]
+
 
 # 軍需處的版面：(分類頭的 x, 由上往下的分類)。左邊是大家都會買的，右邊是三職業的進修。
 QM_LAYOUT = [
     (-6.4, ["補給課", "背包工坊", "藥劑櫃", "書架印記"]),
     (1.6, ["鍛造部：第一課", "鍛造部：第二課", "軍械部：第一課", "軍械部：第二課",
-           "奧術院：基礎進修", "奧術院：進階進修"]),
+           "軍械部：保底彈藥", "奧術院：基礎進修", "奧術院：進階進修"]),
 ]
 
 # (部門, 開放的前置任務, 進駐的設施, 部門公告, 合約…)
@@ -395,6 +415,20 @@ def shop_reward(rid, spec) -> str:
     kind = spec[0]
     if kind == "item":
         return item_reward(rid, spec[1], spec[2])
+    if kind == "ammo":
+        _, ammo_id, count = spec
+        return ("{\n"
+                f"\t\t\tcount: {count}\n"
+                f"\t\t\tid: {q(rid)}\n"
+                "\t\t\titem: {\n"
+                "\t\t\t\tCount: 1\n"
+                "\t\t\t\tid: \"tacz:ammo\"\n"
+                "\t\t\t\ttag: {\n"
+                f"\t\t\t\t\tAmmoId: {q(ammo_id)}\n"
+                "\t\t\t\t}\n"
+                "\t\t\t}\n"
+                "\t\t\ttype: \"item\"\n"
+                "\t\t}")
     if kind == "book":
         _, ench, lvl, title = spec
         return ("{\n"
@@ -527,10 +561,11 @@ def build() -> dict[Path, str]:
     # 版面：左邊「公共櫃檯」、右邊「職業進修」兩塊，一個分類一列。ID 照 SHOP 的順序配，
     # 這裡只決定位置，所以 QM_LAYOUT 的順序可以跟 SHOP 不同。
     placed = {cat: (ox, r) for ox, cats in QM_LAYOUT for r, cat in enumerate(cats)}
-    missing = [cat for cat, *_ in SHOP if cat not in placed]
+    missing = [cat for cat, *_ in SHOP + SHOP_LATE if cat not in placed]
     if missing:
         raise SystemExit("QM_LAYOUT 少了：" + "、".join(missing))
-    for cat, icon, notice, items in SHOP:
+
+    def shop_category(cat, icon, notice, items):
         ox, row_i = placed[cat]
         hx, hy = row_pos(ox, -1.2, row_i)
         head_q, head_t, _ = ids()
@@ -553,6 +588,9 @@ def build() -> dict[Path, str]:
                 rewards=[shop_reward(sr, spec)],
             ))
 
+    for category in SHOP:
+        shop_category(*category)
+
     # 交易所入門排在所有商品之後，新 ID 接在最後面。
     prev = qm_q
     for i, (title, icon, task, pay, extra, desc) in enumerate(TUTORIAL):
@@ -566,6 +604,9 @@ def build() -> dict[Path, str]:
             rewards=[item_reward(tr, COIN, pay)],
         ))
         prev = tq
+
+    for category in SHOP_LATE:
+        shop_category(*category)
 
     return {
         OUT: chapter("contracts", CHAPTER_ID, 1, "公會合約板", contracts),

@@ -624,7 +624,7 @@
 		}]
 		title: "奧術院：基礎進修"
 		x: 1.6d
-		y: 4.4d
+		y: 5.8d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000002D", "2A0000000000001D"]
@@ -652,7 +652,7 @@
 		}]
 		title: "治療術 II"
 		x: 3.1d
-		y: 4.4d
+		y: 5.8d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000002D", "2A0000000000001D"]
@@ -680,7 +680,7 @@
 		}]
 		title: "遲緩術 II"
 		x: 4.2d
-		y: 4.4d
+		y: 5.8d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000002D", "2A0000000000001D"]
@@ -708,7 +708,7 @@
 		}]
 		title: "魔法飛彈 II"
 		x: 5.3d
-		y: 4.4d
+		y: 5.8d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["第 3、4 章學到的法術的 2 級捲軸。刻進法術書，會取代原本的 1 級。"]
@@ -724,7 +724,7 @@
 		}]
 		title: "奧術院：進階進修"
 		x: 1.6d
-		y: 5.8d
+		y: 7.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -752,7 +752,7 @@
 		}]
 		title: "火牆術 II"
 		x: 3.1d
-		y: 5.8d
+		y: 7.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -780,7 +780,7 @@
 		}]
 		title: "召喚惱鬼 II"
 		x: 4.2d
-		y: 5.8d
+		y: 7.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -808,7 +808,7 @@
 		}]
 		title: "治愈之環 II"
 		x: 5.3d
-		y: 5.8d
+		y: 7.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -836,7 +836,7 @@
 		}]
 		title: "雷鳴長槍 II"
 		x: 6.4d
-		y: 5.8d
+		y: 7.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -864,7 +864,7 @@
 		}]
 		title: "刺骨寒風 II"
 		x: 7.5d
-		y: 5.8d
+		y: 7.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -892,7 +892,7 @@
 		}]
 		title: "神聖守護 II"
 		x: 8.6d
-		y: 5.8d
+		y: 7.2d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["奧術院調的戰鬥藥劑，三個職業都喝得到。"]
@@ -1586,6 +1586,154 @@
 		title: "交易所入門：拍賣所"
 		x: 3.0d
 		y: -2.9d
+	}, {
+		dependencies: ["4100000000000017"]
+		description: ["子彈線還沒蓋好，或是一個人顧不了工廠，先來這裡買一點撐著。價格比自己做貴很多，量也不多，軍械部的意思是：工廠還是要蓋。"]
+		hide_dependency_lines: true
+		icon: "tacz:ammo_box"
+		id: "4100000000000052"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "4200000000000052"
+			title: "看過軍械部：保底彈藥"
+			type: "checkmark"
+		}]
+		title: "軍械部：保底彈藥"
+		x: 1.6d
+		y: 4.4d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000052", "4D00000000000001"]
+		description: ["M16A4 一匣多一點。價格 4 枚星輝幣。買完要等 20 分鐘才能再買。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		icon: "createtaczauto:casing_556x_45mm"
+		id: "4100000000000053"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 30
+			id: "4300000000000053"
+			item: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:556x45"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 4L
+			id: "4200000000000053"
+			item: "egsf:star_coin"
+			title: "付 4 枚星輝幣"
+			type: "item"
+		}]
+		title: "5.56 ×30"
+		x: 3.1d
+		y: 4.4d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000052", "5D00000000000001"]
+		description: ["SVD 用的。價格 5 枚星輝幣。買完要等 20 分鐘才能再買。（Ch5 完成後開放）"]
+		hide_dependency_lines: true
+		icon: "createtaczauto:casing_762x54"
+		id: "4100000000000054"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 20
+			id: "4300000000000054"
+			item: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:762x54"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 5L
+			id: "4200000000000054"
+			item: "egsf:star_coin"
+			title: "付 5 枚星輝幣"
+			type: "item"
+		}]
+		title: "7.62x54 ×20"
+		x: 4.2d
+		y: 4.4d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000052", "5D00000000000001"]
+		description: ["SKS Tactical 用的。價格 5 枚星輝幣。買完要等 20 分鐘才能再買。（Ch5 完成後開放）"]
+		hide_dependency_lines: true
+		icon: "createtaczauto:casing_762x_39mm"
+		id: "4100000000000055"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 20
+			id: "4300000000000055"
+			item: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:762x39"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 5L
+			id: "4200000000000055"
+			item: "egsf:star_coin"
+			title: "付 5 枚星輝幣"
+			type: "item"
+		}]
+		title: "7.62x39 ×20"
+		x: 5.3d
+		y: 4.4d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000052", "5D00000000000001"]
+		description: ["SCAR Mk 20 用的。價格 5 枚星輝幣。買完要等 20 分鐘才能再買。（Ch5 完成後開放）"]
+		hide_dependency_lines: true
+		icon: "createtaczauto:casing_308"
+		id: "4100000000000056"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 20
+			id: "4300000000000056"
+			item: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:308"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 5L
+			id: "4200000000000056"
+			item: "egsf:star_coin"
+			title: "付 5 枚星輝幣"
+			type: "item"
+		}]
+		title: ".308 ×20"
+		x: 6.4d
+		y: 4.4d
 	}]
 	title: "軍需處"
 }

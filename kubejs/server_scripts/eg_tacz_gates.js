@@ -8,9 +8,9 @@
 // - The Gun Smith Table cannot be crafted, so guns only come from quests.
 //   Gunner registration (Chapter 1) gives a Glock 17. Later chapters will hand
 //   out the table or specific guns as rewards, one tier at a time.
-// - The Ammo Workbench and Attachment Workbench stay craftable, so Gunners
-//   make their own ammo (for example 10 copper + 2 gunpowder -> 50 rounds of
-//   9mm).
+// - The Attachment Workbench stays craftable. The Ammo Workbench and its ammo
+//   recipes are removed in eg_tacz_ammo.js (2026-12-18): Gunners hand-load
+//   the early calibers and get the rest from the Create ammo line.
 //
 // Sources: the recipe id tacz:gun_smith_table is data/tacz/recipes/
 // gun_smith_table.json in tacz-forge-1.20.1-1.2.0-hotfix.jar. ServerEvents.recipes

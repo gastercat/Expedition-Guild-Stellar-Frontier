@@ -82,7 +82,7 @@ hash = "35a80e644b6afce6e1baa237305a278b89268eb96b1f15603dc26ae61bf3f1a2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "7cf51e7da47bcf2cc0b289cbf649f2d9561944c07c172eaa7a95efe675cc474f"
+hash = "61baa40bbffd847e8593d496a66ed7df62fb3ebca05f0608300e02a38d8a946b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -98,15 +98,15 @@ hash = "42f902465abe7d3a5a1acfa648423df241f36659cb937c1c887336edd8df68cc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "23c907f2c2a8fa697a5e01d4ec72d4a156d9cccac798b4a11261d52fcfb9011c"
+hash = "9179b2af6336edee62effb20294626832e80ea4228ae8cd2a8f4c39960dd746e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "1b2e158aeac16dff42b800f8065f36af3990a63b8d8eb2c2e8b4d3e81b189677"
+hash = "0dc5560b34fe47666c9904bc9c381beeb25205d03e616790e075a819ff490ae7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "d00775fff8168f5c928413f245d4e41300d6c7efef2c788ece0120b18dece162"
+hash = "1c22ba911c05577d77e5e274bdfce36895d071398c2114ec6e4dcda7a7b9c00b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -146,7 +146,7 @@ hash = "ef5bd271d96f9652641761fadf6c58a7fb2613aadbc5cd84f80652731280c5e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/quartermaster.snbt"
-hash = "39cf37b6493848a5d7693f3ed8155456dfd4410ac51cbadd88bc63d7e3d4d54e"
+hash = "dda299e80c2100981a71ac32140de368fc90e6efd0384aa5139b3accf7fc0779"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
@@ -154,7 +154,7 @@ hash = "ec35a097004fc6719697ea2f94b370d6857f383517a5147a625030c31abad40b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/stolen_arms.snbt"
-hash = "04f97ce454bc0dd058970dc3e67d37b6becf0446ff4500e703fb6b43e90232b5"
+hash = "447a89425bd3432249e1259b271a4813e82651246ef240a8f9b2f1c11893fa3b"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -1533,6 +1533,10 @@ file = "kubejs/data/customglint/loot_modifiers/glint_trim_loot_modifier.json"
 hash = "2acf04e787633d0a1ed25dda949f5b130cef9107b444785c6b18fb7b74964c10"
 
 [[files]]
+file = "kubejs/data/egsf/advancements/guild/crafted_9mm.json"
+hash = "e46c57fbb8f36386aead19f2651b3d1bc102de76061b6ad6f2c3ef1b6f671751"
+
+[[files]]
 file = "kubejs/data/egsf/advancements/guild/has_atm.json"
 hash = "a28fade610fd43a3831948943eafc3ec4f930327d4d1a199d66ac2742334044e"
 
@@ -2569,8 +2573,12 @@ file = "kubejs/server_scripts/eg_stolen_arms.js"
 hash = "324c4f462034bb888609484d96ace23cb751c47ba1592d957496fdf88cfd322d"
 
 [[files]]
+file = "kubejs/server_scripts/eg_tacz_ammo.js"
+hash = "811f1445f694a7b8dd3bf05d3aa29916e38ea0b7c98f253c0299917291fa5901"
+
+[[files]]
 file = "kubejs/server_scripts/eg_tacz_gates.js"
-hash = "56872bfaf5715bc50bbc4b0a8637549a11fe5fa4690005cf54e194421ea33e71"
+hash = "6f8b7cfdbf81caafddd0ee2ee4648da0866e91bc4d901fd1e0b0f68d3464d591"
 
 [[files]]
 file = "kubejs/server_scripts/eg_thunder_guns.js"

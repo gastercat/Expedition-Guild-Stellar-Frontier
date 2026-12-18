@@ -78,7 +78,7 @@ packwiz modrinth add --project-id <slug> --version-id <version id> --meta-folder
 另外注意：
 
 - 授權分兩層。用 packwiz 的下載連結安裝不算重新散布；把槍包的材質、模型複製或改作後放進 repo 才算。TaCZ 預設槍的資源是 CC BY-NC-ND，不能改作；CC BY-NC 的槍包可以改作，要附出處。之後要做公會自己的槍，照 [`/guild-gear`](../guild-gear/SKILL.md)。
-- 槍匠工作台的配方已被 `eg_tacz_gates.js` 移除，新槍包的槍一樣只能從任務拿；彈藥和配件走彈藥組裝台、配件工作台，照常可以合成。
+- 槍匠工作台的配方已被 `eg_tacz_gates.js` 移除，新槍包的槍一樣只能從任務拿；彈藥組裝台和所有槍包的彈藥配方也被 `eg_tacz_ammo.js` 移除，新槍包的口徑要確認 Create: TaCZ Automation 有彈殼，沒有的話照 `eg_tacz_ammo.js` 加改裝彈配方；配件走配件工作台，照常可以合成。
 - 驗證時用探針數槍：`TimelessAPI.getAllCommonGunIndex()` 依 namespace 分組計數，數量要跟槍包說的一樣（寫法見 `VERIFIED_FORMATS.md` 的「TaCZ 自訂槍包」）。`latest.log` 的 `[tacz/GunPackFinder]` 會列出讀到的槍包。
 
 ## 5. Config
