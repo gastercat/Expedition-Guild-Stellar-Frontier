@@ -4,7 +4,7 @@
 // effect; the third, 蒼雷天威 · 天罰, has its anti-air bonus in
 // kubejs/startup_scripts/eg_thunder_marksman.js.
 // - 蒼雷天威 · 霆鳴 (egsf:thunder_assault): a bullet that hits casts Iron's Chain
-//   Lightning at level 5 from the target, every 8 s. "Siege chain" in 04 §13.3.
+//   Lightning at level 5 from the target, every 8 s. "Siege chain" in 12 §2.
 // - 蒼雷天威 · 雷弦 (iceandfire:dragonbone_bow with EgGear:"thunder_bow"): an
 //   arrow that hits calls down a lightning strike on the target, every 6 s:
 //   a visual-only bolt (no fire, no damage to anyone else) plus 8 magic

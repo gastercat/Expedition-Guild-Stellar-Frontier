@@ -24,4 +24,4 @@
 
 ## 龍鋼（Ch6）
 
-龍爐與龍鋼的配方在 `kubejs/server_scripts/eg_dragonsteel.js`，設計見 `docs/design/04_EGSF_System_Integration.md` §13.3。龍血與冰龍、雷龍的心只從討伐令來（`kubejs/data/egsf/gateways/ch5_fire_dragon.json`、`ch6_*_dragon.json`）。2026-12-09 盤點過所有 jar 的戰利品表：除了陵墓（已拿掉），沒有其他地方出龍鋼錠、龍血或龍心，只有陵墓、村莊抄寫員的箱子和野外的龍骸骨出龍骨。
+龍爐與龍鋼的配方在 `kubejs/server_scripts/eg_dragonsteel.js`，設計見 `docs/design/12_EGSF_Chapter_Content.md` §2。龍血與冰龍、雷龍的心只從討伐令來（`kubejs/data/egsf/gateways/ch5_fire_dragon.json`、`ch6_*_dragon.json`）。2026-12-09 盤點過所有 jar 的戰利品表：除了陵墓（已拿掉），沒有其他地方出龍鋼錠、龍血或龍心，只有陵墓、村莊抄寫員的箱子和野外的龍骸骨出龍骨。

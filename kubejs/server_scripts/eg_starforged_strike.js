@@ -1,6 +1,6 @@
 // Expedition Guild: the Fire Dragonsteel Star-Forged casts Flaming Strike
 //
-// docs/design/04 §13.3: fire dragonsteel goes to the Vanguard, for burst damage
+// docs/design/12 §2: fire dragonsteel goes to the Vanguard, for burst damage
 // and boss fights. The Ch6 Fire Dragonsteel Star-Forged (celestisynth:solaris
 // with EgGear:"fire_dragonsteel_starforged", function egsf:forge/
 // ch6_fire_dragonsteel_starforged) keeps every Solaris skill and adds one:

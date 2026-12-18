@@ -54,7 +54,7 @@ description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色
 - [ ] `kubejs/startup_scripts/eg_weapon_penalty.js` 的 `WP_GUN_CHAPTER`／`WP_SWORD_CHAPTER`／`WP_STAFF_CHAPTER`：決定描述欄的「裝備等級」「公會權限要求」，以及拿錯職業的懲罰。
 - [ ] `kubejs/assets/legendarytooltips/frame_definitions.json`：公會神裝加進日冕框（index 3）的 `selectors`。物品寫 id，槍寫 `&GunId=<ns>:<id>`。一般裝備靠「裝備等級」自動套框，不用加。
 - [ ] `config/itemborders-common.toml`：加進那一章的顏色清單，槍一樣寫 `&GunId=`。
-- [ ] 星紋：決定這件武器能不能刻，規則見 `docs/design/04` §13.11。能刻的話：
+- [ ] 星紋：決定這件武器能不能刻，規則見 `docs/design/11` §4。能刻的話：
   - `kubejs/startup_scripts/eg_engravings.js` 的 `EN_WEAPONS`，寫上職業。跟「第 6 章公會武器」不同批時，`enFits` 的文字也要改，它同時用在星紋的描述欄和刻錯時的提示。
   - 槍還要加進 `kubejs/server_scripts/eg_engravings.js` 的 `EN_GUN_KINDS`，並在 `EN_FX.hunter.hits` 給追獵的命中數。全自動的槍用「180 ÷ 單發傷害」換算，不要直接抄別把槍的次數，射速快的會一直觸發。漏掉的話，一般星紋在那把槍上不會觸發。
   - 判斷槍有沒有打空時，開膛式（data 檔的 `bolt` 是 `open_bolt`）不能看 `HasBulletInBarrel`，它會一直是 1。照 `eg_rare_engravings.js` 的 `rareGunEmpty`。

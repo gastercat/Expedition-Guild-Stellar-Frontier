@@ -1,6 +1,6 @@
 // Expedition Guild: Ch6 dragonsteel infusion (Create -> Ice and Fire dragonforge)
 //
-// Decided 2026-12-09 with the Project Maintainer (docs/design/04 §13.3).
+// Decided 2026-12-09 with the Project Maintainer (docs/design/12 §2).
 // Ice and Fire CE 1.2.7's own line does not work in this pack: one forge is
 // 29 dragonforge bricks (about 360 scales) and 8 dragon bone blocks (72
 // bones), and it only runs while a living dragon breathes on the input. The

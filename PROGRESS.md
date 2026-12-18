@@ -15,11 +15,11 @@
 - `v1.1.0` 已於 2026-12-12 發佈：Ch6「龍族的回應」開放、公會經濟（星輝幣、合約板、軍需處、Lightman's Currency）、Ch0／Ch1 改成實際動作與職業試煉、Farmer's Delight 食物線、Celestial Artifacts 星界池。Ch7–11 仍在任務書中隱藏。兩版的 runtime 測試都是 `PARTIAL`。
 - `v1.2.0` 已於 2026-12-13 發佈：補完 Ch6 的防具、星紋、法術與詞綴教學。
 - 下一步（Project Maintainer 2026-12-13 決定先做 Ch7）：
-  1. **Ch7「月球上有人在回話」**：造火箭、登月、把月球前哨站修到 C 級，Boss 是先驅者；大數字顯示並行做。設計、要先做的探針與實作順序見 [`04`](docs/design/04_EGSF_System_Integration.md) §13.12，尚未實作。火星以後留給 Ch8，其他 Cataclysm Boss（咒翼靈骸、利維坦、斯庫拉等）還沒排。
+  1. **Ch7「月球上有人在回話」**：造火箭、登月、把月球前哨站修到 C 級，Boss 是先驅者；大數字顯示並行做。設計、要先做的探針與實作順序見 [`12`](docs/design/12_EGSF_Chapter_Content.md) §3，尚未實作。火星以後留給 Ch8，其他 Cataclysm Boss（咒翼靈骸、利維坦、斯庫拉等）還沒排。
   2. **多人測試與修正**：約得到人時再做，用 `/server-pack` 從 `v1.2.0`（`9ddec07`）開服，補完下面「還沒在遊戲內測試」的清單，見「多人測試要做」。
-  3. **失竊軍械**：新的可重複討伐令與三職業戰備箱（[`04`](docs/design/04_EGSF_System_Integration.md) §13.13）。全部做完，待遊戲內測試。跟 Ch7 不相干，可以先做。
+  3. **失竊軍械**：新的可重複討伐令與三職業戰備箱（[`11`](docs/design/11_EGSF_Guild_Arsenal.md) §5）。全部做完，待遊戲內測試。跟 Ch7 不相干，可以先做。
   4. **公會本身的後續**：討伐課（可重複的擊殺合約）、部門聲望、公會核心。
-  5. **前期章節改善與頭目武器**（2026-12-14 設計討論，尚未實作，跟 Ch7 的先後還沒定）：Ch0–6 補給線、Ch0 敘事與五個任務修改（[`04`](docs/design/04_EGSF_System_Integration.md) §13.16），前鋒與奧術師各補 2 把武器（§13.15）。先做 Ch3 支線「討伐便當」、口徑樣品與 Ch0。
+  5. **前期章節改善與頭目武器**（2026-12-14 設計討論，尚未實作，跟 Ch7 的先後還沒定）：Ch0–6 補給線、Ch0 敘事與五個任務修改（[`12`](docs/design/12_EGSF_Chapter_Content.md) §1），前鋒與奧術師各補 2 把武器（[`11`](docs/design/11_EGSF_Guild_Arsenal.md) §6）。先做 Ch3 支線「討伐便當」、口徑樣品與 Ch0。
 - 還沒定案：紫討伐獎章除了 Ch6 終章之外由哪些 Boss 發。
 
 ## 已合併、尚未在遊戲內測試
@@ -69,7 +69,7 @@
 
 ## Ch6 龍鋼灌注（2026-12-09，1.0 後）
 
-設計見 `04` §13.3「龍鋼灌注」，PR #204。2026-12-12 開放給玩家（Project Maintainer 決定）。2026-12-09 `/smoke` 單人 `PARTIAL`，commit `ce267891447edcb6572475d5f1be280d4b3686b5`，本機 server、OP 帳號：
+設計見 `12` §2「龍鋼灌注」，PR #204。2026-12-12 開放給玩家（Project Maintainer 決定）。2026-12-09 `/smoke` 單人 `PARTIAL`，commit `ce267891447edcb6572475d5f1be280d4b3686b5`，本機 server、OP 帳號：
 
 - Project Maintainer 在 client 確認：7 個新物品的材質、名稱與說明；JEI 的 Create 前處理與龍爐配方，IaF 龍鋼工具與盔甲查不到配方；蓋火龍爐、超熱燃燒室供能、灌注出火龍鋼；冰龍、雷龍、火龍討伐令打倒龍後各掉 2 瓶對應的龍血。
 - Server log 確認：輸入口登記與燃燒室供能、冰龍與雷龍 15000 血、火龍仍是 10000 血、三種龍打倒後都清掉使者。
@@ -95,7 +95,7 @@
 
 ## 公會本身（2026-12-10 起）
 
-Project Maintainer 決定先不往 Ch7 做，改補「公會本身」：合約板（`04` §13.7）→ 公會核心（§13.6）→ 研究圖鑑與戰利品殿堂（backlog）。
+Project Maintainer 決定先不往 Ch7 做，改補「公會本身」：合約板（`04` §5）→ 公會核心（`04` §4）→ 研究圖鑑與戰利品殿堂（backlog）。
 
 - 2026-12-10 決定用公會自己的貨幣「星輝幣」（`egsf:star_coin`），不用綠寶石：村民交易所能無限產綠寶石，物價錨不住。實體物品、不帶 NBT，之後要接 Lightman's Currency 的 MasterCoinList 也不用換幣。
 - PR 1（本 PR）：星輝幣＋合約板四個部門 13 張合約，冷卻 1200 秒控制發幣量（之後要開玩家商店與拍賣所）。材質照 GPT 概念圖的版本 1（Project Maintainer 挑選）用 `scripts/art/build_star_coin.py` 逐格重畫：金邊、夜藍幣面、一顆四芒星、1 個小星點。
@@ -109,7 +109,7 @@ Project Maintainer 決定先不往 Ch7 做，改補「公會本身」：合約�
 - 接下來：軍需處補前鋒那一排（近戰、防具附魔書，例如狂戰士之怒、生命修補、神祕抵禦）。
 - PR 4（本 PR，2026-12-11）：加 Lightman's Currency，玩家商店與拍賣所。星輝幣三種面額設成它的 `main` 貨幣鏈（原本的銅幣到獄髓幣與綠寶石鏈拿掉），所有會生錢的管道都關掉，拍賣所收刊登費 1 枚、成交抽 5%，手續費直接消失（Project Maintainer 決定）。合約板照發實體幣，兌換櫃檯先保留。pack 會公開給別人開服，經濟規則讓服主改 config：Lightman's 載入時會重寫自己的 config 檔（`ConfigFile.reload` 結尾一律 `writeToFile`），註解留不住，所以建議範圍寫在 server zip 的 `README-EGSF-SERVER.txt`（Project Maintainer 決定不做 OP 任務章節）。待遊戲內確認：錢包裡的幣算不算任務的物品、ATM 換不換得開星輝幣。
 - PR 5（本 PR，2026-12-11）：軍需處加「前鋒營：第一課／第二課」8 本附魔書（Project Maintainer 照草案決定）。前鋒的附魔附魔台本來就打得出來，上限由書架印記控制，所以商店賣的是指定書、等級不超過該章附魔台的上限：Ch2 鋒利 IV／保護 III／耐久 III、Ch3 火焰附加 II、Ch4 鋒利 V／保護 IV／冰刺 II、Ch5 狂戰士之怒 I。不賣掃蕩之刃（Better Combat 改了橫掃）、反射與盾擊（只有長劍線拿盾）、生命修補（太強，也搶走金錢修補的回收用途）。
-- 星紋（2026-12-12，Project Maintainer 決定，設計見 `04` §13.11）：可交易的稀有打法，刻在 Ch6 公會武器上，取代武器原本的特效。分三個 PR：六種星紋與刻印（指令：`/give @s egsf:engraving_<bloodburn｜gravity｜hunter｜frostfield｜echo｜triad>`）→ 詞綴懸賞掉落、碎片與保底 → 普通重鑄（2026-12-13 開放，見下）。2026-12-13 Project Maintainer 單人測試沒有問題。
+- 星紋（2026-12-12，Project Maintainer 決定，設計見 `11` §4）：可交易的稀有打法，刻在 Ch6 公會武器上，取代武器原本的特效。分三個 PR：六種星紋與刻印（指令：`/give @s egsf:engraving_<bloodburn｜gravity｜hunter｜frostfield｜echo｜triad>`）→ 詞綴懸賞掉落、碎片與保底 → 普通重鑄（2026-12-13 開放，見下）。2026-12-13 Project Maintainer 單人測試沒有問題。
   - 2026-12-13 星紋的取得方式：Ch6 詞綴懸賞固定給 1 枚星紋碎片、4% 掉一枚隨機星紋，Ch5 一半機率給 1 枚碎片；Ch6「鍛造部：拼星紋」用 25 枚碎片換自己職業的隨機一枚。2026-12-13 Project Maintainer 在遊戲內測試沒有問題。
   - 第二批是三枚稀有星紋（彼岸、齊射、月蝕，2026-12-13）：每職業一枚、沒有保底，用 Apprentice's Codex 的實體。探針版 Project Maintainer 單人測過沒有問題；正式版（傷害調高、掉落、公告）2026-12-13 Project Maintainer 在遊戲內單人測過，PASS；多人還沒測。指令：`/give @s egsf:engraving_<higan｜volley｜eclipse>`，掉落公告用 `/loot spawn ~ ~ ~ loot egsf:engravings/rare`。武器進化時要退還整枚。
   - 2026-12-13 公會裝備開放重鑄（Project Maintainer 決定）：上限照裝備章節，寶石切割照玩家章節；弓的詞綴調低、停用 Festive、法杖用自己的詞綴。細節見 `COMPATIBILITY.md`。2026-12-13 Project Maintainer 單人測試沒有問題（含 #280 補上的六把法杖外框）；多人還沒測。Cataclysm: Spellbooks 評估後拒絕（`05` §7.1），改成自製的焚城、震獄，Project Maintainer 2026-12-13 在遊戲內確認。
@@ -165,18 +165,18 @@ Project Maintainer 依 RC 回饋逐項決定。
 
 - **Guild Tier**（`03` §3、§11.3）：2026-12-06 起名字前面顯示階級（`eg_guild_tier.js`，F 微塵 → S 奇點，大 Boss 升字母、中間章節加星）。各章驗收任務的文案已寫出升到哪一級。還沒做：組隊後改讀隊伍進度。2026-12-08 起發章節、關卡 stage 的 21 個指令獎勵改成自動領取，FTB Quests 會替在線的隊友領、離線的上線時補領（`TeamData.checkAutoCompletion`），stage 以隊伍的任務書為準。加入隊伍的人會拿到隊伍的進度；高階的人加入低階隊伍不會降級，也不會把自己的 stage 帶給隊友。還沒多人確認。
 - **職業技能**（`03` §11.5）：Vanguard 有戰吼；Gunner 有弱點標記（2026-12-06，弱點觀測鏡＝望遠鏡右鍵，護甲 -50% 10 秒，`eg_gunner_weak_point.js`；2026-12-08 改成掃描標記，最多 3 + 公會階級隻，受到傷害 +15% + 5%／階，`eg_weak_point_vulnerability.js`）。Arcanist 有元素湧現（2026-12-06，KubeJS Iron's Spells 做的 Iron's 法術，隨機火冰雷聖並預告下一個，`eg_elemental_surge.js`，捲軸在 Ch1「奧術院：元素湧現」；2026-12-08 改成施放 Iron's 的熱浪、冰霜波、連鎖閃電，聖光是對不死族加倍的神聖打擊加巫妖護盾）。
-- **稀有度外框與仇恨提示**（`04` §13.5、`05` §7.2–7.3）：2026-12-06 都已加入。Aggro Indicator 讓前鋒看得到戰吼有沒有拉到怪（server 和玩家端都要裝）；Item Borders 只幫公會發的裝備加框，顏色照章節的公會階級（只裝在玩家端）。
+- **稀有度外框與仇恨提示**（`11` §3、`05` §7.2–7.3）：2026-12-06 都已加入。Aggro Indicator 讓前鋒看得到戰吼有沒有拉到怪（server 和玩家端都要裝）；Item Borders 只幫公會發的裝備加框，顏色照章節的公會階級（只裝在玩家端）。
 
 ### 依設計屬於 v1.0.0 之後
 
 - 職業裝備限制三層、轉職規則、融合職業、連攜技與戰術指令（`03` §5–6、§11.1、§11.7–11.8）。
-- 龍災的完整分段（元素盾、核心階段）、冰龍與雷龍、龍鋼研究（`04` §5、§13.3）。
-- 公會核心等級與守城失敗後果、合約板與部門聲望、Guild Threat、Forbidden Debt（`04` §8、§13.6–13.7）。守城時玩家跑去別的維度、Nexus 被打爆要怎麼罰，也在這裡一起決定（draft PR #116 §5.3 C）。
+- 龍災的完整分段（元素盾、核心階段）、冰龍與雷龍、龍鋼研究（`12` §2）。
+- 公會核心等級與守城失敗後果、合約板與部門聲望、Guild Threat、Forbidden Debt（`04` §4–5）。守城時玩家跑去別的維度、Nexus 被打爆要怎麼罰，也在這裡一起決定（draft PR #116 §5.3 C）。
 - 暮色森林其他 Boss（Minoshroom、九頭蛇、Knight Phantom、烏爾惡魂、雪怪首領、冰雪女王）：v1.0 只做到 Naga 主線、巫妖支線與遺物鑑定所的頭像，其他留給 Ch6 之後當中期 Boss Gate 與裝備來源（draft PR #116 §3）。
 - Apotheosis（Modern Ragnarok）：如果之後加入，只拿它的詞綴系統，難度仍由公會段數（`eg_difficulty_tiers.js`）決定；它的世界難度分級只有 1.21.1 版（draft PR #116 §1）。
-- 大數字顯示（`04` §13.4）。
-- Ad Astra 行星分階段、前哨站評級、據點部署與交通分級（`04` §13.8–13.9），Ch7 之後。
-- 終局材料與神格化（Allthemodium、Avaritia，`04` §13.2），Ch10–11。
+- 大數字顯示（`11` §3）。
+- Ad Astra 行星分階段、前哨站評級、據點部署與交通分級（`04` §6），Ch7 之後。
+- 終局材料與神格化（Allthemodium、Avaritia，`04` §7），Ch10–11。
 - Ch7–11（目前是【預告】，在任務書中隱藏；Ch6 已於 2026-12-12 開放）。延後到 Ch6 之後的 mod：Celestial Artifacts（Ch6）、Fallout Gunpack（Ch7–8）、Create Big Cannons（rc1 之後）。
 - 設計提案 `08`（Astral Infusion）與 `09`（Seven Curses Backlash）。
 - Create 後勤全面整合（彈藥、遠征食物與藥品、守城補給、火箭準備、星界前哨）：一次只做一個子系統，各自研究、MVP、測試與平衡。
