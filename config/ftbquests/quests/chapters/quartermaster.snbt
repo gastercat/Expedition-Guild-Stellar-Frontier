@@ -624,7 +624,7 @@
 		}]
 		title: "奧術院：基礎進修"
 		x: 1.6d
-		y: 7.2d
+		y: 8.6d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000002D", "2A0000000000001D"]
@@ -652,7 +652,7 @@
 		}]
 		title: "治療術 II"
 		x: 3.1d
-		y: 7.2d
+		y: 8.6d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000002D", "2A0000000000001D"]
@@ -680,7 +680,7 @@
 		}]
 		title: "遲緩術 II"
 		x: 4.2d
-		y: 7.2d
+		y: 8.6d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000002D", "2A0000000000001D"]
@@ -708,7 +708,7 @@
 		}]
 		title: "魔法飛彈 II"
 		x: 5.3d
-		y: 7.2d
+		y: 8.6d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["第 3、4 章學到的法術的 2 級捲軸。刻進法術書，會取代原本的 1 級。"]
@@ -724,7 +724,7 @@
 		}]
 		title: "奧術院：進階進修"
 		x: 1.6d
-		y: 8.6d
+		y: 10.0d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -752,7 +752,7 @@
 		}]
 		title: "火牆術 II"
 		x: 3.1d
-		y: 8.6d
+		y: 10.0d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -780,7 +780,7 @@
 		}]
 		title: "召喚惱鬼 II"
 		x: 4.2d
-		y: 8.6d
+		y: 10.0d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -808,7 +808,7 @@
 		}]
 		title: "治愈之環 II"
 		x: 5.3d
-		y: 8.6d
+		y: 10.0d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -836,7 +836,7 @@
 		}]
 		title: "雷鳴長槍 II"
 		x: 6.4d
-		y: 8.6d
+		y: 10.0d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -864,7 +864,7 @@
 		}]
 		title: "刺骨寒風 II"
 		x: 7.5d
-		y: 8.6d
+		y: 10.0d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -892,7 +892,7 @@
 		}]
 		title: "神聖守護 II"
 		x: 8.6d
-		y: 8.6d
+		y: 10.0d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["奧術院調的戰鬥藥劑，三個職業都喝得到。"]
@@ -1874,6 +1874,302 @@
 		title: "狙擊槍彈匣"
 		x: 6.4d
 		y: 5.8d
+	}, {
+		dependencies: ["4100000000000017"]
+		description: ["配件工作台收掉了，配件改由軍械部配發。付一次錢、從選單挑一個，買幾次都可以。選單照槍種分，只放那類槍裝得上的；倍鏡要打完第 5 章才開課。配件在槍上按改裝鍵裝。"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_t2"}}
+		id: "410000000000005C"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "420000000000005C"
+			title: "看過軍械部：配件課"
+			type: "checkmark"
+		}]
+		title: "軍械部：配件課"
+		x: 1.6d
+		y: 7.2d
+	}, {
+		can_repeat: true
+		dependencies: ["410000000000005C", "4D00000000000001"]
+		description: ["格洛克用得上全部，M1911 只裝得上消音器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_rmr_dot"}}
+		id: "410000000000005D"
+		rewards: [{
+			id: "430000000000005D"
+			table_data: {
+				rewards: [{
+					id: "4400000000005D00"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_rmr_dot"}}
+					type: "item"
+				}, {
+					id: "4400000000005D01"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_deltapoint_pistol"}}
+					type: "item"
+				}, {
+					id: "4400000000005D02"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_silencer_mirage"}}
+					type: "item"
+				}, {
+					id: "4400000000005D03"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_silencer_wraith"}}
+					type: "item"
+				}, {
+					id: "4400000000005D04"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:laser_compact"}}
+					type: "item"
+				}]
+			}
+			title: "挑一個手槍配件"
+			type: "choice"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "420000000000005D"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "手槍配件"
+		x: 3.1d
+		y: 7.2d
+	}, {
+		can_repeat: true
+		dependencies: ["410000000000005C", "4D00000000000001"]
+		description: ["MP5 用的，戰備箱開到的 UMP、P90 也大多裝得上。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:grip_vertical_military"}}
+		id: "410000000000005E"
+		rewards: [{
+			id: "430000000000005E"
+			table_data: {
+				rewards: [{
+					id: "4400000000005E00"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_t2"}}
+					type: "item"
+				}, {
+					id: "4400000000005E01"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_exp3"}}
+					type: "item"
+				}, {
+					id: "4400000000005E02"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_silencer_ursus"}}
+					type: "item"
+				}, {
+					id: "4400000000005E03"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_brake_cyclone_d2"}}
+					type: "item"
+				}, {
+					id: "4400000000005E04"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_compensator_trident"}}
+					type: "item"
+				}, {
+					id: "4400000000005E05"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:grip_vertical_military"}}
+					type: "item"
+				}, {
+					id: "4400000000005E06"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:grip_cobra"}}
+					type: "item"
+				}, {
+					id: "4400000000005E07"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:oem_stock_heavy"}}
+					type: "item"
+				}, {
+					id: "4400000000005E08"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:stock_moe"}}
+					type: "item"
+				}, {
+					id: "4400000000005E09"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:laser_nightstick"}}
+					type: "item"
+				}]
+			}
+			title: "挑一個衝鋒槍配件"
+			type: "choice"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "420000000000005E"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "衝鋒槍配件"
+		x: 4.2d
+		y: 7.2d
+	}, {
+		can_repeat: true
+		dependencies: ["410000000000005C", "4D00000000000001"]
+		description: ["M16A4、SKS Tactical、SCAR 用的。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_exp3"}}
+		id: "410000000000005F"
+		rewards: [{
+			id: "430000000000005F"
+			table_data: {
+				rewards: [{
+					id: "4400000000005F00"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_t2"}}
+					type: "item"
+				}, {
+					id: "4400000000005F01"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_exp3"}}
+					type: "item"
+				}, {
+					id: "4400000000005F02"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_uh1"}}
+					type: "item"
+				}, {
+					id: "4400000000005F03"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_silencer_ursus"}}
+					type: "item"
+				}, {
+					id: "4400000000005F04"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_brake_cyclone_d2"}}
+					type: "item"
+				}, {
+					id: "4400000000005F05"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_compensator_trident"}}
+					type: "item"
+				}, {
+					id: "4400000000005F06"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:grip_vertical_military"}}
+					type: "item"
+				}, {
+					id: "4400000000005F07"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:grip_cobra"}}
+					type: "item"
+				}, {
+					id: "4400000000005F08"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:stock_moe"}}
+					type: "item"
+				}, {
+					id: "4400000000005F09"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:stock_heavy_ctr"}}
+					type: "item"
+				}, {
+					id: "4400000000005F0A"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:laser_peq15"}}
+					type: "item"
+				}]
+			}
+			title: "挑一個步槍配件"
+			type: "choice"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "420000000000005F"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "步槍配件"
+		x: 5.3d
+		y: 7.2d
+	}, {
+		can_repeat: true
+		dependencies: ["410000000000005C", "4D00000000000001"]
+		description: ["M870 只有槍口一格：喉縮讓彈著集中，消音器小聲一點，制退器壓後座。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_choke_sg"}}
+		id: "4100000000000060"
+		rewards: [{
+			id: "4300000000000060"
+			table_data: {
+				rewards: [{
+					id: "4400000000006000"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_choke_sg"}}
+					type: "item"
+				}, {
+					id: "4400000000006001"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_silencer_sg"}}
+					type: "item"
+				}, {
+					id: "4400000000006002"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_brake_mastiff_sg"}}
+					type: "item"
+				}]
+			}
+			title: "挑一個霰彈槍槍口"
+			type: "choice"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "4200000000000060"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "霰彈槍配件"
+		x: 6.4d
+		y: 7.2d
+	}, {
+		can_repeat: true
+		dependencies: ["410000000000005C", "5D00000000000001"]
+		description: ["2 倍到 25 倍都有。步槍和狙擊槍用，PSO-1 是 SVD 的原廠鏡。價格 5 枚星輝幣。（Ch5 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:scope_elcan_4x"}}
+		id: "4100000000000061"
+		rewards: [{
+			id: "4300000000000061"
+			table_data: {
+				rewards: [{
+					id: "4400000000006100"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:scope_acog_ta31"}}
+					type: "item"
+				}, {
+					id: "4400000000006101"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:scope_elcan_4x"}}
+					type: "item"
+				}, {
+					id: "4400000000006102"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:scope_lpvo_1_6"}}
+					type: "item"
+				}, {
+					id: "4400000000006103"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:scope_standard_8x"}}
+					type: "item"
+				}, {
+					id: "4400000000006104"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:scope_pso_1"}}
+					type: "item"
+				}, {
+					id: "4400000000006105"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:scope_mk5hd"}}
+					type: "item"
+				}]
+			}
+			title: "挑一個倍鏡"
+			type: "choice"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 5L
+			id: "4200000000000061"
+			item: "egsf:star_coin"
+			title: "付 5 枚星輝幣"
+			type: "item"
+		}]
+		title: "倍鏡"
+		x: 7.5d
+		y: 7.2d
 	}]
 	title: "軍需處"
 }

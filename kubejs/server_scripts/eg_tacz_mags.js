@@ -3,6 +3,8 @@
 // Decided with the Project Maintainer on 2026-12-18 (docs/design/
 // 11_EGSF_Guild_Arsenal.md §11, 擴容彈匣):
 // - The Attachment Workbench no longer makes extended mags or special ammo.
+//   Since 2026-12-19 the workbench and all its recipes are removed in
+//   eg_tacz_attachments.js.
 //   Level-1 mags are sold by the 軍需處 from Chapter 4 (scripts/
 //   build_contracts.py); levels 2 and 3 are Create Sequenced Assembly
 //   upgrades: the previous level goes on the belt, deployers add materials,
@@ -19,9 +21,7 @@
 //   shotgun can take it.
 //
 // Sources:
-// - Recipe IDs: tacz:attachments/<attachment> (a local-server probe on
-//   2026-12-18 listed every tacz:gun_smith_table_crafting recipe). Removal
-//   copies removeAmmoWorkbench in eg_tacz_ammo.js and matches every namespace.
+// - The workbench recipes these replace are removed in eg_tacz_attachments.js.
 // - Attachment stacks are tacz:attachment with an AttachmentId tag
 //   (com.tacz.guns.api.item.nbt.AttachmentItemDataAccessor.ATTACHMENT_ID_TAG
 //   in tacz-forge-1.20.1-1.2.0-hotfix.jar).
@@ -83,19 +83,8 @@ const MAG_UPGRADES = [
 ]
 
 ServerEvents.recipes(event => {
-  removeWorkbenchMags(event)
   MAG_UPGRADES.forEach(entry => addMagAssembly(event, entry[0], entry[1], entry[2], entry[3]))
 })
-
-function removeWorkbenchMags(event) {
-  const ids = []
-  event.forEachRecipe({ type: 'tacz:gun_smith_table_crafting' }, recipe => {
-    const id = String(recipe.getId())
-    if (id.indexOf('extended_mag_') >= 0 || id.indexOf('ammo_mod_') >= 0) ids.push(id)
-  })
-  ids.forEach(id => event.remove({ id: id }))
-  console.info('[EGSF] Removed ' + ids.length + ' extended mag and special ammo recipes from the Attachment Workbench: ' + ids.join(', '))
-}
 
 function addMagAssembly(event, attachment, input, loops, deployed) {
   const sequence = deployed.map(material => ({ type: 'create:deploying', ingredients: [MAG_PART, material], results: [MAG_PART] }))
