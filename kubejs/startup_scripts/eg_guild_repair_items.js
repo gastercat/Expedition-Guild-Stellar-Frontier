@@ -8,9 +8,10 @@
 // - egsf:repair_kit_iron / _rift / _dragon: one kit per click, three tiers by
 //   the chapter of the gear (Ch1-3 / Ch4 / Ch5-6). A higher kit also fixes
 //   lower gear.
-// Names come from kubejs/assets/egsf/lang. Kit textures are drawn by
-// scripts/art/build_repair_kits.py; the bench reuses Create's andesite casing
-// and the vanilla smithing table top, so it needs no texture of its own.
+// Names come from kubejs/assets/egsf/lang. The kit textures and the bench's
+// top and side faces are cut from a GPT sheet by scripts/art/
+// build_repair_art.py (2026-12-19); the bench's bottom reuses Create's
+// andesite casing.
 //
 // Sources: StartupEvents.registry('item') as in eg_dragonsteel_items.js.
 // StartupEvents.registry('block') with textureAll / texture / hardness /
@@ -34,6 +35,7 @@ StartupEvents.registry('block', event => {
     .resistance(6)
     .requiresTool(true)
     .tagBlock('minecraft:mineable/pickaxe')
-    .textureAll('create:block/andesite_casing')
-    .texture('up', 'minecraft:block/smithing_table_top')
+    .textureAll('egsf:block/guild_repair_bench_side')
+    .texture('up', 'egsf:block/guild_repair_bench_top')
+    .texture('down', 'create:block/andesite_casing')
 })

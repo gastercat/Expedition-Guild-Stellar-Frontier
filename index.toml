@@ -369,6 +369,14 @@ file = "kubejs/assets/egsf/player_animation/thunder_bow_aim.json"
 hash = "58cf03336dced666b778e2f7373279b25e0948cae03addd4fd5c696952198585"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/block/guild_repair_bench_side.png"
+hash = "eacadbe3fe4e96767280c114b3ea3306e096a3568ba48c2aa1b971c7638acc41"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/guild_repair_bench_top.png"
+hash = "4007466b2ac253b8d5e8d268f07884855ea6591c61dfa030804d8f88348f2d66"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/gui/spell_icons/burning_city.png"
 hash = "f2b9cccb94c49aff95ec872ff33159c720d9690c3257b56701a258a487b3e20b"
 
@@ -534,15 +542,15 @@ hash = "fad700e31fa93a266f6eb9977e20ae8a0ed7a71ff578f2982bea5686b69eb35f"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/repair_kit_dragon.png"
-hash = "a5baf1611868437405f789b72e23ae82cc455d11334c9bdd6182b72ae06b9be9"
+hash = "5ce57237e1bdf68876df0d1642e7f4eef59eecc11a4f82bfbfbbd15021302b5b"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/repair_kit_iron.png"
-hash = "1907beba6e181280c8a771b4e0bb035d9c78029c1248797727e9c84cbea3b939"
+hash = "7b22c10248383761b945d7291379d0d08bfef0e63ebf7ad8d6493c9909b58078"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/repair_kit_rift.png"
-hash = "191a9550ac9d874b3322fa1f411ac28c88ffc89671500acd59621b5381a390d1"
+hash = "47a0cec852bbf0c06bfbf202d82ad7e77379a8d02c331a84933c2d2be954dc06"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/shelf_seal_abyss.png"
@@ -2666,7 +2674,7 @@ hash = "54493d6c37e815f35862de0c51a77158a4e353859e67f73602dd1d1bc4554552"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_repair_items.js"
-hash = "a2ff751cd5b9f13df059f27ff883ec484e1a463e33b6b14ad72d0c536c114c79"
+hash = "8df9fb500d4aee0957a2714b07b3d189553a9c2d8eeee2521c61a2120f8fb6a1"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_gunner_stealth.js"
