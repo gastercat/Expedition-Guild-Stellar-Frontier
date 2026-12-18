@@ -8,9 +8,9 @@
 //
 // Which items: the guild gear table that eg_weapon_penalty.js shares through
 // global.EG_GEAR.items (Ch3-5 Vanguard weapons, staves, Ch2-5 class armor).
-// TaCZ guns wear out since TACZ: Durability was added (2026-12-18) and warn
-// too; Iron's staves are not damageable, so isDamageableItem() filters them
-// out. Both are repaired at the guild repair bench (eg_guild_repair.js).
+// TaCZ guns have no durability and Iron's staves are not damageable, so
+// isDamageableItem() filters them out. Guild gear is repaired at the guild
+// repair bench (eg_guild_repair.js).
 //
 // How: once a second, every player's main hand, off hand and four armor slots
 // are checked. A slot warns at DW_THRESHOLD durability left (at least
@@ -39,7 +39,6 @@ const dwLastWarned = {}
 
 function dwIsGuildGear(stack) {
   if (stack.isEmpty() || !stack.isDamageableItem()) return false
-  if (String(stack.getId()) === 'tacz:modern_kinetic_gun') return true
   const gear = global.EG_GEAR
   return !!(gear && gear.items && gear.items[String(stack.getId())])
 }

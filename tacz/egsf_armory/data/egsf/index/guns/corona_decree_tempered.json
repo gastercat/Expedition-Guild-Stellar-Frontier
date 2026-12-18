@@ -3,6 +3,6 @@
   "display": "egsf:corona_decree_tempered_display",
   "data": "egsf:corona_decree_data",
   "tooltip": "egsf.gun.corona_decree_tempered.desc",
-  "type": "rifle",
+  "type": "egsf_relic",
   "sort": 301
 }
