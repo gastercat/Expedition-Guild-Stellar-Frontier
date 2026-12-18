@@ -8,8 +8,9 @@
 //
 // Which items: the guild gear table that eg_weapon_penalty.js shares through
 // global.EG_GEAR.items (Ch3-5 Vanguard weapons, staves, Ch2-5 class armor).
-// TaCZ guns have no durability and Iron's staves are not damageable, so
-// isDamageableItem() filters them out.
+// TaCZ guns wear out since TACZ: Durability was added (2026-12-18) and warn
+// too; Iron's staves are not damageable, so isDamageableItem() filters them
+// out. Both are repaired at the guild repair bench (eg_guild_repair.js).
 //
 // How: once a second, every player's main hand, off hand and four armor slots
 // are checked. A slot warns at DW_THRESHOLD durability left (at least
@@ -38,6 +39,7 @@ const dwLastWarned = {}
 
 function dwIsGuildGear(stack) {
   if (stack.isEmpty() || !stack.isDamageableItem()) return false
+  if (String(stack.getId()) === 'tacz:modern_kinetic_gun') return true
   const gear = global.EG_GEAR
   return !!(gear && gear.items && gear.items[String(stack.getId())])
 }
@@ -60,7 +62,7 @@ function dwShouldWarn(left, max, lastTick, now) {
 function dwMessage(label, stack, left, max) {
   return Text.red(`公會裝備快壞了：${label}「`)
     .append(stack.getHoverName())
-    .append(Text.red(`」耐久剩 ${left}/${max}，找鐵砧修一下`))
+    .append(Text.red(`」耐久剩 ${left}/${max}，帶修補包去公會維修台修一下`))
 }
 
 function dwCheckSlot(player, slotKey, label, stack, now) {
