@@ -98,7 +98,7 @@ hash = "4225774e975d0264f38df6c5b64fb2e5c2e0c97dab0ec2ecae00b9fe4e493a7d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "1fbe046f6589b60d7ad9908e1867178e209e8ebc4e8762242be19b5e83e79c26"
+hash = "5653bab3f93fd0aaae9e07c0a7f0588c7cc520b443831eacd497887702d4cad2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
@@ -2579,6 +2579,10 @@ hash = "4f441b37c1c7069661deb55fd350b361f63a5908bae3bbc9468c116305ed69ba"
 [[files]]
 file = "kubejs/server_scripts/eg_rare_engravings.js"
 hash = "cfd240bc1650a09e28203b130732d05c8048b5985a14596a91ab5ac45c597fff"
+
+[[files]]
+file = "kubejs/server_scripts/eg_scroll_training.js"
+hash = "c179b28f06f4bf03f276c9b2e0c316741a25cdbbfc07f9c09b13729cae681c9a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_shelf_seal_recipes.js"
