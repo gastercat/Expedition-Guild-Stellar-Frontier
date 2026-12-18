@@ -1,6 +1,6 @@
 // Expedition Guild: 霜淵聖諭 · 凜冬 casts Frostwave
 //
-// docs/design/04 §13.3: ice dragonsteel goes to the Arcanist, for crowd
+// docs/design/12 §2: ice dragonsteel goes to the Arcanist, for crowd
 // control and slows. The Ch6 staff (egsf:ice_dragonsteel_staff, registered in
 // kubejs/startup_scripts/eg_frost_staff.js) adds one skill: when an Arcanist
 // holding it casts a spell, Iron's Spells' Frostwave goes off around them, at

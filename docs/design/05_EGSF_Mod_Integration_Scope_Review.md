@@ -195,7 +195,7 @@
 | Goety | `2.5.61.1`（Modrinth） | 死靈魔法與 Boss | 待討論 | 會成為第二套魔法系統，跟 Iron's Spells 的 Arcanist 重疊 |
 | Create: Alloyed | `2.1.0`（Modrinth，beta） | 鋼與青銅，Create 後勤材料 | 1.0 後 | 作者不再更新 1.20.1 |
 | Create: Steam 'n' Rails | `1.7.3`（Modrinth） | Create 火車擴充，公會據點之間的後勤 | 1.0 後 | 版本頁沒有寫 Create 的版本範圍，安裝前先讀 jar 確認跟 Create 6.0.8 相容 |
-| Create Big Cannons | `5.11.0`（Modrinth，2026-02） | 工程部的前哨站防禦，銃士負責校準火力（`04` §13.9） | Ch7 前哨站的守備戰定案後再評估 | changelog 寫明支援 Create 6.0.8，需要 Ritchie's Projectile Library。砲彈會炸方塊、打得到隊友，對 Boss 可能太強 |
+| Create Big Cannons | `5.11.0`（Modrinth，2026-02） | 工程部的前哨站防禦，銃士負責校準火力（`04` §6） | Ch7 前哨站的守備戰定案後再評估 | changelog 寫明支援 Create 6.0.8，需要 Ritchie's Projectile Library。砲彈會炸方塊、打得到隊友，對 Boss 可能太強 |
 | Create: Copycats+ | 有 1.20.1 Forge 版（Modrinth，版本未查） | 可以套材質的裝飾方塊，幫玩家蓋自己的據點 | 可選 | 純裝飾，但 Create 6 相容性與內顯效能都要先確認 |
 | Ad Astra 附加 mod（例如 Giselle Addon） | `6.20`（Modrinth） | 星界遠征擴充 | 1.0 後，Ch7 起 | 2026-12-11 評估不建議加：主要接 Mekanism 這類已拒絕的科技 mod，也沒有確認到對應 `1.15.20` 的版本。火箭與太空服的進度用 KubeJS 和 Create 半加工做 |
 | Mystical Agriculture | `7.0.24`（Modrinth） | 資源農場 | 1.0 後 | §6：要設門檻，不能種出 Boss、龍鋼、Avaritia 等關卡材料 |

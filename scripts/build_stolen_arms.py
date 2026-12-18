@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """產生「失竊軍械」的獎勵：戰備箱與稀有混池的戰利品表，以及特許券的任務章節。
 
-設計與定案數值見 `docs/design/04` §13.13（Project Maintainer，2026-12-14）。同一把
+設計與定案數值見 `docs/design/11` §5（Project Maintainer，2026-12-14）。同一把
 武器會出現在開箱、特許券自選和混池，所以清單與數值只寫在這裡，改完重跑：
 
     python3 scripts/build_stolen_arms.py

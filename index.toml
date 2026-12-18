@@ -194,7 +194,7 @@ hash = "ea926568a30cc4c97dd9d88861997d6cc7fe7d52bae9488024b54c21c8242157"
 
 [[files]]
 file = "config/itemborders-common.toml"
-hash = "9c0d00d8d4d97716bd1494c40e2f77c1c9220bf4981001aad9be4c1c3fbb9804"
+hash = "012e97387fda7db84bb0e9504f92c8b3f0a8cfa72e47166eb62767972b93fb94"
 
 [[files]]
 file = "config/lightmanscurrency-client.txt"
@@ -2446,7 +2446,7 @@ hash = "1c150bbd7af675ea81dc3c106c199fdc96a044ade6451844b3e7a6f3878000c8"
 
 [[files]]
 file = "kubejs/server_scripts/eg_dragonsteel.js"
-hash = "b742358ea74763c670f1b3a9ee33620b2e17da6287be487fce7636441656d8dc"
+hash = "08ae074dd7d2a5f3b5ffb14415744921ea2a7e01863d854d808058e78ae83f46"
 
 [[files]]
 file = "kubejs/server_scripts/eg_elemental_surge.js"
@@ -2458,7 +2458,7 @@ hash = "7b7ec88ff1cd68db4fe6c7656596fe4633b08c7e2a363af6874862bd7b5019b2"
 
 [[files]]
 file = "kubejs/server_scripts/eg_frost_staff.js"
-hash = "3fca71bae0b4534e98266fb6763cdacb916266051d7cc83f87c57f41edf7453e"
+hash = "7939575052bd3c95c0ffcee559d33da186a9f4c43902a6edf38294a141f7e5cf"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gateways.js"
@@ -2546,7 +2546,7 @@ hash = "8efcc759157a083778110ded867a79a7eecbab7f149f7bf9b15820fd7e772d95"
 
 [[files]]
 file = "kubejs/server_scripts/eg_starforged_strike.js"
-hash = "170d6e61ad1984940284490c48488d51114867c35d6a1fa954cc73e02f5031b3"
+hash = "13578da4bd84c64c4b1132ec254c32c5041d41c1e0214d4c1a5d2edf0eaa23b3"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stolen_arms.js"
@@ -2558,7 +2558,7 @@ hash = "56872bfaf5715bc50bbc4b0a8637549a11fe5fa4690005cf54e194421ea33e71"
 
 [[files]]
 file = "kubejs/server_scripts/eg_thunder_guns.js"
-hash = "51f45af104932c531cd67ac5401aa0e68bfc82ef90fbcb6840e79a357fcdb084"
+hash = "cda659ad8495fb4e24c2488d411b661ddca64ad0b87df64cdd03405c24dd06f6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
@@ -2598,7 +2598,7 @@ hash = "0dbd73fe35fa3061bebd601d46566a08416b61dfafc1275d928948b900858e4b"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dragonsteel_items.js"
-hash = "83e973818eabb8be3978169005e10f3811b4cc4ed0fe4d3c2e0d8c7d1cb7f7cb"
+hash = "ef085390ed61807b290974a472a67dd4edbf7461cf00a16e007314009b386626"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_elemental_surge.js"
@@ -2610,7 +2610,7 @@ hash = "bc17859bc4f054957c2ce8620c5efdecbb1a2cfa7c9ad25eb18b4ab27e84f628"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_frost_staff.js"
-hash = "093e42072aa792445e24953b6768df89dc5ce54c41418855dbf2649d83a97e0d"
+hash = "49241a5ad1c61da1c6f427b01b41801281ab396a144c064144cda9bf3e69fab2"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_gear_sockets.js"
@@ -2646,7 +2646,7 @@ hash = "8717c8fdeab29bae276e69764506fb85ee44aa2bbefa3ce0fea59f72d2b2c1ff"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_thunder_marksman.js"
-hash = "01b69ed0c17d15686ebcd391a66da7bff63e1bea293d26df320f9c74e903cbf9"
+hash = "267ca2a3b16ac0a776b2a560bb16157defa22f22b850020ec31aad9ec9561335"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weak_point_vulnerability.js"

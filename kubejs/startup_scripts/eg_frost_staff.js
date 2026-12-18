@@ -1,6 +1,6 @@
 // Expedition Guild: Arcanist Ch6 staff 霜淵聖諭 · 凜冬 (egsf:ice_dragonsteel_staff)
 //
-// docs/design/04 §13.3: ice dragonsteel goes to the Arcanist, for crowd
+// docs/design/12 §2: ice dragonsteel goes to the Arcanist, for crowd
 // control, slows, shields and frost spells. The Ch6 quest 鍛造部：冰龍鋼法器
 // trades 日冕聖裁 · 焚天 (egsf:corona_judgment) and 2 ice dragonsteel ingots
 // for this staff (function egsf:forge/ch6_ice_staff).

@@ -1,6 +1,6 @@
 // Expedition Guild: Ch6 dragonsteel infusion items
 //
-// The Create half of the dragonsteel line (docs/design/04 §13.3, decided
+// The Create half of the dragonsteel line (docs/design/12 §2, decided
 // 2026-12-09 with the Project Maintainer). Recipes and the dragonforge power
 // are in server_scripts/eg_dragonsteel.js.
 // - egsf:dragonbone_dust: crushed dragon bone, goes into every blank.

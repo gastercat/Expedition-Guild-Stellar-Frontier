@@ -3,7 +3,7 @@
 // The Gunner's Ch6 marksman line (Project Maintainer, 2026-12-10): a bullet
 // from this gun that hits a target in the air does x1.5 damage, so the line
 // that is slow to fire is the one that brings dragons, phantoms and flying
-// boss phases down. Lightning dragonsteel's role in 04 §13.3 is "anti-air".
+// boss phases down. Lightning dragonsteel's role in 12 §2 is "anti-air".
 //
 // "In the air": the block at the target's feet and the two blocks below it
 // are all air. Ground mobs that jump are counted only for the moment they are

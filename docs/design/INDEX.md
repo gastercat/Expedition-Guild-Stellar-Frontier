@@ -14,8 +14,10 @@
 
 | 要做的事 | 讀這份 |
 | --- | --- |
-| 職業定位、Guild Tier、Class Setup 簡報、Boss Gate、轉職、副職、融合職業 | [`03`](03_EGSF_Class_Progression_Calamity_Layer.md)。前鋒四階武器路線在 §2；職業限制、轉職、兵裝庫、預留技能、融合職業與連攜技的細節在 §11 |
-| Create 後勤、兵裝進化、龍災、公會核心、威脅與聲望、終局材料、星界後勤 | [`04`](04_EGSF_System_Integration.md)。進化鏈、龍鋼、大數字、稀有度外框、公會核心等級、合約板、行星分階段與前哨站評級的細節在 §13；第 7 章（登月）的完整設計在 §13.12，失竊軍械與三職業戰備箱在 §13.13，軌道槍的構想在 §13.14，前鋒與奧術師的頭目武器在 §13.15，Ch0–6 補給線、敘事與任務修改在 §13.16 |
+| 職業定位、Guild Tier、Class Setup 簡報、Boss Gate、轉職、副職、融合職業 | [`03`](03_EGSF_Class_Progression_Calamity_Layer.md)。前鋒的武器路線移到 `11` §2；職業限制、轉職、兵裝庫、預留技能、融合職業與連攜技的細節在 §11 |
+| Create 後勤、倉儲、公會核心、威脅與聲望、合約板、星界後勤（行星、據點、太空電梯）、終局材料 | [`04`](04_EGSF_System_Integration.md) |
+| 兵裝進化、前鋒武器路線、大數字與稀有度外框、星紋、失竊軍械、頭目武器、口徑樣品、特製彈匣、軌道槍 | [`11`](11_EGSF_Guild_Arsenal.md)。2026-12-18 從 `04` 拆出 |
+| 各章節的任務內容與敘事：Ch0–6 補給線、龍災與龍鋼、第 7 章（登月） | [`12`](12_EGSF_Chapter_Content.md)。2026-12-18 從 `04` 拆出 |
 | 加、移除或升級 mod；任務獎勵會不會跳關 | [`05`](05_EGSF_Mod_Integration_Scope_Review.md)。審核問題 §2、體驗篩選 §4、獎勵節奏 §5；已拒絕、延後與候選的 mod 記在 §7，提案新 mod 前先查 |
 | 星界灌注、Astral-Witnessed 稱號（Ad Astra 進度上的武器紀念） | [`08`](08_EGSF_Astral_Infusion_Design.md)。提案；依賴的武器記憶系統與 Celestisynth 都還沒有 |
 | Forbidden Debt 的世界反噬、七詛咒之戒 | [`09`](09_EGSF_Seven_Curses_Backlash_Design.md)。提案；Enigmatic Legacy 已安裝，但只當秘藏池獎勵 |
