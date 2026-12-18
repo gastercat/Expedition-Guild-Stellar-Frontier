@@ -128,6 +128,11 @@
 | Terramity 的附加 mod | 第一版不加 | 本體只當異常、災厄風格的支線內容 |
 | Forbidden & Arcanus 深度整合 | 延後 | 等之後規劃魔法與禁忌材料時再說 |
 | Invasion-Mod (Fork) | 降為支線，保留安裝（2026-12-07） | 不能當主線：RC 多人守城玩不起來，見下面的「反面教材」。主線守城改用 Gateways to Eternity（PR #146）。RC 只聽了前鋒一個人的意見，有些玩家可能喜歡四面八方的混戰，所以保留成可選的支線。2026-12-07 做成 Ch4 之後的「支線：裂隙防衛戰」：任務發 Nexus 核心與一般催化劑（移除核心與所有催化劑的配方，補充催化劑交 5 枚星輝幣），入侵怪一生成就發光，撐完第 8 波結束，不召喚死者之王與火龍 |
+| Tom's Simple Storage | 決定加入（2026-12-18，未安裝） | 朋友主要抱怨找不到東西；Ch2 給搜尋終端，不給無線終端（`04` §3） |
+| Refined Storage | 延後到上太空之後再評估（2026-12-18） | 對想玩深度 Create 的玩家比較方便；要加的話用 StockBridge 接回 Create（`04` §3） |
+| Create: Central Kitchen | 決定作為食物產線主力（2026-12-17，未安裝） | Slice & Dice 只留切片機或不裝（`04` §9） |
+| 讓 TaCZ 槍有耐久的 mod | 決定加入一個（2026-12-18，未安裝） | 候選 TACZ: Durability、TaCZ Fixes；槍也送公會維修台（`11` §10） |
+| Create: Immersive TaCZ Integration、Create: Arms Race（含 Reborn）、TaCZ Weapon Research & Blueprints、TACZ_MORE_LEVEL、TaCZ Magazines、TaCZ Addon、TaCZ Accessory Table | 拒絕（2026-12-18） | 槍只從任務拿、槍匠台已拔掉、會跟擴容與特製彈匣衝突，見 `11` §11「不採用」 |
 
 #### 反面教材：Invasion-Mod (Fork)
 
@@ -206,7 +211,7 @@
 | Botania | `1.20.1-456`（Modrinth） | 自然魔法與自動化 | 1.0 後 | 原本就延後到 v1.0 之後再審 |
 | Touhou Little Maid | `1.5.3`（Modrinth） | 生活與後勤支援 | 2026-12-12 已加入（[backlog](backlog/EGSF_Hypixel_Style_Life_RPG_Backlog.md) §2） | §6：只當生活支線，不是第四職業或自動戰鬥部隊；戰鬥模式跟著章節開（`eg_maid_combat.js`） |
 | SlashBlade: Resharped | `1.9.6x`（CurseForge） | 拔刀劍 | 待討論 | 有自己的一套近戰系統，可能跟 Better Combat 或 Vanguard 四階路線衝突 |
-| Refined Storage | `1.12.4`（Modrinth，2023-11） | 數位倉儲 | 1.0 後 | 已有 Sophisticated Storage；為了避免數位倉儲重疊已拒絕 AE2（§7.1） |
+| Refined Storage | `1.12.4`（Modrinth，2023-11） | 數位倉儲 | 上太空之後再評估（2026-12-18，§7.1） | 已有 Sophisticated Storage；為了避免數位倉儲重疊已拒絕 AE2（§7.1） |
 
 ### 7.3 設計對話裡的其他候選
 
@@ -216,8 +221,8 @@ Project Maintainer 在 ChatGPT 的設計對話中討論過下面這些 mod，202
 
 | Mod | 1.20.1 Forge 版本 | 定位 | 注意事項 |
 | --- | --- | --- | --- |
-| Lukas' Weapon Leveling | `3.2.0`（Modrinth） | 武器與盔甲的使用熟練度 | 中期成長系統 |
-| TACZ Weapon Leveling Updated | CurseForge？ | 讓 TaCZ 的槍也吃 Weapon Leveling | 依賴上一列 |
+| Lukas' Weapon Leveling | `3.2.0`（Modrinth） | 武器與盔甲的使用熟練度 | 中期成長系統。2026-12-17 定：三職業各一條熟練度，分批進，動工前先給強度表（`11` §1） |
+| TACZ Weapon Leveling Updated | CurseForge？ | 讓 TaCZ 的槍也吃 Weapon Leveling | 依賴上一列。頁面寫 TaCZ 1.1.8，本包是 1.2.0-hotfix；TaCZ Fixes 內建的槍械等級是替代方案（`11` §10） |
 | Apotheosis Modern Ragnarok: Zero | `8.0.1`（CurseForge） | 讓 TaCZ 的槍吃 Apotheosis 詞條與寶石 | 已安裝（2026-12-11），見 §7.1 的 Apotheosis |
 | Epic Knights | `10.15`（Modrinth） | Vanguard 的盔甲、盾牌與武器 | 可選；跟 Simply Swords 部分重疊 |
 | Silent Gear | `3.6.7`（Modrinth） | 公會制式裝備、工程製裝、副武器，零件綁 Create 加工 | 不能取代 Simply Swords 或 Celestisynth 成為最強近戰 |
@@ -251,14 +256,14 @@ Project Maintainer 在 ChatGPT 的設計對話中討論過下面這些 mod，202
 
 | Mod | 1.20.1 Forge 版本 | 定位 | 注意事項 |
 | --- | --- | --- | --- |
-| Tom's Simple Storage | `1.7.1`（Modrinth） | 前中期的簡易倉儲終端 | 後期再接 Refined Storage；不要同時加 AE2 |
+| Tom's Simple Storage | `1.7.1`（Modrinth） | 前中期的簡易倉儲終端 | 2026-12-18 決定加入，見 §7.1；不要同時加 AE2 |
 | Storage Drawers | `12.15.1`（Modrinth） | 實體倉儲 | 跟已安裝的 Sophisticated Storage 重疊 |
 | Create: Enhanced Schematicannon | `1.0.3`（Modrinth） | 星界前哨站藍圖部署 | 只部署副據點，不搬主基地、公會核心與大工廠 |
 | Prefab、Capsule | `1.10.0.2`、`8.0.251`（Modrinth） | 小型據點與補給部署 | 同上 |
 | Structurize | CurseForge？ | 開發者與管理員的藍圖工具 | 不給玩家用 |
-| Silence's Turrets、Warlery's HQ、Advanced Tower Defense | Silence's Turrets：CurseForge？；另外兩個未查 | 守城砲台 | 砲台強在守城，不能秒殺單體 Boss；要吃彈藥與維修 |
+| Silence's Turrets、Warlery's HQ、Advanced Tower Defense | Silence's Turrets：CurseForge？；另外兩個未查 | 守城砲台 | 砲台強在守城，不能秒殺單體 Boss；要吃彈藥與維修。2026-12-18 改評估 TACZ Turrets（MIT，用玩家的槍與子彈，黃銅槍台吃 Create 轉速），門邊架槍台的風險見 `11` §11 |
 | Create Crafts & Additions | `1.3.3`（Modrinth） | Create 電力 | |
-| Create Slice & Dice | `3.6.0`（Modrinth） | Create 自動料理 | 可接 Farmer's Delight 補給 |
+| Create Slice & Dice | `3.6.0`（Modrinth） | Create 自動料理 | 可接 Farmer's Delight 補給。2026-12-17 定：Central Kitchen 為主，這個只留切片機或不裝（`04` §9） |
 
 **後勤、探索與生活**
 
