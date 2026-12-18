@@ -264,11 +264,11 @@ SHOP_LATE = [
           ("ammo", "tacz:308", 20), 1200, "SCAR Mk 20 用的。"),
      ]),
     # 2026-12-18（Project Maintainer 定，`11` §11）：配件工作台不再做擴容彈匣與特殊彈藥，
-    # 1 級彈匣只在這裡賣，2、3 級與特殊彈藥在工作台升級（kubejs/server_scripts/eg_tacz_mags.js）。
+    # 1 級彈匣只在這裡賣，2、3 級與特殊彈藥用 Create 序列組裝升級（kubejs/server_scripts/eg_tacz_mags.js）。
     # 配件一次買斷、可以轉給隊友，不設冷卻（`11` §11「配件」）。價格大約照舊工作台的材料多寡排。
     ("軍械部：擴容彈匣", attachment_icon("tacz:extended_mag_1"),
-     "1 級擴容彈匣在這裡買，2、3 級拿前一級加材料，在工作台自己升，升到 3 級才做得出空尖彈這類特殊彈藥。"
-     "彈匣和特殊彈藥共用同一格，只能裝一個。", [
+     "1 級擴容彈匣在這裡買。2、3 級要把前一級放上 Create 的序列組裝線，用機械手裝材料、壓製機壓好；"
+     "3 級彈匣再上一次線，才做得出空尖彈這類特殊彈藥。彈匣和特殊彈藥共用同一格，只能裝一個。", [
          ("手槍與衝鋒槍彈匣", attachment_icon("tacz:light_extended_mag_1"), 3, CH4, "Ch4",
           ("attachment", "tacz:light_extended_mag_1"), 0, "格洛克、MP5、M1911 用的。"),
          ("霰彈槍彈匣", attachment_icon("tacz:shotgun_extended_mag_1"), 4, CH4, "Ch4",

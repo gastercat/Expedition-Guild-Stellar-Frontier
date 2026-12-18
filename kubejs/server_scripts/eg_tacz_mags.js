@@ -4,13 +4,13 @@
 // 11_EGSF_Guild_Arsenal.md §11, 擴容彈匣):
 // - The Attachment Workbench no longer makes extended mags or special ammo.
 //   Level-1 mags are sold by the 軍需處 from Chapter 4 (scripts/
-//   build_contracts.py); levels 2 and 3 are upgrades at a crafting table:
-//   the previous level plus materials, and 2 -> 3 takes a Create precision
-//   mechanism.
+//   build_contracts.py); levels 2 and 3 are Create Sequenced Assembly
+//   upgrades: the previous level goes on the belt, deployers add materials,
+//   a press finishes it, and 2 -> 3 takes a precision mechanism.
 // - Special ammo (hollow point, FMJ, incendiary, slug, HE) shares the mag
 //   slot, and four of them carry extended_mag_level 3 in their TaCZ data, so
-//   they came with level-3 capacity. They are made from a level-3 mag here,
-//   so a Gunner first climbs the mag ladder, then picks a speciality.
+//   they came with level-3 capacity. They are assembled on a level-3 mag the
+//   same way, so a Gunner first climbs the mag ladder, then picks a speciality.
 //   HE (extended_mag_level 1) trades capacity for the blast and needs fire
 //   dragon blood, which only the Chapter 5 fire dragon gateway gives (dragon
 //   bones are not a gate: dragon skeletons spawn in the world).
@@ -29,7 +29,14 @@
 //   PartialNBTIngredient (registered as "partial_nbt" in ForgeMod; JSON keys
 //   item / items / nbt from PartialNBTIngredient$Serializer in
 //   forge-1.20.1-47.4.10-universal.jar). Partial, so a mag that picked up
-//   extra tags still matches. First use in this repo.
+//   extra tags still matches. First use in this repo; a local probe on
+//   2026-12-18 confirmed Create's sequenced assembly keeps it (a level-1 mag
+//   matches the 1 -> 2 recipe, a level-2 mag does not).
+// - create:sequenced_assembly / deploying / pressing keys: as in
+//   eg_dragonsteel.js (sequenced_assembly/precision_mechanism.json in
+//   create-1.20.1-6.0.8.jar). The transitional item egsf:incomplete_extended_mag
+//   is registered in startup_scripts/eg_tacz_mag_items.js; it is its own item
+//   so a half-built mag taken off the belt is not a free attachment.
 // - Which guns take which ammo: tacz_tags/attachments/allow_attachments/*.json
 //   and ammo_mod*.json in the default gun pack. Glock / MP5 / M1911 / M16A4 /
 //   SKS: FMJ, HP, incendiary. M870: plus slug and HE. SVD / SCAR: plus HE.
@@ -40,57 +47,44 @@ const mag = (family, level) => ({ type: 'forge:partial_nbt', item: 'tacz:attachm
 const anyMag3 = MAG_FAMILIES.map(family => mag(family, 3))
 const it = id => ({ item: id })
 const tg = tag => ({ tag: tag })
-const times = (ingredient, n) => {
-  const out = []
-  for (let i = 0; i < n; i++) out.push(ingredient)
-  return out
-}
+const MAG_PART = it('egsf:incomplete_extended_mag')
 
 const IRON = tg('forge:ingots/iron')
 const GOLD = tg('forge:ingots/gold')
+const LAPIS = tg('forge:gems/lapis')
 const IRON_BLOCK = tg('forge:storage_blocks/iron')
 const LAPIS_BLOCK = tg('forge:storage_blocks/lapis')
-const QUARTZ = tg('forge:gems/quartz')
 const QUARTZ_BLOCK = it('minecraft:quartz_block')
 const DIAMOND = tg('forge:gems/diamond')
 const PRECISION = it('create:precision_mechanism')
 const CRYING_OBSIDIAN = it('minecraft:crying_obsidian')
 
-// [family, materials for 1 -> 2, materials for 2 -> 3]
-// Roughly the old Attachment Workbench difference between the two levels,
-// squeezed into a 3x3 grid with storage blocks. 2 -> 3 adds a precision
-// mechanism on top, so it is never cheaper than before.
+// Each upgrade: [attachment made, what goes on the belt, loops, deployed in order].
+// A press step ends every loop. Amounts are roughly the old Attachment
+// Workbench difference between the two levels; 2 -> 3 runs once and adds a
+// precision mechanism, so it is never cheaper than before.
 const MAG_UPGRADES = [
-  ['extended_mag',
-    times(IRON, 2).concat(times(GOLD, 4), [LAPIS_BLOCK]),
-    [PRECISION, IRON_BLOCK].concat(times(GOLD, 2), times(DIAMOND, 3))],
-  ['light_extended_mag',
-    times(IRON, 4).concat([LAPIS_BLOCK]),
-    [PRECISION].concat(times(IRON, 3), times(QUARTZ, 4))],
-  ['shotgun_extended_mag',
-    times(IRON, 6).concat(times(GOLD, 2)),
-    [PRECISION, IRON_BLOCK, LAPIS_BLOCK].concat(times(GOLD, 3))],
-  ['sniper_extended_mag',
-    [IRON_BLOCK, LAPIS_BLOCK].concat(times(GOLD, 6)),
-    [PRECISION, IRON_BLOCK].concat(times(GOLD, 2), times(QUARTZ_BLOCK, 2), times(DIAMOND, 2))]
-]
-
-// [ammo mod, mags it is made from, materials]
-const AMMO_MODS = [
-  ['ammo_mod_hp', anyMag3, times(CRYING_OBSIDIAN, 2).concat(times(GOLD, 4))],
-  ['ammo_mod_fmj', anyMag3, times(CRYING_OBSIDIAN, 2).concat(times(DIAMOND, 2))],
-  ['ammo_mod_i', anyMag3, times(CRYING_OBSIDIAN, 2).concat([it('minecraft:fire_charge')], times(tg('forge:rods/blaze'), 2))],
-  ['ammo_mod_slug', [mag('shotgun_extended_mag', 3)], times(CRYING_OBSIDIAN, 2).concat([it('minecraft:copper_block')])],
-  ['ammo_mod_he', anyMag3, times(CRYING_OBSIDIAN, 2).concat([it('iceandfire:fire_dragon_blood')])]
+  // 1 -> 2
+  ['extended_mag_2', mag('extended_mag', 1), 4, [IRON, GOLD, LAPIS]],
+  ['light_extended_mag_2', mag('light_extended_mag', 1), 4, [IRON, LAPIS]],
+  ['shotgun_extended_mag_2', mag('shotgun_extended_mag', 1), 2, [IRON, IRON, IRON, GOLD]],
+  ['sniper_extended_mag_2', mag('sniper_extended_mag', 1), 6, [IRON, GOLD, LAPIS]],
+  // 2 -> 3
+  ['extended_mag_3', mag('extended_mag', 2), 1, [PRECISION, IRON_BLOCK, GOLD, DIAMOND, DIAMOND, DIAMOND]],
+  ['light_extended_mag_3', mag('light_extended_mag', 2), 1, [PRECISION, IRON, IRON, IRON, IRON, QUARTZ_BLOCK]],
+  ['shotgun_extended_mag_3', mag('shotgun_extended_mag', 2), 1, [PRECISION, IRON_BLOCK, GOLD, GOLD, GOLD, LAPIS_BLOCK]],
+  ['sniper_extended_mag_3', mag('sniper_extended_mag', 2), 1, [PRECISION, IRON_BLOCK, QUARTZ_BLOCK, QUARTZ_BLOCK, DIAMOND, DIAMOND, DIAMOND]],
+  // Special ammo, on a level-3 mag. A JSON array means "any of these".
+  ['ammo_mod_hp', anyMag3, 2, [CRYING_OBSIDIAN, GOLD, GOLD]],
+  ['ammo_mod_fmj', anyMag3, 2, [CRYING_OBSIDIAN, DIAMOND]],
+  ['ammo_mod_i', anyMag3, 2, [CRYING_OBSIDIAN, tg('forge:rods/blaze'), it('minecraft:fire_charge')]],
+  ['ammo_mod_slug', mag('shotgun_extended_mag', 3), 1, [CRYING_OBSIDIAN, CRYING_OBSIDIAN, it('minecraft:copper_block')]],
+  ['ammo_mod_he', anyMag3, 1, [CRYING_OBSIDIAN, CRYING_OBSIDIAN, tg('forge:gunpowder'), it('iceandfire:fire_dragon_blood')]]
 ]
 
 ServerEvents.recipes(event => {
   removeWorkbenchMags(event)
-  MAG_UPGRADES.forEach(entry => {
-    addAttachment(event, entry[0] + '_2', [mag(entry[0], 1)].concat(entry[1]))
-    addAttachment(event, entry[0] + '_3', [mag(entry[0], 2)].concat(entry[2]))
-  })
-  AMMO_MODS.forEach(entry => addAttachment(event, entry[0], [entry[1]].concat(entry[2])))
+  MAG_UPGRADES.forEach(entry => addMagAssembly(event, entry[0], entry[1], entry[2], entry[3]))
 })
 
 function removeWorkbenchMags(event) {
@@ -103,12 +97,15 @@ function removeWorkbenchMags(event) {
   console.info('[EGSF] Removed ' + ids.length + ' extended mag and special ammo recipes from the Attachment Workbench: ' + ids.join(', '))
 }
 
-// A single ingredient written as a JSON array means "any of these", so the
-// ammo mods take a level-3 mag of any family.
-function addAttachment(event, attachment, ingredients) {
+function addMagAssembly(event, attachment, input, loops, deployed) {
+  const sequence = deployed.map(material => ({ type: 'create:deploying', ingredients: [MAG_PART, material], results: [MAG_PART] }))
+  sequence.push({ type: 'create:pressing', ingredients: [MAG_PART], results: [MAG_PART] })
   event.custom({
-    type: 'minecraft:crafting_shapeless',
-    ingredients: ingredients,
-    result: { item: 'tacz:attachment', count: 1, nbt: '{AttachmentId:"tacz:' + attachment + '"}' }
+    type: 'create:sequenced_assembly',
+    ingredient: input,
+    loops: loops,
+    results: [{ item: 'tacz:attachment', nbt: '{AttachmentId:"tacz:' + attachment + '"}' }],
+    sequence: sequence,
+    transitionalItem: MAG_PART
   }).id('egsf:attachments/' + attachment)
 }
