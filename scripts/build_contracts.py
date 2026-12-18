@@ -93,7 +93,13 @@ CH4 = "4D00000000000001"  # 討伐完成：死者之王
 CH5 = "5D00000000000001"  # 終章：遠征公會
 RELIC_BASIC_TABLE = "7998392938210001057L"  # 遺物鑑定所的基本池
 
-# 商品的獎勵：("item", 物品, 數量) / ("ammo", AmmoId, 發數) / ("book", 附魔, 等級, 名稱)
+def attachment_icon(attachment_id: str) -> str:
+    """帶 NBT 的 TaCZ 配件圖示，寫法照 1.snbt 的子彈圖示（單行 SNBT，不加引號）。"""
+    return '{Count:1,id:"tacz:attachment",tag:{AttachmentId:"' + attachment_id + '"}}'
+
+
+# 商品的獎勵：("item", 物品, 數量) / ("ammo", AmmoId, 發數) / ("attachment", AttachmentId)
+# / ("book", 附魔, 等級, 名稱)
 # / ("scroll", 法術, 等級, 名稱) / ("random", 獎池)
 # 商品：(標題, 圖示, 價格, 開放的前置, 前置的說明, 獎勵, 冷卻秒數, 描述)
 SHOP = [
@@ -257,6 +263,21 @@ SHOP_LATE = [
          (".308 ×20", "createtaczauto:casing_308", 5, CH5, "Ch5",
           ("ammo", "tacz:308", 20), 1200, "SCAR Mk 20 用的。"),
      ]),
+    # 2026-12-18（Project Maintainer 定，`11` §11）：配件工作台不再做擴容彈匣與特殊彈藥，
+    # 1 級彈匣只在這裡賣，2、3 級與特殊彈藥用 Create 序列組裝升級（kubejs/server_scripts/eg_tacz_mags.js）。
+    # 配件一次買斷、可以轉給隊友，不設冷卻（`11` §11「配件」）。價格大約照舊工作台的材料多寡排。
+    ("軍械部：擴容彈匣", attachment_icon("tacz:extended_mag_1"),
+     "1 級擴容彈匣在這裡買。2、3 級要把前一級放上 Create 的序列組裝線，用機械手裝材料、壓製機壓好；"
+     "3 級彈匣再上一次線，才做得出空尖彈這類特殊彈藥。彈匣和特殊彈藥共用同一格，只能裝一個。", [
+         ("手槍與衝鋒槍彈匣", attachment_icon("tacz:light_extended_mag_1"), 3, CH4, "Ch4",
+          ("attachment", "tacz:light_extended_mag_1"), 0, "格洛克、MP5、M1911 用的。"),
+         ("霰彈槍彈匣", attachment_icon("tacz:shotgun_extended_mag_1"), 4, CH4, "Ch4",
+          ("attachment", "tacz:shotgun_extended_mag_1"), 0, "M870 用的。"),
+         ("步槍彈匣", attachment_icon("tacz:extended_mag_1"), 5, CH4, "Ch4",
+          ("attachment", "tacz:extended_mag_1"), 0, "M16A4、SKS Tactical、SCAR 用的。"),
+         ("狙擊槍彈匣", attachment_icon("tacz:sniper_extended_mag_1"), 6, CH4, "Ch4",
+          ("attachment", "tacz:sniper_extended_mag_1"), 0, "AWP、M95、M107 這些失竊軍械開得出來的狙擊槍用的。SVD 沒有彈匣格，裝不上。"),
+     ]),
 ]
 
 
@@ -264,7 +285,7 @@ SHOP_LATE = [
 QM_LAYOUT = [
     (-6.4, ["補給課", "背包工坊", "藥劑櫃", "書架印記"]),
     (1.6, ["鍛造部：第一課", "鍛造部：第二課", "軍械部：第一課", "軍械部：第二課",
-           "軍械部：保底彈藥", "奧術院：基礎進修", "奧術院：進階進修"]),
+           "軍械部：保底彈藥", "軍械部：擴容彈匣", "奧術院：基礎進修", "奧術院：進階進修"]),
 ]
 
 # (部門, 開放的前置任務, 進駐的設施, 部門公告, 合約…)
@@ -352,7 +373,7 @@ def quest_block(*, qid, title, icon, desc, x, y, deps=None, repeat=False,
     lines.append(f"\t\tdescription: [{q(desc)}]")
     if kind in HIDE_LINES:
         lines.append("\t\thide_dependency_lines: true")
-    lines.append(f"\t\ticon: {q(icon)}")
+    lines.append(f"\t\ticon: {icon if icon.startswith('{') else q(icon)}")
     lines.append(f"\t\tid: {q(qid)}")
     if repeat and cooldown:
         lines.append(f"\t\trepeat_cooldown: {cooldown}")
@@ -425,6 +446,18 @@ def shop_reward(rid, spec) -> str:
                 "\t\t\t\tid: \"tacz:ammo\"\n"
                 "\t\t\t\ttag: {\n"
                 f"\t\t\t\t\tAmmoId: {q(ammo_id)}\n"
+                "\t\t\t\t}\n"
+                "\t\t\t}\n"
+                "\t\t\ttype: \"item\"\n"
+                "\t\t}")
+    if kind == "attachment":
+        return ("{\n"
+                f"\t\t\tid: {q(rid)}\n"
+                "\t\t\titem: {\n"
+                "\t\t\t\tCount: 1\n"
+                "\t\t\t\tid: \"tacz:attachment\"\n"
+                "\t\t\t\ttag: {\n"
+                f"\t\t\t\t\tAttachmentId: {q(spec[1])}\n"
                 "\t\t\t\t}\n"
                 "\t\t\t}\n"
                 "\t\t\ttype: \"item\"\n"

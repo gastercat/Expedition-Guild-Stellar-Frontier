@@ -146,7 +146,7 @@ hash = "ef5bd271d96f9652641761fadf6c58a7fb2613aadbc5cd84f80652731280c5e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/quartermaster.snbt"
-hash = "dda299e80c2100981a71ac32140de368fc90e6efd0384aa5139b3accf7fc0779"
+hash = "a6c7226847016c958d9252a3ccc900e6f30cec00d7c21f4a29a611aa4099bf1c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
@@ -318,11 +318,11 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "619d00feca80194e590d04d7a56326e47a6fbe073532c74c968df66a18ff7f4e"
+hash = "397c518b58d75f5e67b69888c11d6d47454a7d8160d29d9b5378ede11f2c71c4"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "c7f17762243c466bf664f2d06619365b61ce927417f1c6114a50a9ba57a45b1a"
+hash = "8562da456d557616611930a0cbf70b1075d8a71dcc98c2b2493ae29e7ac97df0"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -519,6 +519,10 @@ hash = "975af287c8cae8144496f72e195cfe99fb58be3fd4c7bb388b7c6ccb63563077"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/incomplete_dragonsteel_blank_lightning.png"
 hash = "3c557ecca4d012af502ebc6e61b8354b8ec01d4f9178244c7fe2b5c527f91270"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/incomplete_extended_mag.png"
+hash = "8e2e076ea66105f30790036109302ed6d75ad0b30ef680de5e9e4a0a35f9b3d5"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/prowler_feeder.png"
@@ -2578,7 +2582,11 @@ hash = "811f1445f694a7b8dd3bf05d3aa29916e38ea0b7c98f253c0299917291fa5901"
 
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_gates.js"
-hash = "6f8b7cfdbf81caafddd0ee2ee4648da0866e91bc4d901fd1e0b0f68d3464d591"
+hash = "656710db8aa580fccb9b78c9cb9a6984d98188a2cb7b4a6a7e485b942853b815"
+
+[[files]]
+file = "kubejs/server_scripts/eg_tacz_mags.js"
+hash = "afa937f05895f30783af2900f1123ae36c2c83303071d763c483284be5ce72cb"
 
 [[files]]
 file = "kubejs/server_scripts/eg_thunder_guns.js"
@@ -2667,6 +2675,10 @@ hash = "e8c9f279c5b80f7c5e6a09b3bb6ae8e74623cb86edbdefdee85f2ef9c02fc607"
 [[files]]
 file = "kubejs/startup_scripts/eg_stolen_arms.js"
 hash = "8717c8fdeab29bae276e69764506fb85ee44aa2bbefa3ce0fea59f72d2b2c1ff"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_tacz_mag_items.js"
+hash = "f14f044a40d14eda1a5bccda6ecaf77b63a50751fd7cb0750794c51306f569a0"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_thunder_marksman.js"

@@ -624,7 +624,7 @@
 		}]
 		title: "奧術院：基礎進修"
 		x: 1.6d
-		y: 5.8d
+		y: 7.2d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000002D", "2A0000000000001D"]
@@ -652,7 +652,7 @@
 		}]
 		title: "治療術 II"
 		x: 3.1d
-		y: 5.8d
+		y: 7.2d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000002D", "2A0000000000001D"]
@@ -680,7 +680,7 @@
 		}]
 		title: "遲緩術 II"
 		x: 4.2d
-		y: 5.8d
+		y: 7.2d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000002D", "2A0000000000001D"]
@@ -708,7 +708,7 @@
 		}]
 		title: "魔法飛彈 II"
 		x: 5.3d
-		y: 5.8d
+		y: 7.2d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["第 3、4 章學到的法術的 2 級捲軸。刻進法術書，會取代原本的 1 級。"]
@@ -724,7 +724,7 @@
 		}]
 		title: "奧術院：進階進修"
 		x: 1.6d
-		y: 7.2d
+		y: 8.6d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -752,7 +752,7 @@
 		}]
 		title: "火牆術 II"
 		x: 3.1d
-		y: 7.2d
+		y: 8.6d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -780,7 +780,7 @@
 		}]
 		title: "召喚惱鬼 II"
 		x: 4.2d
-		y: 7.2d
+		y: 8.6d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -808,7 +808,7 @@
 		}]
 		title: "治愈之環 II"
 		x: 5.3d
-		y: 7.2d
+		y: 8.6d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -836,7 +836,7 @@
 		}]
 		title: "雷鳴長槍 II"
 		x: 6.4d
-		y: 7.2d
+		y: 8.6d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -864,7 +864,7 @@
 		}]
 		title: "刺骨寒風 II"
 		x: 7.5d
-		y: 7.2d
+		y: 8.6d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -892,7 +892,7 @@
 		}]
 		title: "神聖守護 II"
 		x: 8.6d
-		y: 7.2d
+		y: 8.6d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["奧術院調的戰鬥藥劑，三個職業都喝得到。"]
@@ -1734,6 +1734,146 @@
 		title: ".308 ×20"
 		x: 6.4d
 		y: 4.4d
+	}, {
+		dependencies: ["4100000000000017"]
+		description: ["1 級擴容彈匣在這裡買。2、3 級要把前一級放上 Create 的序列組裝線，用機械手裝材料、壓製機壓好；3 級彈匣再上一次線，才做得出空尖彈這類特殊彈藥。彈匣和特殊彈藥共用同一格，只能裝一個。"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:extended_mag_1"}}
+		id: "4100000000000057"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "4200000000000057"
+			title: "看過軍械部：擴容彈匣"
+			type: "checkmark"
+		}]
+		title: "軍械部：擴容彈匣"
+		x: 1.6d
+		y: 5.8d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000057", "4D00000000000001"]
+		description: ["格洛克、MP5、M1911 用的。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:light_extended_mag_1"}}
+		id: "4100000000000058"
+		rewards: [{
+			id: "4300000000000058"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:light_extended_mag_1"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "4200000000000058"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "手槍與衝鋒槍彈匣"
+		x: 3.1d
+		y: 5.8d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000057", "4D00000000000001"]
+		description: ["M870 用的。價格 4 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:shotgun_extended_mag_1"}}
+		id: "4100000000000059"
+		rewards: [{
+			id: "4300000000000059"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:shotgun_extended_mag_1"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 4L
+			id: "4200000000000059"
+			item: "egsf:star_coin"
+			title: "付 4 枚星輝幣"
+			type: "item"
+		}]
+		title: "霰彈槍彈匣"
+		x: 4.2d
+		y: 5.8d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000057", "4D00000000000001"]
+		description: ["M16A4、SKS Tactical、SCAR 用的。價格 5 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:extended_mag_1"}}
+		id: "410000000000005A"
+		rewards: [{
+			id: "430000000000005A"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:extended_mag_1"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 5L
+			id: "420000000000005A"
+			item: "egsf:star_coin"
+			title: "付 5 枚星輝幣"
+			type: "item"
+		}]
+		title: "步槍彈匣"
+		x: 5.3d
+		y: 5.8d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000057", "4D00000000000001"]
+		description: ["AWP、M95、M107 這些失竊軍械開得出來的狙擊槍用的。SVD 沒有彈匣格，裝不上。價格 6 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sniper_extended_mag_1"}}
+		id: "410000000000005B"
+		rewards: [{
+			id: "430000000000005B"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:sniper_extended_mag_1"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 6L
+			id: "420000000000005B"
+			item: "egsf:star_coin"
+			title: "付 6 枚星輝幣"
+			type: "item"
+		}]
+		title: "狙擊槍彈匣"
+		x: 6.4d
+		y: 5.8d
 	}]
 	title: "軍需處"
 }

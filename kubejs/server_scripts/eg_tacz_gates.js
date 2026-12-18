@@ -10,7 +10,9 @@
 //   out the table or specific guns as rewards, one tier at a time.
 // - The Attachment Workbench stays craftable. The Ammo Workbench and its ammo
 //   recipes are removed in eg_tacz_ammo.js (2026-12-18): Gunners hand-load
-//   the early calibers and get the rest from the Create ammo line.
+//   the early calibers and get the rest from the Create ammo line. Its
+//   extended mag and special ammo recipes are removed in eg_tacz_mags.js
+//   (2026-12-18): those come from the 軍需處 and crafting-table upgrades.
 //
 // Sources: the recipe id tacz:gun_smith_table is data/tacz/recipes/
 // gun_smith_table.json in tacz-forge-1.20.1-1.2.0-hotfix.jar. ServerEvents.recipes
