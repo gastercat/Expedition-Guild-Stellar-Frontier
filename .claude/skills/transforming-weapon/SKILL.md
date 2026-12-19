@@ -1,6 +1,6 @@
 ---
 name: transforming-weapon
-description: 新增或修改 EG:SF 前鋒的「變形神兵」（永晝、碎星、裂空、燎原，以及之後的鐮刀、戰旗槍、重弩）時使用：從概念圖、共用零件模型、型態之間的變形，到第一人稱與第三人稱的視角和動作、Better Combat 手感、右鍵技能、充能與冷卻、輪盤，最後用工具與本機 server 驗證，並整理遊戲內測試步驟。
+description: 新增或修改 EG:SF 前鋒的「變形神兵」（永晝、碎星、裂空、燎原、星焰，以及之後的鐮刀、重弩）時使用：從概念圖、共用零件模型、型態之間的變形，到第一人稱與第三人稱的視角和動作、Better Combat 手感、右鍵技能、充能與冷卻、輪盤，最後用工具與本機 server 驗證，並整理遊戲內測試步驟。
 ---
 
 # /transforming-weapon
@@ -35,7 +35,7 @@ Project Maintainer 2026-12-19 決定，要改先問：
 | 輪盤介面 | `kubejs/client_scripts/eg_vanguard_forms_wheel.js`，按鍵與掛鉤在 `kubejs/startup_scripts/eg_vanguard_forms_wheel.js` |
 | 攻擊範圍、連段、持握姿勢、音效 | `kubejs/data/egsf/weapon_attributes/triform_*.json` |
 
-型態用編號互相指認：0 永晝、1 碎星、2 裂空、3 燎原。`EG_FORM_SETS` 與 `build_triform.py` 的 `PROBE` **順序必須一樣**，新型態只能加在最後。
+型態用編號互相指認：0 永晝、1 碎星、2 裂空、3 燎原、4 星焰。`EG_FORM_SETS` 與 `build_triform.py` 的 `PROBE` **順序必須一樣**，新型態只能加在最後。
 
 美術 script 需要 numpy 與 Pillow，系統的 `python3` 不一定有；先確認，沒有就問 Yoi 要用哪個環境，不要自己安裝到系統。設計圖不放進 repo，跟 Yoi 要。
 
@@ -46,7 +46,7 @@ Project Maintainer 2026-12-19 決定，要改先問：
 - 只能有一端是刀刃。兩端都有刀刃，拿起來會插進身體。
 - 要看得出哪些是現有零件（日輪、盾片、劍刃、握把）。需要新畫的零件越少越好。
 - 純色背景、正面平視、左右各一格、大塊的面。光暈與特效之後由遊戲產生。
-- 旗子與鎖鏈是一節一節的方塊，不會飄動，先跟 Yoi 說明。
+- 旗子與鎖鏈是一節一節的方塊，看起來會比圖上硬，先跟 Yoi 說明。
 
 ## 4. 模型與變形
 
@@ -55,7 +55,8 @@ Project Maintainer 2026-12-19 決定，要改先問：
 3. 變形**只做「碎星 → 新型態」一段**（`change()`）。其他組合由 `path()` 經過碎星自動接起來，倒著播就是變回去，不用另外產生模型。
 4. 新零件要從其他零件後面滑出來，不要憑空出現。
 5. 攻擊時要伸長的武器，另外做幾個長度的模型（燎原的 `WHIP`、`stretched()`），用條件值快速切換。燎原是鎖鏈戰刃：整把戰刃橫著飛出去，握把留在手上。
-6. 刀鋒要朝模型的 −x，+x 會朝向手臂。
+6. 布料切成 1 單位寬的直條，逐條前後移動做出幾個模型輪播（星焰的 `waving()`），就會飄。這類模型排在變形之後，會蓋掉變形，所以變形期間條件值要回傳 0。
+7. 刀鋒要朝模型的 −x，+x 會朝向手臂。
 
 限制：
 
@@ -78,10 +79,10 @@ Project Maintainer 2026-12-19 決定，要改先問：
 | --- | --- | --- |
 | 變形（接盾、展開、收合，各有倒播版） | `triform_{dock,spread,undock}[_back].json` | 1500 |
 | Better Combat 的攻擊 | 模組自帶 | 2000 |
-| 技能 | `triform_{sweep,spin,haul,whirl}.json` | 2050 |
+| 技能 | `triform_{sweep,spin,haul,whirl,plant}.json` | 2050 |
 | 左手架盾、舉盾 | `triform_{guard,block}.json` | 2100 |
 
-- 新型態在 `VP_POSES` 補上「從哪個到哪個」用哪個動作。
+- 變形用哪個動作由 `vpPoseOf()` 決定，擴充型態會自動沿用碎星的動作，通常不用改。
 - 永晝的左手要固定架盾：Better Combat 的單手攻擊會大幅甩動左手，盾會切進身體。
 - **技能要有自己的動作，不要借用普通攻擊的動畫**（試玩時覺得少了東西）。分三段：蓄力、出手、收尾。出手只有 3–4 格，份量來自前後兩段。
 - 在 `build_triform_poses.py` 用角度寫：0 是正前方，正數往右。每一列是身體轉向、前傾、手臂、刀刃方向、腳步，其他角度由 script 換算，並列出武器離身體的最短距離。負數就是插進身體，單位是 1/16 格；整段保持在 −0.6 以上。
@@ -108,7 +109,10 @@ Project Maintainer 2026-12-19 決定，要改先問：
 | 碎星 | 橫掃並破甲，滿 5 格變迴旋 | 8 秒 | 全部用掉 |
 | 裂空 | 突刺 8 格、抓人、護盾心 | 12 秒 | +1 |
 | 燎原 | 甩鎖兩圈，點燃再引爆 | 10 秒 | 每圈 +1 |
+| 星焰 | 插旗，附近隊友所有傷害提高 | 20 秒 | 全部用掉 |
 
+- 要影響全隊所有傷害（近戰、槍、法術），在 startup script 用 `LivingHurtEvent`，加成放在 `global` 的 `WeakHashMap`，照 `eg_vanguard_forms_banner.js`。
+- 立在場上的東西用 `item_display`，直接顯示武器本身就有階級顏色。一定要處理收掉、重複施放，以及存檔後留下來的舊實體。
 - Boss（`bospIsBoss`，血量 150 以上）會受傷，但不能被抓、拖動或震退。
 - 抓人要**每 tick 重新算方向**，只推一次會停在不固定的位置。
 - 多段攻擊時，前一段的擊退會把怪推出範圍，打完要把速度改掉。
@@ -165,7 +169,7 @@ node .claude/skills/transforming-weapon/check_client.js kubejs/client_scripts/eg
 1. 定位、來源章節、技能先寫進 `11` §2，跟 Yoi 確認。
 2. 概念圖（第 3 節）→ 模型與「碎星 → 新型態」的變形（第 4 節）→ 給 Yoi 看預覽圖。
 3. `EG_FORM_SETS`、`VF_MODEL_ITEMS`、`vfRegisterWeapon`、`weapon_attributes`、中英文名稱。
-4. `VP_POSES`、技能動作、`VP_SKILLS`、`VP_STEPS`。
+4. 技能動作、`VP_SKILLS`、`VP_STEPS`，並把物品和技能加進 `check_client.js`。
 5. 技能與 `SK_BUSY`。
 6. 重畫輪盤、更新 `VM_FIRST`、更新 `check_form.py` 通過。
 7. 驗證、匯出、更新 `11` §2。新踩到的陷阱補進這份與 `VERIFIED_FORMATS.md`。
