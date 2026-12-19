@@ -21,7 +21,7 @@ import numpy as np
 OUT = 'kubejs/assets/egsf/player_animation/triform_{}.json'
 MODEL = 'kubejs/assets/egsf/models/item/triform/{}.json'
 REACH = (-6, 14, .25)                                  # along the shaft, from the right hand
-GRIP = {'greatsword': -9.5, 'claw_spear': -4.5, 'chain_blade_out_4': -9.5}       # PROBE in build_triform.py
+GRIP = {'greatsword': -9.5, 'claw_spear': -4.5, 'chain_blade_out_4': None}   # None: the bar called grip       # PROBE in build_triform.py
 BOXES = {'torso': ((-4, 0, -2), (4, 12, 2)), 'head': ((-4, -8, -4), (4, 0, 4)),
          'leftLeg': ((-2, 0, -2), (2, 12, 2)), 'rightLeg': ((-2, 0, -2), (2, 12, 2))}
 
@@ -51,8 +51,7 @@ HAUL = ('claw_spear', {
     16: (44, -12, (90, 50), (0, -26), (0.4, 0.45)),
     19: (48, -12, (88, 50), (0, -28), (0.4, 0.4)),
     24: (20, 0, (62, 53), (2, -20), (0.15, 0.15))}, 24, 30)
-# Two turns with the chain out, 51 degrees a tick. Overhead like a lasso was
-# tried: the spiked plates went through the head.
+# Two turns with the chain out, 51 degrees a tick.
 WHIRL = ('chain_blade_out_4', {
     5: (48, 0, (62, 8), (128, -12), (0.2, 0.2)),
     8: (56, 4, (84, 8), (150, -6), (0.3, 0.3)),
@@ -85,7 +84,10 @@ def in_hand(form):
     d = model['display']['thirdperson_righthand']
     box = [[x, y, z] for e in model['elements'] for x in (e['from'][0], e['to'][0])
            for y in np.linspace(e['from'][1], e['to'][1], 5) for z in (e['from'][2], e['to'][2])]
-    points = np.array([[8, GRIP[form], 8], [8, max(q[1] for q in box), 8]] + box, float) - 8
+    grip = GRIP[form]
+    if grip is None:                        # stored smaller (packed() in build_triform.py): the bar in the hand
+        grip = np.mean([e[k][1] for e in model['elements'] if e['name'] == 'grip' for k in ('from', 'to')])
+    points = np.array([[8, grip, 8], [8, max(q[1] for q in box), 8]] + box, float) - 8
     r = [math.radians(v) for v in d['rotation']]
     turned = rx(r[0]) @ ry(r[1]) @ rz(r[2])
     return turned, points * d['scale'][0] @ turned.T + d['translation']

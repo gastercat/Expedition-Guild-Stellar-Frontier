@@ -441,8 +441,8 @@ function skWhirlTrail(player, colour, tick) {
 function skWhirlArc(player, colour, start) {
   for (let i = 0; i < 4; i++) {
     let angle = (start - i * 12.86) * 0.017453292
-    bospCommand(player.level, player.getX() - Math.sin(angle) * 3.7, player.getY() + 1, player.getZ() + Math.cos(angle) * 3.7, `particle minecraft:dust ${colour} 1.2 ~ ~ ~ 0.15 0.05 0.15 0 4 force`)
-    bospCommand(player.level, player.getX() - Math.sin(angle) * 3.4, player.getY() + 1, player.getZ() + Math.cos(angle) * 3.4, 'particle minecraft:flame ~ ~ ~ 0.2 0.08 0.2 0.01 3 force')
+    bospCommand(player.level, player.getX() - Math.sin(angle) * 4.3, player.getY() + 1, player.getZ() + Math.cos(angle) * 4.3, `particle minecraft:dust ${colour} 1.2 ~ ~ ~ 0.15 0.05 0.15 0 4 force`)
+    bospCommand(player.level, player.getX() - Math.sin(angle) * 4.1, player.getY() + 1, player.getZ() + Math.cos(angle) * 4.1, 'particle minecraft:flame ~ ~ ~ 0.2 0.08 0.2 0.01 3 force')
   }
 }
 
@@ -480,7 +480,7 @@ function skSwingFlames(player) {
   const yaw = player.getYaw()
   for (let i = -3; i <= 3; i++) {
     let angle = (yaw + i * 20) * 0.017453292
-    bospCommand(player.level, player.getX() - Math.sin(angle) * 3.4, player.getY() + 1, player.getZ() + Math.cos(angle) * 3.4, 'particle minecraft:flame ~ ~ ~ 0.2 0.1 0.2 0.01 4 force')
+    bospCommand(player.level, player.getX() - Math.sin(angle) * 4.1, player.getY() + 1, player.getZ() + Math.cos(angle) * 4.1, 'particle minecraft:flame ~ ~ ~ 0.2 0.1 0.2 0.01 4 force')
   }
 }
 
