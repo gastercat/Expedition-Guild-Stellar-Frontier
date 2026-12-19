@@ -345,7 +345,9 @@ ServerEvents.recipes(event => {
 - `create:sequenced_assembly`：`ingredient`、`loops`、`results`、`sequence`（每一步是完整的 deploying／pressing 配方，第一個 ingredient 與 result 都是過渡物品）、`transitionalItem`。過渡物品可以是 KubeJS 註冊的一般物品（`egsf:incomplete_dragonsteel_blank_<元素>`）。
 - `iceandfire:dragonforge`（Ice and Fire CE 1.2.7，鍵名來自 jar 的 `data/iceandfire/recipes/dragonforge/*.json`）：`dragon_type`、`cook_time`、`input`、`blood`、`result`。JEI 顯示在對應元素的龍爐底下，實際灌注出龍鋼錠。
 
-只有 JEI 顯示、還沒在機器上實際跑過的：crushing、compacting、deploying 與 sequenced assembly（測試時直接給了成品）。
+2026-12-19 `/smoke` 在機器上實際跑過（單人，commit `5fef009`，`eg_tacz_mags.js`）：`create:sequenced_assembly` 裡的 `create:deploying` 與 `create:pressing`，`loops` 1 和 2 都對。輸入用 Forge 的 `{ type: 'forge:partial_nbt', item, nbt }` 比對 NBT（例如 `nbt: '{AttachmentId:"tacz:shotgun_extended_mag_1"}'`），成品的 `results` 可以帶 `nbt` 字串。
+
+只有 JEI 顯示、還沒在機器上實際跑過的：crushing、compacting。
 
 ## KubeJS 覆蓋其他 mod 的 client 資源（`kubejs/assets`）
 
@@ -785,3 +787,24 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 已選清單越後面優先度越高。把 id 加到 `new ArrayList(repo.getSelectedIds())` 的最後面再 `repo.setSelected(清單)`，就是放在最上層。
 - 接著呼叫 `mc.options.updateResourcePacks(repo)`：它照已選清單重建 `options.txt` 的 `resourcePacks`、存檔，清單有變才重新載入。只呼叫 `setSelected` 不會存檔，下次啟動就沒了（ChineseBridge 260731 就是這樣）。
 - 這些都是原版方法，在 client script 裡直接用 Mojang 名稱就可以。dedicated server 不載入 client script，本機驗證看不到。
+
+## KubeJS 擋鐵砧的結果（startup script 的 `AnvilUpdateEvent`）
+
+2026-12-19 `/smoke` 遊戲內確認（單人，commit `5fef009`，`kubejs/startup_scripts/eg_guild_gear_anvil.js`）。
+
+- `ForgeEvents.onEvent('net.minecraftforge.event.AnvilUpdateEvent', event => { … })`：`event.getLeft()`、`event.getRight()` 是兩個輸入，`event.setCanceled(true)` 之後鐵砧不出結果，也不花材料。右邊空著（只改名）時不要取消。
+- 事件處理要包 `try/catch`，沒接住的錯誤會讓 server 崩潰。
+
+## KubeJS 取消右鍵方塊，同時擋住手上物品
+
+2026-12-19 `/smoke` 遊戲內確認（單人，commit `5fef009`，`kubejs/server_scripts/eg_guild_repair.js`）。
+
+- 只在 `BlockEvents.rightClicked` 取消，擋不住接下來的「使用物品」，有右鍵技能的武器照樣會放。要記下點擊的 tick，再用 `ItemEvents.rightClicked` 取消同一個 tick 和下一個 tick 的使用。
+- `event.cancel()` 會丟 `EventExit`，要放在 `try/catch` 外面（CI 的 `check_kubejs_rhino.py` 會檢查）。
+
+## KubeJS 退回其他 mod 介面裡的材料
+
+2026-12-19 `/smoke` 遊戲內確認（單人，commit `5fef009`，`kubejs/server_scripts/eg_scroll_training.js`，Iron's 奧術鐵砧）。
+
+- `PlayerEvents.tick` 裡用 `String(player.containerMenu.getClass().getName())` 認介面，`menu.getSlot(n).getItem()` 讀結果。不合規定就把一個輸入 `slot.set(EMPTY)`、`placeItemBackInInventory(copy)`，再 `menu.broadcastChanges()`。實測快速搶點拿不到結果。
+- 只搬輸入格。結果格是預覽，搬走會複製物品。

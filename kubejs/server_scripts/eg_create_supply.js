@@ -9,8 +9,8 @@
 // comes from loot or from dissolving scrolls in the Alchemist Cauldron
 // (AlchemistCauldronTile#getInkFromScroll), and uncommon ink is brewed from
 // common ink plus copper (alchemist_cauldron/brew_uncommon_ink). This mixer
-// recipe gives Arcanists a renewable source of common ink. Rare and higher
-// stay locked by eg_iss_gates.js.
+// recipe gives Arcanists a renewable source of common ink. Rare and epic ink
+// are mixed here too, each with a chapter material (HIGHER_INKS below).
 //
 // The recipe outputs the bottled item directly, so the supply line only needs
 // a Mechanical Mixer and a Basin, not a Spout.
@@ -69,6 +69,7 @@ const UNUSED_AMMO_RECIPES = [
 
 ServerEvents.recipes(event => {
   addCommonInkMixing(event)
+  addHigherInkMixing(event)
   addGunpowderMixing(event)
   UNUSED_AMMO_RECIPES.forEach(id => event.remove({ id: id }))
 })
@@ -95,7 +96,7 @@ function addCommonInkMixing(event) {
   event.custom({
     type: 'create:mixing',
     // Cheap on purpose: ink is not the Arcanist bottleneck. Scrolls also need
-    // a school focus, and rare+ ink stays locked by eg_iss_gates.js.
+    // a school focus, and rare+ ink needs a chapter material (HIGHER_INKS).
     ingredients: [
       { tag: 'forge:dyes/black' },
       { item: 'minecraft:glass_bottle' },
@@ -105,4 +106,30 @@ function addCommonInkMixing(event) {
     ],
     results: [{ item: 'irons_spellbooks:common_ink', count: 1 }]
   }).id('egsf:mixing/common_ink')
+}
+
+// Higher inks, for scroll levels at the Arcane Anvil (Project Maintainer,
+// 2026-12-19, docs/design/11_EGSF_Guild_Arsenal.md §1). 4 of the ink below
+// plus one metal is the ratio and metal of Iron's own cauldron recipes
+// (alchemist_cauldron/brew_rare_ink, brew_epic_ink: 1000 mB + iron / gold
+// -> 250 mB), which eg_iss_gates.js removes. The extra material ties each ink
+// to its chapter: rift flux (Chapter 4 warrant), dragon bone dust (Chapter
+// 5-6). Dragon skeletons also drop bones, so the dust is not a hard gate; the
+// level cap in eg_scroll_training.js is. Legendary ink is only sold by the
+// 軍需處 for now, until a Chapter 6 material is picked.
+// [ink made, ink used, metal tag, chapter material]
+const HIGHER_INKS = [
+  ['rare_ink', 'uncommon_ink', 'forge:ingots/iron', 'invmod:rift_flux'],
+  ['epic_ink', 'rare_ink', 'forge:ingots/gold', 'egsf:dragonbone_dust']
+]
+
+function addHigherInkMixing(event) {
+  HIGHER_INKS.forEach(entry => {
+    const base = { item: 'irons_spellbooks:' + entry[1] }
+    event.custom({
+      type: 'create:mixing',
+      ingredients: [base, base, base, base, { tag: entry[2] }, { item: entry[3] }],
+      results: [{ item: 'irons_spellbooks:' + entry[0], count: 1 }]
+    }).id('egsf:mixing/' + entry[0])
+  })
 }
