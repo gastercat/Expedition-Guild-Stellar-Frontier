@@ -9,15 +9,15 @@ in the game (docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵).
 Design: GPT sheet from the Project Maintainer (2026-12-19, not in the repo),
 1672x941: sword and tower shield, greatsword, claw spear. Only the sword and
 the shield are sampled, the two drawn flat from the front. The other forms are
-those same parts moved, plus two pairs of spikes and a chain drawn here:
+those same parts moved, plus a pair of spikes and a chain drawn here:
 - sword and shield: as drawn;
 - greatsword: the four shield plates flip end over end, so the V at the
   shield's foot becomes the point of the blade and its side spikes the wings
   above the guard; the spine fills the middle, the blade slides out on top, and
   the sun sits on the guard;
 - claw spear: the spine becomes the shaft, the spiked plates flip back and open
-  45 degrees as side hooks, the foot plates close below the sun, and two pairs
-  of spikes that were folded behind the shield slide out around the blade.
+  45 degrees as side hooks, the foot plates close below the sun, and two
+  spikes that were folded behind the shield slide out beside the blade.
   (Project Maintainer, 2026-12-19: spikes like the second sheet's, after trying
   inward claws with teeth.)
 
@@ -57,14 +57,14 @@ HILT = [(382, 523), (402, 537), (430, 537), (455, 515), (478, 540), (502, 540), 
         (478, 562), (466, 583), (463, 586), (458, 660), (460, 675), (468, 680), (466, 702), (437, 727), (412, 702),
         (414, 675), (424, 675), (424, 662), (431, 660), (434, 588), (431, 585), (430, 566), (402, 558), (398, 563)]
 
-# The spikes are drawn here: long, smooth and pointing forward, a tall one and a
-# shorter one outside it, like a crown around the blade (the Project Maintainer's
-# second sheet, 2026-12-19). Left side, in units: distance from the middle,
-# height above the hub. Each is the line down its middle, from root to tip, and
-# half its width where it is widest. At most 6.7 wide, so they fold away behind
-# the shield's halves. The arm ties the roots to the hub.
-SPIKES = [([(2.4, .8), (3.3, 3), (3.5, 6.5), (2.9, 13.4)], 1.15), ([(4.2, .9), (5.5, 2.6), (5.9, 5), (5.6, 9.4)], .95)]
-ARM = [(.6, .9), (2.4, .7), (4.3, 1.3)]
+# The spikes are drawn here: one long, smooth blade a side, pointing forward, so
+# the weapon reads as a trident (after the Project Maintainer's second sheet;
+# a second, shorter pair outside made it too busy, 2026-12-19). Left side, in
+# units: distance from the middle, height above the hub. The line down its
+# middle, from root to tip, and half its width where it is widest. The arm ties
+# the root to the hub.
+SPIKES = [([(2.4, .8), (3.3, 3), (3.5, 6.5), (2.9, 13.4)], 1.15)]
+ARM = [(.6, .9), (1.6, .7), (2.7, 1.1)]
 
 
 def tier_f(rgb):
@@ -249,7 +249,7 @@ def curve(points, n=12):
 
 
 def draw_claws(b):
-    """Two smooth blades a side: dark rim, light outer bevel, white ridge, grey
+    """A smooth blade a side: dark rim, light outer bevel, white ridge, grey
     inner bevel, and a bronze arm at the root."""
     up, wide, high = 8, 7, 14                   # drawn 8 times as large, then sampled
     k = D * up
@@ -469,7 +469,7 @@ def to_bbmodel(b, png):
             animators[uid('bone', name)] = {'name': name, 'type': 'bone', 'keyframes': keys}
         animations.append({'uuid': uid('animation', n), 'name': f'{n + 1}_{a}_to_{z}', 'loop': 'hold', 'override': False, 'length': .6, 'snapping': 20,
                            'selected': n == 0, 'anim_time_update': '', 'blend_weight': '', 'start_delay': '', 'loop_delay': '', 'animators': animators})
-    return {'meta': {'format_version': '4.10', 'model_format': 'free', 'box_uv': False}, 'name': 'vanguard_triform_v4', 'resolution': {'width': ATLAS, 'height': ATLAS},
+    return {'meta': {'format_version': '4.10', 'model_format': 'free', 'box_uv': False}, 'name': 'vanguard_triform_v5', 'resolution': {'width': ATLAS, 'height': ATLAS},
             'elements': elements, 'outliner': outliner,
             'textures': [{'name': 'triform.png', 'id': '0', 'uuid': uid('texture'), 'width': ATLAS, 'height': ATLAS, 'uv_width': ATLAS, 'uv_height': ATLAS,
                           'render_mode': 'default', 'internal': True, 'saved': False, 'source': 'data:image/png;base64,' + base64.b64encode(png).decode()}],
@@ -488,7 +488,7 @@ def main():
     print('boxes per part', counts, 'total', sum(counts.values()), 'sheet rows', b.y + b.row)
     with open(f'{out}/triform.png', 'rb') as f:
         png = f.read()
-    with open(f'{out}/vanguard_triform_v4.bbmodel', 'w') as f:
+    with open(f'{out}/vanguard_triform_v5.bbmodel', 'w') as f:
         json.dump(to_bbmodel(b, png), f)
     paper, centre = (38, 36, 56), np.array([8, 8, 8.])
     front, angled = np.eye(3), preview_weapon.rot('x', 10) @ preview_weapon.rot('y', -32)
