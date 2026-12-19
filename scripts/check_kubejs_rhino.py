@@ -27,6 +27,7 @@ callback 的情況：把邏輯抽到具名的一般 function，callback 只負�
 
 另一條規則（2026-12-11 加）：KubeJS 不會把某些原版 Minecraft／Forge 方法名稱重新對應，
 執行時會丟 TypeError 或 AbstractMethodError，而且常被 try/catch 吞掉，看起來像「沒效果」。
+`players()` 也會失敗，原因是被 KubeJS 的同名屬性蓋掉（2026-12-20 加）。
 已知會失敗的方法列在 UNMAPPED_METHODS，抓 `.方法名(` 的呼叫（註解與字串裡的不算）。
 
 第三條規則（2026-12-19 加）：`event.cancel()`（以及 `success`、`exit`，帶不帶值都一樣）靠丟
@@ -80,6 +81,11 @@ UNMAPPED_METHODS = {
     "getTag": (
         "讀 KubeJS 的 `stack.nbt`（參考 eg_guild_gear_sockets.js 的 gsGunChapter）",
         "2026-12-11 #236，TypeError 叫不到方法",
+    ),
+    # 這個不是名稱沒對應：KubeJS 的 getPlayers() 讓 players 變成清單屬性，蓋掉同名的原版方法。
+    "players": (
+        "改用 `level.getPlayers()`",
+        "2026-12-20 #321，TypeError: Cannot call property players",
     ),
 }
 
@@ -546,7 +552,7 @@ def main(argv):
             method_failures += 1
             fix, source = UNMAPPED_METHODS[method]
             print(
-                f"{rel}:{line}: 呼叫了 `.{method}(`，KubeJS 不會重新對應這個原版方法，"
+                f"{rel}:{line}: 呼叫了 `.{method}(`，KubeJS 裡叫不到這個原版方法，"
                 f"執行時會失敗（常被 try/catch 吞掉，看起來像沒效果）。{fix}。來源：{source}。"
             )
         for line, method, via in check_event_exit_in_try(src):
