@@ -1,5 +1,5 @@
 """Writes the arm and body animations of the transforming weapon's skills
-(kubejs/assets/egsf/player_animation/triform_{sweep,spin,haul,whirl}.json, played by
+(kubejs/assets/egsf/player_animation/triform_{sweep,spin,haul,whirl,plant}.json, played by
 kubejs/client_scripts/eg_vanguard_forms_pose.js).
 
   python3 scripts/art/build_triform_poses.py [preview.png]
@@ -21,7 +21,7 @@ import numpy as np
 OUT = 'kubejs/assets/egsf/player_animation/triform_{}.json'
 MODEL = 'kubejs/assets/egsf/models/item/triform/{}.json'
 REACH = (-6, 14, .25)                                  # along the shaft, from the right hand
-GRIP = {'greatsword': -9.5, 'claw_spear': -4.5, 'chain_blade_out_4': None}   # None: the bar called grip       # PROBE in build_triform.py
+GRIP = {'greatsword': -9.5, 'claw_spear': -4.5, 'banner_spear': -4.5, 'chain_blade_out_4': None}   # None: the bar called grip       # PROBE in build_triform.py
 BOXES = {'torso': ((-4, 0, -2), (4, 12, 2)), 'head': ((-4, -8, -4), (4, 0, 4)),
          'leftLeg': ((-2, 0, -2), (2, 12, 2)), 'rightLeg': ((-2, 0, -2), (2, 12, 2))}
 
@@ -58,7 +58,14 @@ WHIRL = ('chain_blade_out_4', {
     **{9 + i: (34 - 51.43 * i, 8, (56 - 51.43 * i, 14), (100 - 51.43 * i, 2), (0.35, 0.35)) for i in range(14)},
     24: (-700, 6, (-690, 10), (-735, -4), (0.4, 0.35)),
     28: (-728, 2, (-728, 23), (-765, -20), (0.2, 0.2))}, 28, 34)
-SKILLS = {'sweep': SWEEP, 'spin': SPIN, 'haul': HAUL, 'whirl': WHIRL}
+# Lifts the banner high and drives its foot into the ground.
+PLANT = ('banner_spear', {
+    4: (12, -4, (30, 0), (0, -78), (0.15, 0.15)),
+    8: (16, -10, (34, -52), (0, -84), (0.1, 0.3)),
+    10: (-6, 16, (26, 34), (0, -86), (0.5, 0.45)),
+    15: (-6, 18, (26, 36), (0, -86), (0.5, 0.45)),
+    22: (4, 2, (30, 40), (0, -70), (0.15, 0.15))}, 22, 28)
+SKILLS = {'sweep': SWEEP, 'spin': SPIN, 'haul': HAUL, 'whirl': WHIRL, 'plant': PLANT}
 
 
 def rx(a): c, s = math.cos(a), math.sin(a); return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])

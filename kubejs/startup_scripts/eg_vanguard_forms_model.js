@@ -21,13 +21,15 @@ global.EG_FORM_SETS = [
     // the first extra form (Project Maintainer, 2026-12-19): from the Chapter 5
     // 燎原, whose name it keeps, always unlocked in this probe. Its fire makes up
     // for the lower damage (SK_FIRE in eg_vanguard_forms_skills.js).
-    { id: 'egsf:triform_chain', name: '燎原', note: '右鍵甩鎖，第一圈點燃，第二圈引爆', click: 'minecraft:block.chain.place player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 14.2, speed: -2.7 }
+    { id: 'egsf:triform_chain', name: '燎原', note: '右鍵甩鎖，第一圈點燃，第二圈引爆', click: 'minecraft:block.chain.place player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 14.2, speed: -2.7 },
+    // the second extra form: from the Chapter 6 星焰, whose name it keeps
+    { id: 'egsf:triform_banner', name: '星焰', note: '右鍵插旗，用掉充能提高隊友傷害', click: 'minecraft:item.armor.equip_leather player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 15.92, speed: -2.7 }
   ]
 ]
 
 const VF_SHIELD_ITEM = Java.loadClass('net.minecraft.world.item.ShieldItem')
 const VF_PROPERTIES = Java.loadClass('net.minecraft.world.item.Item$Properties')
-const VF_MODEL_ITEMS = ['egsf:triform_sword', 'egsf:triform_greatsword', 'egsf:triform_spear', 'egsf:triform_chain', 'egsf:triform_shield']
+const VF_MODEL_ITEMS = ['egsf:triform_sword', 'egsf:triform_greatsword', 'egsf:triform_spear', 'egsf:triform_chain', 'egsf:triform_banner', 'egsf:triform_shield']
 
 ItemEvents.modelProperties(event => {
   VF_MODEL_ITEMS.forEach(id => {
@@ -49,6 +51,13 @@ ItemEvents.modelProperties(event => {
 ItemEvents.modelProperties(event => {
   event.register('egsf:triform_chain', 'egsf:form_whip', (stack, level, entity, seed) => {
     return global.EG_FORM_WHIP ? global.EG_FORM_WHIP(entity) : 0
+  })
+})
+
+// The banner waves: which of its six models, 0-1.
+ItemEvents.modelProperties(event => {
+  event.register('egsf:triform_banner', 'egsf:form_wave', (stack, level, entity, seed) => {
+    return global.EG_FORM_WAVE ? global.EG_FORM_WAVE(stack, level, entity, seed) : 0
   })
 })
 
@@ -81,6 +90,7 @@ StartupEvents.registry('item', event => {
   vfRegisterWeapon(event, 'egsf:triform_greatsword', 21, -3)
   vfRegisterWeapon(event, 'egsf:triform_spear', 15.92, -2.7)
   vfRegisterWeapon(event, 'egsf:triform_chain', 14.2, -2.7)
+  vfRegisterWeapon(event, 'egsf:triform_banner', 15.92, -2.7)
   event.createCustom('egsf:triform_shield', () => new VF_SHIELD_ITEM(new VF_PROPERTIES()))
 })
 

@@ -145,7 +145,7 @@ function vwDrawForm(graphics, mc, found, form, index, x, y) {
   pose.pushPose()
   pose.translate(0, 0, 300)
   const colour = index === found.index ? 0xFFD166 : 0xFFFFFF
-  vwText(graphics, mc, seconds > 0 ? `${form.name} ${seconds}s` : form.name, x + (iconX - x) * (found.set.length > 3 ? 1 : 0.75), iconY + 11, seconds > 0 ? 0xA0A5B1 : colour)
+  vwText(graphics, mc, seconds > 0 ? `${form.name} ${seconds}s` : form.name, x + (iconX - x) * (Math.cos(angle) < -0.3 ? 0.75 : 1), iconY + 11, seconds > 0 ? 0xA0A5B1 : colour)
   pose.popPose()
 }
 

@@ -24,7 +24,7 @@ const VM_HAND_UP = 0.35
 // it is 10% at most. [first, last] share of the change, 'from>to' by number in
 // EG_FORM_SETS; the rest plays whole. From the models' own view transforms.
 const VM_WHOLE = [0.07, 1]
-const VM_FIRST = { '0>1': [0.52, 1], '0>2': [0.32, 1], '0>3': [0.26, 1], '1>0': [0.07, 0.5], '2>0': [0.07, 0.7], '3>0': [0.07, 0.7] }
+const VM_FIRST = { '0>1': [0.52, 1], '0>2': [0.32, 1], '0>3': [0.26, 1], '0>4': [0.26, 1], '1>0': [0.07, 0.5], '2>0': [0.07, 0.7], '3>0': [0.07, 0.7], '4>0': [0.07, 0.7] }
 const vmStart = {}
 let vmErrorLogged = false
 
@@ -130,3 +130,9 @@ global.EG_FORM_WHIP = entity => {
   const now = Date.now()
   return Math.max(0, Math.min(1, (now - whip.start) / VM_WHIP_OUT, (whip.stop + VM_WHIP_IN - now) / VM_WHIP_IN))
 }
+
+// The banner's cloth: six steps, about a second a wave. Its models come after
+// those of a change in the list of overrides and would hide them, so it hangs
+// still until the change is over.
+const VM_WAVE_MILLIS = 170
+global.EG_FORM_WAVE = (stack, level, entity, seed) => global.EG_FORM_MORPH(stack, level, entity, seed) > 0 ? 0 : Math.floor(Date.now() / VM_WAVE_MILLIS) % 6 / 6

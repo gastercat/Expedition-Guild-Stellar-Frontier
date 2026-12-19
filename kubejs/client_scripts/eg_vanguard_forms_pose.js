@@ -48,13 +48,13 @@ const VP_BLOCK = 'egsf:triform_block'
 const VP_GUARD_WEAPON = 'egsf:triform_sword'
 const VP_SHIELD = 'egsf:triform_shield'
 const VP_CHANGE_TICKS = 16      // the shield is on its way back until then
-// 'from>to', numbers in EG_FORM_SETS: 0 永晝, 1 碎星, 2 裂空, 3 燎原. Extra forms
-// close into the greatsword first, so they share its moves.
-const VP_POSES = {
-  '0>1': 'dock', '1>2': 'spread', '2>0': 'undock',
-  '1>0': 'dock_back', '2>1': 'spread_back', '0>2': 'undock_back',
-  '0>3': 'dock', '1>3': 'spread', '2>3': 'spread_back',
-  '3>0': 'undock', '3>1': 'spread_back', '3>2': 'spread'
+// Numbers as in EG_FORM_SETS: 0 永晝, 1 碎星, 2 裂空, then the extra forms, which
+// close into the greatsword first and so share its moves.
+function vpPoseOf(from, to) {
+  if (from === 0) return to === 2 ? 'undock_back' : 'dock'
+  if (to === 0) return from === 1 ? 'dock_back' : 'undock'
+  if (to === 1) return 'spread_back'
+  return from === 1 || to === 2 ? 'spread' : 'spread_back'
 }
 
 // skill -> animation, and the caster's steps: ticks after the click, speed
@@ -64,13 +64,15 @@ const VP_SKILLS = {
   sweep: 'egsf:triform_sweep',
   spin: 'egsf:triform_spin',
   thrust: 'egsf:triform_haul',
-  whirl: 'egsf:triform_whirl'
+  whirl: 'egsf:triform_whirl',
+  plant: 'egsf:triform_plant'
 }
 const VP_STEPS = {
   sweep: [[8, 0.42]],
   spin: [[8, 0.25]],
   thrust: [[8, 0.5], [14, -0.35]],
-  whirl: []
+  whirl: [],
+  plant: []
 }
 const vpSteps = []
 
@@ -156,7 +158,7 @@ function vpUpdate(player, time) {
   const state = vpStateOf(player)
   if (state.at === at) return
   state.at = at
-  const animation = VP_REGISTRY.getAnimation(new VP_RL('egsf:triform_' + VP_POSES[`${global.EG_FORM_FROM(stack)}>${number}`]))
+  const animation = VP_REGISTRY.getAnimation(new VP_RL('egsf:triform_' + vpPoseOf(global.EG_FORM_FROM(stack), number)))
   if (animation) state.layer.setAnimation(new VP_PLAYER(animation))
 }
 

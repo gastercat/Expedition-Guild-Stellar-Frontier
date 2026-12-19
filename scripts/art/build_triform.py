@@ -27,6 +27,9 @@ those same parts moved, plus a pair of spikes and a chain drawn here:
   Simply Swords' warglaive shape; drawn here. A sickle on a chain came first.
   While it strikes the whole glaive flies out crosswise on its chain (WHIP) and
   the grip stays in the hand.
+- banner spear (second extra form, 2026-12-19): hilt, spine, sun and blade in one
+  long line with a flag on the shaft. The flag is a row of strips, one unit
+  wide, so it can wave: the same model with the strips moved (WAVES).
 
 Parts are rigid: they only move and turn, so the same data makes both
 - stepped vanilla models. A box may turn -45..45 in steps of 22.5 around one
@@ -390,6 +393,7 @@ def build(path):
     for name in ('grip', 'bar'):            # one stays in the hand, one flies with the glaive
         b.box(name, (7.35, 5.7, 7.35), (8.65, 10.3, 8.65), (at[0], at[1], at[0] + 5, at[1] + 18))
     draw_glaive(b)
+    draw_flag(b)
     return b
 
 
@@ -479,6 +483,49 @@ def draw_glaive(b):
         b.shine(name, at, (w, h), 8 + left, 8 + top, .89, True)
 
 
+# The flag: how far it hangs from the shaft, how high it is along it, and how
+# deep the notch at its end goes. It hangs to -x, which is down in the hand.
+FLAG_LONG, FLAG_HIGH, FLAG_NOTCH, WAVES = 12, 11, 4, 6
+
+
+def draw_flag(b):
+    """Dark cloth with a gold hem, and the guild's star in the tier's light."""
+    k = D * 8
+    size = (FLAG_LONG * k, FLAG_HIGH * k)
+    yy, xx = np.mgrid[:size[1], :size[0]]
+    u, v = FLAG_LONG - (xx + .5) / k, (yy + .5) / k - FLAG_HIGH / 2     # from the shaft, from the middle line
+    end = FLAG_LONG - FLAG_NOTCH * (1 - np.abs(v) / (FLAG_HIGH / 2))
+    mask = u < end
+    art = np.zeros(size[::-1] + (3,))
+    art[:] = RAMPS['dark'][2]
+    art[(np.floor(u + .35 * np.sin(v)) % 4) < 1] = RAMPS['dark'][1]        # folds
+    hem = (FLAG_HIGH / 2 - np.abs(v) < .55) | (end - u < .7)
+    art[hem] = RAMPS['gold'][2]
+    art[(FLAG_HIGH / 2 - np.abs(v) < .25) | (end - u < .3)] = RAMPS['gold'][3]
+    x, y = u - 4.3, v
+    far, turn = np.hypot(x, y), np.arctan2(y, x)
+    art[np.abs(far - 2.9) < .24] = RAMPS['gold'][2]
+    def star(long, wide, off):                                              # a four-pointed star
+        a = np.abs((turn + off + math.pi / 4) % (math.pi / 2) - math.pi / 4)
+        return far * (np.cos(a) / long + np.sin(a) / wide) < 1
+    art[star(2.5, .8, math.pi / 4)] = RAMPS['gold'][3]
+    art[star(3.9, 1, 0)] = RAMPS['energy'][1]
+    art[far < .75] = RAMPS['energy'][3]
+    w, h = FLAG_LONG * D, FLAG_HIGH * D
+    texels, cover, glow = clean(art, mask, w, h)
+    at, grid = b.put(texels, glow & (cover > .4)), cells(cover, .45)
+    wide = D // CELL
+    for i in range(FLAG_LONG):                                              # 0 is next to the shaft
+        n = FLAG_LONG - 1 - i
+        strip, spot = grid[:, n * wide:(n + 1) * wide], (at[0] + n * D, at[1])
+        b.relief(f'flag_{i}', strip, spot, 7.3 - i - 1, 8 + FLAG_HIGH, .2)
+        b.shine(f'flag_{i}', spot, (D, h), 7.3 - i - 1, 8 + FLAG_HIGH, .24)
+    gold = np.array([RAMPS['gold'][3], RAMPS['gold'][2], RAMPS['gold'][1], RAMPS['gold'][1]], float)
+    at = b.put(np.repeat(gold[:, None], 4, 1))
+    for y in (.4, FLAG_HIGH - 1.4):                                         # rings that tie it on
+        b.box('ring', (6.7, 8 + y, 6.7), (9.3, 9 + y, 9.3), (at[0], at[1], at[0] + 4, at[1] + 4))
+
+
 def draw_claws(b):
     """A smooth blade a side: dark rim, light outer bevel, white ridge, grey
     inner bevel, and a bronze arm at the root."""
@@ -525,7 +572,7 @@ def step(v):
 # part: (move x, y, z), (flip around x, turn around z) in degrees, around PIVOT.
 PIVOT = {'upper_left': (4, 12, 8), 'upper_right': (12, 12, 8), 'lower_left': (5, 2, 8), 'lower_right': (11, 2, 8),
          'spine': (8, 8, 8), 'sun': (8, 8, 8), 'blade': (8, 8, 8), 'hilt': (8, 8, 8), 'chain': (8, 8, 8),
-         'claw_left': (6.5, 9, 8), 'claw_right': (9.5, 9, 8), **{n: (8, 8, 8) for n in ('wing_up', 'wing_down', 'grip', 'bar')}, **{f'link_{i}': (8, 8, 8) for i in range(LINKS)}}
+         'claw_left': (6.5, 9, 8), 'claw_right': (9.5, 9, 8), **{n: (8, 8, 8) for n in ('wing_up', 'wing_down', 'grip', 'bar', 'ring', *(f'flag_{i}' for i in range(FLAG_LONG)))}, **{f'link_{i}': (8, 8, 8) for i in range(LINKS)}}
 HIDDEN = None
 SHIELD = ('upper_left', 'upper_right', 'lower_left', 'lower_right', 'spine', 'sun', 'claw_left', 'claw_right')
 FORMS = {
@@ -551,8 +598,12 @@ FORMS = {
         **{n: HIDDEN for n in ('upper_left', 'upper_right', 'lower_left', 'lower_right', 'claw_left', 'claw_right', 'spine', 'sun', 'blade', 'hilt')},
         'wing_up': ((0, GRIP_AT - 8, 0), (0, 0)), 'wing_down': ((0, GRIP_AT - 8, 0), (180, 0)),
         'grip': ((0, GRIP_AT - 8, 0), (0, 0)), 'chain': ((0, GRIP_AT - 8, 0), (0, 0))},
+    'banner_spear': {
+        **{n: HIDDEN for n in ('upper_left', 'upper_right', 'lower_left', 'lower_right', 'claw_left', 'claw_right', 'chain')},
+        'spine': ((0, -4.5, 0), (180, 0)), 'sun': ((0, 6, 0), (0, 0)), 'blade': ((0, 8, 0), (0, 0)), 'hilt': ((0, -14.6, 0), (0, 0)),
+        'ring': ((0, -8, 0), (0, 0)), **{f'flag_{i}': ((0, -8, 0), (0, 0)) for i in range(FLAG_LONG)}},
 }
-NEW = ('wing_up', 'wing_down', 'grip', 'bar', *(f'link_{i}' for i in range(LINKS)))
+NEW = ('wing_up', 'wing_down', 'grip', 'bar', 'ring', *(f'flag_{i}' for i in range(FLAG_LONG)), *(f'link_{i}' for i in range(LINKS)))
 for poses in FORMS.values():
     for name in NEW:
         poses.setdefault(name, HIDDEN)
@@ -564,6 +615,17 @@ def stretched(out):
               'bar': ((0, at + out, 0), (0, 90)), 'sun': ((0, at + out, 0), (0, 0))}
     for i in range(min(LINKS, math.ceil((out - 2) / LINK))):
         poses[f'link_{i}'] = ((0, at + 1.5, 0), (0, 0))
+    return poses
+
+
+def waving(poses, frame):
+    """The flag's strips moved in a wave that runs away from the shaft."""
+    poses = dict(poses)
+    for i in range(FLAG_LONG):
+        if poses.get(f'flag_{i}'):
+            (x, y, z), turn = poses[f'flag_{i}']
+            swing = math.sin(2 * math.pi * frame / WAVES - i * .62)
+            poses[f'flag_{i}'] = ((x, y, z + 1.5 * (i / FLAG_LONG) ** .8 * swing), turn)
     return poses
 
 
@@ -617,6 +679,26 @@ def change(index, t, exact=False):
                 out[name] = None
         for name, starts in (('wing_up', .2), ('wing_down', .2), ('grip', .5)):
             if t < starts:
+                out[name] = None
+        return out
+    if index == 4:
+        # the plates slide up the shaft and shut behind the sun, the flag rolls out
+        great, banner = dict(FORMS['greatsword']), waving(FORMS['banner_spear'], 0)
+        for name in ('upper_left', 'upper_right', 'lower_left', 'lower_right'):
+            away = -1 if name.endswith('left') else 1
+            (x, y, z), turned = great[name]
+            banner[name] = ((x - away * 2.8, y + 7, z), turned)
+        banner |= {'claw_left': great['claw_left'], 'claw_right': great['claw_right']}
+        great['ring'] = banner['ring']
+        for i in range(FLAG_LONG):
+            (x, y, z), turned = banner[f'flag_{i}']
+            great[f'flag_{i}'] = ((i + .7, y, 0), turned)
+        out = between(great, banner, t)
+        for name, gone in (('claw_left', .25), ('claw_right', .25), ('lower_left', .6), ('lower_right', .6), ('upper_left', .72), ('upper_right', .72)):
+            if t > gone:
+                out[name] = None
+        for name in ('ring', *(f'flag_{i}' for i in range(FLAG_LONG))):
+            if t < .4:
                 out[name] = None
         return out
     great, spear = FORMS['greatsword'], FORMS['claw_spear']
@@ -711,7 +793,8 @@ def to_model(b, poses):
 # when each part starts and stops moving, 0-1: a mechanism, not a cross fade
 TIMING = {'upper_left': (.1, .9), 'upper_right': (.1, .9), 'lower_left': (.2, .85), 'lower_right': (.2, .85),
           'spine': (0, .55), 'sun': (.45, 1), 'blade': (0, .7), 'hilt': (0, .5), 'chain': (.8, 1), 'claw_left': (.3, .9), 'claw_right': (.3, .9),
-          'wing_up': (.2, .9), 'wing_down': (.2, .9), 'grip': (0, 1), 'bar': (0, 1), **{f'link_{i}': (.8, 1) for i in range(LINKS)}}
+          'wing_up': (.2, .9), 'wing_down': (.2, .9), 'grip': (0, 1), 'bar': (0, 1), 'ring': (0, 1),
+          **{f'flag_{i}': (.4, .7 + .025 * i) for i in range(FLAG_LONG)}, **{f'link_{i}': (.8, 1) for i in range(LINKS)}}
 
 
 def between(a, b, t):
@@ -826,7 +909,8 @@ def light_frames(b, tier='F'):
 # ---- the probe's models --------------------------------------------------------
 # item of each form, and where the hand holds it (model y, at x = z = 8)
 PROBE = [('sword_shield', 'egsf:triform_sword', -9.5), ('greatsword', 'egsf:triform_greatsword', -9.5),
-         ('claw_spear', 'egsf:triform_spear', -4.5), ('chain_blade', 'egsf:triform_chain', GRIP_AT)]
+         ('claw_spear', 'egsf:triform_spear', -4.5), ('chain_blade', 'egsf:triform_chain', GRIP_AT),
+         ('banner_spear', 'egsf:triform_banner', -4.5)]
 # Where vanilla puts the middle of a handheld item's grip, in hand space, and
 # how it turns the sprite. Our weapons stand upright, the sprite leans 45 degrees.
 HAND = {'thirdperson_righthand': ((0, -1.5, 1.4), 55, 1.3), 'firstperson_righthand': ((1.1, -2.5, -1), 25, 1.0)}
@@ -923,7 +1007,8 @@ def write_pack(b):
                 found.append({'predicate': {**level, **when}, 'model': f"egsf:item/triform/{'' if model == 'nothing' else folder}{model}"})
         return found
     rest = {'sword_shield': {**{n: None for n in SHIELD}, **change(2, 1), **{n: None for n in SHIELD}},
-            'greatsword': FORMS['greatsword'], 'claw_spear': FORMS['claw_spear'], 'chain_blade': FORMS['chain_blade']}
+            'greatsword': FORMS['greatsword'], 'claw_spear': FORMS['claw_spear'], 'chain_blade': FORMS['chain_blade'],
+            'banner_spear': waving(FORMS['banner_spear'], 0)}
     ends = {n: (grip, *extent(to_model(b, rest[n]))) for n, _, grip in PROBE}
     for i, (name, item, grip) in enumerate(PROBE):
         before = PROBE[i - 1 if i < 3 else 1][0]    # the form its own steps start from
@@ -942,6 +1027,11 @@ def write_pack(b):
                 save('egsf', f'triform/{name}_out_{n}', game_model(b, None, display(low, *ends[name][1:], small), long))
                 tint(f'{name}_out_{n}')
                 groups.append(({'egsf:form_whip': round(n / len(WHIP) - .05, 2)}, f'{name}_out_{n}'))
+        if name == 'banner_spear':
+            for n in range(1, WAVES):
+                save('egsf', f'triform/{name}_wave_{n}', game_model(b, waving(FORMS[name], n), display(*ends[name])))
+                tint(f'{name}_wave_{n}')
+                groups.append(({'egsf:form_wave': round(n / WAVES - .03, 2)}, f'{name}_wave_{n}'))
         save(*item.split(':'), {'parent': f'egsf:item/triform/{name}', 'overrides': overrides(name, groups)})
     # the shield on its own, for the off hand; only its looks
     alone = {n: ((lambda m, r: ((m[0] + 9, m[1], m[2]), r))(*FORMS['sword_shield'][n]) if n in SHIELD else None) for n in b.parts}

@@ -17,6 +17,10 @@
 //   turn hits, slows and drags in everything around, and gives 1 charge if it hit.
 //   Every hit of this form burns: it sets the mob on fire and adds fire damage.
 //   The second turn bursts on mobs that burn (Project Maintainer, 2026-12-19).
+// - Banner spear, right click: drives a banner of light into the ground and
+//   spends the charge. Players near it deal more damage, all kinds of it
+//   (startup_scripts/eg_vanguard_forms_banner.js). The war horn protects and
+//   heals; this one attacks.
 // Bosses (bospIsBoss) are hit but never pulled or thrown.
 //
 // Armor break is a transient modifier like the Gunner's weak point (-50%).
@@ -43,7 +47,9 @@ const SK_PERFECT = 12               // vanilla blocks from tick 5 on
 const SK_BLOCK_GAP = 10
 const SK_MAX_WEAR = 5               // weapon durability per blocked hit
 const SK_WINDUP = 10                // from the click to the blow
-const SK_BUSY = { sweep: 13, spin: 16, thrust: 18, whirl: 22 }   // no switching until the move is over
+const SK_BUSY = { sweep: 13, spin: 16, thrust: 18, whirl: 22, plant: 17 }   // no switching until the move is over
+const SK_BANNER = { cooldown: 20 * 20, radius: 8, ticks: 10 * 20, base: 0.05, perCharge: 0.03, slam: 1, slamRange: 3.5 }
+const SK_BANNER_TAG = 'egsf_banner'
 const SK_WHIRL = { cooldown: 10 * 20, range: 5, damage: 0.6, turns: 2, turnTicks: 7 }
 // share and burst of the attack damage. 15.2 x 1.12 is the 16.9 of the other
 // forms; a mob that fire cannot hurt takes a tenth less.
@@ -446,6 +452,91 @@ function skWhirlArc(player, colour, start) {
   }
 }
 
+// ---- banner spear
+// player uuid -> { level, x, y, z, until, bonus, colour, tag }, one each. The
+// banner that stands there is an item display (vanilla 1.19.4+) with the weapon
+// itself, so it waves and has the tier's colours; it only looks like it.
+const skBanners = {}
+let skBannerCount = 0
+
+function skPlant(player) {
+  if (vfStateOf(player).busy > player.getServer().getTickCount()) return
+  const charge = skCharge(player)
+  skSetCharge(player, 0)
+  skCast(player, 'egsf:triform_banner', 'plant', SK_BANNER.cooldown, () => skPlantBlow(player, charge))
+}
+
+function skPlantBlow(player, charge) {
+  const yaw = player.getYaw() * 0.017453292
+  const x = player.getX() - Math.sin(yaw) * 0.9
+  const z = player.getZ() + Math.cos(yaw) * 0.9
+  const y = player.getY()
+  const key = String(player.getStringUuid())
+  const colour = skColour(player)
+  const bonus = SK_BANNER.base + SK_BANNER.perCharge * charge
+  skTargets(player, SK_BANNER.slamRange).forEach(mob => skHit(player, mob, SK_BANNER.slam))
+  if (skBanners[key]) skFoldBanner(key)
+  skBannerCount++
+  const tag = `${SK_BANNER_TAG}_${skBannerCount}`
+  skBanners[key] = { level: player.level, x: x, y: y, z: z, until: player.getServer().getTickCount() + SK_BANNER.ticks, bonus: bonus, colour: colour, tag: tag }
+  const nbt = player.getMainHandItem().nbt
+  const tier = nbt ? String(nbt.getString('EgTier')) : ''
+  // the model is 47 units tall with its middle near the item's own: lift it out of the ground
+  bospCommand(player.level, x, y, z, `summon minecraft:item_display ~ ~ ~ {Tags:["${SK_BANNER_TAG}","${tag}"],Rotation:[${player.getYaw().toFixed(1)}f,0f],item_display:"none",item:{id:"egsf:triform_banner",Count:1b${/^[FEDC]$/.test(tier) ? `,tag:{EgTier:"${tier}"}` : ''}},brightness:{sky:15,block:12},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,1.75f,0f],scale:[1.3f,1.3f,1.3f]}}`)
+  bospCommand(player.level, x, y, z, `particle minecraft:dust ${colour} 1.6 ~ ~1.2 ~ 0.4 0.9 0.4 0 40 force`)
+  bospCommand(player.level, x, y, z, 'particle minecraft:electric_spark ~ ~0.2 ~ 0.6 0.1 0.6 0.5 24 force')
+  bospCommand(player.level, x, y, z, 'playsound minecraft:item.trident.hit_ground player @a[distance=..32] ~ ~ ~ 1.2 0.7')
+  bospCommand(player.level, x, y, z, 'playsound minecraft:block.beacon.activate player @a[distance=..32] ~ ~ ~ 0.9 1.5')
+  skBannerAura(player.getServer())
+  vfShowCharge(player, `插旗：附近隊友傷害 +${Math.round(bonus * 100)}%，${SK_BANNER.ticks / 20} 秒`)
+}
+
+function skFoldBanner(key) {
+  const banner = skBanners[key]
+  delete skBanners[key]
+  bospCommand(banner.level, banner.x, banner.y, banner.z, `kill @e[type=minecraft:item_display,tag=${banner.tag}]`)
+  bospCommand(banner.level, banner.x, banner.y, banner.z, `particle minecraft:dust ${banner.colour} 1.3 ~ ~1.4 ~ 0.3 0.8 0.3 0 24 force`)
+}
+
+// Who stands near a banner right now. The best one counts, they do not add up.
+function skBannerAura(server) {
+  const now = server.getTickCount()
+  Object.keys(skBanners).forEach(key => {
+    if (skBanners[key].until <= now) skFoldBanner(key)
+  })
+  const banners = Object.keys(skBanners).map(key => skBanners[key])
+  global.EG_BANNER.clear()
+  if (banners.length === 0) return
+  banners.forEach(banner => {
+    skBannerRing(banner)
+    banner.level.getPlayers().forEach(player => skRally(banner, player))
+  })
+}
+
+function skRally(banner, player) {
+  const dx = player.getX() - banner.x
+  const dy = player.getY() - banner.y
+  const dz = player.getZ() - banner.z
+  if (player.isSpectator() || Math.abs(dy) > 5 || dx * dx + dz * dz > SK_BANNER.radius * SK_BANNER.radius) return
+  const now = global.EG_BANNER.get(player)
+  if (now !== null && now !== undefined && Number(now) >= banner.bonus) return
+  global.EG_BANNER.put(player, banner.bonus)
+  bospCommand(banner.level, player.getX(), player.getY(), player.getZ(), `particle minecraft:dust ${banner.colour} 0.7 ~ ~0.3 ~ 0.3 0.15 0.3 0 3 force`)
+}
+
+function skBannerRing(banner) {
+  for (let i = 0; i < 24; i++) {
+    let angle = i * 0.261799
+    bospCommand(banner.level, banner.x + Math.cos(angle) * SK_BANNER.radius, banner.y + 0.15, banner.z + Math.sin(angle) * SK_BANNER.radius, `particle minecraft:dust ${banner.colour} 1 ~ ~ ~ 0.25 0.05 0.25 0 2 force`)
+  }
+}
+
+// A banner saved with its chunk has nobody who takes it down again.
+function skIsLostBanner(entity) {
+  const tags = entity.getTags()
+  return tags.contains(SK_BANNER_TAG) && !Object.keys(skBanners).some(key => tags.contains(skBanners[key].tag))
+}
+
 // ---- fire
 // Any hit with the chain blade in hand, Better Combat's swings and the whirl
 // alike. The fire damage comes a tick later: this runs before the hit itself
@@ -512,10 +603,17 @@ global.EG_FORM_BLOCKED = (entity, source, amount) => skGuard('block', () => skBl
 ItemEvents.rightClicked('egsf:triform_greatsword', event => skGuard('sweep', () => skSweep(event.player)))
 ItemEvents.rightClicked('egsf:triform_spear', event => skGuard('thrust', () => skThrust(event.player)))
 ItemEvents.rightClicked('egsf:triform_chain', event => skGuard('whirl', () => skWhirl(event.player)))
+ItemEvents.rightClicked('egsf:triform_banner', event => skGuard('plant', () => skPlant(event.player)))
+ServerEvents.tick(event => {
+  if (event.server.getTickCount() % 10 === 0) skGuard('banner', () => skBannerAura(event.server))
+})
 PlayerEvents.tick(event => skGuard('tick', () => skTick(event.player)))
 EntityEvents.hurt(event => skGuard('fire', () => skKindle(event.getEntity(), event.getSource())))
 EntityEvents.death('minecraft:player', event => skGuard('death', () => skDropShield(event.entity)))
 // cancel() ends the handler by throwing, so it stays outside try/catch
+EntityEvents.spawned('minecraft:item_display', event => {
+  if (skIsLostBanner(event.entity)) event.cancel()
+})
 EntityEvents.spawned('minecraft:item', event => {
   if (skIsShieldEntity(event.entity)) event.cancel()
 })
