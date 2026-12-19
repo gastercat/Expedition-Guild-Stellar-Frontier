@@ -325,6 +325,10 @@ file = "kubejs/assets/egsf/lang/zh_tw.json"
 hash = "dce97625ce56aa0224945ada0f465b38721d6571aca510f4035abde7b3950509"
 
 [[files]]
+file = "kubejs/assets/egsf/models/block/guild_repair_bench_model.json"
+hash = "16e2324e2f51ec07e3a6154ac3adc6a5e4d949c9be0005ae1e7fc5521953e478"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
 hash = "125a0e148e6e345bff289fb3a537632c0fdea69a33a5c348806fb865aadd823a"
 
@@ -369,16 +373,40 @@ file = "kubejs/assets/egsf/player_animation/thunder_bow_aim.json"
 hash = "58cf03336dced666b778e2f7373279b25e0948cae03addd4fd5c696952198585"
 
 [[files]]
-file = "kubejs/assets/egsf/textures/block/guild_repair_bench_bottom.png"
-hash = "eee86e5bbdefaaa595b5875c3760a2893d66536f522d90ec9739d4f3520ad836"
+file = "kubejs/assets/egsf/textures/block/guild_repair_bench.png"
+hash = "765279af898b27f0e9b5c0fd888c08552e0403454b4cfbda2277c51e07b5759f"
 
 [[files]]
-file = "kubejs/assets/egsf/textures/block/guild_repair_bench_side.png"
-hash = "eacadbe3fe4e96767280c114b3ea3306e096a3568ba48c2aa1b971c7638acc41"
+file = "kubejs/assets/egsf/textures/block/guild_repair_bench_chart.png"
+hash = "62763e53ceaf5d5d25f9db79fedeed56d425782e52ddf28fe51351c3e191a134"
 
 [[files]]
-file = "kubejs/assets/egsf/textures/block/guild_repair_bench_top.png"
-hash = "4007466b2ac253b8d5e8d268f07884855ea6591c61dfa030804d8f88348f2d66"
+file = "kubejs/assets/egsf/textures/block/guild_repair_bench_chart.png.mcmeta"
+hash = "af915735740bd046c85e66fc03c47bb31517ef64f1721726151ea5de8cf121e3"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/guild_repair_bench_panel.png"
+hash = "a8688f9e09d527ea6e2a26e60eea09e3b26b2567c3ac049c686f58c01cf93bde"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/guild_repair_bench_panel.png.mcmeta"
+hash = "af915735740bd046c85e66fc03c47bb31517ef64f1721726151ea5de8cf121e3"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/guild_repair_bench_ring.png"
+hash = "772c74ee4829401cbee1043599880f8f55055b7c23fa8ef4e882487baa9876eb"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/guild_repair_bench_ring.png.mcmeta"
+hash = "af915735740bd046c85e66fc03c47bb31517ef64f1721726151ea5de8cf121e3"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/guild_repair_bench_star.png"
+hash = "14f30e4d256da97e5e0d3c1410c77513a208985af59e8e0e232fe03b86dc45eb"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/guild_repair_bench_star.png.mcmeta"
+hash = "af915735740bd046c85e66fc03c47bb31517ef64f1721726151ea5de8cf121e3"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/spell_icons/burning_city.png"
@@ -1067,6 +1095,10 @@ hash = "0d0e4a81f791beb3d80216f3ac0608c52adfd17d9881a99492664f80f753531d"
 [[files]]
 file = "kubejs/client_scripts/eg_loot_beam_tiers.js"
 hash = "e3a5f582193052d41b2d24ee10e578aa391d144b2c82c98f25518f4b96879540"
+
+[[files]]
+file = "kubejs/client_scripts/eg_repair_bench_sparkle.js"
+hash = "b1fe09173a0e9e0ba261a548eb468e308453a44d04befd54b8eaf6255eb2892e"
 
 [[files]]
 file = "kubejs/client_scripts/eg_spyglass_tooltip.js"
@@ -2538,7 +2570,7 @@ hash = "bc066414c00573e716bf3ff348e26bea40b321a389ec9becad8d04adefcaafb4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_repair.js"
-hash = "2bf99277f8887b171a2adb7506eafff70bf6f2fd28b3c39f2dadcaf74b8a99ea"
+hash = "e7a16ff23a9522e89f07cfdd1bb2fc6140d53ea514f2694cd1e4f067fc5372c0"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_tier.js"
@@ -2694,7 +2726,7 @@ hash = "54493d6c37e815f35862de0c51a77158a4e353859e67f73602dd1d1bc4554552"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_repair_items.js"
-hash = "d15c9b0be4c8fd83185347fa0febba4c1484e9c9719c1f2ce701106ebf41bd20"
+hash = "d7d17256f02587ed94b9858e76b468aa0b810752e30a28a2e7d18ff25824aa6e"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_gunner_stealth.js"

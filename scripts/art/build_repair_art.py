@@ -1,12 +1,12 @@
-"""Turns the GPT sheet of the repair kits and the guild repair bench into textures.
+"""Turns the GPT sheet of the repair kits into item textures.
 
 Usage, from the repo root:
   python3 -I scripts/art/build_repair_art.py <sheet.png> [preview.png]
 
 Design: GPT sheet given by the Project Maintainer on 2026-12-19 (not in the
-repo), 1536x1024: three kits on the top row (iron, rift, dragonbone), the
-bench below with its top face and front panel as close-ups. The Project
-Maintainer asked for the rift kit in blue instead of the sheet's purple.
+repo), 1536x1024: three kits on the top row (iron, rift, dragonbone). The
+bench below them is built by build_repair_bench.py. The Project Maintainer
+asked for the rift kit in blue instead of the sheet's purple.
 
 How (the same idea as build_stolen_arms_icons.py):
 - Each kit is traced by hand (OUTLINES) so the swirls and sparkles around it
@@ -15,11 +15,6 @@ How (the same idea as build_stolen_arms_icons.py):
   bucketed, then averaged inside the winning bucket), which keeps the pixel
   art crisp where a plain mean would turn it grey. A dark outline goes back on.
 - The rift kit's saturated purples are turned blue; its dark body stays.
-- The bench faces are square panels on the sheet: cropped and sampled the
-  same way to 32x32 (KubeJS block textures, egsf:block/<name>).
-- The sheet has no bottom face. The Project Maintainer asked for the steel of
-  the bench's feet, so the bottom is drawn here: four riveted plates in the
-  feet's colours (FOOT_FACE is sampled from the front of the left foot).
 """
 import colorsys
 import sys
@@ -27,7 +22,6 @@ from collections import Counter
 from PIL import Image, ImageDraw
 
 ITEM_TEX = 'kubejs/assets/egsf/textures/item'
-BLOCK_TEX = 'kubejs/assets/egsf/textures/block'
 SIZE = 32
 LINE = (10, 10, 24, 255)
 # name -> (crop box on the sheet, outline inside that crop)
@@ -44,11 +38,6 @@ KITS = {
         (158, 60), (184, 44), (302, 42), (320, 82), (352, 96), (342, 56), (370, 36), (376, 92), (410, 100),
         (432, 138), (430, 206), (412, 232), (418, 268), (402, 300), (392, 334), (280, 338), (262, 304), (152, 304),
         (136, 336), (96, 334), (78, 290), (66, 240), (76, 140), (106, 110), (148, 98)]),
-}
-# bench face -> crop box on the sheet (square panels on the right)
-FACES = {
-    'guild_repair_bench_top': (742, 497, 932, 670),
-    'guild_repair_bench_side': (727, 697, 942, 885),
 }
 
 
@@ -104,68 +93,12 @@ def kit_icon(sheet, box, outline, recolor):
     return out
 
 
-def face(sheet, box):
-    img = sheet.crop(box).convert('RGB')
-    px = img.load()
-    out = Image.new('RGBA', (SIZE, SIZE))
-    o = out.load()
-    sx, sy = img.size[0] / SIZE, img.size[1] / SIZE
-    for i in range(SIZE):
-        for j in range(SIZE):
-            pts = [px[x, y] for x in range(int(i * sx), max(int((i + 1) * sx), int(i * sx) + 1))
-                   for y in range(int(j * sy), max(int((j + 1) * sy), int(j * sy) + 1))]
-            o[i, j] = sample(pts) + (255,)
-    return out
-
-
-# the flat front of the bench's left foot on the sheet
-FOOT_FACE = (152, 825, 185, 870)
-
-
-def bottom(sheet):
-    crop = sheet.crop(FOOT_FACE)
-    pixels = [crop.getpixel((x, y)) for y in range(crop.size[1]) for x in range(crop.size[0])]
-    base = tuple(sum(p[i] for p in pixels) // len(pixels) for i in range(3))
-    light = tuple(min(255, int(c * 1.9)) for c in base)
-    shade = tuple(int(c * 0.6) for c in base)
-    seam = tuple(int(c * 0.38) for c in base)
-    out = Image.new('RGBA', (SIZE, SIZE))
-    o = out.load()
-    half = SIZE // 2
-    for x in range(SIZE):
-        for y in range(SIZE):
-            lx, ly = x % half, y % half
-            if lx == half - 1 or ly == half - 1:
-                c = seam
-            elif lx == 0 or ly == 0:
-                c = light
-            elif lx == half - 2 or ly == half - 2:
-                c = shade
-            else:
-                # a faint diagonal grain so the plate is not one flat colour
-                c = base if (x + 2 * y) % 7 else tuple(int(v * 0.9) for v in base)
-            o[x, y] = c + (255,)
-    for px0 in (0, half):
-        for py0 in (0, half):
-            for rx, ry in ((3, 3), (half - 5, 3), (3, half - 5), (half - 5, half - 5)):
-                o[px0 + rx, py0 + ry] = light + (255,)
-                o[px0 + rx + 1, py0 + ry + 1] = seam + (255,)
-                o[px0 + rx + 1, py0 + ry] = shade + (255,)
-                o[px0 + rx, py0 + ry + 1] = shade + (255,)
-    return out
-
-
 def main():
     sheet = Image.open(sys.argv[1]).convert('RGB')
     made = {}
     for name, (box, outline) in KITS.items():
         made[name] = kit_icon(sheet, box, outline, name == 'repair_kit_rift')
         made[name].save(f'{ITEM_TEX}/{name}.png')
-    for name, box in FACES.items():
-        made[name] = face(sheet, box)
-        made[name].save(f'{BLOCK_TEX}/{name}.png')
-    made['guild_repair_bench_bottom'] = bottom(sheet)
-    made['guild_repair_bench_bottom'].save(f'{BLOCK_TEX}/guild_repair_bench_bottom.png')
     if len(sys.argv) > 2:
         scale = 8
         preview = Image.new('RGBA', (len(made) * (SIZE * scale + 10) + 10, SIZE * scale + 20), (40, 40, 52, 255))

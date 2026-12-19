@@ -132,6 +132,8 @@ function rbRepair(event) {
   held.setDamageValue(left)
   player.setStatusMessage(Text.green(`[工程部] 用掉一個${found.kit.name}，耐久 ${max - left}/${max}。`))
   player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run playsound minecraft:block.smithing_table.use block @s ~ ~ ~ 0.8 1.0`)
+  // a burst around the floating star
+  player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run particle minecraft:end_rod ${event.block.x + 0.5} ${event.block.y + 1.1} ${event.block.z + 0.5} 0.2 0.2 0.2 0.05 14`)
   return true
 }
 
