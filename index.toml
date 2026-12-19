@@ -2298,7 +2298,7 @@ hash = "763594587da26dea5e3c0e41bcafb869a6b1092516d94aec4f13395436ff5a61"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_pose.js"
-hash = "ab29aea2ce252ef75c2c286e5ff909149c01c775c63c9bb1e50919008967fb3c"
+hash = "c07c4712ba7d9355a5cdb721e2a5ac101d9757e291691c695ffd367a280d06ce"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_wheel.js"

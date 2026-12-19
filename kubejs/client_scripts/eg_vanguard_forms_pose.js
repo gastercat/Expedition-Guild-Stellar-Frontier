@@ -165,6 +165,7 @@ function vpTick(event) {
   if (!level) return
   const time = Number(level.getTime())
   vpStep(event.player)
+  vpWatchSwing(event.player)
   // not level.players(): KubeJS' getPlayers() makes players a list, and the call
   // failed every tick in game (client log, 2026-12-19)
   level.getPlayers().forEach(player => {
@@ -192,26 +193,29 @@ NetworkEvents.dataReceived('egsf_triform_skill', event => {
   }
 })
 
-// The chain blade's own swings: Better Combat tells the player's own client
-// when one starts, and the server passes it on to the others. The blow lands
-// after upswingRate of the attack's length (AttackHand, bettercombat 1.9.0,
-// javap); the head is out around that.
+// The chain blade's own swings. Better Combat counts down the ticks to the blow
+// (MinecraftClient_BetterCombat#getUpswingTicks, 1.9.0, javap); when that number
+// goes up, a swing has started. The server passes it on to the others.
+//
+// Do not use its ATTACK_START.register(...): the parameter has no type, so
+// KubeJS hands over the bare script function, and the game crashed on the next
+// swing of any weapon (crash report, 2026-12-19). A try/catch inside the
+// function does not help.
+const VP_MINECRAFT = Java.loadClass('net.minecraft.client.Minecraft')
 const VP_WHIP = 'egsf:triform_chain'
+let vpUpswing = 0
 
-function vpWhip(player, hand) {
-  if (String(player.getMainHandItem().getId()) !== VP_WHIP) return
-  const blow = player.getCurrentItemAttackStrengthDelay() * hand.upswingRate() * 50
-  global.EG_FORM_WHIP_SET(player.getId(), blow - 170, blow + 130)
-  player.sendData('egsf_triform_whip', { blow: Math.round(blow) })
+function vpWatchSwing(player) {
+  const left = VP_MINECRAFT.getInstance().getUpswingTicks()
+  const started = left > vpUpswing
+  vpUpswing = left
+  if (started && String(player.getMainHandItem().getId()) === VP_WHIP) vpWhip(player, left * 50)
 }
 
-Java.loadClass('net.bettercombat.api.client.BetterCombatClientEvents').ATTACK_START.register((player, hand) => {
-  try {
-    vpWhip(player, hand)
-  } catch (e) {
-    console.error(`[eg_vanguard_forms_pose] whip: ${e}`)
-  }
-})
+function vpWhip(player, blow) {
+  global.EG_FORM_WHIP_SET(player.getId(), blow - 170, blow + 130)
+  player.sendData('egsf_triform_whip', { blow: blow })
+}
 
 NetworkEvents.dataReceived('egsf_triform_whip', event => {
   const blow = event.data.getInt('blow')
