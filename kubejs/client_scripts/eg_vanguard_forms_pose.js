@@ -65,14 +65,16 @@ const VP_SKILLS = {
   spin: 'egsf:triform_spin',
   thrust: 'egsf:triform_haul',
   whirl: 'egsf:triform_whirl',
-  plant: 'egsf:triform_plant'
+  plant: 'egsf:triform_plant',
+  reap: 'egsf:triform_reap'
 }
 const VP_STEPS = {
   sweep: [[8, 0.42]],
   spin: [[8, 0.25]],
   thrust: [[8, 0.5], [14, -0.35]],
   whirl: [],
-  plant: []
+  plant: [],
+  reap: [[8, 0.4]]
 }
 const vpSteps = []
 

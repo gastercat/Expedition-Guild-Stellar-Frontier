@@ -21,6 +21,9 @@
 //   spends the charge. Players near it deal more damage, all kinds of it
 //   (startup_scripts/eg_vanguard_forms_banner.js). The war horn protects and
 //   heals; this one attacks.
+// - Scythe: every hit leaves a mark on the mob, five at most. Right click
+//   reaps: one wide cut that uses them up. Each mark makes it hurt more and
+//   heals the player. For one strong target, where the others are for groups.
 // Bosses (bospIsBoss) are hit but never pulled or thrown.
 //
 // Armor break is a transient modifier like the Gunner's weak point (-50%).
@@ -47,7 +50,9 @@ const SK_PERFECT = 12               // vanilla blocks from tick 5 on
 const SK_BLOCK_GAP = 10
 const SK_MAX_WEAR = 5               // weapon durability per blocked hit
 const SK_WINDUP = 10                // from the click to the blow
-const SK_BUSY = { sweep: 13, spin: 16, thrust: 18, whirl: 22, plant: 17 }   // no switching until the move is over
+const SK_BUSY = { sweep: 13, spin: 16, thrust: 18, whirl: 22, plant: 17, reap: 15 }   // no switching until the move is over
+const SK_REAP = { cooldown: 9 * 20, range: 5, damage: 0.8, perMark: 0.3, heal: 1, healMost: 8 }
+const SK_MARKS = { most: 5, ticks: 8 * 20 }
 const SK_BANNER = { cooldown: 20 * 20, radius: 8, ticks: 10 * 20, base: 0.05, perCharge: 0.03, slam: 1, slamRange: 3.5 }
 const SK_BANNER_TAG = 'egsf_banner'
 const SK_WHIRL = { cooldown: 10 * 20, range: 5, damage: 0.6, turns: 2, turnTicks: 7 }
@@ -245,7 +250,7 @@ function skCast(player, id, skill, cooldown, blow) {
 
 // The tier the weapon shows. 燎原 and 星焰 come after the Chapter 5 dragon, so
 // they start at C (FLOOR in build_triform.py).
-const SK_FROM_C = ['egsf:triform_chain', 'egsf:triform_banner']
+const SK_FROM_C = ['egsf:triform_chain', 'egsf:triform_banner', 'egsf:triform_scythe']
 
 function skTier(player) {
   const held = player.getMainHandItem()
@@ -263,6 +268,7 @@ function skColour(player) {
 // start and end of each tick, read off the keys in build_triform_poses.py.
 const SK_PATHS = {
   sweep: [[96, 36], [36, -34], [-34, -67], [-67, -100]],
+  reap: [[112, 56], [56, 0], [0, -56], [-56, -90]],
   spin: [[100, 38], [38, -24], [-24, -86], [-86, -148], [-148, -210], [-210, -272]]
 }
 
@@ -546,14 +552,95 @@ function skIsLostBanner(entity) {
   return tags.contains(SK_BANNER_TAG) && !Object.keys(skBanners).some(key => tags.contains(skBanners[key].tag))
 }
 
+// ---- scythe
+// mob uuid -> { count, until }. A mark belongs to the mob, whoever put it there.
+const skMarks = {}
+let skReaping = false
+
+function skMarksOn(mob) {
+  const mark = skMarks[String(mob.getStringUuid())]
+  return mark && mark.until > mob.getServer().getTickCount() ? mark.count : 0
+}
+
+function skMark(player, mob) {
+  const count = Math.min(SK_MARKS.most, skMarksOn(mob) + 1)
+  skMarks[String(mob.getStringUuid())] = { count: count, until: mob.getServer().getTickCount() + SK_MARKS.ticks }
+  skShowMarks(player, mob, count)
+  player.setStatusMessage(count >= SK_MARKS.most ? Text.aqua(`印記 ${count}/${SK_MARKS.most}：可以收割了`) : Text.gold(`印記 ${count}/${SK_MARKS.most}`))
+}
+
+// One spark for each mark, in a bow over the mob's head.
+function skShowMarks(player, mob, count) {
+  const colour = skColour(player)
+  const yaw = player.getYaw() * 0.017453292
+  for (let i = 0; i < count; i++) {
+    let side = (i - (count - 1) / 2) * 0.28
+    bospCommand(player.level, mob.getX() + Math.cos(yaw) * side, mob.getY() + mob.getBbHeight() + 0.45 - side * side * 0.35, mob.getZ() + Math.sin(yaw) * side, `particle minecraft:dust ${colour} 1.1 ~ ~ ~ 0 0 0 0 2 force`)
+  }
+}
+
+function skReap(player) {
+  if (vfStateOf(player).busy > player.getServer().getTickCount()) return
+  skTrail(player, 'reap', 2)
+  skCast(player, 'egsf:triform_scythe', 'reap', SK_REAP.cooldown, () => skReapBlow(player))
+}
+
+function skReapBlow(player) {
+  const hit = skTargets(player, SK_REAP.range).filter(mob => skInFront(player, mob, -0.2))
+  let taken = 0
+  let full = false
+  hit.forEach(mob => {
+    let marks = skMarksOn(mob)
+    delete skMarks[String(mob.getStringUuid())]
+    taken += marks
+    if (marks >= SK_MARKS.most) full = true
+    if (marks > 0) skReapSparks(player, mob, marks)
+    skReapHit(player, mob, SK_REAP.damage + SK_REAP.perMark * marks)
+  })
+  const heal = Math.min(SK_REAP.healMost, taken * SK_REAP.heal)
+  if (heal > 0) {
+    player.heal(heal)
+    bospCommand(player.level, player.getX(), player.getY() + 1, player.getZ(), 'particle minecraft:heart ~ ~0.6 ~ 0.4 0.3 0.4 0 3 force')
+  }
+  bospCommand(player.level, player.getX(), player.getY(), player.getZ(), 'playsound bettercombat:scythe_slash player @a[distance=..24] ~ ~ ~ 1.2 0.7')
+  if (full) skSetCharge(player, skCharge(player) + 1)
+  vfShowCharge(player, taken > 0 ? `收割 ${taken} 個印記，回復 ${heal / 2} 顆心` : hit.length > 0 ? '收割（沒有印記）' : '收割落空')
+}
+
+// The cut itself must not leave a new mark.
+function skReapHit(player, mob, factor) {
+  skReaping = true
+  try {
+    skHit(player, mob, factor)
+  } finally {
+    skReaping = false
+  }
+}
+
+function skReapSparks(player, mob, marks) {
+  const y = mob.getY() + mob.getBbHeight() / 2
+  bospCommand(player.level, mob.getX(), y, mob.getZ(), `particle minecraft:dust ${skColour(player)} 1.4 ~ ~ ~ 0.35 0.45 0.35 0 ${marks * 6} force`)
+  bospCommand(player.level, mob.getX(), y, mob.getZ(), `particle minecraft:enchanted_hit ~ ~ ~ 0.3 0.4 0.3 0.4 ${marks * 4} force`)
+  if (marks >= SK_MARKS.most) bospCommand(player.level, mob.getX(), y, mob.getZ(), 'playsound minecraft:block.amethyst_block.break player @a[distance=..24] ~ ~ ~ 1.2 0.6')
+}
+
+function skFadeMarks(server) {
+  const now = server.getTickCount()
+  Object.keys(skMarks).forEach(key => {
+    if (skMarks[key].until <= now) delete skMarks[key]
+  })
+}
+
 // ---- fire
-// Any hit with the chain blade in hand, Better Combat's swings and the whirl
+// Any hit with the chain blade in hand (the scythe's marks go the same way), Better Combat's swings and the whirl
 // alike. The fire damage comes a tick later: this runs before the hit itself
 // counts. in_fire respects armor and has no attacker, so it cannot call itself.
 function skKindle(mob, source) {
   const player = source.getActual()
   if (!player || !player.isPlayer() || String(source.getType()) !== 'player' || mob.isPlayer()) return
-  if (String(player.getMainHandItem().getId()) !== 'egsf:triform_chain') return
+  const id = String(player.getMainHandItem().getId())
+  if (id === 'egsf:triform_scythe' && !skReaping) skMark(player, mob)
+  if (id !== 'egsf:triform_chain') return
   mob.setSecondsOnFire(SK_FIRE.seconds)
   bospLater(player, 1, () => skBurn(player, mob, SK_FIRE.share))
 }
@@ -618,8 +705,10 @@ ItemEvents.rightClicked('egsf:triform_greatsword', event => skGuard('sweep', () 
 ItemEvents.rightClicked('egsf:triform_spear', event => skGuard('thrust', () => skUse(event.player, skThrust)))
 ItemEvents.rightClicked('egsf:triform_chain', event => skGuard('whirl', () => skUse(event.player, skWhirl)))
 ItemEvents.rightClicked('egsf:triform_banner', event => skGuard('plant', () => skUse(event.player, skPlant)))
+ItemEvents.rightClicked('egsf:triform_scythe', event => skGuard('reap', () => skUse(event.player, skReap)))
 ServerEvents.tick(event => {
   if (event.server.getTickCount() % 10 === 0) skGuard('banner', () => skBannerAura(event.server))
+  if (event.server.getTickCount() % 40 === 0) skGuard('marks', () => skFadeMarks(event.server))
 })
 PlayerEvents.tick(event => skGuard('tick', () => skTick(event.player)))
 EntityEvents.hurt(event => skGuard('fire', () => skKindle(event.getEntity(), event.getSource())))

@@ -1,5 +1,5 @@
 """Writes the arm and body animations of the transforming weapon's skills
-(kubejs/assets/egsf/player_animation/triform_{sweep,spin,haul,whirl,plant}.json, played by
+(kubejs/assets/egsf/player_animation/triform_{sweep,spin,haul,whirl,plant,reap}.json, played by
 kubejs/client_scripts/eg_vanguard_forms_pose.js).
 
   python3 scripts/art/build_triform_poses.py [preview.png]
@@ -21,7 +21,7 @@ import numpy as np
 OUT = 'kubejs/assets/egsf/player_animation/triform_{}.json'
 MODEL = 'kubejs/assets/egsf/models/item/triform/{}.json'
 REACH = (-6, 14, .25)                                  # along the shaft, from the right hand
-GRIP = {'greatsword': -9.5, 'claw_spear': -4.5, 'banner_spear': -4.5, 'chain_blade_out_4': None}   # None: the bar called grip       # PROBE in build_triform.py
+GRIP = {'greatsword': -9.5, 'claw_spear': -4.5, 'banner_spear': -4.5, 'scythe': -9, 'chain_blade_out_4': None}   # None: the bar called grip       # PROBE in build_triform.py
 BOXES = {'torso': ((-4, 0, -2), (4, 12, 2)), 'head': ((-4, -8, -4), (4, 0, 4)),
          'leftLeg': ((-2, 0, -2), (2, 12, 2)), 'rightLeg': ((-2, 0, -2), (2, 12, 2))}
 
@@ -65,7 +65,18 @@ PLANT = ('banner_spear', {
     10: (-6, 16, (26, 34), (0, -86), (0.5, 0.45)),
     15: (-6, 18, (26, 36), (0, -86), (0.5, 0.45)),
     22: (4, 2, (30, 40), (0, -70), (0.15, 0.15))}, 22, 28)
-SKILLS = {'sweep': SWEEP, 'spin': SPIN, 'haul': HAUL, 'whirl': WHIRL, 'plant': PLANT}
+# Low and far back, then one long cut that rises to the left.
+REAP = ('scythe', {
+    5: (38, 2, (42, 2), (122, 0), (0.2, 0.2)),
+    8: (48, 6, (72, 10), (152, 8), (0.35, 0.35)),
+    9: (32, 12, (76, 14), (112, 8), (0.6, 0.5)),
+    10: (8, 16, (34, 16), (56, 6), (0.75, 0.6)),
+    11: (-18, 16, (-2, 3), (0, 2), (0.75, 0.6)),
+    12: (-38, 12, (-24, 10), (-56, -5), (0.65, 0.55)),
+    14: (-56, 2, (-58, -6), (-118, -20), (0.5, 0.45)),
+    18: (-58, 0, (-62, -2), (-132, -26), (0.45, 0.4)),
+    24: (-19, 2, (-14, 30), (-50, -24), (0.15, 0.15))}, 24, 30)
+SKILLS = {'sweep': SWEEP, 'spin': SPIN, 'haul': HAUL, 'whirl': WHIRL, 'plant': PLANT, 'reap': REAP}
 
 
 def rx(a): c, s = math.cos(a), math.sin(a); return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])

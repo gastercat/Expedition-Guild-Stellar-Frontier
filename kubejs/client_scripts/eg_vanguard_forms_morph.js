@@ -24,7 +24,7 @@ const VM_HAND_UP = 0.35
 // it is 10% at most. [first, last] share of the change, 'from>to' by number in
 // EG_FORM_SETS; the rest plays whole. From the models' own view transforms.
 const VM_WHOLE = [0.07, 1]
-const VM_FIRST = { '0>1': [0.52, 1], '0>2': [0.32, 1], '0>3': [0.26, 1], '0>4': [0.26, 1], '1>0': [0.07, 0.5], '2>0': [0.07, 0.7], '3>0': [0.07, 0.7], '4>0': [0.07, 0.7] }
+const VM_FIRST = { '0>1': [0.52, 1], '0>2': [0.32, 1], '0>3': [0.26, 1], '0>4': [0.26, 1], '0>5': [0.26, 1], '1>0': [0.07, 0.5], '2>0': [0.07, 0.7], '3>0': [0.07, 0.7], '4>0': [0.07, 0.7], '5>0': [0.07, 0.7] }
 const vmStart = {}
 let vmErrorLogged = false
 

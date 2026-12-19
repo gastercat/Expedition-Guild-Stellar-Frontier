@@ -30,6 +30,9 @@ those same parts moved, plus a pair of spikes and a chain drawn here:
 - banner spear (second extra form, 2026-12-19): hilt, spine, sun and blade in one
   long line with a flag on the shaft. The flag is a row of strips, one unit
   wide, so it can wave: the same model with the strips moved (WAVES).
+- scythe (third extra form, 2026-12-19, after a third sheet): the long shaft
+  again with the sun at its top, one wide crescent drawn here to the front and a
+  short one behind it as the counterweight.
 
 Parts are rigid: they only move and turn, so the same data makes both
 - stepped vanilla models. A box may turn -45..45 in steps of 22.5 around one
@@ -108,8 +111,8 @@ TIERS = {
           'dark': [(16, 14, 46), (30, 28, 86), (48, 52, 130), (74, 88, 176)]}}
 # The lowest tier a form comes in, if its chapter is a late one (Project
 # Maintainer, 2026-12-19): 燎原 is forged after the Chapter 5 dragon, which makes
-# the player C, and 星焰 in Chapter 6. Lower weapons show that tier.
-FLOOR = {'chain_blade': 'C', 'banner_spear': 'C'}
+# the player C, 星焰 in Chapter 6, and 殘月 from the stolen arms, open after it. Lower weapons show that tier.
+FLOOR = {'chain_blade': 'C', 'banner_spear': 'C', 'scythe': 'C'}
 OPEN = ('F', 'E', 'D', 'C')                 # tiers players can reach; the others only in pictures
 
 
@@ -398,6 +401,7 @@ def build(path):
         b.box(name, (7.35, 5.7, 7.35), (8.65, 10.3, 8.65), (at[0], at[1], at[0] + 5, at[1] + 18))
     draw_glaive(b)
     draw_flag(b)
+    draw_reaper(b)
     return b
 
 
@@ -533,6 +537,64 @@ def draw_flag(b):
     b.box('ring', (7.2, 12, 7.2), (8.8, 8 + FLAG_HIGH + .5, 8.8), (at[0], at[1], at[0] + 4, at[1] + 4))     # shaft behind the flag's top
 
 
+# The scythe's head around its hub at (0, 0), x to the back, y up. It points to
+# -x, the way a swing goes. Blade, counterweight and two gold spikes.
+REAPER, REAPER_HALF = [(1.2, .2), (-3.5, 3), (-8.6, 3.6), (-13.4, .8), (-16.6, -5.2)], 2.75
+BALANCE, BALANCE_HALF = [(-.6, .4), (3.6, 1.8), (6.4, -.6), (6.6, -5)], 1.5
+REAPER_SPIKES = [([(.8, 1.4), (2.8, 3.6), (4.2, 6.6)], .95), ([(-4.2, .8), (-5, -.8), (-4.9, -3)], .9), ([(-9.4, 4.6), (-11, 5.6), (-12.8, 5.8)], .7)]
+REAPER_BOX = (-18, -7, 9, 8)
+
+
+def draw_reaper(b):
+    """Dark blade with a gold back, steel towards the inside and the light on
+    the inner, cutting edge."""
+    k = D * 8
+    left, low, right, top = REAPER_BOX
+    size = ((right - left) * k, (top - low) * k)
+    yy, xx = np.mgrid[:size[1], :size[0]]
+    u, v = left + (xx + .5) / k, top - (yy + .5) / k
+    art, mask = np.zeros(size[::-1] + (3,)), np.zeros(size[::-1], bool)
+    for line, half in REAPER_SPIKES:
+        share, off = along(u, v, line)
+        body = np.abs(off) < np.maximum(half * (1 - share), .12)
+        art[body] = RAMPS['gold'][2]
+        art[body & (off > 0)] = RAMPS['gold'][3]
+        mask |= body
+    for line, half in ((BALANCE, BALANCE_HALF), (REAPER, REAPER_HALF)):
+        share, off = along(u, v, line)
+        width = half * np.where(share < .3, .7 + share, 1 - (np.clip(share - .3, 0, .7) / .7) ** 1.8)
+        body = (np.abs(off) < np.maximum(width, .14)) & (share > 0) & (share < .999)
+        inside = off / np.maximum(width, .14)           # towards the middle of the bow
+        if np.mean(v[body & (inside > .5)]) > np.mean(v[body & (inside < -.5)]):
+            inside = -inside
+        part = np.zeros_like(art)
+        part[:] = RAMPS['dark'][1]
+        part[(inside < .1) & (inside > -.5)] = RAMPS['dark'][2]
+        part[inside < -.5] = RAMPS['gold'][2]
+        part[inside < -.76] = RAMPS['gold'][3]
+        part[np.abs(inside + .12) < .09] = RAMPS['gold'][1]
+        part[inside > .14] = RAMPS['steel'][2]
+        part[inside > .36] = RAMPS['steel'][4]
+        part[inside > .64] = RAMPS['energy'][1]
+        part[(share > .82) & (inside > -.5)] = RAMPS['steel'][4]
+        part[(share > .82) & (inside > .3)] = RAMPS['energy'][2]
+        art[body] = part[body]
+        mask |= body
+    w, h = (right - left) * D, (top - low) * D
+    texels, cover, glow = clean(art, mask, w, h)
+    at, grid = b.put(texels, glow & (cover > .4)), cells(cover, .42)
+    b.relief('reaper', grid, at, 8 + left, 8 + top, .45)
+    b.relief('reaper', shrink(grid), at, 8 + left, 8 + top, .8)
+    b.shine('reaper', at, (w, h), 8 + left, 8 + top, .84)
+    dark = np.array([RAMPS['dark'][3], RAMPS['dark'][2], RAMPS['dark'][2], RAMPS['dark'][1]], float)
+    at = b.put(np.repeat(dark[None], 4, 0))
+    b.box('mast', (7.1, 0, 7.1), (8.9, 14, 8.9), (at[0], at[1], at[0] + 4, at[1] + 4))
+    gold = np.array([RAMPS['gold'][3], RAMPS['gold'][2], RAMPS['gold'][1], RAMPS['gold'][1]], float)
+    at = b.put(np.repeat(gold[:, None], 4, 1))
+    for y, wide in ((1, 1.4), (6.4, 1.3), (10.8, 1.6)):
+        b.box('mast', (8 - wide, y, 8 - wide), (8 + wide, y + 1.1, 8 + wide), (at[0], at[1], at[0] + 4, at[1] + 4))
+
+
 def draw_claws(b):
     """A smooth blade a side: dark rim, light outer bevel, white ridge, grey
     inner bevel, and a bronze arm at the root."""
@@ -579,7 +641,7 @@ def step(v):
 # part: (move x, y, z), (flip around x, turn around z) in degrees, around PIVOT.
 PIVOT = {'upper_left': (4, 12, 8), 'upper_right': (12, 12, 8), 'lower_left': (5, 2, 8), 'lower_right': (11, 2, 8),
          'spine': (8, 8, 8), 'sun': (8, 8, 8), 'blade': (8, 8, 8), 'hilt': (8, 8, 8), 'chain': (8, 8, 8),
-         'claw_left': (6.5, 9, 8), 'claw_right': (9.5, 9, 8), **{n: (8, 8, 8) for n in ('wing_up', 'wing_down', 'grip', 'bar', 'ring', *(f'flag_{i}' for i in range(FLAG_LONG)))}, **{f'link_{i}': (8, 8, 8) for i in range(LINKS)}}
+         'claw_left': (6.5, 9, 8), 'claw_right': (9.5, 9, 8), **{n: (8, 8, 8) for n in ('wing_up', 'wing_down', 'grip', 'bar', 'ring', 'reaper', 'mast', *(f'flag_{i}' for i in range(FLAG_LONG)))}, **{f'link_{i}': (8, 8, 8) for i in range(LINKS)}}
 HIDDEN = None
 SHIELD = ('upper_left', 'upper_right', 'lower_left', 'lower_right', 'spine', 'sun', 'claw_left', 'claw_right')
 FORMS = {
@@ -611,8 +673,12 @@ FORMS = {
         # the flag flies right under the blade (Project Maintainer, 2026-12-19: half
         # way down the shaft was too low); the sun is the guard above the hand
         'ring': ((0, -2, 0), (0, 0)), **{f'flag_{i}': ((0, -2, 0), (0, 0)) for i in range(FLAG_LONG)}},
+    'scythe': {
+        **{n: HIDDEN for n in ('upper_left', 'upper_right', 'lower_left', 'lower_right', 'claw_left', 'claw_right', 'chain', 'blade')},
+        'spine': ((0, -4.5, 0), (180, 0)), 'hilt': ((0, -14.6, 0), (0, 0)), 'mast': ((0, 10, 0), (0, 0)),
+        'sun': ((0, 14, 0), (0, 0)), 'reaper': ((0, 14, 0), (0, 0))},
 }
-NEW = ('wing_up', 'wing_down', 'grip', 'bar', 'ring', *(f'flag_{i}' for i in range(FLAG_LONG)), *(f'link_{i}' for i in range(LINKS)))
+NEW = ('wing_up', 'wing_down', 'grip', 'bar', 'ring', 'reaper', 'mast', *(f'flag_{i}' for i in range(FLAG_LONG)), *(f'link_{i}' for i in range(LINKS)))
 for poses in FORMS.values():
     for name in NEW:
         poses.setdefault(name, HIDDEN)
@@ -710,6 +776,24 @@ def change(index, t, exact=False):
             if t < .4:
                 out[name] = None
         return out
+    if index == 5:
+        # the sword sinks into the shaft, the sun carries the head up, and the
+        # crescents swing out from behind the plates
+        great, scythe = dict(FORMS['greatsword']), dict(FORMS['scythe'])
+        for name in ('upper_left', 'upper_right', 'lower_left', 'lower_right'):
+            away = -1 if name.endswith('left') else 1
+            (x, y, z), turned = great[name]
+            scythe[name] = ((x - away * 2.8, y + 8, z), turned)
+        scythe |= {'claw_left': great['claw_left'], 'claw_right': great['claw_right'], 'blade': ((0, -11, 0), (0, 0))}
+        great |= {'mast': ((0, -2, 0), (0, 0)), 'reaper': ((5, 2, -1.2), (0, 0))}
+        out = between(great, scythe, t)
+        for name, gone in (('claw_left', .25), ('claw_right', .25), ('blade', .6), ('lower_left', .6), ('lower_right', .6), ('upper_left', .72), ('upper_right', .72)):
+            if t > gone:
+                out[name] = None
+        for name in ('mast', 'reaper'):
+            if t < .3:
+                out[name] = None
+        return out
     great, spear = FORMS['greatsword'], FORMS['claw_spear']
     sword = {'blade': ((0, -14, 0), (0, 0)), 'hilt': ((0, -14, 0), (0, 0)), 'chain': None}
     if index == 1:
@@ -802,7 +886,7 @@ def to_model(b, poses):
 # when each part starts and stops moving, 0-1: a mechanism, not a cross fade
 TIMING = {'upper_left': (.1, .9), 'upper_right': (.1, .9), 'lower_left': (.2, .85), 'lower_right': (.2, .85),
           'spine': (0, .55), 'sun': (.45, 1), 'blade': (0, .7), 'hilt': (0, .5), 'chain': (.8, 1), 'claw_left': (.3, .9), 'claw_right': (.3, .9),
-          'wing_up': (.2, .9), 'wing_down': (.2, .9), 'grip': (0, 1), 'bar': (0, 1), 'ring': (0, 1),
+          'wing_up': (.2, .9), 'wing_down': (.2, .9), 'grip': (0, 1), 'bar': (0, 1), 'ring': (0, 1), 'reaper': (.3, .95), 'mast': (.1, .8),
           **{f'flag_{i}': (.4, .7 + .025 * i) for i in range(FLAG_LONG)}, **{f'link_{i}': (.8, 1) for i in range(LINKS)}}
 
 
@@ -919,7 +1003,7 @@ def light_frames(b, tier='F'):
 # item of each form, and where the hand holds it (model y, at x = z = 8)
 PROBE = [('sword_shield', 'egsf:triform_sword', -9.5), ('greatsword', 'egsf:triform_greatsword', -9.5),
          ('claw_spear', 'egsf:triform_spear', -4.5), ('chain_blade', 'egsf:triform_chain', GRIP_AT),
-         ('banner_spear', 'egsf:triform_banner', -4.5)]
+         ('banner_spear', 'egsf:triform_banner', -4.5), ('scythe', 'egsf:triform_scythe', -9)]      # near the foot, or it cuts through the body in a swing
 # Where vanilla puts the middle of a handheld item's grip, in hand space, and
 # how it turns the sprite. Our weapons stand upright, the sprite leans 45 degrees.
 HAND = {'thirdperson_righthand': ((0, -1.5, 1.4), 55, 1.3), 'firstperson_righthand': ((1.1, -2.5, -1), 25, 1.0)}
@@ -1029,7 +1113,7 @@ def write_pack(b):
         return found
     rest = {'sword_shield': {**{n: None for n in SHIELD}, **change(2, 1), **{n: None for n in SHIELD}},
             'greatsword': FORMS['greatsword'], 'claw_spear': FORMS['claw_spear'], 'chain_blade': FORMS['chain_blade'],
-            'banner_spear': waving(FORMS['banner_spear'], 0)}
+            'banner_spear': waving(FORMS['banner_spear'], 0), 'scythe': FORMS['scythe']}
     ends = {n: (grip, *extent(to_model(b, rest[n]))) for n, _, grip in PROBE}
     for i, (name, item, grip) in enumerate(PROBE):
         before = PROBE[i - 1 if i < 3 else 1][0]    # the form its own steps start from
