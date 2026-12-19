@@ -19,8 +19,9 @@ global.EG_FORM_SETS = [
     { id: 'egsf:triform_greatsword', name: '碎星', note: '右鍵橫掃，用掉所有充能', click: 'minecraft:block.anvil.place player @a[distance=..12] ~ ~ ~ 0.35 1.7', damage: 21, speed: -3 },
     { id: 'egsf:triform_spear', name: '裂空', note: '右鍵突刺，把敵人抓過來', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.1', damage: 15.92, speed: -2.7 },
     // the first extra form (Project Maintainer, 2026-12-19): from the Chapter 5
-    // 燎原, always unlocked in this probe
-    { id: 'egsf:triform_chain', name: '鎖鏈刃', note: '右鍵甩鎖，兩圈掃過四周', click: 'minecraft:block.chain.place player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 15.92, speed: -2.7 }
+    // 燎原, whose name it keeps, always unlocked in this probe. Its fire makes up
+    // for the lower damage (SK_FIRE in eg_vanguard_forms_skills.js).
+    { id: 'egsf:triform_chain', name: '燎原', note: '右鍵甩鎖，第一圈點燃，第二圈引爆', click: 'minecraft:block.chain.place player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 14.2, speed: -2.7 }
   ]
 ]
 
@@ -79,7 +80,7 @@ StartupEvents.registry('item', event => {
   vfRegisterWeapon(event, 'egsf:triform_sword', 12.75, -2.4)
   vfRegisterWeapon(event, 'egsf:triform_greatsword', 21, -3)
   vfRegisterWeapon(event, 'egsf:triform_spear', 15.92, -2.7)
-  vfRegisterWeapon(event, 'egsf:triform_chain', 15.92, -2.7)
+  vfRegisterWeapon(event, 'egsf:triform_chain', 14.2, -2.7)
   event.createCustom('egsf:triform_shield', () => new VF_SHIELD_ITEM(new VF_PROPERTIES()))
 })
 

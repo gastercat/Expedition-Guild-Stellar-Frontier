@@ -15,6 +15,8 @@
 //   1 charge, so bosses whose attacks cannot be blocked still fill it.
 // - Chain blade, right click: two turns with the chain stretched out. Each
 //   turn hits, slows and drags in everything around, and gives 1 charge if it hit.
+//   Every hit of this form burns: it sets the mob on fire and adds fire damage.
+//   The second turn bursts on mobs that burn (Project Maintainer, 2026-12-19).
 // Bosses (bospIsBoss) are hit but never pulled or thrown.
 //
 // Armor break is a transient modifier like the Gunner's weak point (-50%).
@@ -42,7 +44,10 @@ const SK_BLOCK_GAP = 10
 const SK_MAX_WEAR = 5               // weapon durability per blocked hit
 const SK_WINDUP = 10                // from the click to the blow
 const SK_BUSY = { sweep: 13, spin: 16, thrust: 18, whirl: 22 }   // no switching until the move is over
-const SK_WHIRL = { cooldown: 10 * 20, range: 5, damage: 0.7, turns: 2, turnTicks: 7 }
+const SK_WHIRL = { cooldown: 10 * 20, range: 5, damage: 0.6, turns: 2, turnTicks: 7 }
+// share and burst of the attack damage. 15.2 x 1.12 is the 16.9 of the other
+// forms; a mob that fire cannot hurt takes a tenth less.
+const SK_FIRE = { share: 0.12, seconds: 4, burst: 0.45 }
 const SK_HAUL_TICKS = 9             // the pull steers the mob in for this long
 const SK_HAUL = 4                   // from the thrust to the pull, when the arms go back
 const SK_ARMOR_ID = 'eg_triform_armor_break'
@@ -392,19 +397,21 @@ function skWhirl(player) {
   const colour = skColour(player)
   for (let t = 8; t < 22; t++) skWhirlTrail(player, colour, t)
   for (let n = 1; n < SK_WHIRL.turns; n++) skWhirlLater(player, SK_WINDUP + n * SK_WHIRL.turnTicks)
-  skCast(player, 'egsf:triform_chain', 'whirl', SK_WHIRL.cooldown, () => skWhirlTurn(player))
+  skCast(player, 'egsf:triform_chain', 'whirl', SK_WHIRL.cooldown, () => skWhirlTurn(player, false))
 }
 
 function skWhirlLater(player, ticks) {
   bospLater(player, ticks, () => {
-    if (player.isAlive() && String(player.getMainHandItem().getId()) === 'egsf:triform_chain') skWhirlTurn(player)
+    if (player.isAlive() && String(player.getMainHandItem().getId()) === 'egsf:triform_chain') skWhirlTurn(player, true)
   })
 }
 
-function skWhirlTurn(player) {
+function skWhirlTurn(player, burst) {
   const hit = skTargets(player, SK_WHIRL.range)
   hit.forEach(mob => {
+    let burning = burst && mob.isOnFire()
     skHit(player, mob, SK_WHIRL.damage)
+    if (burning) skBurst(player, mob)
     if (!bospIsBoss(mob)) skDragIn(player, mob)
     mob.potionEffects.add('minecraft:slowness', 60, 2)
   })
@@ -435,6 +442,45 @@ function skWhirlArc(player, colour, start) {
   for (let i = 0; i < 4; i++) {
     let angle = (start - i * 12.86) * 0.017453292
     bospCommand(player.level, player.getX() - Math.sin(angle) * 3.7, player.getY() + 1, player.getZ() + Math.cos(angle) * 3.7, `particle minecraft:dust ${colour} 1.2 ~ ~ ~ 0.15 0.05 0.15 0 4 force`)
+    bospCommand(player.level, player.getX() - Math.sin(angle) * 3.4, player.getY() + 1, player.getZ() + Math.cos(angle) * 3.4, 'particle minecraft:flame ~ ~ ~ 0.2 0.08 0.2 0.01 3 force')
+  }
+}
+
+// ---- fire
+// Any hit with the chain blade in hand, Better Combat's swings and the whirl
+// alike. The fire damage comes a tick later: this runs before the hit itself
+// counts. in_fire respects armor and has no attacker, so it cannot call itself.
+function skKindle(mob, source) {
+  const player = source.getActual()
+  if (!player || !player.isPlayer() || String(source.getType()) !== 'player' || mob.isPlayer()) return
+  if (String(player.getMainHandItem().getId()) !== 'egsf:triform_chain') return
+  mob.setSecondsOnFire(SK_FIRE.seconds)
+  bospLater(player, 1, () => skBurn(player, mob, SK_FIRE.share))
+}
+
+function skBurn(player, mob, share) {
+  if (!mob.isAlive()) return
+  const wait = mob.invulnerableTime
+  mob.invulnerableTime = 0
+  mob.attack(player.damageSources().inFire(), player.getAttributeTotalValue('minecraft:generic.attack_damage') * share)
+  mob.invulnerableTime = wait
+  bospCommand(player.level, mob.getX(), mob.getY() + mob.getBbHeight() / 2, mob.getZ(), 'particle minecraft:flame ~ ~ ~ 0.25 0.35 0.25 0.02 6 force')
+}
+
+function skBurst(player, mob) {
+  skBurn(player, mob, SK_FIRE.burst)
+  const y = mob.getY() + mob.getBbHeight() / 2
+  bospCommand(player.level, mob.getX(), y, mob.getZ(), 'particle minecraft:flame ~ ~ ~ 0.3 0.4 0.3 0.12 26 force')
+  bospCommand(player.level, mob.getX(), y, mob.getZ(), 'particle minecraft:lava ~ ~ ~ 0.2 0.2 0.2 0 4 force')
+  bospCommand(player.level, mob.getX(), y, mob.getZ(), 'playsound minecraft:item.firecharge.use player @a[distance=..24] ~ ~ ~ 0.7 0.8')
+}
+
+// A fan of flames where the chain sweeps past, when a swing lands.
+function skSwingFlames(player) {
+  const yaw = player.getYaw()
+  for (let i = -3; i <= 3; i++) {
+    let angle = (yaw + i * 20) * 0.017453292
+    bospCommand(player.level, player.getX() - Math.sin(angle) * 3.4, player.getY() + 1, player.getZ() + Math.cos(angle) * 3.4, 'particle minecraft:flame ~ ~ ~ 0.2 0.1 0.2 0.01 4 force')
   }
 }
 
@@ -467,6 +513,7 @@ ItemEvents.rightClicked('egsf:triform_greatsword', event => skGuard('sweep', () 
 ItemEvents.rightClicked('egsf:triform_spear', event => skGuard('thrust', () => skThrust(event.player)))
 ItemEvents.rightClicked('egsf:triform_chain', event => skGuard('whirl', () => skWhirl(event.player)))
 PlayerEvents.tick(event => skGuard('tick', () => skTick(event.player)))
+EntityEvents.hurt(event => skGuard('fire', () => skKindle(event.getEntity(), event.getSource())))
 EntityEvents.death('minecraft:player', event => skGuard('death', () => skDropShield(event.entity)))
 // cancel() ends the handler by throwing, so it stays outside try/catch
 EntityEvents.spawned('minecraft:item', event => {
@@ -477,6 +524,7 @@ EntityEvents.spawned('minecraft:item', event => {
 function skWhip(player, blow) {
   if (String(player.getMainHandItem().getId()) !== 'egsf:triform_chain') return
   const data = { id: player.getId(), blow: Math.max(0, Math.min(2000, blow)) }
+  bospLater(player, Math.max(1, Math.round(data.blow / 50)), () => skSwingFlames(player))
   player.getServer().getPlayerList().getPlayers().forEach(other => {
     if (other.getId() !== player.getId() && String(other.level.dimension) === String(player.level.dimension) && other.distanceToSqr(player) < 4096) other.sendData('egsf_triform_whip', data)
   })

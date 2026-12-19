@@ -318,11 +318,11 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "96dfe7c67ff038b6652a10567c6e3052a4615187223e56b280f11b8dea49290d"
+hash = "100d04a5118c4729f4ab9c2aefdd200d0eb7962a1e3065c4b472610ffb793c6e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "ceec157720f96afdafc966dda3afddb49c08020b2d2ec33c581efd094d8747fe"
+hash = "4efb29d3c8c6a5db94e7ec771408875c49aa58859ca30874b18c0ce4b036b546"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_repair_bench_model.json"
@@ -2298,7 +2298,7 @@ hash = "763594587da26dea5e3c0e41bcafb869a6b1092516d94aec4f13395436ff5a61"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_pose.js"
-hash = "808018d9b59a4e72048cd87c86fbbe4e7e2787f122b1053ca2197588da7cd8f0"
+hash = "ab29aea2ce252ef75c2c286e5ff909149c01c775c63c9bb1e50919008967fb3c"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_wheel.js"
@@ -3878,7 +3878,7 @@ hash = "9972efd06f12dbf6d1a3713ce0b2022b53ba466b882068827581fe17e42df2d1"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_skills.js"
-hash = "709399f28b2b04221e976195adcfb43faf564fdde481884854888763518e076f"
+hash = "3eab012a453bed914a0570579521de460a840426ad51c6f51e35ebd7ff27d15b"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
@@ -3986,7 +3986,7 @@ hash = "026d902cf31c6579201caa25e9841f26cc2187a8f8f996b15ffd7c139caedf3c"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_model.js"
-hash = "2187f021c61f80c146d15a266058ff86ce4d27ddc951152f2a1a2dd8d0bf9bde"
+hash = "2dac643a13b5370b73b3ebdb410a0243916ddcf822cb11b660017c31c61aec1e"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_wheel.js"

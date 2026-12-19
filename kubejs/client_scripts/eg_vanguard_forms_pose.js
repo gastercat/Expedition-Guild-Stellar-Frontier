@@ -48,7 +48,7 @@ const VP_BLOCK = 'egsf:triform_block'
 const VP_GUARD_WEAPON = 'egsf:triform_sword'
 const VP_SHIELD = 'egsf:triform_shield'
 const VP_CHANGE_TICKS = 16      // the shield is on its way back until then
-// 'from>to', numbers in EG_FORM_SETS: 0 永晝, 1 碎星, 2 裂空, 3 鎖鏈刃. Extra forms
+// 'from>to', numbers in EG_FORM_SETS: 0 永晝, 1 碎星, 2 裂空, 3 燎原. Extra forms
 // close into the greatsword first, so they share its moves.
 const VP_POSES = {
   '0>1': 'dock', '1>2': 'spread', '2>0': 'undock',
