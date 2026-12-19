@@ -9,16 +9,17 @@ in the game (docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵).
 Design: GPT sheet from the Project Maintainer (2026-12-19, not in the repo),
 1672x941: sword and tower shield, greatsword, claw spear. Only the sword and
 the shield are sampled, the two drawn flat from the front. The other forms are
-those same parts moved, plus a pair of claws and a chain drawn here:
+those same parts moved, plus two pairs of spikes and a chain drawn here:
 - sword and shield: as drawn;
 - greatsword: the four shield plates flip end over end, so the V at the
   shield's foot becomes the point of the blade and its side spikes the wings
   above the guard; the spine fills the middle, the blade slides out on top, and
   the sun sits on the guard;
-- claw spear: the spine becomes the shaft, and two claws that were folded behind
-  the shield slide out around the blade, so the three make a trident. The plates
-  close below the sun as shoulders. (Project Maintainer, 2026-12-19: claws that
-  curve inwards, like a trident; the first try opened the spiked plates instead.)
+- claw spear: the spine becomes the shaft, the spiked plates flip back and open
+  45 degrees as side hooks, the foot plates close below the sun, and two pairs
+  of spikes that were folded behind the shield slide out around the blade.
+  (Project Maintainer, 2026-12-19: spikes like the second sheet's, after trying
+  inward claws with teeth.)
 
 Parts are rigid: they only move and turn, so the same data makes both
 - stepped vanilla models. A box may turn -45..45 in steps of 22.5 around one
@@ -56,12 +57,14 @@ HILT = [(382, 523), (402, 537), (430, 537), (455, 515), (478, 540), (502, 540), 
         (478, 562), (466, 583), (463, 586), (458, 660), (460, 675), (468, 680), (466, 702), (437, 727), (412, 702),
         (414, 675), (424, 675), (424, 662), (431, 660), (434, 588), (431, 585), (430, 566), (402, 558), (398, 563)]
 
-# The claws are drawn here, not on the sheet: the shield has nothing that hooks
-# inwards. Left claw, in units: distance from the middle, height above the hub.
-# At most 6 wide, so they fold away behind the shield's halves.
-CLAW_OUT = [(1, 0), (3.6, .9), (5.4, 3.2), (6, 6), (5.6, 8.8), (4.4, 11.4), (2.4, 13.4)]
-CLAW_IN = [(2.9, 11.2), (3.9, 8.8), (4.1, 6.2), (3.5, 4.2), (2.4, 3), (1, 2.5)]
-CLAW_TEETH = [[(3.5, 9.6), (2.3, 9.3), (4, 8)], [(4, 7.2), (2.7, 6.7), (4, 5.4)]]
+# The spikes are drawn here: long, smooth and pointing forward, a tall one and a
+# shorter one outside it, like a crown around the blade (the Project Maintainer's
+# second sheet, 2026-12-19). Left side, in units: distance from the middle,
+# height above the hub. Each is the line down its middle, from root to tip, and
+# half its width where it is widest. At most 6.7 wide, so they fold away behind
+# the shield's halves. The arm ties the roots to the hub.
+SPIKES = [([(2.4, .8), (3.3, 3), (3.5, 6.5), (2.9, 13.4)], 1.15), ([(4.2, .9), (5.5, 2.6), (5.9, 5), (5.6, 9.4)], .95)]
+ARM = [(.6, .9), (2.4, .7), (4.3, 1.3)]
 
 
 def tier_f(rgb):
@@ -246,32 +249,51 @@ def curve(points, n=12):
 
 
 def draw_claws(b):
-    """Steel along the back, a dark groove, bronze on the biting edge."""
+    """Two smooth blades a side: dark rim, light outer bevel, white ridge, grey
+    inner bevel, and a bronze arm at the root."""
     up, wide, high = 8, 7, 14                   # drawn 8 times as large, then sampled
     k = D * up
     size = (wide * k, high * k)
-    place_ = lambda pts: [((wide - x) * k, (high - y) * k) for x, y in pts]
-    back, bite = curve(CLAW_OUT), curve(CLAW_IN)
-    body = polygon(size, place_(back + bite))
-    teeth = np.zeros_like(body)
-    for pts in CLAW_TEETH:
-        teeth |= polygon(size, place_(pts))
     yy, xx = np.mgrid[:size[1], :size[0]]
-    near = lambda line: np.min([np.hypot(xx - x, yy - y) for x, y in place_(line)], 0) / k
-    out_, in_ = near(back), near(bite)
-    share = out_ / np.maximum(out_ + in_, 1e-6)         # 0 at the back, 1 at the bite
-    art = np.zeros(size[::-1] + (3,))
-    art[:] = (64, 62, 80)
-    art[share < .5] = (146, 148, 164)
-    art[share < .24] = (206, 209, 222)
-    art[share > .72] = (176, 134, 88)
-    art[share > .88] = (222, 186, 134)
-    art[teeth & ~body] = (214, 178, 126)
-    mask = body | teeth
+    u, v = wide - (xx + .5) / k, high - (yy + .5) / k
+    art, mask = np.zeros(size[::-1] + (3,)), np.zeros(size[::-1], bool)
+
+    def along(points):
+        """Share of the way from root to tip, and signed distance (+ is outwards)."""
+        line = np.array(curve(points, 24))
+        best, share, side = np.full(u.shape, 1e9), np.zeros(u.shape), np.zeros(u.shape)
+        for i, (p, q) in enumerate(zip(line, line[1:])):
+            d = q - p
+            s = np.clip(((u - p[0]) * d[0] + (v - p[1]) * d[1]) / (d @ d), 0, 1)
+            dx, dy = u - p[0] - s * d[0], v - p[1] - s * d[1]
+            far = np.hypot(dx, dy)
+            closer = far < best
+            best = np.where(closer, far, best)
+            share = np.where(closer, (i + s) / (len(line) - 1), share)
+            side = np.where(closer, np.sign(dx * d[1] - dy * d[0]), side)
+        return share, best * side
+
+    for points, half in reversed(SPIKES):
+        share, off = along(points)
+        width = half * np.where(share < .3, .55 + 1.5 * share, 1 - (np.clip(share - .3, 0, .7) / .7) ** 1.45)
+        body = np.abs(off) < np.maximum(width, .12) * (share < .999)
+        blade = np.zeros_like(art)
+        blade[:] = (138, 140, 160)
+        blade[off > 0] = (196, 200, 216)
+        blade[np.abs(off) < .14] = (240, 242, 250)
+        blade[(off < 0) & (np.abs(off) > width - .3)] = (78, 77, 98)
+        art[body] = blade[body]
+        mask |= body
+    share, off = along(ARM)
+    arm = (np.abs(off) < .62) & (share > 0) & (share < 1)
+    art[arm] = (176, 136, 90)
+    art[arm & (off < -.1)] = (112, 82, 58)
+    art[arm & (np.abs(off) > .46)] = (52, 42, 48)
+    mask |= arm
     texels, cover = sample(art, mask, wide * D, high * D, 1, 1)
-    at, grid = b.put(bleed(texels, cover)), cells(cover, .45)
+    at, grid = b.put(bleed(texels, cover)), cells(cover, .36)
     for side in ('left', 'right'):
-        b.relief(f'claw_{side}', grid, at, 8 - wide, 8 + high, .55, side == 'right')
+        b.relief(f'claw_{side}', grid, at, 8 - wide, 8 + high, .5, side == 'right')
         b.relief(f'claw_{side}', shrink(grid), at, 8 - wide, 8 + high, .85, side == 'right')
 
 
@@ -292,12 +314,12 @@ FORMS = {
         'upper_left': ((1, -10.5, 0), (180, 0)), 'upper_right': ((-1, -10.5, 0), (180, 0)),
         'lower_left': ((1, 9.5, 0), (180, 0)), 'lower_right': ((-1, 9.5, 0), (180, 0)),
         'spine': ((0, -2.5, 0), (180, 0)), 'sun': ((0, -11, 0), (0, 0)),
-        'claw_left': ((1.6, -12.5, -1.5), (0, 0)), 'claw_right': ((-1.6, -12.5, -1.5), (0, 0)),
+        'claw_left': ((1.6, -9.5, -1.5), (0, 0)), 'claw_right': ((-1.6, -9.5, -1.5), (0, 0)),
         'blade': ((0, -3.5, 0), (0, 0)), 'hilt': ((0, -14, 0), (0, 0)), 'chain': HIDDEN},
     'claw_spear': {
-        'upper_left': ((1.5, -2.5, 0), (180, 0)), 'upper_right': ((-1.5, -2.5, 0), (180, 0)),
-        'lower_left': ((1.8, 8, -1), (180, 0)), 'lower_right': ((-1.8, 8, -1), (180, 0)),
-        'claw_left': ((0, 6, 0), (0, 0)), 'claw_right': ((0, 6, 0), (0, 0)),
+        'upper_left': ((-1, 1.5, 0), (0, 45)), 'upper_right': ((1, 1.5, 0), (0, -45)),
+        'lower_left': ((1.6, 3.5, 0), (0, 0)), 'lower_right': ((-1.6, 3.5, 0), (0, 0)),
+        'claw_left': ((0, 6, .4), (0, 0)), 'claw_right': ((0, 6, .4), (0, 0)),
         'spine': ((0, -3.6, 0), (180, 0)), 'sun': ((0, 5.5, 0), (0, 0)),
         'blade': ((0, 7.5, 0), (0, 0)), 'hilt': ((0, -14.6, 0), (0, 0)), 'chain': ((0, -2.5, 0), (0, 0))},
 }
@@ -447,7 +469,7 @@ def to_bbmodel(b, png):
             animators[uid('bone', name)] = {'name': name, 'type': 'bone', 'keyframes': keys}
         animations.append({'uuid': uid('animation', n), 'name': f'{n + 1}_{a}_to_{z}', 'loop': 'hold', 'override': False, 'length': .6, 'snapping': 20,
                            'selected': n == 0, 'anim_time_update': '', 'blend_weight': '', 'start_delay': '', 'loop_delay': '', 'animators': animators})
-    return {'meta': {'format_version': '4.10', 'model_format': 'free', 'box_uv': False}, 'name': 'vanguard_triform_trident', 'resolution': {'width': ATLAS, 'height': ATLAS},
+    return {'meta': {'format_version': '4.10', 'model_format': 'free', 'box_uv': False}, 'name': 'vanguard_triform_v4', 'resolution': {'width': ATLAS, 'height': ATLAS},
             'elements': elements, 'outliner': outliner,
             'textures': [{'name': 'triform.png', 'id': '0', 'uuid': uid('texture'), 'width': ATLAS, 'height': ATLAS, 'uv_width': ATLAS, 'uv_height': ATLAS,
                           'render_mode': 'default', 'internal': True, 'saved': False, 'source': 'data:image/png;base64,' + base64.b64encode(png).decode()}],
@@ -466,7 +488,8 @@ def main():
     print('boxes per part', counts, 'total', sum(counts.values()), 'sheet rows', b.y + b.row)
     with open(f'{out}/triform.png', 'rb') as f:
         png = f.read()
-    json.dump(to_bbmodel(b, png), open(f'{out}/vanguard_triform_trident.bbmodel', 'w'))
+    with open(f'{out}/vanguard_triform_v4.bbmodel', 'w') as f:
+        json.dump(to_bbmodel(b, png), f)
     paper, centre = (38, 36, 56), np.array([8, 8, 8.])
     front, angled = np.eye(3), preview_weapon.rot('x', 10) @ preview_weapon.rot('y', -32)
     behind = preview_weapon.rot('x', 10) @ preview_weapon.rot('y', 180 - 32)
@@ -475,7 +498,8 @@ def main():
         model = to_model(b, poses)
         used = [v for e in model['elements'] for v in e['from'] + e['to']]
         print(name, 'boxes', len(model['elements']), 'coordinates', min(used), max(used))
-        json.dump(model, open(f'{out}/{name}.json', 'w'), separators=(',', ':'))
+        with open(f'{out}/{name}.json', 'w') as f:
+            json.dump(model, f, separators=(',', ':'))
         for j, turn in enumerate((front, angled, behind)):
             picture.paste(preview_weapon.render(model, turn, 14.5, (620, 720), centre, paper), (i * 620, j * 720))
     picture.save(f'{out}/forms.png')
