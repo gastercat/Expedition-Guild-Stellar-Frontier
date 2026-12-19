@@ -423,6 +423,9 @@ GUI 材質也一樣可以蓋。2026-12-12 Project Maintainer 遊戲內確認（L
 - 能用 server script 解決就不要用 startup script 的 `ForgeEvents`：server script 會 remap 原版方法名稱，也能 `/reload`。
 - 真的要用 Forge event handler 時一律包 `try/catch`，出錯時只寫 log。
 - SRG 名稱可以用 Prism 的 `client-1.20.1-*-mappings.txt`（Mojang → 混淆）對照 `mcp_config-1.20.1-*-mappings-merged.txt`（混淆 → SRG）查到。
+- `level.players()` 不能用：KubeJS 的 `getPlayers()` 讓 `players` 變成清單，蓋掉同名方法，錯誤是 `It is not a function, it is "object"`。改用 `level.getPlayers()`（2026-12-19 client log 確認）。
+- 同名方法分別收 `String`、`Component`、`FormattedCharSequence` 時（例如 `GuiGraphics#drawCenteredString`、`Font#width`），KubeJS 會自動互轉，每種寫法都丟 `is ambiguous`。用 `物件['方法名(完整參數類型)'](...)` 可以指定版本，但 Rhino 會用混淆後的名稱回頭查，所以原版方法找不到，只有 mod 與 Forge 加的方法可以。在畫面上寫字用 Forge 加的 `drawString(net.minecraft.client.gui.Font,java.lang.String,float,float,int,boolean)`，回傳值是文字結尾的 x，可以拿來算寬度（2026-12-19 遊戲內確認）。
+- 拿雙手武器時，Better Combat 會讓 `getOffhandItem()` 回傳空的。要讀真正的副手格，用 `player.getInventory().getItem(40)`（2026-12-19 server 探針確認）。
 
 ## KubeJS 物品觸發的主動技能（嘲諷）
 
