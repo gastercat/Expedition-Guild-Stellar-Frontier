@@ -106,9 +106,10 @@ TIERS = {
           'dark': [(19, 12, 42), (36, 22, 76), (60, 38, 114), (90, 60, 158)]},
     'S': {'flow': ['#7B2CBF', '#00F5D4', '#FFE66D'], 'gold': [(58, 66, 140), (104, 142, 212), (156, 208, 238), (208, 240, 246), (255, 255, 255)],
           'dark': [(16, 14, 46), (30, 28, 86), (48, 52, 130), (74, 88, 176)]}}
-# The lowest tier a form comes in, if its chapter is a late one: 星焰 is from
-# Chapter 6 (Project Maintainer, 2026-12-19). Lower weapons show that tier.
-FLOOR = {'banner_spear': 'C'}
+# The lowest tier a form comes in, if its chapter is a late one (Project
+# Maintainer, 2026-12-19): 燎原 is forged after the Chapter 5 dragon, which makes
+# the player C, and 星焰 in Chapter 6. Lower weapons show that tier.
+FLOOR = {'chain_blade': 'C', 'banner_spear': 'C'}
 OPEN = ('F', 'E', 'D', 'C')                 # tiers players can reach; the others only in pictures
 
 

@@ -243,12 +243,14 @@ function skCast(player, id, skill, cooldown, blow) {
   })
 }
 
-// The tier the weapon shows. 星焰 comes from Chapter 6, so it starts at C (FLOOR
-// in build_triform.py).
+// The tier the weapon shows. 燎原 and 星焰 come after the Chapter 5 dragon, so
+// they start at C (FLOOR in build_triform.py).
+const SK_FROM_C = ['egsf:triform_chain', 'egsf:triform_banner']
+
 function skTier(player) {
   const held = player.getMainHandItem()
   const tier = held.nbt ? String(held.nbt.getString('EgTier')) : ''
-  if (String(held.getId()) === 'egsf:triform_banner' && 'FED'.indexOf(tier) >= 0) return 'C'
+  if (SK_FROM_C.indexOf(String(held.getId())) >= 0 && 'FED'.indexOf(tier) >= 0) return 'C'
   return SK_COLOURS[tier] ? tier : 'F'
 }
 
