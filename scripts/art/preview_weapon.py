@@ -7,7 +7,7 @@ One row per model, all at the same scale, so an old and a new model can be
 compared. Left to right: front, turned, side, the top close up, and the
 inventory slot (64 pixels, enlarged; uses the model's own gui display).
 
-It knows boxes, box rotation, the first frame of animated textures and
+It knows boxes, box and face rotation, the first frame of animated textures and
 unshaded boxes ("shade": false, blocks only). Full bright faces (forge_data)
 are still drawn darker on their sides: the game does that too, because
 forge_data only sets the light level (seen in game, 2026-12-19). The light is only close to the game's, and it does
@@ -82,9 +82,12 @@ def render(model, turn, scale, size, centre, paper=PAPER, light=(.3, .7, .65)):
             if f['texture'] not in loaded:
                 loaded[f['texture']] = texture(model, f['texture'])
             art, uv = loaded[f['texture']], f['uv']
+            su, sv = s, t
+            for _ in range(f.get('rotation', 0) // 90):     # texture turned clockwise
+                su, sv = sv, 1 - su
             th, tw = art.shape[:2]
-            tx = np.clip((uv[0] + (uv[2] - uv[0]) * s) / 16 * tw, 0, tw - 1e-3).astype(int)
-            ty = np.clip((uv[1] + (uv[3] - uv[1]) * t) / 16 * th, 0, th - 1e-3).astype(int)
+            tx = np.clip((uv[0] + (uv[2] - uv[0]) * su) / 16 * tw, 0, tw - 1e-3).astype(int)
+            ty = np.clip((uv[1] + (uv[3] - uv[1]) * sv) / 16 * th, 0, th - 1e-3).astype(int)
             colour = art[ty, tx]
             z = q[0][2] + s * along[2] + t * down[2]
             inside &= (colour[..., 3] > 25) & (z > depth[y0:y1, x0:x1])
