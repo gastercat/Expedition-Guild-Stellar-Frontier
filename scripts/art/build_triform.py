@@ -618,13 +618,13 @@ def draw_reaper(b):
 
 
 # The crossbow on its own sheet: pixels per unit, the line down its middle, and
-# the pixel where the hilt begins, at model height BUTT. The arms are drawn
-# wider than on the sheet, so the string leans 22.5 degrees, the one angle a box
-# can have.
-BOW_S, BOW_MID, BOW_END, BUTT, BOW_WIDE = 35, 260, 1230, -5.5, 26
+# the pixel where the hilt begins, at model height BUTT. The arms have their own
+# pixels per unit, across and along: much wider than on the sheet and thicker,
+# so it looks hard to draw (Project Maintainer, 2026-12-20).
+BOW_S, BOW_MID, BOW_END, BUTT, ARM_S = 35, 260, 1230, -5.5, (19.5, 30)
 BOW_ARM = [(280, 170), (335, 218), (482, 218), (474, 188), (442, 168), (500, 132), (578, 112), (596, 92), (596, 34), (524, 34), (440, 60), (395, 68), (325, 140)]
 BOLT_MID, BOLT_TOP = 745, 27.5
-TIP, NUT = (6.9, 13.3), (2.05, 1.6)         # the string's ends, from the middle
+TIP, NUT, STRANDS = (8.7, 11.9), (2.05, 1.6), 20     # the string's ends, from the middle, and its pieces
 LAVA = [(496, 190, 636, 330), (806, 236, 1000, 290), (1028, 706, 1114, 774)]
 
 
@@ -656,11 +656,11 @@ def draw_crossbow(b, path):
     body[disc & (np.abs(yy - BOW_MID) > 56)] = False
     body[disc & (np.abs(yy - BOW_MID) <= 56)] = True
 
-    def part(name, box, wide, outline, left, half, deep, mirror=False, at=None, sheet=raw):
+    def part(name, box, wide, outline, left, half, deep, mirror=False, at=None, sheet=raw, tall=BOW_S):
         """box: pixels x0, y0, x1, y1; its front, the left side, becomes the top."""
         x0, y0, x1, y1 = box
         art, mask = (np.rot90(m[y0:y1, x0:x1], -1) for m in (sheet, outline))
-        w, h = round((y1 - y0) / wide * 2) * CELL, round((x1 - x0) / BOW_S * 2) * CELL
+        w, h = round((y1 - y0) / wide * 2) * CELL, round((x1 - x0) / tall * 2) * CELL
         texels, cover, glow = clean(art, mask, w, h)
         spot, grid = b.put(texels, glow & (cover > .4)), cells(cover, .45)
         top = at if at is not None else BUTT + (BOW_END - x0) / BOW_S
@@ -671,7 +671,7 @@ def draw_crossbow(b, path):
 
     part('stock', (197, BOW_MID - 105, 1230, BOW_MID + 105), BOW_S, body & ((np.abs(yy - BOW_MID) < 74) | ((xx > 946) & (xx < 1060))), 5, 1, 1.5)
     arm = polygon(sheet.size, BOW_ARM) & body
-    part('arm_right', (285, 26, 600, 221), BOW_WIDE, arm, 8 + 1.5, .6, 1, 'arm_left')
+    part('arm_right', (285, 26, 600, 221), ARM_S[0], arm, 8 + 1.5, .9, 1.4, 'arm_left', tall=ARM_S[1])
     part('bolt', (955, BOLT_MID - 53, 1480, BOLT_MID + 52), BOW_S, body & (xx > 930), 6.5, .35, .75, at=BOLT_TOP)
 
     part('core', (566 - 140, BOW_MID - 140, 566 + 140, BOW_MID + 140), BOW_S, rays, 4, 1.7, 2, at=12, sheet=sun)     # around (8, 8)
@@ -683,10 +683,14 @@ def draw_crossbow(b, path):
     cord = np.array([RAMPS['dark'][3], RAMPS['dark'][2]] * 2, float)
     at = b.put(np.repeat(np.tile(cord, (4, 1))[:, None], 4, 1))
     uv = (at[0], at[1], at[0] + 4, at[1] + 16)
-    long = math.hypot(TIP[0] - NUT[0], TIP[1] - NUT[1])
-    for name, way in (('string_right', 1), ('string_left', -1)):     # drawn upright, posed at 22.5
-        b.box(name, (7.75, 8 - long / 2, 7.75), (8.25, 8 + long / 2, 8.25), uv)
-    b.box('cord', (8 - TIP[0], 13.05, 7.75), (8 + TIP[0], 13.55, 8.25), uv)     # let go
+    # no box can lean as the string does, so it is many short ones
+    high = (TIP[1] - NUT[1]) / STRANDS
+    for i in range(STRANDS):
+        out, y = NUT[0] + (TIP[0] - NUT[0]) * (i + .5) / STRANDS, NUT[1] + i * high
+        for name, way in (('string_right', 1), ('string_left', -1)):
+            x = 8 + way * out
+            b.box(name, (x - .34, y, 7.7), (x + .34, y + high, 8.3), (at[0], at[1] + i % 4 * 4, at[0] + 4, at[1] + i % 4 * 4 + 4))
+    b.box('cord', (8 - TIP[0], TIP[1] - .3, 7.7), (8 + TIP[0], TIP[1] + .3, 8.3), uv)     # let go
 
 
 def draw_claws(b):
@@ -775,9 +779,7 @@ FORMS = {
     'crossbow': {
         **{n: HIDDEN for n in ('upper_left', 'upper_right', 'lower_left', 'lower_right', 'claw_left', 'claw_right', 'chain', 'blade', 'spine')},
         'hilt': ((0, -14.6, 0), (0, 0)), 'sun': HIDDEN, 'core': ((0, 5.5, 0), (0, 0)),
-        **{n: ((0, 0, 0), (0, 0)) for n in ('stock', 'arm_left', 'arm_right', 'bolt')},
-        # from the ends of the arms back to the nut
-        **{n: ((way * (TIP[0] + NUT[0]) / 2, (TIP[1] + NUT[1]) / 2 - 8, 0), (0, -way * 22.5)) for n, way in (('string_right', 1), ('string_left', -1))}},
+        **{n: ((0, 0, 0), (0, 0)) for n in ('stock', 'arm_left', 'arm_right', 'bolt', 'string_left', 'string_right')}},
 }
 NEW = ('wing_up', 'wing_down', 'grip', 'bar', 'ring', 'reaper', 'mast', *BOW, *(f'flag_{i}' for i in range(FLAG_LONG)), *(f'link_{i}' for i in range(LINKS)))
 for poses in FORMS.values():
@@ -909,7 +911,7 @@ def change(index, t, exact=False):
             (x, y, z), turned = great[name]
             bow[name] = ((x + away * 1.5, y + (12 if name.startswith('upper') else -4), z), turned)
         bow |= {'claw_left': great['claw_left'], 'claw_right': great['claw_right'], 'blade': ((0, -12, 0), (0, 0)), 'spine': great['spine'], 'sun': bow['core']}
-        great |= {'stock': ((0, -7, 0), (0, 0)), 'core': great['sun'], 'arm_left': ((3.5, -9, -.4), (0, 0)), 'arm_right': ((-3.5, -9, -.4), (0, 0))}
+        great |= {'stock': ((0, -7, 0), (0, 0)), 'core': great['sun'], 'arm_left': ((5, -9, -.4), (0, 0)), 'arm_right': ((-5, -9, -.4), (0, 0))}
         out = between(great, bow, t)
         for name, gone in (('claw_left', .25), ('claw_right', .25), ('spine', .45), ('blade', .6), ('lower_left', .55), ('lower_right', .55), ('upper_left', .7), ('upper_right', .7), ('sun', .6)):
             if t > gone:
@@ -1139,7 +1141,7 @@ PROBE = [('sword_shield', 'egsf:triform_sword', -9.5), ('greatsword', 'egsf:trif
 HAND = {'thirdperson_righthand': ((0, -1.5, 1.4), 55, 1.3), 'firstperson_righthand': ((1.1, -2.5, -1), 25, 1.0)}
 # The crossbow lies flat and points away from the arm, as vanilla's crossbow
 # model does: the hand, turn around x and z, size.
-FLAT = {'crossbow': {'thirdperson_righthand': ((0, -.5, -1), (-90, -15), .85), 'firstperson_righthand': ((-1, -.5, -1), (-86, 4), .8)}}
+FLAT = {'crossbow': {'thirdperson_righthand': ((0, -.5, -1), (-90, -15), .85), 'firstperson_righthand': ((-1, -1, -1), (-86, 4), .8)}}
 
 
 def turned_between(a, b, k):
