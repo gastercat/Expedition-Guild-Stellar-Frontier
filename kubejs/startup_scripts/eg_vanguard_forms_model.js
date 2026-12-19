@@ -17,27 +17,37 @@ global.EG_FORM_SETS = [
   [
     { id: 'egsf:triform_sword', name: '永晝', shield: true, note: '右鍵舉盾，擋下攻擊累積充能', click: 'minecraft:item.armor.equip_iron player @a[distance=..12] ~ ~ ~ 1 0.9', damage: 12.75, speed: -2.4 },
     { id: 'egsf:triform_greatsword', name: '碎星', note: '右鍵橫掃，用掉所有充能', click: 'minecraft:block.anvil.place player @a[distance=..12] ~ ~ ~ 0.35 1.7', damage: 21, speed: -3 },
-    { id: 'egsf:triform_spear', name: '裂空', note: '右鍵突刺，把敵人抓過來', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.1', damage: 15.92, speed: -2.7 }
+    { id: 'egsf:triform_spear', name: '裂空', note: '右鍵突刺，把敵人抓過來', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.1', damage: 15.92, speed: -2.7 },
+    // the first extra form (Project Maintainer, 2026-12-19): from the Chapter 5
+    // 燎原, always unlocked in this probe
+    { id: 'egsf:triform_chain', name: '鎖鏈刃', note: '右鍵甩鎖，兩圈掃過四周', click: 'minecraft:block.chain.place player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 15.92, speed: -2.7 }
   ]
 ]
 
 const VF_SHIELD_ITEM = Java.loadClass('net.minecraft.world.item.ShieldItem')
 const VF_PROPERTIES = Java.loadClass('net.minecraft.world.item.Item$Properties')
-const VF_MODEL_ITEMS = ['egsf:triform_sword', 'egsf:triform_greatsword', 'egsf:triform_spear', 'egsf:triform_shield']
+const VF_MODEL_ITEMS = ['egsf:triform_sword', 'egsf:triform_greatsword', 'egsf:triform_spear', 'egsf:triform_chain', 'egsf:triform_shield']
 
 ItemEvents.modelProperties(event => {
   VF_MODEL_ITEMS.forEach(id => {
     event.register(id, 'egsf:form_morph', (stack, level, entity, seed) => {
       return global.EG_FORM_MORPH ? global.EG_FORM_MORPH(stack, level, entity, seed) : 0
     })
-    // 1 when the change runs backwards (EgBack on the weapon)
-    event.register(id, 'egsf:form_back', (stack, level, entity, seed) => {
-      return global.EG_FORM_BACK ? global.EG_FORM_BACK(stack) : 0
+    // the number of the form it came from, / 10 (EgFrom on the weapon)
+    event.register(id, 'egsf:form_from', (stack, level, entity, seed) => {
+      return global.EG_FORM_FROM ? global.EG_FORM_FROM(stack) / 10 : 0
     })
     // guild tier colours: F 0, E 0.1, D 0.2, C 0.3, from EgTier on the weapon
     event.register(id, 'egsf:form_tier', (stack, level, entity, seed) => {
       return global.EG_FORM_TIER ? global.EG_FORM_TIER(stack, entity) : 0
     })
+  })
+})
+
+// How far the chain blade's head is out, 0-1.
+ItemEvents.modelProperties(event => {
+  event.register('egsf:triform_chain', 'egsf:form_whip', (stack, level, entity, seed) => {
+    return global.EG_FORM_WHIP ? global.EG_FORM_WHIP(entity) : 0
   })
 })
 
@@ -69,6 +79,7 @@ StartupEvents.registry('item', event => {
   vfRegisterWeapon(event, 'egsf:triform_sword', 12.75, -2.4)
   vfRegisterWeapon(event, 'egsf:triform_greatsword', 21, -3)
   vfRegisterWeapon(event, 'egsf:triform_spear', 15.92, -2.7)
+  vfRegisterWeapon(event, 'egsf:triform_chain', 15.92, -2.7)
   event.createCustom('egsf:triform_shield', () => new VF_SHIELD_ITEM(new VF_PROPERTIES()))
 })
 

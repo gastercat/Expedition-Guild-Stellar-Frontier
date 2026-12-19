@@ -48,17 +48,13 @@ const VP_BLOCK = 'egsf:triform_block'
 const VP_GUARD_WEAPON = 'egsf:triform_sword'
 const VP_SHIELD = 'egsf:triform_shield'
 const VP_CHANGE_TICKS = 16      // the shield is on its way back until then
-// form switched to -> pose
+// 'from>to', numbers in EG_FORM_SETS: 0 永晝, 1 碎星, 2 裂空, 3 鎖鏈刃. Extra forms
+// close into the greatsword first, so they share its moves.
 const VP_POSES = {
-  'egsf:triform_greatsword': 'egsf:triform_dock',
-  'egsf:triform_spear': 'egsf:triform_spread',
-  'egsf:triform_sword': 'egsf:triform_undock'
-}
-// and when it comes from the form after it
-const VP_POSES_BACK = {
-  'egsf:triform_sword': 'egsf:triform_dock_back',
-  'egsf:triform_greatsword': 'egsf:triform_spread_back',
-  'egsf:triform_spear': 'egsf:triform_undock_back'
+  '0>1': 'dock', '1>2': 'spread', '2>0': 'undock',
+  '1>0': 'dock_back', '2>1': 'spread_back', '0>2': 'undock_back',
+  '0>3': 'dock', '1>3': 'spread', '2>3': 'spread_back',
+  '3>0': 'undock', '3>1': 'spread_back', '3>2': 'spread'
 }
 
 // skill -> animation, and the caster's steps: ticks after the click, speed
@@ -67,12 +63,14 @@ const VP_SKILL_PRIORITY = 2050
 const VP_SKILLS = {
   sweep: 'egsf:triform_sweep',
   spin: 'egsf:triform_spin',
-  thrust: 'egsf:triform_haul'
+  thrust: 'egsf:triform_haul',
+  whirl: 'egsf:triform_whirl'
 }
 const VP_STEPS = {
   sweep: [[8, 0.42]],
   spin: [[8, 0.25]],
-  thrust: [[8, 0.5], [14, -0.35]]
+  thrust: [[8, 0.5], [14, -0.35]],
+  whirl: []
 }
 const vpSteps = []
 
@@ -122,6 +120,7 @@ function vpSkill(event) {
   play.setFirstPersonMode(VP_FP_MODE.THIRD_PERSON_MODEL)
   play.setFirstPersonConfiguration(new VP_FP_CONFIG(true, true, true, false))
   vpStateOf(caster).skill.setAnimation(play)
+  if (skill === 'whirl') global.EG_FORM_WHIP_SET(caster.getId(), 350, 1120)
   if (caster.getId() === event.player.getId()) VP_STEPS[skill].forEach(step => vpSteps.push({ left: step[0], speed: step[1] }))
 }
 
@@ -138,17 +137,26 @@ function vpStep(player) {
   }
 }
 
+function vpNumber(stack) {
+  const id = String(stack.getId())
+  let number = -1
+  global.EG_FORM_SETS.forEach(set => set.forEach((form, index) => {
+    if (form.id === id) number = index
+  }))
+  return number
+}
+
 function vpUpdate(player, time) {
   const stack = player.getMainHandItem()
-  const pose = stack.isEmpty() ? undefined : VP_POSES[String(stack.getId())]
-  const nbt = pose ? stack.nbt : null
+  const number = stack.isEmpty() ? -1 : vpNumber(stack)
+  const nbt = number >= 0 ? stack.nbt : null
   if (!nbt || !nbt.contains('EgMorph')) return
   const at = Number(nbt.getLong('EgMorph'))
   if (Math.abs(time - at) > VP_FRESH_TICKS) return
   const state = vpStateOf(player)
   if (state.at === at) return
   state.at = at
-  const animation = VP_REGISTRY.getAnimation(new VP_RL(global.EG_FORM_BACK(stack) === 1 ? VP_POSES_BACK[String(stack.getId())] : pose))
+  const animation = VP_REGISTRY.getAnimation(new VP_RL('egsf:triform_' + VP_POSES[`${global.EG_FORM_FROM(stack)}>${number}`]))
   if (animation) state.layer.setAnimation(new VP_PLAYER(animation))
 }
 
@@ -182,4 +190,30 @@ NetworkEvents.dataReceived('egsf_triform_skill', event => {
   } catch (e) {
     console.error(`[eg_vanguard_forms_pose] ${e}`)
   }
+})
+
+// The chain blade's own swings: Better Combat tells the player's own client
+// when one starts, and the server passes it on to the others. The blow lands
+// after upswingRate of the attack's length (AttackHand, bettercombat 1.9.0,
+// javap); the head is out around that.
+const VP_WHIP = 'egsf:triform_chain'
+
+function vpWhip(player, hand) {
+  if (String(player.getMainHandItem().getId()) !== VP_WHIP) return
+  const blow = player.getCurrentItemAttackStrengthDelay() * hand.upswingRate() * 50
+  global.EG_FORM_WHIP_SET(player.getId(), blow - 170, blow + 130)
+  player.sendData('egsf_triform_whip', { blow: Math.round(blow) })
+}
+
+Java.loadClass('net.bettercombat.api.client.BetterCombatClientEvents').ATTACK_START.register((player, hand) => {
+  try {
+    vpWhip(player, hand)
+  } catch (e) {
+    console.error(`[eg_vanguard_forms_pose] whip: ${e}`)
+  }
+})
+
+NetworkEvents.dataReceived('egsf_triform_whip', event => {
+  const blow = event.data.getInt('blow')
+  global.EG_FORM_WHIP_SET(event.data.getInt('id'), blow - 170, blow + 130)
 })

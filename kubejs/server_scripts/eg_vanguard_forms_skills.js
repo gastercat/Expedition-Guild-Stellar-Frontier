@@ -13,6 +13,8 @@
 // - Claw spear, right click: a thrust along the crosshair. It pulls what it
 //   hits to the player, makes it target the player and gives Absorption, plus
 //   1 charge, so bosses whose attacks cannot be blocked still fill it.
+// - Chain blade, right click: two turns with the chain stretched out. Each
+//   turn hits, slows and drags in everything around, and gives 1 charge if it hit.
 // Bosses (bospIsBoss) are hit but never pulled or thrown.
 //
 // Armor break is a transient modifier like the Gunner's weak point (-50%).
@@ -39,7 +41,8 @@ const SK_PERFECT = 12               // vanilla blocks from tick 5 on
 const SK_BLOCK_GAP = 10
 const SK_MAX_WEAR = 5               // weapon durability per blocked hit
 const SK_WINDUP = 10                // from the click to the blow
-const SK_BUSY = { sweep: 13, spin: 16, thrust: 18 }   // no switching until the move is over
+const SK_BUSY = { sweep: 13, spin: 16, thrust: 18, whirl: 22 }   // no switching until the move is over
+const SK_WHIRL = { cooldown: 10 * 20, range: 5, damage: 0.7, turns: 2, turnTicks: 7 }
 const SK_HAUL_TICKS = 9             // the pull steers the mob in for this long
 const SK_HAUL = 4                   // from the thrust to the pull, when the arms go back
 const SK_ARMOR_ID = 'eg_triform_armor_break'
@@ -88,7 +91,7 @@ function vfOffhand(player) {
 // int), so write the form's own numbers once. Time 0: no change to play.
 function skFreshWeapon(held, found) {
   if (held.nbt && held.nbt.contains('AttributeModifiers')) return
-  held.nbt = vfTagFor(held, found.set[found.index], 0, false)
+  held.nbt = vfTagFor(held, found.set[found.index], 0, 0)
 }
 
 function vfBindShield(player) {
@@ -380,6 +383,61 @@ function skThrust(player) {
   skCast(player, 'egsf:triform_spear', 'thrust', SK_THRUST.cooldown, () => skThrustBlow(player))
 }
 
+// ---- chain blade
+// The first turn ends at SK_WINDUP + turnTicks / 2 or so; the second one
+// turnTicks later. The chain turns 51 degrees a tick (WHIRL in
+// build_triform_poses.py), from 150 degrees to the right at tick 8.
+function skWhirl(player) {
+  if (vfStateOf(player).busy > player.getServer().getTickCount()) return
+  const colour = skColour(player)
+  for (let t = 8; t < 22; t++) skWhirlTrail(player, colour, t)
+  for (let n = 1; n < SK_WHIRL.turns; n++) skWhirlLater(player, SK_WINDUP + n * SK_WHIRL.turnTicks)
+  skCast(player, 'egsf:triform_chain', 'whirl', SK_WHIRL.cooldown, () => skWhirlTurn(player))
+}
+
+function skWhirlLater(player, ticks) {
+  bospLater(player, ticks, () => {
+    if (player.isAlive() && String(player.getMainHandItem().getId()) === 'egsf:triform_chain') skWhirlTurn(player)
+  })
+}
+
+function skWhirlTurn(player) {
+  const hit = skTargets(player, SK_WHIRL.range)
+  hit.forEach(mob => {
+    skHit(player, mob, SK_WHIRL.damage)
+    if (!bospIsBoss(mob)) skDragIn(player, mob)
+    mob.potionEffects.add('minecraft:slowness', 60, 2)
+  })
+  bospCommand(player.level, player.getX(), player.getY(), player.getZ(), 'playsound bettercombat:staff_spin player @a[distance=..24] ~ ~ ~ 1 0.7')
+  bospCommand(player.level, player.getX(), player.getY(), player.getZ(), 'playsound minecraft:block.chain.hit player @a[distance=..24] ~ ~ ~ 1 0.8')
+  if (hit.length > 0) skSetCharge(player, skCharge(player) + 1)
+  vfShowCharge(player, hit.length > 0 ? `甩鎖 ${hit.length} 隻` : '甩鎖落空')
+}
+
+// The hit's own knockback threw mobs at the edge out of the second turn (server
+// probe, 2026-12-19). The chain drags them in a little instead.
+function skDragIn(player, mob) {
+  const dx = player.getX() - mob.getX()
+  const dz = player.getZ() - mob.getZ()
+  const distance = Math.sqrt(dx * dx + dz * dz)
+  const speed = distance > 2 ? 0.3 : 0
+  mob.setDeltaMovement(new EN_VEC3(distance > 0 ? dx / distance * speed : 0, 0.1, distance > 0 ? dz / distance * speed : 0))
+  mob.hurtMarked = true
+}
+
+function skWhirlTrail(player, colour, tick) {
+  bospLater(player, tick, () => {
+    skWhirlArc(player, colour, player.getYaw() + 150 - (tick - 8) * 51.43)
+  })
+}
+
+function skWhirlArc(player, colour, start) {
+  for (let i = 0; i < 4; i++) {
+    let angle = (start - i * 12.86) * 0.017453292
+    bospCommand(player.level, player.getX() - Math.sin(angle) * 3.7, player.getY() + 1, player.getZ() + Math.cos(angle) * 3.7, `particle minecraft:dust ${colour} 1.2 ~ ~ ~ 0.15 0.05 0.15 0 4 force`)
+  }
+}
+
 // ---- events
 function skGuard(label, action) {
   try {
@@ -407,9 +465,21 @@ global.EG_FORM_BLOCKED = (entity, source, amount) => skGuard('block', () => skBl
 
 ItemEvents.rightClicked('egsf:triform_greatsword', event => skGuard('sweep', () => skSweep(event.player)))
 ItemEvents.rightClicked('egsf:triform_spear', event => skGuard('thrust', () => skThrust(event.player)))
+ItemEvents.rightClicked('egsf:triform_chain', event => skGuard('whirl', () => skWhirl(event.player)))
 PlayerEvents.tick(event => skGuard('tick', () => skTick(event.player)))
 EntityEvents.death('minecraft:player', event => skGuard('death', () => skDropShield(event.entity)))
 // cancel() ends the handler by throwing, so it stays outside try/catch
 EntityEvents.spawned('minecraft:item', event => {
   if (skIsShieldEntity(event.entity)) event.cancel()
 })
+
+// A swing of the chain blade, for the other players' clients.
+function skWhip(player, blow) {
+  if (String(player.getMainHandItem().getId()) !== 'egsf:triform_chain') return
+  const data = { id: player.getId(), blow: Math.max(0, Math.min(2000, blow)) }
+  player.getServer().getPlayerList().getPlayers().forEach(other => {
+    if (other.getId() !== player.getId() && String(other.level.dimension) === String(player.level.dimension) && other.distanceToSqr(player) < 4096) other.sendData('egsf_triform_whip', data)
+  })
+}
+
+NetworkEvents.dataReceived('egsf_triform_whip', event => skGuard('whip', () => skWhip(event.player, event.data.getInt('blow'))))

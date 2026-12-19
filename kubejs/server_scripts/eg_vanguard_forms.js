@@ -39,7 +39,7 @@ const VF_LOCK = 60
 // When the parts click together, in ticks after the switch: the end of the
 // docking in scripts/art/build_triform.py (change), where the hands meet too.
 const VF_CLICK = 11
-// Going back the parts come apart early instead.
+// The shield comes off early instead.
 const VF_CLICK_BACK = 4
 const VF_TAG_PARSER = Java.loadClass('net.minecraft.nbt.TagParser')
 const VF_DAMAGE = { name: 'eg_evolution_damage', attribute: 'minecraft:generic.attack_damage', uuid: '-885041709,1683771192,-1533567981,-1556236849' }
@@ -67,7 +67,7 @@ function vfModifier(kind, amount) {
 }
 
 // The old weapon's NBT with the next form's damage and speed.
-function vfTagFor(stack, form, time, back) {
+function vfTagFor(stack, form, time, from) {
   const tag = stack.nbt ? stack.nbt.copy() : VF_TAG_PARSER.parseTag('{}')
   const list = VF_TAG_PARSER.parseTag(`{l:[${vfModifier(VF_DAMAGE, form.damage)},${vfModifier(VF_SPEED, form.speed)}]}`).getList('l', 10)
   const old = tag.getList('AttributeModifiers', 10)
@@ -80,8 +80,8 @@ function vfTagFor(stack, form, time, back) {
   tag.put('AttributeModifiers', list)
   // when it switched, for the change in client_scripts/eg_vanguard_forms_morph.js
   tag.put('EgMorph', VF_TAG_PARSER.parseTag(`{t:${time}L}`).get('t'))
-  // 1: it came from the form after it, so the change plays backwards
-  tag.put('EgBack', VF_TAG_PARSER.parseTag(`{b:${back ? 1 : 0}b}`).get('b'))
+  // the number of the form it came from: each pair has its own change
+  tag.put('EgFrom', VF_TAG_PARSER.parseTag(`{b:${from}b}`).get('b'))
   return tag
 }
 
@@ -146,9 +146,8 @@ function vfChange(player, index) {
   if (vfStateOf(player).busy > player.getServer().getTickCount()) return
   if (player.isUsingItem()) player.stopUsingItem()
   const form = found.set[index]
-  const back = (index + 1) % found.set.length === found.index
   const next = Item.of(form.id)
-  next.nbt = vfTagFor(held, form, player.level.getTime(), back)
+  next.nbt = vfTagFor(held, form, player.level.getTime(), found.index)
   const lock = vfLockLeft(player, held)
   player.setMainHandItem(next)
   vfBindShield(player)
@@ -160,7 +159,7 @@ function vfChange(player, index) {
   }
   vfShowCharge(player, `${form.name}：${form.note}`)
   player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run playsound minecraft:item.armor.equip_netherite player @a[distance=..12] ~ ~ ~ 0.8 1.2`)
-  vfClick(player, form, back)
+  vfClick(player, form, form.shield === true)
 }
 
 global.EG_FORM_SWITCH = player => {

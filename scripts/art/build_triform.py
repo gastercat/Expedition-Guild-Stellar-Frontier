@@ -22,6 +22,10 @@ those same parts moved, plus a pair of spikes and a chain drawn here:
   spikes that were folded behind the shield slide out beside the blade.
   (Project Maintainer, 2026-12-19: spikes like the second sheet's, after trying
   inward claws with teeth.)
+- chain blade (the first extra form, after a second sheet, 2026-12-19): the hilt,
+  the sun and the foot plates stay together as the handle; a crescent drawn here
+  slides out on top with the spiked plates at its root. While it strikes, that
+  head runs out along a chain (WHIP).
 
 Parts are rigid: they only move and turn, so the same data makes both
 - stepped vanilla models. A box may turn -45..45 in steps of 22.5 around one
@@ -375,7 +379,22 @@ def build(path):
         x, y = 8 + 4.2 * math.sin(a), 8 + 4.6 * math.cos(a)
         wide, deep = ((.5, .2), (.2, .5))[i % 2]
         b.box('chain', (x - wide, y - .6, 8 - deep), (x + wide, y + .6, 8 + deep), (at[0], at[1], at[0] + 4, at[1] + 4))
+    # a straight run of the same links, in a slight wave, for the stretched chain
+    for i in range(LINKS):
+        y, x = 8 + (i + .5) * LINK, 8 + 1.1 * math.sin(2 * math.pi * (i + .5) / LINKS)
+        wide, deep = ((.62, .24), (.24, .62))[i % 2]
+        b.box(f'link_{i}', (x - wide, y - LINK * .62, 8 - deep), (x + wide, y + LINK * .62, 8 + deep), (at[0], at[1], at[0] + 4, at[1] + 4))
+    gold = np.array([[RAMPS['gold'][3], RAMPS['gold'][1]], [RAMPS['gold'][2], RAMPS['gold'][0]]], float)
+    at = b.put(np.repeat(np.repeat(gold, 4, 0), 4, 1))
+    for half, low, high, deep in ((1.5, -1.6, .4, 1.4), (1, .4, 1.6, 1.15), (.8, -2.4, -1.6, .8)):      # the crescent's foot, where the chain ends
+        b.box('crescent', (8 - half, 8 + low, 8 - deep), (8 + half, 8 + high, 8 + deep), (at[0], at[1], at[0] + 8, at[1] + 8))
+    draw_crescent(b)
     return b
+
+
+# the stretched chain: number of links, height of one, and the steps and how far out the
+# head is in each step (WHIP in eg_vanguard_forms_morph.js)
+LINKS, LINK, WHIP = 12, 1.4, (3, 6.5, 10, 12.6)
 
 
 def curve(points, n=12):
@@ -390,6 +409,62 @@ def curve(points, n=12):
     return out + [points[-1]]
 
 
+def along(u, v, points):
+    """Share of the way from root to tip, and signed distance (+ is outwards)."""
+    line = np.array(curve(points, 24))
+    best, share, side = np.full(u.shape, 1e9), np.zeros(u.shape), np.zeros(u.shape)
+    for i, (p, q) in enumerate(zip(line, line[1:])):
+        d = q - p
+        s = np.clip(((u - p[0]) * d[0] + (v - p[1]) * d[1]) / (d @ d), 0, 1)
+        dx, dy = u - p[0] - s * d[0], v - p[1] - s * d[1]
+        far = np.hypot(dx, dy)
+        closer = far < best
+        best = np.where(closer, far, best)
+        share = np.where(closer, (i + s) / (len(line) - 1), share)
+        side = np.where(closer, np.sign(dx * d[1] - dy * d[0]), side)
+    return share, best * side
+
+
+# The chain blade's crescent: the line down its middle from the root at (0, 0),
+# x to the right, y up, and half its width where it is widest.
+CRESCENT, CRESCENT_HALF = [(0, 0), (2.9, 2), (4.9, 5.2), (4.5, 8.8), (1.7, 11.5), (-2.4, 11.7), (-5.6, 9.2)], 1.75
+CRESCENT_BOX = (-7, -2, 8, 14)              # left, bottom, right, top
+
+
+def draw_crescent(b):
+    """Dark armour with a gold back, steel towards the inside and a line of light
+    along the cutting edge, which is the inner one."""
+    up = 8
+    k = D * up
+    left, low, right, top = CRESCENT_BOX
+    size = ((right - left) * k, (top - low) * k)
+    yy, xx = np.mgrid[:size[1], :size[0]]
+    u, v = left + (xx + .5) / k, top - (yy + .5) / k
+    share, off = along(u, v, CRESCENT)
+    width = CRESCENT_HALF * np.where(share < .25, .62 + 1.52 * share, 1 - (np.clip(share - .25, 0, .75) / .75) ** 2)
+    mask = (np.abs(off) < np.maximum(width, .14)) & (share > 0) & (share < .999)
+    where = off / np.maximum(width, .14)                # -1 to 1, + is the outer side
+    inner = -where if (off[mask] > 0).mean() > 0 else where
+    art = np.zeros(size[::-1] + (3,))
+    art[:] = RAMPS['dark'][2]
+    art[inner < -.25] = RAMPS['dark'][1]
+    art[inner < -.62] = RAMPS['gold'][2]
+    art[inner < -.84] = RAMPS['gold'][3]
+    art[inner > .1] = RAMPS['steel'][2]
+    art[inner > .34] = RAMPS['steel'][4]
+    art[inner > .66] = RAMPS['energy'][1]
+    art[(share > .78) & (inner > -.62)] = RAMPS['steel'][3]
+    art[(share > .78) & (inner > .4)] = RAMPS['energy'][2]
+    for at in (.2, .44):                                # gold bands across the back
+        art[(np.abs(share - at) < .022) & (inner < .1)] = RAMPS['gold'][2]
+    w, h = (right - left) * D, (top - low) * D
+    texels, cover, glow = clean(art, mask, w, h)
+    at, grid = b.put(texels, glow & (cover > .4)), cells(cover, .42)
+    b.relief('crescent', grid, at, 8 + left, 8 + top, .5)
+    b.relief('crescent', shrink(grid), at, 8 + left, 8 + top, .85)
+    b.shine('crescent', at, (w, h), 8 + left, 8 + top, .89)
+
+
 def draw_claws(b):
     """A smooth blade a side: dark rim, light outer bevel, white ridge, grey
     inner bevel, and a bronze arm at the root."""
@@ -400,23 +475,8 @@ def draw_claws(b):
     u, v = wide - (xx + .5) / k, high - (yy + .5) / k
     art, mask = np.zeros(size[::-1] + (3,)), np.zeros(size[::-1], bool)
 
-    def along(points):
-        """Share of the way from root to tip, and signed distance (+ is outwards)."""
-        line = np.array(curve(points, 24))
-        best, share, side = np.full(u.shape, 1e9), np.zeros(u.shape), np.zeros(u.shape)
-        for i, (p, q) in enumerate(zip(line, line[1:])):
-            d = q - p
-            s = np.clip(((u - p[0]) * d[0] + (v - p[1]) * d[1]) / (d @ d), 0, 1)
-            dx, dy = u - p[0] - s * d[0], v - p[1] - s * d[1]
-            far = np.hypot(dx, dy)
-            closer = far < best
-            best = np.where(closer, far, best)
-            share = np.where(closer, (i + s) / (len(line) - 1), share)
-            side = np.where(closer, np.sign(dx * d[1] - dy * d[0]), side)
-        return share, best * side
-
     for points, half in reversed(SPIKES):
-        share, off = along(points)
+        share, off = along(u, v, points)
         width = half * np.where(share < .3, .55 + 1.5 * share, 1 - (np.clip(share - .3, 0, .7) / .7) ** 1.45)
         body = np.abs(off) < np.maximum(width, .12) * (share < .999)
         blade = np.zeros_like(art)
@@ -426,7 +486,7 @@ def draw_claws(b):
         blade[(off < 0) & (np.abs(off) > width - .3)] = RAMPS['dark'][3]
         art[body] = blade[body]
         mask |= body
-    share, off = along(ARM)
+    share, off = along(u, v, ARM)
     arm = (np.abs(off) < .62) & (share > 0) & (share < 1)
     art[arm] = RAMPS['gold'][2]
     art[arm & (off < -.1)] = RAMPS['gold'][1]
@@ -451,7 +511,7 @@ def step(v):
 # part: (move x, y, z), (flip around x, turn around z) in degrees, around PIVOT.
 PIVOT = {'upper_left': (4, 12, 8), 'upper_right': (12, 12, 8), 'lower_left': (5, 2, 8), 'lower_right': (11, 2, 8),
          'spine': (8, 8, 8), 'sun': (8, 8, 8), 'blade': (8, 8, 8), 'hilt': (8, 8, 8), 'chain': (8, 8, 8),
-         'claw_left': (6.5, 9, 8), 'claw_right': (9.5, 9, 8)}
+         'claw_left': (6.5, 9, 8), 'claw_right': (9.5, 9, 8), 'crescent': (8, 8, 8), **{f'link_{i}': (8, 8, 8) for i in range(LINKS)}}
 HIDDEN = None
 SHIELD = ('upper_left', 'upper_right', 'lower_left', 'lower_right', 'spine', 'sun', 'claw_left', 'claw_right')
 FORMS = {
@@ -473,7 +533,30 @@ FORMS = {
         'claw_left': ((0, 6, .4), (0, 0)), 'claw_right': ((0, 6, .4), (0, 0)),
         'spine': ((0, -3.6, 0), (180, 0)), 'sun': ((0, 5.5, 0), (0, 0)),
         'blade': ((0, 7.5, 0), (0, 0)), 'hilt': ((0, -14.6, 0), (0, 0)), 'chain': ((0, -2.5, 0), (0, 0))},
+    'chain_blade': {
+        'upper_left': ((-.4, -13, 0), (0, 45)), 'upper_right': ((.4, -13, 0), (0, -45)),
+        'lower_left': ((1.6, -6.5, 0), (0, 0)), 'lower_right': ((-1.6, -6.5, 0), (0, 0)),
+        'claw_left': HIDDEN, 'claw_right': HIDDEN,
+        'spine': HIDDEN, 'sun': ((0, -9.5, 0), (0, 0)),
+        'blade': HIDDEN, 'hilt': ((0, -14, 0), (0, 0)), 'chain': HIDDEN, 'crescent': ((0, -2.8, 0), (0, 0)),
+        **{f'link_{i}': ((0, -8.5, 0), (0, 0)) for i in range(3)}},
 }
+NEW = ('crescent', *(f'link_{i}' for i in range(LINKS)))
+for poses in FORMS.values():
+    for name in NEW:
+        poses.setdefault(name, HIDDEN)
+HEAD = ('crescent',)                        # what runs out on the chain
+
+
+def stretched(out):
+    """The chain blade with its head out by this much."""
+    poses = dict(FORMS['chain_blade'])
+    for name in HEAD:
+        (x, y, z), turn = poses[name]
+        poses[name] = ((x, y + out, z), turn)
+    for i in range(min(LINKS, math.ceil((3.3 + out) / LINK))):
+        poses[f'link_{i}'] = ((0, -8.5, 0), (0, 0))
+    return poses
 
 
 STEPS = 15
@@ -505,8 +588,21 @@ def span(t, start, stop):
 
 
 def change(index, t, exact=False):
-    """Poses of change 0 (shield onto the sword), 1 (greatsword to spear) or
-    2 (spear back to sword and shield), t from 0 to 1."""
+    """Poses of change 0 (shield onto the sword), 1 (greatsword to spear),
+    2 (spear back to sword and shield) or 3 (greatsword to chain blade), t from
+    0 to 1. Extra forms only need a change from the greatsword: see path()."""
+    if index == 3:
+        great, chain = dict(FORMS['greatsword']), dict(FORMS['chain_blade'])
+        chain['blade'], chain['spine'] = ((0, -10.5, 0), (0, 0)), great['spine']    # sinks into the hilt
+        chain['claw_left'], chain['claw_right'] = great['claw_left'], great['claw_right']
+        great['crescent'] = ((0, -9, -1.2), (0, 0))                                 # waits behind the plates
+        out = between(great, chain, t)
+        for name, gone in (('blade', .62), ('spine', .4), ('claw_left', .3), ('claw_right', .3)):
+            if t > gone:
+                out[name] = None
+        if t < .15:
+            out['crescent'] = None
+        return out
     great, spear = FORMS['greatsword'], FORMS['claw_spear']
     sword = {'blade': ((0, -14, 0), (0, 0)), 'hilt': ((0, -14, 0), (0, 0)), 'chain': None}
     if index == 1:
@@ -598,7 +694,8 @@ def to_model(b, poses):
 
 # when each part starts and stops moving, 0-1: a mechanism, not a cross fade
 TIMING = {'upper_left': (.1, .9), 'upper_right': (.1, .9), 'lower_left': (.2, .85), 'lower_right': (.2, .85),
-          'spine': (0, .55), 'sun': (.45, 1), 'blade': (0, .7), 'hilt': (0, .5), 'chain': (.8, 1), 'claw_left': (.3, .9), 'claw_right': (.3, .9)}
+          'spine': (0, .55), 'sun': (.45, 1), 'blade': (0, .7), 'hilt': (0, .5), 'chain': (.8, 1), 'claw_left': (.3, .9), 'claw_right': (.3, .9),
+          'crescent': (.15, .85), **{f'link_{i}': (.8, 1) for i in range(LINKS)}}
 
 
 def between(a, b, t):
@@ -631,7 +728,7 @@ def to_bbmodel(b, png):
     rest = change(0, 0, True)
     elements, outliner = [], []
     for name, boxes in b.parts.items():
-        move = (rest[name] or ((0, 0, 0), (0, 0)))[0]
+        move = (rest.get(name) or ((0, 0, 0), (0, 0)))[0]
         ids = []
         for i, e in enumerate(boxes):
             ids.append(uid(name, i))
@@ -647,10 +744,10 @@ def to_bbmodel(b, png):
         animators = {}
         for name in b.parts:
             keys = []
-            base = (rest[name] or ((0, 0, 0), (0, 0)))[0]
+            base = (rest.get(name) or ((0, 0, 0), (0, 0)))[0]
             for i in range(STEPS + 1):
                 t = i / STEPS
-                pose = change(n, t, True)[name]
+                pose = change(n, t, True).get(name)
                 data = {'rotation': (0, 0, 0), 'position': (0, 0, 0), 'scale': (0, 0, 0) if pose is None else (1, 1, 1)}
                 if pose:
                     data['position'] = [pose[0][k] - base[k] for k in range(3)]
@@ -713,10 +810,23 @@ def light_frames(b, tier='F'):
 # ---- the probe's models --------------------------------------------------------
 # item of each form, and where the hand holds it (model y, at x = z = 8)
 PROBE = [('sword_shield', 'egsf:triform_sword', -9.5), ('greatsword', 'egsf:triform_greatsword', -9.5),
-         ('claw_spear', 'egsf:triform_spear', -4.5)]
+         ('claw_spear', 'egsf:triform_spear', -4.5), ('chain_blade', 'egsf:triform_chain', -9.5)]
 # Where vanilla puts the middle of a handheld item's grip, in hand space, and
 # how it turns the sprite. Our weapons stand upright, the sprite leans 45 degrees.
 HAND = {'thirdperson_righthand': ((0, -1.5, 1.4), 55, 1.3), 'firstperson_righthand': ((1.1, -2.5, -1), 25, 1.0)}
+
+
+def path(a, b):
+    """The 14 step models for a change from form a to form b (numbers in PROBE).
+    The greatsword is the hub: an extra form closes into it and opens again, so
+    each needs only its own steps."""
+    names = [n for n, _, _ in PROBE]
+    own = {(0, 1): 1, (1, 2): 2, (2, 0): 0, **{(1, n): n for n in range(3, len(names))}}
+    if (a, b) in own:
+        return [f'{names[own[a, b]]}_{s}' for s in range(1, STEPS)]
+    if (b, a) in own:
+        return path(b, a)[::-1]
+    return path(a, 1)[1::2] + path(1, b)[1::2]
 
 
 def display(grip, low, high):
@@ -767,36 +877,39 @@ def write_pack(b):
         with open(f'{texture}_light.png.mcmeta', 'w') as f:
             json.dump({'animation': {'frametime': 2, 'interpolate': True}}, f, indent=2)
             f.write('\n')
-    def tinted(path, steps, back=()):
-        """Overrides for every tier: the model itself is F. Later entries win.
-        back: the steps when it comes from the next form instead."""
-        def reverse(n, folder):
-            return [{'predicate': {'egsf:form_tier': max(0, round(n / 10 - .05, 2)), 'egsf:form_back': 1, 'egsf:form_morph': at},
-                     'model': f'egsf:item/triform/{folder}{m}'} for at, m in back]
-        found = [{'predicate': {'egsf:form_morph': at}, 'model': f'egsf:item/triform/{m}'} for at, m in steps] + reverse(0, '')
-        for n, tier in enumerate(OPEN[1:], 1):
-            for at, m in [(0, path)] + steps:
-                if m == 'nothing':
-                    found.append({'predicate': {'egsf:form_tier': n / 10 - .05, 'egsf:form_morph': at}, 'model': 'egsf:item/triform/nothing'})
-                    continue
-                save('egsf', f'triform/{tier.lower()}/{m}', {'parent': f'egsf:item/triform/{m}', 'textures': textures(tier)})
-                found.append({'predicate': {'egsf:form_tier': round(n / 10 - .05, 2), 'egsf:form_morph': at}, 'model': f'egsf:item/triform/{tier.lower()}/{m}'})
-            found += reverse(n, tier.lower() + '/')
+    def tint(name):
+        """The model in the other tiers' colours."""
+        for tier in OPEN[1:]:
+            save('egsf', f'triform/{tier.lower()}/{name}', {'parent': f'egsf:item/triform/{name}', 'textures': textures(tier)})
+    def overrides(name, groups):
+        """groups: (conditions, model), later ones win; every tier in turn."""
+        found = []
+        for n, tier in enumerate(OPEN):
+            folder = f'{tier.lower()}/' if n else ''
+            level = {'egsf:form_tier': round(n / 10 - .05, 2)} if n else {}
+            for when, model in ([({}, name)] if n else []) + groups:
+                found.append({'predicate': {**level, **when}, 'model': f"egsf:item/triform/{'' if model == 'nothing' else folder}{model}"})
         return found
     rest = {'sword_shield': {**{n: None for n in SHIELD}, **change(2, 1), **{n: None for n in SHIELD}},
-            'greatsword': FORMS['greatsword'], 'claw_spear': FORMS['claw_spear']}
+            'greatsword': FORMS['greatsword'], 'claw_spear': FORMS['claw_spear'], 'chain_blade': FORMS['chain_blade']}
     ends = {n: (grip, *extent(to_model(b, rest[n]))) for n, _, grip in PROBE}
     for i, (name, item, grip) in enumerate(PROBE):
-        before = PROBE[i - 1][0]                    # the form it comes from
-        steps = []
+        before = PROBE[i - 1 if i < 3 else 1][0]    # the form its own steps start from
         for s in range(1, STEPS):
             k = ease(s / STEPS)
             shown = display(*(p + (q - p) * k for p, q in zip(ends[before], ends[name])))
-            save('egsf', f'triform/{name}_{s}', game_model(b, change((i - 1) % 3, s / STEPS), shown))
-            steps.append((round(s / STEPS - .02, 3), f'{name}_{s}'))
+            save('egsf', f'triform/{name}_{s}', game_model(b, change((i - 1) % 3 if i < 3 else i, s / STEPS), shown))
+            tint(f'{name}_{s}')
         save('egsf', f'triform/{name}', game_model(b, rest[name], display(*ends[name])))
-        save(*item.split(':'), {'parent': f'egsf:item/triform/{name}', 'overrides': tinted(
-            name, steps, [(round(s / STEPS - .02, 3), f'{PROBE[(i + 1) % 3][0]}_{STEPS - s}') for s in range(1, STEPS)])})
+        tint(name)
+        groups = [({'egsf:form_from': max(0, round(a / 10 - .05, 2)), 'egsf:form_morph': round(s / STEPS - .02, 3)}, model)
+                  for a in range(len(PROBE)) if a != i for s, model in enumerate(path(a, i), 1)]
+        if name == 'chain_blade':
+            for n, out in enumerate(WHIP, 1):
+                save('egsf', f'triform/{name}_out_{n}', game_model(b, stretched(out), display(*ends[name])))
+                tint(f'{name}_out_{n}')
+                groups.append(({'egsf:form_whip': round(n / len(WHIP) - .05, 2)}, f'{name}_out_{n}'))
+        save(*item.split(':'), {'parent': f'egsf:item/triform/{name}', 'overrides': overrides(name, groups)})
     # the shield on its own, for the off hand; only its looks
     alone = {n: ((lambda m, r: ((m[0] + 9, m[1], m[2]), r))(*FORMS['sword_shield'][n]) if n in SHIELD else None) for n in b.parts}
     shield = game_model(b, alone, {
@@ -820,14 +933,10 @@ def write_pack(b):
     # The item's own file: overrides are not inherited from a parent model
     # (BlockModel#getOverrides reads its own list only), so .parentModel left
     # the shield at F and in view during the change.
-    found = tinted('shield', [(.01, 'nothing')])
-    for n, tier in enumerate(OPEN):
-        name = 'triform/shield_block'
-        if n:
-            name = f'triform/{tier.lower()}/shield_block'
-            save('egsf', name, {'parent': 'egsf:item/triform/shield_block', 'textures': textures(tier)})
-        found.append({'predicate': {'egsf:form_tier': max(0, round(n / 10 - .05, 2)), 'egsf:form_block': 1}, 'model': f'egsf:item/{name}'})
-    save('egsf', 'triform_shield', {'parent': 'egsf:item/triform/shield', 'overrides': found})
+    tint('shield')
+    tint('shield_block')
+    save('egsf', 'triform_shield', {'parent': 'egsf:item/triform/shield', 'overrides': overrides(
+        'shield', [({'egsf:form_morph': .01}, 'nothing'), ({'egsf:form_block': 1}, 'shield_block')])})
     save('egsf', 'triform/nothing', {'textures': {'particle': 'egsf:item/vanguard_triform_f'}, 'elements': []})
 
 
@@ -850,7 +959,7 @@ def main():
     paper, centre = (38, 36, 56), np.array([8, 8, 8.])
     front, angled = np.eye(3), preview_weapon.rot('x', 10) @ preview_weapon.rot('y', -32)
     behind = preview_weapon.rot('x', 10) @ preview_weapon.rot('y', 180 - 32)
-    picture = Image.new('RGB', (3 * 620, 3 * 720), paper)
+    picture = Image.new('RGB', (len(FORMS) * 620, 3 * 720), paper)
     for i, (name, poses) in enumerate(FORMS.items()):
         model = to_model(b, poses)
         used = [v for e in model['elements'] for v in e['from'] + e['to']]
@@ -860,7 +969,7 @@ def main():
         for j, turn in enumerate((front, angled, behind)):
             picture.paste(preview_weapon.render(model, turn, 14.5, (620, 720), centre, paper), (i * 620, j * 720))
     picture.save(f'{out}/forms.png')
-    ranks = Image.new('RGB', (len(TIERS) * 260, 3 * 430), paper)
+    ranks = Image.new('RGB', (len(TIERS) * 260, len(FORMS) * 430), paper)
     for i, name in enumerate(TIERS):
         tier[0] = name
         for j, form in enumerate(FORMS):

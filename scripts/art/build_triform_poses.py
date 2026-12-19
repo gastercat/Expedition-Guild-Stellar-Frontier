@@ -1,5 +1,5 @@
 """Writes the arm and body animations of the transforming weapon's skills
-(kubejs/assets/egsf/player_animation/triform_{sweep,spin,haul}.json, played by
+(kubejs/assets/egsf/player_animation/triform_{sweep,spin,haul,whirl}.json, played by
 kubejs/client_scripts/eg_vanguard_forms_pose.js).
 
   python3 scripts/art/build_triform_poses.py [preview.png]
@@ -21,7 +21,7 @@ import numpy as np
 OUT = 'kubejs/assets/egsf/player_animation/triform_{}.json'
 MODEL = 'kubejs/assets/egsf/models/item/triform/{}.json'
 REACH = (-6, 14, .25)                                  # along the shaft, from the right hand
-GRIP = {'greatsword': -9.5, 'claw_spear': -4.5}       # PROBE in build_triform.py
+GRIP = {'greatsword': -9.5, 'claw_spear': -4.5, 'chain_blade_out_4': -9.5}       # PROBE in build_triform.py
 BOXES = {'torso': ((-4, 0, -2), (4, 12, 2)), 'head': ((-4, -8, -4), (4, 0, 4)),
          'leftLeg': ((-2, 0, -2), (2, 12, 2)), 'rightLeg': ((-2, 0, -2), (2, 12, 2))}
 
@@ -51,7 +51,15 @@ HAUL = ('claw_spear', {
     16: (44, -12, (90, 50), (0, -26), (0.4, 0.45)),
     19: (48, -12, (88, 50), (0, -28), (0.4, 0.4)),
     24: (20, 0, (62, 53), (2, -20), (0.15, 0.15))}, 24, 30)
-SKILLS = {'sweep': SWEEP, 'spin': SPIN, 'haul': HAUL}
+# Two turns with the chain out, 51 degrees a tick. Overhead like a lasso was
+# tried: the spiked plates went through the head.
+WHIRL = ('chain_blade_out_4', {
+    5: (48, 0, (62, 8), (128, -12), (0.2, 0.2)),
+    8: (56, 4, (84, 8), (150, -6), (0.3, 0.3)),
+    **{9 + i: (34 - 51.43 * i, 8, (56 - 51.43 * i, 14), (100 - 51.43 * i, 2), (0.35, 0.35)) for i in range(14)},
+    24: (-700, 6, (-690, 10), (-735, -4), (0.4, 0.35)),
+    28: (-728, 2, (-728, 23), (-765, -20), (0.2, 0.2))}, 28, 34)
+SKILLS = {'sweep': SWEEP, 'spin': SPIN, 'haul': HAUL, 'whirl': WHIRL}
 
 
 def rx(a): c, s = math.cos(a), math.sin(a); return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])

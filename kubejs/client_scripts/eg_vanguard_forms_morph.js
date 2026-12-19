@@ -21,12 +21,21 @@ const VM_HAND_UP = 0.35
 // First person plays only this part of each change. In the rest the shield
 // flies past the middle of the screen: it covered up to 47% of it, for about a
 // second with the wait for the hand (Project Maintainer, 2026-12-19). With these
-// it is 10% at most, for one step. By form switched to; BACK when it comes from the form after.
+// it is 10% at most. [first, last] share of the change, 'from>to' by number in
+// EG_FORM_SETS; the rest plays whole. From the models' own view transforms.
 const VM_WHOLE = [0.07, 1]
-const VM_FIRST = { 'egsf:triform_sword': [0.07, 0.64], 'egsf:triform_greatsword': [0.6, 1] }
-const VM_FIRST_BACK = { 'egsf:triform_sword': [0.07, 0.44], 'egsf:triform_spear': [0.4, 1] }
+const VM_FIRST = { '0>1': [0.52, 1], '0>2': [0.32, 1], '0>3': [0.26, 1], '1>0': [0.07, 0.5], '2>0': [0.07, 0.7], '3>0': [0.07, 0.7] }
 const vmStart = {}
 let vmErrorLogged = false
+
+function vmNumber(stack) {
+  const id = String(stack.getId())
+  let number = 0
+  global.EG_FORM_SETS.forEach(set => set.forEach((form, index) => {
+    if (form.id === id) number = index
+  }))
+  return number
+}
 
 function vmProgress(stack, entity, seed) {
   const nbt = stack.nbt
@@ -38,7 +47,7 @@ function vmProgress(stack, entity, seed) {
   const context = seed - id
   const firstPerson = context === 3 || context === 4
   const key = id + (firstPerson ? ':first' : ':other')
-  const part = firstPerson ? (global.EG_FORM_BACK(stack) === 1 ? VM_FIRST_BACK : VM_FIRST)[String(stack.getId())] || VM_WHOLE : VM_WHOLE
+  const part = firstPerson ? VM_FIRST[`${global.EG_FORM_FROM(stack)}>${vmNumber(stack)}`] || VM_WHOLE : VM_WHOLE
   const now = Date.now()
   let state = vmStart[key]
   if (!state || state.at !== at) {
@@ -89,10 +98,10 @@ global.EG_FORM_MORPH = (stack, level, entity, seed) => {
   }
 }
 
-// 1 when the weapon came from the form after it in the list.
-global.EG_FORM_BACK = stack => {
+// The number of the form the weapon came from.
+global.EG_FORM_FROM = stack => {
   try {
-    return stack.nbt && stack.nbt.getBoolean('EgBack') ? 1 : 0
+    return stack.nbt ? stack.nbt.getByte('EgFrom') : 0
   } catch (e) {
     return 0
   }
@@ -105,4 +114,19 @@ global.EG_FORM_BLOCK = entity => {
   } catch (e) {
     return 0
   }
+}
+
+// The chain blade's head runs out while it strikes. Set by
+// eg_vanguard_forms_pose.js, in real time like the change.
+const VM_WHIP_OUT = 110
+const VM_WHIP_IN = 170
+const vmWhips = {}
+global.EG_FORM_WHIP_SET = (id, start, stop) => {
+  vmWhips[id] = { start: Date.now() + start, stop: Date.now() + stop }
+}
+global.EG_FORM_WHIP = entity => {
+  const whip = entity ? vmWhips[entity.getId()] : null
+  if (!whip) return 0
+  const now = Date.now()
+  return Math.max(0, Math.min(1, (now - whip.start) / VM_WHIP_OUT, (whip.stop + VM_WHIP_IN - now) / VM_WHIP_IN))
 }
