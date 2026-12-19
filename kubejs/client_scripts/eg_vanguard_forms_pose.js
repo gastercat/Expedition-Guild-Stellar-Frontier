@@ -132,6 +132,8 @@ function vpSkill(event) {
     play.setFirstPersonConfiguration(new VP_FP_CONFIG(true, true, true, false))
   }
   vpStateOf(caster).skill.setAnimation(play)
+  if (skill === 'shot') global.EG_FORM_SHOT_SET(caster.getId(), caster.getCurrentItemAttackStrengthDelay() * 40)
+  if (skill === 'pin') global.EG_FORM_SHOT_SET_LATER(caster.getId(), 500, 1200)
   if (skill === 'whirl') global.EG_FORM_WHIP_SET(caster.getId(), 350, 1120)
   if (caster.getId() === event.player.getId()) VP_STEPS[skill].forEach(step => vpSteps.push({ left: step[0], speed: step[1] }))
 }

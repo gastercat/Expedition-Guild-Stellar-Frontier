@@ -241,8 +241,9 @@ def picture(path, made):
     img.save(path)
 
 
-# The crossbow has no model yet, so its two moves only lift the arms, as vanilla
-# does for a loaded crossbow (AnimationUtils.animateCrossbowHold).
+# The crossbow's two moves lift the arms as vanilla does for a loaded crossbow
+# (AnimationUtils.animateCrossbowHold); its model lies flat for that (FLAT in
+# build_triform.py).
 # tick: how far the shot kicks the arms up, in radians; first key: aim reached.
 AIMS = {'shot': ({1: 0, 2: .32, 4: .22, 9: 0}, 10, 15), 'pin': ({4: 0, 10: 0, 11: .6, 13: .45, 18: 0}, 19, 25)}
 

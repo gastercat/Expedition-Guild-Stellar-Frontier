@@ -24,8 +24,7 @@ const VM_HAND_UP = 0.35
 // it is 10% at most. [first, last] share of the change, 'from>to' by number in
 // EG_FORM_SETS; the rest plays whole. From the models' own view transforms.
 const VM_WHOLE = [0.07, 1]
-const VM_FIRST = { '0>1': [0.52, 1], '0>2': [0.32, 1], '0>3': [0.26, 1], '0>4': [0.26, 1], '0>5': [0.26, 1], '1>0': [0.07, 0.5], '2>0': [0.07, 0.7], '3>0': [0.07, 0.7], '4>0': [0.07, 0.7], '5>0': [0.07, 0.7] }
-const VM_NO_MODEL = 6          // 落日 still has a placeholder: no change to or from it
+const VM_FIRST = { '0>1': [0.52, 1], '0>2': [0.32, 1], '0>3': [0.26, 1], '0>4': [0.26, 1], '0>5': [0.26, 1], '0>6': [0.26, 1], '1>0': [0.07, 0.5], '2>0': [0.07, 0.7], '3>0': [0.07, 0.7], '4>0': [0.07, 0.7], '5>0': [0.07, 0.7], '6>0': [0.07, 0.7] }
 const vmStart = {}
 let vmErrorLogged = false
 
@@ -40,7 +39,7 @@ function vmNumber(stack) {
 
 function vmProgress(stack, entity, seed) {
   const nbt = stack.nbt
-  if (!nbt || !entity || !nbt.contains('EgMorph') || global.EG_FORM_FROM(stack) === VM_NO_MODEL) return 0
+  if (!nbt || !entity || !nbt.contains('EgMorph')) return 0
   const at = Number(nbt.getLong('EgMorph'))
   const age = Number(entity.level.getTime()) - at
   if (age > VM_FRESH_TICKS || age < -VM_FRESH_TICKS) return 0
@@ -130,6 +129,23 @@ global.EG_FORM_WHIP = entity => {
   if (!whip) return 0
   const now = Date.now()
   return Math.max(0, Math.min(1, (now - whip.start) / VM_WHIP_OUT, (whip.stop + VM_WHIP_IN - now) / VM_WHIP_IN))
+}
+
+// The crossbow shows no bolt after a shot, until a bit before the next one. Set
+// by eg_vanguard_forms_pose.js for every player in view. Like the banner's
+// cloth it must not hide a change.
+const vmShots = {}             // player id -> [from, until]
+global.EG_FORM_SHOT_SET = (id, millis) => {
+  global.EG_FORM_SHOT_SET_LATER(id, 0, millis)
+}
+global.EG_FORM_SHOT_SET_LATER = (id, start, stop) => {
+  vmShots[id] = [Date.now() + start, Date.now() + stop]
+}
+global.EG_FORM_EMPTY = (stack, level, entity, seed) => {
+  const shot = entity ? vmShots[entity.getId()] : null
+  const now = Date.now()
+  if (!shot || now < shot[0] || now > shot[1]) return 0
+  return global.EG_FORM_MORPH(stack, level, entity, seed) > 0 ? 0 : 1
 }
 
 // The banner's cloth: six steps, about a second a wave. Its models come after

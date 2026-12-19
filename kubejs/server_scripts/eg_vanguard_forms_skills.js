@@ -252,8 +252,9 @@ function skCast(player, id, skill, cooldown, blow) {
 // The tier the weapon shows. 燎原 and 星焰 come after the Chapter 5 dragon, so
 // they start at C (FLOOR in build_triform.py).
 const SK_FROM_C = ['egsf:triform_chain', 'egsf:triform_banner']
-// Forms from the stolen arms have no tiers but a look of their own (OWN there).
-const SK_SOUL_FORMS = ['egsf:triform_scythe', 'egsf:triform_crossbow']
+// Forms from the stolen arms have no tiers but a look of their own (OWN there):
+// soul fire for the scythe, lava for the crossbow.
+const SK_SOUL_FORMS = ['egsf:triform_scythe']
 const SK_SOUL = '0.2 0.92 0.92'
 
 function skTier(player) {
@@ -268,6 +269,7 @@ function skIsSoul(player) {
 }
 
 function skColour(player) {
+  if (String(player.getMainHandItem().getId()) === SB_WEAPON) return SB_LAVA
   return skIsSoul(player) ? SK_SOUL : SK_COLOURS[skTier(player)]
 }
 

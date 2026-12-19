@@ -1,7 +1,7 @@
 """PROTOTYPE: the Vanguard's transforming weapon, one set of parts in three forms.
 
 Usage, from the repo root (needs Pillow and numpy; run without -I):
-  python3 scripts/art/build_triform.py <forms sheet> <output folder> [--pack]
+  python3 scripts/art/build_triform.py <forms sheet> <crossbow sheet> <output folder> [--pack]
 
 For looking at the idea before it goes in the game (docs/design/
 11_EGSF_Guild_Arsenal.md §2 三變形神兵). --pack also writes it into kubejs/ for
@@ -33,6 +33,10 @@ those same parts moved, plus a pair of spikes and a chain drawn here:
 - scythe (third extra form, 2026-12-19, after a third sheet): the long shaft
   again with the sun at its top, one wide crescent drawn here to the front and a
   short one behind it as the counterweight.
+- heavy crossbow (last extra form, 2026-12-20): a sheet of its own, 1536x1024,
+  front to the left. Its body, one bow arm and the bolt are sampled from that
+  sheet; hilt and sun are the shared ones. It is the only form that lies flat in
+  the hand, so its display turns over during the change.
 
 Parts are rigid: they only move and turn, so the same data makes both
 - stepped vanilla models. A box may turn -45..45 in steps of 22.5 around one
@@ -119,7 +123,14 @@ FLOOR = {'chain_blade': 'C', 'banner_spear': 'C'}
 TIERS['SOUL'] = {'flow': ['#1593A6', '#52FAF0'], 'gold': [(40, 33, 32), (82, 70, 64), (134, 119, 106), (192, 178, 158), (238, 231, 214)],
                  'dark': [(12, 12, 15), (24, 24, 29), (39, 39, 46), (62, 62, 72)],
                  'steel': [(46, 49, 54), (88, 95, 100), (150, 160, 163), (206, 214, 215), (242, 248, 247)]}
-OWN = {'scythe': 'SOUL'}
+# The Chapter 6 machine's parts instead, like 轟鳴 (Project Maintainer,
+# 2026-12-20): dark steel, brass and lava. 'power' are the lava's own steps, hot
+# is what the running light reaches.
+TIERS['MAGMA'] = {'flow': ['#F0561A', '#FF8A24'], 'power': [(122, 24, 18), (226, 74, 24), (255, 150, 40), (255, 222, 124)], 'hot': (255, 190, 80),
+                  'gold': [(74, 44, 24), (134, 84, 40), (194, 128, 54), (230, 172, 86), (255, 224, 156)],
+                  'dark': [(18, 19, 25), (34, 37, 47), (54, 59, 73), (84, 91, 110)],
+                  'steel': [(62, 66, 80), (104, 110, 124), (158, 164, 174), (208, 212, 218), (242, 244, 246)]}
+OWN = {'scythe': 'SOUL', 'crossbow': 'MAGMA'}
 OPEN = ('F', 'E', 'D', 'C')                 # tiers players can reach; the others only in pictures
 
 
@@ -303,7 +314,7 @@ def flat(b, rgb, points, centre, axis_edge=None):
     return at, cells(cover, .45), 8 + left * CELL / D, 8 - up * CELL / D
 
 
-def build(path):
+def build(path, second):
     sheet = Image.open(path).convert('RGB')
     assert sheet.size == (1672, 941), sheet.size
     raw = np.array(sheet)
@@ -409,6 +420,7 @@ def build(path):
     draw_glaive(b)
     draw_flag(b)
     draw_reaper(b)
+    draw_crossbow(b, second)
     return b
 
 
@@ -605,6 +617,78 @@ def draw_reaper(b):
         b.box('mast', (8 - wide, y, 8 - wide), (8 + wide, y + 1.1, 8 + wide), (at[0], at[1], at[0] + 4, at[1] + 4))
 
 
+# The crossbow on its own sheet: pixels per unit, the line down its middle, and
+# the pixel where the hilt begins, at model height BUTT. The arms are drawn
+# wider than on the sheet, so the string leans 22.5 degrees, the one angle a box
+# can have.
+BOW_S, BOW_MID, BOW_END, BUTT, BOW_WIDE = 35, 260, 1230, -5.5, 26
+BOW_ARM = [(280, 170), (335, 218), (482, 218), (474, 188), (442, 168), (500, 132), (578, 112), (596, 92), (596, 34), (524, 34), (440, 60), (395, 68), (325, 140)]
+BOLT_MID, BOLT_TOP = 745, 27.5
+TIP, NUT = (6.9, 13.3), (2.05, 1.6)         # the string's ends, from the middle
+LAVA = [(496, 190, 636, 330), (806, 236, 1000, 290), (1028, 706, 1114, 774)]
+
+
+def draw_crossbow(b, path):
+    sheet = Image.open(path).convert('RGB')
+    assert sheet.size == (1536, 1024), sheet.size
+    raw = np.array(sheet)
+    cut = sheet.copy()
+    for seed in ((5, 5), (360, 260), (750, 150), (440, 150), (330, 260), (480, 130), (1500, 1000)):
+        ImageDraw.floodfill(cut, seed, (255, 0, 255), thresh=22)
+    body = (np.array(cut) != (255, 0, 255)).any(-1)
+    # lava: by how bright it is, so it glows and takes the form's own colours
+    light = raw @ np.array([.4, .5, .1])
+    for x0, y0, x1, y1 in LAVA:
+        spot = np.zeros(body.shape, bool)
+        spot[y0:y1, x0:x1] = True
+        spot &= (raw[..., 0] > 95) & (raw[..., 0] > raw[..., 2] * 2.2)
+        for i, low in enumerate((0, 95, 160, 212)):
+            raw[spot & (light >= low)] = RAMPS['energy'][i]
+    yy, xx = np.mgrid[:1024, :1536]
+    for d in range(1, 235):                     # both sides alike
+        raw[BOW_MID + d], body[BOW_MID + d] = raw[BOW_MID - d], body[BOW_MID - d]
+    # the sun is a part of its own; under it there is plain dark metal
+    far = np.hypot(xx - 566, yy - BOW_MID)
+    warm = (raw[..., 0] > 120) & (raw[..., 0] > raw[..., 2] * 1.5)
+    sun, rays = raw.copy(), (far < 84) | (warm & (far < 128) & ((far < 100) | (np.abs(yy - BOW_MID) > 14) | (np.abs(xx - 566) < 14)) & (np.abs(np.abs(xx - 566) - np.abs(yy - BOW_MID)) < 22)) | (warm & (far < 128) & ((np.abs(xx - 566) < 15) | (np.abs(yy - BOW_MID) < 15)))
+    disc = far < 112
+    raw[disc] = RAMPS['dark'][1]
+    body[disc & (np.abs(yy - BOW_MID) > 56)] = False
+    body[disc & (np.abs(yy - BOW_MID) <= 56)] = True
+
+    def part(name, box, wide, outline, left, half, deep, mirror=False, at=None, sheet=raw):
+        """box: pixels x0, y0, x1, y1; its front, the left side, becomes the top."""
+        x0, y0, x1, y1 = box
+        art, mask = (np.rot90(m[y0:y1, x0:x1], -1) for m in (sheet, outline))
+        w, h = round((y1 - y0) / wide * 2) * CELL, round((x1 - x0) / BOW_S * 2) * CELL
+        texels, cover, glow = clean(art, mask, w, h)
+        spot, grid = b.put(texels, glow & (cover > .4)), cells(cover, .45)
+        top = at if at is not None else BUTT + (BOW_END - x0) / BOW_S
+        for n, turned in ((name, False), (mirror, True)) if mirror else ((name, False),):
+            b.relief(n, grid, spot, left, top, half, turned)
+            b.relief(n, shrink(grid), spot, left, top, deep, turned)
+            b.shine(n, spot, (w, h), left, top, deep + .04, turned)
+
+    part('stock', (197, BOW_MID - 105, 1230, BOW_MID + 105), BOW_S, body & ((np.abs(yy - BOW_MID) < 74) | ((xx > 946) & (xx < 1060))), 5, 1, 1.5)
+    arm = polygon(sheet.size, BOW_ARM) & body
+    part('arm_right', (285, 26, 600, 221), BOW_WIDE, arm, 8 + 1.5, .6, 1, 'arm_left')
+    part('bolt', (955, BOLT_MID - 53, 1480, BOLT_MID + 52), BOW_S, body & (xx > 930), 6.5, .35, .75, at=BOLT_TOP)
+
+    part('core', (566 - 140, BOW_MID - 140, 566 + 140, BOW_MID + 140), BOW_S, rays, 4, 1.7, 2, at=12, sheet=sun)     # around (8, 8)
+    # the slit again on the body's flanks
+    hot = b.put(np.repeat(np.array([RAMPS['energy'][i] for i in (1, 2, 3, 2, 1, 2, 3, 2, 1, 2, 3, 2, 1, 2, 2, 1)], float)[:, None], 4, 1), np.ones((16, 4), bool))
+    b.box('stock', (6.2, 1.8, 7.5), (9.8, 5.8, 8.5), (hot[0], hot[1], hot[0] + 4, hot[1] + 16), True)
+    b.parts['stock'][-1]['light'] = True
+
+    cord = np.array([RAMPS['dark'][3], RAMPS['dark'][2]] * 2, float)
+    at = b.put(np.repeat(np.tile(cord, (4, 1))[:, None], 4, 1))
+    uv = (at[0], at[1], at[0] + 4, at[1] + 16)
+    long = math.hypot(TIP[0] - NUT[0], TIP[1] - NUT[1])
+    for name, way in (('string_right', 1), ('string_left', -1)):     # drawn upright, posed at 22.5
+        b.box(name, (7.75, 8 - long / 2, 7.75), (8.25, 8 + long / 2, 8.25), uv)
+    b.box('cord', (8 - TIP[0], 13.05, 7.75), (8 + TIP[0], 13.55, 8.25), uv)     # let go
+
+
 def draw_claws(b):
     """A smooth blade a side: dark rim, light outer bevel, white ridge, grey
     inner bevel, and a bronze arm at the root."""
@@ -649,9 +733,10 @@ def step(v):
 
 # ---- poses -------------------------------------------------------------------
 # part: (move x, y, z), (flip around x, turn around z) in degrees, around PIVOT.
+BOW = ('stock', 'arm_left', 'arm_right', 'bolt', 'core', 'string_left', 'string_right', 'cord')
 PIVOT = {'upper_left': (4, 12, 8), 'upper_right': (12, 12, 8), 'lower_left': (5, 2, 8), 'lower_right': (11, 2, 8),
          'spine': (8, 8, 8), 'sun': (8, 8, 8), 'blade': (8, 8, 8), 'hilt': (8, 8, 8), 'chain': (8, 8, 8),
-         'claw_left': (6.5, 9, 8), 'claw_right': (9.5, 9, 8), **{n: (8, 8, 8) for n in ('wing_up', 'wing_down', 'grip', 'bar', 'ring', 'reaper', 'mast', *(f'flag_{i}' for i in range(FLAG_LONG)))}, **{f'link_{i}': (8, 8, 8) for i in range(LINKS)}}
+         'claw_left': (6.5, 9, 8), 'claw_right': (9.5, 9, 8), **{n: (8, 8, 8) for n in ('wing_up', 'wing_down', 'grip', 'bar', 'ring', 'reaper', 'mast', *BOW, *(f'flag_{i}' for i in range(FLAG_LONG)))}, **{f'link_{i}': (8, 8, 8) for i in range(LINKS)}}
 HIDDEN = None
 SHIELD = ('upper_left', 'upper_right', 'lower_left', 'lower_right', 'spine', 'sun', 'claw_left', 'claw_right')
 FORMS = {
@@ -687,8 +772,14 @@ FORMS = {
         **{n: HIDDEN for n in ('upper_left', 'upper_right', 'lower_left', 'lower_right', 'claw_left', 'claw_right', 'chain', 'blade')},
         'spine': ((0, -4.5, 0), (180, 0)), 'hilt': ((0, -14.6, 0), (0, 0)), 'mast': ((0, 10, 0), (0, 0)),
         'sun': ((0, 14, 0), (0, 0)), 'reaper': ((0, 14, 0), (0, 0))},
+    'crossbow': {
+        **{n: HIDDEN for n in ('upper_left', 'upper_right', 'lower_left', 'lower_right', 'claw_left', 'claw_right', 'chain', 'blade', 'spine')},
+        'hilt': ((0, -14.6, 0), (0, 0)), 'sun': HIDDEN, 'core': ((0, 5.5, 0), (0, 0)),
+        **{n: ((0, 0, 0), (0, 0)) for n in ('stock', 'arm_left', 'arm_right', 'bolt')},
+        # from the ends of the arms back to the nut
+        **{n: ((way * (TIP[0] + NUT[0]) / 2, (TIP[1] + NUT[1]) / 2 - 8, 0), (0, -way * 22.5)) for n, way in (('string_right', 1), ('string_left', -1))}},
 }
-NEW = ('wing_up', 'wing_down', 'grip', 'bar', 'ring', 'reaper', 'mast', *(f'flag_{i}' for i in range(FLAG_LONG)), *(f'link_{i}' for i in range(LINKS)))
+NEW = ('wing_up', 'wing_down', 'grip', 'bar', 'ring', 'reaper', 'mast', *BOW, *(f'flag_{i}' for i in range(FLAG_LONG)), *(f'link_{i}' for i in range(LINKS)))
 for poses in FORMS.values():
     for name in NEW:
         poses.setdefault(name, HIDDEN)
@@ -701,6 +792,11 @@ def stretched(out):
     for i in range(min(LINKS, math.ceil((out - 2) / LINK))):
         poses[f'link_{i}'] = ((0, at + 1.5, 0), (0, 0))
     return poses
+
+
+def shot(poses):
+    """The crossbow with its bolt gone and the string forward."""
+    return {**poses, 'bolt': HIDDEN, 'string_left': HIDDEN, 'string_right': HIDDEN, 'cord': ((0, 0, 0), (0, 0))}
 
 
 def waving(poses, frame):
@@ -804,6 +900,24 @@ def change(index, t, exact=False):
             if t < .3:
                 out[name] = None
         return out
+    if index == 6:
+        # the body runs out over the blade, the plates swing wide and lock as the
+        # bow's arms, the sun climbs up the body and fills with lava
+        great, bow = dict(FORMS['greatsword']), shot(FORMS['crossbow'])
+        for name in ('upper_left', 'upper_right', 'lower_left', 'lower_right'):
+            away = -1 if name.endswith('left') else 1
+            (x, y, z), turned = great[name]
+            bow[name] = ((x + away * 1.5, y + (12 if name.startswith('upper') else -4), z), turned)
+        bow |= {'claw_left': great['claw_left'], 'claw_right': great['claw_right'], 'blade': ((0, -12, 0), (0, 0)), 'spine': great['spine'], 'sun': bow['core']}
+        great |= {'stock': ((0, -7, 0), (0, 0)), 'core': great['sun'], 'arm_left': ((3.5, -9, -.4), (0, 0)), 'arm_right': ((-3.5, -9, -.4), (0, 0))}
+        out = between(great, bow, t)
+        for name, gone in (('claw_left', .25), ('claw_right', .25), ('spine', .45), ('blade', .6), ('lower_left', .55), ('lower_right', .55), ('upper_left', .7), ('upper_right', .7), ('sun', .6)):
+            if t > gone:
+                out[name] = None
+        for name, starts in (('stock', .3), ('arm_left', .45), ('arm_right', .45), ('core', .6), ('cord', .9)):
+            if t < starts:
+                out[name] = None
+        return out
     great, spear = FORMS['greatsword'], FORMS['claw_spear']
     sword = {'blade': ((0, -14, 0), (0, 0)), 'hilt': ((0, -14, 0), (0, 0)), 'chain': None}
     if index == 1:
@@ -896,7 +1010,8 @@ def to_model(b, poses):
 # when each part starts and stops moving, 0-1: a mechanism, not a cross fade
 TIMING = {'upper_left': (.1, .9), 'upper_right': (.1, .9), 'lower_left': (.2, .85), 'lower_right': (.2, .85),
           'spine': (0, .55), 'sun': (.45, 1), 'blade': (0, .7), 'hilt': (0, .5), 'chain': (.8, 1), 'claw_left': (.3, .9), 'claw_right': (.3, .9),
-          'wing_up': (.2, .9), 'wing_down': (.2, .9), 'grip': (0, 1), 'bar': (0, 1), 'ring': (0, 1), 'reaper': (.3, .95), 'mast': (.1, .8),
+          'wing_up': (.2, .9), 'wing_down': (.2, .9), 'grip': (0, 1), 'bar': (0, 1), 'ring': (0, 1), 'reaper': (.3, .95), 'mast': (.1, .8), **{n: (.3, .9) for n in BOW},
+          'core': (.45, 1),
           **{f'flag_{i}': (.4, .7 + .025 * i) for i in range(FLAG_LONG)}, **{f'link_{i}': (.8, 1) for i in range(LINKS)}}
 
 
@@ -977,7 +1092,9 @@ def tier_sheet(b, tier):
     for kind, ramp in RAMPS.items():
         for i, colour in enumerate(ramp):
             spot = (b.sheet[..., :3] == np.array(colour, 'uint8')).all(-1) & (b.sheet[..., 3] > 0)
-            if kind == 'energy':
+            if kind == 'energy' and 'power' in TIERS[tier]:
+                new = TIERS[tier]['power'][i]
+            elif kind == 'energy':
                 new = (light * (.62, 1, 1, 1)[i] + (255 - light) * (0, 0, .5, .86)[i])[spot]
             elif kind not in TIERS[tier]:       # steel is the same in every tier
                 continue
@@ -997,12 +1114,14 @@ def light_frames(b, tier='F'):
         for colour in RAMPS['energy']:
             power |= (b.sheet[..., :3] == np.array(colour, 'uint8')).all(-1)
         sheet, low = tier_sheet(b, tier), flow_colour(tier, (yy % 60) / 59)
-        high = 255 - (255 - low) * .22
+        high = np.array(TIERS[tier]['hot'], float) if 'hot' in TIERS[tier] else 255 - (255 - low) * .22
         made = []
         for i in range(8):
             f = sheet.copy()
             wave = ((.5 + .5 * np.cos(2 * math.pi * (yy / 22 + i / 8))) ** 2)[..., None]
-            f[..., :3] = np.clip(np.where(power[..., None], low + (high - low) * wave, f[..., :3] + 22 * wave - 6), 0, 255)
+            base = sheet[..., :3] if 'power' in TIERS[tier] else low            # lava keeps its crust
+            reach = .3 if 'power' in TIERS[tier] else 1
+            f[..., :3] = np.clip(np.where(power[..., None], base + (high - base) * wave * reach, f[..., :3] + 22 * wave - 6), 0, 255)
             f[~b.light] = 0
             made.append(f)
         b.frames[tier] = made
@@ -1013,10 +1132,39 @@ def light_frames(b, tier='F'):
 # item of each form, and where the hand holds it (model y, at x = z = 8)
 PROBE = [('sword_shield', 'egsf:triform_sword', -9.5), ('greatsword', 'egsf:triform_greatsword', -9.5),
          ('claw_spear', 'egsf:triform_spear', -4.5), ('chain_blade', 'egsf:triform_chain', GRIP_AT),
-         ('banner_spear', 'egsf:triform_banner', -4.5), ('scythe', 'egsf:triform_scythe', -9)]      # near the foot, or it cuts through the body in a swing
+         ('banner_spear', 'egsf:triform_banner', -4.5), ('scythe', 'egsf:triform_scythe', -9),      # near the foot, or it cuts through the body in a swing
+         ('crossbow', 'egsf:triform_crossbow', -3.5)]     # behind the nut, the hilt is its stock
 # Where vanilla puts the middle of a handheld item's grip, in hand space, and
 # how it turns the sprite. Our weapons stand upright, the sprite leans 45 degrees.
 HAND = {'thirdperson_righthand': ((0, -1.5, 1.4), 55, 1.3), 'firstperson_righthand': ((1.1, -2.5, -1), 25, 1.0)}
+# The crossbow lies flat and points away from the arm, as vanilla's crossbow
+# model does: the hand, turn around x and z, size.
+FLAT = {'crossbow': {'thirdperson_righthand': ((0, -.5, -1), (-90, -15), .85), 'firstperson_righthand': ((-1, -.5, -1), (-86, 4), .8)}}
+
+
+def turned_between(a, b, k):
+    """The rotation a share k of the way from a to b."""
+    d = a.T @ b
+    angle = math.acos(np.clip((np.trace(d) - 1) / 2, -1, 1))
+    if angle < 1e-6:
+        return a
+    x, y, z = np.array([d[2, 1] - d[1, 2], d[0, 2] - d[2, 0], d[1, 0] - d[0, 1]]) / (2 * math.sin(angle))
+    cross = np.array([[0, -z, y], [z, 0, -x], [-y, x, 0]])
+    return a @ (np.eye(3) + math.sin(angle * k) * cross + (1 - math.cos(angle * k)) * cross @ cross)
+
+
+def flat_display(shown, form, grip, k):
+    """Lays the weapon down: k is 0 for a blade held upright, 1 for the form's own way."""
+    for context, (hand, (x, z), scale) in FLAT[form].items():
+        at, lean, size = HAND[context]
+        m = turned_between(preview_weapon.rot('y', -90) @ preview_weapon.rot('z', lean - 45), preview_weapon.rot('x', x) @ preview_weapon.rot('z', z), k)
+        size += (scale - size) * k
+        move = np.array(at) + (np.array(hand) - np.array(at)) * k - m @ np.array([0, (grip - 8) * size, 0])
+        if context.startswith('first'):     # dips on the way, or it swings through the crosshair
+            move[1] -= 5 * math.sin(math.pi * k)
+        angles = (math.atan2(-m[1, 2], m[2, 2]), math.asin(np.clip(m[0, 2], -1, 1)), math.atan2(-m[0, 1], m[0, 0]))
+        shown[context] = {'rotation': [round(math.degrees(v), 2) for v in angles], 'translation': [round(float(v), 3) for v in move], 'scale': [round(size, 4)] * 3}
+    return shown
 
 
 def path(a, b):
@@ -1128,16 +1276,20 @@ def write_pack(b):
         return found
     rest = {'sword_shield': {**{n: None for n in SHIELD}, **change(2, 1), **{n: None for n in SHIELD}},
             'greatsword': FORMS['greatsword'], 'claw_spear': FORMS['claw_spear'], 'chain_blade': FORMS['chain_blade'],
-            'banner_spear': waving(FORMS['banner_spear'], 0), 'scythe': FORMS['scythe']}
+            'banner_spear': waving(FORMS['banner_spear'], 0), 'scythe': FORMS['scythe'], 'crossbow': FORMS['crossbow']}
     ends = {n: (grip, *extent(to_model(b, rest[n]))) for n, _, grip in PROBE}
     for i, (name, item, grip) in enumerate(PROBE):
         before = PROBE[i - 1 if i < 3 else 1][0]    # the form its own steps start from
         for s in range(1, STEPS):
             k = ease(s / STEPS)
-            shown = display(*(p + (q - p) * k for p, q in zip(ends[before], ends[name])))
+            now = [p + (q - p) * k for p, q in zip(ends[before], ends[name])]
+            shown = display(*now)
+            if name in FLAT:
+                flat_display(shown, name, now[0], k)
             save('egsf', f'triform/{name}_{s}', game_model(b, change((i - 1) % 3 if i < 3 else i, s / STEPS), shown))
             tint(f'{name}_{s}')
-        save('egsf', f'triform/{name}', game_model(b, rest[name], display(*ends[name])))
+        still = flat_display(display(*ends[name]), name, grip, 1) if name in FLAT else display(*ends[name])
+        save('egsf', f'triform/{name}', game_model(b, rest[name], still))
         tint(name)
         groups = [({'egsf:form_from': max(0, round(a / 10 - .05, 2)), 'egsf:form_morph': round(s / STEPS - .02, 3)}, model)
                   for a in range(len(PROBE)) if a != i for s, model in enumerate(path(a, i), 1)]
@@ -1147,6 +1299,9 @@ def write_pack(b):
                 save('egsf', f'triform/{name}_out_{n}', game_model(b, None, display(low, *ends[name][1:], small), long))
                 tint(f'{name}_out_{n}')
                 groups.append(({'egsf:form_whip': round(n / len(WHIP) - .05, 2)}, f'{name}_out_{n}'))
+        if name == 'crossbow':
+            save('egsf', f'triform/{name}_empty', game_model(b, shot(FORMS[name]), still))
+            groups.append(({'egsf:form_empty': 1}, f'{name}_empty'))
         if name == 'banner_spear':
             for n in range(1, WAVES):
                 save('egsf', f'triform/{name}_wave_{n}', game_model(b, waving(FORMS[name], n), display(*ends[name])))
@@ -1186,9 +1341,9 @@ def write_pack(b):
 # ---- pictures ------------------------------------------------------------------
 
 def main():
-    out = sys.argv[2]
+    out = sys.argv[3]
     os.makedirs(out, exist_ok=True)
-    b = build(sys.argv[1])
+    b = build(*sys.argv[1:3])
     Image.fromarray(tier_sheet(b, 'F')).save(f'{out}/triform.png')
     tier = ['F']
     sheets = {n: tier_sheet(b, n) for n in TIERS}
@@ -1238,8 +1393,8 @@ def main():
 
 
 if __name__ == '__main__':
-    if len(sys.argv) not in (3, 4):
+    if len(sys.argv) not in (4, 5):
         sys.exit(__doc__)
     main()
     if '--pack' in sys.argv:
-        write_pack(build(sys.argv[1]))
+        write_pack(build(*sys.argv[1:3]))

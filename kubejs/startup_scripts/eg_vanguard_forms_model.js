@@ -27,14 +27,14 @@ global.EG_FORM_SETS = [
     // the third extra form: from the stolen arms of Chapter 5
     { id: 'egsf:triform_scythe', name: '殘月', note: '命中疊印記，右鍵收割並回血', click: 'minecraft:item.armor.equip_chain player @a[distance=..12] ~ ~ ~ 1.2 0.7', damage: 17.33, speed: -2.8 },
     // the last extra form: from the stolen arms of Chapter 6. It shoots
-    // (eg_vanguard_forms_shoot.js), and has no model of its own yet.
-    { id: 'egsf:triform_crossbow', name: '落日', note: '左鍵射重箭，右鍵把一隻敵人釘在原地', click: 'minecraft:item.crossbow.loading_end player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 26.5, speed: -3.2 }
+    // (eg_vanguard_forms_shoot.js) bolts that burst.
+    { id: 'egsf:triform_crossbow', name: '落日', note: '左鍵射爆裂箭，右鍵釘住敵人後引爆', click: 'minecraft:item.crossbow.loading_end player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 43, speed: -3.5 }
   ]
 ]
 
 const VF_SHIELD_ITEM = Java.loadClass('net.minecraft.world.item.ShieldItem')
 const VF_PROPERTIES = Java.loadClass('net.minecraft.world.item.Item$Properties')
-const VF_MODEL_ITEMS = ['egsf:triform_sword', 'egsf:triform_greatsword', 'egsf:triform_spear', 'egsf:triform_chain', 'egsf:triform_banner', 'egsf:triform_scythe', 'egsf:triform_shield']
+const VF_MODEL_ITEMS = ['egsf:triform_sword', 'egsf:triform_greatsword', 'egsf:triform_spear', 'egsf:triform_chain', 'egsf:triform_banner', 'egsf:triform_scythe', 'egsf:triform_crossbow', 'egsf:triform_shield']
 
 ItemEvents.modelProperties(event => {
   VF_MODEL_ITEMS.forEach(id => {
@@ -56,6 +56,13 @@ ItemEvents.modelProperties(event => {
 ItemEvents.modelProperties(event => {
   event.register('egsf:triform_chain', 'egsf:form_whip', (stack, level, entity, seed) => {
     return global.EG_FORM_WHIP ? global.EG_FORM_WHIP(entity) : 0
+  })
+})
+
+// The crossbow without its bolt, from the shot until the next one is ready.
+ItemEvents.modelProperties(event => {
+  event.register('egsf:triform_crossbow', 'egsf:form_empty', (stack, level, entity, seed) => {
+    return global.EG_FORM_EMPTY ? global.EG_FORM_EMPTY(stack, level, entity, seed) : 0
   })
 })
 
@@ -97,7 +104,7 @@ StartupEvents.registry('item', event => {
   vfRegisterWeapon(event, 'egsf:triform_chain', 14.2, -2.7)
   vfRegisterWeapon(event, 'egsf:triform_banner', 15.92, -2.7)
   vfRegisterWeapon(event, 'egsf:triform_scythe', 17.33, -2.8)
-  vfRegisterWeapon(event, 'egsf:triform_crossbow', 26.5, -3.2)
+  vfRegisterWeapon(event, 'egsf:triform_crossbow', 43, -3.5)
   event.createCustom('egsf:triform_shield', () => new VF_SHIELD_ITEM(new VF_PROPERTIES()))
 })
 
