@@ -1,0 +1,165 @@
+---
+name: transforming-weapon
+description: 新增或修改 EG:SF 前鋒的「變形神兵」（永晝、碎星、裂空、燎原，以及之後的鐮刀、戰旗槍、重弩）時使用：從概念圖、共用零件模型、型態之間的變形，到第一人稱與第三人稱的視角和動作、Better Combat 手感、右鍵技能、充能與冷卻、輪盤，最後用工具與本機 server 驗證，並整理遊戲內測試步驟。
+---
+
+# /transforming-weapon
+
+一把會變形的武器，所有型態共用同一組零件。規則以 [`AGENTS.md`](../../../AGENTS.md) 為準，設計決定以 [`11`](../../../docs/design/11_EGSF_Guild_Arsenal.md) §2 為準，KubeJS 寫法照 [`/kubejs`](../kubejs/SKILL.md)。一般的單一武器外觀用 [`/weapon-model`](../weapon-model/SKILL.md)，不用這份。
+
+**目前狀態**：實作在本機的探針 branch `claude/vanguard-form-probe`，還沒合併。下面的檔案在那條 branch 才齊全，動工前先確認自己在哪條 branch。
+
+## 1. 已經定案的規則
+
+Project Maintainer 2026-12-19 決定，要改先問：
+
+- 名稱是「變形神兵 · 兩個字」，不寫「三」。
+- 同時最多帶 4 個型態：永晝、碎星、裂空固定，第四個自選。
+- 每個型態的面板 DPS 相同，差別只在手感、範圍與技能。有附加傷害（例如燎原的火焰）就把基礎傷害等量調低。
+- 外觀看公會階級，只換發光、飾邊與底色，造型不變。階級記在武器的 `EgTier`，不跟玩家即時變。
+- 充能最多 5 格。一般格擋也給充能。
+- 每個型態的冷卻各算各的，收起來照樣倒數。放完技能後，其他型態鎖 3 秒；永晝的格擋不鎖也沒有冷卻。
+
+## 2. 檔案在哪裡
+
+| 要改的 | 檔案 |
+| --- | --- |
+| 零件、姿勢、變形、階級顏色、拿在手上的位置 | `scripts/art/build_triform.py`（加 `--pack` 寫進 `kubejs/assets/egsf/models/item/`） |
+| 技能的人物動作 | `scripts/art/build_triform_poses.py` |
+| 輪盤的圓環圖 | `scripts/art/build_triform_wheel.py <型態數>` |
+| 型態清單、名稱、說明、傷害、攻速、物品註冊、模型條件 | `kubejs/startup_scripts/eg_vanguard_forms_model.js`（`EG_FORM_SETS`） |
+| 切換、NBT 搬移、冷卻鎖 | `kubejs/server_scripts/eg_vanguard_forms.js` |
+| 綁定的盾、充能、所有技能 | `kubejs/server_scripts/eg_vanguard_forms_skills.js` |
+| 變形播到哪一格、第一人稱跳過哪一段、鎖鏈伸長 | `kubejs/client_scripts/eg_vanguard_forms_morph.js` |
+| 變形與技能的動作播放、踏步 | `kubejs/client_scripts/eg_vanguard_forms_pose.js` |
+| 輪盤介面 | `kubejs/client_scripts/eg_vanguard_forms_wheel.js`，按鍵與掛鉤在 `kubejs/startup_scripts/eg_vanguard_forms_wheel.js` |
+| 攻擊範圍、連段、持握姿勢、音效 | `kubejs/data/egsf/weapon_attributes/triform_*.json` |
+
+型態用編號互相指認：0 永晝、1 碎星、2 裂空、3 燎原。`EG_FORM_SETS` 與 `build_triform.py` 的 `PROBE` **順序必須一樣**，新型態只能加在最後。
+
+美術 script 需要 numpy 與 Pillow，系統的 `python3` 不一定有；先確認，沒有就問 Yoi 要用哪個環境，不要自己安裝到系統。設計圖不放進 repo，跟 Yoi 要。
+
+## 3. 概念圖
+
+先看圖再動手，有問題先說：
+
+- 只能有一端是刀刃。兩端都有刀刃，拿起來會插進身體。
+- 要看得出哪些是現有零件（日輪、盾片、劍刃、握把）。需要新畫的零件越少越好。
+- 純色背景、正面平視、左右各一格、大塊的面。光暈與特效之後由遊戲產生。
+- 旗子與鎖鏈是一節一節的方塊，不會飄動，先跟 Yoi 說明。
+
+## 4. 模型與變形
+
+1. 新零件照 `draw_crescent` 的做法：畫一條中線和寬度，再用 `RAMPS` 的固定色階上色。能量色會自動發光，也會跟著階級換色。
+2. 把零件加進 `PIVOT`、`TIMING`，在 `FORMS` 放上新型態的姿勢。其他型態沒有的零件設成 `HIDDEN`。
+3. 變形**只做「碎星 → 新型態」一段**（`change()`）。其他組合由 `path()` 經過碎星自動接起來，倒著播就是變回去，不用另外產生模型。
+4. 新零件要從其他零件後面滑出來，不要憑空出現。
+5. 攻擊時要伸長的武器，另外做幾個長度的模型（燎原的 `WHIP`），用條件值快速切換。
+
+限制：
+
+- 座標全部在 −16 到 32，超出一點整個模型就變成紫黑方塊。伸長類的武器最遠約 3.4 格。
+- 方塊只能轉 −45 到 45 度、每 22.5 度一格，而且一次一個軸。90 度由 script 換面處理。
+- `overrides` **不會從 parent 繼承**，也是最後一個符合的生效。物品模型要自己有一份檔案，不能用 `.parentModel` 指過去。
+- 先用 `preview_weapon.py` 畫正面、側面、變形中途與伸長的圖給自己看，再給 Yoi。Yoi 說可以才接下一步。
+
+## 5. 第一人稱
+
+- 拿在手上的位置由 `display()` 算，`PROBE` 的第三個數字是手握的高度。
+- 變形時，盾會飛過畫面正中央。第一人稱只播 `VM_FIRST` 列出的那一段，其他人看到的仍然是完整動畫。
+- 加型態或改姿勢後，用第 9 節的工具重算。**畫面中央的遮擋不超過 10%**。
+- 第一人稱要等手舉起來才開始播。等待時顯示的是那一段的第一格，所以第一格也不能擋視線。
+- 舉盾時的位置另外寫在 `shield_block`。盾平常約占畫面 7%，舉起來約 15%。
+
+## 6. 第三人稱的動作
+
+| 動作 | 檔案 | 優先度 |
+| --- | --- | --- |
+| 變形（接盾、展開、收合，各有倒播版） | `triform_{dock,spread,undock}[_back].json` | 1500 |
+| Better Combat 的攻擊 | 模組自帶 | 2000 |
+| 技能 | `triform_{sweep,spin,haul,whirl}.json` | 2050 |
+| 左手架盾、舉盾 | `triform_{guard,block}.json` | 2100 |
+
+- 新型態在 `VP_POSES` 補上「從哪個到哪個」用哪個動作。
+- 永晝的左手要固定架盾：Better Combat 的單手攻擊會大幅甩動左手，盾會切進身體。
+- **技能要有自己的動作，不要借用普通攻擊的動畫**（試玩時覺得少了東西）。分三段：蓄力、出手、收尾。出手只有 3–4 格，份量來自前後兩段。
+- 在 `build_triform_poses.py` 用角度寫：0 是正前方，正數往右。每一列是身體轉向、前傾、手臂、刀刃方向、腳步，其他角度由 script 換算，並列出武器離身體的最短距離。負數就是插進身體，單位是 1/16 格；整段保持在 −0.6 以上。
+- 武器的方向要用 `rightItem` 轉，只轉手臂時刀會翹起來。
+- 傷害在第 10 tick 生效（`SK_WINDUP`），動作的出手也要對在第 10 tick。
+- 踏步只能由玩家自己的 client 執行（`VP_STEPS`）；蹲下或在空中時不移動。
+
+## 7. 普通攻擊的手感
+
+- 先借現成的連段給 Yoi 試，喜歡再調。裂空用的是 Simply Swords 的長戟。動畫只用名稱引用，不複製檔案。
+- 所有倍率的平均必須是 1，否則 DPS 會偷偷變高。
+- 拿雙手武器時副手不作用。只有永晝是單手。
+
+## 8. 技能、充能與冷卻
+
+- 右鍵用 `ItemEvents.rightClicked`，再交給 `skCast(玩家, 物品, 動作名, 冷卻, 打擊)`。它會上冷卻、通知附近的 client 播動作，並在第 10 tick 確認武器沒換才出手。
+- 新技能要在 `SK_BUSY` 填動作長度，這段時間不能切換型態。數值集中在檔案頂端的常數。
+- 每一招要在「存充能、花充能、控場」裡有明確的位置，不要跟現有的重複：
+
+| 型態 | 右鍵 | 冷卻 | 充能 |
+| --- | --- | --- | --- |
+| 永晝 | 按住格擋，完美格擋震退 | 無 | +1，完美 +2 |
+| 碎星 | 橫掃並破甲，滿 5 格變迴旋 | 8 秒 | 全部用掉 |
+| 裂空 | 突刺 8 格、抓人、護盾心 | 12 秒 | +1 |
+| 燎原 | 甩鎖兩圈，點燃再引爆 | 10 秒 | 每圈 +1 |
+
+- Boss（`bospIsBoss`，血量 150 以上）會受傷，但不能被抓、拖動或震退。
+- 抓人要**每 tick 重新算方向**，只推一次會停在不固定的位置。
+- 多段攻擊時，前一段的擊退會把怪推出範圍，打完要把速度改掉。
+- 附加傷害在下一 tick 才打，先存好 `invulnerableTime` 再還原，否則會吃掉隊友的攻擊。
+- 特效跟著刀刃走，逐 tick 產生，角度與動作檔一致。不要用 `end_rod`，近看是白色大方塊。
+
+盾牌：
+
+- 盾要註冊成真正的 `ShieldItem`（`createCustom`），KubeJS 的一般物品不能格擋。
+- 盾只存在於拿著永晝時的副手，離開副手就消失，耐久算在武器上。副手有東西時不動它，只提示。
+- Better Combat 會讓 `getOffhandItem()` 在拿雙手武器時回傳空的，要讀真正的副手格用 `player.getInventory().getItem(40)`。
+
+## 9. 輪盤
+
+- 按住 R 開啟，放開切換，中央放開不動作。蹲下＋F 換到下一個。
+- 格數跟著 `EG_FORM_SETS` 走。改變數量後要重跑 `build_triform_wheel.py <型態數>`，圖才會對上。
+- 說明放在圓環上方，名稱與剩餘秒數放在圖示下方，充能放在準心下方。下方留給快捷欄提示。
+- client 只送型態編號，能不能切由 server 決定。
+- 寫字只能用 Forge 加的那個 `drawString`，原因見 [`VERIFIED_FORMATS.md`](../../../docs/collaboration/VERIFIED_FORMATS.md) 的「KubeJS 呼叫原版方法的陷阱」。
+
+## 10. 驗證
+
+先跑不用開遊戲的檢查，需要 numpy：
+
+```bash
+python3 .claude/skills/transforming-weapon/check_form.py
+```
+
+它會檢查模型有沒有缺檔或超出範圍、每一種變形在每個階級有沒有選對模型、第一人稱的遮擋、平均倍率。遮擋超過時加 `--windows`，印出新的 `VM_FIRST` 貼回去。
+
+再照 [`/kubejs`](../kubejs/SKILL.md) 第 4 步啟動本機 server，用假玩家的探針確認：
+
+- 每個型態互相切換，耐久、附魔、`EgTier` 都還在，盾有出現也有收走。
+- 技能的傷害、範圍、充能、冷卻，Boss 的例外，範圍外的怪沒受傷。
+- 假玩家的冷卻與使用時間不會自己倒數。測技能前先清掉冷卻與 `busy`，否則點了沒反應會誤判成壞掉。
+
+**server 看不到模型、動作與輪盤。** 回報時照實說。
+
+## 11. 交給 Yoi 測試
+
+- 一般版和離線版一起給（[`/offline`](../offline/SKILL.md)）。給 `/give @s egsf:triform_sword`，再給一把 `{EgTier:"C"}`。
+- 請 Yoi 看：第一、第三人稱的變形與技能、刀有沒有插進身體、怪的落點、踏步距離、輪盤的字。
+- **Yoi 測完先看那個 Prism instance 的 `logs/kubejs/client.log`**，再相信「正常」。動作曾經每 tick 出錯、完全沒播，試玩卻回報通過。
+- 修改後只重跑受影響的檢查；改到共用的檔案才全部重跑。
+
+## 12. 新增一個型態的順序
+
+1. 定位、來源章節、技能先寫進 `11` §2，跟 Yoi 確認。
+2. 概念圖（第 3 節）→ 模型與「碎星 → 新型態」的變形（第 4 節）→ 給 Yoi 看預覽圖。
+3. `EG_FORM_SETS`、`VF_MODEL_ITEMS`、`vfRegisterWeapon`、`weapon_attributes`、中英文名稱。
+4. `VP_POSES`、技能動作、`VP_SKILLS`、`VP_STEPS`。
+5. 技能與 `SK_BUSY`。
+6. 重畫輪盤、更新 `VM_FIRST`、更新 `check_form.py` 通過。
+7. 驗證、匯出、更新 `11` §2。新踩到的陷阱補進這份與 `VERIFIED_FORMATS.md`。
+
+還沒做的：型態的解鎖（變形核心）、第四格自選、軍需處補發、`eg_weapon_penalty.js` 與其他公會裝備掛鉤（照 [`/guild-gear`](../guild-gear/SKILL.md)）、多人測試。
