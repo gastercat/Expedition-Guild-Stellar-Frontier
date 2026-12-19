@@ -15,21 +15,21 @@
 // In switching order. damage + 1 and speed + 4 are what the player gets.
 global.EG_FORM_SETS = [
   [
-    { id: 'egsf:triform_sword', name: '永晝', shield: true, note: '右鍵舉盾，擋下攻擊累積充能', click: 'minecraft:item.armor.equip_iron player @a[distance=..12] ~ ~ ~ 1 0.9', damage: 12.75, speed: -2.4 },
-    { id: 'egsf:triform_greatsword', name: '碎星', note: '右鍵橫掃，用掉所有充能', click: 'minecraft:block.anvil.place player @a[distance=..12] ~ ~ ~ 0.35 1.7', damage: 21, speed: -3 },
-    { id: 'egsf:triform_spear', name: '裂空', note: '右鍵突刺，把敵人抓過來', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.1', damage: 15.92, speed: -2.7 },
+    { id: 'egsf:triform_sword', name: '永晝', source: 'Ch1 登記前鋒', shield: true, note: '右鍵舉盾，擋下攻擊累積充能', click: 'minecraft:item.armor.equip_iron player @a[distance=..12] ~ ~ ~ 1 0.9', damage: 12.75, speed: -2.4 },
+    { id: 'egsf:triform_greatsword', name: '碎星', source: 'Ch1 登記前鋒', note: '右鍵橫掃，用掉所有充能', click: 'minecraft:block.anvil.place player @a[distance=..12] ~ ~ ~ 0.35 1.7', damage: 21, speed: -3 },
+    { id: 'egsf:triform_spear', name: '裂空', source: 'Ch2 公會配給', note: '右鍵突刺，把敵人抓過來', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.1', damage: 15.92, speed: -2.7 },
     // the first extra form (Project Maintainer, 2026-12-19): from the Chapter 5
     // 燎原, whose name it keeps, always unlocked in this probe. Its fire makes up
     // for the lower damage (SK_FIRE in eg_vanguard_forms_skills.js).
-    { id: 'egsf:triform_chain', name: '燎原', note: '右鍵甩鎖，第一圈點燃，第二圈引爆', click: 'minecraft:block.chain.place player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 14.2, speed: -2.7 },
+    { id: 'egsf:triform_chain', name: '燎原', source: 'Ch5 打完火龍，用龍骨鍛造', note: '右鍵甩鎖，第一圈點燃，第二圈引爆', click: 'minecraft:block.chain.place player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 14.2, speed: -2.7 },
     // the second extra form: from the Chapter 6 星焰, whose name it keeps
-    { id: 'egsf:triform_banner', name: '星焰', note: '右鍵插旗，用掉充能提高隊友傷害', click: 'minecraft:item.armor.equip_leather player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 15.92, speed: -2.7 },
+    { id: 'egsf:triform_banner', name: '星焰', source: 'Ch6 用火龍鋼鍛造', note: '右鍵插旗，用掉充能提高隊友傷害', click: 'minecraft:item.armor.equip_leather player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 15.92, speed: -2.7 },
     // the third extra form: from the stolen arms of Chapter 5
-    { id: 'egsf:triform_scythe', name: '殘月', note: '命中疊印記，右鍵收割並回血', click: 'minecraft:item.armor.equip_chain player @a[distance=..12] ~ ~ ~ 1.2 0.7', damage: 17.33, speed: -2.8 },
+    { id: 'egsf:triform_scythe', name: '殘月', source: 'Ch5 失竊軍械 · 叛焰', note: '命中疊印記，右鍵收割並回血', click: 'minecraft:item.armor.equip_chain player @a[distance=..12] ~ ~ ~ 1.2 0.7', damage: 17.33, speed: -2.8 },
     // the last extra form: from the stolen arms of Chapter 6. This item is only
     // there while the weapon changes; then it becomes a TaCZ gun
     // (eg_vanguard_forms_shoot.js), which has its own damage and speed.
-    { id: 'egsf:triform_crossbow', name: '落日', gun: true, note: '爆裂箭，右鍵瞄準，R 換箭匣', click: 'minecraft:item.crossbow.loading_end player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 3, speed: -3 }
+    { id: 'egsf:triform_crossbow', name: '落日', source: 'Ch6 失竊軍械 · 徘徊者', gun: true, note: '爆裂箭，右鍵瞄準，R 換箭匣', click: 'minecraft:item.crossbow.loading_end player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 3, speed: -3 }
   ]
 ]
 

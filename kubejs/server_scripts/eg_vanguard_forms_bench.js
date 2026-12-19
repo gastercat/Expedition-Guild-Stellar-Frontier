@@ -26,8 +26,9 @@ const VL_CARRIED = 1               // rows
 const VL_MARK = 2
 const VL_FORMS = 3
 
-function vfLoadout(stack, count) {
-  return global.EG_FORM_LOADOUT(stack.nbt ? stack.nbt.getString('EgForms') : '', count)
+// known: vgKnown(player)
+function vfLoadout(stack, count, known) {
+  return global.EG_FORM_LOADOUT(stack.nbt ? stack.nbt.getString('EgForms') : '', count, known)
 }
 
 function vfWriteLoadout(stack, list) {
@@ -55,7 +56,8 @@ function vlPaint(gui, player, state) {
   const held = player.getMainHandItem()
   const found = vfFind(held)
   if (!found) return
-  const list = vfLoadout(held, found.set.length)
+  const known = vgKnown(player)
+  const list = vfLoadout(held, found.set.length, known)
   const tier = held.nbt ? String(held.nbt.getString('EgTier')) : ''
   const pane = vlIcon('minecraft:gray_stained_glass_pane', ' ', [], false, '')
   for (let y = 0; y < VL_ROWS; y++) {
@@ -69,11 +71,18 @@ function vlPaint(gui, player, state) {
   })
   found.set.forEach((form, number) => {
     const place = list.indexOf(number)
+    if (known.indexOf(number) < 0) {
+      gui.getSlot(vlColumn(found.set.length, number), VL_FORMS).setItem(vlIcon('minecraft:gray_dye', `${form.name}（還沒學會）`, [form.note, `從這裡學：${form.source}`], false, ''))
+      return
+    }
     gui.getSlot(vlColumn(found.set.length, number), VL_FORMS).setItem(vlIcon(form.id, form.name, [form.note, place < 0 ? `點一下，裝進第 ${state.place + 1} 格` : place === state.place ? '已經在這一格' : `在第 ${place + 1} 格，點一下對調`], place >= 0, tier))
   })
 }
 
 function vlPick(gui, player, state, place) {
+  const held = player.getMainHandItem()
+  const found = vfFind(held)
+  if (!found || place >= vfLoadout(held, found.set.length, vgKnown(player)).length) return
   state.place = place
   vlSound(player, 'minecraft:ui.button.click', 0.5, 1.2)
   vlPaint(gui, player, state)
@@ -84,7 +93,9 @@ function vlPlace(gui, player, state, number) {
   const held = player.getMainHandItem()
   const found = vfFind(held)
   if (!found || !found.set[number]) return false
-  const list = vfLoadout(held, found.set.length)
+  const known = vgKnown(player)
+  if (known.indexOf(number) < 0) return true
+  const list = vfLoadout(held, found.set.length, known)
   const at = list.indexOf(number)
   if (at === state.place) return true
   if (at >= 0) list[at] = list[state.place]
@@ -152,6 +163,10 @@ function vlClicked(event) {
   if (String(event.hand) !== 'MAIN_HAND') return
   if (!vfFind(player.getMainHandItem())) {
     player.setStatusMessage(Text.gold('[鍛造部] 拿著變形神兵點配置台，就能選要帶哪四個型態。'))
+    return
+  }
+  if (vgKnown(player).length === 0) {
+    player.setStatusMessage(Text.red('[鍛造部] 配置台只替前鋒調整變形神兵。'))
     return
   }
   if (vfStateOf(player).busy > player.getServer().getTickCount()) return

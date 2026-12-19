@@ -1561,6 +1561,10 @@ file = "kubejs/assets/egsf/textures/gui/tooltip_frames.png"
 hash = "29439704261e839a26c9fc2a82f1be495cfcc923812d481085eac7cad0b05ec2"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/gui/triform_wheel_2.png"
+hash = "a625d5edbda884e32432d70612e62a444c880e9643798100103f2317ece378b1"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/gui/triform_wheel_3.png"
 hash = "33cf9013c76447427a209e387d6ff04349fda15f67cea7322d38386c310e4aaa"
 
@@ -2338,7 +2342,7 @@ hash = "a90d176cb7268e97d00aeaa751ca1b359c2dfb19ea519de77a842dc4f1b54c41"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_wheel.js"
-hash = "90e7b7be92edef1e62173bdc424d3c114a18a5d8439a31e60b2a61f146637531"
+hash = "247a795dccd35f7c276f79ed5bc0f6cba75a8c263cbc9c4cbe486e6d2c61c9a2"
 
 [[files]]
 file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
@@ -3922,15 +3926,19 @@ hash = "cda659ad8495fb4e24c2488d411b661ddca64ad0b87df64cdd03405c24dd06f6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms.js"
-hash = "2e34f8061875a4a6b9f1fe8193158ce72619d7f37601c1e123ef5f0810069a28"
+hash = "d55179dcbd63e6cfe9bd7fe86f63fa3fbaa5fac70f3ea9d8a30e61d6cd4bff62"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_bench.js"
-hash = "4d50d6b99dabb7c1512ee914a119519edcc31cc5dd0a6ed55d98f501216cd0a3"
+hash = "10d516c4168c33c2f736b0083b898c434098c03d7cd1e86d13a6c6d9f527a611"
+
+[[files]]
+file = "kubejs/server_scripts/eg_vanguard_forms_growth.js"
+hash = "da60316d093abd085fb424e31144fdb2f782b60178803a427f7a6d536ba943f1"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_shoot.js"
-hash = "e6d16a451aaa6d4b8077cbfe8ada70ac868d28721cfe23cd5f40db2e3e992acd"
+hash = "b6dfd7c14b1e2ae26bba1e18e7596a6b0b1108c16613de4f49d6a8419f37ecc5"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_skills.js"
@@ -4042,7 +4050,11 @@ hash = "a7733ea3dd1bd5df2637afefceaf183deedd9840dada2a9fa823f35b81b20011"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_bench.js"
-hash = "0623a012a9b0970120c2e797b4e37805a6c2c4e8c6279c29eeb084a69a1266cf"
+hash = "9b14a0088bdad5a270c35f08bdbcc0141e53cb3bbc80e66458f14ce1242b7e30"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_vanguard_forms_growth.js"
+hash = "4297cdc071c807dbdab9c377d1404a3371330fe8943978585d266d9eaed47467"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_key.js"
@@ -4050,7 +4062,7 @@ hash = "026d902cf31c6579201caa25e9841f26cc2187a8f8f996b15ffd7c139caedf3c"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_model.js"
-hash = "283146a670302060fafb0801f27609fb70b40321a1818da12d569d30d69dfba1"
+hash = "27d40db8dd07332a0118ed6476f38f5b4debe72d4663f441e2510b488cdd8584"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_shoot.js"

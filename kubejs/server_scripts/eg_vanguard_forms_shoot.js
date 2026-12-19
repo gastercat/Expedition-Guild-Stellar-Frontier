@@ -25,7 +25,7 @@ const SB_WEAPON = global.EG_FORM_GUN.item
 const SB_IGUN = Java.loadClass('com.tacz.guns.api.item.IGun')
 const SB_SLOT = Java.loadClass('com.tacz.guns.api.item.attachment.AttachmentType').EXTENDED_MAG
 const SB_PIN_CASE = 'egsf:pin_bolt_case'
-const SB_DAMAGE = 50               // as in setting_sun_data.json
+const SB_DAMAGE = 50               // as in setting_sun_data.json, at 22 panel DPS
 const SB_FULL = 5                  // bolts in a fresh weapon
 const SB_CHANGE_TICKS = 15         // MILLIS in scripts/art/build_triform.py
 const SB_MAX_WEAR = 2030           // netherite's durability, less one
@@ -99,7 +99,7 @@ function sbHit(event) {
   if (!player || !player.isPlayer() || !entity) return
   const mob = entity.isLiving() ? entity : typeof entity.getParent === 'function' ? entity.getParent() : null
   const pin = sbPinning(player)
-  if (pin) event.setBaseAmount(event.getBaseAmount() * SK_PIN.hit)
+  event.setBaseAmount(event.getBaseAmount() * sbScale(player) * (pin ? SK_PIN.hit : 1))
   const spot = { level: player.level, x: entity.getX(), y: entity.getY() + entity.getBbHeight() / 2, z: entity.getZ() }
   bospLater(player, 1, () => {
     if (pin) sbNail(player, entity, mob, spot)
@@ -115,9 +115,14 @@ function sbWall(event) {
   sbBlast(player, at.x(), at.y(), at.z(), SB_BLAST.radius, SB_BLAST.share, null, 1)
 }
 
+// The weapon's step (eg_vanguard_forms_growth.js); the gun data has one number.
+function sbScale(player) {
+  return global.EG_FORM_SCALE(player.getMainHandItem().nbt)
+}
+
 function sbHurt(player, entity, factor) {
   entity.invulnerableTime = 0
-  entity.attack(player.damageSources().playerAttack(player), SB_DAMAGE * factor)
+  entity.attack(player.damageSources().playerAttack(player), SB_DAMAGE * sbScale(player) * factor)
 }
 
 // ---- the blast

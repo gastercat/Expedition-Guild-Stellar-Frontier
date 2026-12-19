@@ -31,14 +31,14 @@ const VW_MINECRAFT = Java.loadClass('net.minecraft.client.Minecraft')
 const VW_RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
 const VW_RENDER = Java.loadClass('com.mojang.blaze3d.systems.RenderSystem')
 const VW_SPELLS = Java.loadClass('io.redspace.ironsspellbooks.gui.overlays.SpellWheelOverlay')
-const VW_TEXTURES = { 3: new VW_RL('egsf', 'textures/gui/triform_wheel_3.png'), 4: new VW_RL('egsf', 'textures/gui/triform_wheel_4.png') }
+const VW_TEXTURES = { 2: new VW_RL('egsf', 'textures/gui/triform_wheel_2.png'), 3: new VW_RL('egsf', 'textures/gui/triform_wheel_3.png'), 4: new VW_RL('egsf', 'textures/gui/triform_wheel_4.png') }
 const VW_SIZE = 160
 const VW_ICONS = 54       // from the middle to an icon
 const VW_DEAD = 22        // closer than this, nothing is picked
 const VW_MAX_CHARGE = 5
 const VW_DRAW_STRING = 'drawString(net.minecraft.client.gui.Font,java.lang.String,float,float,int,boolean)'
 const VW_TAP = 5          // ticks
-const vwState = { held: 0, widths: {}, charge: 0, chargeEnd: 0, icons: {} }
+const vwState = { held: 0, known: [], widths: {}, charge: 0, chargeEnd: 0, icons: {} }
 global.EG_FORM_WHEEL_OPEN = false
 
 // The weapon in the main hand, or null: the forms it carries, their numbers, the
@@ -57,7 +57,7 @@ function vwFind(player) {
 }
 
 function vwCarried(set, index, held) {
-  const numbers = global.EG_FORM_LOADOUT(held.nbt ? held.nbt.getString('EgForms') : '', set.length)
+  const numbers = global.EG_FORM_LOADOUT(held.nbt ? held.nbt.getString('EgForms') : '', set.length, vwState.known)
   return { set: numbers.map(number => set[number]), numbers: numbers, now: set[index], index: numbers.indexOf(index), held: held }
 }
 
@@ -103,7 +103,8 @@ function vwTick(player) {
   const mc = VW_MINECRAFT.getInstance()
   const key = global.EG_FORM_WHEEL_KEY
   const found = key ? vwFind(player) : null
-  const blocked = !found || !!mc.screen || !player.isAlive()
+  // one form is nothing to choose from
+  const blocked = !found || found.set.length < 2 || !!mc.screen || !player.isAlive()
   // R also reloads the crossbow: a tap does only that
   vwState.held = !blocked && key.isDown() ? vwState.held + 1 : 0
   const down = vwState.held > (found && found.now.gun && !global.EG_FORM_WHEEL_OPEN ? VW_TAP : 0)
@@ -187,6 +188,12 @@ global.EG_FORM_WHEEL_DRAW = graphics => {
 ClientEvents.tick(event => {
   if (event.player) vwGuard('tick', () => vwTick(event.player))
 })
+
+// The forms this player has learned (server_scripts/eg_vanguard_forms_growth.js).
+NetworkEvents.dataReceived('egsf_triform_known', event => vwGuard('known', () => {
+  const text = String(event.data.getString('forms'))
+  vwState.known = text === '' ? [] : text.split(',').map(part => parseInt(part, 10))
+}))
 
 NetworkEvents.dataReceived('egsf_triform_charge', event => vwGuard('charge', () => {
   vwState.charge = event.data.getInt('charge')

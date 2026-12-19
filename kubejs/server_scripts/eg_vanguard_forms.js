@@ -71,10 +71,16 @@ function vfModifier(kind, amount) {
   return `{Amount:${amount}d,AttributeName:"${kind.attribute}",Name:"${kind.name}",Operation:0,Slot:"mainhand",UUID:[I;${kind.uuid}]}`
 }
 
+// Damage at the weapon's step; what the player sees is one more. The speed is
+// the same at every step.
+function vfDamage(form, tag) {
+  return form.gun ? form.damage : Number(((form.damage + 1) * global.EG_FORM_SCALE(tag) - 1).toFixed(2))
+}
+
 // The old weapon's NBT with the next form's damage and speed.
 function vfTagFor(stack, form, time, from) {
   const tag = stack.nbt ? stack.nbt.copy() : VF_TAG_PARSER.parseTag('{}')
-  const list = VF_TAG_PARSER.parseTag(`{l:[${vfModifier(VF_DAMAGE, form.damage)},${vfModifier(VF_SPEED, form.speed)}]}`).getList('l', 10)
+  const list = VF_TAG_PARSER.parseTag(`{l:[${vfModifier(VF_DAMAGE, vfDamage(form, tag))},${vfModifier(VF_SPEED, form.speed)}]}`).getList('l', 10)
   const old = tag.getList('AttributeModifiers', 10)
   let i = 0
   let name = ''
@@ -140,7 +146,8 @@ function vfSwitch(player) {
   if (!player.isShiftKeyDown()) return vfIsShield(vfOffhand(player))
   if (!found) return false
   // the next one the weapon carries; a form that is not carried goes to the first
-  const list = vfLoadout(held, found.set.length)
+  const list = vfLoadout(held, found.set.length, vgKnown(player))
+  if (list.length < 2) return true
   vfChange(player, list[(list.indexOf(found.index) + 1) % list.length])
   return true
 }
@@ -183,7 +190,7 @@ global.EG_FORM_SWITCH = player => {
 function vfPick(player, index) {
   const held = player.getMainHandItem()
   const found = vfFind(held)
-  if (!found || vfLoadout(held, found.set.length).indexOf(index) < 0) return
+  if (!found || vfLoadout(held, found.set.length, vgKnown(player)).indexOf(index) < 0) return
   if (player.isAlive() && !player.isSpectator()) vfChange(player, index)
 }
 

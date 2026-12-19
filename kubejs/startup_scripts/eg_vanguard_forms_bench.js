@@ -13,15 +13,20 @@
 
 const VL_SLOTS = 4
 
-// The numbers in the text, or the first four forms if it is missing or wrong.
-global.EG_FORM_LOADOUT = (text, count) => {
-  const size = Math.min(VL_SLOTS, count)
-  const list = String(text).split(',').map(part => parseInt(part, 10))
-  const good = list.length === size && list.every((n, i) => n >= 0 && n < count && list.indexOf(n) === i)
-  if (good) return list
-  const first = []
-  for (let i = 0; i < size; i++) first.push(i)
-  return first
+// The numbers in the text that the holder has learned, then the others they know
+// until four places are full: up to the fourth form nobody needs the bench.
+// known: their numbers, every form if it is left out. Who knows nothing can hold
+// the greatsword (eg_vanguard_forms_growth.js).
+global.EG_FORM_LOADOUT = (text, count, known) => {
+  const all = []
+  for (let i = 0; i < count; i++) all.push(i)
+  const mine = known ? known : all
+  if (mine.length === 0) return [1]
+  const list = []
+  String(text).split(',').map(part => parseInt(part, 10)).concat(mine).forEach(n => {
+    if (list.length < VL_SLOTS && mine.indexOf(n) >= 0 && list.indexOf(n) < 0) list.push(n)
+  })
+  return list
 }
 
 StartupEvents.registry('block', event => {
