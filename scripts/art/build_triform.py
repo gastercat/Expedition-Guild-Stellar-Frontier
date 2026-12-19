@@ -111,8 +111,15 @@ TIERS = {
           'dark': [(16, 14, 46), (30, 28, 86), (48, 52, 130), (74, 88, 176)]}}
 # The lowest tier a form comes in, if its chapter is a late one (Project
 # Maintainer, 2026-12-19): 燎原 is forged after the Chapter 5 dragon, which makes
-# the player C, 星焰 in Chapter 6, and 殘月 from the stolen arms, open after it. Lower weapons show that tier.
-FLOOR = {'chain_blade': 'C', 'banner_spear': 'C', 'scythe': 'C'}
+# the player C, and 星焰 in Chapter 6. Lower weapons show that tier.
+FLOOR = {'chain_blade': 'C', 'banner_spear': 'C'}
+# Forms from the stolen arms have one look of their own and no tiers (Project
+# Maintainer, 2026-12-19): charred metal, bone and soul fire, like 叛焰 from the
+# same gateway. Not the plain cyan of tier D.
+TIERS['SOUL'] = {'flow': ['#1593A6', '#52FAF0'], 'gold': [(40, 33, 32), (82, 70, 64), (134, 119, 106), (192, 178, 158), (238, 231, 214)],
+                 'dark': [(12, 12, 15), (24, 24, 29), (39, 39, 46), (62, 62, 72)],
+                 'steel': [(46, 49, 54), (88, 95, 100), (150, 160, 163), (206, 214, 215), (242, 248, 247)]}
+OWN = {'scythe': 'SOUL'}
 OPEN = ('F', 'E', 'D', 'C')                 # tiers players can reach; the others only in pictures
 
 
@@ -538,11 +545,14 @@ def draw_flag(b):
 
 
 # The scythe's head around its hub at (0, 0), x to the back, y up. It points to
-# -x, the way a swing goes. Blade, counterweight and two gold spikes.
-REAPER, REAPER_HALF = [(1.2, .2), (-3.5, 3), (-8.6, 3.6), (-13.4, .8), (-16.6, -5.2)], 2.75
-BALANCE, BALANCE_HALF = [(-.6, .4), (3.6, 1.8), (6.4, -.6), (6.6, -5)], 1.5
-REAPER_SPIKES = [([(.8, 1.4), (2.8, 3.6), (4.2, 6.6)], .95), ([(-4.2, .8), (-5, -.8), (-4.9, -3)], .9), ([(-9.4, 4.6), (-11, 5.6), (-12.8, 5.8)], .7)]
-REAPER_BOX = (-18, -7, 9, 8)
+# -x, the way a swing goes. One bow, highest over the hub: the long blade falls
+# away to the front and a short stub carries the same line on behind. With a
+# second bow for the counterweight the head read as an M (Project Maintainer,
+# 2026-12-19).
+REAPER, REAPER_HALF = [(2.4, 2.1), (-3, 2.6), (-8.6, 1.2), (-13.6, -2.6), (-16.8, -9)], 2.9
+BALANCE, BALANCE_HALF = [(-.4, 2.2), (2.8, 1.8), (6.4, -.2)], 1.5
+REAPER_SPIKES = [([(-5, .2), (-6, -1.6), (-6, -4)], .95), ([(-10.6, 2.6), (-12.6, 2.8), (-14.6, 1.8)], .75)]
+REAPER_BOX = (-18, -10, 8, 7)
 
 
 def draw_reaper(b):
@@ -969,7 +979,7 @@ def tier_sheet(b, tier):
             spot = (b.sheet[..., :3] == np.array(colour, 'uint8')).all(-1) & (b.sheet[..., 3] > 0)
             if kind == 'energy':
                 new = (light * (.62, 1, 1, 1)[i] + (255 - light) * (0, 0, .5, .86)[i])[spot]
-            elif kind == 'steel':
+            elif kind not in TIERS[tier]:       # steel is the same in every tier
                 continue
             else:
                 new = TIERS[tier][kind][i]
@@ -1027,9 +1037,14 @@ def lowest(model):
     return next((OPEN.index(t) for form, t in FLOOR.items() if model.startswith(form)), 0)
 
 
+def own_look(model):
+    """The colours of a form that has no tiers, or None."""
+    return next((look for form, look in OWN.items() if model.startswith(form)), None)
+
+
 def coloured(model, n):
     """The file of a model for tier number n."""
-    return model if model == 'nothing' or n <= lowest(model) else f'{OPEN[n].lower()}/{model}'
+    return model if model == 'nothing' or own_look(model) or n <= lowest(model) else f'{OPEN[n].lower()}/{model}'
 
 
 def display(grip, low, high, small=1):
@@ -1083,8 +1098,8 @@ def write_pack(b):
     root = 'kubejs/assets'
     def save(space, path, model):
         plain = path.split('/')[-1]
-        if path.startswith('triform/') and path.count('/') == 1 and lowest(plain):
-            model['textures'] = textures(OPEN[lowest(plain)])
+        if path.startswith('triform/') and path.count('/') == 1 and (lowest(plain) or own_look(plain)):
+            model['textures'] = textures(own_look(plain) or OPEN[lowest(plain)])
         path = f'{root}/{space}/models/item/{path}.json'
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'w') as f:
@@ -1092,7 +1107,7 @@ def write_pack(b):
     def textures(tier):
         name = 'egsf:item/vanguard_triform_' + tier.lower()
         return {'0': name, '1': name + '_light', 'particle': name}
-    for tier in OPEN:
+    for tier in (*OPEN, *OWN.values()):
         texture = f'{root}/egsf/textures/item/vanguard_triform_{tier.lower()}'
         Image.fromarray(tier_sheet(b, tier)).save(f'{texture}.png')
         Image.fromarray(np.vstack(light_frames(b, tier))).save(f'{texture}_light.png')
@@ -1101,7 +1116,7 @@ def write_pack(b):
             f.write('\n')
     def tint(name):
         """The model in the other tiers' colours."""
-        for tier in OPEN[lowest(name) + 1:]:
+        for tier in () if own_look(name) else OPEN[lowest(name) + 1:]:
             save('egsf', f'triform/{tier.lower()}/{name}', {'parent': f'egsf:item/triform/{name}', 'textures': textures(tier)})
     def overrides(name, groups):
         """groups: (conditions, model), later ones win; every tier in turn."""

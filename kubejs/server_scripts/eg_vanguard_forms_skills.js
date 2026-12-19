@@ -250,7 +250,10 @@ function skCast(player, id, skill, cooldown, blow) {
 
 // The tier the weapon shows. 燎原 and 星焰 come after the Chapter 5 dragon, so
 // they start at C (FLOOR in build_triform.py).
-const SK_FROM_C = ['egsf:triform_chain', 'egsf:triform_banner', 'egsf:triform_scythe']
+const SK_FROM_C = ['egsf:triform_chain', 'egsf:triform_banner']
+// Forms from the stolen arms have no tiers but a look of their own (OWN there).
+const SK_SOUL_FORMS = ['egsf:triform_scythe']
+const SK_SOUL = '0.2 0.92 0.92'
 
 function skTier(player) {
   const held = player.getMainHandItem()
@@ -259,8 +262,12 @@ function skTier(player) {
   return SK_COLOURS[tier] ? tier : 'F'
 }
 
+function skIsSoul(player) {
+  return SK_SOUL_FORMS.indexOf(String(player.getMainHandItem().getId())) >= 0
+}
+
 function skColour(player) {
-  return SK_COLOURS[skTier(player)]
+  return skIsSoul(player) ? SK_SOUL : SK_COLOURS[skTier(player)]
 }
 
 // ---- greatsword
@@ -286,7 +293,7 @@ function skTrailPart(player, part, colour, charge) {
     let sin = -Math.sin(angle)
     let cos = Math.cos(angle)
     bospCommand(player.level, player.getX() + sin * 3.1, player.getY() + 1, player.getZ() + cos * 3.1, `particle minecraft:dust ${colour} 1.3 ~ ~ ~ ${Math.abs(sin * 0.35).toFixed(2)} 0.04 ${Math.abs(cos * 0.35).toFixed(2)} 0 ${5 + charge} force`)
-    if (charge > 0) bospCommand(player.level, player.getX() + sin * 3.7, player.getY() + 1, player.getZ() + cos * 3.7, `particle minecraft:electric_spark ~ ~ ~ 0.1 0.1 0.1 0.3 ${charge} force`)
+    if (charge > 0) bospCommand(player.level, player.getX() + sin * 3.7, player.getY() + 1, player.getZ() + cos * 3.7, skIsSoul(player) ? 'particle minecraft:soul_fire_flame ~ ~ ~ 0.15 0.08 0.15 0.01 3 force' : `particle minecraft:electric_spark ~ ~ ~ 0.1 0.1 0.1 0.3 ${charge} force`)
   }
   const middle = (yaw + (part[0] + part[1]) / 2) * 0.017453292
   bospCommand(player.level, player.getX() - Math.sin(middle) * 2.8, player.getY() + 1, player.getZ() + Math.cos(middle) * 2.8, 'particle minecraft:sweep_attack ~ ~ ~ 0 0 0 0 1 force')
@@ -620,7 +627,9 @@ function skReapHit(player, mob, factor) {
 function skReapSparks(player, mob, marks) {
   const y = mob.getY() + mob.getBbHeight() / 2
   bospCommand(player.level, mob.getX(), y, mob.getZ(), `particle minecraft:dust ${skColour(player)} 1.4 ~ ~ ~ 0.35 0.45 0.35 0 ${marks * 6} force`)
-  bospCommand(player.level, mob.getX(), y, mob.getZ(), `particle minecraft:enchanted_hit ~ ~ ~ 0.3 0.4 0.3 0.4 ${marks * 4} force`)
+  bospCommand(player.level, mob.getX(), y, mob.getZ(), `particle minecraft:soul_fire_flame ~ ~ ~ 0.3 0.4 0.3 0.05 ${marks * 4} force`)
+  bospCommand(player.level, mob.getX(), y, mob.getZ(), `particle minecraft:soul ~ ~ ~ 0.25 0.3 0.25 0.04 ${marks} force`)
+  bospCommand(player.level, mob.getX(), y, mob.getZ(), 'playsound minecraft:particle.soul_escape player @a[distance=..24] ~ ~ ~ 1.5 0.9')
   if (marks >= SK_MARKS.most) bospCommand(player.level, mob.getX(), y, mob.getZ(), 'playsound minecraft:block.amethyst_block.break player @a[distance=..24] ~ ~ ~ 1.2 0.6')
 }
 
