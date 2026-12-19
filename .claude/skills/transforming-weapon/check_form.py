@@ -89,11 +89,10 @@ def check_changes():
     count = len(forms.PROBE)
     for to, (name, item, _) in enumerate(forms.PROBE):
         for n, tier in enumerate(forms.OPEN):
-            folder = f'{tier.lower()}/' if n else ''
             for start in range(count):
                 if start == to:
                     continue
-                want = [folder + m for m in forms.path(start, to)]
+                want = [forms.coloured(m, n) for m in forms.path(start, to)]
                 got = [picked(item.split(':')[1], form_tier=n / 10, form_from=start / 10, form_morph=s / 15) for s in range(1, 15)]
                 if want != got:
                     problems.append(f'{start}>{to} tier {tier}: wrong steps')
