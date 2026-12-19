@@ -82,7 +82,7 @@ hash = "35a80e644b6afce6e1baa237305a278b89268eb96b1f15603dc26ae61bf3f1a2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "61baa40bbffd847e8593d496a66ed7df62fb3ebca05f0608300e02a38d8a946b"
+hash = "cae66e7070955a170ce1d0fa453f4c420f2aeced190c1c5b4252f100226d6930"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -98,7 +98,7 @@ hash = "4225774e975d0264f38df6c5b64fb2e5c2e0c97dab0ec2ecae00b9fe4e493a7d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "5653bab3f93fd0aaae9e07c0a7f0588c7cc520b443831eacd497887702d4cad2"
+hash = "871e7cb1d6616acd5f5bcf2cb5a6ef4ce3040dbb8651f3e561466e3621caeae3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
@@ -146,7 +146,7 @@ hash = "ef5bd271d96f9652641761fadf6c58a7fb2613aadbc5cd84f80652731280c5e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/quartermaster.snbt"
-hash = "d3fe44e1d1384a18ea7d2aa12aefa5b0009d2b57c2daaf549f4dd11dcfe27e82"
+hash = "3d2d342127e96a503801a166a5173a307b39ac863dd64bb8c23ff961b7352869"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
@@ -2478,7 +2478,7 @@ hash = "5273552c1bb57f2bac0e3744d763982d697f7c750507e151589be52c98206270"
 
 [[files]]
 file = "kubejs/server_scripts/eg_create_supply.js"
-hash = "2a43f237935eee7718b85ac4794498066f6ddb38cf892374ab70460ee0c16066"
+hash = "a5252f1c0c42b96e78e925d889bb96647f75cccabfe865cfa31caed5565d523e"
 
 [[files]]
 file = "kubejs/server_scripts/eg_difficulty_tiers.js"
@@ -2566,7 +2566,7 @@ hash = "e5ed995ea7cec30026553b15889c7fd65edf4052bac9337635c0615aafb57fde"
 
 [[files]]
 file = "kubejs/server_scripts/eg_iss_gates.js"
-hash = "e55f6471a99946cc7dda61a7ce58a424e2a557288c7ec8fcfb7c37bf1eca4459"
+hash = "aabd70baa6d62aa9123293076093b761f4f749672856d6639217f7426567c56c"
 
 [[files]]
 file = "kubejs/server_scripts/eg_lc_simplify.js"
@@ -2586,7 +2586,7 @@ hash = "cfd240bc1650a09e28203b130732d05c8048b5985a14596a91ab5ac45c597fff"
 
 [[files]]
 file = "kubejs/server_scripts/eg_scroll_training.js"
-hash = "c179b28f06f4bf03f276c9b2e0c316741a25cdbbfc07f9c09b13729cae681c9a"
+hash = "b36c148599db1e03e567125539e20c32302d0a55ea0e3cb0a831aa4e952187fa"
 
 [[files]]
 file = "kubejs/server_scripts/eg_shelf_seal_recipes.js"

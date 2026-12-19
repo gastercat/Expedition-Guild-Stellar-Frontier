@@ -2170,6 +2170,100 @@
 		title: "倍鏡"
 		x: 7.5d
 		y: 7.2d
+	}, {
+		dependencies: ["4100000000000017"]
+		description: ["進修用的墨水。捲軸和墨水一起放上奧術鐵砧，一瓶升一級；要哪一種，看升級後那一級的稀有度。稀有和史詩墨水用機械攪拌器自己拌比較划算，材料看 JEI。"]
+		hide_dependency_lines: true
+		icon: "irons_spellbooks:rare_ink"
+		id: "4100000000000062"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "4200000000000062"
+			title: "看過奧術院：墨水櫃"
+			type: "checkmark"
+		}]
+		title: "奧術院：墨水櫃"
+		x: 1.6d
+		y: 11.4d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000062", "4D00000000000001"]
+		description: ["把捲軸升到稀有等級用的。價格 8 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		icon: "irons_spellbooks:rare_ink"
+		id: "4100000000000063"
+		rewards: [{
+			count: 1
+			id: "4300000000000063"
+			item: "irons_spellbooks:rare_ink"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 8L
+			id: "4200000000000063"
+			item: "egsf:star_coin"
+			title: "付 8 枚星輝幣"
+			type: "item"
+		}]
+		title: "稀有墨水"
+		x: 3.1d
+		y: 11.4d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000062", "5D00000000000001"]
+		description: ["把捲軸升到史詩等級用的。價格 14 枚星輝幣。（Ch5 完成後開放）"]
+		hide_dependency_lines: true
+		icon: "irons_spellbooks:epic_ink"
+		id: "4100000000000064"
+		rewards: [{
+			count: 1
+			id: "4300000000000064"
+			item: "irons_spellbooks:epic_ink"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 14L
+			id: "4200000000000064"
+			item: "egsf:star_coin"
+			title: "付 14 枚星輝幣"
+			type: "item"
+		}]
+		title: "史詩墨水"
+		x: 4.2d
+		y: 11.4d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000062", "6D10000000000015"]
+		description: ["把捲軸升到傳說等級用的。攪拌器拌不出來，只有院長的櫃子裡有。價格 24 枚星輝幣。（Ch6 完成後開放）"]
+		hide_dependency_lines: true
+		icon: "irons_spellbooks:legendary_ink"
+		id: "4100000000000065"
+		rewards: [{
+			count: 1
+			id: "4300000000000065"
+			item: "irons_spellbooks:legendary_ink"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 24L
+			id: "4200000000000065"
+			item: "egsf:star_coin"
+			title: "付 24 枚星輝幣"
+			type: "item"
+		}]
+		title: "傳說墨水"
+		x: 5.3d
+		y: 11.4d
 	}]
 	title: "軍需處"
 }

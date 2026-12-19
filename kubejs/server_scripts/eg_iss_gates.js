@@ -7,8 +7,10 @@
 //
 // For now the Alchemist Cauldron cannot brew rare ink. Epic ink is brewed from
 // rare ink and legendary ink from epic ink, so removing all three brew recipes
-// stops the chain. Later chapters will hand the higher inks out as quest
-// rewards. Chest loot is capped separately with data files (common and
+// stops the chain. Since 2026-12-19 the guild supplies them by chapter instead:
+// Create mixing with a chapter material (eg_create_supply.js) and the 軍需處
+// (scripts/build_contracts.py), with scroll levels capped by chapter in
+// eg_scroll_training.js. Chest loot is capped separately with data files (common and
 // uncommon ink only, scroll quality <= 0.5), see kubejs/data/irons_spellbooks/README.md.
 //
 // Sources: recipe ids are the file paths in irons_spellbooks-1.20.1-3.16.4.jar,
