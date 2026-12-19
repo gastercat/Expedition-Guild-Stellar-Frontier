@@ -33,6 +33,9 @@
 
 // 3 seconds between abilities of different forms.
 const VF_LOCK = 60
+// When the parts click together, in ticks after the switch: the end of the
+// docking in scripts/art/build_triform.py (change), where the hands meet too.
+const VF_CLICK = 11
 const VF_TAG_PARSER = Java.loadClass('net.minecraft.nbt.TagParser')
 const VF_DAMAGE = { name: 'eg_evolution_damage', attribute: 'minecraft:generic.attack_damage', uuid: '-885041709,1683771192,-1533567981,-1556236849' }
 const VF_SPEED = { name: 'eg_evolution_speed', attribute: 'minecraft:generic.attack_speed', uuid: '-98353636,1098926181,-1340359474,-1752847197' }
@@ -40,9 +43,9 @@ const VF_SPEED = { name: 'eg_evolution_speed', attribute: 'minecraft:generic.att
 // In switching order. damage + 1 and speed + 4 are what the player gets.
 const VF_SETS = [
   [
-    { id: 'simplyswords:sunfire', name: '劍盾', note: '快，專打一個', damage: 12.75, speed: -2.4 },
-    { id: 'simplyswords:hiveheart', name: '巨劍', note: '慢，掃一片', damage: 21, speed: -3 },
-    { id: 'simplyswords:icewhisper', name: '爪矛', note: '長，保持距離', damage: 15.92, speed: -2.7 }
+    { id: 'simplyswords:sunfire', name: '劍盾', note: '快，專打一個', click: 'minecraft:item.armor.equip_iron player @a[distance=..12] ~ ~ ~ 1 0.9', damage: 12.75, speed: -2.4 },
+    { id: 'simplyswords:hiveheart', name: '巨劍', note: '慢，掃一片', click: 'minecraft:block.anvil.place player @a[distance=..12] ~ ~ ~ 0.35 1.7', damage: 21, speed: -3 },
+    { id: 'simplyswords:icewhisper', name: '爪矛', note: '長，保持距離', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.1', damage: 15.92, speed: -2.7 }
   ]
 ]
 
@@ -109,6 +112,18 @@ function vfLockLeft(player, held) {
   return state.cast + VF_LOCK - now
 }
 
+// Small sparks and a sound in front of the chest. Not end_rod: up close it is a
+// big white square (eg_repair_bench_sparkle.js).
+function vfClick(player, form) {
+  const server = player.getServer()
+  const at = `execute as ${player.getStringUuid()} at @s`
+  server.scheduleInTicks(VF_CLICK, () => {
+    server.runCommandSilent(`${at} run playsound ${form.click}`)
+    server.runCommandSilent(`${at} anchored eyes run particle minecraft:electric_spark ^ ^-0.2 ^0.9 0.12 0.35 0.12 0.2 14`)
+    server.runCommandSilent(`${at} anchored eyes run particle minecraft:dust_color_transition 1 0.85 0.4 0.6 0.25 0.65 1 ^ ^-0.2 ^0.9 0.15 0.4 0.15 0 10`)
+  })
+}
+
 // Returns true when the key press was used, so the hands are not swapped.
 function vfSwitch(player) {
   if (!player || !player.isPlayer() || !player.isShiftKeyDown()) return false
@@ -129,6 +144,7 @@ function vfSwitch(player) {
   }
   player.setStatusMessage(Text.gold(`[鍛造部] ${form.name}：${form.note}`))
   player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run playsound minecraft:item.armor.equip_netherite player @a[distance=..12] ~ ~ ~ 0.8 1.2`)
+  vfClick(player, form)
   return true
 }
 

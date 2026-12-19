@@ -2,7 +2,7 @@
 //
 // docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵. Test branch only, not to
 // be merged. The three weapon models (assets/simplyswords/models/item/) list
-// 11 steps each as overrides on egsf:form_morph, written by
+// 14 steps each as overrides on egsf:form_morph, written by
 // scripts/art/build_triform.py --pack. The value comes from
 // client_scripts/eg_vanguard_forms_morph.js, through global: vanilla method
 // names may not resolve in a startup script.
@@ -12,7 +12,7 @@
 // ClampedItemPropertyFunction (stack, level, entity, seed) -> 0-1. First use:
 // confirm in game. Client only, the dedicated server never fires this event.
 
-const VF_MODEL_ITEMS = ['simplyswords:sunfire', 'simplyswords:hiveheart', 'simplyswords:icewhisper']
+const VF_MODEL_ITEMS = ['simplyswords:sunfire', 'simplyswords:hiveheart', 'simplyswords:icewhisper', 'egsf:triform_shield_probe']
 
 ItemEvents.modelProperties(event => {
   VF_MODEL_ITEMS.forEach(id => {

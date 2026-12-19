@@ -15,7 +15,7 @@
 // FIRST_PERSON_RIGHT_HAND 4 (vanilla 1.20.1). Mojang names in client scripts:
 // eg_chinese_bridge_enable.js.
 
-const VM_MILLIS = 600
+const VM_MILLIS = 750          // MILLIS in scripts/art/build_triform.py
 const VM_FRESH_TICKS = 60       // an older switch is history, do not replay it
 const VM_HAND_UP = 0.35
 const vmStart = {}
@@ -45,9 +45,14 @@ function vmProgress(stack, entity, seed) {
   return done >= 1 ? 0 : Math.max(0.07, done)
 }
 
+// The cosmetic shield is not in the off hand until it has flown back there.
+function vmTarget(stack, entity) {
+  return entity && String(stack.getId()) === 'egsf:triform_shield_probe' ? entity.getMainHandItem() : stack
+}
+
 global.EG_FORM_MORPH = (stack, level, entity, seed) => {
   try {
-    return vmProgress(stack, entity, seed)
+    return vmProgress(vmTarget(stack, entity), entity, seed)
   } catch (e) {
     if (!vmErrorLogged) {
       vmErrorLogged = true

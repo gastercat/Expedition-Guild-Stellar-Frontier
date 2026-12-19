@@ -38,7 +38,7 @@ import uuid
 import numpy as np
 from PIL import Image, ImageDraw
 import preview_weapon
-from weapon_model import CELL, D, bleed, cells, rectangles, sample, shrink
+from weapon_model import CELL, D, cells, rectangles, shrink
 
 S = 21                      # sheet pixels per model unit
 SHIELD_C = (193, 468)       # the sheet pixel at model (8, 8)
@@ -69,18 +69,91 @@ SPIKES = [([(2.4, .8), (3.3, 3), (3.5, 6.5), (2.9, 13.4)], 1.15)]
 ARM = [(.6, .9), (1.6, .7), (2.7, 1.1)]
 
 
-def tier_f(rgb):
-    """F 微塵: plain worn steel. Gold fades to bronze, the blue and violet
-    lights go out; only the sun keeps some warmth."""
-    c = rgb.astype(float) / 255
-    high, low = c.max(-1), c.min(-1)
-    grey = (c * (.35, .45, .2)).sum(-1)
-    warm = np.clip((c[..., 0] - c[..., 2]) * 2.2, 0, 1)[..., None]
-    steel = grey[..., None] * np.array((.93, .97, 1.06))
-    bronze = grey[..., None] * np.array((1.16, .93, .68))
-    cool = steel * .8 + c * .2
-    out = cool * (1 - warm) + (bronze * .8 + c * .2) * warm
-    return np.clip(out * .94, 0, 1) * 255
+# A few flat colours per material, dark to light. Project Maintainer, 2026-12-19:
+# the first version was grey and rough next to Cataclysm's weapons. It had 3185
+# colours at a mean saturation of 0.20; theirs use 9 to 26 at 0.4 to 0.7. So the
+# sheet only decides which material and which step a texel is.
+RAMPS = {
+    'dark': [(17, 15, 36), (31, 28, 60), (50, 45, 92), (76, 69, 130)],
+    'steel': [(62, 74, 118), (106, 124, 172), (160, 180, 216), (212, 226, 244), (248, 252, 255)],
+    'gold': [(98, 42, 22), (170, 86, 26), (232, 146, 36), (255, 204, 78), (255, 244, 180)],
+    'energy': [(26, 78, 200), (44, 150, 250), (126, 224, 255), (232, 252, 255)]}
+
+
+def pick(c, power=True):
+    """Material and step of a sheet colour. Colours painted here stay as they are."""
+    for kind, ramp in RAMPS.items():
+        for step, colour in enumerate(ramp):
+            if max(abs(a - b) for a, b in zip(c, colour)) < 3:
+                return kind, step
+    v, low = max(c) / 255, min(c) / 255
+    s = (v - low) / v if v else 0
+    red, green, blue = (x / 255 for x in c)
+    hue = 0
+    if v > low:
+        d = v - low
+        hue = 60 * ((green - blue) / d % 6 if v == red else (blue - red) / d + 2 if v == green else (red - green) / d + 4)
+    if 8 <= hue <= 62 and s > .24 and v > .24:
+        kind, step = 'gold', ((v - .24) / .76) ** 1.7
+    elif power and 188 <= hue <= 232 and s > .42 and v > .5:
+        kind, step = 'energy', (v - .5) / .5
+    elif v < .44:
+        kind, step = 'dark', v / .44
+    else:
+        kind, step = 'steel', ((v - .44) / .56) ** 1.7
+    ramp = RAMPS[kind]
+    return kind, min(len(ramp) - 1, int(step * len(ramp)))
+
+
+def clean(rgb, mask, w, h, power=True):
+    """Shrinks an area to w x h texels of ramp colours. Returns colour (h x w x 3),
+    coverage, and the texels that glow."""
+    high, wide = mask.shape
+    kinds = np.full((h, w), None, object)
+    cover = np.zeros((h, w))
+    for y in range(h):
+        for x in range(w):
+            box = (slice(int(y * high / h), max(int((y + 1) * high / h), int(y * high / h) + 1)),
+                   slice(int(x * wide / w), max(int((x + 1) * wide / w), int(x * wide / w) + 1)))
+            inside = mask[box]
+            cover[y, x] = inside.mean()
+            if inside.any():
+                kinds[y, x] = pick(np.median(rgb[box][inside], 0), power)
+    # bigger, calmer patches: a texel most of its neighbours disagree with gives
+    # in, and so does one that nobody next to it agrees with
+    for _ in range(2):
+        before = kinds.copy()
+        for y in range(1, h - 1):
+            for x in range(1, w - 1):
+                near = [k for k in before[y - 1:y + 2, x - 1:x + 2].ravel() if k is not None]
+                if before[y, x] is None or before[y, x][0] == 'energy' or len(near) < 8:
+                    continue
+                best = max(set(near), key=lambda k: (near.count(k), k == before[y, x], k))
+                if near.count(best) >= 4 and near.count(before[y, x]) <= 2:
+                    kinds[y, x] = best
+    for _ in range(2):
+        before = kinds.copy()
+        for y in range(h):
+            for x in range(w):
+                if before[y, x] is None:
+                    continue
+                around = [before[j, i] for j, i in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1))
+                          if 0 <= j < h and 0 <= i < w and before[j, i] is not None]
+                if around and before[y, x] not in around:
+                    best = max(set(around), key=lambda k: (around.count(k), -abs(k[1] - before[y, x][1]), k))
+                    kinds[y, x] = best
+    out, glow = np.zeros((h, w, 3)), np.zeros((h, w), bool)
+    ys, xs = np.nonzero([[k is not None for k in row] for row in kinds])
+    for y in range(h):
+        for x in range(w):
+            k = kinds[y, x]
+            if k is None:                       # borrow the nearest colour for half covered cells
+                n = np.argmin((ys - y) ** 2 + (xs - x) ** 2)
+                k = kinds[ys[n], xs[n]]
+            else:
+                glow[y, x] = k[0] == 'energy'
+            out[y, x] = RAMPS[k[0]][k[1]]
+    return out, cover, glow
 
 
 def polygon(size, points):
@@ -94,10 +167,11 @@ class Parts:
 
     def __init__(self):
         self.sheet = np.zeros((ATLAS, ATLAS, 4), 'uint8')
+        self.light = np.zeros((ATLAS, ATLAS), bool)     # texels that glow
         self.x = self.y = self.row = 0
         self.parts = {}
 
-    def put(self, art):
+    def put(self, art, glow=None):
         h, w = art.shape[:2]
         if self.x + w > ATLAS:
             self.x, self.y, self.row = 0, self.y + self.row, 0
@@ -105,8 +179,23 @@ class Parts:
         at = (self.x, self.y)
         self.sheet[at[1]:at[1] + h, at[0]:at[0] + w, :3] = np.rint(np.clip(art, 0, 255))
         self.sheet[at[1]:at[1] + h, at[0]:at[0] + w, 3] = 255
+        if glow is not None:
+            self.light[at[1]:at[1] + h, at[0]:at[0] + w] = glow
         self.x, self.row = self.x + w, max(self.row, h)
         return at
+
+    def shine(self, part, at, size, left, top, half, mirror=False):
+        """The glowing texels once more, full bright, a hair in front of the part."""
+        w, h = size
+        if not self.light[at[1]:at[1] + h, at[0]:at[0] + w].any():
+            return
+        u = [at[0], at[1], at[0] + w, at[1] + h]
+        f, t = [left, top - h / D, 8 - half], [left + w / D, top, 8 + half]
+        faces = {'south': u, 'north': [u[2], u[1], u[0], u[3]]}
+        if mirror:
+            f[0], t[0] = 16 - t[0], 16 - f[0]
+            faces = {s: [v[2], v[1], v[0], v[3]] for s, v in faces.items()}
+        self.parts.setdefault(part, []).append({'from': f, 'to': t, 'faces': {s: (v, 0) for s, v in faces.items()}, 'glow': True, 'light': True})
 
     def relief(self, part, mask, at, left, top, half, mirror=False, glow=False):
         """Boxes half units thick each way around z = 8, like weapon_model."""
@@ -157,8 +246,8 @@ def flat(b, rgb, points, centre, axis_edge=None):
     else:
         mask = polygon(size, [(x - off[0], y - off[1]) for x, y in points])
     art = rgb[off[1]:off[1] + size[1], off[0]:off[0] + size[0]]
-    texels, cover = sample(art, mask, (right - left) * CELL, (low - up) * CELL)
-    at = b.put(bleed(texels, cover))
+    texels, cover, glow = clean(art, mask, (right - left) * CELL, (low - up) * CELL)
+    at = b.put(texels, glow & (cover > .4))
     return at, cells(cover, .45), 8 + left * CELL / D, 8 - up * CELL / D
 
 
@@ -173,34 +262,38 @@ def build(path):
     big = [(193 + (x - 193) * 1.1, 436 + (y - 436) * 1.08) for x, y in SUN]
     hole = polygon(sheet.size, big)
     yy, xx = np.mgrid[:941, :1672]
-    plain[hole] = (50, 48, 72)
+    plain[hole] = RAMPS['dark'][1]
     ring = hole & (np.abs(np.hypot(xx - 193, yy - 436) - 52) < 5)
-    plain[ring] = (122, 118, 146)
+    plain[ring] = RAMPS['steel'][0]
     shaft = (np.abs(xx - 193) < 23) & (yy > 330) & (yy < 560)
-    plain[shaft] = (58, 55, 80)
-    plain[shaft & (np.abs(xx - 193) > 17)] = (112, 108, 134)
-    plain[shaft & (np.abs(xx - 193) < 5)] = (96, 150, 220)
-    plain = tier_f(plain)
+    plain[shaft] = RAMPS['dark'][1]
+    plain[shaft & (np.abs(xx - 193) > 15)] = RAMPS['steel'][1]
+    plain[shaft & (np.abs(xx - 193) < 5)] = RAMPS['energy'][1]
 
     for name, points in (('upper', UPPER), ('lower', LOWER)):
         at, grid, left, top = flat(b, plain, points, SHIELD_C)
         for side in ('left', 'right'):
             b.relief(f'{name}_{side}', grid, at, left, top, .5, side == 'right')
             b.relief(f'{name}_{side}', shrink(grid), at, left, top, .8, side == 'right')
+            b.shine(f'{name}_{side}', at, (grid.shape[1] * CELL, grid.shape[0] * CELL), left, top, .84, side == 'right')
     at, grid, left, top = flat(b, plain, SPINE, SHIELD_C)
     b.relief('spine', grid, at, left, top, .9)
+    b.shine('spine', at, (grid.shape[1] * CELL, grid.shape[0] * CELL), left, top, .94)
 
-    at, grid, left, top = flat(b, tier_f(raw), SUN, (SHIELD_C[0], 436))
+    at, grid, left, top = flat(b, raw, SUN, (SHIELD_C[0], 436))
     b.relief('sun', grid, at, left, top, 1.15)
     b.relief('sun', shrink(grid), at, left, top, 1.35)
-    warm = raw.astype(float) * (.97, .9, .78)
-    n = 12                                      # texels: the glowing disc, 3 units
-    disc = sample(warm[436 - 32:436 + 32, 193 - 32:193 + 32], np.ones((64, 64), bool), n, n)[0]
-    at = b.put(disc)
+    # the glowing disc: flat rings, white in the middle
+    n = 12                                      # texels, 3 units
+    ring = np.hypot(*(np.mgrid[:n, :n] - (n - 1) / 2))
+    disc = np.array(RAMPS['gold'], float)[np.where(ring < 1.6, 4, np.where(ring < 3.3, 3, np.where(ring < 4.9, 2, 1)))]
+    disc[ring < .8] = 255
+    at = b.put(disc, ring < 5.9)
     for half, depth in ((1, 1.75), (1.5, 1.55)):
         k = int(half * D)
         b.box('sun', (8 - half, 8 - half, 8 - depth), (8 + half, 8 + half, 8 + depth),
               (at[0] + n // 2 - k, at[1] + n // 2 - k, at[0] + n // 2 + k, at[1] + n // 2 + k), True)
+        b.parts['sun'][-1]['light'] = True
 
     # the sword leans a little on the sheet: stand it up first
     turn = math.radians(SWORD_TILT)
@@ -208,7 +301,6 @@ def build(path):
         dx, dy = p[0] - SWORD_C[0], p[1] - SWORD_C[1]
         return SWORD_C[0] + dx * math.cos(turn) + dy * math.sin(turn) * 1, SWORD_C[1] - dx * math.sin(turn) * 1 + dy * math.cos(turn)
     straight = np.array(sheet.rotate(SWORD_TILT, Image.BICUBIC, center=SWORD_C))
-    straight = tier_f(straight)
     # one side mirrored onto the other: the sheet's sparkles cross the blade's
     # left side and the guard's right tip is drawn longer
     c = SWORD_C[0]
@@ -221,14 +313,32 @@ def build(path):
         half_mask = mask.copy()
         for d in reach:
             half_mask[:, int(c - .5 - good * d)] = mask[:, int(c + .5 + good * d)]
+        off = np.abs(xx - c)
+        if name == 'blade':
+            # light edge, bevel, dark groove, a line of light down the middle
+            rows = np.arange(941)[:, None]
+            wide = half_mask.sum(1)[:, None] / 2            # half the blade's width in this row
+            steel_part = half_mask & (rows < 476)
+            whole[steel_part] = RAMPS['steel'][4]
+            whole[steel_part & (off < wide - 6)] = RAMPS['steel'][3]
+            whole[steel_part & (off < wide - 6) & (xx > c)] = RAMPS['steel'][2]
+            whole[steel_part & (off < 16) & (wide > 24)] = RAMPS['dark'][0]
+            whole[steel_part & (off < 10.5) & (wide > 24)] = RAMPS['dark'][2]
+            whole[steel_part & (off < 5.3) & (wide > 24)] = RAMPS['energy'][1]
+        else:
+            grip = half_mask & (yy > 588) & (yy < 660)
+            whole[grip] = RAMPS['dark'][2]
+            whole[grip & (((yy - 588) // 5.25) % 4 < 1)] = RAMPS['gold'][1]
+            whole[grip & (xx > c) & (((yy - 588) // 5.25) % 4 >= 1)] = RAMPS['dark'][1]
         at, grid, left, top = flat(b, whole, half_mask, SWORD_C)
         b.relief(name, grid, at, left, top, half)
         b.relief(name, shrink(grid), at, left, top, half + .35)
+        b.shine(name, at, (grid.shape[1] * CELL, grid.shape[0] * CELL), left, top, half + .39)
 
     draw_claws(b)
 
     # chain: links between the claws' hub and the shaft, only out in the spear
-    steel = np.array([[(150, 152, 164), (104, 106, 120)], [(86, 88, 102), (52, 54, 68)]], float)
+    steel = np.array([[RAMPS['steel'][3], RAMPS['steel'][1]], [RAMPS['steel'][1], RAMPS['dark'][2]]], float)
     at = b.put(np.repeat(np.repeat(steel, 2, 0), 2, 1))
     for i in range(15):                         # hangs from the hub, back to the shaft
         a = math.pi * (i + .5) / 15
@@ -280,23 +390,31 @@ def draw_claws(b):
         width = half * np.where(share < .3, .55 + 1.5 * share, 1 - (np.clip(share - .3, 0, .7) / .7) ** 1.45)
         body = np.abs(off) < np.maximum(width, .12) * (share < .999)
         blade = np.zeros_like(art)
-        blade[:] = (138, 140, 160)
-        blade[off > 0] = (196, 200, 216)
-        blade[np.abs(off) < .14] = (240, 242, 250)
-        blade[(off < 0) & (np.abs(off) > width - .3)] = (78, 77, 98)
+        blade[:] = RAMPS['steel'][1]
+        blade[off > 0] = RAMPS['steel'][3]
+        blade[np.abs(off) < .16] = RAMPS['steel'][4]
+        blade[(off < 0) & (np.abs(off) > width - .3)] = RAMPS['dark'][3]
         art[body] = blade[body]
         mask |= body
     share, off = along(ARM)
     arm = (np.abs(off) < .62) & (share > 0) & (share < 1)
-    art[arm] = (176, 136, 90)
-    art[arm & (off < -.1)] = (112, 82, 58)
-    art[arm & (np.abs(off) > .46)] = (52, 42, 48)
+    art[arm] = RAMPS['gold'][2]
+    art[arm & (off < -.1)] = RAMPS['gold'][1]
+    art[arm & (np.abs(off) > .46)] = RAMPS['gold'][0]
     mask |= arm
-    texels, cover = sample(art, mask, wide * D, high * D, 1, 1)
-    at, grid = b.put(bleed(texels, cover)), cells(cover, .36)
+    texels, cover, _ = clean(art, mask, wide * D, high * D, False)
+    at, grid = b.put(texels), cells(cover, .36)
     for side in ('left', 'right'):
         b.relief(f'claw_{side}', grid, at, 8 - wide, 8 + high, .5, side == 'right')
         b.relief(f'claw_{side}', shrink(grid), at, 8 - wide, 8 + high, .85, side == 'right')
+
+
+def ease(t):
+    return t * t * (3 - 2 * t)
+
+
+def step(v):
+    return round(v / 22.5) * 22.5
 
 
 # ---- poses -------------------------------------------------------------------
@@ -305,6 +423,7 @@ PIVOT = {'upper_left': (4, 12, 8), 'upper_right': (12, 12, 8), 'lower_left': (5,
          'spine': (8, 8, 8), 'sun': (8, 8, 8), 'blade': (8, 8, 8), 'hilt': (8, 8, 8), 'chain': (8, 8, 8),
          'claw_left': (6.5, 9, 8), 'claw_right': (9.5, 9, 8)}
 HIDDEN = None
+SHIELD = ('upper_left', 'upper_right', 'lower_left', 'lower_right', 'spine', 'sun', 'claw_left', 'claw_right')
 FORMS = {
     'sword_shield': {
         'upper_left': ((-9, 0, 0), (0, 0)), 'upper_right': ((-9, 0, 0), (0, 0)),
@@ -325,6 +444,59 @@ FORMS = {
         'spine': ((0, -3.6, 0), (180, 0)), 'sun': ((0, 5.5, 0), (0, 0)),
         'blade': ((0, 7.5, 0), (0, 0)), 'hilt': ((0, -14.6, 0), (0, 0)), 'chain': ((0, -2.5, 0), (0, 0))},
 }
+
+
+STEPS = 15
+MILLIS = 750                                # 15 ticks; also in eg_vanguard_forms_morph.js,
+                                            # and the arms in assets/egsf/player_animation/triform_*.json
+GUARD = 5.5                                 # the shield's height beside the sword
+FAR = 10                                    # how far to the left hand, along z
+
+
+def whole_shield(angle, off, up, squeeze, exact):
+    """The shield as one piece, turned in its own plane, off to the left hand.
+    Hanging arms turn a held item so that its z axis points at the other hand."""
+    angle = angle if exact else step(angle)
+    a, out = math.radians(angle), {}
+    for name in SHIELD:
+        x, y = PIVOT[name][0] - 8, PIVOT[name][1] - 8 + (1.5 if name == 'sun' else 0)
+        spikes = name.startswith('claw')            # folded behind, they stay upright
+        px, py = x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)
+        if spikes:
+            px, py = x, y - 4
+        px -= math.copysign(squeeze, px) if abs(px) > 1 else 0
+        out[name] = ((8 + px - PIVOT[name][0], 8 + py + up - PIVOT[name][1], off - (1.5 if spikes else 0)),
+                     (0, 0 if spikes else angle))
+    return out
+
+
+def span(t, start, stop):
+    return ease(min(1, max(0, (t - start) / (stop - start))))
+
+
+def change(index, t, exact=False):
+    """Poses of change 0 (shield onto the sword), 1 (greatsword to spear) or
+    2 (spear back to sword and shield), t from 0 to 1."""
+    great, spear = FORMS['greatsword'], FORMS['claw_spear']
+    sword = {'blade': ((0, -14, 0), (0, 0)), 'hilt': ((0, -14, 0), (0, 0)), 'chain': None}
+    if index == 1:
+        return between(great, spear, t)
+    if index == 0:
+        # turn it upside down on the way over, dock it, then everything locks
+        turn, near, lock = span(t, 0, .5), span(t, .3, .66), span(t, .66, .92)
+        out = whole_shield(180 * turn, FAR * (1 - near), GUARD + (-2.5 - GUARD) * near, lock, exact)
+        mix = lambda p, q, k: tuple(a + (b - a) * k for a, b in zip(p, q))
+        low = out['sun'][0]
+        out['sun'] = (mix(low, (0, -11, 0), lock), (0, 0))
+        for name in ('claw_left', 'claw_right'):
+            out[name] = (mix(out[name][0], great[name][0], near), (0, 0))
+        out['blade'] = (mix(sword['blade'][0], great['blade'][0], span(t, .6, .88)), (0, 0))
+        out['hilt'], out['chain'] = sword['hilt'], None
+        return out
+    # the claws fold into the greatsword, then the docking runs backwards
+    if t < .4:
+        return between(spear, great, t / .4)
+    return change(0, 1 - (t - .4) / .6, exact)
 
 
 def rotation(axis, degrees):
@@ -354,11 +526,7 @@ def quarter(e, axis, turns, pivot):
                 shift = match[0]
                 assert all(match[i] == (i + shift) % 4 for i in range(4))
                 faces[new] = (uv, (r + shift) % 4)
-    return {'from': list(f), 'to': list(t), 'faces': faces, 'glow': e['glow']}
-
-
-def step(v):
-    return round(v / 22.5) * 22.5
+    return {**e, 'from': list(f), 'to': list(t), 'faces': faces}
 
 
 def place(e, pivot, move, turn):
@@ -393,13 +561,9 @@ def to_model(b, poses):
                 j['rotation'] = {'origin': [round(float(v), 3) for v in p['rotation']['origin']], 'axis': p['rotation']['axis'], 'angle': p['rotation']['angle']}
             if p['glow']:
                 j['forge_data'] = {'block_light': 15, 'sky_light': 15}
-            j['faces'] = {s: {'uv': [v * 16 / ATLAS for v in uv], 'texture': '#0', **({'rotation': r * 90} if r else {})} for s, (uv, r) in p['faces'].items()}
+            j['faces'] = {s: {'uv': [v * 16 / ATLAS for v in uv], 'texture': '#1' if e.get('light') else '#0', **({'rotation': r * 90} if r else {})} for s, (uv, r) in p['faces'].items()}
             elements.append(j)
-    return {'credit': 'Expedition Guild, scripts/art/build_triform.py', 'texture_size': [ATLAS, ATLAS], 'textures': {'0': 'triform'}, 'elements': elements}
-
-
-def ease(t):
-    return t * t * (3 - 2 * t)
+    return {'credit': 'Expedition Guild, scripts/art/build_triform.py', 'texture_size': [ATLAS, ATLAS], 'textures': {'0': 'triform', '1': 'triform_light'}, 'elements': elements}
 
 
 # when each part starts and stops moving, 0-1: a mechanism, not a cross fade
@@ -417,8 +581,6 @@ def between(a, b, t):
             continue
         (m0, r0), (m1, r1) = a[name], b[name]
         move = [p + (q - p) * k for p, q in zip(m0, m1)]
-        if r0[0] != r1[0]:                      # plates swing out while they flip
-            move[2] += 5 * math.sin(math.pi * k)
         flip = roll = k
         if r0[0] != r1[0] and r0[1] != r1[1]:   # one axis at a time
             first, second = min(1, k / .6), max(0, (k - .6) / .4)
@@ -436,7 +598,7 @@ def uid(*key):
 def to_bbmodel(b, png):
     """One bone per part, at rest as sword and shield; two animations."""
     import base64
-    rest = FORMS['sword_shield']
+    rest = change(0, 0, True)
     elements, outliner = [], []
     for name, boxes in b.parts.items():
         move = (rest[name] or ((0, 0, 0), (0, 0)))[0]
@@ -456,9 +618,9 @@ def to_bbmodel(b, png):
         for name in b.parts:
             keys = []
             base = (rest[name] or ((0, 0, 0), (0, 0)))[0]
-            for i in range(13):
-                t = i / 12
-                pose = between(FORMS[a], FORMS[z], t)[name]
+            for i in range(STEPS + 1):
+                t = i / STEPS
+                pose = change(n, t, True)[name]
                 data = {'rotation': (0, 0, 0), 'position': (0, 0, 0), 'scale': (0, 0, 0) if pose is None else (1, 1, 1)}
                 if pose:
                     data['position'] = [pose[0][k] - base[k] for k in range(3)]
@@ -467,31 +629,42 @@ def to_bbmodel(b, png):
                     data['rotation'][0] *= -1
                 for channel, v in data.items():
                     keys.append({'channel': channel, 'data_points': [{k: f'{float(x):.4f}' for k, x in zip('xyz', v)}], 'uuid': uid(n, name, i, channel),
-                                 'time': round(t * .6, 3), 'color': -1, 'interpolation': 'linear'})
+                                 'time': round(t * MILLIS / 1000, 3), 'color': -1, 'interpolation': 'linear'})
             animators[uid('bone', name)] = {'name': name, 'type': 'bone', 'keyframes': keys}
-        animations.append({'uuid': uid('animation', n), 'name': f'{n + 1}_{a}_to_{z}', 'loop': 'hold', 'override': False, 'length': .6, 'snapping': 20,
+        animations.append({'uuid': uid('animation', n), 'name': f'{n + 1}_{a}_to_{z}', 'loop': 'hold', 'override': False, 'length': MILLIS / 1000, 'snapping': 20,
                            'selected': n == 0, 'anim_time_update': '', 'blend_weight': '', 'start_delay': '', 'loop_delay': '', 'animators': animators})
-    return {'meta': {'format_version': '4.10', 'model_format': 'free', 'box_uv': False}, 'name': 'vanguard_triform_v5', 'resolution': {'width': ATLAS, 'height': ATLAS},
+    return {'meta': {'format_version': '4.10', 'model_format': 'free', 'box_uv': False}, 'name': 'vanguard_triform_v6', 'resolution': {'width': ATLAS, 'height': ATLAS},
             'elements': elements, 'outliner': outliner,
             'textures': [{'name': 'triform.png', 'id': '0', 'uuid': uid('texture'), 'width': ATLAS, 'height': ATLAS, 'uv_width': ATLAS, 'uv_height': ATLAS,
                           'render_mode': 'default', 'internal': True, 'saved': False, 'source': 'data:image/png;base64,' + base64.b64encode(png).decode()}],
             'animations': animations}
 
 
+def light_frames(b):
+    """The glowing texels alone: a wave of light runs up the weapon."""
+    if not hasattr(b, 'frames'):
+        yy = np.mgrid[:ATLAS, :ATLAS][0]
+        blue = b.sheet[..., 2].astype(int) > b.sheet[..., 0].astype(int) + 40
+        low, high = np.array(RAMPS['energy'][1], float), np.array((214, 248, 255.))
+        b.frames = []
+        for i in range(8):
+            f = b.sheet.copy()
+            wave = (.5 + .5 * np.cos(2 * math.pi * (yy / 22 + i / 8))) ** 2
+            flow = low + (high - low) * wave[..., None]
+            warm = f[..., :3] + (22 * wave - 6)[..., None]
+            f[..., :3] = np.clip(np.where(blue[..., None], flow, warm), 0, 255)
+            f[~b.light] = 0
+            b.frames.append(f)
+    return b.frames
+
+
 # ---- the probe's models --------------------------------------------------------
 # item of each form, and where the hand holds it (model y, at x = z = 8)
 PROBE = [('sword_shield', 'simplyswords:sunfire', -9.5), ('greatsword', 'simplyswords:hiveheart', -9.5),
          ('claw_spear', 'simplyswords:icewhisper', -4.5)]
-SHIELD = ('upper_left', 'upper_right', 'lower_left', 'lower_right', 'spine', 'sun', 'claw_left', 'claw_right')
-STEPS = 12
 # Where vanilla puts the middle of a handheld item's grip, in hand space, and
 # how it turns the sprite. Our weapons stand upright, the sprite leans 45 degrees.
 HAND = {'thirdperson_righthand': ((0, -1.5, 1.4), 55, 1.3), 'firstperson_righthand': ((1.1, -2.5, -1), 25, 1.0)}
-
-
-def in_hand(poses):
-    """The sword's hilt where the other forms have theirs, shield beside it."""
-    return {n: pose and (tuple(m + d for m, d in zip(pose[0], (-8, -11, 0))), pose[1]) for n, pose in poses.items()}
 
 
 def display(grip, low, high):
@@ -517,7 +690,7 @@ def extent(model):
 
 def game_model(b, poses, shown):
     m = to_model(b, poses)
-    m['textures'] = {'0': 'egsf:item/vanguard_triform', 'particle': 'egsf:item/vanguard_triform'}
+    m['textures'] = {'0': 'egsf:item/vanguard_triform', '1': 'egsf:item/vanguard_triform_light', 'particle': 'egsf:item/vanguard_triform'}
     m['gui_light'] = 'front'
     used = [v for e in m['elements'] for v in e['from'] + e['to']]
     assert -16 <= min(used) and max(used) <= 32, ('out of range', min(used), max(used))
@@ -532,9 +705,14 @@ def write_pack(b):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'w') as f:
             json.dump(model, f, separators=(',', ':'))
-    Image.fromarray(b.sheet).save(f'{root}/egsf/textures/item/vanguard_triform.png')
-    poses = {n: in_hand(FORMS[n]) if n == 'sword_shield' else FORMS[n] for n, _, _ in PROBE}
-    rest = {n: ({k: None if k in SHIELD else v for k, v in p.items()} if n == 'sword_shield' else p) for n, p in poses.items()}
+    texture = f'{root}/egsf/textures/item/vanguard_triform'
+    Image.fromarray(b.sheet).save(f'{texture}.png')
+    Image.fromarray(np.vstack(light_frames(b))).save(f'{texture}_light.png')
+    with open(f'{texture}_light.png.mcmeta', 'w') as f:
+        json.dump({'animation': {'frametime': 2, 'interpolate': True}}, f, indent=2)
+        f.write('\n')
+    rest = {'sword_shield': {**{n: None for n in SHIELD}, **change(2, 1), **{n: None for n in SHIELD}},
+            'greatsword': FORMS['greatsword'], 'claw_spear': FORMS['claw_spear']}
     ends = {n: (grip, *extent(to_model(b, rest[n]))) for n, _, grip in PROBE}
     for i, (name, item, grip) in enumerate(PROBE):
         before = PROBE[i - 1][0]                    # the form it comes from
@@ -542,18 +720,23 @@ def write_pack(b):
         for s in range(1, STEPS):
             k = ease(s / STEPS)
             shown = display(*(p + (q - p) * k for p, q in zip(ends[before], ends[name])))
-            save('egsf', f'triform/{name}_{s}', game_model(b, between(poses[before], poses[name], s / STEPS), shown))
+            save('egsf', f'triform/{name}_{s}', game_model(b, change((i - 1) % 3, s / STEPS), shown))
             overrides.append({'predicate': {'egsf:form_morph': round(s / STEPS - .02, 3)}, 'model': f'egsf:item/triform/{name}_{s}'})
         model = game_model(b, rest[name], display(*ends[name]))
         model['overrides'] = overrides
         save(*item.split(':'), model)
     # the shield on its own, for the off hand; only its looks
     alone = {n: ((lambda m, r: ((m[0] + 9, m[1], m[2]), r))(*FORMS['sword_shield'][n]) if n in SHIELD else None) for n in b.parts}
-    save('egsf', 'triform_shield_model', game_model(b, alone, {
-        'thirdperson_righthand': {'rotation': [90, 90, 0], 'translation': [1.5, 0, 3], 'scale': [.8] * 3},
-        'firstperson_righthand': {'rotation': [0, 170, 5], 'translation': [0, 2, 0], 'scale': [.6] * 3},
+    shield = game_model(b, alone, {
+        # as tall in the hand as 烈焰壁壘 (28 units), and as the parts of the greatsword
+        'thirdperson_righthand': {'rotation': [90, 90, 0], 'translation': [2.5, 0, 5], 'scale': [1.3] * 3},
+        'firstperson_righthand': {'rotation': [0, 170, 5], 'translation': [1, 3, 0], 'scale': [1] * 3},
         'gui': {'scale': [.72] * 3}, 'fixed': {'rotation': [0, 180, 0], 'scale': [.72] * 3},
-        'ground': {'translation': [0, 3, 0], 'scale': [.4] * 3}}))
+        'ground': {'translation': [0, 3, 0], 'scale': [.5] * 3}})
+    # gone while its parts are still flying back from the main hand
+    shield['overrides'] = [{'predicate': {'egsf:form_morph': .01}, 'model': 'egsf:item/triform/nothing'}]
+    save('egsf', 'triform_shield_model', shield)
+    save('egsf', 'triform/nothing', {'textures': {'particle': 'egsf:item/vanguard_triform'}, 'elements': []})
 
 
 # ---- pictures ------------------------------------------------------------------
@@ -563,12 +746,12 @@ def main():
     os.makedirs(out, exist_ok=True)
     b = build(sys.argv[1])
     Image.fromarray(b.sheet).save(f'{out}/triform.png')
-    preview_weapon.texture = lambda model, key: b.sheet
+    preview_weapon.texture = lambda model, key: light_frames(b)[0] if key == '#1' else b.sheet
     counts = {n: len(p) for n, p in b.parts.items()}
     print('boxes per part', counts, 'total', sum(counts.values()), 'sheet rows', b.y + b.row)
     with open(f'{out}/triform.png', 'rb') as f:
         png = f.read()
-    with open(f'{out}/vanguard_triform_v5.bbmodel', 'w') as f:
+    with open(f'{out}/vanguard_triform_v6.bbmodel', 'w') as f:
         json.dump(to_bbmodel(b, png), f)
     paper, centre = (38, 36, 56), np.array([8, 8, 8.])
     front, angled = np.eye(3), preview_weapon.rot('x', 10) @ preview_weapon.rot('y', -32)
@@ -584,17 +767,16 @@ def main():
             picture.paste(preview_weapon.render(model, turn, 14.5, (620, 720), centre, paper), (i * 620, j * 720))
     picture.save(f'{out}/forms.png')
     frames, hold = [], 14
-    order = ['sword_shield', 'greatsword', 'claw_spear', 'sword_shield']
-    for a, z in zip(order, order[1:]):
+    for a in range(3):
         for i in range(STEPS):
-            model = to_model(b, between(FORMS[a], FORMS[z], i / STEPS))
+            model = to_model(b, change(a, i / STEPS))
             used = [v for e in model['elements'] for v in e['from'] + e['to']]
             if min(used) < -16 or max(used) > 32:
-                print('out of range in game:', a, z, i, min(used), max(used))
+                print('out of range in game:', a, i, min(used), max(used))
             frame = preview_weapon.render(model, angled, 11, (560, 600), centre, paper)
             frames += [frame] * (hold if i == 0 else 1)
     frames[0].save(f'{out}/transform.gif', save_all=True, append_images=frames[1:], duration=50, loop=0)
-    moving = [f for k, f in enumerate(frames) if k in (0, 16, 18, 20, 22, 24, 26, 41, 43, 45, 47, 52)]
+    moving = [f for k, f in enumerate(frames) if k in (0, 16, 18, 20, 22, 24, 26, 44, 47, 50, 53, 56)]
     strip = Image.new('RGB', (6 * 280, 2 * 300), paper)
     for k, f in enumerate(moving[:12]):
         strip.paste(f.resize((280, 300)), (k % 6 * 280, k // 6 * 300))
