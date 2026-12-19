@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image
 
 SIZE, INNER, OUTER, GAP = 160, 32, 76, 1.2
-OUT = 'kubejs/assets/egsf/textures/gui/triform_wheel.png'
+OUT = 'kubejs/assets/egsf/textures/gui/triform_wheel_{}.png'   # by number of parts
 
 
 def main(forms):
@@ -33,7 +33,7 @@ def main(forms):
         own = plate & (angle // (360 / forms) == i)
         frames[i + 1][own] = np.stack([60 + 0 * r, 170 + 40 * shade, 210 + 25 * shade, 60 + 90 * shade ** 2], -1)[own]
         frames[i + 1][own & rim] = (150, 240, 250, 255)
-    Image.fromarray(np.hstack(frames)).save(OUT)
+    Image.fromarray(np.hstack(frames)).save(OUT.format(forms))
 
 
 if __name__ == '__main__':

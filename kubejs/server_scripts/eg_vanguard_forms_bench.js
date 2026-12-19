@@ -1,0 +1,164 @@
+// Expedition Guild: PROBE, picking the four forms at the transform bench
+//
+// docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵. Test branch only, not to
+// be merged. Right-click the bench with the weapon in hand. The upper row is
+// what it carries, in the order of the wheel; click one to pick that place, then
+// click a form in the lower row to put it there. A form that is carried already
+// changes places with it, so there are always four different ones. Every click
+// counts at once.
+//
+// The screen is KubeJS' chest screen, but not player.openChestGUI(...): that
+// empties the player's whole inventory while it is open and puts it back later
+// (ServerPlayerKJS#captureInventory, kubejs-forge-2001.6.5-build.26, javap -c),
+// so the weapon would be gone from the hand, and everything from the player if
+// the server died. The same menu is built here with the real inventory shown
+// below it: with playerSlots, CustomChestMenu ignores clicks on those slots.
+// SimpleMenuProvider and ServerPlayer#openMenu are vanilla. First use: confirm
+// in game.
+
+const VL_BENCH = 'egsf:transform_bench'
+const VL_DATA = Java.loadClass('dev.latvian.mods.kubejs.gui.chest.ChestMenuData')
+const VL_MENU = Java.loadClass('dev.latvian.mods.kubejs.gui.chest.CustomChestMenu')
+const VL_PROVIDER = Java.loadClass('net.minecraft.world.SimpleMenuProvider')
+const VL_PLACES = [1, 3, 5, 7]     // columns of the upper row
+const VL_ROWS = 5
+const VL_CARRIED = 1               // rows
+const VL_MARK = 2
+const VL_FORMS = 3
+
+function vfLoadout(stack, count) {
+  return global.EG_FORM_LOADOUT(stack.nbt ? stack.nbt.getString('EgForms') : '', count)
+}
+
+function vfWriteLoadout(stack, list) {
+  const tag = stack.nbt ? stack.nbt.copy() : VF_TAG_PARSER.parseTag('{}')
+  tag.putString('EgForms', list.join(','))
+  stack.nbt = tag
+}
+
+function vlText(text, colour) {
+  return `'${JSON.stringify({ text: text, color: colour, italic: false })}'`
+}
+
+function vlIcon(id, name, lore, shines, tier) {
+  const stack = Item.of(id)
+  stack.nbt = VF_TAG_PARSER.parseTag(`{${tier ? `EgTier:"${tier}",` : ''}${shines ? 'Enchantments:[{}],' : ''}HideFlags:127,display:{Name:${vlText(name, 'gold')},Lore:[${lore.map(line => vlText(line, 'gray')).join(',')}]}}`)
+  return stack
+}
+
+function vlColumn(count, index) {
+  return 4 - Math.floor(count / 2) + index
+}
+
+// Draws the whole screen from the weapon in hand.
+function vlPaint(gui, player, state) {
+  const held = player.getMainHandItem()
+  const found = vfFind(held)
+  if (!found) return
+  const list = vfLoadout(held, found.set.length)
+  const tier = held.nbt ? String(held.nbt.getString('EgTier')) : ''
+  const pane = vlIcon('minecraft:gray_stained_glass_pane', ' ', [], false, '')
+  for (let y = 0; y < VL_ROWS; y++) {
+    for (let x = 0; x < 9; x++) gui.getSlot(x, y).setItem(pane)
+  }
+  list.forEach((number, place) => {
+    const form = found.set[number]
+    const here = place === state.place
+    gui.getSlot(VL_PLACES[place], VL_CARRIED).setItem(vlIcon(form.id, `第 ${place + 1} 格：${form.name}`, [form.note, here ? '正在換這一格' : '點一下，換這一格'], here, tier))
+    if (here) gui.getSlot(VL_PLACES[place], VL_MARK).setItem(vlIcon('minecraft:lime_stained_glass_pane', '正在換這一格', ['從下面挑一個型態'], false, ''))
+  })
+  found.set.forEach((form, number) => {
+    const place = list.indexOf(number)
+    gui.getSlot(vlColumn(found.set.length, number), VL_FORMS).setItem(vlIcon(form.id, form.name, [form.note, place < 0 ? `點一下，裝進第 ${state.place + 1} 格` : place === state.place ? '已經在這一格' : `在第 ${place + 1} 格，點一下對調`], place >= 0, tier))
+  })
+}
+
+function vlPick(gui, player, state, place) {
+  state.place = place
+  vlSound(player, 'minecraft:ui.button.click', 0.5, 1.2)
+  vlPaint(gui, player, state)
+}
+
+// Returns false when the weapon is no longer in the hand.
+function vlPlace(gui, player, state, number) {
+  const held = player.getMainHandItem()
+  const found = vfFind(held)
+  if (!found || !found.set[number]) return false
+  const list = vfLoadout(held, found.set.length)
+  const at = list.indexOf(number)
+  if (at === state.place) return true
+  if (at >= 0) list[at] = list[state.place]
+  list[state.place] = number
+  vfWriteLoadout(held, list)
+  // the form in hand was taken out: hold the new one instead
+  if (list.indexOf(found.index) < 0) vfChange(player, number)
+  vlSound(player, 'minecraft:block.smithing_table.use', 0.8, 1.2)
+  vlPaint(gui, player, state)
+  return true
+}
+
+function vlSound(player, sound, volume, pitch) {
+  player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run playsound ${sound} player @s ~ ~ ~ ${volume} ${pitch}`)
+}
+
+function vlGuard(label, action) {
+  try {
+    action()
+  } catch (e) {
+    console.error(`[eg_vanguard_forms_bench] ${label}: ${e}`)
+  }
+}
+
+function vlBuild(player) {
+  const gui = new VL_DATA(player, Text.of('變形配置台'), VL_ROWS)
+  const state = { place: 0 }
+  const count = vfFind(player.getMainHandItem()).set.length
+  gui.playerSlots = true
+  gui.capturedInventory = player.getInventory()
+  for (let place = 0; place < Math.min(VL_PLACES.length, count); place++) vlPlaceButton(gui, player, state, place)
+  for (let number = 0; number < count; number++) vlFormButton(gui, player, state, number, count)
+  vlPaint(gui, player, state)
+  return gui
+}
+
+function vlPlaceButton(gui, player, state, place) {
+  gui.getSlot(VL_PLACES[place], VL_CARRIED).setLeftClicked(click => vlGuard('pick', () => vlPick(gui, player, state, place)))
+}
+
+function vlFormButton(gui, player, state, number, count) {
+  gui.getSlot(vlColumn(count, number), VL_FORMS).setLeftClicked(click => vlGuard('place', () => {
+    if (!vlPlace(gui, player, state, number)) player.closeContainer()
+  }))
+}
+
+function vlOpen(player) {
+  const gui = vlBuild(player)
+  player.openMenu(new VL_PROVIDER((id, inventory, who) => new VL_MENU(id, gui), gui.title))
+}
+
+// Cancelling the click on the block does not stop the weapon's own right
+// click, which arrives right after it: see eg_guild_repair.js. The skills ask
+// vlAtBench first.
+const vlClicks = {}
+
+function vlAtBench(player) {
+  const last = vlClicks[String(player.getStringUuid())]
+  return last !== undefined && player.getServer().getTickCount() - last <= 1
+}
+
+function vlClicked(event) {
+  const player = event.player
+  vlClicks[String(player.getStringUuid())] = player.getServer().getTickCount()
+  if (String(event.hand) !== 'MAIN_HAND') return
+  if (!vfFind(player.getMainHandItem())) {
+    player.setStatusMessage(Text.gold('[鍛造部] 拿著變形神兵點配置台，就能選要帶哪四個型態。'))
+    return
+  }
+  if (vfStateOf(player).busy > player.getServer().getTickCount()) return
+  vlOpen(player)
+}
+
+BlockEvents.rightClicked(VL_BENCH, event => {
+  vlGuard('open', () => vlClicked(event))
+  event.cancel()
+})

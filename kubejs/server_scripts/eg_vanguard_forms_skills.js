@@ -585,6 +585,11 @@ function skSwingFlames(player) {
 }
 
 // ---- events
+// A right click on the transform bench is not meant for the weapon.
+function skUse(player, skill) {
+  if (!vlAtBench(player)) skill(player)
+}
+
 function skGuard(label, action) {
   try {
     action()
@@ -609,10 +614,10 @@ function skIsShieldEntity(entity) {
 
 global.EG_FORM_BLOCKED = (entity, source, amount) => skGuard('block', () => skBlocked(entity, source, amount))
 
-ItemEvents.rightClicked('egsf:triform_greatsword', event => skGuard('sweep', () => skSweep(event.player)))
-ItemEvents.rightClicked('egsf:triform_spear', event => skGuard('thrust', () => skThrust(event.player)))
-ItemEvents.rightClicked('egsf:triform_chain', event => skGuard('whirl', () => skWhirl(event.player)))
-ItemEvents.rightClicked('egsf:triform_banner', event => skGuard('plant', () => skPlant(event.player)))
+ItemEvents.rightClicked('egsf:triform_greatsword', event => skGuard('sweep', () => skUse(event.player, skSweep)))
+ItemEvents.rightClicked('egsf:triform_spear', event => skGuard('thrust', () => skUse(event.player, skThrust)))
+ItemEvents.rightClicked('egsf:triform_chain', event => skGuard('whirl', () => skUse(event.player, skWhirl)))
+ItemEvents.rightClicked('egsf:triform_banner', event => skGuard('plant', () => skUse(event.player, skPlant)))
 ServerEvents.tick(event => {
   if (event.server.getTickCount() % 10 === 0) skGuard('banner', () => skBannerAura(event.server))
 })

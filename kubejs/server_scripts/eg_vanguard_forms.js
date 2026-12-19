@@ -134,7 +134,9 @@ function vfSwitch(player) {
   // the bound shield never changes hands
   if (!player.isShiftKeyDown()) return vfIsShield(vfOffhand(player))
   if (!found) return false
-  vfChange(player, (found.index + 1) % found.set.length)
+  // the next one the weapon carries; a form that is not carried goes to the first
+  const list = vfLoadout(held, found.set.length)
+  vfChange(player, list[(list.indexOf(found.index) + 1) % list.length])
   return true
 }
 
@@ -173,6 +175,9 @@ global.EG_FORM_SWITCH = player => {
 
 // From the wheel. The client only sends a number: the weapon is read here.
 function vfPick(player, index) {
+  const held = player.getMainHandItem()
+  const found = vfFind(held)
+  if (!found || vfLoadout(held, found.set.length).indexOf(index) < 0) return
   if (player.isAlive() && !player.isSpectator()) vfChange(player, index)
 }
 

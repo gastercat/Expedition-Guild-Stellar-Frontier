@@ -318,15 +318,19 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "1cc54776421391816f91e086526c5f4cfa88f60125dce1ce94fec9515c8c1676"
+hash = "7170cd0e1a64b325685011b9ff38b1ddb21f853cef34b373665e6a4a7cf87cec"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "fad62af2730332404ac0bca5eb80ca34d9a7d2424c85aae33062cf00bf6c8857"
+hash = "b2bed65fc8564ffd4a2e8e2970cd7f8a37163ffc39f8ee00f4e2d5edca74964f"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_repair_bench_model.json"
 hash = "50850096fa86e3e916a89888d7f2a0d45506e616234c153ba53e16e12494910b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/transform_bench_model.json"
+hash = "7390a78aa3572915e3474f6374b363399d3a4e99854918ec336e1135410343fb"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -1397,6 +1401,18 @@ file = "kubejs/assets/egsf/textures/block/guild_repair_bench_star.png.mcmeta"
 hash = "af915735740bd046c85e66fc03c47bb31517ef64f1721726151ea5de8cf121e3"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/block/transform_bench.png"
+hash = "741115d241c96257ab533d124f1555c135abf07e5f825457ec45f17b89542ee3"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/transform_bench_wheel.png"
+hash = "7c10dff7d83d5c81b601d7bd9fe0d377ed3c0bff4cf57172a87eb677a287b4ca"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/transform_bench_wheel.png.mcmeta"
+hash = "0476a5c396e06e18f6268c70cad7b2dd46d1cafa946d33590da7b5562d0ffda7"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/gui/spell_icons/burning_city.png"
 hash = "f2b9cccb94c49aff95ec872ff33159c720d9690c3257b56701a258a487b3e20b"
 
@@ -1413,8 +1429,12 @@ file = "kubejs/assets/egsf/textures/gui/tooltip_frames.png"
 hash = "29439704261e839a26c9fc2a82f1be495cfcc923812d481085eac7cad0b05ec2"
 
 [[files]]
-file = "kubejs/assets/egsf/textures/gui/triform_wheel.png"
-hash = "f5369dcdc7372de171b159174cd921d3339b2b33a5eb4157bb7c004e1a75ba2b"
+file = "kubejs/assets/egsf/textures/gui/triform_wheel_3.png"
+hash = "33cf9013c76447427a209e387d6ff04349fda15f67cea7322d38386c310e4aaa"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/gui/triform_wheel_4.png"
+hash = "d173d933846ea328adc1e0925f4f8786da0e28487e63c8f3235dd89d1c748bb9"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/arms_crate_ch5.png"
@@ -2162,7 +2182,7 @@ hash = "df2b0c8119e87766d1157ddd4ae1ffcc3dd2cc2f5ce3c4ccddcb1b17a26e4b53"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_wheel.js"
-hash = "b5f05e033bff2739e24f6084dcabc15e630c64d2387cc195211566e2f14ea225"
+hash = "f21d397f28ccabd5ef235110aca2526483582f0fd265140a55680bf02c165f5d"
 
 [[files]]
 file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
@@ -3738,11 +3758,15 @@ hash = "cda659ad8495fb4e24c2488d411b661ddca64ad0b87df64cdd03405c24dd06f6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms.js"
-hash = "9972efd06f12dbf6d1a3713ce0b2022b53ba466b882068827581fe17e42df2d1"
+hash = "da614b604e06e1b5d0c6b73639190f0ed2f7335a0d8d374f48901397e708548e"
+
+[[files]]
+file = "kubejs/server_scripts/eg_vanguard_forms_bench.js"
+hash = "4d50d6b99dabb7c1512ee914a119519edcc31cc5dd0a6ed55d98f501216cd0a3"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_skills.js"
-hash = "a329a24b294673158e70217c35dbc345931c4c7ff8a2583043600b9e418a401b"
+hash = "9912d378c9063f6928cd7d34fdfcf8a48768c2d4a00ae740a3e09bb0624ee9d3"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
@@ -3847,6 +3871,10 @@ hash = "267ca2a3b16ac0a776b2a560bb16157defa22f22b850020ec31aad9ec9561335"
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_banner.js"
 hash = "a7733ea3dd1bd5df2637afefceaf183deedd9840dada2a9fa823f35b81b20011"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_vanguard_forms_bench.js"
+hash = "0623a012a9b0970120c2e797b4e37805a6c2c4e8c6279c29eeb084a69a1266cf"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_key.js"

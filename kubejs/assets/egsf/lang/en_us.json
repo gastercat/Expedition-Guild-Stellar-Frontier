@@ -135,5 +135,6 @@
   "item.egsf.triform_banner": "Transforming Arm: Starflame",
   "item.egsf.triform_shield": "Transforming Arm: Shield of Endless Day",
   "key.egsf.triform_wheel": "Transform Wheel (hold)",
-  "key.categories.egsf": "Expedition Guild"
+  "key.categories.egsf": "Expedition Guild",
+  "block.egsf.transform_bench": "Transform Bench"
 }

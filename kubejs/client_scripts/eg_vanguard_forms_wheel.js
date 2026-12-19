@@ -10,8 +10,9 @@
 // gets the number of the form and checks everything itself (vfPick in
 // server_scripts/eg_vanguard_forms.js).
 //
-// The ring is drawn by scripts/art/build_triform_wheel.py and has as many parts
-// as a set has forms.
+// The ring has one part for each form the weapon carries (EgForms, chosen at the
+// transform bench), in that order. There is one picture per number of parts,
+// by scripts/art/build_triform_wheel.py.
 //
 // Sources: vanilla 1.20.1 mappings: MouseHandler releaseMouse / grabMouse /
 // xpos / ypos, Window, KeyMapping#isDown, GuiGraphics blit (9 arguments),
@@ -30,7 +31,7 @@ const VW_MINECRAFT = Java.loadClass('net.minecraft.client.Minecraft')
 const VW_RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
 const VW_RENDER = Java.loadClass('com.mojang.blaze3d.systems.RenderSystem')
 const VW_SPELLS = Java.loadClass('io.redspace.ironsspellbooks.gui.overlays.SpellWheelOverlay')
-const VW_TEXTURE = new VW_RL('egsf', 'textures/gui/triform_wheel.png')
+const VW_TEXTURES = { 3: new VW_RL('egsf', 'textures/gui/triform_wheel_3.png'), 4: new VW_RL('egsf', 'textures/gui/triform_wheel_4.png') }
 const VW_SIZE = 160
 const VW_ICONS = 54       // from the middle to an icon
 const VW_DEAD = 22        // closer than this, nothing is picked
@@ -39,7 +40,8 @@ const VW_DRAW_STRING = 'drawString(net.minecraft.client.gui.Font,java.lang.Strin
 const vwState = { widths: {}, charge: 0, chargeEnd: 0, icons: {} }
 global.EG_FORM_WHEEL_OPEN = false
 
-// { set, index } of the weapon in the main hand, or null.
+// The weapon in the main hand, or null: the forms it carries, their numbers, the
+// form it is now, and that one's place (-1 if it is not carried).
 function vwFind(player) {
   const held = player.getMainHandItem()
   if (held.isEmpty()) return null
@@ -47,10 +49,15 @@ function vwFind(player) {
   let result = null
   global.EG_FORM_SETS.forEach(set => {
     set.forEach((form, index) => {
-      if (form.id === id) result = { set: set, index: index, held: held }
+      if (form.id === id) result = vwCarried(set, index, held)
     })
   })
   return result
+}
+
+function vwCarried(set, index, held) {
+  const numbers = global.EG_FORM_LOADOUT(held.nbt ? held.nbt.getString('EgForms') : '', set.length)
+  return { set: numbers.map(number => set[number]), numbers: numbers, now: set[index], index: numbers.indexOf(index), held: held }
 }
 
 // The part under the mouse, or -1. Parts go clockwise, the first at the top.
@@ -109,7 +116,7 @@ function vwTick(player) {
 }
 
 function vwPick(player, found, index) {
-  if (index >= 0 && index !== found.index) player.sendData('egsf_triform_pick', { form: index })
+  if (index >= 0 && index !== found.index) player.sendData('egsf_triform_pick', { form: found.numbers[index] })
 }
 
 function vwDraw(graphics) {
@@ -124,8 +131,8 @@ function vwDraw(graphics) {
   const top = y - VW_SIZE / 2
   const wide = VW_SIZE * (count + 1)
   VW_RENDER.enableBlend()
-  graphics.blit(VW_TEXTURE, left, top, 0, 0, VW_SIZE, VW_SIZE, wide, VW_SIZE)
-  if (picked >= 0) graphics.blit(VW_TEXTURE, left, top, VW_SIZE * (picked + 1), 0, VW_SIZE, VW_SIZE, wide, VW_SIZE)
+  graphics.blit(VW_TEXTURES[count], left, top, 0, 0, VW_SIZE, VW_SIZE, wide, VW_SIZE)
+  if (picked >= 0) graphics.blit(VW_TEXTURES[count], left, top, VW_SIZE * (picked + 1), 0, VW_SIZE, VW_SIZE, wide, VW_SIZE)
   found.set.forEach((form, index) => vwDrawForm(graphics, mc, found, form, index, x, y))
   vwDrawCentre(graphics, mc, found, picked, x, y)
 }
@@ -152,7 +159,7 @@ function vwDrawForm(graphics, mc, found, form, index, x, y) {
 function vwDrawCentre(graphics, mc, found, picked, x, y) {
   const charge = Date.now() < vwState.chargeEnd ? vwState.charge : 0
   vwText(graphics, mc, '◆'.repeat(charge) + '◇'.repeat(VW_MAX_CHARGE - charge), x, y + 8, 0x5CE1E6)
-  const form = found.set[picked >= 0 ? picked : found.index]
+  const form = picked >= 0 ? found.set[picked] : found.now
   // above the ring: the action bar is right below it
   vwText(graphics, mc, `${form.name}：${form.note}`, x, y - VW_SIZE / 2 - 14, 0xFFFFFF)
 }
