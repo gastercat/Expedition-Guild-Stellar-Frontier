@@ -35,6 +35,8 @@ Project Maintainer 2026-12-19 決定，要改先問：
 | 配置台的方塊、帶哪四個的規則 | `scripts/art/build_transform_bench.py`、`kubejs/startup_scripts/eg_vanguard_forms_bench.js`（`EG_FORM_LOADOUT`） |
 | 配置台的介面 | `kubejs/server_scripts/eg_vanguard_forms_bench.js` |
 | 落日的爆炸、釘住、換成槍 | `eg_vanguard_forms_shoot.js`，startup（TaCZ 掛鉤）與 server 各一份；槍在 `tacz/egsf_armory/`（`setting_sun`、`*_bolt_case`） |
+| 強度階段、每階的 DPS 與型態 | `kubejs/startup_scripts/eg_vanguard_forms_growth.js`（`EG_FORM_STEPS`） |
+| 解鎖紀錄、強化武器、測試指令 | `kubejs/server_scripts/eg_vanguard_forms_growth.js` |
 | 輪盤介面 | `kubejs/client_scripts/eg_vanguard_forms_wheel.js`，按鍵與掛鉤在 `kubejs/startup_scripts/eg_vanguard_forms_wheel.js` |
 | 攻擊範圍、連段、持握姿勢、音效 | `kubejs/data/egsf/weapon_attributes/triform_*.json` |
 
@@ -74,7 +76,7 @@ Project Maintainer 2026-12-19 決定，要改先問：
 
 - 拿在手上的位置由 `display()` 算，`PROBE` 的第三個數字是手握的高度。
 - 變形時，盾會飛過畫面正中央。第一人稱只播 `VM_FIRST` 列出的那一段，其他人看到的仍然是完整動畫。
-- 加型態或改姿勢後，用第 11 節的工具重算。**畫面中央的遮擋不超過 10%**。
+- 加型態或改姿勢後，用第 12 節的工具重算。**畫面中央的遮擋不超過 10%**。
 - 第一人稱要等手舉起來才開始播。等待時顯示的是那一段的第一格，所以第一格也不能擋視線。
 - 舉盾時的位置另外寫在 `shield_block`。盾平常約占畫面 7%，舉起來約 15%。
 
@@ -160,7 +162,16 @@ Project Maintainer 2026-12-19 決定，要改先問：
 - **不要用 `player.openChestGUI`**：它會先清空玩家整個背包，關掉才還原。照 `vlBuild()` 自己建立 `CustomChestMenu`，把真正的背包放進 `capturedInventory`。
 - 取消點方塊不會擋住武器的右鍵技能，技能入口要經過 `skUse()`。
 
-## 11. 驗證
+## 11. 解鎖與成長
+
+- **會哪些型態記在玩家身上**（GameStage `eg.form.<型態>`），**強度記在武器上**（NBT `EgStage` 1–8，決定傷害與 `EgTier`）。沒有 `EgStage` 的武器用 22 DPS 的基準值。
+- 任務之後只呼叫兩個函式：`vgLearn(player, key)` 與 `vgRaise(player, step)`。`vgRaise` 直接改原本那把，不會變弱，附魔與寶石都留著。
+- 輪盤、蹲下＋F 與配置台都看**拿著的人**會什麼。拿到自己不會的型態會退回碎星；不是前鋒就不能變形。
+- 可用的型態少於 2 個時不開輪盤；會 4 個以內自動全部帶著。加型態時要在 `EG_FORM_SETS` 填 `source`（從哪裡學）。
+- 測試用 `/egsf_vanguard step <1-8>`、`learn`／`forget <型態>`、`show`（需要 OP）。
+- 讀寫 stage 一律經過 `vgStages`：GameStages 不替假玩家存紀錄，本機 server 的探針要換掉它。所以**真正的 stage 讀寫只有遊戲內測得到**。
+
+## 12. 驗證
 
 先跑不用開遊戲的檢查，需要 numpy：
 
@@ -186,14 +197,14 @@ node .claude/skills/transforming-weapon/check_wheel.js
 
 **server 看不到模型、動作與輪盤。** 回報時照實說。
 
-## 12. 交給 Yoi 測試
+## 13. 交給 Yoi 測試
 
 - 一般版和離線版一起給（[`/offline`](../offline/SKILL.md)）。給 `/give @s egsf:triform_sword`，再給一把 `{EgTier:"C"}`。
 - 請 Yoi 看：第一、第三人稱的變形與技能、刀有沒有插進身體、怪的落點、踏步距離、輪盤的字。
 - **Yoi 測完先看那個 Prism instance 的 `logs/kubejs/client.log` 與 `crash-reports/`**，再相信「正常」。動作曾經每 tick 出錯、完全沒播，試玩卻回報通過。
 - 修改後只重跑受影響的檢查；改到共用的檔案才全部重跑。
 
-## 13. 新增一個型態的順序
+## 14. 新增一個型態的順序
 
 1. 定位、來源章節、技能先寫進 `11` §2，跟 Yoi 確認。
 2. 概念圖（第 3 節）→ 模型與「碎星 → 新型態」的變形（第 4 節）→ 給 Yoi 看預覽圖。
@@ -203,4 +214,4 @@ node .claude/skills/transforming-weapon/check_wheel.js
 6. 更新 `VM_FIRST`，`check_form.py`、`check_client.js`、`check_wheel.js` 都通過。
 7. 驗證、匯出、更新 `11` §2。新踩到的陷阱補進這份與 `VERIFIED_FORMATS.md`。
 
-還沒做的：型態的解鎖（變形核心）、配置台的配方、軍需處補發、`eg_weapon_penalty.js` 與其他公會裝備掛鉤（照 [`/guild-gear`](../guild-gear/SKILL.md)）、多人測試。
+還沒做的：Ch1–6 的任務與「舊換新」、配置台的配方、軍需處補發、`eg_weapon_penalty.js` 與其他公會裝備掛鉤（照 [`/guild-gear`](../guild-gear/SKILL.md)）、多人測試。
