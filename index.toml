@@ -146,7 +146,7 @@ hash = "ef5bd271d96f9652641761fadf6c58a7fb2613aadbc5cd84f80652731280c5e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/quartermaster.snbt"
-hash = "3d2d342127e96a503801a166a5173a307b39ac863dd64bb8c23ff961b7352869"
+hash = "a4e3df04b57523a8feb345b6fa9a9876cb1971af1a9bd7a6027173b0c6745b69"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
