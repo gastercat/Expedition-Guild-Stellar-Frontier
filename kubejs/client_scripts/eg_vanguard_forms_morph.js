@@ -25,6 +25,7 @@ const VM_HAND_UP = 0.35
 // EG_FORM_SETS; the rest plays whole. From the models' own view transforms.
 const VM_WHOLE = [0.07, 1]
 const VM_FIRST = { '0>1': [0.52, 1], '0>2': [0.32, 1], '0>3': [0.26, 1], '0>4': [0.26, 1], '0>5': [0.26, 1], '1>0': [0.07, 0.5], '2>0': [0.07, 0.7], '3>0': [0.07, 0.7], '4>0': [0.07, 0.7], '5>0': [0.07, 0.7] }
+const VM_NO_MODEL = 6          // 落日 still has a placeholder: no change to or from it
 const vmStart = {}
 let vmErrorLogged = false
 
@@ -39,7 +40,7 @@ function vmNumber(stack) {
 
 function vmProgress(stack, entity, seed) {
   const nbt = stack.nbt
-  if (!nbt || !entity || !nbt.contains('EgMorph')) return 0
+  if (!nbt || !entity || !nbt.contains('EgMorph') || global.EG_FORM_FROM(stack) === VM_NO_MODEL) return 0
   const at = Number(nbt.getLong('EgMorph'))
   const age = Number(entity.level.getTime()) - at
   if (age > VM_FRESH_TICKS || age < -VM_FRESH_TICKS) return 0

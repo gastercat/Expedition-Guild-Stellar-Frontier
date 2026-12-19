@@ -66,15 +66,21 @@ const VP_SKILLS = {
   thrust: 'egsf:triform_haul',
   whirl: 'egsf:triform_whirl',
   plant: 'egsf:triform_plant',
-  reap: 'egsf:triform_reap'
+  reap: 'egsf:triform_reap',
+  shot: 'egsf:triform_shot',
+  pin: 'egsf:triform_pin'
 }
+// Third person only: in first person the hand itself goes down and up again.
+const VP_OUTSIDE = ['shot', 'pin']
 const VP_STEPS = {
   sweep: [[8, 0.42]],
   spin: [[8, 0.25]],
   thrust: [[8, 0.5], [14, -0.35]],
   whirl: [],
   plant: [],
-  reap: [[8, 0.4]]
+  reap: [[8, 0.4]],
+  shot: [],
+  pin: [[10, -0.3]]
 }
 const vpSteps = []
 
@@ -121,8 +127,10 @@ function vpSkill(event) {
   const animation = VP_REGISTRY.getAnimation(new VP_RL(VP_SKILLS[skill]))
   if (!caster || !caster.isPlayer() || !animation) return
   const play = new VP_PLAYER(animation)
-  play.setFirstPersonMode(VP_FP_MODE.THIRD_PERSON_MODEL)
-  play.setFirstPersonConfiguration(new VP_FP_CONFIG(true, true, true, false))
+  if (VP_OUTSIDE.indexOf(skill) < 0) {
+    play.setFirstPersonMode(VP_FP_MODE.THIRD_PERSON_MODEL)
+    play.setFirstPersonConfiguration(new VP_FP_CONFIG(true, true, true, false))
+  }
   vpStateOf(caster).skill.setAnimation(play)
   if (skill === 'whirl') global.EG_FORM_WHIP_SET(caster.getId(), 350, 1120)
   if (caster.getId() === event.player.getId()) VP_STEPS[skill].forEach(step => vpSteps.push({ left: step[0], speed: step[1] }))

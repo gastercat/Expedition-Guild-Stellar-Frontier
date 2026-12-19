@@ -1,0 +1,171 @@
+{
+  "name": "triform_shot",
+  "author": "Expedition Guild",
+  "description": "Made by scripts/art/build_triform_poses.py.",
+  "emote": {
+    "isLoop": "false",
+    "returnTick": 0,
+    "beginTick": 1,
+    "endTick": 10,
+    "stopTick": 15,
+    "degrees": false,
+    "moves": [
+      {
+        "tick": 1,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightArm": {
+          "x": -5,
+          "y": 2,
+          "z": 0,
+          "pitch": -1.47,
+          "yaw": -0.3,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 1,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "x": 5,
+          "y": 2,
+          "z": 0,
+          "pitch": -1.4,
+          "yaw": 0.6,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 1,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightItem": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "pitch": 0,
+          "yaw": 0,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 2,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightArm": {
+          "x": -5,
+          "y": 2,
+          "z": 0.96,
+          "pitch": -1.79,
+          "yaw": -0.3,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 2,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "x": 5,
+          "y": 2,
+          "z": 0.96,
+          "pitch": -1.72,
+          "yaw": 0.6,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 2,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightItem": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "pitch": 0,
+          "yaw": 0,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 4,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightArm": {
+          "x": -5,
+          "y": 2,
+          "z": 0.66,
+          "pitch": -1.69,
+          "yaw": -0.3,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 4,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "x": 5,
+          "y": 2,
+          "z": 0.66,
+          "pitch": -1.62,
+          "yaw": 0.6,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 4,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightItem": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "pitch": 0,
+          "yaw": 0,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 9,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightArm": {
+          "x": -5,
+          "y": 2,
+          "z": 0,
+          "pitch": -1.47,
+          "yaw": -0.3,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 9,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "x": 5,
+          "y": 2,
+          "z": 0,
+          "pitch": -1.4,
+          "yaw": 0.6,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 9,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightItem": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "pitch": 0,
+          "yaw": 0,
+          "roll": 0
+        }
+      }
+    ]
+  }
+}

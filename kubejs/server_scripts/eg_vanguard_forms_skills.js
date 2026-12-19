@@ -24,6 +24,7 @@
 // - Scythe: every hit leaves a mark on the mob, five at most. Right click
 //   reaps: one wide cut that uses them up. Each mark makes it hurt more and
 //   heals the player. For one strong target, where the others are for groups.
+// - Heavy crossbow: see eg_vanguard_forms_shoot.js.
 // Bosses (bospIsBoss) are hit but never pulled or thrown.
 //
 // Armor break is a transient modifier like the Gunner's weak point (-50%).
@@ -50,7 +51,7 @@ const SK_PERFECT = 12               // vanilla blocks from tick 5 on
 const SK_BLOCK_GAP = 10
 const SK_MAX_WEAR = 5               // weapon durability per blocked hit
 const SK_WINDUP = 10                // from the click to the blow
-const SK_BUSY = { sweep: 13, spin: 16, thrust: 18, whirl: 22, plant: 17, reap: 15 }   // no switching until the move is over
+const SK_BUSY = { sweep: 13, spin: 16, thrust: 18, whirl: 22, plant: 17, reap: 15, pin: 15 }   // no switching until the move is over
 const SK_REAP = { cooldown: 9 * 20, range: 5, damage: 0.8, perMark: 0.3, heal: 1, healMost: 8 }
 const SK_MARKS = { most: 5, ticks: 8 * 20 }
 const SK_BANNER = { cooldown: 20 * 20, radius: 8, ticks: 10 * 20, base: 0.05, perCharge: 0.03, slam: 1, slamRange: 3.5 }
@@ -252,7 +253,7 @@ function skCast(player, id, skill, cooldown, blow) {
 // they start at C (FLOOR in build_triform.py).
 const SK_FROM_C = ['egsf:triform_chain', 'egsf:triform_banner']
 // Forms from the stolen arms have no tiers but a look of their own (OWN there).
-const SK_SOUL_FORMS = ['egsf:triform_scythe']
+const SK_SOUL_FORMS = ['egsf:triform_scythe', 'egsf:triform_crossbow']
 const SK_SOUL = '0.2 0.92 0.92'
 
 function skTier(player) {

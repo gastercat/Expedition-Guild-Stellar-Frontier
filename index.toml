@@ -318,11 +318,11 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "a2554414016acae10b19dfb2fa51850c2300a791bc45d8fe4bcbef12497079d9"
+hash = "c94f450687b8f12743e707558783a0d43c292cd8356f8bed27644b88d8ef69b9"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "7f6a7204abf040648ce3c2502be7e4897d1e343e2a57f85c095ebcb4427da039"
+hash = "e449b4dcfb2f065d8883cee535fe61a010601bf7d7c65a7c5e55154e30ef294c"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_repair_bench_model.json"
@@ -1353,6 +1353,10 @@ file = "kubejs/assets/egsf/models/item/triform_chain.json"
 hash = "a26e72f86b716249d047d207af0899f2faf44203259b4b85baddd23f19c7caf1"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/triform_crossbow.json"
+hash = "f688aa3d21d7cc46fdf2a2164bddf489b9feb10a894f4f25d0053e7ad1c9e0a0"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/triform_greatsword.json"
 hash = "c0dd9c0812dfcd4a72a6ffb42f56c9d46cd60624fd932f2336b82348e24bc096"
 
@@ -1397,12 +1401,20 @@ file = "kubejs/assets/egsf/player_animation/triform_haul.json"
 hash = "992b4072ac9eaa040ca985bc3c18c644beffe66979f198d88d4cd471127e076e"
 
 [[files]]
+file = "kubejs/assets/egsf/player_animation/triform_pin.json"
+hash = "1c3dd42ca91066674d8f8e8b26ccebf9d3e36f60796e3bb620fecf878904d3c2"
+
+[[files]]
 file = "kubejs/assets/egsf/player_animation/triform_plant.json"
 hash = "523f970dfd57075a186c1e77c25768f71707cc41711e008a698edca21323e4c6"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_reap.json"
 hash = "b70961382cfd7b473706ae41f46a3e373e3a09dce8963c68409e73de2d4687ad"
+
+[[files]]
+file = "kubejs/assets/egsf/player_animation/triform_shot.json"
+hash = "e5ed4431660894207eb55d48bf27f7435eed692b99f61c8246e5b6df57f264cd"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_spin.json"
@@ -2254,11 +2266,15 @@ hash = "a72eedb725ad28df4fe955008e182c128b0b460d625d3ca75a930a5e8f04c77c"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_morph.js"
-hash = "fb8a9247f5fcf8c552b538988e1fd30af65a1e601f9c8d1121a28b1c0e33a134"
+hash = "51e813ece02bd0786cd314211ab49b68aa64d95d8af40209c7999523bf878609"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_pose.js"
-hash = "a90d176cb7268e97d00aeaa751ca1b359c2dfb19ea519de77a842dc4f1b54c41"
+hash = "665d69eaca878ffd0c7c14b229457ae93220c9af8f430cd6981c19be130780e0"
+
+[[files]]
+file = "kubejs/client_scripts/eg_vanguard_forms_shoot.js"
+hash = "6c369993e22bbad552ba6afa63346671d046870d2784e24cae403b6f74a87723"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_wheel.js"
@@ -3409,6 +3425,10 @@ file = "kubejs/data/egsf/weapon_attributes/triform_chain.json"
 hash = "2a391da59d077d2ab815dfd71b67a785ce6358b44b1c09689962cddf993325b6"
 
 [[files]]
+file = "kubejs/data/egsf/weapon_attributes/triform_crossbow.json"
+hash = "7d125fb80fcb43548f8922ccfec8841629b40ffbc547a4ca448b5d3af62929c6"
+
+[[files]]
 file = "kubejs/data/egsf/weapon_attributes/triform_greatsword.json"
 hash = "1f12209d113fa5ec05291a7be3172fe33c54acc54d15143f8b3c079035db6e0b"
 
@@ -3849,8 +3869,12 @@ file = "kubejs/server_scripts/eg_vanguard_forms_bench.js"
 hash = "4d50d6b99dabb7c1512ee914a119519edcc31cc5dd0a6ed55d98f501216cd0a3"
 
 [[files]]
+file = "kubejs/server_scripts/eg_vanguard_forms_shoot.js"
+hash = "4322e135fcf441b0bde075e3660aab6b4efe30d1f6b30441991a3e86b59b50ff"
+
+[[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_skills.js"
-hash = "0c06aa34563b7bd28736785e23ceb787684f4676b8d3a1854111789611ff5e9d"
+hash = "d164e2c0da16676470073297a1a77cfd80b6b8a2ad6a84147796206f4712c7bd"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
@@ -3966,7 +3990,11 @@ hash = "026d902cf31c6579201caa25e9841f26cc2187a8f8f996b15ffd7c139caedf3c"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_model.js"
-hash = "fd2265c2941f5efd8c2bf32af102106561231bb2341d74d0041ac67f58b3000b"
+hash = "8753f9ee29b6e24272e9af72e2be8c5d99ded550b67913424db2d0b01368a201"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_vanguard_forms_shoot.js"
+hash = "0899ce1de7af11409a9c2380cb09776f93df4c34a4620d41acaef8d87c1f3f32"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_wheel.js"

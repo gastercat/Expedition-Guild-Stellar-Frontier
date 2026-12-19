@@ -25,7 +25,10 @@ global.EG_FORM_SETS = [
     // the second extra form: from the Chapter 6 星焰, whose name it keeps
     { id: 'egsf:triform_banner', name: '星焰', note: '右鍵插旗，用掉充能提高隊友傷害', click: 'minecraft:item.armor.equip_leather player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 15.92, speed: -2.7 },
     // the third extra form: from the stolen arms of Chapter 5
-    { id: 'egsf:triform_scythe', name: '殘月', note: '命中疊印記，右鍵收割並回血', click: 'minecraft:item.armor.equip_chain player @a[distance=..12] ~ ~ ~ 1.2 0.7', damage: 17.33, speed: -2.8 }
+    { id: 'egsf:triform_scythe', name: '殘月', note: '命中疊印記，右鍵收割並回血', click: 'minecraft:item.armor.equip_chain player @a[distance=..12] ~ ~ ~ 1.2 0.7', damage: 17.33, speed: -2.8 },
+    // the last extra form: from the stolen arms of Chapter 6. It shoots
+    // (eg_vanguard_forms_shoot.js), and has no model of its own yet.
+    { id: 'egsf:triform_crossbow', name: '落日', note: '左鍵射重箭，右鍵把一隻敵人釘在原地', click: 'minecraft:item.crossbow.loading_end player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 26.5, speed: -3.2 }
   ]
 ]
 
@@ -94,6 +97,7 @@ StartupEvents.registry('item', event => {
   vfRegisterWeapon(event, 'egsf:triform_chain', 14.2, -2.7)
   vfRegisterWeapon(event, 'egsf:triform_banner', 15.92, -2.7)
   vfRegisterWeapon(event, 'egsf:triform_scythe', 17.33, -2.8)
+  vfRegisterWeapon(event, 'egsf:triform_crossbow', 26.5, -3.2)
   event.createCustom('egsf:triform_shield', () => new VF_SHIELD_ITEM(new VF_PROPERTIES()))
 })
 
