@@ -83,7 +83,8 @@ function tbaUpdate(player) {
 function tbaTick(event) {
   const level = event.player ? event.player.level : null
   if (!level) return
-  level.players().forEach(player => tbaUpdate(player))
+  // Not level.players(): KubeJS' getPlayers() turns players into a list, so calling it throws.
+  level.getPlayers().forEach(player => tbaUpdate(player))
 }
 
 ClientEvents.tick(event => {
