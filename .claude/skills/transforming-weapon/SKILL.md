@@ -1,6 +1,6 @@
 ---
 name: transforming-weapon
-description: 新增或修改 EG:SF 前鋒的「變形神兵」（永晝、碎星、裂空、燎原、星焰，以及之後的鐮刀、重弩）時使用：從概念圖、共用零件模型、型態之間的變形，到第一人稱與第三人稱的視角和動作、Better Combat 手感、右鍵技能、充能與冷卻、輪盤，最後用工具與本機 server 驗證，並整理遊戲內測試步驟。
+description: 新增或修改 EG:SF 前鋒的「變形神兵」（永晝、碎星、裂空、燎原、星焰、殘月，以及之後的重弩）時使用：從概念圖、共用零件模型、型態之間的變形，到第一人稱與第三人稱的視角和動作、Better Combat 手感、右鍵技能、充能與冷卻、輪盤，最後用工具與本機 server 驗證，並整理遊戲內測試步驟。
 ---
 
 # /transforming-weapon
@@ -16,7 +16,7 @@ Project Maintainer 2026-12-19 決定，要改先問：
 - 名稱是「變形神兵 · 兩個字」，不寫「三」。
 - 同時最多帶 4 個型態，四格都由玩家在變形配置台自選，順序也是。
 - 每個型態的面板 DPS 相同，差別只在手感、範圍與技能。有附加傷害（例如燎原的火焰）就把基礎傷害等量調低。
-- 外觀看公會階級，只換發光、飾邊與底色，造型不變。階級記在武器的 `EgTier`，不跟玩家即時變。後期才拿得到的型態，只做拿到時的階級以上：燎原（打完 Ch5 火龍）與星焰（Ch6）都從 C 起跳，寫在 `build_triform.py` 的 `FLOOR` 與技能 script 的 `SK_FROM_C`。新型態先查 `eg_guild_tier.js` 的 `GT_RANKS`。低階武器也顯示 C。
+- 外觀看公會階級，只換發光、飾邊與底色，造型不變。階級記在武器的 `EgTier`，不跟玩家即時變。後期才拿得到的型態，只做拿到時的階級以上：燎原（打完 Ch5 火龍）、星焰（Ch6）與殘月（失竊軍械，打完 Ch5 開放）都從 C 起跳，寫在 `build_triform.py` 的 `FLOOR` 與技能 script 的 `SK_FROM_C`。新型態先查 `eg_guild_tier.js` 的 `GT_RANKS`。低階武器也顯示 C。
 - 充能最多 5 格。一般格擋也給充能。
 - 每個型態的冷卻各算各的，收起來照樣倒數。放完技能後，其他型態鎖 3 秒；永晝的格擋不鎖也沒有冷卻。
 
@@ -37,7 +37,7 @@ Project Maintainer 2026-12-19 決定，要改先問：
 | 輪盤介面 | `kubejs/client_scripts/eg_vanguard_forms_wheel.js`，按鍵與掛鉤在 `kubejs/startup_scripts/eg_vanguard_forms_wheel.js` |
 | 攻擊範圍、連段、持握姿勢、音效 | `kubejs/data/egsf/weapon_attributes/triform_*.json` |
 
-型態用編號互相指認：0 永晝、1 碎星、2 裂空、3 燎原、4 星焰。`EG_FORM_SETS` 與 `build_triform.py` 的 `PROBE` **順序必須一樣**，新型態只能加在最後。
+型態用編號互相指認：0 永晝、1 碎星、2 裂空、3 燎原、4 星焰、5 殘月。`EG_FORM_SETS` 與 `build_triform.py` 的 `PROBE` **順序必須一樣**，新型態只能加在最後。
 
 美術 script 需要 numpy 與 Pillow，系統的 `python3` 不一定有；先確認，沒有就問 Yoi 要用哪個環境，不要自己安裝到系統。設計圖不放進 repo，跟 Yoi 要。
 
@@ -81,13 +81,13 @@ Project Maintainer 2026-12-19 決定，要改先問：
 | --- | --- | --- |
 | 變形（接盾、展開、收合，各有倒播版） | `triform_{dock,spread,undock}[_back].json` | 1500 |
 | Better Combat 的攻擊 | 模組自帶 | 2000 |
-| 技能 | `triform_{sweep,spin,haul,whirl,plant}.json` | 2050 |
+| 技能 | `triform_{sweep,spin,haul,whirl,plant,reap}.json` | 2050 |
 | 左手架盾、舉盾 | `triform_{guard,block}.json` | 2100 |
 
 - 變形用哪個動作由 `vpPoseOf()` 決定，擴充型態會自動沿用碎星的動作，通常不用改。
 - 永晝的左手要固定架盾：Better Combat 的單手攻擊會大幅甩動左手，盾會切進身體。
 - **技能要有自己的動作，不要借用普通攻擊的動畫**（試玩時覺得少了東西）。分三段：蓄力、出手、收尾。出手只有 3–4 格，份量來自前後兩段。
-- 在 `build_triform_poses.py` 用角度寫：0 是正前方，正數往右。每一列是身體轉向、前傾、手臂、刀刃方向、腳步，其他角度由 script 換算，並列出武器離身體的最短距離。負數就是插進身體，單位是 1/16 格；整段保持在 −0.6 以上。
+- 在 `build_triform_poses.py` 用角度寫：0 是正前方，正數往右。每一列是身體轉向、前傾、手臂、刀刃方向、腳步，其他角度由 script 換算，並列出武器離身體的最短距離。負數就是插進身體，單位是 1/16 格；整段保持在 −0.6 以上。超過時跑 `python3 .claude/skills/transforming-weapon/tune_pose.py <動作名>`，它連兩格中間一起檢查，並把角度寫回去。還是不行就改兩件事：出手時每格不要轉超過 60 度；握的位置往柄尾移，柄尾太長一定會掃到身體。
 - 武器的方向要用 `rightItem` 轉，只轉手臂時刀會翹起來。
 - 要跟著普通攻擊的時機，每 tick 讀 `getUpswingTicks()`，數字變大就是開始揮。**不要把 JS 函式登記給 Better Combat 的 `ATTACK_START`**，會在揮任何武器時直接崩潰。
 - 傷害在第 10 tick 生效（`SK_WINDUP`），動作的出手也要對在第 10 tick。
@@ -95,7 +95,7 @@ Project Maintainer 2026-12-19 決定，要改先問：
 
 ## 7. 普通攻擊的手感
 
-- 先借現成的連段給 Yoi 試，喜歡再調。裂空用的是 Simply Swords 的長戟，燎原用的是戰刃（warglaive）。動畫只用名稱引用，不複製檔案。
+- 先借現成的連段給 Yoi 試，喜歡再調。裂空用的是 Simply Swords 的長戟，燎原用的是戰刃（warglaive），殘月用的是 Better Combat 的鐮刀。動畫只用名稱引用，不複製檔案。
 - 所有倍率的平均必須是 1，否則 DPS 會偷偷變高。
 - 拿雙手武器時副手不作用。只有永晝是單手。
 
@@ -112,12 +112,14 @@ Project Maintainer 2026-12-19 決定，要改先問：
 | 裂空 | 突刺 8 格、抓人、護盾心 | 12 秒 | +1 |
 | 燎原 | 甩鎖兩圈，點燃再引爆 | 10 秒 | 每圈 +1 |
 | 星焰 | 插旗，附近隊友所有傷害提高 | 20 秒 | 全部用掉 |
+| 殘月 | 普攻疊印記，收割吃掉印記換傷害與回血 | 9 秒 | 吃到滿印記 +1 |
 
 - 要影響全隊所有傷害（近戰、槍、法術），在 startup script 用 `LivingHurtEvent`，加成放在 `global` 的 `WeakHashMap`，照 `eg_vanguard_forms_banner.js`。
 - 立在場上的東西要比玩家高才看得到，旗面至少離地 2 格。用 `item_display`，直接顯示武器本身就有階級顏色。一定要處理收掉、重複施放，以及存檔後留下來的舊實體。
 - Boss（`bospIsBoss`，血量 150 以上）會受傷，但不能被抓、拖動或震退。
 - 抓人要**每 tick 重新算方向**，只推一次會停在不固定的位置。
 - 多段攻擊時，前一段的擊退會把怪推出範圍，打完要把速度改掉。
+- 普攻要有附加效果，在 `skKindle()` 依物品分流。技能自己的攻擊也會走到這裡，不想觸發就設旗標（殘月的 `skReaping`）。
 - 附加傷害在下一 tick 才打，先存好 `invulnerableTime` 再還原，否則會吃掉隊友的攻擊。
 - 特效跟著刀刃走，逐 tick 產生，角度與動作檔一致。不要用 `end_rod`，近看是白色大方塊。
 
