@@ -131,23 +131,6 @@ global.EG_FORM_WHIP = entity => {
   return Math.max(0, Math.min(1, (now - whip.start) / VM_WHIP_OUT, (whip.stop + VM_WHIP_IN - now) / VM_WHIP_IN))
 }
 
-// The crossbow shows no bolt after a shot, until a bit before the next one. Set
-// by eg_vanguard_forms_pose.js for every player in view. Like the banner's
-// cloth it must not hide a change.
-const vmShots = {}             // player id -> [from, until]
-global.EG_FORM_SHOT_SET = (id, millis) => {
-  global.EG_FORM_SHOT_SET_LATER(id, 0, millis)
-}
-global.EG_FORM_SHOT_SET_LATER = (id, start, stop) => {
-  vmShots[id] = [Date.now() + start, Date.now() + stop]
-}
-global.EG_FORM_EMPTY = (stack, level, entity, seed) => {
-  const shot = entity ? vmShots[entity.getId()] : null
-  const now = Date.now()
-  if (!shot || now < shot[0] || now > shot[1]) return 0
-  return global.EG_FORM_MORPH(stack, level, entity, seed) > 0 ? 0 : 1
-}
-
 // The banner's cloth: six steps, about a second a wave. Its models come after
 // those of a change in the list of overrides and would hide them, so it hangs
 // still until the change is over.

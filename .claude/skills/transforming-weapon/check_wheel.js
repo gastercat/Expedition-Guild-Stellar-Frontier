@@ -5,7 +5,7 @@
 const fs=require('fs');const read=f=>fs.readFileSync('kubejs/'+f,'utf8');let bad=0;const expect=(m,a)=>{console.log(a?'ok':'FAIL',m);if(!a)bad++};
 const global={};const none=()=>{};
 const list=read('startup_scripts/eg_vanguard_forms_model.js').match(/global\.EG_FORM_SETS = \[[\s\S]*?\n\]\n/)[0];new Function('global',list)(global);
-new Function('global','StartupEvents',read('startup_scripts/eg_vanguard_forms_bench.js'))(global,{registry:none});
+new Function('global','StartupEvents',read('startup_scripts/eg_vanguard_forms_bench.js'))(global,{registry:none});new Function('global','ForgeEvents',read('startup_scripts/eg_vanguard_forms_shoot.js'))(global,{onEvent:none});
 const set=global.EG_FORM_SETS[0];const DRAW='drawString(net.minecraft.client.gui.Font,java.lang.String,float,float,int,boolean)';
 const wide=t=>[...t].reduce((a,c)=>a+(c.charCodeAt(0)>255?9:6),0);let log=[],sent=[],mouse=[0,0],held,cool=true;
 const pose={d:0,at:[[0,0]],pushPose(){this.d++;this.at.push([...this.at.at(-1)])},popPose(){this.d--;this.at.pop()},translate(x,y){this.at.at(-1)[0]+=x;this.at.at(-1)[1]+=y},scale:none};
@@ -23,4 +23,7 @@ for(const [forms,want] of [['',[0,1,2,3]],['4,2,0,1',[4,2,0,1]],['3,4,1,2',[3,4,
   const out=log.filter(e=>e.text&&!e.text.includes('：')&&!/[◆◇]/.test(e.text)).filter(e=>[[e.x,e.y],[e.x+e.w,e.y],[e.x,e.y+8],[e.x+e.w,e.y+8]].some(([x,y])=>Math.hypot(x-300,y-170)>80));expect('  names stay on the ring '+out.map(e=>e.text),!out.length);
   global.EG_FORM_WHEEL_OPEN=false;want.forEach((n,i)=>{sent=[];down=true;tick({player});mouse=[Math.sin(i*Math.PI/2)*50,-Math.cos(i*Math.PI/2)*50];down=false;tick({player});if(String(sent)!==(n===now?'':String(n))){expect(`  part ${i} picks ${n}, sent ${sent}`,false)}});
 }
+// the crossbow: a tap of the key reloads, holding it opens the wheel
+held={isEmpty:()=>false,getId:()=>'tacz:modern_kinetic_gun',nbt:{getString:k=>k==='GunId'?'egsf:setting_sun':''}};sent=[];mouse=[0,-50];down=true;for(let i=0;i<4;i++)tick({player});expect('gun: a tap opens nothing',!global.EG_FORM_WHEEL_OPEN);down=false;tick({player});down=true;for(let i=0;i<7;i++)tick({player});expect('gun: holding opens it',global.EG_FORM_WHEEL_OPEN);down=false;tick({player});expect('gun: picks',String(sent)==='0');
+held={isEmpty:()=>false,getId:()=>'tacz:modern_kinetic_gun',nbt:{getString:k=>k==='GunId'?'tacz:glock_17':''}};down=true;for(let i=0;i<9;i++)tick({player});expect('another gun: no wheel',!global.EG_FORM_WHEEL_OPEN);down=false;tick({player});
 expect('pose stack closed',pose.d===0);expect('no errors '+errors[0],!errors.length);process.exit(bad?1:0);

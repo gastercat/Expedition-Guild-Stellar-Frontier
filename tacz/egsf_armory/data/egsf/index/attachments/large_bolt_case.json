@@ -1,0 +1,8 @@
+{
+  "name": "egsf.attachment.large_bolt_case.name",
+  "display": "egsf:large_bolt_case_display",
+  "data": "egsf:large_bolt_case_data",
+  "tooltip": "egsf.attachment.large_bolt_case.desc",
+  "type": "extended_mag",
+  "sort": 902
+}

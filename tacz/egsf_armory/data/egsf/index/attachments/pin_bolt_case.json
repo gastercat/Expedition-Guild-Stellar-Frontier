@@ -1,0 +1,8 @@
+{
+  "name": "egsf.attachment.pin_bolt_case.name",
+  "display": "egsf:pin_bolt_case_display",
+  "data": "egsf:pin_bolt_case_data",
+  "tooltip": "egsf.attachment.pin_bolt_case.desc",
+  "type": "extended_mag",
+  "sort": 901
+}

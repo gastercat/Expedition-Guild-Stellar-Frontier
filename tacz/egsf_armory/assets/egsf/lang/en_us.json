@@ -12,5 +12,12 @@
   "egsf.gun.mg3.name": "Infernal Engine · Roarer",
   "egsf.gun.mg3.desc": "A machine gun pulled off the Prowler, fed by lava power cells. One hundred rounds per belt; find cover before you reload.",
   "egsf.gun.dual_mac10.name": "Cinder Vows · Traitor Flame",
-  "egsf.gun.dual_mac10.desc": "One in each hand, with what is left of Tyros' soulfire sealed inside. The gunsmith spent three days taming the recoil. Uses its own .45 rounds."
+  "egsf.gun.dual_mac10.desc": "One in each hand, with what is left of Tyros' soulfire sealed inside. The gunsmith spent three days taming the recoil. Uses its own .45 rounds.",
+  "tacz.type.egsf_form.name": "Transforming Arm",
+  "egsf.gun.setting_sun.name": "Transforming Arm: Setting Sun",
+  "egsf.gun.setting_sun.desc": "Lava canisters off the machine beast's back, strung as a heavy crossbow.",
+  "egsf.attachment.pin_bolt_case.name": "Pinning Bolt Case",
+  "egsf.attachment.pin_bolt_case.desc": "3 bolts. Nails a foe in place and goes off 1.5 seconds later. Charge makes the blast bigger.",
+  "egsf.attachment.large_bolt_case.name": "Large Bolt Case",
+  "egsf.attachment.large_bolt_case.desc": "8 bursting bolts, fewer reloads."
 }

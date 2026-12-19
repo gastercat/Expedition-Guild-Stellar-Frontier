@@ -114,6 +114,9 @@ const WP_GUN_DAMAGE_SCALE = {
   'tacz:vector45': 0.9,
   'tacz:ai_awp': 0.85, 'tacz:m107': 0.85, 'tacz:m95': 0.6  // 42-45 a shot
 }
+// PROBE: the Vanguard's transforming weapon as a crossbow. No class yet, like its
+// other forms.
+const WP_GUN_CLASS = { 'egsf:setting_sun': 'all' }
 const WP_SWORD_CHAPTER = {
   'simplyswords:righteous_relic': 3, 'simplyswords:soulkeeper': 3, 'simplyswords:soulpyre': 3,
   'simplyswords:sunfire': 4, 'simplyswords:hiveheart': 4, 'simplyswords:icewhisper': 4,
@@ -264,7 +267,7 @@ function wpOnGunHurt(event) {
   const player = event.getAttacker()
   if (!player || !player.isPlayer()) return
   const gunId = String(event.getGunId())
-  const result = wpCheck(player, { cls: 'eg.class.gunner', chapter: WP_GUN_CHAPTER[gunId] })
+  const result = wpCheck(player, { cls: 'eg.class.' + (WP_GUN_CLASS[gunId] || 'gunner'), chapter: WP_GUN_CHAPTER[gunId] })
   const scale = result.multiplier * (WP_GUN_DAMAGE_SCALE[gunId] || 1)
   if (scale >= 1) return
   event.setBaseAmount(event.getBaseAmount() * scale)

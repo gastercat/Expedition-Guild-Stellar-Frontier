@@ -37,7 +37,8 @@ const VW_ICONS = 54       // from the middle to an icon
 const VW_DEAD = 22        // closer than this, nothing is picked
 const VW_MAX_CHARGE = 5
 const VW_DRAW_STRING = 'drawString(net.minecraft.client.gui.Font,java.lang.String,float,float,int,boolean)'
-const vwState = { widths: {}, charge: 0, chargeEnd: 0, icons: {} }
+const VW_TAP = 5          // ticks
+const vwState = { held: 0, widths: {}, charge: 0, chargeEnd: 0, icons: {} }
 global.EG_FORM_WHEEL_OPEN = false
 
 // The weapon in the main hand, or null: the forms it carries, their numbers, the
@@ -45,7 +46,7 @@ global.EG_FORM_WHEEL_OPEN = false
 function vwFind(player) {
   const held = player.getMainHandItem()
   if (held.isEmpty()) return null
-  const id = String(held.getId())
+  const id = global.EG_FORM_ID(String(held.getId()), held.nbt)
   let result = null
   global.EG_FORM_SETS.forEach(set => {
     set.forEach((form, index) => {
@@ -103,7 +104,9 @@ function vwTick(player) {
   const key = global.EG_FORM_WHEEL_KEY
   const found = key ? vwFind(player) : null
   const blocked = !found || !!mc.screen || !player.isAlive()
-  const down = !blocked && key.isDown()
+  // R also reloads the crossbow: a tap does only that
+  vwState.held = !blocked && key.isDown() ? vwState.held + 1 : 0
+  const down = vwState.held > (found && found.now.gun && !global.EG_FORM_WHEEL_OPEN ? VW_TAP : 0)
   if (down && !global.EG_FORM_WHEEL_OPEN) {
     if (VW_SPELLS.instance.active) VW_SPELLS.instance.active = false
     global.EG_FORM_WHEEL_OPEN = true

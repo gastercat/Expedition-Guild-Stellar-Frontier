@@ -1,0 +1,8 @@
+{
+  "name": "egsf.gun.setting_sun.name",
+  "display": "egsf:setting_sun_display",
+  "data": "egsf:setting_sun_data",
+  "tooltip": "egsf.gun.setting_sun.desc",
+  "type": "egsf_form",
+  "sort": 400
+}

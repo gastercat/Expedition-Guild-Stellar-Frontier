@@ -33,7 +33,8 @@ those same parts moved, plus a pair of spikes and a chain drawn here:
 - scythe (third extra form, 2026-12-19, after a third sheet): the long shaft
   again with the sun at its top, one wide crescent drawn here to the front and a
   short one behind it as the counterweight.
-- heavy crossbow (last extra form, 2026-12-20): a sheet of its own, 1536x1024,
+- heavy crossbow (last extra form, 2026-12-20; after the change it is a TaCZ gun
+  with this model, build_setting_sun_gun.py): a sheet of its own, 1536x1024,
   front to the left. Its body, one bow arm and the bolt are sampled from that
   sheet; hilt and sun are the shared ones. It is the only form that lies flat in
   the hand, so its display turns over during the change.
@@ -1301,9 +1302,6 @@ def write_pack(b):
                 save('egsf', f'triform/{name}_out_{n}', game_model(b, None, display(low, *ends[name][1:], small), long))
                 tint(f'{name}_out_{n}')
                 groups.append(({'egsf:form_whip': round(n / len(WHIP) - .05, 2)}, f'{name}_out_{n}'))
-        if name == 'crossbow':
-            save('egsf', f'triform/{name}_empty', game_model(b, shot(FORMS[name]), still))
-            groups.append(({'egsf:form_empty': 1}, f'{name}_empty'))
         if name == 'banner_spear':
             for n in range(1, WAVES):
                 save('egsf', f'triform/{name}_wave_{n}', game_model(b, waving(FORMS[name], n), display(*ends[name])))

@@ -1,0 +1,64 @@
+// PROBE, 變形神兵 · 落日. Based on zeta:crossbow_data (the CB-9 of "[TaCZ]Helldivers:Escalation
+// of freedom" by zeta1918, CC BY-NC-SA 4.0): its reload, draw and aim times, so its animations fit.
+// Guild changes: reloading needs no ammo; damage, fire rate and range are ours. 5 bolts of 50 in
+// 5 x 1.5 s + 3.85 s of reload are 22 a second, the panel DPS of the other forms. The bullet flies
+// speed / 10 blocks a tick for 3 ticks (life 0.2), about 20 blocks (server probe). Blast and pin: kubejs/server_scripts/eg_vanguard_forms_shoot.js (TaCZ's own
+// explosion would hurt teammates).
+{
+  "ammo": "zeta:arrow_ammo",
+  "ammo_amount": 5,
+  "extended_mag_ammo_amount": [3, 8, 8],
+  "bolt": "closed_bolt",
+  "rpm": 40,
+  "bullet": {
+    "life": 0.2,
+    "bullet_amount": 1,
+    "damage": 50,
+    "tracer_count_interval": 0,
+    "extra_damage": {
+      "armor_ignore": 0.25,
+      "head_shot_multiplier": 1.25,
+      "damage_adjust": [
+        {"distance": "infinite", "damage": 50}
+      ]
+    },
+    "speed": 66,
+    "gravity": 0,
+    "knockback": 0.5,
+    "friction": 0,
+    "ignite": false,
+    "pierce": 1
+  },
+  "reload": {
+    "type": "magazine",
+    "infinite": true,
+    "feed": {"empty": 2.51, "tactical": 2.5},
+    "cooldown": {"empty": 3.9, "tactical": 3.85}
+  },
+  "draw_time": 0.35,
+  "put_away_time": 0.3,
+  "aim_time": 0.2,
+  "sprint_time": 0.18,
+  "weight": 6,
+  "movement_speed": {"base": -0.05, "aim": -0.3, "reload": -0.15},
+  "crawl_recoil_multiplier": 0.5,
+  "fire_mode": ["semi"],
+  "recoil": {
+    "pitch": [
+      {"time": 0, "value": [0, 0]},
+      {"time": 0.03, "value": [1.2, 1.4]},
+      {"time": 0.3, "value": [0, 0]}
+    ],
+    "yaw": [
+      {"time": 0, "value": [-0.2, 0.2]},
+      {"time": 0.3, "value": [0, 0]}
+    ]
+  },
+  "inaccuracy": {"stand": 1, "move": 1.5, "sneak": 0.6, "lie": 0.5, "aim": 0.01},
+  "melee": {
+    "distance": 1,
+    "cooldown": 0.6,
+    "default": {"animation_type": "melee_stock", "distance": 1, "range_angle": 30, "damage": 4, "knockback": 0.8, "prep": 0.1}
+  },
+  "allow_attachment_types": ["extended_mag"]
+}

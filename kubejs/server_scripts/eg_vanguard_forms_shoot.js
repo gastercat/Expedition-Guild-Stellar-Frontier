@@ -1,181 +1,134 @@
 // Expedition Guild: PROBE, the heavy crossbow's bolts
 //
 // docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵. Test branch only, not to
-// be merged. The last extra form, with the Chapter 6 machine's lava in its
-// bolts. High damage with a blast (Project Maintainer, 2026-12-20).
+// be merged. 落日 is a TaCZ gun (egsf:setting_sun, tacz/egsf_armory), so it
+// shoots, aims and reloads like one; its skills are cases of bolts in the
+// extended magazine's place (Project Maintainer, 2026-12-20).
 //
-// - Left click: one heavy bolt, SB_RANGE blocks at most, that bursts where it
-//   lands: the mob it hits takes the full damage, the others near it a share.
-//   Slow, one every 2 seconds (0.5 attack speed), so its panel DPS on one mob
-//   is that of the other forms.
-// - Right click: after the wind-up, a bolt that nails one mob to the ground and
-//   goes off SK_PIN.fuse ticks later. Charge makes that blast harder and wider,
-//   and is spent only if the bolt hits. Bosses are not held, but it goes off.
-// The blasts are ours, not vanilla explosions: no blocks, no players, no pets.
-// It must not become a second gun: short range, one target, no aiming down.
+// - The change from another form plays on our own item (egsf:triform_crossbow).
+//   When it is over sbArm turns that item into the gun, with the same model. The
+//   weapon's NBT stays on it (durability, enchantments, EgForms, EgTier), and the
+//   gun's own (bolts left, case) stays on the other forms, so nothing is lost.
+// - Plain bolts burst where they land: the mob that is hit takes the full damage
+//   from TaCZ, the others near it a share.
+// - 釘箭匣: the bolt nails the mob to the ground and goes off SK_PIN.fuse ticks
+//   later. The player's charge makes that blast harder and wider, and is spent
+//   on a hit. Bosses are not held, but it goes off.
+// - 擴充箭匣: more plain bolts.
+// The blasts are ours, not TaCZ's or vanilla's: no blocks, no players, no pets.
 //
-// The bolt is a vanilla arrow, so it flies, draws and meets walls like one. Its
-// hit is taken over (startup_scripts/eg_vanguard_forms_shoot.js) and dealt as
-// the player's own melee damage: an arrow's damage would grow with speed and
-// count as a projectile, which some mobs shrug off.
-//
-// The click comes from client_scripts/eg_vanguard_forms_shoot.js. The client
-// only says "now"; weapon, speed and direction are read here.
-//
-// Sources: Projectile#shoot, setOwner, Entity#setNoGravity/addTag/getTags/
-// discard, EnchantmentHelper.getDamageBonus(stack, mobType) are vanilla 1.20.1;
-// PartEntity#getParent is Forge; level.createEntity is LevelKJS. First use:
-// confirm in game.
+// Sources: EntityHurtByGunEvent$Pre (both sides; getHurtEntity can be a part of a
+// dragon), AmmoHitBlockEvent, IGun#getAttachmentId, AttachmentType.EXTENDED_MAG:
+// tacz-forge-1.20.1-1.2.0-hotfix, javap. Gun NBT keys: GunItemDataAccessor.
 
-const SB_WEAPON = 'egsf:triform_crossbow'
-const SB_TAG = 'egsf_bolt'
-const SB_RANGE = 10
-const SB_SPEED = 2.5               // blocks a tick
+const SB_WEAPON = global.EG_FORM_GUN.item
+const SB_IGUN = Java.loadClass('com.tacz.guns.api.item.IGun')
+const SB_SLOT = Java.loadClass('com.tacz.guns.api.item.attachment.AttachmentType').EXTENDED_MAG
+const SB_PIN_CASE = 'egsf:pin_bolt_case'
+const SB_DAMAGE = 50               // as in setting_sun_data.json
+const SB_FULL = 5                  // bolts in a fresh weapon
+const SB_CHANGE_TICKS = 15         // MILLIS in scripts/art/build_triform.py
+const SB_MAX_WEAR = 2030           // netherite's durability, less one
 const SB_BLAST = { radius: 3, share: 0.5 }
 const SB_LAVA = '1 0.42 0.12'
-const SB_EARLY = 2                 // ticks a click may come early, for lag
 // hit: the bolt itself. The blast: damage for all it reaches, more per charge.
-const SK_PIN = { cooldown: 12 * 20, hit: 0.4, fuse: 30, blast: 0.6, perCharge: 0.22, radius: 3, perChargeRadius: 0.3 }
+const SK_PIN = { hit: 0.4, fuse: 30, blast: 0.6, perCharge: 0.22, radius: 3, perChargeRadius: 0.3 }
 const SB_PIN_ID = 'eg_triform_pin'
-const SB_ENCHANTS = Java.loadClass('net.minecraft.world.item.enchantment.EnchantmentHelper')
 
-const sbBolts = {}                 // arrow uuid -> { player, pin, x, y, z }
 const sbPins = {}                  // mob uuid -> { mob, until }, held until the bolt goes off
 
-// ---- shooting
-function sbHolds(player) {
-  return player.isAlive() && !player.isSpectator() && String(player.getMainHandItem().getId()) === SB_WEAPON
+// ---- from our item to the gun
+function sbArm(player, held) {
+  if (String(held.getId()) !== SB_WEAPON) return
+  const age = held.nbt && held.nbt.contains('EgMorph') ? player.level.getTime() - Number(held.nbt.getLong('EgMorph')) : SB_CHANGE_TICKS
+  if (age >= 0 && age < SB_CHANGE_TICKS) return
+  player.setMainHandItem(sbGun(held))
 }
 
-function sbShoot(player) {
-  const state = vfStateOf(player)
-  const now = player.getServer().getTickCount()
-  if (!sbHolds(player) || state.busy > now) return
-  const wait = 20 / player.getAttributeTotalValue('minecraft:generic.attack_speed')
-  if (state.shotAt !== undefined && now - state.shotAt < wait - SB_EARLY) return
-  state.shotAt = now
-  player.resetAttackStrengthTicker()
-  player.damageHeldItem('main_hand', 1)
-  skTell(player, 'shot')
-  bospCommand(player.level, player.getX(), player.getY(), player.getZ(), 'playsound minecraft:item.crossbow.shoot player @a[distance=..24] ~ ~ ~ 1 0.75')
-  sbFire(player, false)
+function sbGun(held) {
+  const gun = Item.of(global.EG_FORM_GUN.holder)
+  const tag = held.nbt ? held.nbt.copy() : VF_TAG_PARSER.parseTag('{}')
+  tag.putString('GunId', global.EG_FORM_GUN.id)
+  tag.putString('GunFireMode', 'SEMI')
+  if (!tag.contains('GunCurrentAmmoCount')) tag.put('GunCurrentAmmoCount', VF_TAG_PARSER.parseTag(`{n:${SB_FULL}}`).get('n'))
+  // the blade's damage and speed are not the gun's
+  tag.put('AttributeModifiers', sbOtherModifiers(tag))
+  gun.nbt = tag
+  return gun
 }
 
-function sbFire(player, pin) {
-  const look = player.getLookAngle()
-  const from = { player: player, pin: pin, x: player.getX(), y: player.getEyeY() - 0.1, z: player.getZ() }
-  // an arrow that starts inside a mob misses it
-  const close = sbTouching(player, from)
-  if (close) return sbStrike(from, close)
-  const bolt = player.level.createEntity('minecraft:arrow')
-  bolt.setPos(from.x, from.y, from.z)
-  bolt.setOwner(player)
-  bolt.setNoGravity(true)
-  bolt.addTag(SB_TAG)
-  bolt.shoot(look.x(), look.y(), look.z(), SB_SPEED, 0)
-  sbBolts[String(bolt.getStringUuid())] = from
-  player.level.addFreshEntity(bolt)
-  const flight = Math.ceil(SB_RANGE / SB_SPEED)
-  for (let t = 0; t < flight; t++) sbTrailLater(player, from, look, bolt, t)
-  bospLater(player, flight, () => sbSpent(bolt, from))
-}
-
-function sbTouching(player, from) {
-  let found = null
-  player.level.getEntitiesWithin(player.getBoundingBox().inflate(0.5)).forEach(mob => {
-    if (sbMayHit(player, mob) && mob.getBoundingBox().inflate(0.3).contains(from.x, from.y, from.z)) found = mob
-  })
-  return found
-}
-
-// Out of range it goes off in the air. One in a wall did so when it hit.
-function sbSpent(bolt, from) {
-  if (!bolt.isRemoved()) sbLand(from, bolt)
-  sbForget(bolt)
-}
-
-function sbForget(bolt) {
-  delete sbBolts[String(bolt.getStringUuid())]
-  if (!bolt.isRemoved()) bolt.discard()
-}
-
-function sbTrailLater(player, from, look, bolt, tick) {
-  bospLater(player, tick, () => {
-    if (tick === 0 || !bolt.isRemoved()) sbTrail(bolt.level, from, look, tick)
-  })
-}
-
-function sbTrail(level, from, look, tick) {
-  for (let i = 0; i < 5; i++) {
-    let far = 0.8 + (tick + i / 5) * SB_SPEED
-    bospCommand(level, from.x + look.x() * far, from.y + look.y() * far, from.z + look.z() * far, from.pin ? 'particle minecraft:flame ~ ~ ~ 0.06 0.06 0.06 0.01 3 force' : `particle minecraft:dust ${SB_LAVA} 0.9 ~ ~ ~ 0 0 0 0 1 force`)
+function sbOtherModifiers(tag) {
+  const list = VF_TAG_PARSER.parseTag('{l:[]}').getList('l', 10)
+  const old = tag.getList('AttributeModifiers', 10)
+  let name = ''
+  for (let i = 0; i < old.size(); i++) {
+    name = String(old.getCompound(i).getString('Name'))
+    if (name !== VF_DAMAGE.name && name !== VF_SPEED.name) list.add(old.getCompound(i).copy())
   }
+  return list
+}
+
+// A gun item has no durability of its own; the number waits for the other forms.
+function sbShot(event) {
+  if (String(event.getLogicalSide()) !== 'SERVER') return
+  const stack = event.getGunItemStack()
+  if (vfId(stack) !== SB_WEAPON) return
+  const worn = Math.min(SB_MAX_WEAR, stack.nbt.getInt('Damage') + 1)
+  stack.nbt.put('Damage', VF_TAG_PARSER.parseTag(`{n:${worn}}`).get('n'))
+}
+
+function sbPinning(player) {
+  const held = player.getMainHandItem()
+  const gun = SB_IGUN.getIGunOrNull(held)
+  return !!gun && String(gun.getAttachmentId(held, SB_SLOT)) === SB_PIN_CASE
 }
 
 // ---- hitting
-// Not players, pets and the like: the bolt flies past them.
+// Not players, pets and the like.
 function sbMayHit(player, entity) {
   if (entity.isPlayer() || entity.getId() === player.getId()) return false
   if (typeof entity.getOwnerUUID === 'function' && entity.getOwnerUUID()) return false
   return entity.isAlive() && (entity.isLiving() || typeof entity.getParent === 'function')
 }
 
-// Returns true when the arrow's own hit must not happen. Also runs for every
-// other projectile, and on the client, where the tag is not known.
-function sbImpact(projectile, hit) {
-  if (!projectile.getTags().contains(SB_TAG)) return false
-  const from = sbBolts[String(projectile.getStringUuid())]
-  if (!from) {
-    projectile.discard()
-    return true
-  }
-  if (typeof hit.getEntity !== 'function') {          // a wall
-    const at = hit.getLocation()
-    sbForget(projectile)
-    sbBurst(from, at.x(), at.y(), at.z(), null)
-    return true
-  }
-  if (!sbMayHit(from.player, hit.getEntity())) return true
-  sbForget(projectile)
-  sbStrike(from, hit.getEntity())
-  return true
+// Before TaCZ deals the damage. The rest waits a tick, until it has.
+function sbHit(event) {
+  if (String(event.getLogicalSide()) !== 'SERVER') return
+  const player = event.getAttacker()
+  const entity = event.getHurtEntity()
+  if (!player || !player.isPlayer() || !entity) return
+  const mob = entity.isLiving() ? entity : typeof entity.getParent === 'function' ? entity.getParent() : null
+  const pin = sbPinning(player)
+  if (pin) event.setBaseAmount(event.getBaseAmount() * SK_PIN.hit)
+  const spot = { level: player.level, x: entity.getX(), y: entity.getY() + entity.getBbHeight() / 2, z: entity.getZ() }
+  bospLater(player, 1, () => {
+    if (pin) sbNail(player, entity, mob, spot)
+    else sbBlast(player, spot.x, spot.y, spot.z, SB_BLAST.radius, SB_BLAST.share, mob, 1)
+  })
 }
 
-// entity can be a part of a dragon; the mob itself is its parent.
-function sbStrike(from, entity) {
-  const player = from.player
-  const mob = entity.isLiving() ? entity : entity.getParent()
-  const charge = from.pin ? skCharge(player) : 0
-  sbHurt(player, entity, mob, from.pin ? SK_PIN.hit : 1)
-  const y = entity.getY() + entity.getBbHeight() / 2
-  bospCommand(player.level, entity.getX(), y, entity.getZ(), 'playsound minecraft:item.trident.hit player @a[distance=..24] ~ ~ ~ 1 0.8')
-  if (from.pin) return sbNail(player, entity, mob, charge)
-  sbBurst(from, entity.getX(), y, entity.getZ(), mob)
+function sbWall(event) {
+  const bolt = event.getAmmo()
+  const player = bolt.getOwner()
+  if (!player || !player.isPlayer()) return
+  const at = event.getHitResult().getLocation()
+  sbBlast(player, at.x(), at.y(), at.z(), SB_BLAST.radius, SB_BLAST.share, null, 1)
 }
 
-function sbHurt(player, entity, mob, factor) {
-  const sharp = mob && mob.isLiving() ? SB_ENCHANTS.getDamageBonus(player.getMainHandItem(), mob.getMobType()) : 0
+function sbHurt(player, entity, factor) {
   entity.invulnerableTime = 0
-  entity.attack(player.damageSources().playerAttack(player), (player.getAttributeTotalValue('minecraft:generic.attack_damage') + sharp) * factor)
+  entity.attack(player.damageSources().playerAttack(player), SB_DAMAGE * factor)
 }
 
 // ---- the blast
-function sbLand(from, bolt) {
-  sbBurst(from, bolt.getX(), bolt.getY(), bolt.getZ(), null)
-}
-
-// Of a bolt. spared has had the full damage already.
-function sbBurst(from, x, y, z, spared) {
-  sbBlast(from.player, x, y, z, SB_BLAST.radius, SB_BLAST.share, spared, 1)
-}
-
 // Hurts every hostile mob within radius of the point, measured to its box.
+// spared has had its share already.
 function sbBlast(player, x, y, z, radius, factor, spared, size) {
   let count = 0
   player.level.getEntitiesWithin(AABB.of(x - radius, y - radius, z - radius, x + radius, y + radius, z + radius)).forEach(mob => {
     if (!surgeIsHostile(mob) || !sbMayHit(player, mob) || (spared && mob.getId() === spared.getId())) return
     if (sbFar(mob, x, y, z) > radius) return
-    sbHurt(player, mob, mob, factor)
+    sbHurt(player, mob, factor)
     count++
   })
   sbBlastLook(player.level, x, y, z, radius, size)
@@ -205,21 +158,12 @@ function sbBlastLook(level, x, y, z, radius, size) {
 }
 
 // ---- the pin
-function sbPin(player) {
-  if (vfStateOf(player).busy > player.getServer().getTickCount()) return
-  bospCommand(player.level, player.getX(), player.getY(), player.getZ(), 'playsound minecraft:item.crossbow.loading_end player @a[distance=..24] ~ ~ ~ 1.2 0.6')
-  skCast(player, SB_WEAPON, 'pin', SK_PIN.cooldown, () => {
-    bospCommand(player.level, player.getX(), player.getY(), player.getZ(), 'playsound minecraft:item.crossbow.shoot player @a[distance=..24] ~ ~ ~ 1.4 0.5')
-    vfShowCharge(player, '釘箭射出')
-    sbFire(player, true)
-  })
-}
-
 // The bolt sits in the mob and goes off later, wherever the mob is by then.
 // A mob that died from the hit, or dies meanwhile, blows up all the same.
-function sbNail(player, entity, mob, charge) {
+function sbNail(player, entity, mob, spot) {
+  const charge = skCharge(player)
   skSetCharge(player, 0)
-  const spot = { level: player.level, x: entity.getX(), y: entity.getY() + entity.getBbHeight() / 2, z: entity.getZ() }
+  sbFollow(entity, spot)
   const held = !!mob && mob.isLiving() && mob.isAlive() && !bospIsBoss(mob)
   if (held) sbHold(player, mob)
   for (let t = 0; t < SK_PIN.fuse; t += 5) sbFuseLater(player, entity, spot, t)
@@ -256,7 +200,7 @@ function sbGoOff(player, entity, mob, spot, charge) {
   const factor = SK_PIN.blast + SK_PIN.perCharge * charge
   const there = !entity.isRemoved() && entity.isAlive()
   // the mob it sits in always takes it, also a dragon's part or a passive mob
-  if (there) sbHurt(player, entity, mob, factor)
+  if (there) sbHurt(player, entity, factor)
   const others = sbBlast(player, spot.x, spot.y, spot.z, SK_PIN.radius + SK_PIN.perChargeRadius * charge, factor, there ? mob : null, 2)
   vfShowCharge(player, `引爆，炸到 ${others + (there ? 1 : 0)} 隻`)
 }
@@ -291,15 +235,16 @@ function sbPinRing(mob) {
 }
 
 // ---- events
-global.EG_FORM_BOLT = (projectile, hit) => {
+function sbGuard(label, event, action) {
   try {
-    return sbImpact(projectile, hit)
+    action(event)
   } catch (e) {
-    console.error(`[eg_vanguard_forms_shoot] hit: ${e}`)
-    return false
+    console.error(`[eg_vanguard_forms_shoot] ${label}: ${e}`)
   }
 }
 
-NetworkEvents.dataReceived('egsf_triform_shoot', event => skGuard('shoot', () => sbShoot(event.player)))
-ItemEvents.rightClicked(SB_WEAPON, event => skGuard('pin', () => skUse(event.player, sbPin)))
+global.EG_FORM_BOLT = event => sbGuard('hit', event, sbHit)
+global.EG_FORM_BOLT_WALL = event => sbGuard('wall', event, sbWall)
+global.EG_FORM_BOLT_SHOT = event => sbGuard('shot', event, sbShot)
+
 ServerEvents.tick(event => skGuard('pins', () => sbHoldPins(event.server)))

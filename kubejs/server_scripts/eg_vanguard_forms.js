@@ -49,9 +49,14 @@ const VF_SPEED = { name: 'eg_evolution_speed', attribute: 'minecraft:generic.att
 // shows the same list.
 const VF_SETS = global.EG_FORM_SETS
 
+// The form's item id, also when the weapon is a TaCZ gun right now.
+function vfId(stack) {
+  return global.EG_FORM_ID(String(stack.getId()), stack.nbt)
+}
+
 function vfFind(stack) {
   if (!stack || stack.isEmpty()) return null
-  const id = String(stack.getId())
+  const id = vfId(stack)
   let s = 0
   let f = 0
   for (s = 0; s < VF_SETS.length; s++) {
@@ -155,7 +160,8 @@ function vfChange(player, index) {
   vfBindShield(player)
   // Its own cooldown is left alone unless the lock is longer, so the grey
   // sweep on the icon does not start over.
-  if (!form.shield && lock > vfCooldown(player, next.getItem()).left) {
+  // not for the gun: every TaCZ gun is the same item
+  if (!form.shield && !form.gun && lock > vfCooldown(player, next.getItem()).left) {
     player.getCooldowns().addCooldown(next.getItem(), lock)
     vfStateOf(player).locks[form.id] = player.getServer().getTickCount() + lock
   }

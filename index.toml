@@ -837,10 +837,6 @@ file = "kubejs/assets/egsf/models/item/triform/crossbow_9.json"
 hash = "a244e250b4dab29ddfb0faffe15a052c77e41b44a0a68a36486091ce4209c06d"
 
 [[files]]
-file = "kubejs/assets/egsf/models/item/triform/crossbow_empty.json"
-hash = "af1b6b94d0c6cc053cba168fb7ffe72cd9e186ac1b2c56546c1a01ee6969aa35"
-
-[[files]]
 file = "kubejs/assets/egsf/models/item/triform/d/claw_spear.json"
 hash = "bae56ba247ce15e885f143bd2a1cce31f8f4688bd6a0a60b00df90704fb4aca8"
 
@@ -1418,7 +1414,7 @@ hash = "2ba5c8a960c0b2500e4be60f6b7fd13c4cc081632cde4cfafec09badb9f0204f"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform_crossbow.json"
-hash = "f215e846b52f3e343ca2328d3cc36115267f563a23b2aa7f19a597e78a85aeb0"
+hash = "2c3bd15798e95070d4a7ce9193b6699248ccb0daff37e6bbb3c272d2d210a858"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform_greatsword.json"
@@ -1465,20 +1461,12 @@ file = "kubejs/assets/egsf/player_animation/triform_haul.json"
 hash = "992b4072ac9eaa040ca985bc3c18c644beffe66979f198d88d4cd471127e076e"
 
 [[files]]
-file = "kubejs/assets/egsf/player_animation/triform_pin.json"
-hash = "1c3dd42ca91066674d8f8e8b26ccebf9d3e36f60796e3bb620fecf878904d3c2"
-
-[[files]]
 file = "kubejs/assets/egsf/player_animation/triform_plant.json"
 hash = "523f970dfd57075a186c1e77c25768f71707cc41711e008a698edca21323e4c6"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_reap.json"
 hash = "b70961382cfd7b473706ae41f46a3e373e3a09dce8963c68409e73de2d4687ad"
-
-[[files]]
-file = "kubejs/assets/egsf/player_animation/triform_shot.json"
-hash = "e5ed4431660894207eb55d48bf27f7435eed692b99f61c8246e5b6df57f264cd"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_spin.json"
@@ -2342,19 +2330,15 @@ hash = "a72eedb725ad28df4fe955008e182c128b0b460d625d3ca75a930a5e8f04c77c"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_morph.js"
-hash = "21cd705ee0a7ff324e2313e71b87c5512110515d010d9b220978f26cfd924bfc"
+hash = "935bf28fbd54aff4bb02bef0b16f14056f754813815df62ca9807a8b800569dd"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_pose.js"
-hash = "5a6008de8b8923c6dbb76013885084c171dc6ecc9a796972ab74125ecc43aadd"
-
-[[files]]
-file = "kubejs/client_scripts/eg_vanguard_forms_shoot.js"
-hash = "6c369993e22bbad552ba6afa63346671d046870d2784e24cae403b6f74a87723"
+hash = "a90d176cb7268e97d00aeaa751ca1b359c2dfb19ea519de77a842dc4f1b54c41"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_wheel.js"
-hash = "f21d397f28ccabd5ef235110aca2526483582f0fd265140a55680bf02c165f5d"
+hash = "90e7b7be92edef1e62173bdc424d3c114a18a5d8439a31e60b2a61f146637531"
 
 [[files]]
 file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
@@ -3926,7 +3910,7 @@ hash = "fc3fa593b555d1e5f2a2c72e2b1515f6288b3311f824e8330dfde4f433a8e35e"
 
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_gates.js"
-hash = "d6af190095c1544ee72f066292c2728b569f3f2be7bc543b0845af6af4edcfe8"
+hash = "a531fe8b73b84c6786fef2b3f51e799491237675d3a9aa0c46ee2c8a0afebe81"
 
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_mags.js"
@@ -3938,7 +3922,7 @@ hash = "cda659ad8495fb4e24c2488d411b661ddca64ad0b87df64cdd03405c24dd06f6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms.js"
-hash = "da614b604e06e1b5d0c6b73639190f0ed2f7335a0d8d374f48901397e708548e"
+hash = "2e34f8061875a4a6b9f1fe8193158ce72619d7f37601c1e123ef5f0810069a28"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_bench.js"
@@ -3946,11 +3930,11 @@ hash = "4d50d6b99dabb7c1512ee914a119519edcc31cc5dd0a6ed55d98f501216cd0a3"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_shoot.js"
-hash = "b25b42fe17873f890d2a9c8c2190581a79dfafdeabdcb84f31caaaf3ee560aa3"
+hash = "e6d16a451aaa6d4b8077cbfe8ada70ac868d28721cfe23cd5f40db2e3e992acd"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_skills.js"
-hash = "4466d4614219b35ab467695cd9a9e94dbdae5a6ec6d71e7b9d9c083f4e4978ad"
+hash = "21921b011f96337b68a642ce6ee6824a724eac1b0cdc1253d2375c76aab670be"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
@@ -4066,11 +4050,11 @@ hash = "026d902cf31c6579201caa25e9841f26cc2187a8f8f996b15ffd7c139caedf3c"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_model.js"
-hash = "0f8560fdac2e9096697af344bb9a663b4bd768025fed8c1636d9c297f33b8577"
+hash = "283146a670302060fafb0801f27609fb70b40321a1818da12d569d30d69dfba1"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_shoot.js"
-hash = "0899ce1de7af11409a9c2380cb09776f93df4c34a4620d41acaef8d87c1f3f32"
+hash = "5b4945602e00125058fdccc3cab3c74ab34f3eabf6e9efd8bd4527122534702c"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_wheel.js"
@@ -4082,7 +4066,7 @@ hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "502e076a77b5d5ae92448effce39555de127b3e04fb2c4edfb999bf34dd720b3"
+hash = "5c7aba6f42dfe7c0a3d26f17baca8d8fceaa092c4f77c8e9e685177c1fbd8824"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"
@@ -4674,6 +4658,14 @@ file = "schematics/eg_guild_hq.nbt"
 hash = "31e9f9c6fe2d519ec4ad6540e562cf15c017f5b25bfcba35a9464ef5a908045b"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/display/attachments/large_bolt_case_display.json"
+hash = "221edca81d3e87f55bba0110adb92760a423f5d6602a3a9ac712dd7d880dae30"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/display/attachments/pin_bolt_case_display.json"
+hash = "b2ce10747460e6db98b512a6add2f175640ce4347de41f93ecaaed28542287a2"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/corona_decree_display.json"
 hash = "6b067e17f1251e2f313e0282bb4e5137dac07bb959e15a706a3aebd93839b9a9"
 
@@ -4688,6 +4680,10 @@ hash = "dd4b590d16e699b2acdfd2572efde41279b7f1075f1dad415e1e67615a615401"
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/mg3_display.json"
 hash = "ad0be9f4e79dd18fc0b8a350bdb42e853adb7a0c22cbfd3959eee7372c5e2cf9"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/display/guns/setting_sun_display.json"
+hash = "73ca476ceabc907b515a980686aa8d503ade819760d2f1c3526228c043446bb5"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/thunder_assault_display.json"
@@ -4710,6 +4706,10 @@ file = "tacz/egsf_armory/assets/egsf/geo_models/gun/mg3_geo.json"
 hash = "7babed48cbc53e148364c8018dbb9b05a5a610aa733f6edc6480ee5fd369a3bc"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/geo_models/gun/setting_sun_geo.json"
+hash = "c04b7a32cd9e04cb448e6300b783ca0a96174a905dbcfe104bbc044e3cab10cc"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/gun/thunder_assault_geo.json"
 hash = "9f10147332c30dee8e62fbeeccfa6f1f1d9d90ed4acb903b88e52ff91dd1cc83"
 
@@ -4719,11 +4719,11 @@ hash = "435b4a07be1e45f06f954c23cd7387c775dfc3b4e82d7a485ba10d48fcfffc31"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/en_us.json"
-hash = "8c7203212fe936b17a6416e8b072063d711a10c85743e5d5c65fa9fb0821b9a9"
+hash = "38a4c93a97020c2da4ba935129ba6765d6884101b4928d9e58592a44b936697e"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/zh_tw.json"
-hash = "bf188a4fed6f92acea395ee1b1ce16eaa04da42b70251d0dad43c1111c8b3ff3"
+hash = "2287164cd23e796439385ec3066a4ce252bd83d87c9abda2ed6067a1fbd4b727"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/corona_decree_state_machine.lua"
@@ -4742,6 +4742,18 @@ file = "tacz/egsf_armory/assets/egsf/scripts/thunder_marksman_state_machine.lua"
 hash = "df80384a082caf5dd88eccce8818664cd7e7cd3e000cb082ed3c33cbde647fa1"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/attachment/slot/large_bolt_case.png"
+hash = "4099ec9c1fbed5d8fc9b349f976f84e193072428464d6fb94e80063a6b85914f"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/attachment/slot/pin_bolt_case.png"
+hash = "7aa592f38324019106a9121765c83dd5bd81a55fac679f29602047da64767728"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/hud/setting_sun.png"
+hash = "1645fba944281d2341c5176210782f75107956b9a9c9d5d88aefc5ab8b541a88"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/corona_decree.png"
 hash = "f6e782e5e4bc613a1f151a5ce582e205adb7aa515653a7f7280f8cb98ef5e7b6"
 
@@ -4756,6 +4768,10 @@ hash = "4b518df98cef3c60ff4010db7c8ea1377d69945f22460e7f9480cb04b4717a23"
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/mg3.png"
 hash = "27158783d38b50e0321e440c8901e845109692705531c4c7eea170b850ac5399"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/setting_sun.png"
+hash = "04d174b093674af5ceca67aeb29ce02f794dcba1896f74c9ba33bb610b3cd4d0"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/thunder_assault.png"
@@ -4782,6 +4798,10 @@ file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/mg3.png"
 hash = "a210f63cf273d87e73820ccee8a53384334f3ee1c589738329aaf63097045378"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/setting_sun.png"
+hash = "377e59e1974849531eac2234188e899aad0291d0623d64f6b34e9998e1f92a79"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/thunder_assault.png"
 hash = "d98a35da6a549380518ca83f72f3cdc00fa54b24c67c5e66d0ed6f41c6c3090c"
 
@@ -4791,7 +4811,15 @@ hash = "ffdb7b516583ff1f7f4a35cf0ac958b85a8faca4ac3d92c6694cffa4f9043a47"
 
 [[files]]
 file = "tacz/egsf_armory/credits.txt"
-hash = "7a6c37c75e71b7accf3ecbddc2a5591cae7b201c782361fbcaefe84fd47003c1"
+hash = "7316d9298e2dfc2c5281496502928c35a1f982d27fdba2d846ab47216fabeb09"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/data/attachments/large_bolt_case_data.json"
+hash = "d3a51f7a3898fe74cb02321422ea14a444e3d1199bdce4d9535dc40c99261260"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/data/attachments/pin_bolt_case_data.json"
+hash = "f3db98a6d32f206eccf533124d4f4c0e880d0d051e833abbbae0700ec8f4d82c"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/corona_decree_data.json"
@@ -4806,12 +4834,24 @@ file = "tacz/egsf_armory/data/egsf/data/guns/mg3_data.json"
 hash = "44a5471a6b8bad72419b65e4bd00dc9d0d58e264546e8e131b781d45392dea5f"
 
 [[files]]
+file = "tacz/egsf_armory/data/egsf/data/guns/setting_sun_data.json"
+hash = "3d6b33fcd9ce1f94ec982ad569e6dce53ed9929210b7189d4f37afae64b3e040"
+
+[[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/thunder_assault_data.json"
 hash = "64e53ec2a0a9dda794bdc04a3448a27f54efaf3c0f35ef17b8718272a9444f1a"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/thunder_marksman_data.json"
 hash = "5346f8e7c35d73d0cf41d7c4f0074c9f841890a4a08bb8e9a8c7859039863a13"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/index/attachments/large_bolt_case.json"
+hash = "f8af40a0a9c4ebe13f418ed29e52da1608cd81d5ba78020031eef6394bbeceb0"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/index/attachments/pin_bolt_case.json"
+hash = "f928c7d33c2918f875a7a7b2e2368818e6063300da559bb89b844bb1d83006fa"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/index/guns/corona_decree.json"
@@ -4828,6 +4868,10 @@ hash = "d62710f1ac9d352a8689be8614197cb3c5184155ce422f5795352c1636d15690"
 [[files]]
 file = "tacz/egsf_armory/data/egsf/index/guns/mg3.json"
 hash = "95b552a51b933117e128ce45e2457c947f6b64bbe0f29bfe78685374c9cfd982"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/index/guns/setting_sun.json"
+hash = "2dd7422bb2fde01fa18697fbec63b00442ae712d42e87113d6444925d13e75e2"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/index/guns/thunder_assault.json"
@@ -4854,6 +4898,10 @@ file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/mg3.j
 hash = "3b4950fe90ee6433d4a73ffb31216ecbd4498a0fc445a3fbb5292b143668cbae"
 
 [[files]]
+file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/setting_sun.json"
+hash = "8d29e907af9eef2cfe8150867d1591cb9d5627028588a36bc15d803c73e426f5"
+
+[[files]]
 file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/thunder_assault.json"
 hash = "ae899b98cf72cdcb8d9f4a71a44a260efc3e6de2f54a13d4b372aefb867bae6a"
 
@@ -4868,4 +4916,9 @@ hash = "fa5a2987caf0368c47d389015a573da7057494edd20664a12bf028fdc7c7dab3"
 [[files]]
 file = "tacz/tacz-edsmcje-gunpack.pw.toml"
 hash = "366fada796c6e5f4352025cc7be4f2707a46d273669ad371c75747ba152099de"
+metafile = true
+
+[[files]]
+file = "tacz/tacz-helldivers-escalation-of-freedom.pw.toml"
+hash = "96816d47cdf7eb270fa6a1f3d969adae80c17c935299783a8bb3968df7215060"
 metafile = true

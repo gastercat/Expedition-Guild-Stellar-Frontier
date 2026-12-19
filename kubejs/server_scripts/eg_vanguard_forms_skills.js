@@ -51,7 +51,7 @@ const SK_PERFECT = 12               // vanilla blocks from tick 5 on
 const SK_BLOCK_GAP = 10
 const SK_MAX_WEAR = 5               // weapon durability per blocked hit
 const SK_WINDUP = 10                // from the click to the blow
-const SK_BUSY = { sweep: 13, spin: 16, thrust: 18, whirl: 22, plant: 17, reap: 15, pin: 15 }   // no switching until the move is over
+const SK_BUSY = { sweep: 13, spin: 16, thrust: 18, whirl: 22, plant: 17, reap: 15 }   // no switching until the move is over
 const SK_REAP = { cooldown: 9 * 20, range: 5, damage: 0.8, perMark: 0.3, heal: 1, healMost: 8 }
 const SK_MARKS = { most: 5, ticks: 8 * 20 }
 const SK_BANNER = { cooldown: 20 * 20, radius: 8, ticks: 10 * 20, base: 0.05, perCharge: 0.03, slam: 1, slamRange: 3.5 }
@@ -114,7 +114,8 @@ function skFreshWeapon(held, found) {
 function vfBindShield(player) {
   const held = player.getMainHandItem()
   const found = vfFind(held)
-  if (found) skFreshWeapon(held, found)
+  if (found && found.set[found.index].gun) sbArm(player, held)
+  else if (found) skFreshWeapon(held, found)
   const wants = !!found && found.set[found.index].shield === true
   const off = vfOffhand(player)
   if (wants && off.isEmpty()) {
@@ -269,7 +270,7 @@ function skIsSoul(player) {
 }
 
 function skColour(player) {
-  if (String(player.getMainHandItem().getId()) === SB_WEAPON) return SB_LAVA
+  if (vfId(player.getMainHandItem()) === SB_WEAPON) return SB_LAVA
   return skIsSoul(player) ? SK_SOUL : SK_COLOURS[skTier(player)]
 }
 

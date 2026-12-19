@@ -1,5 +1,5 @@
 """Writes the arm and body animations of the transforming weapon's skills
-(kubejs/assets/egsf/player_animation/triform_{sweep,spin,haul,whirl,plant,reap,shot,pin}.json, played by
+(kubejs/assets/egsf/player_animation/triform_{sweep,spin,haul,whirl,plant,reap}.json, played by
 kubejs/client_scripts/eg_vanguard_forms_pose.js).
 
   python3 scripts/art/build_triform_poses.py [preview.png]
@@ -241,30 +241,7 @@ def picture(path, made):
     img.save(path)
 
 
-# The crossbow's two moves lift the arms as vanilla does for a loaded crossbow
-# (AnimationUtils.animateCrossbowHold); its model lies flat for that (FLAT in
-# build_triform.py).
-# tick: how far the shot kicks the arms up, in radians; first key: aim reached.
-AIMS = {'shot': ({1: 0, 2: .32, 4: .22, 9: 0}, 10, 15), 'pin': ({4: 0, 10: 0, 11: .6, 13: .45, 18: 0}, 19, 25)}
-
-
-def aimed(name):
-    keys, end, stop = AIMS[name]
-    moves = []
-    for tick, kick in keys.items():
-        for limb, value in (('rightArm', {'x': -5, 'y': 2, 'z': kick * 3, 'pitch': round(-1.47 - kick, 3), 'yaw': -.3, 'roll': 0}),
-                            ('leftArm', {'x': 5, 'y': 2, 'z': kick * 3, 'pitch': round(-1.4 - kick, 3), 'yaw': .6, 'roll': 0}),
-                            ('rightItem', dict.fromkeys(('x', 'y', 'z', 'pitch', 'yaw', 'roll'), 0))):
-            moves.append({'tick': tick, 'easing': 'EASEOUTQUAD', 'turn': 0, limb: value})
-    with open(OUT.format(name), 'w') as f:
-        json.dump({'name': f'triform_{name}', 'author': 'Expedition Guild', 'description': 'Made by scripts/art/build_triform_poses.py.',
-                   'emote': {'isLoop': 'false', 'returnTick': 0, 'beginTick': min(keys), 'endTick': end, 'stopTick': stop, 'degrees': False, 'moves': moves}}, f, indent=2)
-        f.write('\n')
-
-
 def main():
-    for name in AIMS:
-        aimed(name)
     made = {name: build(name) for name in SKILLS}
     for name, data in made.items():
         form, keys, end, _ = SKILLS[name]

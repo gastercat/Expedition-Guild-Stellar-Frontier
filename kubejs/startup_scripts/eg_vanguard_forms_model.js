@@ -26,9 +26,10 @@ global.EG_FORM_SETS = [
     { id: 'egsf:triform_banner', name: '星焰', note: '右鍵插旗，用掉充能提高隊友傷害', click: 'minecraft:item.armor.equip_leather player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 15.92, speed: -2.7 },
     // the third extra form: from the stolen arms of Chapter 5
     { id: 'egsf:triform_scythe', name: '殘月', note: '命中疊印記，右鍵收割並回血', click: 'minecraft:item.armor.equip_chain player @a[distance=..12] ~ ~ ~ 1.2 0.7', damage: 17.33, speed: -2.8 },
-    // the last extra form: from the stolen arms of Chapter 6. It shoots
-    // (eg_vanguard_forms_shoot.js) bolts that burst.
-    { id: 'egsf:triform_crossbow', name: '落日', note: '左鍵射爆裂箭，右鍵釘住敵人後引爆', click: 'minecraft:item.crossbow.loading_end player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 43, speed: -3.5 }
+    // the last extra form: from the stolen arms of Chapter 6. This item is only
+    // there while the weapon changes; then it becomes a TaCZ gun
+    // (eg_vanguard_forms_shoot.js), which has its own damage and speed.
+    { id: 'egsf:triform_crossbow', name: '落日', gun: true, note: '爆裂箭，右鍵瞄準，R 換箭匣', click: 'minecraft:item.crossbow.loading_end player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 3, speed: -3 }
   ]
 ]
 
@@ -56,13 +57,6 @@ ItemEvents.modelProperties(event => {
 ItemEvents.modelProperties(event => {
   event.register('egsf:triform_chain', 'egsf:form_whip', (stack, level, entity, seed) => {
     return global.EG_FORM_WHIP ? global.EG_FORM_WHIP(entity) : 0
-  })
-})
-
-// The crossbow without its bolt, from the shot until the next one is ready.
-ItemEvents.modelProperties(event => {
-  event.register('egsf:triform_crossbow', 'egsf:form_empty', (stack, level, entity, seed) => {
-    return global.EG_FORM_EMPTY ? global.EG_FORM_EMPTY(stack, level, entity, seed) : 0
   })
 })
 
@@ -104,7 +98,7 @@ StartupEvents.registry('item', event => {
   vfRegisterWeapon(event, 'egsf:triform_chain', 14.2, -2.7)
   vfRegisterWeapon(event, 'egsf:triform_banner', 15.92, -2.7)
   vfRegisterWeapon(event, 'egsf:triform_scythe', 17.33, -2.8)
-  vfRegisterWeapon(event, 'egsf:triform_crossbow', 43, -3.5)
+  vfRegisterWeapon(event, 'egsf:triform_crossbow', 4, -3)
   event.createCustom('egsf:triform_shield', () => new VF_SHIELD_ITEM(new VF_PROPERTIES()))
 })
 
