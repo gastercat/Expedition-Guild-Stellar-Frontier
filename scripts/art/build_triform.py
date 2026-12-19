@@ -9,15 +9,16 @@ in the game (docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵).
 Design: GPT sheet from the Project Maintainer (2026-12-19, not in the repo),
 1672x941: sword and tower shield, greatsword, claw spear. Only the sword and
 the shield are sampled, the two drawn flat from the front. The other forms are
-those same parts moved:
+those same parts moved, plus a pair of claws and a chain drawn here:
 - sword and shield: as drawn;
 - greatsword: the four shield plates flip end over end, so the V at the
   shield's foot becomes the point of the blade and its side spikes the wings
   above the guard; the spine fills the middle, the blade slides out on top, and
   the sun sits on the guard;
-- claw spear: the spine becomes the shaft, the spiked plates flip back and open
-  45 degrees as claws around the blade, and the foot plates close below the sun
-  as their base.
+- claw spear: the spine becomes the shaft, and two claws that were folded behind
+  the shield slide out around the blade, so the three make a trident. The plates
+  close below the sun as shoulders. (Project Maintainer, 2026-12-19: claws that
+  curve inwards, like a trident; the first try opened the spiked plates instead.)
 
 Parts are rigid: they only move and turn, so the same data makes both
 - stepped vanilla models. A box may turn -45..45 in steps of 22.5 around one
@@ -54,6 +55,13 @@ BLADE = [(475, 230), (500, 290), (486, 480), (498, 505), (478, 528), (425, 528),
 HILT = [(382, 523), (402, 537), (430, 537), (455, 515), (478, 540), (502, 540), (525, 530), (503, 574), (497, 562),
         (478, 562), (466, 583), (463, 586), (458, 660), (460, 675), (468, 680), (466, 702), (437, 727), (412, 702),
         (414, 675), (424, 675), (424, 662), (431, 660), (434, 588), (431, 585), (430, 566), (402, 558), (398, 563)]
+
+# The claws are drawn here, not on the sheet: the shield has nothing that hooks
+# inwards. Left claw, in units: distance from the middle, height above the hub.
+# At most 6 wide, so they fold away behind the shield's halves.
+CLAW_OUT = [(1, 0), (3.6, .9), (5.4, 3.2), (6, 6), (5.6, 8.8), (4.4, 11.4), (2.4, 13.4)]
+CLAW_IN = [(2.9, 11.2), (3.9, 8.8), (4.1, 6.2), (3.5, 4.2), (2.4, 3), (1, 2.5)]
+CLAW_TEETH = [[(3.5, 9.6), (2.3, 9.3), (4, 8)], [(4, 7.2), (2.7, 6.7), (4, 5.4)]]
 
 
 def tier_f(rgb):
@@ -212,6 +220,8 @@ def build(path):
         b.relief(name, grid, at, left, top, half)
         b.relief(name, shrink(grid), at, left, top, half + .35)
 
+    draw_claws(b)
+
     # chain: links between the claws' hub and the shaft, only out in the spear
     steel = np.array([[(150, 152, 164), (104, 106, 120)], [(86, 88, 102), (52, 54, 68)]], float)
     at = b.put(np.repeat(np.repeat(steel, 2, 0), 2, 1))
@@ -223,25 +233,71 @@ def build(path):
     return b
 
 
+def curve(points, n=12):
+    """A smooth line through the points (Catmull-Rom)."""
+    p = [points[0]] + points + [points[-1]]
+    out = []
+    for a, b, c, d in zip(p, p[1:], p[2:], p[3:]):
+        for i in range(n):
+            t = i / n
+            out.append(tuple(.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t
+                                   + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3) for k in (0, 1)))
+    return out + [points[-1]]
+
+
+def draw_claws(b):
+    """Steel along the back, a dark groove, bronze on the biting edge."""
+    up, wide, high = 8, 7, 14                   # drawn 8 times as large, then sampled
+    k = D * up
+    size = (wide * k, high * k)
+    place_ = lambda pts: [((wide - x) * k, (high - y) * k) for x, y in pts]
+    back, bite = curve(CLAW_OUT), curve(CLAW_IN)
+    body = polygon(size, place_(back + bite))
+    teeth = np.zeros_like(body)
+    for pts in CLAW_TEETH:
+        teeth |= polygon(size, place_(pts))
+    yy, xx = np.mgrid[:size[1], :size[0]]
+    near = lambda line: np.min([np.hypot(xx - x, yy - y) for x, y in place_(line)], 0) / k
+    out_, in_ = near(back), near(bite)
+    share = out_ / np.maximum(out_ + in_, 1e-6)         # 0 at the back, 1 at the bite
+    art = np.zeros(size[::-1] + (3,))
+    art[:] = (64, 62, 80)
+    art[share < .5] = (146, 148, 164)
+    art[share < .24] = (206, 209, 222)
+    art[share > .72] = (176, 134, 88)
+    art[share > .88] = (222, 186, 134)
+    art[teeth & ~body] = (214, 178, 126)
+    mask = body | teeth
+    texels, cover = sample(art, mask, wide * D, high * D, 1, 1)
+    at, grid = b.put(bleed(texels, cover)), cells(cover, .45)
+    for side in ('left', 'right'):
+        b.relief(f'claw_{side}', grid, at, 8 - wide, 8 + high, .55, side == 'right')
+        b.relief(f'claw_{side}', shrink(grid), at, 8 - wide, 8 + high, .85, side == 'right')
+
+
 # ---- poses -------------------------------------------------------------------
 # part: (move x, y, z), (flip around x, turn around z) in degrees, around PIVOT.
 PIVOT = {'upper_left': (4, 12, 8), 'upper_right': (12, 12, 8), 'lower_left': (5, 2, 8), 'lower_right': (11, 2, 8),
-         'spine': (8, 8, 8), 'sun': (8, 8, 8), 'blade': (8, 8, 8), 'hilt': (8, 8, 8), 'chain': (8, 8, 8)}
+         'spine': (8, 8, 8), 'sun': (8, 8, 8), 'blade': (8, 8, 8), 'hilt': (8, 8, 8), 'chain': (8, 8, 8),
+         'claw_left': (6.5, 9, 8), 'claw_right': (9.5, 9, 8)}
 HIDDEN = None
 FORMS = {
     'sword_shield': {
         'upper_left': ((-9, 0, 0), (0, 0)), 'upper_right': ((-9, 0, 0), (0, 0)),
         'lower_left': ((-9, 0, 0), (0, 0)), 'lower_right': ((-9, 0, 0), (0, 0)),
         'spine': ((-9, 0, 0), (0, 0)), 'sun': ((-9, 1.5, 0), (0, 0)),
+        'claw_left': ((-8.2, -4, -1.5), (0, 0)), 'claw_right': ((-9.8, -4, -1.5), (0, 0)),
         'blade': ((8, -3, 0), (0, 0)), 'hilt': ((8, -3, 0), (0, 0)), 'chain': HIDDEN},
     'greatsword': {
         'upper_left': ((1, -10.5, 0), (180, 0)), 'upper_right': ((-1, -10.5, 0), (180, 0)),
         'lower_left': ((1, 9.5, 0), (180, 0)), 'lower_right': ((-1, 9.5, 0), (180, 0)),
         'spine': ((0, -2.5, 0), (180, 0)), 'sun': ((0, -11, 0), (0, 0)),
+        'claw_left': ((1.6, -12.5, -1.5), (0, 0)), 'claw_right': ((-1.6, -12.5, -1.5), (0, 0)),
         'blade': ((0, -3.5, 0), (0, 0)), 'hilt': ((0, -14, 0), (0, 0)), 'chain': HIDDEN},
     'claw_spear': {
-        'upper_left': ((-1, 5, 0), (0, 45)), 'upper_right': ((1, 5, 0), (0, -45)),
-        'lower_left': ((1.6, 6, 0), (0, 0)), 'lower_right': ((-1.6, 6, 0), (0, 0)),
+        'upper_left': ((1.5, -2.5, 0), (180, 0)), 'upper_right': ((-1.5, -2.5, 0), (180, 0)),
+        'lower_left': ((1.8, 8, -1), (180, 0)), 'lower_right': ((-1.8, 8, -1), (180, 0)),
+        'claw_left': ((0, 6, 0), (0, 0)), 'claw_right': ((0, 6, 0), (0, 0)),
         'spine': ((0, -3.6, 0), (180, 0)), 'sun': ((0, 5.5, 0), (0, 0)),
         'blade': ((0, 7.5, 0), (0, 0)), 'hilt': ((0, -14.6, 0), (0, 0)), 'chain': ((0, -2.5, 0), (0, 0))},
 }
@@ -324,7 +380,7 @@ def ease(t):
 
 # when each part starts and stops moving, 0-1: a mechanism, not a cross fade
 TIMING = {'upper_left': (.1, .9), 'upper_right': (.1, .9), 'lower_left': (.2, .85), 'lower_right': (.2, .85),
-          'spine': (0, .55), 'sun': (.45, 1), 'blade': (0, .7), 'hilt': (0, .5), 'chain': (.8, 1)}
+          'spine': (0, .55), 'sun': (.45, 1), 'blade': (0, .7), 'hilt': (0, .5), 'chain': (.8, 1), 'claw_left': (.3, .9), 'claw_right': (.3, .9)}
 
 
 def between(a, b, t):
@@ -391,7 +447,7 @@ def to_bbmodel(b, png):
             animators[uid('bone', name)] = {'name': name, 'type': 'bone', 'keyframes': keys}
         animations.append({'uuid': uid('animation', n), 'name': f'{n + 1}_{a}_to_{z}', 'loop': 'hold', 'override': False, 'length': .6, 'snapping': 20,
                            'selected': n == 0, 'anim_time_update': '', 'blend_weight': '', 'start_delay': '', 'loop_delay': '', 'animators': animators})
-    return {'meta': {'format_version': '4.10', 'model_format': 'free', 'box_uv': False}, 'name': 'vanguard_triform', 'resolution': {'width': ATLAS, 'height': ATLAS},
+    return {'meta': {'format_version': '4.10', 'model_format': 'free', 'box_uv': False}, 'name': 'vanguard_triform_trident', 'resolution': {'width': ATLAS, 'height': ATLAS},
             'elements': elements, 'outliner': outliner,
             'textures': [{'name': 'triform.png', 'id': '0', 'uuid': uid('texture'), 'width': ATLAS, 'height': ATLAS, 'uv_width': ATLAS, 'uv_height': ATLAS,
                           'render_mode': 'default', 'internal': True, 'saved': False, 'source': 'data:image/png;base64,' + base64.b64encode(png).decode()}],
@@ -410,16 +466,17 @@ def main():
     print('boxes per part', counts, 'total', sum(counts.values()), 'sheet rows', b.y + b.row)
     with open(f'{out}/triform.png', 'rb') as f:
         png = f.read()
-    json.dump(to_bbmodel(b, png), open(f'{out}/vanguard_triform.bbmodel', 'w'))
+    json.dump(to_bbmodel(b, png), open(f'{out}/vanguard_triform_trident.bbmodel', 'w'))
     paper, centre = (38, 36, 56), np.array([8, 8, 8.])
     front, angled = np.eye(3), preview_weapon.rot('x', 10) @ preview_weapon.rot('y', -32)
-    picture = Image.new('RGB', (3 * 620, 2 * 720), paper)
+    behind = preview_weapon.rot('x', 10) @ preview_weapon.rot('y', 180 - 32)
+    picture = Image.new('RGB', (3 * 620, 3 * 720), paper)
     for i, (name, poses) in enumerate(FORMS.items()):
         model = to_model(b, poses)
         used = [v for e in model['elements'] for v in e['from'] + e['to']]
         print(name, 'boxes', len(model['elements']), 'coordinates', min(used), max(used))
         json.dump(model, open(f'{out}/{name}.json', 'w'), separators=(',', ':'))
-        for j, turn in enumerate((front, angled)):
+        for j, turn in enumerate((front, angled, behind)):
             picture.paste(preview_weapon.render(model, turn, 14.5, (620, 720), centre, paper), (i * 620, j * 720))
     picture.save(f'{out}/forms.png')
     frames, hold = [], 14
