@@ -2326,7 +2326,7 @@ hash = "835b919bccd8acff122a8c127886769131a12114d556b9752ebc1139b0fa7151"
 
 [[files]]
 file = "kubejs/client_scripts/eg_thunder_bow_aim.js"
-hash = "a72eedb725ad28df4fe955008e182c128b0b460d625d3ca75a930a5e8f04c77c"
+hash = "87acb2d426284731574b053512642275a11e8765f987cbdadcdac927e2e92605"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_morph.js"
