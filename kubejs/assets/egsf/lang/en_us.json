@@ -128,10 +128,10 @@
   "item.egsf.repair_kit_rift": "Rift Repair Kit",
   "item.egsf.repair_kit_dragon": "Dragonbone Repair Kit",
   "block.egsf.guild_repair_bench": "Guild Repair Bench",
-  "item.egsf.triform_sword": "Triform Arm: Sword and Shield",
-  "item.egsf.triform_greatsword": "Triform Arm: Greatsword",
-  "item.egsf.triform_spear": "Triform Arm: Claw Spear",
-  "item.egsf.triform_shield": "Triform Shield",
+  "item.egsf.triform_sword": "Transforming Arm: Endless Day",
+  "item.egsf.triform_greatsword": "Transforming Arm: Starbreaker",
+  "item.egsf.triform_spear": "Transforming Arm: Skyrender",
+  "item.egsf.triform_shield": "Transforming Arm: Shield of Endless Day",
   "key.egsf.triform_wheel": "Transform Wheel (hold)",
   "key.categories.egsf": "Expedition Guild"
 }

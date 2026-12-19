@@ -145,13 +145,13 @@ function vwDrawForm(graphics, mc, found, form, index, x, y) {
   pose.pushPose()
   pose.translate(0, 0, 300)
   const colour = index === found.index ? 0xFFD166 : 0xFFFFFF
-  vwText(graphics, mc, seconds > 0 ? `${form.name} ${seconds}s` : form.name, iconX, iconY + 11, seconds > 0 ? 0xA0A5B1 : colour)
+  vwText(graphics, mc, seconds > 0 ? `${form.name} ${seconds}s` : form.name, x + (iconX - x) * 0.75, iconY + 11, seconds > 0 ? 0xA0A5B1 : colour)
   pose.popPose()
 }
 
 function vwDrawCentre(graphics, mc, found, picked, x, y) {
   const charge = Date.now() < vwState.chargeEnd ? vwState.charge : 0
-  vwText(graphics, mc, '◆'.repeat(charge) + '◇'.repeat(VW_MAX_CHARGE - charge), x, y - 4, 0x5CE1E6)
+  vwText(graphics, mc, '◆'.repeat(charge) + '◇'.repeat(VW_MAX_CHARGE - charge), x, y + 8, 0x5CE1E6)
   const form = found.set[picked >= 0 ? picked : found.index]
   // above the ring: the action bar is right below it
   vwText(graphics, mc, `${form.name}：${form.note}`, x, y - VW_SIZE / 2 - 14, 0xFFFFFF)

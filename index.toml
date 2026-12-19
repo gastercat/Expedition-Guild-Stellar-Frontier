@@ -318,11 +318,11 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "bd209824bfb46b738f044eae990e94a6313d31b95eed4949a033239d44832233"
+hash = "11b1188b5fef53447c746a0bea2a1a6ec8f32f2514c6e50ad70b80dd6546165c"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "1d1da462dff288cb84fb24e9067a9a52c70826a10e43030c3efcd5e8abd8364c"
+hash = "8ab80d53410fb1f5a39499acb7e408f681da68044c7ef8de5eb7250213757483"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_repair_bench_model.json"
@@ -1974,11 +1974,11 @@ hash = "15022d98cff8af56e93fd26e332ab1addbf00854d9e890e5161165d7b30f8ee7"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_pose.js"
-hash = "9c340190a09c2a3d049a3147eecc7b6e68ac626f18e89e57725985f5ed81a8b1"
+hash = "2497ca6795e6fb9f891240e1f211c8d6189ee38a69657156c8402c3e5e2815b6"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_wheel.js"
-hash = "7121be162607095f786f90a4668135cddfb13981d0189f6fa2d470e78502063d"
+hash = "8effdf35b16d4f2ff7b765b137081c23cea933446926ca3b93dd14a5ec946591"
 
 [[files]]
 file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
@@ -3122,7 +3122,7 @@ hash = "1f12209d113fa5ec05291a7be3172fe33c54acc54d15143f8b3c079035db6e0b"
 
 [[files]]
 file = "kubejs/data/egsf/weapon_attributes/triform_spear.json"
-hash = "25e5e1b7201af41d3a0a48b3601f7f47a29fc04047be713fb8d0e7aee351d52b"
+hash = "a7a64127c24bf73e6fe3cea54004851446ef46b5e2d8a1c9467f8cd3bbd8e655"
 
 [[files]]
 file = "kubejs/data/egsf/weapon_attributes/triform_sword.json"
@@ -3658,7 +3658,7 @@ hash = "026d902cf31c6579201caa25e9841f26cc2187a8f8f996b15ffd7c139caedf3c"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_model.js"
-hash = "fb34c221de7103576c008a506e685b8ab06c4856e3de89ee3e1ff5ad0850f805"
+hash = "dada280462bf1588b496f6d5c176bbc6bf4f4472d35530c7df60ba60b71c18bb"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_wheel.js"

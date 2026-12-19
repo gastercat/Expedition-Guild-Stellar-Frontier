@@ -16,8 +16,8 @@
 // While the shield is up the arm raises it (triform_block) instead.
 //
 // Skills (server_scripts/eg_vanguard_forms_skills.js) tell every client near
-// which player casts what, and it plays one of Better Combat's own attack
-// animations by name, in first person too, as Better Combat does. Sources:
+// which player casts what, and it plays one of Better Combat's or Simply Swords'
+// attack animations by name, in first person too, as Better Combat does. Sources:
 // NetworkEvents.dataReceived and DataSenderKJS#sendData
 // (kubejs-forge-2001.6.5-build.26, javap), KeyframeAnimationPlayer
 // #setFirstPersonMode (player-animation-lib 1.0.2, javap). First use: confirm
@@ -64,7 +64,7 @@ const VP_SKILL_PRIORITY = 2050
 const VP_SKILLS = {
   sweep: 'bettercombat:two_handed_slash_horizontal_right',
   spin: 'bettercombat:two_handed_spin',
-  thrust: 'bettercombat:two_handed_stab_right'
+  thrust: 'simplyswords:halberd_stab_right'
 }
 
 const vpState = new VP_WEAK()

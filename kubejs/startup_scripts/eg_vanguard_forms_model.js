@@ -15,9 +15,9 @@
 // In switching order. damage + 1 and speed + 4 are what the player gets.
 global.EG_FORM_SETS = [
   [
-    { id: 'egsf:triform_sword', name: '劍盾', shield: true, note: '右鍵舉盾，擋下攻擊累積充能', click: 'minecraft:item.armor.equip_iron player @a[distance=..12] ~ ~ ~ 1 0.9', damage: 12.75, speed: -2.4 },
-    { id: 'egsf:triform_greatsword', name: '巨劍', note: '右鍵橫掃，用掉所有充能', click: 'minecraft:block.anvil.place player @a[distance=..12] ~ ~ ~ 0.35 1.7', damage: 21, speed: -3 },
-    { id: 'egsf:triform_spear', name: '爪矛', note: '右鍵突刺，把敵人抓過來', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.1', damage: 15.92, speed: -2.7 }
+    { id: 'egsf:triform_sword', name: '永晝', shield: true, note: '右鍵舉盾，擋下攻擊累積充能', click: 'minecraft:item.armor.equip_iron player @a[distance=..12] ~ ~ ~ 1 0.9', damage: 12.75, speed: -2.4 },
+    { id: 'egsf:triform_greatsword', name: '碎星', note: '右鍵橫掃，用掉所有充能', click: 'minecraft:block.anvil.place player @a[distance=..12] ~ ~ ~ 0.35 1.7', damage: 21, speed: -3 },
+    { id: 'egsf:triform_spear', name: '裂空', note: '右鍵突刺，把敵人抓過來', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.1', damage: 15.92, speed: -2.7 }
   ]
 ]
 
