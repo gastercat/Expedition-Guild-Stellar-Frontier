@@ -27,6 +27,8 @@ expect('skill moves '+played.join(','),played.length>=8);const flag={isEmpty:()=
 for(;now<t0+700;now+=50)if(global.EG_FORM_WAVE(flag,null,player,7+2)!==0)still=false;now=t0+800;for(let i=0;i<30;i++,now+=50)waves.add(global.EG_FORM_WAVE(flag,null,player,7+2));
 expect('banner is still during the change',still);expect('then waves in six steps',waves.size===6);expect('waves with no holder (planted)',global.EG_FORM_WAVE({...flag,nbt:null},null,null,0)>=0);
 const shots=()=>sent.filter(s=>s[0]==='egsf_triform_shoot').length;mc.player=player;
+held='egsf:triform_crossbow';const bow={isEmpty:()=>false,getId:()=>held,nbt:null};const empty1=()=>global.EG_FORM_EMPTY(bow,null,player,9);now+=5000;expect('bolt on the string',empty1()===0);
+hooks.net['egsf_triform_skill']({player,data:{getInt:()=>7,getString:()=>'shot'}});expect('gone after a shot',empty1()===1);now+=15.4*40+1;expect('and back for the next',empty1()===0);
 held='minecraft:iron_sword';strength=1;button=true;expect('other weapons keep their click',global.EG_FORM_TRIGGER()===false);tick();expect('and do not shoot',shots()===0);
 held='egsf:triform_crossbow';button=false;tick();expect('no click, no shot',shots()===0);expect('a click is taken',global.EG_FORM_TRIGGER()===true);tick();expect('a short click shoots once',shots()===1);for(let i=0;i<9;i++)tick();expect('and not again',shots()===1);
 button=true;tick();expect('not while loading',shots()===1);strength=1;tick();tick();expect('held: the next when ready',shots()===2);strength=1;mc.screen={};tick();expect('not with a screen open',shots()===2);mc.screen=null;global.EG_FORM_WHEEL_OPEN=true;tick();expect('not with the wheel open',shots()===2);global.EG_FORM_WHEEL_OPEN=false;button=false;held='egsf:triform_banner';
