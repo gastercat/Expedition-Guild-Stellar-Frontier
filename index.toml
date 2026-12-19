@@ -1982,7 +1982,7 @@ hash = "a72eedb725ad28df4fe955008e182c128b0b460d625d3ca75a930a5e8f04c77c"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_morph.js"
-hash = "15022d98cff8af56e93fd26e332ab1addbf00854d9e890e5161165d7b30f8ee7"
+hash = "b47cbc2faad8d14682f1fab5d3396803741c8cba8f2fcf4fb33df0bd71ae68f1"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_pose.js"
@@ -3562,7 +3562,7 @@ hash = "168924391d6d792cbe6996750493ea6fafe32c2d541060370aab286c5a504972"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_skills.js"
-hash = "387cf71cf28385e57fec3c5066fbf0f3f10a320b2dd7531ae111494a21257113"
+hash = "700050587d4fe0d6b25607641466c6f6596bdda13b9aa40fdb0d5ed77a5068ca"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"

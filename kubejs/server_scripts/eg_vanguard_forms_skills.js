@@ -40,10 +40,11 @@ const SK_BLOCK_GAP = 10
 const SK_MAX_WEAR = 5               // weapon durability per blocked hit
 const SK_WINDUP = 10                // from the click to the blow
 const SK_BUSY = { sweep: 13, spin: 16, thrust: 18 }   // no switching until the move is over
+const SK_HAUL_TICKS = 9             // the pull steers the mob in for this long
 const SK_HAUL = 4                   // from the thrust to the pull, when the arms go back
 const SK_ARMOR_ID = 'eg_triform_armor_break'
 const SK_SWEEP = { cooldown: 8 * 20, range: 4.5, damage: 1, perCharge: 0.4, armorPerCharge: 0.05, breakTicks: 6 * 20 }
-const SK_THRUST = { cooldown: 12 * 20, range: 8, width: 1, damage: 1.2, targets: 5, stop: 2, shieldSeconds: 10 }
+const SK_THRUST = { cooldown: 12 * 20, range: 8, width: 1, damage: 1.2, targets: 5, stop: 1, shieldSeconds: 10 }
 // The guild tiers' colours, as in eg_guild_tier.js.
 const SK_COLOURS = { F: '0.75 0.78 0.85', E: '0.95 0.5 0.28', D: '0.36 0.88 0.9', C: '1 0.82 0.4' }
 const SK_EMPTY = Java.loadClass('net.minecraft.world.item.ItemStack').EMPTY
@@ -300,15 +301,17 @@ function skSweep(player) {
 }
 
 // ---- claw spear
-function skPull(player, mob) {
+// Called every tick of the pull, so it ends at the same place however far the
+// mob was and wherever the player steps. One push alone left mobs 2.7 to 3.6
+// blocks away.
+function skPull(player, mob, first) {
   const dx = player.getX() - mob.getX()
   const dz = player.getZ() - mob.getZ()
   const distance = Math.sqrt(dx * dx + dz * dz)
   const way = distance - SK_THRUST.stop - mob.getBbWidth() / 2
-  if (way <= 0) return
-  // off the ground it keeps 91% of its speed a tick, about 6.5 ticks' worth
-  const speed = way / 6.5
-  mob.setDeltaMovement(new EN_VEC3(dx / distance * speed, 0.33, dz / distance * speed))
+  const speed = way <= 0 ? 0 : Math.min(1.2, way * 0.45)
+  const up = first ? 0.33 + Math.min(0.5, Math.max(0, player.getY() - mob.getY()) * 0.15) : mob.getDeltaMovement().y()
+  mob.setDeltaMovement(new EN_VEC3(distance > 0 ? dx / distance * speed : 0, up, distance > 0 ? dz / distance * speed : 0))
   mob.hurtMarked = true
 }
 
@@ -338,12 +341,16 @@ function skThrustBlow(player) {
 // The chain shows for 12 ticks and pulls tight after SK_HAUL.
 function skHaul(player, hit) {
   for (let t = 1; t <= 12; t += 2) skHaulLater(player, hit, t)
+  for (let t = 0; t < SK_HAUL_TICKS; t++) skPullLater(player, hit, t)
   bospLater(player, SK_HAUL, () => {
-    hit.forEach(mob => {
-      if (mob.isAlive() && !bospIsBoss(mob)) skPull(player, mob)
-    })
     bospCommand(player.level, player.getX(), player.getY(), player.getZ(), 'playsound minecraft:item.trident.return player @a[distance=..24] ~ ~ ~ 1 0.7')
   })
+}
+
+function skPullLater(player, hit, tick) {
+  bospLater(player, SK_HAUL + tick, () => hit.forEach(mob => {
+    if (player.isAlive() && mob.isAlive() && !bospIsBoss(mob)) skPull(player, mob, tick === 0)
+  }))
 }
 
 function skHaulLater(player, hit, ticks) {

@@ -18,6 +18,13 @@
 const VM_MILLIS = 750          // MILLIS in scripts/art/build_triform.py
 const VM_FRESH_TICKS = 60       // an older switch is history, do not replay it
 const VM_HAND_UP = 0.35
+// First person plays only this part of each change. In the rest the shield
+// flies past the middle of the screen: it covered up to 47% of it, for about a
+// second with the wait for the hand (Project Maintainer, 2026-12-19). With these
+// it is 10% at most, for one step. By form switched to; BACK when it comes from the form after.
+const VM_WHOLE = [0.07, 1]
+const VM_FIRST = { 'egsf:triform_sword': [0.07, 0.64], 'egsf:triform_greatsword': [0.6, 1] }
+const VM_FIRST_BACK = { 'egsf:triform_sword': [0.07, 0.44], 'egsf:triform_spear': [0.4, 1] }
 const vmStart = {}
 let vmErrorLogged = false
 
@@ -31,6 +38,7 @@ function vmProgress(stack, entity, seed) {
   const context = seed - id
   const firstPerson = context === 3 || context === 4
   const key = id + (firstPerson ? ':first' : ':other')
+  const part = firstPerson ? (global.EG_FORM_BACK(stack) === 1 ? VM_FIRST_BACK : VM_FIRST)[String(stack.getId())] || VM_WHOLE : VM_WHOLE
   const now = Date.now()
   let state = vmStart[key]
   if (!state || state.at !== at) {
@@ -38,11 +46,11 @@ function vmProgress(stack, entity, seed) {
     vmStart[key] = state
   }
   if (state.from === 0) {
-    if (firstPerson && Math.pow(entity.getAttackStrengthScale(0), 3) < VM_HAND_UP) return 0.07
+    if (firstPerson && Math.pow(entity.getAttackStrengthScale(0), 3) < VM_HAND_UP) return part[0]
     state.from = now
   }
-  const done = (now - state.from) / VM_MILLIS
-  return done >= 1 ? 0 : Math.max(0.07, done)
+  const done = (firstPerson ? part[0] : 0) + (now - state.from) / VM_MILLIS
+  return done >= part[1] ? 0 : Math.max(part[0], done)
 }
 
 // The shield is not in the off hand until it has flown back there.
