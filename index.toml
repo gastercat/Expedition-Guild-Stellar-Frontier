@@ -2665,6 +2665,10 @@ file = "kubejs/server_scripts/eg_thunder_guns.js"
 hash = "cda659ad8495fb4e24c2488d411b661ddca64ad0b87df64cdd03405c24dd06f6"
 
 [[files]]
+file = "kubejs/server_scripts/eg_vanguard_forms.js"
+hash = "32226bc199df49a77cb3248bc28b6f20b256dfc56f45a7319bfd9f655cf8a1ea"
+
+[[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
 hash = "1600203135a4e2995af9090a1883833617ff84c305315a1e70d648bc75854538"
 
@@ -2763,6 +2767,10 @@ hash = "f14f044a40d14eda1a5bccda6ecaf77b63a50751fd7cb0750794c51306f569a0"
 [[files]]
 file = "kubejs/startup_scripts/eg_thunder_marksman.js"
 hash = "267ca2a3b16ac0a776b2a560bb16157defa22f22b850020ec31aad9ec9561335"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_vanguard_forms_key.js"
+hash = "026d902cf31c6579201caa25e9841f26cc2187a8f8f996b15ffd7c139caedf3c"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weak_point_vulnerability.js"
