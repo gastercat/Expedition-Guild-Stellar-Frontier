@@ -19,6 +19,10 @@ ItemEvents.modelProperties(event => {
     event.register(id, 'egsf:form_morph', (stack, level, entity, seed) => {
       return global.EG_FORM_MORPH ? global.EG_FORM_MORPH(stack, level, entity, seed) : 0
     })
+    // guild tier colours: F 0, E 0.1, D 0.2, C 0.3, from EgTier on the weapon
+    event.register(id, 'egsf:form_tier', (stack, level, entity, seed) => {
+      return global.EG_FORM_TIER ? global.EG_FORM_TIER(stack, entity) : 0
+    })
   })
 })
 

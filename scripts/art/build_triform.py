@@ -80,6 +80,36 @@ RAMPS = {
     'energy': [(26, 78, 200), (44, 150, 250), (126, 224, 255), (232, 252, 255)]}
 
 
+# The guild tier shows in the light, the trim and a tint of the armour; steel and
+# shape stay (Project Maintainer, 2026-12-19). The light is the tier's colour in
+# server_scripts/eg_guild_tier.js (GT_STYLES). Two colours in 'flow' run along
+# the weapon, like the gradient in the A and S names.
+TIERS = {
+    'F': {'flow': ['#A0A5B1'], 'gold': [(58, 40, 40), (108, 76, 60), (164, 122, 86), (212, 176, 130), (244, 226, 194)],
+          'dark': [(18, 18, 30), (34, 35, 54), (56, 58, 82), (86, 90, 120)]},
+    'E': {'flow': ['#E06D3B'], 'gold': [(74, 26, 22), (140, 56, 30), (206, 100, 46), (244, 160, 86), (255, 224, 176)],
+          'dark': [(26, 14, 24), (46, 26, 40), (74, 42, 56), (108, 64, 76)]},
+    'D': {'flow': ['#5CE1E6'], 'gold': [(18, 52, 84), (36, 98, 136), (78, 160, 188), (146, 216, 228), (228, 252, 252)],
+          'dark': [(13, 18, 42), (22, 34, 70), (36, 56, 104), (58, 86, 144)]},
+    'C': {'flow': ['#FFD166'], 'gold': RAMPS['gold'], 'dark': RAMPS['dark']},
+    'B': {'flow': ['#FF4D6D'], 'gold': [(84, 18, 26), (156, 38, 44), (222, 84, 66), (255, 150, 112), (255, 224, 200)],
+          'dark': [(24, 11, 26), (46, 20, 42), (76, 32, 58), (112, 50, 78)]},
+    'A': {'flow': ['#C77DFF', '#FF70A6'], 'gold': [(60, 24, 96), (114, 48, 160), (176, 90, 220), (222, 154, 250), (250, 226, 255)],
+          'dark': [(19, 12, 42), (36, 22, 76), (60, 38, 114), (90, 60, 158)]},
+    'S': {'flow': ['#7B2CBF', '#00F5D4', '#FFE66D'], 'gold': [(58, 66, 140), (104, 142, 212), (156, 208, 238), (208, 240, 246), (255, 255, 255)],
+          'dark': [(16, 14, 46), (30, 28, 86), (48, 52, 130), (74, 88, 176)]}}
+OPEN = ('F', 'E', 'D', 'C')                 # tiers players can reach; the others only in pictures
+
+
+def flow_colour(tier, where):
+    """The light's colour at a place 0-1 along the weapon."""
+    stops = [np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)], float) for h in TIERS[tier]['flow']]
+    if len(stops) == 1:
+        return np.broadcast_to(stops[0], np.shape(where) + (3,))
+    at = np.linspace(0, 1, len(stops))
+    return np.stack([np.interp(where, at, [s[i] for s in stops]) for i in range(3)], -1)
+
+
 def pick(c, power=True):
     """Material and step of a sheet colour. Colours painted here stay as they are."""
     for kind, ramp in RAMPS.items():
@@ -633,29 +663,51 @@ def to_bbmodel(b, png):
             animators[uid('bone', name)] = {'name': name, 'type': 'bone', 'keyframes': keys}
         animations.append({'uuid': uid('animation', n), 'name': f'{n + 1}_{a}_to_{z}', 'loop': 'hold', 'override': False, 'length': MILLIS / 1000, 'snapping': 20,
                            'selected': n == 0, 'anim_time_update': '', 'blend_weight': '', 'start_delay': '', 'loop_delay': '', 'animators': animators})
-    return {'meta': {'format_version': '4.10', 'model_format': 'free', 'box_uv': False}, 'name': 'vanguard_triform_v6', 'resolution': {'width': ATLAS, 'height': ATLAS},
+    return {'meta': {'format_version': '4.10', 'model_format': 'free', 'box_uv': False}, 'name': 'vanguard_triform_v7', 'resolution': {'width': ATLAS, 'height': ATLAS},
             'elements': elements, 'outliner': outliner,
             'textures': [{'name': 'triform.png', 'id': '0', 'uuid': uid('texture'), 'width': ATLAS, 'height': ATLAS, 'uv_width': ATLAS, 'uv_height': ATLAS,
                           'render_mode': 'default', 'internal': True, 'saved': False, 'source': 'data:image/png;base64,' + base64.b64encode(png).decode()}],
             'animations': animations}
 
 
-def light_frames(b):
+def tier_sheet(b, tier):
+    """The sheet in a tier's colours: every texel is a ramp colour, so look it up."""
+    out = b.sheet.copy()
+    where = (np.mgrid[:ATLAS, :ATLAS][0] % 60) / 59
+    light = flow_colour(tier, where)
+    for kind, ramp in RAMPS.items():
+        for i, colour in enumerate(ramp):
+            spot = (b.sheet[..., :3] == np.array(colour, 'uint8')).all(-1) & (b.sheet[..., 3] > 0)
+            if kind == 'energy':
+                new = (light * (.62, 1, 1, 1)[i] + (255 - light) * (0, 0, .5, .86)[i])[spot]
+            elif kind == 'steel':
+                continue
+            else:
+                new = TIERS[tier][kind][i]
+            out[spot, :3] = np.clip(new, 0, 255)
+    return out
+
+
+def light_frames(b, tier='F'):
     """The glowing texels alone: a wave of light runs up the weapon."""
     if not hasattr(b, 'frames'):
+        b.frames = {}
+    if tier not in b.frames:
         yy = np.mgrid[:ATLAS, :ATLAS][0]
-        blue = b.sheet[..., 2].astype(int) > b.sheet[..., 0].astype(int) + 40
-        low, high = np.array(RAMPS['energy'][1], float), np.array((214, 248, 255.))
-        b.frames = []
+        power = np.zeros((ATLAS, ATLAS), bool)
+        for colour in RAMPS['energy']:
+            power |= (b.sheet[..., :3] == np.array(colour, 'uint8')).all(-1)
+        sheet, low = tier_sheet(b, tier), flow_colour(tier, (yy % 60) / 59)
+        high = 255 - (255 - low) * .22
+        made = []
         for i in range(8):
-            f = b.sheet.copy()
-            wave = (.5 + .5 * np.cos(2 * math.pi * (yy / 22 + i / 8))) ** 2
-            flow = low + (high - low) * wave[..., None]
-            warm = f[..., :3] + (22 * wave - 6)[..., None]
-            f[..., :3] = np.clip(np.where(blue[..., None], flow, warm), 0, 255)
+            f = sheet.copy()
+            wave = ((.5 + .5 * np.cos(2 * math.pi * (yy / 22 + i / 8))) ** 2)[..., None]
+            f[..., :3] = np.clip(np.where(power[..., None], low + (high - low) * wave, f[..., :3] + 22 * wave - 6), 0, 255)
             f[~b.light] = 0
-            b.frames.append(f)
-    return b.frames
+            made.append(f)
+        b.frames[tier] = made
+    return b.frames[tier]
 
 
 # ---- the probe's models --------------------------------------------------------
@@ -690,7 +742,7 @@ def extent(model):
 
 def game_model(b, poses, shown):
     m = to_model(b, poses)
-    m['textures'] = {'0': 'egsf:item/vanguard_triform', '1': 'egsf:item/vanguard_triform_light', 'particle': 'egsf:item/vanguard_triform'}
+    m['textures'] = {'0': 'egsf:item/vanguard_triform_f', '1': 'egsf:item/vanguard_triform_f_light', 'particle': 'egsf:item/vanguard_triform_f'}
     m['gui_light'] = 'front'
     used = [v for e in m['elements'] for v in e['from'] + e['to']]
     assert -16 <= min(used) and max(used) <= 32, ('out of range', min(used), max(used))
@@ -705,38 +757,56 @@ def write_pack(b):
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'w') as f:
             json.dump(model, f, separators=(',', ':'))
-    texture = f'{root}/egsf/textures/item/vanguard_triform'
-    Image.fromarray(b.sheet).save(f'{texture}.png')
-    Image.fromarray(np.vstack(light_frames(b))).save(f'{texture}_light.png')
-    with open(f'{texture}_light.png.mcmeta', 'w') as f:
-        json.dump({'animation': {'frametime': 2, 'interpolate': True}}, f, indent=2)
-        f.write('\n')
+    def textures(tier):
+        name = 'egsf:item/vanguard_triform_' + tier.lower()
+        return {'0': name, '1': name + '_light', 'particle': name}
+    for tier in OPEN:
+        texture = f'{root}/egsf/textures/item/vanguard_triform_{tier.lower()}'
+        Image.fromarray(tier_sheet(b, tier)).save(f'{texture}.png')
+        Image.fromarray(np.vstack(light_frames(b, tier))).save(f'{texture}_light.png')
+        with open(f'{texture}_light.png.mcmeta', 'w') as f:
+            json.dump({'animation': {'frametime': 2, 'interpolate': True}}, f, indent=2)
+            f.write('\n')
+    def tinted(path, steps):
+        """Overrides for every tier: the model itself is F. Later entries win."""
+        found = [{'predicate': {'egsf:form_morph': at}, 'model': f'egsf:item/triform/{m}'} for at, m in steps]
+        for n, tier in enumerate(OPEN[1:], 1):
+            for at, m in [(0, path)] + steps:
+                if m == 'nothing':
+                    found.append({'predicate': {'egsf:form_tier': n / 10 - .05, 'egsf:form_morph': at}, 'model': 'egsf:item/triform/nothing'})
+                    continue
+                save('egsf', f'triform/{tier.lower()}/{m}', {'parent': f'egsf:item/triform/{m}', 'textures': textures(tier)})
+                found.append({'predicate': {'egsf:form_tier': round(n / 10 - .05, 2), 'egsf:form_morph': at}, 'model': f'egsf:item/triform/{tier.lower()}/{m}'})
+        return found
     rest = {'sword_shield': {**{n: None for n in SHIELD}, **change(2, 1), **{n: None for n in SHIELD}},
             'greatsword': FORMS['greatsword'], 'claw_spear': FORMS['claw_spear']}
     ends = {n: (grip, *extent(to_model(b, rest[n]))) for n, _, grip in PROBE}
     for i, (name, item, grip) in enumerate(PROBE):
         before = PROBE[i - 1][0]                    # the form it comes from
-        overrides = []
+        steps = []
         for s in range(1, STEPS):
             k = ease(s / STEPS)
             shown = display(*(p + (q - p) * k for p, q in zip(ends[before], ends[name])))
             save('egsf', f'triform/{name}_{s}', game_model(b, change((i - 1) % 3, s / STEPS), shown))
-            overrides.append({'predicate': {'egsf:form_morph': round(s / STEPS - .02, 3)}, 'model': f'egsf:item/triform/{name}_{s}'})
-        model = game_model(b, rest[name], display(*ends[name]))
-        model['overrides'] = overrides
-        save(*item.split(':'), model)
+            steps.append((round(s / STEPS - .02, 3), f'{name}_{s}'))
+        save('egsf', f'triform/{name}', game_model(b, rest[name], display(*ends[name])))
+        save(*item.split(':'), {'parent': f'egsf:item/triform/{name}', 'overrides': tinted(name, steps)})
     # the shield on its own, for the off hand; only its looks
     alone = {n: ((lambda m, r: ((m[0] + 9, m[1], m[2]), r))(*FORMS['sword_shield'][n]) if n in SHIELD else None) for n in b.parts}
     shield = game_model(b, alone, {
-        # as tall in the hand as 烈焰壁壘 (28 units), and as the parts of the greatsword
-        'thirdperson_righthand': {'rotation': [90, 90, 0], 'translation': [2.5, 0, 5], 'scale': [1.3] * 3},
-        'firstperson_righthand': {'rotation': [0, 170, 5], 'translation': [1, 3, 0], 'scale': [1] * 3},
+        # 25 units tall in the hand, 烈焰壁壘 has 28. Clear of the body by 1.4 in
+        # every Better Combat sword swing with the arm held as in
+        # player_animation/triform_guard.json; with the arm swinging freely none
+        # of 720 placements was (simulated from its animation files, 2026-12-19).
+        'thirdperson_righthand': {'rotation': [90, 110, 0], 'translation': [4, 0, 3], 'scale': [1.2] * 3},
+        # low and to the left: 7% of the view, it was 30%
+        'firstperson_righthand': {'rotation': [0, 165, 5], 'translation': [7, -7, -4], 'scale': [.95] * 3},
         'gui': {'scale': [.72] * 3}, 'fixed': {'rotation': [0, 180, 0], 'scale': [.72] * 3},
         'ground': {'translation': [0, 3, 0], 'scale': [.5] * 3}})
     # gone while its parts are still flying back from the main hand
-    shield['overrides'] = [{'predicate': {'egsf:form_morph': .01}, 'model': 'egsf:item/triform/nothing'}]
-    save('egsf', 'triform_shield_model', shield)
-    save('egsf', 'triform/nothing', {'textures': {'particle': 'egsf:item/vanguard_triform'}, 'elements': []})
+    save('egsf', 'triform/shield', shield)
+    save('egsf', 'triform_shield_model', {'parent': 'egsf:item/triform/shield', 'overrides': tinted('shield', [(.01, 'nothing')])})
+    save('egsf', 'triform/nothing', {'textures': {'particle': 'egsf:item/vanguard_triform_f'}, 'elements': []})
 
 
 # ---- pictures ------------------------------------------------------------------
@@ -745,13 +815,15 @@ def main():
     out = sys.argv[2]
     os.makedirs(out, exist_ok=True)
     b = build(sys.argv[1])
-    Image.fromarray(b.sheet).save(f'{out}/triform.png')
-    preview_weapon.texture = lambda model, key: light_frames(b)[0] if key == '#1' else b.sheet
+    Image.fromarray(tier_sheet(b, 'F')).save(f'{out}/triform.png')
+    tier = ['F']
+    sheets = {n: tier_sheet(b, n) for n in TIERS}
+    preview_weapon.texture = lambda model, key: light_frames(b, tier[0])[2] if key == '#1' else sheets[tier[0]]
     counts = {n: len(p) for n, p in b.parts.items()}
     print('boxes per part', counts, 'total', sum(counts.values()), 'sheet rows', b.y + b.row)
     with open(f'{out}/triform.png', 'rb') as f:
         png = f.read()
-    with open(f'{out}/vanguard_triform_v6.bbmodel', 'w') as f:
+    with open(f'{out}/vanguard_triform_v7.bbmodel', 'w') as f:
         json.dump(to_bbmodel(b, png), f)
     paper, centre = (38, 36, 56), np.array([8, 8, 8.])
     front, angled = np.eye(3), preview_weapon.rot('x', 10) @ preview_weapon.rot('y', -32)
@@ -766,6 +838,14 @@ def main():
         for j, turn in enumerate((front, angled, behind)):
             picture.paste(preview_weapon.render(model, turn, 14.5, (620, 720), centre, paper), (i * 620, j * 720))
     picture.save(f'{out}/forms.png')
+    ranks = Image.new('RGB', (len(TIERS) * 260, 3 * 430), paper)
+    for i, name in enumerate(TIERS):
+        tier[0] = name
+        for j, form in enumerate(FORMS):
+            model = to_model(b, FORMS[form])
+            ranks.paste(preview_weapon.render(model, front, 8.4, (260, 430), np.array([8, 8 if j else 9, 8.]), paper), (i * 260, j * 430))
+    ranks.save(f'{out}/tiers.png')
+    tier[0] = 'F'
     frames, hold = [], 14
     for a in range(3):
         for i in range(STEPS):

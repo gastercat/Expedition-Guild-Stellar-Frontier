@@ -50,6 +50,25 @@ function vmTarget(stack, entity) {
   return entity && String(stack.getId()) === 'egsf:triform_shield_probe' ? entity.getMainHandItem() : stack
 }
 
+// EgTier:"E" and so on, on the weapon, not the player's own tier: a weapon that
+// was not upgraded keeps its colours. The shield follows the weapon.
+const VM_TIERS = { F: 0, E: 0.1, D: 0.2, C: 0.3 }
+const VM_TIER = /EgTier:"([FEDC])"/
+
+function vmTier(stack, entity) {
+  const weapon = vmTarget(stack, entity)
+  const match = weapon.nbt ? VM_TIER.exec(String(weapon.nbt)) : null
+  return match ? VM_TIERS[match[1]] : 0
+}
+
+global.EG_FORM_TIER = (stack, entity) => {
+  try {
+    return vmTier(stack, entity)
+  } catch (e) {
+    return 0
+  }
+}
+
 global.EG_FORM_MORPH = (stack, level, entity, seed) => {
   try {
     return vmProgress(vmTarget(stack, entity), entity, seed)
