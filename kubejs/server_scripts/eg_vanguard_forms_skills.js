@@ -1,0 +1,340 @@
+// Expedition Guild: PROBE, the bound shield and the three skills
+//
+// docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵. Test branch only, not to
+// be merged. Switching is in eg_vanguard_forms.js (vfFind, vfStateOf).
+//
+// The loop: blocking and the thrust fill the charge, the sweep spends it.
+// - Sword and shield, hold right click: block. A blocked hit gives 1 charge,
+//   at most one every SK_BLOCK_GAP ticks. A hit within SK_PERFECT ticks of
+//   raising the shield is a perfect block: 2 charges, and the attackers close
+//   by are thrown back and slowed.
+// - Greatsword, right click: a sweep in front. Every charge adds damage and
+//   armor break; at full charge it goes all the way round.
+// - Claw spear, right click: a thrust along the crosshair. It pulls what it
+//   hits to the player, makes it target the player and gives Absorption, plus
+//   1 charge, so bosses whose attacks cannot be blocked still fill it.
+// Bosses (bospIsBoss) are hit but never pulled or thrown.
+//
+// Armor break is a transient modifier like the Gunner's weak point (-50%).
+// Both multiply, so together at most 0.5 x 0.75 = 37.5% of the armor is left.
+//
+// The shield belongs to the weapon. It is put in an empty off hand while the
+// sword form is held and taken away again otherwise. Nothing can be lost: it
+// has no durability, enchantments or data, and it works for nobody else,
+// because every player's copies outside the off hand are removed. If the off
+// hand is taken, that item stays and the player is told once in a while.
+//
+// Sources: as in eg_vanguard_war_cry.js, eg_gunner_weak_point.js and
+// eg_rare_engravings.js (surgeIsHostile, bospIsBoss, bospLater, bospCommand,
+// EN_VEC3, hurtMarked, modifyAttribute). damageSources().playerAttack(player),
+// getYaw (KubeJS name of getYRot), getTicksUsingItem, containerMenu.getCarried/setCarried, Slot.set and
+// Inventory slot 40 (off hand) are vanilla 1.20.1. EntityEvents.spawned can be cancelled
+// (EntityJoinLevelEvent). LivingDeathEvent comes before the drops. First use
+// of these here: confirm in game.
+
+const SK_SHIELD = 'egsf:triform_shield'
+const SK_MAX_CHARGE = 5
+const SK_CHARGE_TICKS = 15 * 20     // charge is gone this long after the last gain
+const SK_PERFECT = 12               // vanilla blocks from tick 5 on
+const SK_BLOCK_GAP = 10
+const SK_MAX_WEAR = 5               // weapon durability per blocked hit
+const SK_WINDUP = 10                // from the click to the blow
+const SK_ARMOR_ID = 'eg_triform_armor_break'
+const SK_SWEEP = { cooldown: 8 * 20, range: 4.5, damage: 1, perCharge: 0.4, armorPerCharge: 0.05, breakTicks: 6 * 20 }
+const SK_THRUST = { cooldown: 12 * 20, range: 8, width: 1, damage: 1.2, targets: 5, stop: 2, shieldSeconds: 10 }
+const SK_EMPTY = Java.loadClass('net.minecraft.world.item.ItemStack').EMPTY
+
+const skBreaks = {}   // mob uuid -> number of its newest armor break
+let skBreakCount = 0
+
+function vfIsShield(stack) {
+  return !!stack && !stack.isEmpty() && String(stack.getId()) === SK_SHIELD
+}
+
+// ---- charge
+function skCharge(player) {
+  const state = vfStateOf(player)
+  if (state.charge > 0 && player.getServer().getTickCount() > state.chargeEnd) state.charge = 0
+  return state.charge
+}
+
+function skSetCharge(player, amount) {
+  const state = vfStateOf(player)
+  state.charge = Math.max(0, Math.min(SK_MAX_CHARGE, amount))
+  state.chargeEnd = player.getServer().getTickCount() + SK_CHARGE_TICKS
+}
+
+function vfShowCharge(player, text) {
+  const charge = skCharge(player)
+  const bar = '◆'.repeat(charge) + '◇'.repeat(SK_MAX_CHARGE - charge)
+  player.setStatusMessage(charge >= SK_MAX_CHARGE ? Text.aqua(`${bar} ${text}`) : Text.gold(`${bar} ${text}`))
+}
+
+// ---- the bound shield
+// What is really in the off hand slot: while a two-handed weapon is held,
+// Better Combat makes getOffhandItem() return nothing (server probe, 2026-12-19).
+function vfOffhand(player) {
+  return player.getInventory().getItem(40)
+}
+
+// A weapon fresh from /give has whole-number damage (vanilla SwordItem takes an
+// int), so write the form's own numbers once. Time 0: no change to play.
+function skFreshWeapon(held, found) {
+  if (held.nbt && held.nbt.contains('AttributeModifiers')) return
+  held.nbt = vfTagFor(held, found.set[found.index], 0)
+}
+
+function vfBindShield(player) {
+  const held = player.getMainHandItem()
+  const found = vfFind(held)
+  if (found) skFreshWeapon(held, found)
+  const wants = !!found && found.set[found.index].shield === true
+  const off = vfOffhand(player)
+  if (wants && off.isEmpty()) {
+    player.setOffHandItem(Item.of(SK_SHIELD))
+  } else if (!wants && vfIsShield(off)) {
+    if (vfIsShield(player.getUseItem())) player.stopUsingItem()
+    player.setOffHandItem(SK_EMPTY)
+  } else if (wants && !vfIsShield(off)) {
+    skHintOffhand(player)
+  }
+}
+
+function skHintOffhand(player) {
+  const state = vfStateOf(player)
+  const now = player.getServer().getTickCount()
+  if (state.hinted && now - state.hinted < 600) return
+  state.hinted = now
+  player.setStatusMessage(Text.red('[鍛造部] 副手有東西，盾裝不上去。清空副手就會出現'))
+}
+
+// Copies that were moved out of the off hand: the bag, the cursor, an open chest.
+function skSweepShields(player) {
+  const inventory = player.getInventory()
+  const menu = player.containerMenu
+  for (let i = 0; i < 36; i++) {
+    if (vfIsShield(inventory.getItem(i))) inventory.setItem(i, SK_EMPTY)
+  }
+  if (!menu) return
+  if (vfIsShield(menu.getCarried())) menu.setCarried(SK_EMPTY)
+  if (menu.equals(player.inventoryMenu)) return
+  menu.slots.forEach(slot => {
+    if (!slot.container.equals(inventory) && vfIsShield(slot.getItem())) slot.set(SK_EMPTY)
+  })
+}
+
+// ---- sword and shield
+// Also called for mobs and for other shields, which is most of the time.
+function skBlocked(player, source, amount) {
+  if (!player || !player.isPlayer() || !vfIsShield(player.getUseItem())) return
+  const state = vfStateOf(player)
+  const now = player.getServer().getTickCount()
+  if (amount >= 3) player.damageHeldItem('main_hand', Math.min(SK_MAX_WEAR, 1 + Math.floor(amount / 4)))
+  if (now - state.blockAt < SK_BLOCK_GAP) return
+  state.blockAt = now
+  const perfect = player.getTicksUsingItem() <= SK_PERFECT
+  skSetCharge(player, skCharge(player) + (perfect ? 2 : 1))
+  vfShowCharge(player, perfect ? '完美格擋！' : '格擋')
+  if (perfect) skRepel(player)
+}
+
+function skRepel(player) {
+  const look = player.getLookAngle()
+  const x = player.getX() + look.x() * 0.9
+  const z = player.getZ() + look.z() * 0.9
+  bospCommand(player.level, x, player.getY() + 1.2, z, 'particle minecraft:electric_spark ~ ~ ~ 0.3 0.4 0.3 0.5 24')
+  bospCommand(player.level, x, player.getY() + 1.2, z, 'playsound minecraft:block.anvil.land player @a[distance=..16] ~ ~ ~ 0.5 1.8')
+  skTargets(player, 3.5).forEach(mob => {
+    if (bospIsBoss(mob) || !skInFront(player, mob, 0)) return
+    mob.knockback(1.1, player.getX() - mob.getX(), player.getZ() - mob.getZ())
+    mob.hurtMarked = true
+    mob.potionEffects.add('minecraft:slowness', 40, 2)
+  })
+}
+
+// ---- targets
+function skTargets(player, range) {
+  const found = []
+  player.level.getEntitiesWithin(player.getBoundingBox().inflate(range)).forEach(mob => {
+    if (surgeIsHostile(mob) && mob.isAlive() && skDistance(player, mob) <= range) found.push(mob)
+  })
+  return found
+}
+
+// From the player to the near side of the mob, flat.
+function skDistance(player, mob) {
+  const dx = mob.getX() - player.getX()
+  const dz = mob.getZ() - player.getZ()
+  return Math.max(0, Math.sqrt(dx * dx + dz * dz) - mob.getBbWidth() / 2)
+}
+
+// cosine of the angle between the look and the mob, flat, at least min
+function skInFront(player, mob, min) {
+  const yaw = player.getYaw() * 0.017453292
+  const dx = mob.getX() - player.getX()
+  const dz = mob.getZ() - player.getZ()
+  const length = Math.sqrt(dx * dx + dz * dz)
+  return length < 0.3 || (-Math.sin(yaw) * dx + Math.cos(yaw) * dz) / length >= min
+}
+
+// Mobs along the crosshair, nearest first.
+function skInLine(player, range, width) {
+  const look = player.getLookAngle()
+  const along = {}
+  const found = skTargets(player, range).filter(mob => {
+    const dx = mob.getX() - player.getX()
+    const dy = mob.getY() + mob.getBbHeight() / 2 - player.getEyeY()
+    const dz = mob.getZ() - player.getZ()
+    const ahead = dx * look.x() + dy * look.y() + dz * look.z()
+    const offX = dx - look.x() * ahead
+    const offY = dy - look.y() * ahead
+    const offZ = dz - look.z() * ahead
+    along[String(mob.getStringUuid())] = ahead
+    return ahead > 0 && Math.sqrt(offX * offX + offZ * offZ) <= width + mob.getBbWidth() / 2 &&
+      Math.abs(offY) <= width + mob.getBbHeight() / 2 && player.hasLineOfSight(mob)
+  })
+  return found.sort((a, b) => along[String(a.getStringUuid())] - along[String(b.getStringUuid())])
+}
+
+function skHit(player, mob, factor) {
+  mob.invulnerableTime = 0
+  mob.attack(player.damageSources().playerAttack(player), player.getAttributeTotalValue('minecraft:generic.attack_damage') * factor)
+}
+
+// ---- casting
+function skTell(player, skill) {
+  const data = { id: player.getId(), skill: skill }
+  player.getServer().getPlayerList().getPlayers().forEach(other => {
+    if (String(other.level.dimension) === String(player.level.dimension) && other.distanceToSqr(player) < 4096) other.sendData('egsf_triform_skill', data)
+  })
+}
+
+// The blow lands after the wind-up, if the player still holds the weapon.
+function skCast(player, id, skill, cooldown, blow) {
+  const state = vfStateOf(player)
+  const now = player.getServer().getTickCount()
+  if (state.busy > now) return
+  state.busy = now + SK_WINDUP
+  player.getCooldowns().addCooldown(player.getMainHandItem().getItem(), cooldown)
+  skTell(player, skill)
+  bospLater(player, SK_WINDUP, () => {
+    if (player.isAlive() && String(player.getMainHandItem().getId()) === id) blow()
+  })
+}
+
+// ---- greatsword
+function skSweepBlow(player, charge) {
+  const around = charge >= SK_MAX_CHARGE
+  const x = player.getX()
+  const y = player.getY()
+  const z = player.getZ()
+  const hit = skTargets(player, SK_SWEEP.range).filter(mob => around || skInFront(player, mob, 0))
+  hit.forEach(mob => {
+    if (charge > 0) skBreakArmor(mob, SK_SWEEP.armorPerCharge * charge)
+    skHit(player, mob, SK_SWEEP.damage + SK_SWEEP.perCharge * charge)
+  })
+  const yaw = player.getYaw() * 0.017453292
+  const steps = around ? 12 : 7
+  for (let i = 0; i < steps; i++) {
+    let angle = yaw + (around ? i * 0.5236 : (i - 3) * 0.45)
+    bospCommand(player.level, x - Math.sin(angle) * 3, y + 1.1, z + Math.cos(angle) * 3, 'particle minecraft:sweep_attack ~ ~ ~ 0.2 0.1 0.2 0 1 force')
+    if (charge > 0) bospCommand(player.level, x - Math.sin(angle) * 3.4, y + 1, z + Math.cos(angle) * 3.4, `particle minecraft:electric_spark ~ ~ ~ 0.3 0.2 0.3 0.4 ${charge * 2}`)
+  }
+  bospCommand(player.level, x, y, z, 'playsound bettercombat:claymore_swing player @a[distance=..24] ~ ~ ~ 1 0.8')
+  if (charge > 0) bospCommand(player.level, x, y, z, `playsound minecraft:item.trident.thunder player @a[distance=..24] ~ ~ ~ ${(0.1 * charge).toFixed(1)} 1.6`)
+  vfShowCharge(player, charge > 0 ? `橫掃 ${hit.length} 隻：護甲 -${Math.round(SK_SWEEP.armorPerCharge * charge * 100)}%` : `橫掃 ${hit.length} 隻（沒有充能）`)
+}
+
+function skBreakArmor(mob, share) {
+  const uuid = String(mob.getStringUuid())
+  skBreakCount++
+  const token = skBreakCount
+  skBreaks[uuid] = token
+  mob.removeAttribute('minecraft:generic.armor', SK_ARMOR_ID)
+  mob.modifyAttribute('minecraft:generic.armor', SK_ARMOR_ID, -share, 'multiply_total')
+  mob.getServer().scheduleInTicks(SK_SWEEP.breakTicks, () => {
+    if (skBreaks[uuid] !== token) return
+    delete skBreaks[uuid]
+    if (mob.isAlive()) mob.removeAttribute('minecraft:generic.armor', SK_ARMOR_ID)
+  })
+}
+
+function skSweep(player) {
+  if (vfStateOf(player).busy > player.getServer().getTickCount()) return
+  const charge = skCharge(player)
+  skSetCharge(player, 0)
+  skCast(player, 'egsf:triform_greatsword', charge >= SK_MAX_CHARGE ? 'spin' : 'sweep', SK_SWEEP.cooldown, () => skSweepBlow(player, charge))
+}
+
+// ---- claw spear
+function skPull(player, mob) {
+  const dx = player.getX() - mob.getX()
+  const dz = player.getZ() - mob.getZ()
+  const distance = Math.sqrt(dx * dx + dz * dz)
+  const way = distance - SK_THRUST.stop - mob.getBbWidth() / 2
+  if (way <= 0) return
+  // off the ground it keeps 91% of its speed a tick, about 6.5 ticks' worth
+  const speed = way / 6.5
+  mob.setDeltaMovement(new EN_VEC3(dx / distance * speed, 0.33, dz / distance * speed))
+  mob.hurtMarked = true
+}
+
+function skThrustBlow(player) {
+  const hit = skInLine(player, SK_THRUST.range, SK_THRUST.width).slice(0, SK_THRUST.targets)
+  const look = player.getLookAngle()
+  let boss = false
+  hit.forEach(mob => {
+    skHit(player, mob, SK_THRUST.damage)
+    if (bospIsBoss(mob)) boss = true
+    else skPull(player, mob)
+    if (typeof mob.setTarget === 'function') mob.setTarget(player)
+  })
+  for (let i = 1; i <= SK_THRUST.range; i++) {
+    bospCommand(player.level, player.getX() + look.x() * i, player.getEyeY() - 0.35 + look.y() * i, player.getZ() + look.z() * i, 'particle minecraft:electric_spark ~ ~ ~ 0.08 0.08 0.08 0.1 4 force')
+  }
+  bospCommand(player.level, player.getX(), player.getY(), player.getZ(), 'playsound minecraft:item.trident.throw player @a[distance=..24] ~ ~ ~ 1 0.8')
+  if (hit.length === 0) return vfShowCharge(player, '突刺落空')
+  const strong = boss || hit.length >= 3
+  player.potionEffects.add('minecraft:absorption', SK_THRUST.shieldSeconds * 20, strong ? 1 : 0)
+  bospCommand(player.level, player.getX(), player.getY(), player.getZ(), 'playsound minecraft:block.chain.place player @a[distance=..24] ~ ~ ~ 1.2 0.7')
+  skSetCharge(player, skCharge(player) + 1)
+  vfShowCharge(player, `抓到 ${hit.length} 隻，奪得 ${strong ? 4 : 2} 顆護盾心`)
+}
+
+function skThrust(player) {
+  skCast(player, 'egsf:triform_spear', 'thrust', SK_THRUST.cooldown, () => skThrustBlow(player))
+}
+
+// ---- events
+function skGuard(label, action) {
+  try {
+    action()
+  } catch (e) {
+    console.error(`[eg_vanguard_forms_skills] ${label}: ${e}`)
+  }
+}
+
+function skTick(player) {
+  if (!player.getServer()) return
+  vfBindShield(player)
+  if (player.getServer().getTickCount() % 4 === 0) skSweepShields(player)
+}
+
+function skDropShield(player) {
+  if (vfIsShield(vfOffhand(player))) player.setOffHandItem(SK_EMPTY)
+}
+
+function skIsShieldEntity(entity) {
+  return vfIsShield(entity.getItem())
+}
+
+global.EG_FORM_BLOCKED = (entity, source, amount) => skGuard('block', () => skBlocked(entity, source, amount))
+
+ItemEvents.rightClicked('egsf:triform_greatsword', event => skGuard('sweep', () => skSweep(event.player)))
+ItemEvents.rightClicked('egsf:triform_spear', event => skGuard('thrust', () => skThrust(event.player)))
+PlayerEvents.tick(event => skGuard('tick', () => skTick(event.player)))
+EntityEvents.death('minecraft:player', event => skGuard('death', () => skDropShield(event.entity)))
+// cancel() ends the handler by throwing, so it stays outside try/catch
+EntityEvents.spawned('minecraft:item', event => {
+  if (skIsShieldEntity(event.entity)) event.cancel()
+})

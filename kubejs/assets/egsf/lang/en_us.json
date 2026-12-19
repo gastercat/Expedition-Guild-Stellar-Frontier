@@ -127,5 +127,9 @@
   "item.egsf.repair_kit_iron": "Iron Repair Kit",
   "item.egsf.repair_kit_rift": "Rift Repair Kit",
   "item.egsf.repair_kit_dragon": "Dragonbone Repair Kit",
-  "block.egsf.guild_repair_bench": "Guild Repair Bench"
+  "block.egsf.guild_repair_bench": "Guild Repair Bench",
+  "item.egsf.triform_sword": "Triform Arm: Sword and Shield",
+  "item.egsf.triform_greatsword": "Triform Arm: Greatsword",
+  "item.egsf.triform_spear": "Triform Arm: Claw Spear",
+  "item.egsf.triform_shield": "Triform Shield"
 }

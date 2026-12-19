@@ -318,11 +318,11 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "1816e46af59c10ca25481daababd5753ee2c984bd381d8dd2ef613ee5b48aa69"
+hash = "7662cd1606b62d98052699a4e6b5328307f7dd1c4d133c71e162ba3409972955"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "dce97625ce56aa0224945ada0f465b38721d6571aca510f4035abde7b3950509"
+hash = "ee74e63815e9e0d2acc8e5028880940880cd31d9df75a69b77f76bf4562fd566"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_repair_bench_model.json"
@@ -491,6 +491,10 @@ hash = "9a7998f79b5bcc15098f8f7f162ab6ccebdca245f110d9ad2ed35a0dba97176f"
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/c/shield.json"
 hash = "69456c9e6feaa33a2015b245762d79cd49fdc9cf3f442f7fd0aa865ecc3b659e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/shield_block.json"
+hash = "ec08feb4610cc545469488a26074d0ce608ca5b0be8c34bbf11e4389c7bd7534"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/c/sword_shield.json"
@@ -737,6 +741,10 @@ file = "kubejs/assets/egsf/models/item/triform/d/shield.json"
 hash = "aefac4ef801f0c210fed823c810921a642e67319874c9bc24b5fe5aa3753de2d"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/triform/d/shield_block.json"
+hash = "a7511a96a61d35bedf1006049d0549a2cdd554d206f88d06523190e6391d138a"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/triform/d/sword_shield.json"
 hash = "e4cad8e54923e3509ea3f052308f69abd9aa02cefd3448420e1732e7713d048e"
 
@@ -921,6 +929,10 @@ file = "kubejs/assets/egsf/models/item/triform/e/shield.json"
 hash = "65e8c7318a9d3d877db2e5b67c759fbc9d8dad0c8619e2a1cbdab8e77aa5163f"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/triform/e/shield_block.json"
+hash = "ac3061a534083b563f8518c04f6065def160494ba7a956b0e17fcac3719fd801"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/triform/e/sword_shield.json"
 hash = "7a1e8547b38a3469a6a0da793a3de837aa0aff93687dbbbe67ecd634334af3b1"
 
@@ -1049,6 +1061,10 @@ file = "kubejs/assets/egsf/models/item/triform/shield.json"
 hash = "7db1b6da70526403f3eb70f1a311d12aed3de648495ce3e227f6808da9db52c1"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/triform/shield_block.json"
+hash = "eef702479417962026e95ae28738450c2ce4a815ebe4ec3603d20b3e50bee89d"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/triform/sword_shield.json"
 hash = "1e646a983cd59c4ade34fef65e98cea11f66bee38abca18eb4b6947d2277e18d"
 
@@ -1109,12 +1125,28 @@ file = "kubejs/assets/egsf/models/item/triform/sword_shield_9.json"
 hash = "bf658e70825de97cc95fbfd1ff0e1de6e2a18da4b2f856588cf3bc14bac38391"
 
 [[files]]
-file = "kubejs/assets/egsf/models/item/triform_shield_model.json"
-hash = "89aff02a6aabae842f13ce75fe30a7234283727521975b95fc204bb4e464cc5e"
+file = "kubejs/assets/egsf/models/item/triform_greatsword.json"
+hash = "a29da60b09713faf1a3b6ecd1c1ba65a8d8b56f29484f178fc5cc2f2c0cfe638"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform_shield.json"
+hash = "57cecf5db1fc3e72994bdc67bcdeb736edf0cfa63db9f21a96a3e9958555005e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform_spear.json"
+hash = "5a320957f929896160ea0b181e86eea0da1169b413e15d6e6fd8bbfdb4c287ef"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform_sword.json"
+hash = "3eba8361eb7be5bbf7d4aa317e613d3efc796d2dad1e9c27c932a59329f4658b"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/thunder_bow_aim.json"
 hash = "58cf03336dced666b778e2f7373279b25e0948cae03addd4fd5c696952198585"
+
+[[files]]
+file = "kubejs/assets/egsf/player_animation/triform_block.json"
+hash = "d3a8c347b50f1ec4271cca74837d303b8fa878d2a725c213050cca71c6e854de"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_dock.json"
@@ -1833,18 +1865,6 @@ file = "kubejs/assets/simplyswords/lang/zh_tw.json"
 hash = "d6eb77158e7620e0b5e85a202c2af9bdf61c53cf748e0ba497c8470a53f01b92"
 
 [[files]]
-file = "kubejs/assets/simplyswords/models/item/hiveheart.json"
-hash = "a29da60b09713faf1a3b6ecd1c1ba65a8d8b56f29484f178fc5cc2f2c0cfe638"
-
-[[files]]
-file = "kubejs/assets/simplyswords/models/item/icewhisper.json"
-hash = "5a320957f929896160ea0b181e86eea0da1169b413e15d6e6fd8bbfdb4c287ef"
-
-[[files]]
-file = "kubejs/assets/simplyswords/models/item/sunfire.json"
-hash = "3eba8361eb7be5bbf7d4aa317e613d3efc796d2dad1e9c27c932a59329f4658b"
-
-[[files]]
 file = "kubejs/assets/sodium/lang/zh_tw.json"
 hash = "74d6eb3e9c1667c61a48b2b3f91c5932ce4bc2d389941a8d132e31bf737db574"
 
@@ -1934,11 +1954,11 @@ hash = "a72eedb725ad28df4fe955008e182c128b0b460d625d3ca75a930a5e8f04c77c"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_morph.js"
-hash = "1a1eab434c7765c8035222d1566318061299493732b3d2c2dd0c673d2385ea3f"
+hash = "696a87e58f421e83430c9d485e8da4402cd2fc73329a1dd6e0ae07d96f483e2d"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_pose.js"
-hash = "4e4791ece223d0bf71bbb305ae6e8f26fd25b39d4b6a397128a7d805d4bddc86"
+hash = "e2500ce0a21fd76b6db7649a9ffb26a62b53e56427865ca9dc0d763504d415e9"
 
 [[files]]
 file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
@@ -3077,6 +3097,18 @@ file = "kubejs/data/egsf/tags/blocks/hall/wither_skull.json"
 hash = "a79efd912c812c8baf6ce3eb4baaa68e0166373b70b347b84741ad48c1ed75a1"
 
 [[files]]
+file = "kubejs/data/egsf/weapon_attributes/triform_greatsword.json"
+hash = "1f12209d113fa5ec05291a7be3172fe33c54acc54d15143f8b3c079035db6e0b"
+
+[[files]]
+file = "kubejs/data/egsf/weapon_attributes/triform_spear.json"
+hash = "25e5e1b7201af41d3a0a48b3601f7f47a29fc04047be713fb8d0e7aee351d52b"
+
+[[files]]
+file = "kubejs/data/egsf/weapon_attributes/triform_sword.json"
+hash = "3e4167cc215e1c4945df0e5ecbd6f3076418cbf04b09f0dfa227a6ae3bd88d1c"
+
+[[files]]
 file = "kubejs/data/iceandfire/loot_tables/chest/mausoleum_chest.json"
 hash = "1e64eedde84d74ed1a96b5b71ad74ec3642e0d096107ad97cd9483ae3bd727fd"
 
@@ -3494,7 +3526,11 @@ hash = "cda659ad8495fb4e24c2488d411b661ddca64ad0b87df64cdd03405c24dd06f6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms.js"
-hash = "c2e751d6c8926bb82b8a39c664398d8649ee421ee2c912a54d06dc58b4dbd149"
+hash = "9a69eb8fbfb017b30d020fc3b09333db4a2d5b4b417e65148582f5cb387827ef"
+
+[[files]]
+file = "kubejs/server_scripts/eg_vanguard_forms_skills.js"
+hash = "de592dc798a71c7d61d5169e3dbfb4c5c283b6fc77024ef885fd114641c4d00f"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
@@ -3602,7 +3638,7 @@ hash = "026d902cf31c6579201caa25e9841f26cc2187a8f8f996b15ffd7c139caedf3c"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_model.js"
-hash = "fd0e4fb0f22ec3f1752f841a8a4a22752a8981646cda0777af01024d5b717c76"
+hash = "e4e0fa1a6d5d856640a498f9144e3f10007a2b0ffea72ca7129bfd012d12471d"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weak_point_vulnerability.js"

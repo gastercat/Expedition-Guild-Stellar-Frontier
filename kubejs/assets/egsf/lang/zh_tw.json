@@ -127,5 +127,9 @@
   "item.egsf.repair_kit_iron": "鐵製修補包",
   "item.egsf.repair_kit_rift": "裂隙修補包",
   "item.egsf.repair_kit_dragon": "龍骨修補包",
-  "block.egsf.guild_repair_bench": "公會維修台"
+  "block.egsf.guild_repair_bench": "公會維修台",
+  "item.egsf.triform_sword": "三變形神兵 · 劍盾",
+  "item.egsf.triform_greatsword": "三變形神兵 · 巨劍",
+  "item.egsf.triform_spear": "三變形神兵 · 爪矛",
+  "item.egsf.triform_shield": "神兵之盾"
 }

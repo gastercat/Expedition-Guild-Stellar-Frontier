@@ -45,9 +45,9 @@ function vmProgress(stack, entity, seed) {
   return done >= 1 ? 0 : Math.max(0.07, done)
 }
 
-// The cosmetic shield is not in the off hand until it has flown back there.
+// The shield is not in the off hand until it has flown back there.
 function vmTarget(stack, entity) {
-  return entity && String(stack.getId()) === 'egsf:triform_shield_probe' ? entity.getMainHandItem() : stack
+  return entity && String(stack.getId()) === 'egsf:triform_shield' ? entity.getMainHandItem() : stack
 }
 
 // EgTier:"E" and so on, on the weapon, not the player's own tier: a weapon that
@@ -77,6 +77,15 @@ global.EG_FORM_MORPH = (stack, level, entity, seed) => {
       vmErrorLogged = true
       console.error(`[eg_vanguard_forms_morph] ${e}`)
     }
+    return 0
+  }
+}
+
+// 1 while the bound shield is up.
+global.EG_FORM_BLOCK = entity => {
+  try {
+    return entity && entity.isUsingItem() && String(entity.getUseItem().getId()) === 'egsf:triform_shield' ? 1 : 0
+  } catch (e) {
     return 0
   }
 }

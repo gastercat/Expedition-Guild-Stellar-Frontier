@@ -1,10 +1,11 @@
 // Expedition Guild: PROBE, three forms of one Vanguard weapon
 //
 // docs/design/11_EGSF_Guild_Arsenal.md §2 單線三型態. Test branch only, not to
-// be merged (Project Maintainer, 2026-12-19). The Chapter 4 set stands in for
-// the real one: Sunfire (sword and shield), Hiveheart (greatsword, still with
-// its hammer swing), Icewhisper (claw spear). Their models are replaced by the
-// transforming weapon's (assets/simplyswords/models/item/).
+// be merged (Project Maintainer, 2026-12-19). The three forms are our own items
+// (startup_scripts/eg_vanguard_forms_model.js) with Chapter 4 numbers; the
+// first version borrowed three Simply Swords weapons, whose own right-click
+// abilities were in the way of ours. Skills, charge and the bound shield are in
+// eg_vanguard_forms_skills.js.
 // Sneak + F (startup_scripts/eg_vanguard_forms_key.js) goes to the next form,
 // in combat too, with no cooldown of its own.
 //
@@ -12,14 +13,15 @@
 // - The whole NBT moves (durability, enchantments, affixes, gems, EgGear),
 //   except the two attribute modifiers the guild writes on the weapon: each
 //   form has its own attack damage and speed.
-// - The hammer loses its 15% (Project Maintainer, 2026-12-19): it made up for
+// - The greatsword has no 15% of the old hammer line (Project Maintainer, 2026-12-19): it made up for
 //   picking one line for good. All three are 22 panel DPS now.
-// - Each form keeps its own ability cooldown (35 s, 3 s, 30 s), which vanilla
-//   does already: they run on while another form is out. Right after an
+// - Each form keeps its own ability cooldown, which vanilla does already: they
+//   run on while another form is out. Blocking has none and is never locked. Right after an
 //   ability the other two are locked for VF_LOCK ticks, so three big ones
 //   cannot go off at once. The first version shared one cooldown; the Project
 //   Maintainer found it clunky in game (2026-12-19).
-// - No switching while the ability is being held (Icewhisper's blizzard).
+// - No switching while a skill winds up. Switching while blocking lowers the
+//   shield first.
 //
 // Sources:
 // - Attribute NBT, names and UUIDs: the quest rewards in chapters/4.snbt.
@@ -43,9 +45,9 @@ const VF_SPEED = { name: 'eg_evolution_speed', attribute: 'minecraft:generic.att
 // In switching order. damage + 1 and speed + 4 are what the player gets.
 const VF_SETS = [
   [
-    { id: 'simplyswords:sunfire', name: '劍盾', note: '快，專打一個', click: 'minecraft:item.armor.equip_iron player @a[distance=..12] ~ ~ ~ 1 0.9', damage: 12.75, speed: -2.4 },
-    { id: 'simplyswords:hiveheart', name: '巨劍', note: '慢，掃一片', click: 'minecraft:block.anvil.place player @a[distance=..12] ~ ~ ~ 0.35 1.7', damage: 21, speed: -3 },
-    { id: 'simplyswords:icewhisper', name: '爪矛', note: '長，保持距離', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.1', damage: 15.92, speed: -2.7 }
+    { id: 'egsf:triform_sword', name: '劍盾', shield: true, note: '右鍵舉盾，擋下攻擊累積充能', click: 'minecraft:item.armor.equip_iron player @a[distance=..12] ~ ~ ~ 1 0.9', damage: 12.75, speed: -2.4 },
+    { id: 'egsf:triform_greatsword', name: '巨劍', note: '右鍵橫掃，用掉所有充能', click: 'minecraft:block.anvil.place player @a[distance=..12] ~ ~ ~ 0.35 1.7', damage: 21, speed: -3 },
+    { id: 'egsf:triform_spear', name: '爪矛', note: '右鍵突刺，把敵人抓過來', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.1', damage: 15.92, speed: -2.7 }
   ]
 ]
 
@@ -97,7 +99,7 @@ const vfState = {}
 
 function vfStateOf(player) {
   const key = String(player.getStringUuid())
-  if (!vfState[key]) vfState[key] = { cast: -VF_LOCK, locks: {} }
+  if (!vfState[key]) vfState[key] = { cast: -VF_LOCK, locks: {}, busy: 0, charge: 0, chargeEnd: 0, blockAt: 0, hinted: 0 }
   return vfState[key]
 }
 
@@ -126,23 +128,27 @@ function vfClick(player, form) {
 
 // Returns true when the key press was used, so the hands are not swapped.
 function vfSwitch(player) {
-  if (!player || !player.isPlayer() || !player.isShiftKeyDown()) return false
+  if (!player || !player.isPlayer()) return false
   const held = player.getMainHandItem()
   const found = vfFind(held)
+  // the bound shield never changes hands
+  if (!player.isShiftKeyDown()) return vfIsShield(vfOffhand(player))
   if (!found) return false
-  if (player.isUsingItem()) return true
+  if (vfStateOf(player).busy > player.getServer().getTickCount()) return true
+  if (player.isUsingItem()) player.stopUsingItem()
   const form = found.set[(found.index + 1) % found.set.length]
   const next = Item.of(form.id)
   next.nbt = vfTagFor(held, form, player.level.getTime())
   const lock = vfLockLeft(player, held)
   player.setMainHandItem(next)
+  vfBindShield(player)
   // Its own cooldown is left alone unless the lock is longer, so the grey
   // sweep on the icon does not start over.
-  if (lock > vfCooldown(player, next.getItem()).left) {
+  if (!form.shield && lock > vfCooldown(player, next.getItem()).left) {
     player.getCooldowns().addCooldown(next.getItem(), lock)
     vfStateOf(player).locks[form.id] = player.getServer().getTickCount() + lock
   }
-  player.setStatusMessage(Text.gold(`[鍛造部] ${form.name}：${form.note}`))
+  vfShowCharge(player, `${form.name}：${form.note}`)
   player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run playsound minecraft:item.armor.equip_netherite player @a[distance=..12] ~ ~ ~ 0.8 1.2`)
   vfClick(player, form)
   return true

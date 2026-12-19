@@ -1,7 +1,7 @@
 // Expedition Guild: PROBE, the change between forms, as item model steps
 //
 // docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵. Test branch only, not to
-// be merged. The three weapon models (assets/simplyswords/models/item/) list
+// be merged. The three weapon models (assets/egsf/models/item/triform_*.json) list
 // 14 steps each as overrides on egsf:form_morph, written by
 // scripts/art/build_triform.py --pack. The value comes from
 // client_scripts/eg_vanguard_forms_morph.js, through global: vanilla method
@@ -12,7 +12,9 @@
 // ClampedItemPropertyFunction (stack, level, entity, seed) -> 0-1. First use:
 // confirm in game. Client only, the dedicated server never fires this event.
 
-const VF_MODEL_ITEMS = ['simplyswords:sunfire', 'simplyswords:hiveheart', 'simplyswords:icewhisper', 'egsf:triform_shield_probe']
+const VF_SHIELD_ITEM = Java.loadClass('net.minecraft.world.item.ShieldItem')
+const VF_PROPERTIES = Java.loadClass('net.minecraft.world.item.Item$Properties')
+const VF_MODEL_ITEMS = ['egsf:triform_sword', 'egsf:triform_greatsword', 'egsf:triform_spear', 'egsf:triform_shield']
 
 ItemEvents.modelProperties(event => {
   VF_MODEL_ITEMS.forEach(id => {
@@ -26,12 +28,48 @@ ItemEvents.modelProperties(event => {
   })
 })
 
-// The shield's looks only: put it in the off hand. It does not block. Better
-// Combat hides the off hand for two-handed weapons, so it goes away by itself
-// in the other two forms.
+// The raised shield has its own place in both views.
+ItemEvents.modelProperties(event => {
+  event.register('egsf:triform_shield', 'egsf:form_block', (stack, level, entity, seed) => {
+    return global.EG_FORM_BLOCK ? global.EG_FORM_BLOCK(entity) : 0
+  })
+})
+
+// The weapons are plain swords: damage and speed come from the NBT the switch
+// writes, and these defaults (netherite adds 4) are the same for /give.
+// Models are files of the same name, not .parentModel: overrides are not
+// inherited from a parent model.
+function vfRegisterWeapon(event, id, damage, speed) {
+  event.create(id, 'sword')
+    .tier('netherite')
+    .attackDamageBaseline(damage - 4)
+    .speedBaseline(speed)
+    .rarity('epic')
+}
+
+// The shield has to be a real ShieldItem: Forge's LivingEntity#isBlocking asks
+// for ToolActions.SHIELD_BLOCK, which a KubeJS basic item never has (javap,
+// 47.4.10). It has no durability, the weapon takes the wear. createCustom: as
+// in eg_dragon_soul_armor.js. It belongs to the weapon and only exists in the
+// off hand (server_scripts/eg_vanguard_forms_skills.js).
 StartupEvents.registry('item', event => {
-  event.create('egsf:triform_shield_probe')
-    .maxStackSize(1)
-    .displayName('三變形神兵的盾（只有外觀）')
-    .parentModel('egsf:item/triform_shield_model')
+  vfRegisterWeapon(event, 'egsf:triform_sword', 12.75, -2.4)
+  vfRegisterWeapon(event, 'egsf:triform_greatsword', 21, -3)
+  vfRegisterWeapon(event, 'egsf:triform_spear', 15.92, -2.7)
+  event.createCustom('egsf:triform_shield', () => new VF_SHIELD_ITEM(new VF_PROPERTIES()))
+})
+
+ItemEvents.modification(event => {
+  event.modify('egsf:triform_shield', item => { item.maxStackSize = 1 })
+})
+
+// Source: net.minecraftforge.event.entity.living.ShieldBlockEvent (javap,
+// 47.4.10). LivingEntity#hurt posts it on the server only, after the block
+// counts. First use: confirm in game.
+ForgeEvents.onEvent('net.minecraftforge.event.entity.living.ShieldBlockEvent', event => {
+  try {
+    if (global.EG_FORM_BLOCKED) global.EG_FORM_BLOCKED(event.getEntity(), event.getDamageSource(), event.getBlockedDamage())
+  } catch (e) {
+    console.error('[eg_vanguard_forms] ' + e)
+  }
 })

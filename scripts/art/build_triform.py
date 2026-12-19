@@ -712,8 +712,8 @@ def light_frames(b, tier='F'):
 
 # ---- the probe's models --------------------------------------------------------
 # item of each form, and where the hand holds it (model y, at x = z = 8)
-PROBE = [('sword_shield', 'simplyswords:sunfire', -9.5), ('greatsword', 'simplyswords:hiveheart', -9.5),
-         ('claw_spear', 'simplyswords:icewhisper', -4.5)]
+PROBE = [('sword_shield', 'egsf:triform_sword', -9.5), ('greatsword', 'egsf:triform_greatsword', -9.5),
+         ('claw_spear', 'egsf:triform_spear', -4.5)]
 # Where vanilla puts the middle of a handheld item's grip, in hand space, and
 # how it turns the sprite. Our weapons stand upright, the sprite leans 45 degrees.
 HAND = {'thirdperson_righthand': ((0, -1.5, 1.4), 55, 1.3), 'firstperson_righthand': ((1.1, -2.5, -1), 25, 1.0)}
@@ -805,7 +805,23 @@ def write_pack(b):
         'ground': {'translation': [0, 3, 0], 'scale': [.5] * 3}})
     # gone while its parts are still flying back from the main hand
     save('egsf', 'triform/shield', shield)
-    save('egsf', 'triform_shield_model', {'parent': 'egsf:item/triform/shield', 'overrides': tinted('shield', [(.01, 'nothing')])})
+    # raised (egsf:form_block): upright, facing forward, for the arm as in
+    # player_animation/triform_block.json; 4 units clear of head and chest
+    save('egsf', 'triform/shield_block', {'parent': 'egsf:item/triform/shield', 'display': {
+        'thirdperson_righthand': {'rotation': [-155.9, 31.2, 180], 'translation': [-.04, -3.67, -3.41], 'scale': [1.2] * 3},
+        # 15% of the view, up to the middle of the screen
+        'firstperson_righthand': {'rotation': [0, 165, 0], 'translation': [4, -2, -1], 'scale': [.95] * 3}}})
+    # The item's own file: overrides are not inherited from a parent model
+    # (BlockModel#getOverrides reads its own list only), so .parentModel left
+    # the shield at F and in view during the change.
+    found = tinted('shield', [(.01, 'nothing')])
+    for n, tier in enumerate(OPEN):
+        name = 'triform/shield_block'
+        if n:
+            name = f'triform/{tier.lower()}/shield_block'
+            save('egsf', name, {'parent': 'egsf:item/triform/shield_block', 'textures': textures(tier)})
+        found.append({'predicate': {'egsf:form_tier': max(0, round(n / 10 - .05, 2)), 'egsf:form_block': 1}, 'model': f'egsf:item/{name}'})
+    save('egsf', 'triform_shield', {'parent': 'egsf:item/triform/shield', 'overrides': found})
     save('egsf', 'triform/nothing', {'textures': {'particle': 'egsf:item/vanguard_triform_f'}, 'elements': []})
 
 

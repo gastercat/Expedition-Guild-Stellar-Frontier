@@ -1,0 +1,25 @@
+{
+  "name": "triform_block",
+  "author": "Expedition Guild",
+  "description": "The left arm raises the shield in front. Played by kubejs/client_scripts/eg_vanguard_forms_pose.js while blocking; the shield model turns with it (scripts/art/build_triform.py, shield_block).",
+  "emote": {
+    "isLoop": "true",
+    "beginTick": 0,
+    "endTick": 3,
+    "returnTick": 3,
+    "stopTick": 5,
+    "degrees": false,
+    "moves": [
+      {
+        "tick": 3,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -1.15,
+          "yaw": 0.3,
+          "roll": 0
+        }
+      }
+    ]
+  }
+}
