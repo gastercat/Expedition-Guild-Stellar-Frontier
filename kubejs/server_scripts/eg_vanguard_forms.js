@@ -2,7 +2,9 @@
 //
 // docs/design/11_EGSF_Guild_Arsenal.md §2 單線三型態. Test branch only, not to
 // be merged (Project Maintainer, 2026-12-19). The Chapter 4 set stands in for
-// the real one: Sunfire (sword), Hiveheart (hammer), Icewhisper (halberd).
+// the real one: Sunfire (sword and shield), Hiveheart (greatsword, still with
+// its hammer swing), Icewhisper (claw spear). Their models are replaced by the
+// transforming weapon's (assets/simplyswords/models/item/).
 // Sneak + F (startup_scripts/eg_vanguard_forms_key.js) goes to the next form,
 // in combat too, with no cooldown of its own.
 //
@@ -24,6 +26,8 @@
 // - ItemCooldowns#getCooldownPercent(item, partialTick) is
 //   (end - now - partial) / (end - start), so percent(0) - percent(1) is
 //   1 / length (vanilla 1.20.1). addCooldown also tells the client.
+// - level.getTime() is KubeJS' name for vanilla getGameTime(), which scripts
+//   cannot call (server probe, 2026-12-19).
 // - Mojang names work in server scripts; const at the top of a function only:
 //   VERIFIED_FORMATS.md.
 
@@ -36,9 +40,9 @@ const VF_SPEED = { name: 'eg_evolution_speed', attribute: 'minecraft:generic.att
 // In switching order. damage + 1 and speed + 4 are what the player gets.
 const VF_SETS = [
   [
-    { id: 'simplyswords:sunfire', name: '劍型態', note: '快，專打一個', damage: 12.75, speed: -2.4 },
-    { id: 'simplyswords:hiveheart', name: '錘型態', note: '慢，掃一片', damage: 21, speed: -3 },
-    { id: 'simplyswords:icewhisper', name: '戟型態', note: '長，保持距離', damage: 15.92, speed: -2.7 }
+    { id: 'simplyswords:sunfire', name: '劍盾', note: '快，專打一個', damage: 12.75, speed: -2.4 },
+    { id: 'simplyswords:hiveheart', name: '巨劍', note: '慢，掃一片', damage: 21, speed: -3 },
+    { id: 'simplyswords:icewhisper', name: '爪矛', note: '長，保持距離', damage: 15.92, speed: -2.7 }
   ]
 ]
 
@@ -60,7 +64,7 @@ function vfModifier(kind, amount) {
 }
 
 // The old weapon's NBT with the next form's damage and speed.
-function vfTagFor(stack, form) {
+function vfTagFor(stack, form, time) {
   const tag = stack.nbt ? stack.nbt.copy() : VF_TAG_PARSER.parseTag('{}')
   const list = VF_TAG_PARSER.parseTag(`{l:[${vfModifier(VF_DAMAGE, form.damage)},${vfModifier(VF_SPEED, form.speed)}]}`).getList('l', 10)
   const old = tag.getList('AttributeModifiers', 10)
@@ -71,6 +75,8 @@ function vfTagFor(stack, form) {
     if (name !== VF_DAMAGE.name && name !== VF_SPEED.name) list.add(old.getCompound(i).copy())
   }
   tag.put('AttributeModifiers', list)
+  // when it switched, for the change in client_scripts/eg_vanguard_forms_morph.js
+  tag.put('EgMorph', VF_TAG_PARSER.parseTag(`{t:${time}L}`).get('t'))
   return tag
 }
 
@@ -112,7 +118,7 @@ function vfSwitch(player) {
   if (player.isUsingItem()) return true
   const form = found.set[(found.index + 1) % found.set.length]
   const next = Item.of(form.id)
-  next.nbt = vfTagFor(held, form)
+  next.nbt = vfTagFor(held, form, player.level.getTime())
   const lock = vfLockLeft(player, held)
   player.setMainHandItem(next)
   // Its own cooldown is left alone unless the lock is longer, so the grey

@@ -1,10 +1,12 @@
 """PROTOTYPE: the Vanguard's transforming weapon, one set of parts in three forms.
 
 Usage, from the repo root (needs Pillow and numpy; run without -I):
-  python3 scripts/art/build_triform.py <forms sheet> <output folder>
+  python3 scripts/art/build_triform.py <forms sheet> <output folder> [--pack]
 
-Nothing is written into kubejs/: this is for looking at the idea before it goes
-in the game (docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵).
+For looking at the idea before it goes in the game (docs/design/
+11_EGSF_Guild_Arsenal.md §2 三變形神兵). --pack also writes it into kubejs/ for
+the probe: the Chapter 4 weapons get the three forms as their models, with the
+steps of the change as overrides (predicate egsf:form_morph). Probe branch only.
 
 Design: GPT sheet from the Project Maintainer (2026-12-19, not in the repo),
 1672x941: sword and tower shield, greatsword, claw spear. Only the sword and
@@ -476,6 +478,84 @@ def to_bbmodel(b, png):
             'animations': animations}
 
 
+# ---- the probe's models --------------------------------------------------------
+# item of each form, and where the hand holds it (model y, at x = z = 8)
+PROBE = [('sword_shield', 'simplyswords:sunfire', -9.5), ('greatsword', 'simplyswords:hiveheart', -9.5),
+         ('claw_spear', 'simplyswords:icewhisper', -4.5)]
+SHIELD = ('upper_left', 'upper_right', 'lower_left', 'lower_right', 'spine', 'sun', 'claw_left', 'claw_right')
+STEPS = 12
+# Where vanilla puts the middle of a handheld item's grip, in hand space, and
+# how it turns the sprite. Our weapons stand upright, the sprite leans 45 degrees.
+HAND = {'thirdperson_righthand': ((0, -1.5, 1.4), 55, 1.3), 'firstperson_righthand': ((1.1, -2.5, -1), 25, 1.0)}
+
+
+def in_hand(poses):
+    """The sword's hilt where the other forms have theirs, shield beside it."""
+    return {n: pose and (tuple(m + d for m, d in zip(pose[0], (-8, -11, 0))), pose[1]) for n, pose in poses.items()}
+
+
+def display(grip, low, high):
+    """Transforms that put the grip in the hand and the weapon across a slot."""
+    out = {}
+    for context, (hand, lean, scale) in HAND.items():
+        turn = preview_weapon.rot('y', -90) @ preview_weapon.rot('z', lean - 45)
+        move = np.array(hand) - turn @ np.array([0, (grip - 8) * scale, 0])
+        out[context] = {'rotation': [0, -90, lean - 45], 'translation': [round(float(v), 3) for v in move], 'scale': [scale] * 3}
+    size, middle = 21 / (high - low), (high + low) / 2 - 8
+    for context, share, turn in (('gui', 1, [0, 0, -45]), ('fixed', .95, [0, 180, -45]), ('ground', .6, [0, 0, -45])):
+        s = min(round(size * share, 3), 1)
+        m = preview_weapon.rot('x', turn[0]) @ preview_weapon.rot('y', turn[1]) @ preview_weapon.rot('z', turn[2])
+        move = -(m @ np.array([0, middle * s, 0])) + (np.array([0, 3, 0]) if context == 'ground' else 0)
+        out[context] = {'rotation': turn, 'translation': [round(float(v), 3) for v in move], 'scale': [s] * 3}
+    return out
+
+
+def extent(model):
+    ys = [v for e in model['elements'] for v in (e['from'][1], e['to'][1])]
+    return min(ys), max(ys)
+
+
+def game_model(b, poses, shown):
+    m = to_model(b, poses)
+    m['textures'] = {'0': 'egsf:item/vanguard_triform', 'particle': 'egsf:item/vanguard_triform'}
+    m['gui_light'] = 'front'
+    used = [v for e in m['elements'] for v in e['from'] + e['to']]
+    assert -16 <= min(used) and max(used) <= 32, ('out of range', min(used), max(used))
+    m['display'] = shown
+    return m
+
+
+def write_pack(b):
+    root = 'kubejs/assets'
+    def save(space, path, model):
+        path = f'{root}/{space}/models/item/{path}.json'
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w') as f:
+            json.dump(model, f, separators=(',', ':'))
+    Image.fromarray(b.sheet).save(f'{root}/egsf/textures/item/vanguard_triform.png')
+    poses = {n: in_hand(FORMS[n]) if n == 'sword_shield' else FORMS[n] for n, _, _ in PROBE}
+    rest = {n: ({k: None if k in SHIELD else v for k, v in p.items()} if n == 'sword_shield' else p) for n, p in poses.items()}
+    ends = {n: (grip, *extent(to_model(b, rest[n]))) for n, _, grip in PROBE}
+    for i, (name, item, grip) in enumerate(PROBE):
+        before = PROBE[i - 1][0]                    # the form it comes from
+        overrides = []
+        for s in range(1, STEPS):
+            k = ease(s / STEPS)
+            shown = display(*(p + (q - p) * k for p, q in zip(ends[before], ends[name])))
+            save('egsf', f'triform/{name}_{s}', game_model(b, between(poses[before], poses[name], s / STEPS), shown))
+            overrides.append({'predicate': {'egsf:form_morph': round(s / STEPS - .02, 3)}, 'model': f'egsf:item/triform/{name}_{s}'})
+        model = game_model(b, rest[name], display(*ends[name]))
+        model['overrides'] = overrides
+        save(*item.split(':'), model)
+    # the shield on its own, for the off hand; only its looks
+    alone = {n: ((lambda m, r: ((m[0] + 9, m[1], m[2]), r))(*FORMS['sword_shield'][n]) if n in SHIELD else None) for n in b.parts}
+    save('egsf', 'triform_shield_model', game_model(b, alone, {
+        'thirdperson_righthand': {'rotation': [90, 90, 0], 'translation': [1.5, 0, 3], 'scale': [.8] * 3},
+        'firstperson_righthand': {'rotation': [0, 170, 5], 'translation': [0, 2, 0], 'scale': [.6] * 3},
+        'gui': {'scale': [.72] * 3}, 'fixed': {'rotation': [0, 180, 0], 'scale': [.72] * 3},
+        'ground': {'translation': [0, 3, 0], 'scale': [.4] * 3}}))
+
+
 # ---- pictures ------------------------------------------------------------------
 
 def main():
@@ -505,7 +585,6 @@ def main():
     picture.save(f'{out}/forms.png')
     frames, hold = [], 14
     order = ['sword_shield', 'greatsword', 'claw_spear', 'sword_shield']
-    STEPS = 12
     for a, z in zip(order, order[1:]):
         for i in range(STEPS):
             model = to_model(b, between(FORMS[a], FORMS[z], i / STEPS))
@@ -523,6 +602,8 @@ def main():
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
     main()
+    if '--pack' in sys.argv:
+        write_pack(build(sys.argv[1]))
