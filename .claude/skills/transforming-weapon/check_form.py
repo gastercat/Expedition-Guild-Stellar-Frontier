@@ -77,7 +77,7 @@ def check_models():
     for path in files:
         model = load(path)
         for name in [model.get('parent')] + [o['model'] for o in model.get('overrides', [])]:
-            if name and not os.path.exists(f"kubejs/assets/egsf/models/{name.split(':')[1]}.json"):
+            if name and name.startswith('egsf:') and not os.path.exists(f"kubejs/assets/egsf/models/{name.split(':')[1]}.json"):
                 problems.append(f'{path} points at {name}, which is missing')
         used = [v for e in model.get('elements', []) for v in e['from'] + e['to']]
         if used and not -16 <= min(used) <= max(used) <= 32:
@@ -122,7 +122,9 @@ def check_view():
 
 def check_swings():
     for path in sorted(glob.glob('kubejs/data/egsf/weapon_attributes/triform_*.json')):
-        swings = load(path)['attributes']['attacks']
+        swings = load(path)['attributes'].get('attacks')
+        if not swings:              # it shoots instead
+            continue
         mean = sum(s['damage_multiplier'] for s in swings) / len(swings)
         print(os.path.basename(path), 'average multiplier', round(mean, 3))
         if abs(mean - 1) > .01:
