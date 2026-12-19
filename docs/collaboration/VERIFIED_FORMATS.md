@@ -543,6 +543,8 @@ item: {
 - 從 KubeJS 讀槍：`Java.loadClass('com.tacz.guns.api.TimelessAPI').getCommonGunIndex(new ResourceLocation('<ns>:<id>'))` 回傳 `Optional`，`.get().getBulletData().getDamageAmount()`、`.getGunData().getFireModeSet()`、`.getAmmoId()`、`.getRoundsPerMinute()`。 所有槍：`getAllCommonGunIndex()` 回傳 `Set<Map.Entry<ResourceLocation, CommonGunIndex>>`，依 `getKey().getNamespace()` 分組就能數每個槍包讀到幾把。
 - 發槍用 `give @s tacz:modern_kinetic_gun{GunId:"<ns>:<id>",GunFireMode:"AUTO",GunCurrentAmmoCount:0}`，可以加 `display:{Name:'<JSON>'}` 做漸層名稱。
 - 不想讓槍出現在創造模式分頁：index 的 `type` 設成 TaCZ 七種分頁（`pistol`、`sniper`、`rifle`、`shotgun`、`smg`、`rpg`、`mg`）以外的值。`AbstractGunItem#fillItemCategory` 只放 `type` 等於分頁名稱的槍。tooltip 的類型那一行會讀 `tacz.type.<type>.name`，要補 lang。多把槍可以共用同一個 `data`，數值就不會分岔。TaCZ 1.2.0 javap 確認，**還沒在遊戲內確認**，JEI 會不會顯示也還沒看（日冕軍令 · 淬火，2026-12-09）。
+- 換彈不吃子彈：data 檔的 `"reload"` 加 `"infinite": true`（`GunReloadData#isInfinite`）。骨骼名稱結尾是 `_illuminated` 就會全亮（`BedrockModel`）。兩者 2026-12-20 由 javap 與本機 server 確認讀得到，**遊戲內還沒看過**。
+- 自己的配件：`data/<ns>/index/attachments/`、`data/<ns>/data/attachments/`、`assets/<ns>/display/attachments/` 各一個檔，`type` 寫 `extended_mag`，`extended_mag_level` 決定用 `extended_mag_ammo_amount` 的第幾個彈量。2026-12-20 本機 server 確認。
 - 任務的 item task 比對不了 NBT 的一部分，收特定的槍改用 command reward 呼叫 mcfunction，寫法見下一節。
 
 ## KubeJS 右鍵用掉物品、同時給新物品（`ItemEvents.rightClicked`）

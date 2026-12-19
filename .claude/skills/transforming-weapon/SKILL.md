@@ -34,7 +34,7 @@ Project Maintainer 2026-12-19 決定，要改先問：
 | 變形與技能的動作播放、踏步 | `kubejs/client_scripts/eg_vanguard_forms_pose.js` |
 | 配置台的方塊、帶哪四個的規則 | `scripts/art/build_transform_bench.py`、`kubejs/startup_scripts/eg_vanguard_forms_bench.js`（`EG_FORM_LOADOUT`） |
 | 配置台的介面 | `kubejs/server_scripts/eg_vanguard_forms_bench.js` |
-| 重弩的左鍵射擊、釘箭、爆炸 | `eg_vanguard_forms_shoot.js`，client（點擊）、startup（掛鉤）、server（箭、傷害、釘住）各一份 |
+| 落日的爆炸、釘住、換成槍 | `eg_vanguard_forms_shoot.js`，startup（TaCZ 掛鉤）與 server 各一份；槍在 `tacz/egsf_armory/`（`setting_sun`、`*_bolt_case`） |
 | 輪盤介面 | `kubejs/client_scripts/eg_vanguard_forms_wheel.js`，按鍵與掛鉤在 `kubejs/startup_scripts/eg_vanguard_forms_wheel.js` |
 | 攻擊範圍、連段、持握姿勢、音效 | `kubejs/data/egsf/weapon_attributes/triform_*.json` |
 
@@ -116,7 +116,7 @@ Project Maintainer 2026-12-19 決定，要改先問：
 | 燎原 | 甩鎖兩圈，點燃再引爆 | 10 秒 | 每圈 +1 |
 | 星焰 | 插旗，附近隊友所有傷害提高 | 20 秒 | 全部用掉 |
 | 殘月 | 普攻疊印記，收割吃掉印記換傷害與回血 | 9 秒 | 吃到滿印記 +1 |
-| 落日 | 釘箭，釘住 1.5 秒後引爆 | 12 秒 | 命中才全部用掉，換範圍與傷害 |
+| 落日 | 沒有技能，右鍵是瞄準。釘箭匣：釘住 1.5 秒後引爆 | 無，靠換彈 | 釘箭命中時全部用掉，換範圍與傷害 |
 
 - 要影響全隊所有傷害（近戰、槍、法術），在 startup script 用 `LivingHurtEvent`，加成放在 `global` 的 `WeakHashMap`，照 `eg_vanguard_forms_banner.js`。
 - 立在場上的東西要比玩家高才看得到，旗面至少離地 2 格。用 `item_display`，直接顯示武器本身就有階級顏色。一定要處理收掉、重複施放，以及存檔後留下來的舊實體。
@@ -127,15 +127,16 @@ Project Maintainer 2026-12-19 決定，要改先問：
 - 附加傷害在下一 tick 才打，先存好 `invulnerableTime` 再還原，否則會吃掉隊友的攻擊。
 - 特效跟著刀刃走，逐 tick 產生，角度與動作檔一致。不要用 `end_rod`，近看是白色大方塊。
 
-射擊（落日，爆裂版還沒試玩）：
+落日是 TaCZ 的槍（Project Maintainer 2026-12-20 定，還沒試玩）：
 
-- `weapon_attributes` 只寫持握姿勢、不寫 `attacks`，Better Combat 就不接管左鍵。原版的揮拳與挖掘要另外在 `InputEvent$InteractionKeyMappingTriggered` 取消。
-- client 只送「現在射」，武器、射速與方向都由 server 判斷。按鍵每 tick 看一次，短點擊要先記住幾 tick。
-- 箭用原版 `arrow` 飛，命中在 `ProjectileImpactEvent` 攔下來，改用 `playerAttack` 算傷害。會跳過玩家與有主人的寵物；龍的身體部位要找 `getParent()`。
-- 箭從怪的身體裡出發會打不到，貼身時直接判定命中。
-- 爆炸自己算（`sbBlast`），不用原版的 explosion，才不會破壞方塊或傷到玩家與寵物。範圍量到怪的邊緣，不是中心。
-- 射完後弩上沒有箭，弦放鬆，快裝填好才出現（`form_empty`）。跟星焰的旗一樣，變形期間要回傳 0。
-- 弩是平放的，拿法寫在 `FLAT`，變形時由 `flat_display()` 從直立慢慢轉過去。第一人稱轉向時要往下沉，否則會掃過準心。
+- 變形先播在我們自己的物品 `egsf:triform_crossbow` 上，15 tick 後由 `sbArm()` 換成 `tacz:modern_kinetic_gun`（`GunId` 是 `egsf:setting_sun`），兩者長得一樣。NBT 整份帶著走，剩幾發箭、裝哪個箭匣，換去別的型態再回來都還在。
+- 判斷「是不是落日」一律用 `vfId()`／`global.EG_FORM_ID`，不要直接比物品 ID：所有 TaCZ 的槍都是同一個物品。冷卻也是，所以換到落日不上 3 秒鎖。
+- 模型由 `scripts/art/build_setting_sun_gun.py` 從 `FORMS['crossbow']` 轉出來，骨架、動畫、狀態機與音效用 Helldivers 槍包的 CB-9，缺了那個槍包就不能動。改了弩的外觀，兩支 script 都要重跑。
+- 技能是擴充彈匣那一格的箭匣：沒裝是 5 發爆裂箭，釘箭匣 3 發、擴充箭匣 8 發。判斷用 `IGun#getAttachmentId`。
+- 爆炸自己算（`sbBlast`），不用 TaCZ 或原版的 explosion，才不會破壞方塊或傷到隊友與寵物。範圍量到怪的邊緣，不是中心。
+- 換彈不吃子彈：槍的 data 寫 `"reload": {"infinite": true}`。
+- 變形時弩是平放的，拿法寫在 `FLAT`，由 `flat_display()` 從直立慢慢轉過去。第一人稱轉向時要往下沉，否則會掃過準心。
+- R 同時是換彈與輪盤：拿著落日時點一下只換彈，按住 5 tick 以上才開輪盤。
 
 盾牌：
 
