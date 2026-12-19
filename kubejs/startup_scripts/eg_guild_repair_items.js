@@ -8,16 +8,18 @@
 // - egsf:repair_kit_iron / _rift / _dragon: one kit per click, three tiers by
 //   the chapter of the gear (Ch1-3 / Ch4 / Ch5-6). A higher kit also fixes
 //   lower gear.
-// Names come from kubejs/assets/egsf/lang. The kit textures and the bench's
-// top and side faces are cut from a GPT sheet by scripts/art/
-// build_repair_art.py (2026-12-19), which also draws the bottom in the
-// steel of the bench's feet.
+// Names come from kubejs/assets/egsf/lang. The kit textures are cut from a GPT
+// sheet by scripts/art/build_repair_art.py. The bench is a 3D model with
+// animated textures, made from the same sheet by scripts/art/
+// build_repair_bench.py (Project Maintainer, 2026-12-19: an enchanting-table
+// feel). Its particles are in client_scripts/eg_repair_bench_sparkle.js.
 //
 // Sources: StartupEvents.registry('item') as in eg_dragonsteel_items.js.
 // StartupEvents.registry('block') with textureAll / texture / hardness /
 // resistance / soundType / requiresTool / tagBlock is dev.latvian.mods.kubejs.
-// block.BlockBuilder in kubejs-forge-2001.6.5-build.26 (javap). First custom
-// block in this repo: confirm the model and the pickaxe drop in game.
+// block.BlockBuilder in kubejs-forge-2001.6.5-build.26 (javap); so are model /
+// box (in sixteenths) / notSolid / renderType / lightLevel (0-1, times 15).
+// First 3D block in this repo: confirm the look in game.
 
 StartupEvents.registry('item', event => {
   const kit = (id, rarity, text) => event.create(id)
@@ -35,7 +37,13 @@ StartupEvents.registry('block', event => {
     .resistance(6)
     .requiresTool(true)
     .tagBlock('minecraft:mineable/pickaxe')
-    .textureAll('egsf:block/guild_repair_bench_side')
-    .texture('up', 'egsf:block/guild_repair_bench_top')
-    .texture('down', 'egsf:block/guild_repair_bench_bottom')
+    // The file is not called guild_repair_bench: KubeJS generates that one.
+    .model('egsf:block/guild_repair_bench_model')
+    .textureAll('egsf:block/guild_repair_bench')
+    .renderType('cutout')
+    // 11.5 high: an enchanting table is 12. notSolid, or the ground under the
+    // open legs would not be drawn.
+    .box(0, 0, 0, 16, 11.5, 16)
+    .notSolid()
+    .lightLevel(0.5)
 })
