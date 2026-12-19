@@ -326,7 +326,7 @@ hash = "dce97625ce56aa0224945ada0f465b38721d6571aca510f4035abde7b3950509"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_repair_bench_model.json"
-hash = "16e2324e2f51ec07e3a6154ac3adc6a5e4d949c9be0005ae1e7fc5521953e478"
+hash = "50850096fa86e3e916a89888d7f2a0d45506e616234c153ba53e16e12494910b"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -1098,7 +1098,7 @@ hash = "e3a5f582193052d41b2d24ee10e578aa391d144b2c82c98f25518f4b96879540"
 
 [[files]]
 file = "kubejs/client_scripts/eg_repair_bench_sparkle.js"
-hash = "b1fe09173a0e9e0ba261a548eb468e308453a44d04befd54b8eaf6255eb2892e"
+hash = "53020bfeff978fc16202845e6e8ebd54c37b26d535c362557d26dd3c9a8fbeb2"
 
 [[files]]
 file = "kubejs/client_scripts/eg_spyglass_tooltip.js"

@@ -17,7 +17,9 @@ How:
   the star bobs and gets narrower and wider, which reads as a slow spin.
 - Animated textures are 32 or 64 texels square. The block atlas lowers the mipmap
   level of every block if one sprite is not a multiple of 16.
-- The floating parts are full bright, so the game never shades them: light and
+- The floating parts and the glass are full bright (forge_data) and unshaded
+  ("shade": false). Both are needed: without the second the game still darkens
+  upright faces to 60-80%, and the star came out grey (2026-12-19). So light and
   dark are painted in. Each has its own colour ramp, from a nearly white hot end
   to a dark end of another hue, and its own rhythm: the star breathes (white,
   lavender, violet, magenta tips), the ring is a comet (white, gold, ember), and
@@ -160,8 +162,9 @@ class Bench:
         e = {'from': f, 'to': t}
         if rotation:
             e['rotation'] = rotation
-        if glow:    # full bright, as weapon_model.py
+        if glow:    # full bright, as weapon_model.py, and not darkened by direction
             e['forge_data'] = {'block_light': 15, 'sky_light': 15}
+            e['shade'] = False
         e['faces'] = faces
         self.elements.append(e)
 

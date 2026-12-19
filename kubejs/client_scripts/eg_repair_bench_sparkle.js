@@ -6,6 +6,8 @@
 // violet or mint from the three hologram pages (Project Maintainer,
 // 2026-12-19). The model itself, with its animated
 // textures, is built by scripts/art/build_repair_bench.py.
+// No end rod sparks here: up close they are big white squares that hide the
+// star chart. Only a successful repair throws them.
 //
 // Why a client script and not a block entity: benches already placed in a
 // world work at once, nothing is saved or sent by the server, and only this
@@ -22,7 +24,8 @@
 //   DustColorTransitionOptions(from, to, size), colours 0-1 (vanilla 1.20.1).
 // - ClientEvents.tick, const only at the top of a function:
 //   eg_thunder_bow_aim.js.
-// Client only: the dedicated server does not load it. Confirm in game.
+// Client only: the dedicated server does not load it. Confirmed in game
+// 2026-12-19 (Project Maintainer, #319).
 
 const RS_PARTICLES = Java.loadClass('net.minecraft.core.particles.ParticleTypes')
 const RS_DUST = Java.loadClass('net.minecraft.core.particles.DustParticleOptions')
@@ -33,7 +36,6 @@ const RS_RANGE = 4
 const RS_RANGE_Y = 2
 const RS_SCAN_TICKS = 20
 const RS_GLYPH_TICKS = 3
-const RS_SPARK_TICKS = 16
 const RS_STAR_TICKS = 7
 const RS_RING_TICKS = 2
 const RS_PAGE_TICKS = 5
@@ -85,9 +87,6 @@ function rsSparkle(level, bench) {
   const z = bench[2] + 0.5
   if (rsTick % RS_GLYPH_TICKS === 0) {
     level.spawnParticles(RS_PARTICLES.ENCHANT, false, x, y, z, rsSpread(2.4), rsSpread(1), rsSpread(2.4), 0, 1)
-  }
-  if (rsTick % RS_SPARK_TICKS === 0) {
-    level.spawnParticles(RS_PARTICLES.END_ROD, false, x + rsSpread(0.9), y + rsSpread(0.5), z + rsSpread(0.9), 0, 0.01, 0, 0, 1)
   }
   if (rsTick % RS_STAR_TICKS === 0) {
     level.spawnParticles(RS_STAR_DUST, false, x + rsSpread(0.3), y + rsSpread(0.5), z + rsSpread(0.3), 0, 0, 0, 0, 1)
