@@ -12,8 +12,11 @@
 //   form has its own attack damage and speed.
 // - The hammer loses its 15% (Project Maintainer, 2026-12-19): it made up for
 //   picking one line for good. All three are 22 panel DPS now.
-// - One shared ability cooldown: vanilla keeps cooldowns per item, so the
-//   remaining time goes along to the next form. 35 s, 3 s and 30 s.
+// - Each form keeps its own ability cooldown (35 s, 3 s, 30 s), which vanilla
+//   does already: they run on while another form is out. Right after an
+//   ability the other two are locked for VF_LOCK ticks, so three big ones
+//   cannot go off at once. The first version shared one cooldown; the Project
+//   Maintainer found it clunky in game (2026-12-19).
 // - No switching while the ability is being held (Icewhisper's blizzard).
 //
 // Sources:
@@ -24,6 +27,8 @@
 // - Mojang names work in server scripts; const at the top of a function only:
 //   VERIFIED_FORMATS.md.
 
+// 3 seconds between abilities of different forms.
+const VF_LOCK = 60
 const VF_TAG_PARSER = Java.loadClass('net.minecraft.nbt.TagParser')
 const VF_DAMAGE = { name: 'eg_evolution_damage', attribute: 'minecraft:generic.attack_damage', uuid: '-885041709,1683771192,-1533567981,-1556236849' }
 const VF_SPEED = { name: 'eg_evolution_speed', attribute: 'minecraft:generic.attack_speed', uuid: '-98353636,1098926181,-1340359474,-1752847197' }
@@ -69,12 +74,33 @@ function vfTagFor(stack, form) {
   return tag
 }
 
-// Ticks left on an item's cooldown.
-function vfCooldownLeft(player, item) {
+// Ticks left on an item's cooldown, and its full length.
+function vfCooldown(player, item) {
   const now = player.getCooldowns().getCooldownPercent(item, 0)
-  if (now <= 0) return 0
   const step = now - player.getCooldowns().getCooldownPercent(item, 1)
-  return step > 0 ? Math.round(now / step) : 1
+  if (now <= 0 || step <= 0) return { left: 0, length: 0 }
+  return { left: Math.round(now / step), length: Math.round(1 / step) }
+}
+
+// Per player: the server tick of the last ability, and when the lock put on
+// each form ends, to tell that lock from the form's own cooldown.
+const vfState = {}
+
+function vfStateOf(player) {
+  const key = String(player.getStringUuid())
+  if (!vfState[key]) vfState[key] = { cast: -VF_LOCK, locks: {} }
+  return vfState[key]
+}
+
+// Ticks the next form still has to wait because of the last ability.
+function vfLockLeft(player, held) {
+  const state = vfStateOf(player)
+  const now = player.getServer().getTickCount()
+  const own = vfCooldown(player, held.getItem())
+  const lockEnd = state.locks[String(held.getId())]
+  const isLock = lockEnd !== undefined && Math.abs(now + own.left - lockEnd) <= 1
+  if (own.left > 0 && !isLock) state.cast = Math.max(state.cast, now + own.left - own.length)
+  return state.cast + VF_LOCK - now
 }
 
 // Returns true when the key press was used, so the hands are not swapped.
@@ -87,9 +113,14 @@ function vfSwitch(player) {
   const form = found.set[(found.index + 1) % found.set.length]
   const next = Item.of(form.id)
   next.nbt = vfTagFor(held, form)
-  const wait = Math.max(vfCooldownLeft(player, held.getItem()), vfCooldownLeft(player, next.getItem()))
+  const lock = vfLockLeft(player, held)
   player.setMainHandItem(next)
-  if (wait > 0) player.getCooldowns().addCooldown(next.getItem(), wait)
+  // Its own cooldown is left alone unless the lock is longer, so the grey
+  // sweep on the icon does not start over.
+  if (lock > vfCooldown(player, next.getItem()).left) {
+    player.getCooldowns().addCooldown(next.getItem(), lock)
+    vfStateOf(player).locks[form.id] = player.getServer().getTickCount() + lock
+  }
   player.setStatusMessage(Text.gold(`[鍛造部] ${form.name}：${form.note}`))
   player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run playsound minecraft:item.armor.equip_netherite player @a[distance=..12] ~ ~ ~ 0.8 1.2`)
   return true

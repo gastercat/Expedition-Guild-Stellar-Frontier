@@ -2666,7 +2666,7 @@ hash = "cda659ad8495fb4e24c2488d411b661ddca64ad0b87df64cdd03405c24dd06f6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms.js"
-hash = "32226bc199df49a77cb3248bc28b6f20b256dfc56f45a7319bfd9f655cf8a1ea"
+hash = "59d5bd17d2b2fd48ccc93810941c118f79718d67573a65a088a7b9da005478ec"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
