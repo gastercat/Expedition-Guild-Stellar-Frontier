@@ -85,6 +85,7 @@ Project Maintainer 2026-12-19 決定，要改先問：
 - **技能要有自己的動作，不要借用普通攻擊的動畫**（試玩時覺得少了東西）。分三段：蓄力、出手、收尾。出手只有 3–4 格，份量來自前後兩段。
 - 在 `build_triform_poses.py` 用角度寫：0 是正前方，正數往右。每一列是身體轉向、前傾、手臂、刀刃方向、腳步，其他角度由 script 換算，並列出武器離身體的最短距離。負數就是插進身體，單位是 1/16 格；整段保持在 −0.6 以上。
 - 武器的方向要用 `rightItem` 轉，只轉手臂時刀會翹起來。
+- 要跟著普通攻擊的時機，每 tick 讀 `getUpswingTicks()`，數字變大就是開始揮。**不要把 JS 函式登記給 Better Combat 的 `ATTACK_START`**，會在揮任何武器時直接崩潰。
 - 傷害在第 10 tick 生效（`SK_WINDUP`），動作的出手也要對在第 10 tick。
 - 踏步只能由玩家自己的 client 執行（`VP_STEPS`）；蹲下或在空中時不移動。
 
@@ -137,6 +138,12 @@ python3 .claude/skills/transforming-weapon/check_form.py
 
 它會檢查模型有沒有缺檔或超出範圍、每一種變形在每個階級有沒有選對模型、第一人稱的遮擋、平均倍率。遮擋超過時加 `--windows`，印出新的 `VM_FIRST` 貼回去。
 
+改過 client script 就再跑這個。它用替身執行整支腳本，會抓到 server 測不出來的崩潰：
+
+```bash
+node .claude/skills/transforming-weapon/check_client.js kubejs/client_scripts/eg_vanguard_forms_pose.js
+```
+
 再照 [`/kubejs`](../kubejs/SKILL.md) 第 4 步啟動本機 server，用假玩家的探針確認：
 
 - 每個型態互相切換，耐久、附魔、`EgTier` 都還在，盾有出現也有收走。
@@ -149,7 +156,7 @@ python3 .claude/skills/transforming-weapon/check_form.py
 
 - 一般版和離線版一起給（[`/offline`](../offline/SKILL.md)）。給 `/give @s egsf:triform_sword`，再給一把 `{EgTier:"C"}`。
 - 請 Yoi 看：第一、第三人稱的變形與技能、刀有沒有插進身體、怪的落點、踏步距離、輪盤的字。
-- **Yoi 測完先看那個 Prism instance 的 `logs/kubejs/client.log`**，再相信「正常」。動作曾經每 tick 出錯、完全沒播，試玩卻回報通過。
+- **Yoi 測完先看那個 Prism instance 的 `logs/kubejs/client.log` 與 `crash-reports/`**，再相信「正常」。動作曾經每 tick 出錯、完全沒播，試玩卻回報通過。
 - 修改後只重跑受影響的檢查；改到共用的檔案才全部重跑。
 
 ## 12. 新增一個型態的順序
