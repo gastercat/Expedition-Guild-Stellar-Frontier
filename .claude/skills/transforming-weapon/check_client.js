@@ -11,7 +11,7 @@ class Layer{setAnimation(a){if(a)played.push(a.name)}} class Player2{constructor
 const mc={screen:null,getUpswingTicks:()=>upswing,mouseHandler:{}};
 const classes={'dev.kosmx.playerAnim.minecraftApi.PlayerAnimationAccess':{getPlayerAnimLayer:()=>({addAnimLayer(){}})},'dev.kosmx.playerAnim.minecraftApi.PlayerAnimationRegistry':{getAnimation:r=>({name:r.id})},
  'dev.kosmx.playerAnim.api.layered.ModifierLayer':Layer,'dev.kosmx.playerAnim.api.layered.KeyframeAnimationPlayer':Player2,'net.minecraft.resources.ResourceLocation':class{constructor(a,b){this.id=b?a+':'+b:a}},'java.util.WeakHashMap':Map2,'net.minecraft.client.Minecraft':{getInstance:()=>mc}};
-const ids=['sword','greatsword','spear','chain','banner'].map(x=>'egsf:triform_'+x);const global={EG_FORM_SETS:[ids.map(id=>({id,name:id,note:''}))]};
+const ids=['sword','greatsword','spear','chain','banner','scythe'].map(x=>'egsf:triform_'+x);const global={EG_FORM_SETS:[ids.map(id=>({id,name:id,note:''}))]};
 const errors=[];const env={global,Java:{loadClass:n=>classes[n]||strict(n)},ClientEvents:{tick:f=>hooks.tick.push(f)},NetworkEvents:{dataReceived:(c,f)=>hooks.net[c]=f},Item:{},Text:{},Date:{now:()=>now},console:{error:m=>errors.push(m),info(){}}};
 for(const f of [file.replace('_pose','_morph'),file]){const src=fs.readFileSync(f==='-'?0:f,'utf8');new Function(...Object.keys(env),src)(...Object.values(env))}
 let held='egsf:triform_chain';const stack=()=>({isEmpty:()=>false,getId:()=>held,nbt:null});const empty={isEmpty:()=>true,getId:()=>'minecraft:air',nbt:null};
@@ -22,8 +22,8 @@ const swing=()=>{let out=0;for(upswing=8;upswing>0;upswing--){tick();out=Math.ma
 tick();let o=swing();expect('chain blade: head runs out '+o.toFixed(2),o===1);expect('told the server once',sent.length===1&&sent[0][1].blow>=300&&sent[0][1].blow<=450);expect('head is back',global.EG_FORM_WHIP(player)===0);
 o=swing();expect('second swing too',o===1&&sent.length===2);held='minecraft:iron_sword';o=swing();expect('another weapon: nothing',o===0&&sent.length===2);
 held='egsf:triform_chain';hooks.net['egsf_triform_whip']({player,data:{getInt:k=>k==='id'?7:400}});now+=400;expect('seen by others',global.EG_FORM_WHIP(player)===1);
-for(const s of ['sweep','spin','thrust','whirl','plant']){hooks.net['egsf_triform_skill']({player,data:{getInt:()=>7,getString:()=>s}});for(let i=0;i<20;i++)tick()}
-expect('skill moves '+played.join(','),played.length>=5);const flag={isEmpty:()=>false,getId:()=>'egsf:triform_banner',nbt:{contains:()=>true,getLong:()=>100,getByte:()=>1}};const waves=new Set();let still=true;const t0=now;
+for(const s of ['sweep','spin','thrust','whirl','plant','reap']){hooks.net['egsf_triform_skill']({player,data:{getInt:()=>7,getString:()=>s}});for(let i=0;i<20;i++)tick()}
+expect('skill moves '+played.join(','),played.length>=6);const flag={isEmpty:()=>false,getId:()=>'egsf:triform_banner',nbt:{contains:()=>true,getLong:()=>100,getByte:()=>1}};const waves=new Set();let still=true;const t0=now;
 for(;now<t0+700;now+=50)if(global.EG_FORM_WAVE(flag,null,player,7+2)!==0)still=false;now=t0+800;for(let i=0;i<30;i++,now+=50)waves.add(global.EG_FORM_WAVE(flag,null,player,7+2));
 expect('banner is still during the change',still);expect('then waves in six steps',waves.size===6);expect('waves with no holder (planted)',global.EG_FORM_WAVE({...flag,nbt:null},null,null,0)>=0);
 expect('no errors '+errors.slice(0,2).join(' | '),errors.length===0);process.exit(bad?1:0)
