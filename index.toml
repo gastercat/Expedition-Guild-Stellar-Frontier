@@ -4707,7 +4707,7 @@ hash = "7babed48cbc53e148364c8018dbb9b05a5a610aa733f6edc6480ee5fd369a3bc"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/gun/setting_sun_geo.json"
-hash = "c04b7a32cd9e04cb448e6300b783ca0a96174a905dbcfe104bbc044e3cab10cc"
+hash = "ac066401e882d7864169c886bb0097fb618e2fd0294be93cca98e54c2099f36a"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/gun/thunder_assault_geo.json"
@@ -4835,7 +4835,7 @@ hash = "44a5471a6b8bad72419b65e4bd00dc9d0d58e264546e8e131b781d45392dea5f"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/setting_sun_data.json"
-hash = "3d6b33fcd9ce1f94ec982ad569e6dce53ed9929210b7189d4f37afae64b3e040"
+hash = "56782d1d64b79d4c6bea4d4997872e0656040c668494b2c6f33cff0e8a47d971"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/thunder_assault_data.json"
@@ -4899,7 +4899,7 @@ hash = "3b4950fe90ee6433d4a73ffb31216ecbd4498a0fc445a3fbb5292b143668cbae"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/setting_sun.json"
-hash = "8d29e907af9eef2cfe8150867d1591cb9d5627028588a36bc15d803c73e426f5"
+hash = "3034a2fcc7b583ff76b827262b1028d645ae2b1579603b33157e09a808d88e8f"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/thunder_assault.json"

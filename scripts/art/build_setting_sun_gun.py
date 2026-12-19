@@ -11,8 +11,9 @@ bones and pivots and drops its boxes; the animation file is only referenced. So
 this gun needs that pack. The model file is shared under the same licence.
 
 What sits on which bone:
-- crossbow: body, hilt, sun, sights. Lava on <bone>_illuminated, which TaCZ draws
+- crossbow: body, hilt, sun. Lava on <bone>_illuminated, which TaCZ draws
   full bright.
+- sight and sight_folded: the iron sights, and the block a scope stands on.
 - l and r: the bow's arms with their string; they spring forward with a shot.
 - bullet_in_barrel: the bolt, which TaCZ hides when there is none.
 - mag: the case of bolts, drawn here. Its five lava cells are arrow1 to arrow5,
@@ -40,6 +41,7 @@ SIZE = 512
 ROOT = 'tacz/egsf_armory/assets/egsf/'
 K, FRONT, FRONT_AT, MIDDLE = .55, 24, -12.3, 6.6      # size, our y at the prongs, their z, height of the centre line
 SIDES = {'south': 'up', 'north': 'down', 'up': 'north', 'down': 'south', 'east': 'west', 'west': 'east'}    # x is mirrored on loading
+SCOPE, LASER = 8.75, (0, 5.77, -9)                     # top of the scope's rail; under the front of the body
 BONES = {'stock': 'crossbow', 'hilt': 'crossbow', 'core': 'crossbow', 'arm_right': 'l', 'string_right': 'l', 'arm_left': 'r', 'string_left': 'r',
          'bolt': 'bullet_in_barrel'}
 BRASS, STEEL, LAVA = [(134, 84, 40), (194, 128, 54), (230, 172, 86)], [(34, 37, 47), (54, 59, 73), (84, 91, 110)], [(226, 74, 24), (255, 150, 40), (255, 222, 124)]
@@ -123,7 +125,10 @@ def extras(sheet):
     """Sights and the case of bolts on top of the body."""
     b = lambda low, high, ramp: box(sheet, low, high, ramp)
     top = MIDDLE + 1.5 * K
-    parts = {'crossbow': [b((-.15, top, -9.9), (.15, 9.1, -9.5), BRASS), b((-.4, top, -10), (.4, top + .35, -9.4), STEEL),
+    # TaCZ shows sight without a scope and sight_folded with one: the scope stands
+    # on a block, over the case of bolts
+    parts = {'sight_folded': [b((-.45, top, 1.75), (.45, SCOPE - .3, 4), STEEL), b((-.55, SCOPE - .35, 1.5), (.55, SCOPE, 4.2), BRASS)],
+             'sight': [b((-.15, top, -9.9), (.15, 9.1, -9.5), BRASS), b((-.4, top, -10), (.4, top + .35, -9.4), STEEL),
                           b((-.75, top, 2.6), (-.55, 9.2, 2.9), BRASS), b((.55, top, 2.6), (.75, 9.2, 2.9), BRASS), b((-.8, top, 2.5), (.8, top + .5, 3), STEEL)]}
     z0, z1 = -3.9, 1.6
     parts['mag'] = [b((-.62, top - .1, z0), (.62, 8.55, z1), STEEL), b((-.72, top - .12, z0 - .1), (.72, 8.65, z0 + .35), BRASS), b((-.72, top - .12, z1 - .35), (.72, 8.65, z1 + .1), BRASS),
@@ -147,6 +152,12 @@ def geo(pack, parts):
             b['cubes'] = parts[b['name']]
         if b['name'] == 'iron_view':
             b['pivot'] = [0, 9.2, 9.5]
+        if b['name'] == 'scope_pos':
+            b['pivot'] = [0, SCOPE, 2.85]
+        if b['name'] == 'laser_pos':
+            b['pivot'] = list(LASER)
+    for name in ('sight', 'sight_folded'):
+        shape['bones'].append({'name': name, 'parent': 'crossbow', 'pivot': [0, MIDDLE, 0], 'cubes': parts[name]})
     for name, cubes in parts.items():
         if name.endswith('_illuminated'):
             parent = name[:-len('_illuminated')]
