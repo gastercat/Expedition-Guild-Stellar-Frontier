@@ -1230,7 +1230,7 @@ hash = "29439704261e839a26c9fc2a82f1be495cfcc923812d481085eac7cad0b05ec2"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/triform_wheel.png"
-hash = "ebae213bc2b7799e2ff5b5daca0337197e1007e5938b63279863cf2b328bdd6e"
+hash = "33cf9013c76447427a209e387d6ff04349fda15f67cea7322d38386c310e4aaa"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/arms_crate_ch5.png"
@@ -1978,7 +1978,7 @@ hash = "9c340190a09c2a3d049a3147eecc7b6e68ac626f18e89e57725985f5ed81a8b1"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_wheel.js"
-hash = "eb49bc7acebc021113455ac9f9341b9c935d5c1fb22de95c1dd10f9deabe5ea5"
+hash = "7121be162607095f786f90a4668135cddfb13981d0189f6fa2d470e78502063d"
 
 [[files]]
 file = "kubejs/client_scripts/eg_war_horn_tooltip.js"

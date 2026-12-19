@@ -13,7 +13,7 @@ import sys
 import numpy as np
 from PIL import Image
 
-SIZE, INNER, OUTER, GAP = 160, 32, 76, 1.5
+SIZE, INNER, OUTER, GAP = 160, 32, 76, 1.2
 OUT = 'kubejs/assets/egsf/textures/gui/triform_wheel.png'
 
 
@@ -24,7 +24,7 @@ def main(forms):
     edge = np.minimum(angle % (360 / forms), -angle % (360 / forms))
     side = r * np.sin(np.radians(np.minimum(edge, 90)))              # distance to the gap's middle
     plate = (r >= INNER) & (r <= OUTER) & (side > GAP)
-    rim = plate & ((r < INNER + 1.5) | (r > OUTER - 2) | (side < GAP + 1.2))
+    rim = plate & ((r < INNER + 1.5) | (r > OUTER - 2) | (side < GAP + 1))
     frames = [np.zeros((SIZE, SIZE, 4), np.uint8) for _ in range(forms + 1)]
     shade = (r - INNER) / (OUTER - INNER)
     frames[0][plate] = np.stack([24 + 14 * shade, 22 + 12 * shade, 40 + 20 * shade, np.full_like(r, 205)], -1)[plate]

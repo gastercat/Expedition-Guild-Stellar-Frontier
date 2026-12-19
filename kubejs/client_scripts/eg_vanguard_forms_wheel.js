@@ -15,8 +15,16 @@
 //
 // Sources: vanilla 1.20.1 mappings: MouseHandler releaseMouse / grabMouse /
 // xpos / ypos, Window, KeyMapping#isDown, GuiGraphics blit (9 arguments),
-// renderItem, drawCenteredString. SpellWheelOverlay.instance / active
-// (irons_spellbooks 3.16.4, javap). First use: confirm in game.
+// renderItem. SpellWheelOverlay.instance / active
+// (irons_spellbooks 3.16.4, javap). The wheel opened in game on 2026-12-19,
+// but the first text stopped the drawing:
+//
+// Text: drawCenteredString and Font#width take a String, a Component or a
+// FormattedCharSequence, and KubeJS turns each into the others, so every call is
+// "ambiguous". Naming the signature ('name(types)') picks one, but Rhino then
+// looks the method up by its obfuscated name and does not find vanilla ones.
+// Methods Forge adds keep their name: drawString with float coordinates. It
+// returns where the text ends, which gives the width.
 
 const VW_MINECRAFT = Java.loadClass('net.minecraft.client.Minecraft')
 const VW_RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
@@ -27,7 +35,8 @@ const VW_SIZE = 160
 const VW_ICONS = 54       // from the middle to an icon
 const VW_DEAD = 22        // closer than this, nothing is picked
 const VW_MAX_CHARGE = 5
-const vwState = { charge: 0, chargeEnd: 0, icons: {} }
+const VW_DRAW_STRING = 'drawString(net.minecraft.client.gui.Font,java.lang.String,float,float,int,boolean)'
+const vwState = { widths: {}, charge: 0, chargeEnd: 0, icons: {} }
 global.EG_FORM_WHEEL_OPEN = false
 
 // { set, index } of the weapon in the main hand, or null.
@@ -62,6 +71,12 @@ function vwSeconds(player, stack) {
   const now = cooldowns.getCooldownPercent(stack.getItem(), 0)
   const step = now - cooldowns.getCooldownPercent(stack.getItem(), 1)
   return now <= 0 || step <= 0 ? 0 : Math.ceil(now / step / 20)
+}
+
+// Centred on x, with a shadow. The width is measured once, out of view.
+function vwText(graphics, mc, text, x, y, colour) {
+  if (vwState.widths[text] === undefined) vwState.widths[text] = graphics[VW_DRAW_STRING](mc.font, text, -5000, -5000, colour, false) + 5000
+  graphics[VW_DRAW_STRING](mc.font, text, Math.round(x - vwState.widths[text] / 2), Math.round(y), colour, true)
 }
 
 // The form's own item in the colours of the weapon in hand.
@@ -130,19 +145,22 @@ function vwDrawForm(graphics, mc, found, form, index, x, y) {
   pose.pushPose()
   pose.translate(0, 0, 300)
   const colour = index === found.index ? 0xFFD166 : 0xFFFFFF
-  graphics.drawCenteredString(mc.font, Text.of(seconds > 0 ? `${form.name} ${seconds}s` : form.name), Math.round(iconX), Math.round(iconY + 11), seconds > 0 ? 0xA0A5B1 : colour)
+  vwText(graphics, mc, seconds > 0 ? `${form.name} ${seconds}s` : form.name, iconX, iconY + 11, seconds > 0 ? 0xA0A5B1 : colour)
   pose.popPose()
 }
 
 function vwDrawCentre(graphics, mc, found, picked, x, y) {
   const charge = Date.now() < vwState.chargeEnd ? vwState.charge : 0
-  graphics.drawCenteredString(mc.font, Text.of('◆'.repeat(charge) + '◇'.repeat(VW_MAX_CHARGE - charge)), x, y - 4, 0x5CE1E6)
+  vwText(graphics, mc, '◆'.repeat(charge) + '◇'.repeat(VW_MAX_CHARGE - charge), x, y - 4, 0x5CE1E6)
   const form = found.set[picked >= 0 ? picked : found.index]
-  graphics.drawCenteredString(mc.font, Text.of(`${form.name}：${form.note}`), x, y + VW_SIZE / 2 + 6, 0xFFFFFF)
+  // above the ring: the action bar is right below it
+  vwText(graphics, mc, `${form.name}：${form.note}`, x, y - VW_SIZE / 2 - 14, 0xFFFFFF)
 }
 
 const vwLogged = {}
 function vwGuard(label, action) {
+  // a failed draw leaves the pose stack open, so do not try again
+  if (label === 'draw' && vwLogged.draw) return
   try {
     action()
   } catch (e) {
