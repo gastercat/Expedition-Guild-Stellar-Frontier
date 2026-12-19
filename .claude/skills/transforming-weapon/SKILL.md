@@ -14,7 +14,7 @@ description: 新增或修改 EG:SF 前鋒的「變形神兵」（永晝、碎星
 Project Maintainer 2026-12-19 決定，要改先問：
 
 - 名稱是「變形神兵 · 兩個字」，不寫「三」。
-- 同時最多帶 4 個型態：永晝、碎星、裂空固定，第四個自選。
+- 同時最多帶 4 個型態，四格都由玩家在變形配置台自選，順序也是。
 - 每個型態的面板 DPS 相同，差別只在手感、範圍與技能。有附加傷害（例如燎原的火焰）就把基礎傷害等量調低。
 - 外觀看公會階級，只換發光、飾邊與底色，造型不變。階級記在武器的 `EgTier`，不跟玩家即時變。後期才拿得到的型態，只做拿到時的階級以上：燎原（打完 Ch5 火龍）與星焰（Ch6）都從 C 起跳，寫在 `build_triform.py` 的 `FLOOR` 與技能 script 的 `SK_FROM_C`。新型態先查 `eg_guild_tier.js` 的 `GT_RANKS`。低階武器也顯示 C。
 - 充能最多 5 格。一般格擋也給充能。
@@ -32,6 +32,8 @@ Project Maintainer 2026-12-19 決定，要改先問：
 | 綁定的盾、充能、所有技能 | `kubejs/server_scripts/eg_vanguard_forms_skills.js` |
 | 變形播到哪一格、第一人稱跳過哪一段、鎖鏈伸長 | `kubejs/client_scripts/eg_vanguard_forms_morph.js` |
 | 變形與技能的動作播放、踏步 | `kubejs/client_scripts/eg_vanguard_forms_pose.js` |
+| 配置台的方塊、帶哪四個的規則 | `scripts/art/build_transform_bench.py`、`kubejs/startup_scripts/eg_vanguard_forms_bench.js`（`EG_FORM_LOADOUT`） |
+| 配置台的介面 | `kubejs/server_scripts/eg_vanguard_forms_bench.js` |
 | 輪盤介面 | `kubejs/client_scripts/eg_vanguard_forms_wheel.js`，按鍵與掛鉤在 `kubejs/startup_scripts/eg_vanguard_forms_wheel.js` |
 | 攻擊範圍、連段、持握姿勢、音效 | `kubejs/data/egsf/weapon_attributes/triform_*.json` |
 
@@ -69,7 +71,7 @@ Project Maintainer 2026-12-19 決定，要改先問：
 
 - 拿在手上的位置由 `display()` 算，`PROBE` 的第三個數字是手握的高度。
 - 變形時，盾會飛過畫面正中央。第一人稱只播 `VM_FIRST` 列出的那一段，其他人看到的仍然是完整動畫。
-- 加型態或改姿勢後，用第 9 節的工具重算。**畫面中央的遮擋不超過 10%**。
+- 加型態或改姿勢後，用第 11 節的工具重算。**畫面中央的遮擋不超過 10%**。
 - 第一人稱要等手舉起來才開始播。等待時顯示的是那一段的第一格，所以第一格也不能擋視線。
 - 舉盾時的位置另外寫在 `shield_block`。盾平常約占畫面 7%，舉起來約 15%。
 
@@ -128,12 +130,19 @@ Project Maintainer 2026-12-19 決定，要改先問：
 ## 9. 輪盤
 
 - 按住 R 開啟，放開切換，中央放開不動作。蹲下＋F 換到下一個。
-- 格數跟著 `EG_FORM_SETS` 走。改變數量後要重跑 `build_triform_wheel.py <型態數>`，圖才會對上。
+- 格數與順序跟著武器 NBT 的 `EgForms`（例如 `"0,1,2,3"`）走，3 格與 4 格各有一張圖。新增型態不用重畫輪盤，配置台下排會自動多一個。
 - 說明放在圓環上方，名稱與剩餘秒數放在圖示下方，充能放在準心下方。下方留給快捷欄提示。
-- client 只送型態編號，能不能切由 server 決定。
+- client 只送型態編號，能不能切由 server 決定，沒帶的型態不能切。
 - 寫字只能用 Forge 加的那個 `drawString`，原因見 [`VERIFIED_FORMATS.md`](../../../docs/collaboration/VERIFIED_FORMATS.md) 的「KubeJS 呼叫原版方法的陷阱」。
 
-## 10. 驗證
+## 10. 配置台
+
+- 只能在配置台換，戰鬥中不能臨時改。選擇存在武器上，切換型態會一起搬。
+- 把手上的型態換掉時，武器會立刻變成新放進去的那個。
+- **不要用 `player.openChestGUI`**：它會先清空玩家整個背包，關掉才還原。照 `vlBuild()` 自己建立 `CustomChestMenu`，把真正的背包放進 `capturedInventory`。
+- 取消點方塊不會擋住武器的右鍵技能，技能入口要經過 `skUse()`。
+
+## 11. 驗證
 
 先跑不用開遊戲的檢查，需要 numpy：
 
@@ -147,6 +156,7 @@ python3 .claude/skills/transforming-weapon/check_form.py
 
 ```bash
 node .claude/skills/transforming-weapon/check_client.js kubejs/client_scripts/eg_vanguard_forms_pose.js
+node .claude/skills/transforming-weapon/check_wheel.js
 ```
 
 再照 [`/kubejs`](../kubejs/SKILL.md) 第 4 步啟動本機 server，用假玩家的探針確認：
@@ -157,21 +167,21 @@ node .claude/skills/transforming-weapon/check_client.js kubejs/client_scripts/eg
 
 **server 看不到模型、動作與輪盤。** 回報時照實說。
 
-## 11. 交給 Yoi 測試
+## 12. 交給 Yoi 測試
 
 - 一般版和離線版一起給（[`/offline`](../offline/SKILL.md)）。給 `/give @s egsf:triform_sword`，再給一把 `{EgTier:"C"}`。
 - 請 Yoi 看：第一、第三人稱的變形與技能、刀有沒有插進身體、怪的落點、踏步距離、輪盤的字。
 - **Yoi 測完先看那個 Prism instance 的 `logs/kubejs/client.log` 與 `crash-reports/`**，再相信「正常」。動作曾經每 tick 出錯、完全沒播，試玩卻回報通過。
 - 修改後只重跑受影響的檢查；改到共用的檔案才全部重跑。
 
-## 12. 新增一個型態的順序
+## 13. 新增一個型態的順序
 
 1. 定位、來源章節、技能先寫進 `11` §2，跟 Yoi 確認。
 2. 概念圖（第 3 節）→ 模型與「碎星 → 新型態」的變形（第 4 節）→ 給 Yoi 看預覽圖。
 3. `EG_FORM_SETS`、`VF_MODEL_ITEMS`、`vfRegisterWeapon`、`weapon_attributes`、中英文名稱。
 4. 技能動作、`VP_SKILLS`、`VP_STEPS`，並把物品和技能加進 `check_client.js`。
 5. 技能與 `SK_BUSY`。
-6. 重畫輪盤、更新 `VM_FIRST`、更新 `check_form.py` 通過。
+6. 更新 `VM_FIRST`，`check_form.py`、`check_client.js`、`check_wheel.js` 都通過。
 7. 驗證、匯出、更新 `11` §2。新踩到的陷阱補進這份與 `VERIFIED_FORMATS.md`。
 
-還沒做的：型態的解鎖（變形核心）、第四格自選、軍需處補發、`eg_weapon_penalty.js` 與其他公會裝備掛鉤（照 [`/guild-gear`](../guild-gear/SKILL.md)）、多人測試。
+還沒做的：型態的解鎖（變形核心）、配置台的配方、軍需處補發、`eg_weapon_penalty.js` 與其他公會裝備掛鉤（照 [`/guild-gear`](../guild-gear/SKILL.md)）、多人測試。
