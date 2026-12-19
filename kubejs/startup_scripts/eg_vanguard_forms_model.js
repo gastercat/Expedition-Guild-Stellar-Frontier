@@ -12,6 +12,15 @@
 // ClampedItemPropertyFunction (stack, level, entity, seed) -> 0-1. First use:
 // confirm in game. Client only, the dedicated server never fires this event.
 
+// In switching order. damage + 1 and speed + 4 are what the player gets.
+global.EG_FORM_SETS = [
+  [
+    { id: 'egsf:triform_sword', name: '劍盾', shield: true, note: '右鍵舉盾，擋下攻擊累積充能', click: 'minecraft:item.armor.equip_iron player @a[distance=..12] ~ ~ ~ 1 0.9', damage: 12.75, speed: -2.4 },
+    { id: 'egsf:triform_greatsword', name: '巨劍', note: '右鍵橫掃，用掉所有充能', click: 'minecraft:block.anvil.place player @a[distance=..12] ~ ~ ~ 0.35 1.7', damage: 21, speed: -3 },
+    { id: 'egsf:triform_spear', name: '爪矛', note: '右鍵突刺，把敵人抓過來', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.1', damage: 15.92, speed: -2.7 }
+  ]
+]
+
 const VF_SHIELD_ITEM = Java.loadClass('net.minecraft.world.item.ShieldItem')
 const VF_PROPERTIES = Java.loadClass('net.minecraft.world.item.Item$Properties')
 const VF_MODEL_ITEMS = ['egsf:triform_sword', 'egsf:triform_greatsword', 'egsf:triform_spear', 'egsf:triform_shield']
@@ -20,6 +29,10 @@ ItemEvents.modelProperties(event => {
   VF_MODEL_ITEMS.forEach(id => {
     event.register(id, 'egsf:form_morph', (stack, level, entity, seed) => {
       return global.EG_FORM_MORPH ? global.EG_FORM_MORPH(stack, level, entity, seed) : 0
+    })
+    // 1 when the change runs backwards (EgBack on the weapon)
+    event.register(id, 'egsf:form_back', (stack, level, entity, seed) => {
+      return global.EG_FORM_BACK ? global.EG_FORM_BACK(stack) : 0
     })
     // guild tier colours: F 0, E 0.1, D 0.2, C 0.3, from EgTier on the weapon
     event.register(id, 'egsf:form_tier', (stack, level, entity, seed) => {

@@ -767,9 +767,13 @@ def write_pack(b):
         with open(f'{texture}_light.png.mcmeta', 'w') as f:
             json.dump({'animation': {'frametime': 2, 'interpolate': True}}, f, indent=2)
             f.write('\n')
-    def tinted(path, steps):
-        """Overrides for every tier: the model itself is F. Later entries win."""
-        found = [{'predicate': {'egsf:form_morph': at}, 'model': f'egsf:item/triform/{m}'} for at, m in steps]
+    def tinted(path, steps, back=()):
+        """Overrides for every tier: the model itself is F. Later entries win.
+        back: the steps when it comes from the next form instead."""
+        def reverse(n, folder):
+            return [{'predicate': {'egsf:form_tier': max(0, round(n / 10 - .05, 2)), 'egsf:form_back': 1, 'egsf:form_morph': at},
+                     'model': f'egsf:item/triform/{folder}{m}'} for at, m in back]
+        found = [{'predicate': {'egsf:form_morph': at}, 'model': f'egsf:item/triform/{m}'} for at, m in steps] + reverse(0, '')
         for n, tier in enumerate(OPEN[1:], 1):
             for at, m in [(0, path)] + steps:
                 if m == 'nothing':
@@ -777,6 +781,7 @@ def write_pack(b):
                     continue
                 save('egsf', f'triform/{tier.lower()}/{m}', {'parent': f'egsf:item/triform/{m}', 'textures': textures(tier)})
                 found.append({'predicate': {'egsf:form_tier': round(n / 10 - .05, 2), 'egsf:form_morph': at}, 'model': f'egsf:item/triform/{tier.lower()}/{m}'})
+            found += reverse(n, tier.lower() + '/')
         return found
     rest = {'sword_shield': {**{n: None for n in SHIELD}, **change(2, 1), **{n: None for n in SHIELD}},
             'greatsword': FORMS['greatsword'], 'claw_spear': FORMS['claw_spear']}
@@ -790,7 +795,8 @@ def write_pack(b):
             save('egsf', f'triform/{name}_{s}', game_model(b, change((i - 1) % 3, s / STEPS), shown))
             steps.append((round(s / STEPS - .02, 3), f'{name}_{s}'))
         save('egsf', f'triform/{name}', game_model(b, rest[name], display(*ends[name])))
-        save(*item.split(':'), {'parent': f'egsf:item/triform/{name}', 'overrides': tinted(name, steps)})
+        save(*item.split(':'), {'parent': f'egsf:item/triform/{name}', 'overrides': tinted(
+            name, steps, [(round(s / STEPS - .02, 3), f'{PROBE[(i + 1) % 3][0]}_{STEPS - s}') for s in range(1, STEPS)])})
     # the shield on its own, for the off hand; only its looks
     alone = {n: ((lambda m, r: ((m[0] + 9, m[1], m[2]), r))(*FORMS['sword_shield'][n]) if n in SHIELD else None) for n in b.parts}
     shield = game_model(b, alone, {

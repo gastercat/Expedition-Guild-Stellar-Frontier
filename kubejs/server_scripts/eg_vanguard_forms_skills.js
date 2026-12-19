@@ -62,6 +62,8 @@ function skSetCharge(player, amount) {
   const state = vfStateOf(player)
   state.charge = Math.max(0, Math.min(SK_MAX_CHARGE, amount))
   state.chargeEnd = player.getServer().getTickCount() + SK_CHARGE_TICKS
+  // for the wheel
+  player.sendData('egsf_triform_charge', { charge: state.charge, ticks: SK_CHARGE_TICKS })
 }
 
 function vfShowCharge(player, text) {
@@ -81,7 +83,7 @@ function vfOffhand(player) {
 // int), so write the form's own numbers once. Time 0: no change to play.
 function skFreshWeapon(held, found) {
   if (held.nbt && held.nbt.contains('AttributeModifiers')) return
-  held.nbt = vfTagFor(held, found.set[found.index], 0)
+  held.nbt = vfTagFor(held, found.set[found.index], 0, false)
 }
 
 function vfBindShield(player) {

@@ -1,0 +1,114 @@
+{
+  "name": "triform_dock_back",
+  "author": "Expedition Guild",
+  "description": "The docking backwards: the left hand pulls the shield off the greatsword. triform_dock mirrored in time, for switching the other way round.",
+  "emote": {
+    "isLoop": "false",
+    "beginTick": 0,
+    "endTick": 15,
+    "stopTick": 19,
+    "degrees": false,
+    "moves": [
+      {
+        "tick": 2,
+        "easing": "EASEINOUTQUAD",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -1.3,
+          "yaw": -0.45,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 2,
+        "easing": "EASEINOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -1.35,
+          "yaw": 0.7,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 4,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -1.2,
+          "yaw": -0.5,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 4,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -1.25,
+          "yaw": 0.8,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 5,
+        "easing": "EASEINQUAD",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -1.4,
+          "yaw": 0.75,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 5,
+        "easing": "EASEINQUAD",
+        "turn": 0,
+        "torso": {
+          "pitch": 0,
+          "yaw": 0.12,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 9,
+        "easing": "EASEINOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -1.3,
+          "yaw": -0.25,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 12,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -1.35,
+          "yaw": -0.45,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 12,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -1.05,
+          "yaw": -0.6,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 12,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "torso": {
+          "pitch": 0,
+          "yaw": -0.12,
+          "roll": 0
+        }
+      }
+    ]
+  }
+}

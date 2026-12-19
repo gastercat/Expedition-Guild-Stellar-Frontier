@@ -131,5 +131,7 @@
   "item.egsf.triform_sword": "Triform Arm: Sword and Shield",
   "item.egsf.triform_greatsword": "Triform Arm: Greatsword",
   "item.egsf.triform_spear": "Triform Arm: Claw Spear",
-  "item.egsf.triform_shield": "Triform Shield"
+  "item.egsf.triform_shield": "Triform Shield",
+  "key.egsf.triform_wheel": "Transform Wheel (hold)",
+  "key.categories.egsf": "Expedition Guild"
 }

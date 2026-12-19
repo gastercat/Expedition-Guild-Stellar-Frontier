@@ -51,6 +51,12 @@ const VP_POSES = {
   'egsf:triform_spear': 'egsf:triform_spread',
   'egsf:triform_sword': 'egsf:triform_undock'
 }
+// and when it comes from the form after it
+const VP_POSES_BACK = {
+  'egsf:triform_sword': 'egsf:triform_dock_back',
+  'egsf:triform_greatsword': 'egsf:triform_spread_back',
+  'egsf:triform_spear': 'egsf:triform_undock_back'
+}
 
 // skill -> Better Combat animation; they start at their tick 9, the blow lands
 // SK_WINDUP ticks after the click
@@ -118,7 +124,7 @@ function vpUpdate(player, time) {
   const state = vpStateOf(player)
   if (state.at === at) return
   state.at = at
-  const animation = VP_REGISTRY.getAnimation(new VP_RL(pose))
+  const animation = VP_REGISTRY.getAnimation(new VP_RL(global.EG_FORM_BACK(stack) === 1 ? VP_POSES_BACK[String(stack.getId())] : pose))
   if (animation) state.layer.setAnimation(new VP_PLAYER(animation))
 }
 
@@ -126,7 +132,9 @@ function vpTick(event) {
   const level = event.player ? event.player.level : null
   if (!level) return
   const time = Number(level.getTime())
-  level.players().forEach(player => {
+  // not level.players(): KubeJS' getPlayers() makes players a list, and the call
+  // failed every tick in game (client log, 2026-12-19)
+  level.getPlayers().forEach(player => {
     vpUpdate(player, time)
     vpGuard(player, time)
   })

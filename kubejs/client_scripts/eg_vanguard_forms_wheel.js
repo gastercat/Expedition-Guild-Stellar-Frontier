@@ -1,0 +1,166 @@
+// Expedition Guild: PROBE, the transform wheel
+//
+// docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵. Test branch only, not to
+// be merged. Hold the key (startup_scripts/eg_vanguard_forms_wheel.js) with the
+// weapon in hand, point at a form, let go. Letting go in the middle changes
+// nothing. Sneak + F still goes to the next form.
+//
+// It works like the spell wheel of Iron's Spells: no screen, only a picture
+// over the game with the mouse set free, so the player keeps moving. The server
+// gets the number of the form and checks everything itself (vfPick in
+// server_scripts/eg_vanguard_forms.js).
+//
+// The ring is drawn by scripts/art/build_triform_wheel.py and has as many parts
+// as a set has forms.
+//
+// Sources: vanilla 1.20.1 mappings: MouseHandler releaseMouse / grabMouse /
+// xpos / ypos, Window, KeyMapping#isDown, GuiGraphics blit (9 arguments),
+// renderItem, drawCenteredString. SpellWheelOverlay.instance / active
+// (irons_spellbooks 3.16.4, javap). First use: confirm in game.
+
+const VW_MINECRAFT = Java.loadClass('net.minecraft.client.Minecraft')
+const VW_RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
+const VW_RENDER = Java.loadClass('com.mojang.blaze3d.systems.RenderSystem')
+const VW_SPELLS = Java.loadClass('io.redspace.ironsspellbooks.gui.overlays.SpellWheelOverlay')
+const VW_TEXTURE = new VW_RL('egsf', 'textures/gui/triform_wheel.png')
+const VW_SIZE = 160
+const VW_ICONS = 54       // from the middle to an icon
+const VW_DEAD = 22        // closer than this, nothing is picked
+const VW_MAX_CHARGE = 5
+const vwState = { charge: 0, chargeEnd: 0, icons: {} }
+global.EG_FORM_WHEEL_OPEN = false
+
+// { set, index } of the weapon in the main hand, or null.
+function vwFind(player) {
+  const held = player.getMainHandItem()
+  if (held.isEmpty()) return null
+  const id = String(held.getId())
+  let result = null
+  global.EG_FORM_SETS.forEach(set => {
+    set.forEach((form, index) => {
+      if (form.id === id) result = { set: set, index: index, held: held }
+    })
+  })
+  return result
+}
+
+// The part under the mouse, or -1. Parts go clockwise, the first at the top.
+function vwPointed(x, y, count) {
+  if (x * x + y * y < VW_DEAD * VW_DEAD) return -1
+  const degrees = Math.atan2(x, -y) * 57.29578
+  return Math.floor(((degrees + 180 / count + 360) % 360) / (360 / count)) % count
+}
+
+function vwMouse(mc, count) {
+  const window = mc.getWindow()
+  const scale = window.getGuiScaledWidth() / window.getScreenWidth()
+  return vwPointed((mc.mouseHandler.xpos() - window.getScreenWidth() / 2) * scale, (mc.mouseHandler.ypos() - window.getScreenHeight() / 2) * scale, count)
+}
+
+function vwSeconds(player, stack) {
+  const cooldowns = player.getCooldowns()
+  const now = cooldowns.getCooldownPercent(stack.getItem(), 0)
+  const step = now - cooldowns.getCooldownPercent(stack.getItem(), 1)
+  return now <= 0 || step <= 0 ? 0 : Math.ceil(now / step / 20)
+}
+
+// The form's own item in the colours of the weapon in hand.
+function vwIcon(form, held) {
+  const tier = held.nbt ? String(held.nbt.getString('EgTier')) : ''
+  const key = form.id + tier
+  if (!vwState.icons[key]) {
+    const stack = Item.of(form.id)
+    if (tier) stack.getOrCreateTag().putString('EgTier', tier)
+    vwState.icons[key] = stack
+  }
+  return vwState.icons[key]
+}
+
+function vwTick(player) {
+  const mc = VW_MINECRAFT.getInstance()
+  const key = global.EG_FORM_WHEEL_KEY
+  const found = key ? vwFind(player) : null
+  const blocked = !found || !!mc.screen || !player.isAlive()
+  const down = !blocked && key.isDown()
+  if (down && !global.EG_FORM_WHEEL_OPEN) {
+    if (VW_SPELLS.instance.active) VW_SPELLS.instance.active = false
+    global.EG_FORM_WHEEL_OPEN = true
+    mc.mouseHandler.releaseMouse()
+  } else if (!down && global.EG_FORM_WHEEL_OPEN) {
+    global.EG_FORM_WHEEL_OPEN = false
+    if (!blocked) vwPick(player, found, vwMouse(mc, found.set.length))
+    if (!mc.screen) mc.mouseHandler.grabMouse()
+  }
+}
+
+function vwPick(player, found, index) {
+  if (index >= 0 && index !== found.index) player.sendData('egsf_triform_pick', { form: index })
+}
+
+function vwDraw(graphics) {
+  const mc = VW_MINECRAFT.getInstance()
+  const found = mc.player ? vwFind(mc.player) : null
+  if (!found || mc.screen) return
+  const count = found.set.length
+  const picked = vwMouse(mc, count)
+  const x = Math.floor(mc.getWindow().getGuiScaledWidth() / 2)
+  const y = Math.floor(mc.getWindow().getGuiScaledHeight() / 2)
+  const left = x - VW_SIZE / 2
+  const top = y - VW_SIZE / 2
+  const wide = VW_SIZE * (count + 1)
+  VW_RENDER.enableBlend()
+  graphics.blit(VW_TEXTURE, left, top, 0, 0, VW_SIZE, VW_SIZE, wide, VW_SIZE)
+  if (picked >= 0) graphics.blit(VW_TEXTURE, left, top, VW_SIZE * (picked + 1), 0, VW_SIZE, VW_SIZE, wide, VW_SIZE)
+  found.set.forEach((form, index) => vwDrawForm(graphics, mc, found, form, index, x, y))
+  vwDrawCentre(graphics, mc, found, picked, x, y)
+}
+
+function vwDrawForm(graphics, mc, found, form, index, x, y) {
+  const angle = index * 6.2831853 / found.set.length
+  const iconX = x + Math.sin(angle) * VW_ICONS
+  const iconY = y - Math.cos(angle) * VW_ICONS
+  const stack = vwIcon(form, found.held)
+  const pose = graphics.pose()
+  pose.pushPose()
+  pose.translate(iconX, iconY - 4, 0)
+  pose.scale(1.75, 1.75, 1)
+  graphics.renderItem(stack, -8, -8)
+  pose.popPose()
+  const seconds = vwSeconds(mc.player, stack)
+  pose.pushPose()
+  pose.translate(0, 0, 300)
+  const colour = index === found.index ? 0xFFD166 : 0xFFFFFF
+  graphics.drawCenteredString(mc.font, Text.of(seconds > 0 ? `${form.name} ${seconds}s` : form.name), Math.round(iconX), Math.round(iconY + 11), seconds > 0 ? 0xA0A5B1 : colour)
+  pose.popPose()
+}
+
+function vwDrawCentre(graphics, mc, found, picked, x, y) {
+  const charge = Date.now() < vwState.chargeEnd ? vwState.charge : 0
+  graphics.drawCenteredString(mc.font, Text.of('◆'.repeat(charge) + '◇'.repeat(VW_MAX_CHARGE - charge)), x, y - 4, 0x5CE1E6)
+  const form = found.set[picked >= 0 ? picked : found.index]
+  graphics.drawCenteredString(mc.font, Text.of(`${form.name}：${form.note}`), x, y + VW_SIZE / 2 + 6, 0xFFFFFF)
+}
+
+const vwLogged = {}
+function vwGuard(label, action) {
+  try {
+    action()
+  } catch (e) {
+    if (vwLogged[label]) return
+    vwLogged[label] = true
+    console.error(`[eg_vanguard_forms_wheel] ${label}: ${e}`)
+  }
+}
+
+global.EG_FORM_WHEEL_DRAW = graphics => {
+  if (global.EG_FORM_WHEEL_OPEN) vwGuard('draw', () => vwDraw(graphics))
+}
+
+ClientEvents.tick(event => {
+  if (event.player) vwGuard('tick', () => vwTick(event.player))
+})
+
+NetworkEvents.dataReceived('egsf_triform_charge', event => vwGuard('charge', () => {
+  vwState.charge = event.data.getInt('charge')
+  vwState.chargeEnd = Date.now() + event.data.getInt('ticks') * 50
+}))

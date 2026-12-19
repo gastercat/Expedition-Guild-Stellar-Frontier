@@ -81,6 +81,15 @@ global.EG_FORM_MORPH = (stack, level, entity, seed) => {
   }
 }
 
+// 1 when the weapon came from the form after it in the list.
+global.EG_FORM_BACK = stack => {
+  try {
+    return stack.nbt && stack.nbt.getBoolean('EgBack') ? 1 : 0
+  } catch (e) {
+    return 0
+  }
+}
+
 // 1 while the bound shield is up.
 global.EG_FORM_BLOCK = entity => {
   try {

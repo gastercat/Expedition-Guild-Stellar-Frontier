@@ -7,7 +7,8 @@
 // abilities were in the way of ours. Skills, charge and the bound shield are in
 // eg_vanguard_forms_skills.js.
 // Sneak + F (startup_scripts/eg_vanguard_forms_key.js) goes to the next form,
-// in combat too, with no cooldown of its own.
+// in combat too, with no cooldown of its own. The wheel
+// (client_scripts/eg_vanguard_forms_wheel.js) picks any form.
 //
 // What moves and what does not:
 // - The whole NBT moves (durability, enchantments, affixes, gems, EgGear),
@@ -38,18 +39,15 @@ const VF_LOCK = 60
 // When the parts click together, in ticks after the switch: the end of the
 // docking in scripts/art/build_triform.py (change), where the hands meet too.
 const VF_CLICK = 11
+// Going back the parts come apart early instead.
+const VF_CLICK_BACK = 4
 const VF_TAG_PARSER = Java.loadClass('net.minecraft.nbt.TagParser')
 const VF_DAMAGE = { name: 'eg_evolution_damage', attribute: 'minecraft:generic.attack_damage', uuid: '-885041709,1683771192,-1533567981,-1556236849' }
 const VF_SPEED = { name: 'eg_evolution_speed', attribute: 'minecraft:generic.attack_speed', uuid: '-98353636,1098926181,-1340359474,-1752847197' }
 
-// In switching order. damage + 1 and speed + 4 are what the player gets.
-const VF_SETS = [
-  [
-    { id: 'egsf:triform_sword', name: '劍盾', shield: true, note: '右鍵舉盾，擋下攻擊累積充能', click: 'minecraft:item.armor.equip_iron player @a[distance=..12] ~ ~ ~ 1 0.9', damage: 12.75, speed: -2.4 },
-    { id: 'egsf:triform_greatsword', name: '巨劍', note: '右鍵橫掃，用掉所有充能', click: 'minecraft:block.anvil.place player @a[distance=..12] ~ ~ ~ 0.35 1.7', damage: 21, speed: -3 },
-    { id: 'egsf:triform_spear', name: '爪矛', note: '右鍵突刺，把敵人抓過來', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.1', damage: 15.92, speed: -2.7 }
-  ]
-]
+// Defined in startup_scripts/eg_vanguard_forms_model.js: the wheel on the client
+// shows the same list.
+const VF_SETS = global.EG_FORM_SETS
 
 function vfFind(stack) {
   if (!stack || stack.isEmpty()) return null
@@ -69,7 +67,7 @@ function vfModifier(kind, amount) {
 }
 
 // The old weapon's NBT with the next form's damage and speed.
-function vfTagFor(stack, form, time) {
+function vfTagFor(stack, form, time, back) {
   const tag = stack.nbt ? stack.nbt.copy() : VF_TAG_PARSER.parseTag('{}')
   const list = VF_TAG_PARSER.parseTag(`{l:[${vfModifier(VF_DAMAGE, form.damage)},${vfModifier(VF_SPEED, form.speed)}]}`).getList('l', 10)
   const old = tag.getList('AttributeModifiers', 10)
@@ -82,6 +80,8 @@ function vfTagFor(stack, form, time) {
   tag.put('AttributeModifiers', list)
   // when it switched, for the change in client_scripts/eg_vanguard_forms_morph.js
   tag.put('EgMorph', VF_TAG_PARSER.parseTag(`{t:${time}L}`).get('t'))
+  // 1: it came from the form after it, so the change plays backwards
+  tag.put('EgBack', VF_TAG_PARSER.parseTag(`{b:${back ? 1 : 0}b}`).get('b'))
   return tag
 }
 
@@ -116,10 +116,10 @@ function vfLockLeft(player, held) {
 
 // Small sparks and a sound in front of the chest. Not end_rod: up close it is a
 // big white square (eg_repair_bench_sparkle.js).
-function vfClick(player, form) {
+function vfClick(player, form, back) {
   const server = player.getServer()
   const at = `execute as ${player.getStringUuid()} at @s`
-  server.scheduleInTicks(VF_CLICK, () => {
+  server.scheduleInTicks(back ? VF_CLICK_BACK : VF_CLICK, () => {
     server.runCommandSilent(`${at} run playsound ${form.click}`)
     server.runCommandSilent(`${at} anchored eyes run particle minecraft:electric_spark ^ ^-0.2 ^0.9 0.12 0.35 0.12 0.2 14`)
     server.runCommandSilent(`${at} anchored eyes run particle minecraft:dust_color_transition 1 0.85 0.4 0.6 0.25 0.65 1 ^ ^-0.2 ^0.9 0.15 0.4 0.15 0 10`)
@@ -134,11 +134,21 @@ function vfSwitch(player) {
   // the bound shield never changes hands
   if (!player.isShiftKeyDown()) return vfIsShield(vfOffhand(player))
   if (!found) return false
-  if (vfStateOf(player).busy > player.getServer().getTickCount()) return true
+  vfChange(player, (found.index + 1) % found.set.length)
+  return true
+}
+
+// Changes the held weapon to form number index of its set.
+function vfChange(player, index) {
+  const held = player.getMainHandItem()
+  const found = vfFind(held)
+  if (!found || index === found.index || !found.set[index]) return
+  if (vfStateOf(player).busy > player.getServer().getTickCount()) return
   if (player.isUsingItem()) player.stopUsingItem()
-  const form = found.set[(found.index + 1) % found.set.length]
+  const form = found.set[index]
+  const back = (index + 1) % found.set.length === found.index
   const next = Item.of(form.id)
-  next.nbt = vfTagFor(held, form, player.level.getTime())
+  next.nbt = vfTagFor(held, form, player.level.getTime(), back)
   const lock = vfLockLeft(player, held)
   player.setMainHandItem(next)
   vfBindShield(player)
@@ -150,8 +160,7 @@ function vfSwitch(player) {
   }
   vfShowCharge(player, `${form.name}：${form.note}`)
   player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run playsound minecraft:item.armor.equip_netherite player @a[distance=..12] ~ ~ ~ 0.8 1.2`)
-  vfClick(player, form)
-  return true
+  vfClick(player, form, back)
 }
 
 global.EG_FORM_SWITCH = player => {
@@ -162,3 +171,16 @@ global.EG_FORM_SWITCH = player => {
     return false
   }
 }
+
+// From the wheel. The client only sends a number: the weapon is read here.
+function vfPick(player, index) {
+  if (player.isAlive() && !player.isSpectator()) vfChange(player, index)
+}
+
+NetworkEvents.dataReceived('egsf_triform_pick', event => {
+  try {
+    vfPick(event.player, event.data.getInt('form'))
+  } catch (e) {
+    console.error(`[eg_vanguard_forms] ${e}`)
+  }
+})

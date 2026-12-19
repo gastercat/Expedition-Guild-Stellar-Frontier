@@ -1,0 +1,94 @@
+{
+  "name": "triform_spread_back",
+  "author": "Expedition Guild",
+  "description": "The claws close again. triform_spread mirrored in time, for switching the other way round.",
+  "emote": {
+    "isLoop": "false",
+    "beginTick": 0,
+    "endTick": 15,
+    "stopTick": 19,
+    "degrees": false,
+    "moves": [
+      {
+        "tick": 2,
+        "easing": "EASEINOUTQUAD",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -1.45,
+          "yaw": -0.3,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 2,
+        "easing": "EASEINOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -1.4,
+          "yaw": 0.6,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 5,
+        "easing": "EASEINQUAD",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -1.65,
+          "yaw": -0.25,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 5,
+        "easing": "EASEINQUAD",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -1.6,
+          "yaw": 0.6,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 5,
+        "easing": "EASEINQUAD",
+        "turn": 0,
+        "torso": {
+          "pitch": 0,
+          "yaw": 0.15,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 12,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -1.1,
+          "yaw": -0.5,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 12,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -1.0,
+          "yaw": 0.75,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 12,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "torso": {
+          "pitch": 0,
+          "yaw": -0.2,
+          "roll": 0
+        }
+      }
+    ]
+  }
+}

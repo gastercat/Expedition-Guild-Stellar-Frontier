@@ -131,5 +131,7 @@
   "item.egsf.triform_sword": "三變形神兵 · 劍盾",
   "item.egsf.triform_greatsword": "三變形神兵 · 巨劍",
   "item.egsf.triform_spear": "三變形神兵 · 爪矛",
-  "item.egsf.triform_shield": "神兵之盾"
+  "item.egsf.triform_shield": "神兵之盾",
+  "key.egsf.triform_wheel": "變形輪盤（按住）",
+  "key.categories.egsf": "遠征公會"
 }
