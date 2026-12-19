@@ -1161,12 +1161,24 @@ file = "kubejs/assets/egsf/player_animation/triform_guard.json"
 hash = "fa739ff9823a9cc57242caebf0922c511226763fe09b432857f952dd7132a928"
 
 [[files]]
+file = "kubejs/assets/egsf/player_animation/triform_haul.json"
+hash = "992b4072ac9eaa040ca985bc3c18c644beffe66979f198d88d4cd471127e076e"
+
+[[files]]
+file = "kubejs/assets/egsf/player_animation/triform_spin.json"
+hash = "7f21ab7b60f3fc5532dc32cac523770402f8d34cedd42887ad30dad2852dcb66"
+
+[[files]]
 file = "kubejs/assets/egsf/player_animation/triform_spread.json"
 hash = "5615b74277e7469ab49effd06028f68f69be5cdb8d777e8763aad521178687c1"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_spread_back.json"
 hash = "797b549d63010c1d3ae2749bb82063ddd4696fdec9550c8f5220f27042225ebb"
+
+[[files]]
+file = "kubejs/assets/egsf/player_animation/triform_sweep.json"
+hash = "4958614d3fd0fc19d47151805bbd688a72016ccfef138277f3225d95b5bad1a8"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_undock.json"
@@ -1974,7 +1986,7 @@ hash = "15022d98cff8af56e93fd26e332ab1addbf00854d9e890e5161165d7b30f8ee7"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_pose.js"
-hash = "2497ca6795e6fb9f891240e1f211c8d6189ee38a69657156c8402c3e5e2815b6"
+hash = "e8d34bc207de6a4c81091073551d51fb57d63967e6a2967bbdbec234b202a465"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_wheel.js"
@@ -3550,7 +3562,7 @@ hash = "168924391d6d792cbe6996750493ea6fafe32c2d541060370aab286c5a504972"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_skills.js"
-hash = "6176adfa63c5705e6e7d5e641cb8cfd26e943004af1b57446f802c16b481aa38"
+hash = "387cf71cf28385e57fec3c5066fbf0f3f10a320b2dd7531ae111494a21257113"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"

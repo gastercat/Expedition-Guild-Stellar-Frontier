@@ -39,9 +39,13 @@ const SK_PERFECT = 12               // vanilla blocks from tick 5 on
 const SK_BLOCK_GAP = 10
 const SK_MAX_WEAR = 5               // weapon durability per blocked hit
 const SK_WINDUP = 10                // from the click to the blow
+const SK_BUSY = { sweep: 13, spin: 16, thrust: 18 }   // no switching until the move is over
+const SK_HAUL = 4                   // from the thrust to the pull, when the arms go back
 const SK_ARMOR_ID = 'eg_triform_armor_break'
 const SK_SWEEP = { cooldown: 8 * 20, range: 4.5, damage: 1, perCharge: 0.4, armorPerCharge: 0.05, breakTicks: 6 * 20 }
 const SK_THRUST = { cooldown: 12 * 20, range: 8, width: 1, damage: 1.2, targets: 5, stop: 2, shieldSeconds: 10 }
+// The guild tiers' colours, as in eg_guild_tier.js.
+const SK_COLOURS = { F: '0.75 0.78 0.85', E: '0.95 0.5 0.28', D: '0.36 0.88 0.9', C: '1 0.82 0.4' }
 const SK_EMPTY = Java.loadClass('net.minecraft.world.item.ItemStack').EMPTY
 
 const skBreaks = {}   // mob uuid -> number of its newest armor break
@@ -216,7 +220,7 @@ function skCast(player, id, skill, cooldown, blow) {
   const state = vfStateOf(player)
   const now = player.getServer().getTickCount()
   if (state.busy > now) return
-  state.busy = now + SK_WINDUP
+  state.busy = now + SK_BUSY[skill]
   player.getCooldowns().addCooldown(player.getMainHandItem().getItem(), cooldown)
   skTell(player, skill)
   bospLater(player, SK_WINDUP, () => {
@@ -224,7 +228,39 @@ function skCast(player, id, skill, cooldown, blow) {
   })
 }
 
+function skColour(player) {
+  const nbt = player.getMainHandItem().nbt
+  return SK_COLOURS[nbt ? String(nbt.getString('EgTier')) : 'F'] || SK_COLOURS.F
+}
+
 // ---- greatsword
+// The blade's path, tick by tick: degrees to the right of straight ahead at the
+// start and end of each tick, read off the keys in build_triform_poses.py.
+const SK_PATHS = {
+  sweep: [[96, 36], [36, -34], [-34, -67], [-67, -100]],
+  spin: [[100, 38], [38, -24], [-24, -86], [-86, -148], [-148, -210], [-210, -272]]
+}
+
+function skTrail(player, skill, charge) {
+  const colour = skColour(player)
+  SK_PATHS[skill].forEach((part, i) => {
+    bospLater(player, SK_WINDUP - 1 + i, () => skTrailPart(player, part, colour, charge))
+  })
+}
+
+function skTrailPart(player, part, colour, charge) {
+  const yaw = player.getYaw()
+  for (let i = 0; i < 4; i++) {
+    let angle = (yaw + part[0] + (part[1] - part[0]) * i / 4) * 0.017453292
+    let sin = -Math.sin(angle)
+    let cos = Math.cos(angle)
+    bospCommand(player.level, player.getX() + sin * 3.1, player.getY() + 1, player.getZ() + cos * 3.1, `particle minecraft:dust ${colour} 1.3 ~ ~ ~ ${Math.abs(sin * 0.35).toFixed(2)} 0.04 ${Math.abs(cos * 0.35).toFixed(2)} 0 ${5 + charge} force`)
+    if (charge > 0) bospCommand(player.level, player.getX() + sin * 3.7, player.getY() + 1, player.getZ() + cos * 3.7, `particle minecraft:electric_spark ~ ~ ~ 0.1 0.1 0.1 0.3 ${charge} force`)
+  }
+  const middle = (yaw + (part[0] + part[1]) / 2) * 0.017453292
+  bospCommand(player.level, player.getX() - Math.sin(middle) * 2.8, player.getY() + 1, player.getZ() + Math.cos(middle) * 2.8, 'particle minecraft:sweep_attack ~ ~ ~ 0 0 0 0 1 force')
+}
+
 function skSweepBlow(player, charge) {
   const around = charge >= SK_MAX_CHARGE
   const x = player.getX()
@@ -235,13 +271,6 @@ function skSweepBlow(player, charge) {
     if (charge > 0) skBreakArmor(mob, SK_SWEEP.armorPerCharge * charge)
     skHit(player, mob, SK_SWEEP.damage + SK_SWEEP.perCharge * charge)
   })
-  const yaw = player.getYaw() * 0.017453292
-  const steps = around ? 12 : 7
-  for (let i = 0; i < steps; i++) {
-    let angle = yaw + (around ? i * 0.5236 : (i - 3) * 0.45)
-    bospCommand(player.level, x - Math.sin(angle) * 3, y + 1.1, z + Math.cos(angle) * 3, 'particle minecraft:sweep_attack ~ ~ ~ 0.2 0.1 0.2 0 1 force')
-    if (charge > 0) bospCommand(player.level, x - Math.sin(angle) * 3.4, y + 1, z + Math.cos(angle) * 3.4, `particle minecraft:electric_spark ~ ~ ~ 0.3 0.2 0.3 0.4 ${charge * 2}`)
-  }
   bospCommand(player.level, x, y, z, 'playsound bettercombat:claymore_swing player @a[distance=..24] ~ ~ ~ 1 0.8')
   if (charge > 0) bospCommand(player.level, x, y, z, `playsound minecraft:item.trident.thunder player @a[distance=..24] ~ ~ ~ ${(0.1 * charge).toFixed(1)} 1.6`)
   vfShowCharge(player, charge > 0 ? `橫掃 ${hit.length} 隻：護甲 -${Math.round(SK_SWEEP.armorPerCharge * charge * 100)}%` : `橫掃 ${hit.length} 隻（沒有充能）`)
@@ -265,7 +294,9 @@ function skSweep(player) {
   if (vfStateOf(player).busy > player.getServer().getTickCount()) return
   const charge = skCharge(player)
   skSetCharge(player, 0)
-  skCast(player, 'egsf:triform_greatsword', charge >= SK_MAX_CHARGE ? 'spin' : 'sweep', SK_SWEEP.cooldown, () => skSweepBlow(player, charge))
+  const skill = charge >= SK_MAX_CHARGE ? 'spin' : 'sweep'
+  skTrail(player, skill, charge)
+  skCast(player, 'egsf:triform_greatsword', skill, SK_SWEEP.cooldown, () => skSweepBlow(player, charge))
 }
 
 // ---- claw spear
@@ -288,7 +319,7 @@ function skThrustBlow(player) {
   hit.forEach(mob => {
     skHit(player, mob, SK_THRUST.damage)
     if (bospIsBoss(mob)) boss = true
-    else skPull(player, mob)
+    else mob.setDeltaMovement(new EN_VEC3(0, 0, 0))   // hooked, until the pull
     if (typeof mob.setTarget === 'function') mob.setTarget(player)
   })
   for (let i = 1; i <= SK_THRUST.range; i++) {
@@ -299,8 +330,43 @@ function skThrustBlow(player) {
   const strong = boss || hit.length >= 3
   player.potionEffects.add('minecraft:absorption', SK_THRUST.shieldSeconds * 20, strong ? 1 : 0)
   bospCommand(player.level, player.getX(), player.getY(), player.getZ(), 'playsound minecraft:block.chain.place player @a[distance=..24] ~ ~ ~ 1.2 0.7')
+  skHaul(player, hit)
   skSetCharge(player, skCharge(player) + 1)
   vfShowCharge(player, `抓到 ${hit.length} 隻，奪得 ${strong ? 4 : 2} 顆護盾心`)
+}
+
+// The chain shows for 12 ticks and pulls tight after SK_HAUL.
+function skHaul(player, hit) {
+  for (let t = 1; t <= 12; t += 2) skHaulLater(player, hit, t)
+  bospLater(player, SK_HAUL, () => {
+    hit.forEach(mob => {
+      if (mob.isAlive() && !bospIsBoss(mob)) skPull(player, mob)
+    })
+    bospCommand(player.level, player.getX(), player.getY(), player.getZ(), 'playsound minecraft:item.trident.return player @a[distance=..24] ~ ~ ~ 1 0.7')
+  })
+}
+
+function skHaulLater(player, hit, ticks) {
+  bospLater(player, ticks, () => hit.forEach(mob => {
+    if (mob.isAlive()) skChain(player, mob)
+  }))
+}
+
+// Grey links with a spark of the tier's colour, from the spear to the mob.
+function skChain(player, mob) {
+  const look = player.getLookAngle()
+  const x = player.getX() + look.x() * 1.2
+  const y = player.getY() + 1.1
+  const z = player.getZ() + look.z() * 1.2
+  const dx = mob.getX() - x
+  const dy = mob.getY() + mob.getBbHeight() / 2 - y
+  const dz = mob.getZ() - z
+  const links = Math.min(16, Math.max(2, Math.ceil(Math.sqrt(dx * dx + dy * dy + dz * dz) * 2)))
+  const colour = skColour(player)
+  for (let i = 0; i <= links; i++) {
+    let k = i / links
+    bospCommand(player.level, x + dx * k, y + dy * k, z + dz * k, `particle minecraft:dust ${i % 3 === 0 ? colour : '0.5 0.52 0.58'} 0.8 ~ ~ ~ 0 0 0 0 1 force`)
+  }
 }
 
 function skThrust(player) {

@@ -16,8 +16,11 @@
 // While the shield is up the arm raises it (triform_block) instead.
 //
 // Skills (server_scripts/eg_vanguard_forms_skills.js) tell every client near
-// which player casts what, and it plays one of Better Combat's or Simply Swords'
-// attack animations by name, in first person too, as Better Combat does. Sources:
+// which player casts what, and it plays our own animation (scripts/art/
+// build_triform_poses.py), in first person too, as Better Combat does. The
+// borrowed attack animations of the first version felt empty (Project
+// Maintainer, 2026-12-19). The caster also steps into the blow: that is done
+// here because a player's own client decides where they move. Sources:
 // NetworkEvents.dataReceived and DataSenderKJS#sendData
 // (kubejs-forge-2001.6.5-build.26, javap), KeyframeAnimationPlayer
 // #setFirstPersonMode (player-animation-lib 1.0.2, javap). First use: confirm
@@ -58,14 +61,20 @@ const VP_POSES_BACK = {
   'egsf:triform_spear': 'egsf:triform_undock_back'
 }
 
-// skill -> Better Combat animation; they start at their tick 9, the blow lands
-// SK_WINDUP ticks after the click
+// skill -> animation, and the caster's steps: ticks after the click, speed
+// along the look (blocks a tick). The blow lands at SK_WINDUP, 10.
 const VP_SKILL_PRIORITY = 2050
 const VP_SKILLS = {
-  sweep: 'bettercombat:two_handed_slash_horizontal_right',
-  spin: 'bettercombat:two_handed_spin',
-  thrust: 'simplyswords:halberd_stab_right'
+  sweep: 'egsf:triform_sweep',
+  spin: 'egsf:triform_spin',
+  thrust: 'egsf:triform_haul'
 }
+const VP_STEPS = {
+  sweep: [[8, 0.42]],
+  spin: [[8, 0.25]],
+  thrust: [[8, 0.5], [14, -0.35]]
+}
+const vpSteps = []
 
 const vpState = new VP_WEAK()
 let vpErrorLogged = false
@@ -106,12 +115,27 @@ function vpGuard(player, time) {
 function vpSkill(event) {
   const level = event.player ? event.player.level : null
   const caster = level ? level.getEntity(event.data.getInt('id')) : null
-  const animation = VP_REGISTRY.getAnimation(new VP_RL(VP_SKILLS[String(event.data.getString('skill'))]))
+  const skill = String(event.data.getString('skill'))
+  const animation = VP_REGISTRY.getAnimation(new VP_RL(VP_SKILLS[skill]))
   if (!caster || !caster.isPlayer() || !animation) return
   const play = new VP_PLAYER(animation)
   play.setFirstPersonMode(VP_FP_MODE.THIRD_PERSON_MODEL)
   play.setFirstPersonConfiguration(new VP_FP_CONFIG(true, true, true, false))
   vpStateOf(caster).skill.setAnimation(play)
+  if (caster.getId() === event.player.getId()) VP_STEPS[skill].forEach(step => vpSteps.push({ left: step[0], speed: step[1] }))
+}
+
+// Not while sneaking (to stay on an edge) or in the air.
+function vpStep(player) {
+  for (let i = vpSteps.length - 1; i >= 0; i--) {
+    vpSteps[i].left--
+    if (vpSteps[i].left > 0) continue
+    let speed = vpSteps[i].speed
+    vpSteps.splice(i, 1)
+    if (player.isShiftKeyDown() || !player.onGround()) continue
+    let yaw = player.getYaw() * 0.017453292
+    player.addMotion(-Math.sin(yaw) * speed, 0, Math.cos(yaw) * speed)
+  }
 }
 
 function vpUpdate(player, time) {
@@ -132,6 +156,7 @@ function vpTick(event) {
   const level = event.player ? event.player.level : null
   if (!level) return
   const time = Number(level.getTime())
+  vpStep(event.player)
   // not level.players(): KubeJS' getPlayers() makes players a list, and the call
   // failed every tick in game (client log, 2026-12-19)
   level.getPlayers().forEach(player => {
