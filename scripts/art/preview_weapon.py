@@ -7,8 +7,10 @@ One row per model, all at the same scale, so an old and a new model can be
 compared. Left to right: front, turned, side, the top close up, and the
 inventory slot (64 pixels, enlarged; uses the model's own gui display).
 
-It knows boxes, box rotation, the first frame of animated textures and full
-bright faces (forge_data). The light is only close to the game's, and it does
+It knows boxes, box rotation, the first frame of animated textures and
+unshaded boxes ("shade": false, blocks only). Full bright faces (forge_data)
+are still drawn darker on their sides: the game does that too, because
+forge_data only sets the light level (seen in game, 2026-12-19). The light is only close to the game's, and it does
 not show how a player holds the weapon.
 """
 import json
@@ -86,7 +88,7 @@ def render(model, turn, scale, size, centre, paper=PAPER, light=(.3, .7, .65)):
             colour = art[ty, tx]
             z = q[0][2] + s * along[2] + t * down[2]
             inside &= (colour[..., 3] > 25) & (z > depth[y0:y1, x0:x1])
-            shade = 1 if 'forge_data' in e else min(.55 + .45 * max(0, normal @ light) / .8, 1.05)
+            shade = 1 if e.get('shade') is False else min(.55 + .45 * max(0, normal @ light) / .8, 1.05)
             depth[y0:y1, x0:x1][inside] = z[inside]
             img[y0:y1, x0:x1][inside] = np.clip(colour[..., :3][inside] * shade, 0, 255)
     return Image.fromarray(img.astype('uint8'))
