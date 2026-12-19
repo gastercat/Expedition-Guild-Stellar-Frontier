@@ -16,7 +16,7 @@ Project Maintainer 2026-12-19 決定，要改先問：
 - 名稱是「變形神兵 · 兩個字」，不寫「三」。
 - 同時最多帶 4 個型態，四格都由玩家在變形配置台自選，順序也是。
 - 每個型態的面板 DPS 相同，差別只在手感、範圍與技能。有附加傷害（例如燎原的火焰）就把基礎傷害等量調低。
-- 外觀看公會階級，只換發光、飾邊與底色，造型不變。階級記在武器的 `EgTier`，不跟玩家即時變。後期才拿得到的型態，只做拿到時的階級以上：燎原（打完 Ch5 火龍）與星焰（Ch6）都從 C 起跳，寫在 `build_triform.py` 的 `FLOOR` 與技能 script 的 `SK_FROM_C`。新型態先查 `eg_guild_tier.js` 的 `GT_RANKS`。**失竊軍械來的型態不分階級**，跟同一隻頭目的公會改裝槍同系列：殘月（Ch5）跟叛焰一樣是焦黑、骨白與魂火，寫在 `OWN` 與 `SK_SOUL_FORMS`；落日（Ch6）跟轟鳴一樣是暗鋼、黃銅與熔岩，還沒做（探針目前暫時用魂火特效，要改）。低階武器也顯示 C。
+- 外觀看公會階級，只換發光、飾邊與底色，造型不變。階級記在武器的 `EgTier`，不跟玩家即時變。後期才拿得到的型態，只做拿到時的階級以上：燎原（打完 Ch5 火龍）與星焰（Ch6）都從 C 起跳，寫在 `build_triform.py` 的 `FLOOR` 與技能 script 的 `SK_FROM_C`。新型態先查 `eg_guild_tier.js` 的 `GT_RANKS`。**失竊軍械來的型態不分階級**，跟同一隻頭目的公會改裝槍同系列：殘月（Ch5）跟叛焰一樣是焦黑、骨白與魂火，寫在 `OWN` 與 `SK_SOUL_FORMS`；落日（Ch6）跟轟鳴一樣是暗鋼、黃銅與熔岩（`TIERS['MAGMA']`，特效顏色是 `SB_LAVA`）。低階武器也顯示 C。
 - 充能最多 5 格。一般格擋也給充能。
 - 每個型態的冷卻各算各的，收起來照樣倒數。放完技能後，其他型態鎖 3 秒；永晝的格擋不鎖也沒有冷卻。
 
@@ -34,13 +34,13 @@ Project Maintainer 2026-12-19 決定，要改先問：
 | 變形與技能的動作播放、踏步 | `kubejs/client_scripts/eg_vanguard_forms_pose.js` |
 | 配置台的方塊、帶哪四個的規則 | `scripts/art/build_transform_bench.py`、`kubejs/startup_scripts/eg_vanguard_forms_bench.js`（`EG_FORM_LOADOUT`） |
 | 配置台的介面 | `kubejs/server_scripts/eg_vanguard_forms_bench.js` |
-| 重弩的左鍵射擊、釘箭 | `eg_vanguard_forms_shoot.js`，client（點擊）、startup（掛鉤）、server（箭、傷害、釘住）各一份 |
+| 重弩的左鍵射擊、釘箭、爆炸 | `eg_vanguard_forms_shoot.js`，client（點擊）、startup（掛鉤）、server（箭、傷害、釘住）各一份 |
 | 輪盤介面 | `kubejs/client_scripts/eg_vanguard_forms_wheel.js`，按鍵與掛鉤在 `kubejs/startup_scripts/eg_vanguard_forms_wheel.js` |
 | 攻擊範圍、連段、持握姿勢、音效 | `kubejs/data/egsf/weapon_attributes/triform_*.json` |
 
 型態用編號互相指認：0 永晝、1 碎星、2 裂空、3 燎原、4 星焰、5 殘月、6 落日。`EG_FORM_SETS` 與 `build_triform.py` 的 `PROBE` **順序必須一樣**，新型態只能加在最後。
 
-美術 script 需要 numpy 與 Pillow，系統的 `python3` 不一定有；先確認，沒有就問 Yoi 要用哪個環境，不要自己安裝到系統。設計圖不放進 repo，跟 Yoi 要。
+`build_triform.py` 要兩張設計圖：型態總圖與重弩的圖。改完先不動任何東西重跑一次，`git status` 應該是乾淨的。美術 script 需要 numpy 與 Pillow，系統的 `python3` 不一定有；先確認，沒有就問 Yoi 要用哪個環境，不要自己安裝到系統。設計圖不放進 repo，跟 Yoi 要。
 
 ## 3. 概念圖
 
@@ -49,6 +49,7 @@ Project Maintainer 2026-12-19 決定，要改先問：
 - 只能有一端是刀刃。兩端都有刀刃，拿起來會插進身體。
 - 要看得出哪些是現有零件（日輪、盾片、劍刃、握把）。需要新畫的零件越少越好。
 - 純色背景、正面平視、左右各一格、大塊的面。光暈與特效之後由遊戲產生。
+- 輪廓清楚、底色單純的圖可以直接取樣（落日：`floodfill` 去背、用多邊形切零件、只取一半再鏡射），比重畫更像原圖。發光的顏色跟黃銅太近時，用位置框出來。
 - 看整體輪廓像什麼。兩道弧並排會變成 M 字，刀刃與配重要連成一道弧。
 - 旗子與鎖鏈是一節一節的方塊，看起來會比圖上硬，先跟 Yoi 說明。
 
@@ -115,7 +116,7 @@ Project Maintainer 2026-12-19 決定，要改先問：
 | 燎原 | 甩鎖兩圈，點燃再引爆 | 10 秒 | 每圈 +1 |
 | 星焰 | 插旗，附近隊友所有傷害提高 | 20 秒 | 全部用掉 |
 | 殘月 | 普攻疊印記，收割吃掉印記換傷害與回血 | 9 秒 | 吃到滿印記 +1 |
-| 落日 | 釘箭，把一隻敵人釘在原地 | 12 秒 | 命中才全部用掉 |
+| 落日 | 釘箭，釘住 1.5 秒後引爆 | 12 秒 | 命中才全部用掉，換範圍與傷害 |
 
 - 要影響全隊所有傷害（近戰、槍、法術），在 startup script 用 `LivingHurtEvent`，加成放在 `global` 的 `WeakHashMap`，照 `eg_vanguard_forms_banner.js`。
 - 立在場上的東西要比玩家高才看得到，旗面至少離地 2 格。用 `item_display`，直接顯示武器本身就有階級顏色。一定要處理收掉、重複施放，以及存檔後留下來的舊實體。
@@ -126,13 +127,15 @@ Project Maintainer 2026-12-19 決定，要改先問：
 - 附加傷害在下一 tick 才打，先存好 `invulnerableTime` 再還原，否則會吃掉隊友的攻擊。
 - 特效跟著刀刃走，逐 tick 產生，角度與動作檔一致。不要用 `end_rod`，近看是白色大方塊。
 
-射擊（落日，射擊手感還沒試玩）：
+射擊（落日，爆裂版還沒試玩）：
 
 - `weapon_attributes` 只寫持握姿勢、不寫 `attacks`，Better Combat 就不接管左鍵。原版的揮拳與挖掘要另外在 `InputEvent$InteractionKeyMappingTriggered` 取消。
 - client 只送「現在射」，武器、射速與方向都由 server 判斷。按鍵每 tick 看一次，短點擊要先記住幾 tick。
 - 箭用原版 `arrow` 飛，命中在 `ProjectileImpactEvent` 攔下來，改用 `playerAttack` 算傷害。會跳過玩家與有主人的寵物；龍的身體部位要找 `getParent()`。
 - 箭從怪的身體裡出發會打不到，貼身時直接判定命中。
-- 目前沒有自己的模型（借原版的弩），所以 `VM_NO_MODEL` 讓它直接切換，`PROBE` 裡也還沒有它。做好模型後要拿掉。
+- 爆炸自己算（`sbBlast`），不用原版的 explosion，才不會破壞方塊或傷到玩家與寵物。範圍量到怪的邊緣，不是中心。
+- 射完後弩上沒有箭，弦放鬆，快裝填好才出現（`form_empty`）。跟星焰的旗一樣，變形期間要回傳 0。
+- 弩是平放的，拿法寫在 `FLAT`，變形時由 `flat_display()` 從直立慢慢轉過去。第一人稱轉向時要往下沉，否則會掃過準心。
 
 盾牌：
 
