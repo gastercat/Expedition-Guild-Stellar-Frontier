@@ -106,6 +106,9 @@ TIERS = {
           'dark': [(19, 12, 42), (36, 22, 76), (60, 38, 114), (90, 60, 158)]},
     'S': {'flow': ['#7B2CBF', '#00F5D4', '#FFE66D'], 'gold': [(58, 66, 140), (104, 142, 212), (156, 208, 238), (208, 240, 246), (255, 255, 255)],
           'dark': [(16, 14, 46), (30, 28, 86), (48, 52, 130), (74, 88, 176)]}}
+# The lowest tier a form comes in, if its chapter is a late one: 星焰 is from
+# Chapter 6 (Project Maintainer, 2026-12-19). Lower weapons show that tier.
+FLOOR = {'banner_spear': 'C'}
 OPEN = ('F', 'E', 'D', 'C')                 # tiers players can reach; the others only in pictures
 
 
@@ -524,6 +527,9 @@ def draw_flag(b):
     at = b.put(np.repeat(gold[:, None], 4, 1))
     for y in (.4, FLAG_HIGH - 1.4):                                         # rings that tie it on
         b.box('ring', (6.7, 8 + y, 6.7), (9.3, 9 + y, 9.3), (at[0], at[1], at[0] + 4, at[1] + 4))
+    dark = np.array([RAMPS['dark'][3], RAMPS['dark'][2], RAMPS['dark'][2], RAMPS['dark'][1]], float)
+    at = b.put(np.repeat(dark[None], 4, 0))
+    b.box('ring', (7.2, 12, 7.2), (8.8, 8 + FLAG_HIGH + .5, 8.8), (at[0], at[1], at[0] + 4, at[1] + 4))     # shaft behind the flag's top
 
 
 def draw_claws(b):
@@ -600,8 +606,10 @@ FORMS = {
         'grip': ((0, GRIP_AT - 8, 0), (0, 0)), 'chain': ((0, GRIP_AT - 8, 0), (0, 0))},
     'banner_spear': {
         **{n: HIDDEN for n in ('upper_left', 'upper_right', 'lower_left', 'lower_right', 'claw_left', 'claw_right', 'chain')},
-        'spine': ((0, -4.5, 0), (180, 0)), 'sun': ((0, 6, 0), (0, 0)), 'blade': ((0, 8, 0), (0, 0)), 'hilt': ((0, -14.6, 0), (0, 0)),
-        'ring': ((0, -8, 0), (0, 0)), **{f'flag_{i}': ((0, -8, 0), (0, 0)) for i in range(FLAG_LONG)}},
+        'spine': ((0, -4.5, 0), (180, 0)), 'sun': ((0, -5, 0), (0, 0)), 'blade': ((0, 8, 0), (0, 0)), 'hilt': ((0, -14.6, 0), (0, 0)),
+        # the flag flies right under the blade (Project Maintainer, 2026-12-19: half
+        # way down the shaft was too low); the sun is the guard above the hand
+        'ring': ((0, -2, 0), (0, 0)), **{f'flag_{i}': ((0, -2, 0), (0, 0)) for i in range(FLAG_LONG)}},
 }
 NEW = ('wing_up', 'wing_down', 'grip', 'bar', 'ring', *(f'flag_{i}' for i in range(FLAG_LONG)), *(f'link_{i}' for i in range(LINKS)))
 for poses in FORMS.values():
@@ -929,6 +937,16 @@ def path(a, b):
     return path(a, 1)[1::2] + path(1, b)[1::2]
 
 
+def lowest(model):
+    """The number in OPEN of the tier the plain model is made in."""
+    return next((OPEN.index(t) for form, t in FLOOR.items() if model.startswith(form)), 0)
+
+
+def coloured(model, n):
+    """The file of a model for tier number n."""
+    return model if model == 'nothing' or n <= lowest(model) else f'{OPEN[n].lower()}/{model}'
+
+
 def display(grip, low, high, small=1):
     """Transforms that put the grip in the hand and the weapon across a slot.
     small: the model is stored at this size, see packed()."""
@@ -979,6 +997,9 @@ def game_model(b, poses, shown, m=None):
 def write_pack(b):
     root = 'kubejs/assets'
     def save(space, path, model):
+        plain = path.split('/')[-1]
+        if path.startswith('triform/') and path.count('/') == 1 and lowest(plain):
+            model['textures'] = textures(OPEN[lowest(plain)])
         path = f'{root}/{space}/models/item/{path}.json'
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'w') as f:
@@ -995,16 +1016,15 @@ def write_pack(b):
             f.write('\n')
     def tint(name):
         """The model in the other tiers' colours."""
-        for tier in OPEN[1:]:
+        for tier in OPEN[lowest(name) + 1:]:
             save('egsf', f'triform/{tier.lower()}/{name}', {'parent': f'egsf:item/triform/{name}', 'textures': textures(tier)})
     def overrides(name, groups):
         """groups: (conditions, model), later ones win; every tier in turn."""
         found = []
         for n, tier in enumerate(OPEN):
-            folder = f'{tier.lower()}/' if n else ''
             level = {'egsf:form_tier': round(n / 10 - .05, 2)} if n else {}
             for when, model in ([({}, name)] if n else []) + groups:
-                found.append({'predicate': {**level, **when}, 'model': f"egsf:item/triform/{'' if model == 'nothing' else folder}{model}"})
+                found.append({'predicate': {**level, **when}, 'model': f'egsf:item/triform/{coloured(model, n)}'})
         return found
     rest = {'sword_shield': {**{n: None for n in SHIELD}, **change(2, 1), **{n: None for n in SHIELD}},
             'greatsword': FORMS['greatsword'], 'claw_spear': FORMS['claw_spear'], 'chain_blade': FORMS['chain_blade'],

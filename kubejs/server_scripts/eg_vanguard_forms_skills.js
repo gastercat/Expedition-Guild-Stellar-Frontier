@@ -243,9 +243,17 @@ function skCast(player, id, skill, cooldown, blow) {
   })
 }
 
+// The tier the weapon shows. 星焰 comes from Chapter 6, so it starts at C (FLOOR
+// in build_triform.py).
+function skTier(player) {
+  const held = player.getMainHandItem()
+  const tier = held.nbt ? String(held.nbt.getString('EgTier')) : ''
+  if (String(held.getId()) === 'egsf:triform_banner' && 'FED'.indexOf(tier) >= 0) return 'C'
+  return SK_COLOURS[tier] ? tier : 'F'
+}
+
 function skColour(player) {
-  const nbt = player.getMainHandItem().nbt
-  return SK_COLOURS[nbt ? String(nbt.getString('EgTier')) : 'F'] || SK_COLOURS.F
+  return SK_COLOURS[skTier(player)]
 }
 
 // ---- greatsword
@@ -479,11 +487,10 @@ function skPlantBlow(player, charge) {
   skBannerCount++
   const tag = `${SK_BANNER_TAG}_${skBannerCount}`
   skBanners[key] = { level: player.level, x: x, y: y, z: z, until: player.getServer().getTickCount() + SK_BANNER.ticks, bonus: bonus, colour: colour, tag: tag }
-  const nbt = player.getMainHandItem().nbt
-  const tier = nbt ? String(nbt.getString('EgTier')) : ''
-  // the model is 47 units tall with its middle near the item's own: lift it out of the ground
-  bospCommand(player.level, x, y, z, `summon minecraft:item_display ~ ~ ~ {Tags:["${SK_BANNER_TAG}","${tag}"],Rotation:[${player.getYaw().toFixed(1)}f,0f],item_display:"none",item:{id:"egsf:triform_banner",Count:1b${/^[FEDC]$/.test(tier) ? `,tag:{EgTier:"${tier}"}` : ''}},brightness:{sky:15,block:12},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,1.75f,0f],scale:[1.3f,1.3f,1.3f]}}`)
-  bospCommand(player.level, x, y, z, `particle minecraft:dust ${colour} 1.6 ~ ~1.2 ~ 0.4 0.9 0.4 0 40 force`)
+  // the model is 47 units tall, 4.7 blocks at this scale: lift its foot to just
+  // under the ground. The flag is then 2 to 3 blocks up, above everybody's head.
+  bospCommand(player.level, x, y, z, `summon minecraft:item_display ~ ~ ~ {Tags:["${SK_BANNER_TAG}","${tag}"],Rotation:[${player.getYaw().toFixed(1)}f,0f],item_display:"none",item:{id:"egsf:triform_banner",Count:1b,tag:{EgTier:"${skTier(player)}"}},brightness:{sky:15,block:12},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,2.2f,0f],scale:[1.6f,1.6f,1.6f]}}`)
+  bospCommand(player.level, x, y, z, `particle minecraft:dust ${colour} 1.6 ~ ~1.8 ~ 0.4 1.2 0.4 0 50 force`)
   bospCommand(player.level, x, y, z, 'particle minecraft:electric_spark ~ ~0.2 ~ 0.6 0.1 0.6 0.5 24 force')
   bospCommand(player.level, x, y, z, 'playsound minecraft:item.trident.hit_ground player @a[distance=..32] ~ ~ ~ 1.2 0.7')
   bospCommand(player.level, x, y, z, 'playsound minecraft:block.beacon.activate player @a[distance=..32] ~ ~ ~ 0.9 1.5')
