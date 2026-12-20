@@ -23,7 +23,7 @@ global.EG_FORM_SETS = [
     // for the lower damage (SK_FIRE in eg_vanguard_forms_skills.js).
     { id: 'egsf:triform_chain', name: '燎原', source: 'Ch5 打完火龍，用龍骨鍛造', note: '右鍵甩鎖，第一圈點燃，第二圈引爆', click: 'minecraft:block.chain.place player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 14.2, speed: -2.7 },
     // the second extra form: from the Chapter 6 星焰, whose name it keeps
-    { id: 'egsf:triform_banner', name: '星焰', source: 'Ch6 用火龍鋼鍛造', note: '右鍵插旗，用掉充能提高隊友傷害', click: 'minecraft:item.armor.equip_leather player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 15.92, speed: -2.7 },
+    { id: 'egsf:triform_banner', name: '星焰', source: 'Ch6 用火龍鋼鍛造', note: '右鍵插旗強化隊友並降下星焰，充能越多越強', click: 'minecraft:item.armor.equip_leather player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 15.92, speed: -2.7 },
     // the third extra form: from the stolen arms of Chapter 5
     { id: 'egsf:triform_scythe', name: '殘月', source: 'Ch5 失竊軍械 · 叛焰', note: '命中疊印記，右鍵收割並回血', click: 'minecraft:item.armor.equip_chain player @a[distance=..12] ~ ~ ~ 1.2 0.7', damage: 17.33, speed: -2.8 },
     // the last extra form: from the stolen arms of Chapter 6. This item is only

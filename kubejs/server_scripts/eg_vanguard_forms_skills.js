@@ -18,9 +18,9 @@
 //   Every hit of this form burns: it sets the mob on fire and adds fire damage.
 //   The second turn bursts on mobs that burn (Project Maintainer, 2026-12-19).
 // - Banner spear, right click: drives a banner of light into the ground and
-//   spends the charge. Players near it deal more damage, all kinds of it
-//   (startup_scripts/eg_vanguard_forms_banner.js). The war horn protects and
-//   heals; this one attacks.
+//   spends the charge. Players near it deal more damage, all kinds of it, take
+//   less (startup_scripts/eg_vanguard_forms_banner.js), heal and regain mana,
+//   and get a shield once. Starflame burns the mobs close to it.
 // - Scythe: every hit leaves a mark on the mob, five at most. Right click
 //   reaps: one wide cut that uses them up. Each mark makes it hurt more and
 //   heals the player. For one strong target, where the others are for groups.
@@ -58,7 +58,16 @@ const SK_WINDUP = 10                // from the click to the blow
 const SK_BUSY = { sweep: 13, spin: 16, thrust: 18, whirl: 22, plant: 17, reap: 15 }   // no switching until the move is over
 const SK_REAP = { cooldown: 9 * 20, range: 5, damage: 0.8, perMark: 0.3, heal: 1, healMost: 8 }
 const SK_MARKS = { most: 5, ticks: 8 * 20 }
-const SK_BANNER = { cooldown: 20 * 20, radius: 8, ticks: 10 * 20, base: 0.05, perCharge: 0.03, slam: 1, slamRange: 3.5 }
+// Project Maintainer, 2026-12-20: the more charge, the stronger. damage, guard
+// (damage taken) and mana: [with no charge, more per charge]. stand: knockback
+// resistance for Vanguards. flame: share of the attack damage, every flameEvery
+// ticks within flameRadius. strong: charge for the bigger shield.
+const SK_BANNER = {
+  cooldown: 20 * 20, radius: 15, ticks: 10 * 20, slam: 1, slamRange: 3.5,
+  damage: [0.1, 0.03], guard: [0.1, 0.04], mana: [0.25, 0.05], stand: 0.5, strong: 3, shieldTicks: 10 * 20,
+  flame: 0.35, flameRadius: 8, flameEvery: 2 * 20
+}
+const SK_BANNER_ID = 'eg_triform_banner'
 const SK_BANNER_TAG = 'egsf_banner'
 const SK_WHIRL = { cooldown: 10 * 20, range: 5, damage: 0.6, turns: 2, turnTicks: 7 }
 // share and burst of the attack damage. 15.2 x 1.12 is the 16.9 of the other
@@ -507,7 +516,8 @@ function skWhirlArc(player, colour, start) {
 }
 
 // ---- banner spear
-// player uuid -> { level, x, y, z, until, bonus, colour, tag }, one each. The
+// player uuid -> { owner, level, x, y, z, until, bonus, guard, mana, flame,
+// flameAt, colour, tag }, one each. The
 // banner that stands there is an item display (vanilla 1.19.4+) with the weapon
 // itself, so it waves and has the tier's colours; it only looks like it.
 const skBanners = {}
@@ -527,12 +537,19 @@ function skPlantBlow(player, charge) {
   const y = player.getY()
   const key = String(player.getStringUuid())
   const colour = skColour(player)
-  const bonus = SK_BANNER.base + SK_BANNER.perCharge * charge
+  const now = player.getServer().getTickCount()
+  const worth = pair => pair[0] + pair[1] * charge
   skTargets(player, SK_BANNER.slamRange).forEach(mob => skHit(player, mob, SK_BANNER.slam))
   if (skBanners[key]) skFoldBanner(key)
   skBannerCount++
   const tag = `${SK_BANNER_TAG}_${skBannerCount}`
-  skBanners[key] = { level: player.level, x: x, y: y, z: z, until: player.getServer().getTickCount() + SK_BANNER.ticks, bonus: bonus, colour: colour, tag: tag }
+  const banner = {
+    owner: player, level: player.level, x: x, y: y, z: z, until: now + SK_BANNER.ticks, colour: colour, tag: tag,
+    bonus: worth(SK_BANNER.damage), guard: worth(SK_BANNER.guard), mana: worth(SK_BANNER.mana),
+    // the weapon may be another form when it burns
+    flame: player.getAttributeTotalValue('minecraft:generic.attack_damage') * SK_BANNER.flame, flameAt: now + 10
+  }
+  skBanners[key] = banner
   // the model is 47 units tall, 4.7 blocks at this scale: lift its foot to just
   // under the ground. The flag is then 2 to 3 blocks up, above everybody's head.
   bospCommand(player.level, x, y, z, `summon minecraft:item_display ~ ~ ~ {Tags:["${SK_BANNER_TAG}","${tag}"],Rotation:[${player.getYaw().toFixed(1)}f,0f],item_display:"none",item:{id:"egsf:triform_banner",Count:1b,tag:{EgTier:"${skTier(player)}"}},brightness:{sky:15,block:12},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,2.2f,0f],scale:[1.6f,1.6f,1.6f]}}`)
@@ -541,7 +558,14 @@ function skPlantBlow(player, charge) {
   bospCommand(player.level, x, y, z, 'playsound minecraft:item.trident.hit_ground player @a[distance=..32] ~ ~ ~ 1.2 0.7')
   bospCommand(player.level, x, y, z, 'playsound minecraft:block.beacon.activate player @a[distance=..32] ~ ~ ~ 0.9 1.5')
   skBannerAura(player.getServer())
-  vfShowCharge(player, `插旗：附近隊友傷害 +${Math.round(bonus * 100)}%，${SK_BANNER.ticks / 20} 秒`)
+  player.level.getPlayers().forEach(ally => skBannerShield(banner, ally, charge))
+  vfShowCharge(player, `插旗：傷害 +${Math.round(banner.bonus * 100)}%、減傷 ${Math.round(banner.guard * 100)}%、魔力恢復 +${Math.round(banner.mana * 100)}%`)
+}
+
+// Once, when the banner goes in.
+function skBannerShield(banner, ally, charge) {
+  if (ally.isSpectator() || !ally.isAlive() || !skNearBanner(banner, ally, SK_BANNER.radius)) return
+  ally.potionEffects.add('minecraft:absorption', SK_BANNER.shieldTicks, charge >= SK_BANNER.strong ? 1 : 0)
 }
 
 function skFoldBanner(key) {
@@ -559,28 +583,110 @@ function skBannerAura(server) {
   })
   const banners = Object.keys(skBanners).map(key => skBanners[key])
   global.EG_BANNER.clear()
-  if (banners.length === 0) return
+  global.EG_BANNER_GUARD.clear()
+  Object.keys(skRallied).forEach(uuid => { skRallied[uuid].stays = false })
   banners.forEach(banner => {
     skBannerRing(banner)
+    if (banner.flameAt <= now) skStarflame(banner, now)
     banner.level.getPlayers().forEach(player => skRally(banner, player))
+  })
+  Object.keys(skRallied).forEach(uuid => {
+    if (!skRallied[uuid].stays) skUnrally(uuid)
   })
 }
 
+function skNearBanner(banner, entity, radius) {
+  const dx = entity.getX() - banner.x
+  const dz = entity.getZ() - banner.z
+  return Math.abs(entity.getY() - banner.y) <= 5 && dx * dx + dz * dz <= radius * radius
+}
+
 function skRally(banner, player) {
-  const dx = player.getX() - banner.x
-  const dy = player.getY() - banner.y
-  const dz = player.getZ() - banner.z
-  if (player.isSpectator() || Math.abs(dy) > 5 || dx * dx + dz * dz > SK_BANNER.radius * SK_BANNER.radius) return
+  if (player.isSpectator() || !player.isAlive() || !skNearBanner(banner, player, SK_BANNER.radius)) return
   const now = global.EG_BANNER.get(player)
   if (now !== null && now !== undefined && Number(now) >= banner.bonus) return
   global.EG_BANNER.put(player, banner.bonus)
+  global.EG_BANNER_GUARD.put(player, banner.guard)
+  skRallyBody(player, banner.mana)
+  // Regeneration heals when its time left is a multiple of 50 ticks, so adding
+  // it again before it has run out would never heal.
+  if (!player.potionEffects.isActive('minecraft:regeneration')) player.potionEffects.add('minecraft:regeneration', 100, 0, true, true)
   bospCommand(banner.level, player.getX(), player.getY(), player.getZ(), `particle minecraft:dust ${banner.colour} 0.7 ~ ~0.3 ~ 0.3 0.15 0.3 0 3 force`)
 }
 
-function skBannerRing(banner) {
+// The two bonuses that sit on the player: mana, and a firm stand for Vanguards.
+// player uuid -> { player, mana, stays }. They are transient, so a new body
+// after death or a new login starts without them.
+const skRallied = {}
+
+function skRallyBody(player, mana) {
+  const uuid = String(player.getStringUuid())
+  const old = skRallied[uuid]
+  if (old && old.mana === mana && old.player.getId() === player.getId()) {
+    old.stays = true
+    return
+  }
+  player.modifyAttribute('irons_spellbooks:mana_regen', SK_BANNER_ID, mana, 'multiply_base')
+  if (vgStages.has(player, VG_CLASS)) player.modifyAttribute('minecraft:generic.knockback_resistance', SK_BANNER_ID, SK_BANNER.stand, 'addition')
+  skRallied[uuid] = { player: player, mana: mana, stays: true }
+}
+
+function skUnrally(uuid) {
+  const player = skRallied[uuid].player
+  delete skRallied[uuid]
+  player.removeAttribute('irons_spellbooks:mana_regen', SK_BANNER_ID)
+  player.removeAttribute('minecraft:generic.knockback_resistance', SK_BANNER_ID)
+}
+
+// ---- starflame
+// The banner burns the mobs close to it. In the planter's name, but no melee
+// hit (enMuted), no shove, and it leaves the mob open to everybody's next hit.
+function skStarflame(banner, now) {
+  banner.flameAt = now + SK_BANNER.flameEvery
+  const owner = banner.owner
+  if (owner.isRemoved() || !owner.isAlive() || String(owner.level.dimension) !== String(banner.level.dimension)) return
+  const r = SK_BANNER.flameRadius
+  let shown = 0
+  banner.level.getEntitiesWithin(AABB.of(banner.x - r, banner.y - 5, banner.z - r, banner.x + r, banner.y + 5, banner.z + r)).forEach(mob => {
+    if (!surgeIsHostile(mob) || !skNearBanner(banner, mob, r + mob.getBbWidth() / 2)) return
+    skStarburn(owner, mob, banner.flame)
+    if (shown++ < 16) skStarfall(banner, mob)
+  })
+  skFlameRing(banner, r)
+}
+
+function skStarburn(owner, mob, damage) {
+  const wait = mob.invulnerableTime
+  const motion = mob.getDeltaMovement()
+  mob.invulnerableTime = 0
+  enMuted = true
+  try {
+    mob.attack(owner.damageSources().playerAttack(owner), damage)
+  } finally {
+    enMuted = false
+  }
+  mob.invulnerableTime = wait
+  mob.setDeltaMovement(motion)
+}
+
+function skStarfall(banner, mob) {
+  const y = mob.getY() + mob.getBbHeight()
+  bospCommand(banner.level, mob.getX(), y, mob.getZ(), `particle minecraft:dust ${banner.colour} 1.3 ~ ~0.8 ~ 0.1 0.8 0.1 0 14 force`)
+  bospCommand(banner.level, mob.getX(), y, mob.getZ(), 'particle minecraft:flame ~ ~-0.4 ~ 0.25 0.3 0.25 0.04 10 force')
+}
+
+function skFlameRing(banner, radius) {
   for (let i = 0; i < 24; i++) {
     let angle = i * 0.261799
-    bospCommand(banner.level, banner.x + Math.cos(angle) * SK_BANNER.radius, banner.y + 0.15, banner.z + Math.sin(angle) * SK_BANNER.radius, `particle minecraft:dust ${banner.colour} 1 ~ ~ ~ 0.25 0.05 0.25 0 2 force`)
+    bospCommand(banner.level, banner.x + Math.cos(angle) * radius, banner.y + 0.2, banner.z + Math.sin(angle) * radius, 'particle minecraft:flame ~ ~ ~ 0.5 0.05 0.5 0.02 3 force')
+  }
+  bospCommand(banner.level, banner.x, banner.y, banner.z, 'playsound minecraft:item.firecharge.use player @a[distance=..24] ~ ~ ~ 0.5 1.4')
+}
+
+function skBannerRing(banner) {
+  for (let i = 0; i < 48; i++) {
+    let angle = i * 0.1309
+    bospCommand(banner.level, banner.x + Math.cos(angle) * SK_BANNER.radius, banner.y + 0.15, banner.z + Math.sin(angle) * SK_BANNER.radius, `particle minecraft:dust ${banner.colour} 1 ~ ~ ~ 0.4 0.05 0.4 0 2 force`)
   }
 }
 
@@ -677,7 +783,8 @@ function skFadeMarks(server) {
 // counts. in_fire respects armor and has no attacker, so it cannot call itself.
 function skKindle(mob, source) {
   const player = source.getActual()
-  if (!player || !player.isPlayer() || String(source.getType()) !== 'player' || mob.isPlayer()) return
+  // a blast or starflame is no hit with the weapon in hand
+  if (enMuted || !player || !player.isPlayer() || String(source.getType()) !== 'player' || mob.isPlayer()) return
   const id = String(player.getMainHandItem().getId())
   if (id === 'egsf:triform_scythe' && !skReaping) skMark(player, mob)
   if (id !== 'egsf:triform_chain') return
