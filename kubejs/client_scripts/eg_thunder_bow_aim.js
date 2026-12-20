@@ -39,7 +39,10 @@ const TBA_GEAR = /EgGear:"thunder_bow"/
 // Above other mods' layers (Celestisynth and Epic Fight use low numbers).
 const TBA_PRIORITY = 1500
 
-// player object -> { layer, on }; weak, so players that leave are dropped.
+// AnimationStack of a player -> { layer, on }; weak, so players that leave are
+// dropped. Not by player: entities are equal when their ids are, and a respawned
+// player has the old id, so the map gave back the layer on the dead body and the
+// pose stayed away (client test with the same pattern, 2026-12-20).
 const tbaState = new TBA_WEAK()
 let tbaErrorLogged = false
 
@@ -50,19 +53,20 @@ function tbaIsThunderBow(stack) {
 }
 
 function tbaStateOf(player) {
-  let state = tbaState.get(player)
+  const stack = TBA_ACCESS.getPlayerAnimLayer(player)
+  let state = tbaState.get(stack)
   if (!state) {
     const layer = new TBA_LAYER()
-    TBA_ACCESS.getPlayerAnimLayer(player).addAnimLayer(TBA_PRIORITY, layer)
+    stack.addAnimLayer(TBA_PRIORITY, layer)
     state = { layer: layer, on: false }
-    tbaState.put(player, state)
+    tbaState.put(stack, state)
   }
   return state
 }
 
 function tbaUpdate(player) {
   const drawing = player.isUsingItem() && tbaIsThunderBow(player.getUseItem())
-  const state = tbaState.get(player)
+  const state = tbaState.get(TBA_ACCESS.getPlayerAnimLayer(player))
   if (!drawing) {
     if (state && state.on) {
       state.layer.setAnimation(null)
