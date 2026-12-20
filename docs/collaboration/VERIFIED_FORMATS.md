@@ -235,6 +235,24 @@ tasks: [{
 
 只確認玩家看過那個方塊，不檢查方塊擺在哪裡。
 
+## FTB Quests 用 tag 當結構或方塊條件
+
+2026-12-20 Project Maintainer 遊戲內試玩（單人，commit `05f464f`，ftb-quests-forge-2001.4.22）。來源是 jar 的 `StructureTask#setStructure` 與 `ObservationTask$ObserveType`（javap）。
+
+- 結構：開頭加 `#`，例如 Ch0「有人來過」的 `structure: "#minecraft:ruined_portal"`，各種廢棄傳送門都算。
+- 看著方塊：`observe_type: 1`，`to_observe` 寫方塊 tag，不用加 `#`，例如 `farmersdelight:wild_crops`、`minecraft:banners`。
+
+## FTB Quests 發寫好的書與藥水
+
+同一次試玩。
+
+- 書：`item: { Count: 1, id: "minecraft:written_book", tag: { author, title, pages } }`，`pages` 每一頁是一段文字元件 JSON，例如 `"{\"text\": \"第 1 天\\n\\n今天報到。\"}"`（換行寫 `\\n`）。
+- mod 的藥水效果也能用原版藥水瓶發：`tag: { Potion: "irons_spellbooks:instant_mana_two" }`。
+
+## KubeJS 有效果的食物
+
+同一次試玩（`kubejs/startup_scripts/eg_dragon_hunt_bento.js`，`FoodBuilder`，kubejs-forge-2001.6.5-build.26）。`event.create(id).food(food => food.hunger(12).saturation(0.8).alwaysEdible().effect('minecraft:resistance', 3600, 0, 1))`，`effect` 的參數是效果、tick、等級（0 是 I）、機率。
+
 ## FTB Quests 任務形狀與大小（`shape`、`size`、`hide_dependency_lines`）
 
 2026-12-12 Project Maintainer 遊戲內確認（ftb-quests-forge-2001.4.22，PR #259 的「公會設施」版面）：形狀、大小和隱藏連線都照設定顯示。鍵名來自 jar 的 `Quest#readData`；形狀名稱是 jar 內 `textures/shapes/` 的資料夾名稱（`circle`、`diamond`、`gear`、`heart`、`hexagon`、`none`、`octagon`、`pentagon`、`rsquare`、`square`）。
