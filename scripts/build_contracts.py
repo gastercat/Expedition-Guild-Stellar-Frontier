@@ -324,16 +324,43 @@ SHOP_LATE = [
          ("傳說墨水", "irons_spellbooks:legendary_ink", 24, CH6, "Ch6",
           ("item", "irons_spellbooks:legendary_ink", 1), 0, "把捲軸升到傳說等級用的。攪拌器拌不出來，只有院長的櫃子裡有。"),
      ]),
+    # 2026-12-20（Project Maintainer 定，`11` §2）：前鋒「變形神兵 · 落日」的技能就是箭匣，在這裡賣。
+    # 落日跟轟鳴出自同一隻頭目，所以一樣第 6 章完成後開放。一次買斷，價格是 Claude 提案。
+    ("軍械部：落日箭匣", attachment_icon("egsf:pin_bolt_case"),
+     "「變形神兵 · 落日」的箭匣，別的槍裝不上。什麼都不裝就是一匣 5 發爆裂箭；想換打法，拿著落日按改裝鍵，"
+     "裝進擴容彈匣那一格，一次只能裝一個。瞄具和雷射去配件課買。", [
+         ("釘箭匣", attachment_icon("egsf:pin_bolt_case"), 6, CH6, "Ch6",
+          ("attachment", "egsf:pin_bolt_case"), 0,
+          "一匣 3 發。把敵人釘在原地，1.5 秒後引爆，充能越多炸得越大。頭目釘不住，但照樣會炸。"
+          "放上工程部的組裝線，加精密機構和 2 個動力熔岩電池，可以改成一匣 5 發。"),
+         ("擴充箭匣", attachment_icon("egsf:large_bolt_case"), 6, CH6, "Ch6",
+          ("attachment", "egsf:large_bolt_case"), 0, "一匣 8 發爆裂箭，少換幾次。"
+          "放上工程部的組裝線，加精密機構和 2 個動力熔岩電池，可以改成一匣 12 發。"),
+         ("破甲箭匣", attachment_icon("egsf:pierce_bolt_case"), 6, CH6, "Ch6",
+          ("attachment", "egsf:pierce_bolt_case"), 0,
+          "一匣 5 發，專打硬的。不會爆炸，但每中一箭護甲少 5%，最多疊 5 層；有充能時每發用 1 格，傷害再加四成。"),
+     ]),
 ]
+
+
+# 變形神兵的任務還沒做，玩家拿不到，箭匣買了也沒有用。任務做好就改成 True 再跑一次這支 script。
+# 分類是 SHOP_LATE 的最後一個，收起來不會動到別的 ID。
+FORMS_OUT = False
+FORM_SHOP = "軍械部：落日箭匣"
+if not FORMS_OUT:
+    assert SHOP_LATE[-1][0] == FORM_SHOP
+    SHOP_LATE = SHOP_LATE[:-1]
 
 
 # 軍需處的版面：(分類頭的 x, 由上往下的分類)。左邊是大家都會買的，右邊是三職業的進修。
 QM_LAYOUT = [
     (-6.4, ["補給課", "背包工坊", "藥劑櫃", "書架印記"]),
     (1.6, ["鍛造部：第一課", "鍛造部：第二課", "軍械部：第一課", "軍械部：第二課",
-           "軍械部：保底彈藥", "軍械部：擴容彈匣", "軍械部：配件課", "奧術院：基礎進修", "奧術院：進階進修",
+           "軍械部：保底彈藥", "軍械部：擴容彈匣", "軍械部：配件課", "軍械部：落日箭匣", "奧術院：基礎進修", "奧術院：進階進修",
            "奧術院：墨水櫃"]),
 ]
+if not FORMS_OUT:
+    QM_LAYOUT = [(x, [c for c in cats if c != FORM_SHOP]) for x, cats in QM_LAYOUT]
 
 # (部門, 開放的前置任務, 進駐的設施, 部門公告, 合約…)
 # 前置是後勤設施的進駐任務（scripts/build_facilities.py，2026-12-12 起）：設施蓋好、

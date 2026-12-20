@@ -127,5 +127,17 @@
   "item.egsf.repair_kit_iron": "鐵製修補包",
   "item.egsf.repair_kit_rift": "裂隙修補包",
   "item.egsf.repair_kit_dragon": "龍骨修補包",
-  "block.egsf.guild_repair_bench": "公會維修台"
+  "block.egsf.guild_repair_bench": "公會維修台",
+  "item.egsf.repair_hammer": "公會維修鎚",
+  "item.egsf.triform_sword": "變形神兵 · 永晝",
+  "item.egsf.triform_greatsword": "變形神兵 · 碎星",
+  "item.egsf.triform_spear": "變形神兵 · 裂空",
+  "item.egsf.triform_chain": "變形神兵 · 燎原",
+  "item.egsf.triform_banner": "變形神兵 · 星焰",
+  "item.egsf.triform_scythe": "變形神兵 · 殘月",
+  "item.egsf.triform_crossbow": "變形神兵 · 落日",
+  "item.egsf.triform_shield": "變形神兵 · 永晝之盾",
+  "key.egsf.triform_wheel": "變形輪盤（按住）",
+  "key.categories.egsf": "遠征公會",
+  "block.egsf.transform_bench": "變形配置台"
 }

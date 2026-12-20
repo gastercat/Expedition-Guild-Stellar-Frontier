@@ -80,6 +80,13 @@ function rbChapter(stack) {
   return gear ? (gear.chapter || 1) : 0
 }
 
+// The transforming weapon while it is a TaCZ gun, which has no durability.
+function rbIsFormGun(stack) {
+  if (stack.isEmpty() || String(stack.getId()) !== RB_GUN) return false
+  const gun = global.EG_GEAR ? global.EG_GEAR.gunOf(stack) : null
+  return !!gun && gun.id === 'egsf:setting_sun'
+}
+
 // The first inventory stack of the cheapest kit that can fix this chapter.
 // Plain index loops with the counters declared up front, as in
 // eg_guild_gear_gem_refund.js (Rhino and block-scoped loop variables).
@@ -103,6 +110,99 @@ function rbKitNeeded(chapter) {
   return (fits.length ? fits[0] : RB_KITS[RB_KITS.length - 1]).name
 }
 
+function rbFinish(player, block, text) {
+  player.setStatusMessage(Text.green(text))
+  player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run playsound minecraft:block.smithing_table.use block @s ~ ~ ~ 0.8 1.0`)
+  // a burst around the floating star
+  player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run particle minecraft:end_rod ${block.x + 0.5} ${block.y + 1.1} ${block.z + 0.5} 0.2 0.2 0.2 0.05 14`)
+}
+
+// ---- the scene
+// The repair is done when it starts; this is for show. The weapon lies on the
+// bench as an item display, which everybody sees, for RB_SCENE.ticks; the
+// camera and the hammering are in client_scripts/eg_repair_bench_scene.js.
+// Sneaking repairs at once, without it. A click during the blows does nothing;
+// after the last one the next repair starts, so the key can be held.
+// The numbers belong to scripts/art/build_repair_scene.py.
+const RB_SCENE = { hits: [12, 19, 26], again: 27, ticks: 36, weapon: 0.18, height: 0.76, size: 0.6, range: 32 }
+const RB_SCENE_TAG = 'egsf_repair_scene'
+const rbScenes = {}         // player uuid -> { tag, bench, again, until }
+let rbSceneCount = 0
+
+function rbSceneOf(player) {
+  const scene = rbScenes[String(player.getStringUuid())]
+  return scene && scene.until > player.getServer().getTickCount() ? scene : null
+}
+
+function rbHammering(player) {
+  const scene = rbSceneOf(player)
+  return !!scene && scene.again > player.getServer().getTickCount()
+}
+
+function rbBenchKey(player, block) {
+  return `${player.level.dimension} ${block.x} ${block.y} ${block.z}`
+}
+
+// Somebody else is at work here.
+function rbBenchTaken(player, block) {
+  const now = player.getServer().getTickCount()
+  const me = String(player.getStringUuid())
+  const key = rbBenchKey(player, block)
+  return Object.keys(rbScenes).some(uuid => uuid !== me && rbScenes[uuid].until > now && rbScenes[uuid].bench === key)
+}
+
+function rbScene(player, block, held, text) {
+  const now = player.getServer().getTickCount()
+  const uuid = String(player.getStringUuid())
+  const key = rbBenchKey(player, block)
+  const old = rbSceneOf(player)
+  // the side the player stands on, from the bench
+  const x = player.getX() - block.x - 0.5
+  const z = player.getZ() - block.z - 0.5
+  const dx = Math.abs(x) > Math.abs(z) ? (x > 0 ? 1 : -1) : 0
+  const dz = dx === 0 ? (z > 0 ? 1 : -1) : 0
+  if (old) rbClear(player.level, old.tag)
+  rbSceneCount++
+  const scene = { tag: `${RB_SCENE_TAG}_${rbSceneCount}`, bench: key, again: now + RB_SCENE.again, until: now + RB_SCENE.ticks }
+  rbScenes[uuid] = scene
+  const level = player.level
+  const at = [block.x + 0.5 + dx * RB_SCENE.weapon, block.y + RB_SCENE.height, block.z + 0.5 + dz * RB_SCENE.weapon]
+  // its inventory picture, laid flat, the top away from the player
+  const yaw = dz === 1 ? 180 : dz === -1 ? 0 : dx === 1 ? 90 : -90
+  bospCommand(level, at[0], at[1], at[2], `summon minecraft:item_display ~ ~ ~ {Tags:["${RB_SCENE_TAG}","${scene.tag}"],Rotation:[${yaw}f,0f],item_display:"gui",item:{id:"${held.getId()}",Count:1b${held.nbt ? `,tag:${held.nbt}` : ''}},brightness:{sky:15,block:13},transformation:{left_rotation:[0.7071f,0f,0f,0.7071f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[${RB_SCENE.size}f,${RB_SCENE.size}f,${RB_SCENE.size}f]}}`)
+  const data = { id: player.getId(), x: block.x, y: block.y, z: block.z, dx: dx, dz: dz }
+  level.getPlayers().forEach(other => {
+    if (other.distanceToSqr(player) < RB_SCENE.range * RB_SCENE.range) other.sendData('egsf_repair_scene', data)
+  })
+  RB_SCENE.hits.forEach((tick, index) => bospLater(player, tick, () => rbBlow(level, at, index)))
+  bospLater(player, RB_SCENE.hits[2] + 1, () => rbFinish(player, block, text))
+  bospLater(player, RB_SCENE.ticks, () => {
+    rbClear(level, scene.tag)
+    if (rbScenes[uuid] === scene) delete rbScenes[uuid]
+  })
+}
+
+function rbClear(level, tag) {
+  bospCommand(level, 0, 0, 0, `kill @e[type=minecraft:item_display,tag=${tag}]`)
+}
+
+function rbBlow(level, at, index) {
+  bospCommand(level, at[0], at[1] + 0.05, at[2], `particle minecraft:electric_spark ~ ~ ~ 0.08 0.03 0.08 0.35 ${10 + index * 5} force`)
+  bospCommand(level, at[0], at[1] + 0.05, at[2], `particle minecraft:lava ~ ~ ~ 0.05 0 0.05 0 ${1 + index} force`)
+  bospCommand(level, at[0], at[1], at[2], `playsound minecraft:block.anvil.land block @a[distance=..16] ~ ~ ~ 0.35 ${(1.5 + index * 0.12).toFixed(2)}`)
+}
+
+// One that was saved with its chunk has nobody to take it away.
+function rbIsLostDisplay(entity) {
+  const tags = entity.getTags()
+  return tags.contains(RB_SCENE_TAG) && !Object.keys(rbScenes).some(uuid => tags.contains(rbScenes[uuid].tag))
+}
+
+// cancel() ends the handler by throwing: not inside a try
+EntityEvents.spawned('minecraft:item_display', event => {
+  if (rbIsLostDisplay(event.entity)) event.cancel()
+})
+
 // Returns true when the click was on the bench, so the caller cancels the
 // vanilla interaction. event.cancel() throws EventExit, so it must not run
 // inside the try/catch below.
@@ -110,8 +210,13 @@ function rbRepair(event) {
   if (String(event.block.getId()) !== RB_BENCH) return false
   if (String(event.hand) !== 'MAIN_HAND') return true
   const player = event.player
+  if (rbHammering(player)) return true
   const held = event.item
   const chapter = rbChapter(held)
+  if (chapter === 0 && rbIsFormGun(held)) {
+    player.setStatusMessage(Text.gold('[工程部] 落日要先變成別的型態才能修，弓弦繃著我們不敢拆。'))
+    return true
+  }
   if (chapter === 0) {
     player.setStatusMessage(Text.gold('[工程部] 拿著受損的公會裝備點維修台，背包裡要有修補包。一般裝備請用鐵砧。'))
     return true
@@ -130,10 +235,9 @@ function rbRepair(event) {
   const left = Math.max(0, damage - Math.ceil(max * RB_REPAIR_SHARE))
   found.stack.shrink(1)
   held.setDamageValue(left)
-  player.setStatusMessage(Text.green(`[工程部] 用掉一個${found.kit.name}，耐久 ${max - left}/${max}。`))
-  player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run playsound minecraft:block.smithing_table.use block @s ~ ~ ~ 0.8 1.0`)
-  // a burst around the floating star
-  player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run particle minecraft:end_rod ${event.block.x + 0.5} ${event.block.y + 1.1} ${event.block.z + 0.5} 0.2 0.2 0.2 0.05 14`)
+  const text = `[工程部] 用掉一個${found.kit.name}，耐久 ${max - left}/${max}。`
+  if (player.isShiftKeyDown() || rbBenchTaken(player, event.block)) rbFinish(player, event.block, text)
+  else rbScene(player, event.block, held, text)
   return true
 }
 

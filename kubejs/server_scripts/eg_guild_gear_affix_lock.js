@@ -43,7 +43,6 @@ const AL_RARITIES = Java.loadClass('dev.shadowsoffire.apotheosis.adventure.loot.
 const AL_EMPTY = Java.loadClass('net.minecraft.world.item.ItemStack').EMPTY
 const AL_SIGIL = 'apotheosis:sigil_of_socketing'
 const AL_GUN = 'tacz:modern_kinetic_gun'
-const AL_GUN_ID = /GunId:"([^"]+)"/
 const AL_STRIP_KEYS = ['affixes', 'rarity', 'name']
 const AL_MENUS = {
   'dev.shadowsoffire.apotheosis.adventure.affix.reforging.ReforgingMenu': alCheckReforging,
@@ -64,8 +63,8 @@ function alIsGuildGear(stack) {
 // The chapter guild gear comes from, or undefined for a gun off the ladder.
 function alChapterOf(stack) {
   if (String(stack.getId()) === AL_GUN) {
-    const match = AL_GUN_ID.exec(String(stack.nbt))
-    return match ? global.EG_GEAR.guns[match[1]] : undefined
+    const gun = global.EG_GEAR.gunOf(stack)
+    return gun ? gun.chapter : undefined
   }
   return global.EG_GEAR.gearOf(stack).chapter
 }

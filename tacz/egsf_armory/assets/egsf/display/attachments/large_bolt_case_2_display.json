@@ -1,0 +1,7 @@
+{
+  "slot": "egsf:attachment/slot/large_bolt_case_2",
+  "sounds": {
+    "install": "tacz:attachments/attachment_general_a",
+    "uninstall": "tacz:attachments/attachment_general_uninstall"
+  }
+}

@@ -12,5 +12,18 @@
   "egsf.gun.mg3.name": "熔獄機樞 · 轟鳴",
   "egsf.gun.mg3.desc": "從徘徊者背上拆下來的機槍，用熔岩電池供彈。扣下去就是一百發，換彈的時候記得躲好。",
   "egsf.gun.dual_mac10.name": "燼魂雙誓 · 叛焰",
-  "egsf.gun.dual_mac10.desc": "一手一把，裡面封著提洛斯沒燒完的魂火。槍匠花了三天才把後座力壓下來。要用專屬的 .45 子彈。"
+  "egsf.gun.dual_mac10.desc": "一手一把，裡面封著提洛斯沒燒完的魂火。槍匠花了三天才把後座力壓下來。要用專屬的 .45 子彈。",
+  "tacz.type.egsf_form.name": "變形神兵",
+  "egsf.gun.setting_sun.name": "變形神兵 · 落日",
+  "egsf.gun.setting_sun.desc": "從機械獸背上拆下來的熔岩罐，裝上弓弦就成了重弩。箭落在哪裡，太陽就落在哪裡。",
+  "egsf.attachment.pin_bolt_case.name": "釘箭匣",
+  "egsf.attachment.pin_bolt_case.desc": "一匣 3 發。把敵人釘在原地，1.5 秒後引爆。充能越多，炸得越大越痛。",
+  "egsf.attachment.large_bolt_case.name": "擴充箭匣",
+  "egsf.attachment.large_bolt_case.desc": "一匣 8 發爆裂箭，少換幾次。",
+  "egsf.attachment.pin_bolt_case_2.name": "釘箭匣 · 改",
+  "egsf.attachment.pin_bolt_case_2.desc": "一匣 5 發。把敵人釘在原地，1.5 秒後引爆。充能越多，炸得越大越痛。",
+  "egsf.attachment.large_bolt_case_2.name": "擴充箭匣 · 改",
+  "egsf.attachment.large_bolt_case_2.desc": "一匣 12 發爆裂箭，工程部把能塞的地方都塞滿了。",
+  "egsf.attachment.pierce_bolt_case.name": "破甲箭匣",
+  "egsf.attachment.pierce_bolt_case.desc": "一匣 5 發，不會爆炸。箭頭更重，穿得更深，每中一箭護甲少 5%，最多疊 5 層。有充能時每發用 1 格，傷害再加四成。"
 }

@@ -1,0 +1,25 @@
+{
+  "name": "triform_guard",
+  "author": "Expedition Guild",
+  "description": "The left arm holds the shield still, a little forward and out. Played by kubejs/client_scripts/eg_vanguard_forms_pose.js.",
+  "emote": {
+    "isLoop": "true",
+    "beginTick": 0,
+    "endTick": 4,
+    "returnTick": 4,
+    "stopTick": 6,
+    "degrees": false,
+    "moves": [
+      {
+        "tick": 4,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -0.2,
+          "yaw": -0.5,
+          "roll": 0
+        }
+      }
+    ]
+  }
+}

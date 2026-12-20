@@ -1,0 +1,7 @@
+{
+  "slot": "egsf:attachment/slot/pierce_bolt_case",
+  "sounds": {
+    "install": "tacz:attachments/attachment_general_a",
+    "uninstall": "tacz:attachments/attachment_general_uninstall"
+  }
+}

@@ -7,9 +7,7 @@
 //   data/apotheosis/recipes/add_sockets.json "max_sockets").
 // Guns (Modern Ragnarok, 2026-12-11): every TaCZ gun is one item,
 // tacz:modern_kinetic_gun, told apart by its GunId tag. Its chapter comes from
-// global.EG_GEAR.guns (WP_GUN_CHAPTER); a gun outside that table gets 0. The
-// tag is read with a regex on the SNBT string, like eg_thunder_guns.js, since
-// CompoundTag methods are not remapped here.
+// global.EG_GEAR.gunOf (WP_GUN_CHAPTER); a gun outside that table gets 0.
 // Players never add sockets themselves; eg_guild_gear_affix_lock.js keeps the
 // sigil and the augmenting table away from guild gear. Reforging is allowed
 // and writes its own socket count, which this event overrides.
@@ -37,12 +35,11 @@ function egSocketCap(chapter) {
 }
 
 const GS_GUN_ITEM = 'tacz:modern_kinetic_gun'
-const GS_GUN_ID = /GunId:"([^"]+)"/
 
 // The chapter of a TaCZ gun from the gun ladder, or undefined.
 function gsGunChapter(stack) {
-  const match = GS_GUN_ID.exec(String(stack.nbt))
-  return match ? global.EG_GEAR.guns[match[1]] : undefined
+  const gun = global.EG_GEAR.gunOf(stack)
+  return gun ? gun.chapter : undefined
 }
 
 // Item ids that can be guild gear, to skip everything else cheaply:

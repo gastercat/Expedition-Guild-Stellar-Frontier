@@ -1,0 +1,87 @@
+{
+  "model": "egsf:gun/setting_sun_geo",
+  "texture": "egsf:gun/uv/setting_sun",
+  "lod": {
+    "model": "egsf:gun/setting_sun_geo",
+    "texture": "egsf:gun/uv/setting_sun"
+  },
+  "hud": "egsf:gun/hud/setting_sun",
+  "slot": "egsf:gun/slot/setting_sun",
+  "animation": "zeta:crossbow",
+  "use_default_animation": "rifle",
+  "third_person_animation": "default",
+  "state_machine": "zeta:crossbow_state_machine",
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        1.4,
+        1.4,
+        1.4
+      ],
+      "ground": [
+        1,
+        1,
+        1
+      ],
+      "fixed": [
+        1.2,
+        1.2,
+        1.2
+      ]
+    }
+  },
+  "iron_zoom": 1.25,
+  "zoom_model_fov": 60,
+  "muzzle_flash": {
+    "texture": "zeta:flash/railgun_flash",
+    "scale": 0.0001
+  },
+  "sounds": {
+    "shoot": "zeta:crossbow/shoot",
+    "shoot_3p": "zeta:crossbow/shoot_3p",
+    "silence": "zeta:crossbow/shoot",
+    "silence_3p": "zeta:crossbow/shoot_3p",
+    "dry_fire": "tacz:dry_fire",
+    "head_hit": "tacz:head_hit",
+    "flesh_hit": "tacz:flesh_hit",
+    "kill": "tacz:kill",
+    "melee_push": "tacz:melee_stock/melee_stock_01",
+    "melee_stock": "tacz:melee_stock/melee_stock_02"
+  },
+  "offhand_show": {
+    "pos": [
+      -5,
+      13,
+      -1
+    ],
+    "rotate": [
+      -90,
+      120,
+      -90
+    ],
+    "scale": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "hotbar_show": {
+    "0": {
+      "pos": [
+        -5,
+        13,
+        -1
+      ],
+      "rotate": [
+        -90,
+        120,
+        -90
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

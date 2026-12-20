@@ -54,15 +54,33 @@ const EN_WEAPONS = {
   gun: { 'egsf:thunder_assault': 'gunner', 'egsf:thunder_marksman': 'gunner', 'egsf:mg3': 'gunner', 'egsf:dual_mac10': 'gunner' },
   item: { 'egsf:ice_dragonsteel_staff': 'arcanist' }
 }
+// The Vanguard's transforming weapon takes one once its step is in Chapter 6
+// (docs/design/11 §4). The engraving stays through every change of form and adds
+// to the right-click skills: the weapon has no effect of its own to replace.
+// 落日 carries it too, but a blade engraving does not answer to shots.
+const EN_FORM_CHAPTER = 6
+const EN_FORM_GUN = 'egsf:setting_sun'
+
+// The chapter of a transforming weapon in any form, or 0 for anything else.
+function enFormChapter(stack) {
+  const gear = global.EG_GEAR
+  if (!gear || !stack || stack.isEmpty()) return 0
+  const entry = gear.items[String(stack.getId())]
+  if (entry && entry.form) return gear.gearOf(stack).chapter
+  const gun = gear.gunOf(stack)
+  return gun && gun.id === EN_FORM_GUN ? gun.chapter : 0
+}
 
 // What to call those weapons in front of a player.
 function enFits(cls) {
-  return cls === 'gunner' ? '第 6 章公會武器，或是叛焰、轟鳴' : '第 6 章公會武器'
+  if (cls === 'gunner') return '第 6 章公會武器，或是叛焰、轟鳴'
+  return cls === 'vanguard' ? '第 6 章公會武器，或是強化到第 6 章的變形神兵' : '第 6 章公會武器'
 }
 
 // The class of an engravable weapon, or null for anything else.
 function enWeaponClass(stack) {
   if (!stack || stack.isEmpty()) return null
+  if (enFormChapter(stack) >= EN_FORM_CHAPTER) return 'vanguard'
   const byItem = EN_WEAPONS.item[String(stack.getId())]
   if (byItem) return byItem
   const nbt = stack.nbt
@@ -93,6 +111,7 @@ function enPassKey(player, spellId) {
 global.EG_ENGRAVING = {
   list: EN_LIST,
   weaponClass: enWeaponClass,
+  formChapter: enFormChapter,
   of: enOf,
   fits: enFits,
   allowSpell: (player, spellId, ms) => { enPasses[enPassKey(player, spellId)] = Date.now() + ms },
@@ -109,6 +128,7 @@ StartupEvents.registry('item', event => {
       .tooltip(Text.of({ text: e.desc, color: 'gray', italic: true }))
       .tooltip(Text.of({ text: '', extra: [{ text: e.who, color: 'aqua' }, { text: `的${enFits(e.cls)}可以刻。武器有特效的話會被取代，刻了就拆不下來。`, color: 'dark_gray' }] }))
       .tooltip(Text.of({ text: '主手拿星紋、副手拿武器，蹲下按右鍵。', color: 'yellow' }))
+    if (e.cls === 'vanguard') item.tooltip(Text.of({ text: '變形神兵拿在手上按 F 不會換手：打開背包，游標指著它按 F，就會放到副手。', color: 'yellow' }))
     if (e.rare) item.tooltip(Text.of({ text: '稀有星紋：碎片拼不出來，只有第 6 章的 Boss 討伐令和詞綴懸賞會掉。', color: 'gold' }))
   })
   event.create('egsf:engraving_shard')

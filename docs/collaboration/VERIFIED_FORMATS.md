@@ -407,6 +407,8 @@ GUI 材質也一樣可以蓋。2026-12-12 Project Maintainer 遊戲內確認（L
 - Java 的多載方法如果參數型別被 KubeJS 自動轉換弄得模稜兩可（例如 Iron's 的 `SpellRegistry.getSpell(String)` 和 `getSpell(ResourceLocation)`，字串兩邊都對得上），Rhino 會丟 `The choice of Java method ... is ambiguous`。用簽名指定版本：`SpellRegistry['getSpell(java.lang.String)'](id)`。2026-12-08 遊戲內確認（`eg_elemental_surge.js`）。
 - 用 `server.runCommandSilent('attribute ... modifier add ...')` 加屬性，遊戲裡沒有任何效果（玩家資料裡沒有 modifier）。改用 KubeJS 的 `player.modifyAttribute(attributeId, id, amount, operation)`／`player.removeAttribute(attributeId, id)`；`operation` 用小寫的 enum 名稱：`addition`、`multiply_base`、`multiply_total`。
 
+- 本機 server 沒有真人在線時，`ServerLevel` 過 300 tick 就停止更新實體（箭停在半空、怪不會移動），除非有強制載入的區塊。用假玩家的探針要先下 `forceload add`。2026-12-19 本機 server 探針確認。
+- 實體的 `distanceToSqr(x, y, z)` 在 server script 會丟 `Can't find method ... m_20238_`，三個數字會被對到只收 `Vec3` 的版本。傳實體可以；要比座標就自己相減。2026-12-19 本機 server 探針確認。
 - KubeJS 改了部分實體方法名稱（`EntityMixin` 的 `@RemapForJS`），用原版名稱會丟 `Cannot find function`：`getStringUUID` → `getStringUuid`、`getUUID` → `getUuid`、Forge 的 `getPersistentData` → `getForgePersistentData`、`getType` 另有 KubeJS 版本（回傳字串 ID）。`addTag`、`getTags`、`getHealth`、`getMaxHealth` 沒有改名。2026-11-30 遊戲內確認 `getStringUUID` 不存在。
 - `DamageSource` 在 server script 也被 KubeJS 改了名字（`core/mixin/common/DamageSourceMixin` 的 `@RemapForJS`）：`getEntity` → `getActual`（真正的攻擊者，例如開槍的玩家）、`getDirectEntity` → `getImmediate`（直接打中的東西，例如子彈）、`getMsgId` → `getType`，另外有 `getPlayer()`（攻擊者是玩家才有值）。2026-12-06 `/smoke` 確認原版名稱不存在：`EntityEvents.hurt` 裡 `event.getSource().getEntity()` 丟出 `Cannot find function getEntity in object DamageSource (tacz.bullet)`。`getActual` 等新名稱是從 jar 查到的，用上之後再補遊戲內確認。
 - server script 共用同一個 scope：一支 script 可以呼叫另一支 script 的函式，但只能在事件裡呼叫，不能寫在檔案最上層（載入順序是檔名字母序）。2026-12-06 `/smoke` 確認：`eg_classes.js` 在事件裡呼叫 `eg_difficulty_tiers.js` 的 `diffPlayerTier`，前鋒的段數加成正確（第 5 段：最大生命 41、韌性 5，重連與重生後保留）。
@@ -423,6 +425,11 @@ GUI 材質也一樣可以蓋。2026-12-12 Project Maintainer 遊戲內確認（L
 - 能用 server script 解決就不要用 startup script 的 `ForgeEvents`：server script 會 remap 原版方法名稱，也能 `/reload`。
 - 真的要用 Forge event handler 時一律包 `try/catch`，出錯時只寫 log。
 - SRG 名稱可以用 Prism 的 `client-1.20.1-*-mappings.txt`（Mojang → 混淆）對照 `mcp_config-1.20.1-*-mappings-merged.txt`（混淆 → SRG）查到。
+- `level.players()` 不能用：KubeJS 的 `getPlayers()` 讓 `players` 變成清單，蓋掉同名方法，錯誤是 `It is not a function, it is "object"`。改用 `level.getPlayers()`（2026-12-19 client log 確認）。
+- 同名方法分別收 `String`、`Component`、`FormattedCharSequence` 時（例如 `GuiGraphics#drawCenteredString`、`Font#width`），KubeJS 會自動互轉，每種寫法都丟 `is ambiguous`。用 `物件['方法名(完整參數類型)'](...)` 可以指定版本，但 Rhino 會用混淆後的名稱回頭查，所以原版方法找不到，只有 mod 與 Forge 加的方法可以。在畫面上寫字用 Forge 加的 `drawString(net.minecraft.client.gui.Font,java.lang.String,float,float,int,boolean)`，回傳值是文字結尾的 x，可以拿來算寬度（2026-12-19 遊戲內確認）。
+- `player.openChestGUI(...)` 會先清空玩家整個背包，關閉介面後才還原（`ServerPlayerKJS#captureInventory`，javap -c）。開著的時候手上是空的，server 當機可能掉物品。改成自己建立 `CustomChestMenu`：`playerSlots = true`、`capturedInventory = player.getInventory()`，再用 `SimpleMenuProvider` 開（2026-12-19，server 探針確認背包不變，待遊戲內確認）。
+- 不要把 JS 函式傳給參數沒有型別的 Java 方法（泛型的 `register(T)` 編譯後是 `Object`，例如 Better Combat 的 `BetterCombatClientEvents.ATTACK_START.register`）。KubeJS 不知道要轉成哪個介面，會原封不動傳進去，之後呼叫時丟 `ClassCastException` 讓遊戲崩潰，函式裡的 `try/catch` 攔不到。改成每 tick 讀狀態，或用參數有寫明介面的方法（2026-12-19 crash report）。
+- 拿雙手武器時，Better Combat 會讓 `getOffhandItem()` 回傳空的。要讀真正的副手格，用 `player.getInventory().getItem(40)`（2026-12-19 server 探針確認）。
 
 ## KubeJS 物品觸發的主動技能（嘲諷）
 
@@ -536,6 +543,8 @@ item: {
 - 從 KubeJS 讀槍：`Java.loadClass('com.tacz.guns.api.TimelessAPI').getCommonGunIndex(new ResourceLocation('<ns>:<id>'))` 回傳 `Optional`，`.get().getBulletData().getDamageAmount()`、`.getGunData().getFireModeSet()`、`.getAmmoId()`、`.getRoundsPerMinute()`。 所有槍：`getAllCommonGunIndex()` 回傳 `Set<Map.Entry<ResourceLocation, CommonGunIndex>>`，依 `getKey().getNamespace()` 分組就能數每個槍包讀到幾把。
 - 發槍用 `give @s tacz:modern_kinetic_gun{GunId:"<ns>:<id>",GunFireMode:"AUTO",GunCurrentAmmoCount:0}`，可以加 `display:{Name:'<JSON>'}` 做漸層名稱。
 - 不想讓槍出現在創造模式分頁：index 的 `type` 設成 TaCZ 七種分頁（`pistol`、`sniper`、`rifle`、`shotgun`、`smg`、`rpg`、`mg`）以外的值。`AbstractGunItem#fillItemCategory` 只放 `type` 等於分頁名稱的槍。tooltip 的類型那一行會讀 `tacz.type.<type>.name`，要補 lang。多把槍可以共用同一個 `data`，數值就不會分岔。TaCZ 1.2.0 javap 確認，**還沒在遊戲內確認**，JEI 會不會顯示也還沒看（日冕軍令 · 淬火，2026-12-09）。
+- 換彈不吃子彈：data 檔的 `"reload"` 加 `"infinite": true`（`GunReloadData#isInfinite`）。骨骼名稱結尾是 `_illuminated` 就會全亮（`BedrockModel`）。兩者 2026-12-20 由 javap 與本機 server 確認讀得到，**遊戲內還沒看過**。
+- 自己的配件：`data/<ns>/index/attachments/`、`data/<ns>/data/attachments/`、`assets/<ns>/display/attachments/` 各一個檔，`type` 寫 `extended_mag`，`extended_mag_level` 決定用 `extended_mag_ammo_amount` 的第幾個彈量。2026-12-20 本機 server 確認。
 - 任務的 item task 比對不了 NBT 的一部分，收特定的槍改用 command reward 呼叫 mcfunction，寫法見下一節。
 
 ## KubeJS 右鍵用掉物品、同時給新物品（`ItemEvents.rightClicked`）
@@ -778,6 +787,15 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 播放：`PlayerAnimationAccess.getPlayerAnimLayer(player).addAnimLayer(優先度, new ModifierLayer())`，每個玩家只加一次。要播時 `layer.setAnimation(new KeyframeAnimationPlayer(PlayerAnimationRegistry.getAnimation(id)))`，停的時候 `setAnimation(null)`。
 - 「每個玩家只加一次」要用 `getPlayerAnimLayer(player)` 回傳的 `AnimationStack` 當 `WeakHashMap` 的鑰匙，不要用玩家。`Entity#equals` 只比 ID，重生後的玩家沿用舊 ID（1.20.1 javap），會拿到舊身體上的動作層，動作不見又沒有錯誤訊息。
 - 只在 client 發生，`ClientEvents.tick` 裡把 `player.level.getPlayers()` 每個人都檢查一次，其他玩家的動作才看得到。不要寫 `level.players()`：KubeJS 的 `getPlayers()` 讓 `players` 變成清單，呼叫它會丟 `TypeError`，姿勢不會播（#321 修正，2026-12-20 Project Maintainer 遊戲內確認；CI 的 `check_kubejs_rhino.py` 會檢查）。dedicated server 不載入 client script，本機驗證看不到。
+
+## 鏡頭運鏡與取代 HUD 的介面（KubeJS）
+
+2026-12-20 Project Maintainer 單人遊戲內確認（`eg_repair_bench_scene.js`、`eg_transform_bench_scene.js`，client 與 startup 各一份）。事件在 startup script 登記，再透過 `global` 呼叫 client script。
+
+- 移動鏡頭：`ViewportEvent$ComputeCameraAngles` 裡用 `event.setYaw`／`setPitch`，位置用 `event.getCamera().move(前, 上, 左)`。`Camera#move` 在原版不公開，是 Ice and Fire CE 與 Cataclysm 的 access transformer 打開的；世界座標的位移要投影到 `getLookVector`、`getUpVector`、`getLeftVector`。
+- 只在畫面上換掉手上的物品：`RenderPlayerEvent$Pre` 把鎚子放進選取的格子，`$Post` 馬上還原，每 tick 再補還原一次。第一人稱的手用 `RenderHandEvent` 取消。
+- 取代 HUD：在 `RenderGuiEvent$Pre` 畫完自己的東西再 `setCanceled(true)`，其他 HUD 就不畫。滑鼠用 `mouseHandler.releaseMouse()` 放開。
+- 點擊：`InputEvent$MouseButton$Pre` 只取消按下（`getAction() === 1`）。放開也取消的話，遊戲會以為那個鍵一直按著。
 
 ## 從 KubeJS 啟用資源包（client script）
 

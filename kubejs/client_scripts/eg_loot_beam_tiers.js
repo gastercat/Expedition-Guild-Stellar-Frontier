@@ -42,8 +42,8 @@ function lbtChapter(stack) {
   const gear = global.EG_GEAR
   if (!gear || stack.isEmpty()) return undefined
   if (String(stack.getId()) === 'tacz:modern_kinetic_gun') {
-    const nbt = stack.nbt
-    return nbt ? gear.guns[String(nbt.getString('GunId'))] : undefined
+    const gun = gear.gunOf(stack)
+    return gun ? gun.chapter : undefined
   }
   const g = gear.gearOf ? gear.gearOf(stack) : gear.items[String(stack.getId())]
   return g ? g.chapter : undefined

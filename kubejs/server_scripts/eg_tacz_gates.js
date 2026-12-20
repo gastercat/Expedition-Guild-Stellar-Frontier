@@ -20,6 +20,12 @@
 // recipe/filter/IDFilter). First use in this repo: confirm in game that JEI
 // shows no crafting recipe for the table.
 
+// The Helldivers gun pack (tacz/tacz-helldivers-escalation-of-freedom.pw.toml)
+// is only there for the crossbow's animations. Besides gun smith table recipes it
+// has plain crafting and Create recipes for its guns and ammo: all of them go.
+const HELLDIVERS_SPACES = ['zeta', 'zeta_g', 'helldiver2']
+
 ServerEvents.recipes(event => {
   event.remove({ id: 'tacz:gun_smith_table' })
+  HELLDIVERS_SPACES.forEach(space => event.remove({ mod: space }))
 })
