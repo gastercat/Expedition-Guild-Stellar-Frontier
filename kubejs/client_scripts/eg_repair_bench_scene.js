@@ -34,16 +34,20 @@ const BS_PRIORITY = 2200          // above the skills (eg_vanguard_forms_pose.js
 const BS_TICKS = 32               // how long the camera stays
 const BS_STEP = 1 / 8             // of the way to the bench, a tick
 const BS_FREE = 6                 // no leaving in the first ticks: the keys may still be down
-const BS_STAND = 0.95
 const BS_RAD = 57.29577951
 // From the bench's middle: back towards the player, to their right, up. eye and
 // what it looks at.
 const BS_FIRST = { eye: [0.62, 0, 1.42], look: [0.18, 0, 0.74] }
 const BS_THIRD = { eye: [1.35, 0.8, 1.85], look: [0.3, 0, 0.95] }
+// What differs between benches: where the player stands and how high they look,
+// the two views, and bars. left(player) is called when a scene ends, leaving(player)
+// says that it should. The transform bench has its own in
+// eg_transform_bench_scene.js.
+const BS_REPAIR = { stand: 0.95, face: 0.7, first: BS_FIRST, third: BS_THIRD, bars: true }
 
 const bsLayers = new BS_WEAK()    // by animation stack: see eg_vanguard_forms_pose.js
 const bsScenes = {}               // entity id -> tick its hammering ends
-const bsMe = { until: 0, since: 0, bench: null, now: 0, before: 0 }
+const bsMe = { kind: BS_REPAIR, until: 0, since: 0, bench: null, now: 0, before: 0 }
 const bsHand = { player: null, slot: 0, stack: null }
 let bsHammer = null
 let bsTime = 0
@@ -87,14 +91,22 @@ function bsStart(event) {
   const time = Number(me.level.getTime())
   bsScenes[caster.getId()] = time + BS_TICKS
   bsPlay(caster, true)
-  if (caster.getId() !== me.getId()) return
-  bsMe.until = time + BS_TICKS
+  if (caster.getId() === me.getId()) bsEnter(me, BS_REPAIR, event.data, BS_TICKS)
+}
+
+// data: the block's x, y, z and the side (dx, dz) the player stands on.
+function bsEnter(player, kind, data, ticks) {
+  const time = Number(player.level.getTime())
+  if (bsMe.until > time && bsMe.kind !== kind) bsStop(player)
+  bsMe.kind = kind
+  bsMe.until = time + ticks
   bsMe.since = time
-  bsMe.bench = { x: event.data.getInt('x') + 0.5, y: event.data.getInt('y'), z: event.data.getInt('z') + 0.5, dx: event.data.getInt('dx'), dz: event.data.getInt('dz') }
+  bsMe.bench = { x: data.getInt('x') + 0.5, y: data.getInt('y'), z: data.getInt('z') + 0.5, dx: data.getInt('dx'), dz: data.getInt('dz') }
 }
 
 function bsStop(player) {
   bsMe.until = 0
+  if (bsMe.kind.left) bsMe.kind.left(player)
   delete bsScenes[player.getId()]
   bsPlay(player, false)
 }
@@ -119,16 +131,17 @@ function bsTurn(from, to, k) {
 
 // Steps up to the bench and faces it. Moved by speed, so walls still count.
 function bsStepUp(player, time) {
-  const spot = bsPoint(bsMe.bench, [BS_STAND, 0, 0])
+  const spot = bsPoint(bsMe.bench, [bsMe.kind.stand, 0, 0])
   const x = spot[0] - player.getX()
   const z = spot[2] - player.getZ()
   if (time - bsMe.since < 10 && x * x + z * z > 0.0025) player.setDeltaMovement(new BS_VEC3(x * 0.35, player.getDeltaMovement().y(), z * 0.35))
-  const face = bsAngles([player.getX(), player.getEyeY(), player.getZ()], bsPoint(bsMe.bench, [0, 0, 0.7]))
+  const face = bsAngles([player.getX(), player.getEyeY(), player.getZ()], bsPoint(bsMe.bench, [0, 0, bsMe.kind.face]))
   player.setYaw(bsTurn(player.getYaw(), face[0], 0.4))
   player.setPitch(player.getPitch() + (face[1] - player.getPitch()) * 0.4)
 }
 
 function bsLeaving(player, time) {
+  if (bsMe.kind.leaving && bsMe.kind.leaving(player)) return true
   if (!player.isAlive() || player.hurtTime > 0 || BS_MINECRAFT.getInstance().screen) return true
   const x = bsMe.bench.x - player.getX()
   const z = bsMe.bench.z - player.getZ()
@@ -163,7 +176,7 @@ function bsCamera(event) {
   if (!bsMe.bench || (bsMe.now === 0 && bsMe.before === 0)) return
   const k = bsShare(event.getPartialTick())
   const camera = event.getCamera()
-  const view = BS_MINECRAFT.getInstance().options.getCameraType().isFirstPerson() ? BS_FIRST : BS_THIRD
+  const view = BS_MINECRAFT.getInstance().options.getCameraType().isFirstPerson() ? bsMe.kind.first : bsMe.kind.third
   const eye = bsPoint(bsMe.bench, view.eye)
   const face = bsAngles(eye, bsPoint(bsMe.bench, view.look))
   event.setYaw(bsTurn(event.getYaw(), face[0], k))
@@ -201,7 +214,7 @@ function bsGiveBack() {
 
 // ---- the black bars
 function bsBars(graphics) {
-  if (bsMe.now === 0 && bsMe.before === 0) return
+  if (!bsMe.kind.bars || (bsMe.now === 0 && bsMe.before === 0)) return
   const window = BS_MINECRAFT.getInstance().getWindow()
   const wide = window.getGuiScaledWidth()
   const high = window.getGuiScaledHeight()

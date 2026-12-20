@@ -104,7 +104,7 @@ function vwTick(player) {
   const key = global.EG_FORM_WHEEL_KEY
   const found = key ? vwFind(player) : null
   // one form is nothing to choose from
-  const blocked = !found || found.set.length < 2 || !!mc.screen || !player.isAlive()
+  const blocked = !found || global.EG_BENCH_BUSY || found.set.length < 2 || !!mc.screen || !player.isAlive()
   // R also reloads the crossbow: a tap does only that
   vwState.held = !blocked && key.isDown() ? vwState.held + 1 : 0
   const down = vwState.held > (found && found.now.gun && !global.EG_FORM_WHEEL_OPEN ? VW_TAP : 0)

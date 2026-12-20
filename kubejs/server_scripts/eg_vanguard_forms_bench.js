@@ -1,7 +1,10 @@
 // Expedition Guild: PROBE, picking the four forms at the transform bench
 //
 // docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵. Test branch only, not to
-// be merged. Right-click the bench with the weapon in hand. The upper row is
+// be merged. Right-click the bench with the weapon in hand: the camera goes to
+// the bench and the forms float round it as discs (client_scripts/
+// eg_transform_bench_scene.js), which tell this script what goes where. Sneaking
+// opens the plain screen instead, which needs no camera. There the upper row is
 // what it carries, in the order of the wheel; click one to pick that place, then
 // click a form in the lower row to put it there. A form that is carried already
 // changes places with it, so there are always four different ones. Every click
@@ -88,8 +91,9 @@ function vlPick(gui, player, state, place) {
   vlPaint(gui, player, state)
 }
 
-// Returns false when the weapon is no longer in the hand.
-function vlPlace(gui, player, state, number) {
+// Puts a form in a place of the weapon in hand. Returns false when the weapon is
+// no longer there; a form the player has not learned changes nothing.
+function vlSet(player, place, number) {
   const held = player.getMainHandItem()
   const found = vfFind(held)
   if (!found || !found.set[number]) return false
@@ -97,13 +101,18 @@ function vlPlace(gui, player, state, number) {
   if (known.indexOf(number) < 0) return true
   const list = vfLoadout(held, found.set.length, known)
   const at = list.indexOf(number)
-  if (at === state.place) return true
-  if (at >= 0) list[at] = list[state.place]
-  list[state.place] = number
+  if (at === place || !(place >= 0 && place < list.length)) return true
+  if (at >= 0) list[at] = list[place]
+  list[place] = number
   vfWriteLoadout(held, list)
   // the form in hand was taken out: hold the new one instead
   if (list.indexOf(found.index) < 0) vfChange(player, number)
   vlSound(player, 'minecraft:block.smithing_table.use', 0.8, 1.2)
+  return true
+}
+
+function vlPlace(gui, player, state, number) {
+  if (!vlSet(player, state.place, number)) return false
   vlPaint(gui, player, state)
   return true
 }
@@ -147,6 +156,41 @@ function vlOpen(player) {
   player.openMenu(new VL_PROVIDER((id, inventory, who) => new VL_MENU(id, gui), gui.title))
 }
 
+// ---- the discs
+// player uuid -> the bench they opened. What the client asks for counts only
+// near that bench, while it stands.
+const vlAt = {}
+const VL_REACH = 5
+
+function vlScene(player, block) {
+  const x = player.getX() - block.x - 0.5
+  const z = player.getZ() - block.z - 0.5
+  const dx = Math.abs(x) > Math.abs(z) ? (x > 0 ? 1 : -1) : 0
+  const dz = dx === 0 ? (z > 0 ? 1 : -1) : 0
+  vlAt[String(player.getStringUuid())] = { x: block.x, y: block.y, z: block.z, dimension: String(player.level.dimension) }
+  player.sendData('egsf_forms_scene', { x: block.x, y: block.y, z: block.z, dx: dx, dz: dz })
+  vlSound(player, 'minecraft:block.beacon.ambient', 0.8, 1.6)
+}
+
+function vlNearBench(player) {
+  const at = vlAt[String(player.getStringUuid())]
+  if (!at || at.dimension !== String(player.level.dimension)) return false
+  const x = player.getX() - at.x - 0.5
+  const y = player.getY() - at.y
+  const z = player.getZ() - at.z - 0.5
+  return x * x + y * y + z * z <= VL_REACH * VL_REACH && String(player.level.getBlock(at.x, at.y, at.z).id) === VL_BENCH
+}
+
+// form -1: only the click of picking a place.
+function vlAsked(player, place, number) {
+  if (!vlNearBench(player) || !player.isAlive()) return
+  if (number < 0) return vlSound(player, 'minecraft:ui.button.click', 0.5, 1.2)
+  if (vfStateOf(player).busy > player.getServer().getTickCount()) return
+  vlSet(player, place, number)
+}
+
+NetworkEvents.dataReceived('egsf_forms_place', event => vlGuard('discs', () => vlAsked(event.player, event.data.getInt('place'), event.data.getInt('form'))))
+
 // Cancelling the click on the block does not stop the weapon's own right
 // click, which arrives right after it: see eg_guild_repair.js. The skills ask
 // vlAtBench first.
@@ -159,8 +203,12 @@ function vlAtBench(player) {
 
 function vlClicked(event) {
   const player = event.player
-  vlClicks[String(player.getStringUuid())] = player.getServer().getTickCount()
-  if (String(event.hand) !== 'MAIN_HAND') return
+  const uuid = String(player.getStringUuid())
+  const now = player.getServer().getTickCount()
+  // a held button clicks every 4 ticks
+  const held = vlClicks[uuid] !== undefined && now - vlClicks[uuid] <= 5
+  vlClicks[uuid] = now
+  if (String(event.hand) !== 'MAIN_HAND' || held) return
   if (!vfFind(player.getMainHandItem())) {
     player.setStatusMessage(Text.gold('[鍛造部] 拿著變形神兵點配置台，就能選要帶哪四個型態。'))
     return
@@ -170,7 +218,8 @@ function vlClicked(event) {
     return
   }
   if (vfStateOf(player).busy > player.getServer().getTickCount()) return
-  vlOpen(player)
+  if (player.isShiftKeyDown()) vlOpen(player)
+  else vlScene(player, event.block)
 }
 
 BlockEvents.rightClicked(VL_BENCH, event => {
