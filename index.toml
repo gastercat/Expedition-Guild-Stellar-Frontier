@@ -1470,7 +1470,7 @@ hash = "ca699a15fbf78e500648712abb68bf28cb859eb4c49023637cc8e6a5b30f19d8"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_spin.json"
-hash = "7f21ab7b60f3fc5532dc32cac523770402f8d34cedd42887ad30dad2852dcb66"
+hash = "d8aec538b1d760ad42f398f9feacc3f35d7aefc9d5c39543dc517e56a0e020fa"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_spread.json"
@@ -1482,7 +1482,7 @@ hash = "797b549d63010c1d3ae2749bb82063ddd4696fdec9550c8f5220f27042225ebb"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_sweep.json"
-hash = "4958614d3fd0fc19d47151805bbd688a72016ccfef138277f3225d95b5bad1a8"
+hash = "dba6f5dc160d1eed9a1c771ba62fc8f984eb61dad42f70cfd0294737412fd638"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_undock.json"

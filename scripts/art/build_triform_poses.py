@@ -27,21 +27,26 @@ BOXES = {'torso': ((-4, 0, -2), (4, 12, 2)), 'head': ((-4, -8, -4), (4, 0, 4)),
 
 # tick: turn of the body, lean forward, right arm (side, down), blade (side,
 # down), step (front leg, back leg). The blow lands at tick 10 (SK_WINDUP).
+# In every move that turns, the blade goes first and the body follows, upright:
+# a body that leans while it turns carries the head round in a circle (Project
+# Maintainer, 2026-12-20). Leaning is for the wind-up and the end.
 SWEEP = ('greatsword', {
     6: (48, -4, (63, 1), (128, -16), (0.15, 0.15)),
-    8: (56, -2, (84, 5), (150, -12), (0.25, 0.25)),
-    9: (30, 8, (62, 12), (96, -2), (0.5, 0.45)),
-    10: (-2, 14, (12, 16), (36, 4), (0.65, 0.55)),
-    11: (-34, 16, (-12, 18), (-34, 6), (0.65, 0.55)),
-    13: (-60, 12, (-52, 12), (-100, 0), (0.6, 0.5)),
-    17: (-66, 8, (-58, 4), (-122, -10), (0.5, 0.4)),
-    22: (-25, 4, (-15, 30), (-50, -20), (0.2, 0.2))}, 22, 28)
+    8: (56, 4, (84, 5), (150, -12), (0.25, 0.25)),
+    9: (42, 2, (64, 12), (96, -2), (0.5, 0.45)),
+    10: (9, 0, (12, 4), (36, 4), (0.65, 0.55)),
+    11: (-20, 0, (-17, 17), (-34, 6), (0.65, 0.55)),
+    13: (-54, 0, (-52, 12), (-100, 0), (0.6, 0.5)),
+    17: (-66, 4, (-58, 4), (-122, -10), (0.5, 0.4)),
+    22: (-25, 3, (-15, 30), (-50, -20), (0.2, 0.2))}, 22, 28)
 SPIN = ('greatsword', {
     6: (50, 0, (64, 8), (130, -14), (0.2, 0.2)),
-    8: (58, 4, (86, 8), (150, -8), (0.3, 0.3)),
-    **{9 + i: (34 - 62 * i, 10, (56 - 62 * i, 14), (100 - 62 * i, 2), (0.35, 0.35)) for i in range(7)},
-    17: (-385, 8, (-392, 10), (-430, -4), (0.45, 0.4)),
-    23: (-372, 4, (-372, 23), (-405, -20), (0.2, 0.2))}, 23, 29)
+    8: (48, 4, (74, 8), (150, -8), (0.3, 0.3)),
+    **{9 + i: (min(50, 76 - 62 * i), 0, (57 - 62 * i, 13), (100 - 62 * i, 2),
+               (round(.4 * math.cos(math.pi * i / 3), 3),) * 2) for i in range(7)},
+    16: (-340, 0, (-334, 12), (-351, -1), (0.1, 0)),
+    17: (-380, 0, (-392, 10), (-430, -4), (0.45, 0.4)),
+    23: (-372, 2, (-372, 23), (-405, -20), (0.2, 0.2))}, 23, 29)
 HAUL = ('claw_spear', {
     5: (36, -4, (75, 48), (2, 0), (0.2, 0.2)),
     8: (46, -6, (96, 51), (0, -2), (0.3, 0.35)),
@@ -51,9 +56,7 @@ HAUL = ('claw_spear', {
     16: (44, -12, (90, 50), (0, -26), (0.4, 0.45)),
     19: (48, -12, (88, 50), (0, -28), (0.4, 0.4)),
     24: (20, 0, (62, 53), (2, -20), (0.15, 0.15))}, 24, 30)
-# Two turns with the chain out, 51 degrees a tick. The blade goes first and the
-# body follows: upright, because a body that leans while it turns carries the
-# head round in a circle (Project Maintainer, 2026-12-20). The feet step along.
+# Two turns with the chain out, 51 degrees a tick. The feet step along.
 WHIRL = ('chain_blade_out_4', {
     5: (48, 0, (62, 8), (128, -12), (0.2, 0.2)),
     8: (60, 4, (84, 8), (150, -6), (0.3, 0.3)),
@@ -81,7 +84,7 @@ REAP = ('scythe', {
     18: (-58, 3, (-62, -2), (-132, -26), (0.45, 0.4)),
     24: (-19, 2, (-14, 30), (-50, -24), (0.15, 0.15))}, 24, 30)
 SKILLS = {'sweep': SWEEP, 'spin': SPIN, 'haul': HAUL, 'whirl': WHIRL, 'plant': PLANT, 'reap': REAP}
-FEET = {'whirl': (60, -728, -720)}     # the body's first and last turn, and the feet's: they go round with it
+FEET = {'whirl': (60, -728, -720), 'spin': (60, -372, -360)}     # the body's first and last turn, and the feet's: they go round with it
 
 
 def rx(a): c, s = math.cos(a), math.sin(a); return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
