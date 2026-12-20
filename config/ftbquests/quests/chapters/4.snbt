@@ -8,12 +8,16 @@
 	quest_links: [ ]
 	quests: [{
 		dependencies: ["3C00000000000001"]
-		description: ["Naga 倒下的消息傳開了，附近的怪物開始盯上公會。與其等牠們半夜來敲門，公會決定先下手：發一張討伐令，你們自己挑時間、挑地點打開裂隙，讓牠們一波一波衝過來，然後守住。這一章就這麼一件事，但不簡單：打到第五波，亡者大軍的指揮官會親自出場。"]
+		description: ["Naga 倒下的消息傳開了，附近的怪物開始盯上公會。與其等牠們半夜來敲門，公會決定先下手：發一張討伐令，你們自己挑時間、挑地點打開裂隙，讓牠們一波一波衝過來，然後守住。這一章就這麼一件事，但不簡單：打到第五波，亡者大軍的指揮官會親自出場。", "領完獎勵會拿到一面公會旗和一張空白藍圖。旗子插在你們要守的地方，藍圖交給工程部。"]
 		icon: "minecraft:white_banner"
 		id: "4A00000000000001"
 		rewards: [{
 			id: "6E00000000000401"
 			item: "minecraft:white_banner"
+			type: "item"
+		}, {
+			id: "4B00000000000001"
+			item: "create:empty_schematic"
 			type: "item"
 		}, {
 			auto: "enabled"
@@ -137,35 +141,29 @@
 		y: 3.6d
 	}, {
 		dependencies: ["4A00000000000001"]
-		description: ["裂隙的怪會從門邊一路往你們衝，有一圈牆擋著，前鋒才守得住缺口，銃士和奧術師也有地方站。木頭牆擋不住幾下，這次請用石頭蓋。梯子留給自己人上牆頂用。"]
-		icon: "minecraft:stone_bricks"
+		description: ["裂隙的怪會從門邊一路往你們衝，有一道牆擋著，前鋒才守得住缺口，銃士和奧術師也有地方站。工程部畫好了守城工事：中間一個三格寬的缺口，牆頂能走人，兩邊各一座塔樓，後面留了台座插旗子。", "", "空白藍圖放進藍圖桌，選 eg_defense_post，拿到後對地面右鍵擺位置，再交給藍圖加農炮，旁邊的箱子放材料和火藥就會自己蓋。大約要 450 塊石磚、130 塊圓石、100 塊安山岩，占地 29×11、高 11 格。沒有加農炮就自己動手，蓋成自己喜歡的樣子也算數，木頭牆擋不住幾下就是了。", "", "門要開在牆的正前方大約 12 格：怪會在門的四周 8 格內冒出來，太近的話會直接出現在牆裡面。蓋好之後把公會旗插上去，對著旗子看一秒，工程部就算驗收了。第五波的砲兵會炸牆，火藥留一點給加農炮補洞。"]
+		icon: "minecraft:white_banner"
 		id: "618D2C3970690F6B"
 		rewards: [{
-			count: 32
-			id: "6E00000000000403"
-			item: "minecraft:stone_bricks"
+			count: 16
+			id: "4B00000000000011"
+			item: "minecraft:gunpowder"
+			type: "item"
+		}, {
+			count: 3
+			id: "4B00000000000012"
+			item: "egsf:star_coin"
 			type: "item"
 		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
-			count: 32
-			id: "6E00000000000404"
-			item: "minecraft:stone_bricks"
-			title: "準備 32 塊石磚"
-			type: "item"
-		}, {
-			count: 64
-			id: "6E00000000000405"
-			item: "minecraft:cobblestone"
-			title: "準備 64 塊圓石"
-			type: "item"
-		}, {
-			count: 8
-			id: "6E00000000000406"
-			item: "minecraft:ladder"
-			title: "準備 8 個梯子"
-			type: "item"
+			id: "4B00000000000010"
+			observe_type: 1
+			timer: 20L
+			title: "看著插好的公會旗"
+			to_observe: "minecraft:banners"
+			type: "observation"
 		}]
 		title: "工程部：築牆"
 		x: 1.5d
@@ -366,41 +364,29 @@
 		y: 0.0d
 	}, {
 		dependencies: ["4A00000000000001"]
-		description: ["裂隙不會等你回家吃飯。熱湯、火把和營火都先擺在牆後面，誰餓了就自己拿。菜湯用烹飪鍋煮：胡蘿蔔、馬鈴薯、甜菜根加一片高麗菜，碗也要準備好。"]
-		icon: "minecraft:campfire"
+		description: ["裂隙不會等你回家吃飯。炊事部的答案是一口不用人顧的大鍋，熱湯煮好自己進箱子，誰餓了誰拿。", "", "從下往上疊三樣：點著的營火、漏斗、烹飪鍋。漏斗會把熱氣往上傳，煮好的湯也從它流進旁邊的箱子，放漏斗時對著箱子按，嘴就會朝那邊。鍋子上面再放一個漏斗餵食材，側面放一個漏斗餵碗，嘴要朝著鍋子。", "", "菜湯要胡蘿蔔、馬鈴薯、甜菜根和高麗菜各一份。四種丟進上面的漏斗，碗丟進側面的漏斗，箱子裡收滿 12 碗就拿來驗收。炊事部再送一整顆南瓜餡，擺在牆後面，拿碗對著它按右鍵就能盛。"]
+		icon: "farmersdelight:vegetable_soup"
 		id: "63D174E951A08B2D"
 		rewards: [{
-			count: 4
-			id: "6E0000000000040F"
-			item: "farmersdelight:beef_stew"
+			id: "4B00000000000021"
+			item: "farmersdelight:stuffed_pumpkin_block"
 			type: "item"
 		}, {
 			count: 8
-			id: "6E00000000000410"
+			id: "4B00000000000022"
 			item: "minecraft:coal"
 			type: "item"
 		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
-			count: 4
-			id: "6E00000000000411"
+			count: 12
+			id: "4B00000000000020"
 			item: "farmersdelight:vegetable_soup"
-			title: "煮 4 碗菜湯"
-			type: "item"
-		}, {
-			count: 32
-			id: "6E00000000000412"
-			item: "minecraft:torch"
-			title: "準備 32 支火把"
-			type: "item"
-		}, {
-			id: "6E00000000000413"
-			item: "minecraft:campfire"
-			title: "準備一個營火"
+			title: "煮 12 碗菜湯"
 			type: "item"
 		}]
-		title: "炊事部：長夜補給"
+		title: "炊事部：守夜大鍋飯"
 		x: 1.5d
 		y: 2.4d
 	}, {

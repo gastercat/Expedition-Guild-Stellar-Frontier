@@ -478,20 +478,70 @@
 		y: 0.0d
 	}, {
 		dependencies: ["3E0000000000000B"]
-		description: ["Naga 的庭院是一圈長滿樹籬的石磚廣場，牠就盤在裡面。走進庭院就算找到了。開打前先分好工：前鋒吹戰號角把牠拉住，銃士躲在庭院邊緣的石柱後面開槍，奧術師用遲緩拖慢牠、前鋒血少了就補。真的打不過就撕回城卷軸，別硬撐。"]
+		description: ["Naga 的庭院是一圈長滿樹籬的石磚廣場，牠就盤在裡面。走進庭院就算找到了。開打前先分好工：前鋒吹戰號角把牠拉住，銃士躲在庭院邊緣的石柱後面開槍，奧術師用遲緩拖慢牠、前鋒血少了就補。真的打不過就撕回城卷軸，別硬撐。", "軍需處的人一路跟到庭院門口，扛著開戰補給讓你挑一份：喝了比較耐打的橡膚藥劑、子彈，或是補法力的藥水。現在就用得到，別捨不得。"]
 		icon: "minecraft:mossy_stone_bricks"
 		id: "3E0000000000000E"
 		rewards: [{
-			count: 2
-			id: "3E0000000000000F"
-			item: {
-				Count: 1
-				id: "minecraft:potion"
-				tag: {
-					Potion: "minecraft:healing"
-				}
+			id: "3E00000000000021"
+			table_data: {
+				rewards: [{
+					count: 2
+					id: "3E00000000000022"
+					item: "irons_spellbooks:oakskin_elixir"
+					title: "前鋒：橡膚藥劑 2 瓶"
+					type: "item"
+				}, {
+					count: 60
+					id: "3E00000000000023"
+					item: {
+						Count: 1
+						id: "tacz:ammo"
+						tag: {
+							AmmoId: "tacz:9mm"
+						}
+					}
+					title: "銃士：9mm 60 發"
+					type: "item"
+				}, {
+					count: 18
+					id: "3E00000000000024"
+					item: {
+						Count: 1
+						id: "tacz:ammo"
+						tag: {
+							AmmoId: "tacz:12g"
+						}
+					}
+					title: "銃士：12 鉛徑 18 發"
+					type: "item"
+				}, {
+					count: 45
+					id: "3E00000000000025"
+					item: {
+						Count: 1
+						id: "tacz:ammo"
+						tag: {
+							AmmoId: "tacz:45acp"
+						}
+					}
+					title: "銃士：.45 ACP 45 發"
+					type: "item"
+				}, {
+					count: 4
+					id: "3E00000000000026"
+					item: {
+						Count: 1
+						id: "minecraft:potion"
+						tag: {
+							Potion: "irons_spellbooks:instant_mana_two"
+						}
+					}
+					title: "奧術師：法力藥水 4 瓶"
+					type: "item"
+				}]
 			}
-			type: "item"
+			title: "開戰補給：挑一份"
+			type: "choice"
 		}]
 		shape: "circle"
 		size: 0.9d
