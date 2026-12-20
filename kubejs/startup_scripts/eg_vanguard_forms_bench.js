@@ -1,7 +1,8 @@
-// Expedition Guild: PROBE, the transform bench and what a weapon carries
+// Expedition Guild: the transform bench and what a weapon carries
 //
-// docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵. Test branch only, not to
-// be merged. A weapon carries four of its set's forms, in the order the player
+// docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵.
+// Players cannot get the weapon yet: its quests come later.
+// A weapon carries four of its set's forms, in the order the player
 // put them (Project Maintainer, 2026-12-19). The choice is made at this block
 // (server_scripts/eg_vanguard_forms_bench.js) and not in the field, so it is a
 // decision before the fight. It is text on the weapon, EgForms:"0,1,2,3", the

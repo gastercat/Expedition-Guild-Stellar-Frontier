@@ -1,6 +1,7 @@
-// Expedition Guild: PROBE, the hooks of the transform bench's discs
+// Expedition Guild: the hooks of the transform bench's discs
 //
-// docs/design/11_EGSF_Guild_Arsenal.md §10. Test branch only, not to be merged.
+// docs/design/11_EGSF_Guild_Arsenal.md §10.
+// Players cannot get the weapon yet: its quests come later.
 // The discs: client_scripts/eg_transform_bench_scene.js, called through global
 // as in eg_vanguard_forms_wheel.js. While they are up the rest of the HUD is not
 // drawn, and the mouse belongs to them.

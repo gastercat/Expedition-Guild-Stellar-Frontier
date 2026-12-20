@@ -1,6 +1,6 @@
-// Expedition Guild: PROBE, the hooks of the repair bench's scene
+// Expedition Guild: the hooks of the repair bench's scene
 //
-// docs/design/11_EGSF_Guild_Arsenal.md §10. Test branch only, not to be merged.
+// docs/design/11_EGSF_Guild_Arsenal.md §10.
 // Repairing at the guild repair bench plays a short scene: the camera leans in,
 // the weapon lies on the bench and the player hammers it. The idea of working
 // at a bench with one's own hands is that of Cinematic Interactions (All Rights

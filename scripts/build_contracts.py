@@ -343,6 +343,15 @@ SHOP_LATE = [
 ]
 
 
+# 變形神兵的任務還沒做，玩家拿不到，箭匣買了也沒有用。任務做好就改成 True 再跑一次這支 script。
+# 分類是 SHOP_LATE 的最後一個，收起來不會動到別的 ID。
+FORMS_OUT = False
+FORM_SHOP = "軍械部：落日箭匣"
+if not FORMS_OUT:
+    assert SHOP_LATE[-1][0] == FORM_SHOP
+    SHOP_LATE = SHOP_LATE[:-1]
+
+
 # 軍需處的版面：(分類頭的 x, 由上往下的分類)。左邊是大家都會買的，右邊是三職業的進修。
 QM_LAYOUT = [
     (-6.4, ["補給課", "背包工坊", "藥劑櫃", "書架印記"]),
@@ -350,6 +359,8 @@ QM_LAYOUT = [
            "軍械部：保底彈藥", "軍械部：擴容彈匣", "軍械部：配件課", "軍械部：落日箭匣", "奧術院：基礎進修", "奧術院：進階進修",
            "奧術院：墨水櫃"]),
 ]
+if not FORMS_OUT:
+    QM_LAYOUT = [(x, [c for c in cats if c != FORM_SHOP]) for x, cats in QM_LAYOUT]
 
 # (部門, 開放的前置任務, 進駐的設施, 部門公告, 合約…)
 # 前置是後勤設施的進駐任務（scripts/build_facilities.py，2026-12-12 起）：設施蓋好、

@@ -1,4 +1,4 @@
-"""PROTOTYPE: 變形神兵 · 落日 as a TaCZ gun, egsf:setting_sun.
+"""變形神兵 · 落日 as a TaCZ gun, egsf:setting_sun.
 
 Usage, from the repo root (needs Pillow and numpy; run without -I):
   python3 scripts/art/build_setting_sun_gun.py <forms sheet> <crossbow sheet> <Helldivers gun pack zip>

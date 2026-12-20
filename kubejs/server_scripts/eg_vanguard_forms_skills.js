@@ -1,7 +1,8 @@
-// Expedition Guild: PROBE, the bound shield and the three skills
+// Expedition Guild: the bound shield and the three skills
 //
-// docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵. Test branch only, not to
-// be merged. Switching is in eg_vanguard_forms.js (vfFind, vfStateOf).
+// docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵.
+// Players cannot get the weapon yet: its quests come later.
+// Switching is in eg_vanguard_forms.js (vfFind, vfStateOf).
 //
 // The loop: blocking and the thrust fill the charge, the sweep spends it.
 // - Sword and shield, hold right click: block. A blocked hit gives 1 charge,

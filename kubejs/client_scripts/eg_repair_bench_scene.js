@@ -1,6 +1,6 @@
-// Expedition Guild: PROBE, the repair bench's scene on the client
+// Expedition Guild: the repair bench's scene on the client
 //
-// docs/design/11_EGSF_Guild_Arsenal.md §10. Test branch only, not to be merged.
+// docs/design/11_EGSF_Guild_Arsenal.md §10.
 // server_scripts/eg_guild_repair.js tells every client near who repairs where.
 // The repair is done by then: this only shows it, so leaving early costs
 // nothing.

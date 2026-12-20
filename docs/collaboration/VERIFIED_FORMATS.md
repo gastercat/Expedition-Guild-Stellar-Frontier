@@ -788,6 +788,15 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 「每個玩家只加一次」要用 `getPlayerAnimLayer(player)` 回傳的 `AnimationStack` 當 `WeakHashMap` 的鑰匙，不要用玩家。`Entity#equals` 只比 ID，重生後的玩家沿用舊 ID（1.20.1 javap），會拿到舊身體上的動作層，動作不見又沒有錯誤訊息。
 - 只在 client 發生，`ClientEvents.tick` 裡把 `player.level.getPlayers()` 每個人都檢查一次，其他玩家的動作才看得到。不要寫 `level.players()`：KubeJS 的 `getPlayers()` 讓 `players` 變成清單，呼叫它會丟 `TypeError`，姿勢不會播（#321 修正，2026-12-20 Project Maintainer 遊戲內確認；CI 的 `check_kubejs_rhino.py` 會檢查）。dedicated server 不載入 client script，本機驗證看不到。
 
+## 鏡頭運鏡與取代 HUD 的介面（KubeJS）
+
+2026-12-20 Project Maintainer 單人遊戲內確認（`eg_repair_bench_scene.js`、`eg_transform_bench_scene.js`，client 與 startup 各一份）。事件在 startup script 登記，再透過 `global` 呼叫 client script。
+
+- 移動鏡頭：`ViewportEvent$ComputeCameraAngles` 裡用 `event.setYaw`／`setPitch`，位置用 `event.getCamera().move(前, 上, 左)`。`Camera#move` 在原版不公開，是 Ice and Fire CE 與 Cataclysm 的 access transformer 打開的；世界座標的位移要投影到 `getLookVector`、`getUpVector`、`getLeftVector`。
+- 只在畫面上換掉手上的物品：`RenderPlayerEvent$Pre` 把鎚子放進選取的格子，`$Post` 馬上還原，每 tick 再補還原一次。第一人稱的手用 `RenderHandEvent` 取消。
+- 取代 HUD：在 `RenderGuiEvent$Pre` 畫完自己的東西再 `setCanceled(true)`，其他 HUD 就不畫。滑鼠用 `mouseHandler.releaseMouse()` 放開。
+- 點擊：`InputEvent$MouseButton$Pre` 只取消按下（`getAction() === 1`）。放開也取消的話，遊戲會以為那個鍵一直按著。
+
 ## 從 KubeJS 啟用資源包（client script）
 
 2026-12-12 寫在 `kubejs/client_scripts/eg_chinese_bridge_enable.js`，Project Maintainer 用新的實例遊戲內確認（#243）：第一次進世界重新載入一次，ChineseBridge 轉的 Apotheosis 變成中文；退出再進一次不會再重新載入。來源是 kubejs-forge-2001.6.5 `ClientEvents` 的 javap、1.20.1 官方 Mojang mappings，以及 client jar 裡 `Options#updateResourcePacks` 的 bytecode。

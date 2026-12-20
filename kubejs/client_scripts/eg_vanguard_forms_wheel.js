@@ -1,7 +1,8 @@
-// Expedition Guild: PROBE, the transform wheel
+// Expedition Guild: the transform wheel
 //
-// docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵. Test branch only, not to
-// be merged. Hold the key (startup_scripts/eg_vanguard_forms_wheel.js) with the
+// docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵.
+// Players cannot get the weapon yet: its quests come later.
+// Hold the key (startup_scripts/eg_vanguard_forms_wheel.js) with the
 // weapon in hand, point at a form, let go. Letting go in the middle changes
 // nothing. Sneak + F still goes to the next form.
 //

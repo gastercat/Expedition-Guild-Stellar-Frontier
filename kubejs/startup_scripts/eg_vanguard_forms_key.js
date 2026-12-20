@@ -1,7 +1,8 @@
-// Expedition Guild: PROBE, the key that switches a Vanguard weapon's form
+// Expedition Guild: the key that switches a Vanguard weapon's form
 //
-// docs/design/11_EGSF_Guild_Arsenal.md §2 單線三型態. Test branch only, not to
-// be merged (Project Maintainer, 2026-12-19). Sneak + the swap-hands key (F)
+// docs/design/11_EGSF_Guild_Arsenal.md §2 單線三型態.
+// Players cannot get the weapon yet: its quests come later.
+// Sneak + the swap-hands key (F)
 // switches the weapon in the main hand. The switch itself is in
 // server_scripts/eg_vanguard_forms.js, which puts its function in global:
 // vanilla method names may not resolve in a startup script.

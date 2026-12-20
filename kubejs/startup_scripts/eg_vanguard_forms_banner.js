@@ -1,7 +1,8 @@
-// Expedition Guild: PROBE, the damage bonus near a planted banner
+// Expedition Guild: the damage bonus near a planted banner
 //
-// docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵. Test branch only, not to
-// be merged. server_scripts/eg_vanguard_forms_skills.js keeps the players who
+// docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵.
+// Players cannot get the weapon yet: its quests come later.
+// server_scripts/eg_vanguard_forms_skills.js keeps the players who
 // stand near a banner in global.EG_BANNER, with their bonus, and in
 // global.EG_BANNER_GUARD, with the share of damage they are spared. Every kind of
 // damage a player deals counts: blades, guns and spells. It multiplies with the

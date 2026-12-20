@@ -1,7 +1,8 @@
-// Expedition Guild: PROBE, the change between forms, as item model steps
+// Expedition Guild: the change between forms, as item model steps
 //
-// docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵. Test branch only, not to
-// be merged. The three weapon models (assets/egsf/models/item/triform_*.json) list
+// docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵.
+// Players cannot get the weapon yet: its quests come later.
+// The three weapon models (assets/egsf/models/item/triform_*.json) list
 // 14 steps each as overrides on egsf:form_morph, written by
 // scripts/art/build_triform.py --pack. The value comes from
 // client_scripts/eg_vanguard_forms_morph.js, through global: vanilla method
@@ -19,7 +20,7 @@ global.EG_FORM_SETS = [
     { id: 'egsf:triform_greatsword', name: '碎星', source: 'Ch1 登記前鋒', note: '右鍵橫掃，用掉所有充能', click: 'minecraft:block.anvil.place player @a[distance=..12] ~ ~ ~ 0.35 1.7', damage: 21, speed: -3 },
     { id: 'egsf:triform_spear', name: '裂空', source: 'Ch2 公會配給', note: '右鍵突刺，把敵人抓過來', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.1', damage: 15.92, speed: -2.7 },
     // the first extra form (Project Maintainer, 2026-12-19): from the Chapter 5
-    // 燎原, whose name it keeps, always unlocked in this probe. Its fire makes up
+    // 燎原, whose name it keeps. Its fire makes up
     // for the lower damage (SK_FIRE in eg_vanguard_forms_skills.js).
     { id: 'egsf:triform_chain', name: '燎原', source: 'Ch5 打完火龍，用龍骨鍛造', note: '右鍵甩鎖，第一圈點燃，第二圈引爆', click: 'minecraft:block.chain.place player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 14.2, speed: -2.7 },
     // the second extra form: from the Chapter 6 星焰, whose name it keeps

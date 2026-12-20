@@ -117,7 +117,7 @@ function rbFinish(player, block, text) {
   player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run particle minecraft:end_rod ${block.x + 0.5} ${block.y + 1.1} ${block.z + 0.5} 0.2 0.2 0.2 0.05 14`)
 }
 
-// ---- PROBE: the scene
+// ---- the scene
 // The repair is done when it starts; this is for show. The weapon lies on the
 // bench as an item display, which everybody sees, for RB_SCENE.ticks; the
 // camera and the hammering are in client_scripts/eg_repair_bench_scene.js.

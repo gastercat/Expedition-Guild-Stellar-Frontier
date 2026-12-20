@@ -1,4 +1,4 @@
-"""PROTOTYPE: the Vanguard's transforming weapon, one set of parts in three forms.
+"""The Vanguard's transforming weapon, one set of parts in three forms.
 
 Usage, from the repo root (needs Pillow and numpy; run without -I):
   python3 scripts/art/build_triform.py <forms sheet> <crossbow sheet> <output folder> [--pack]
@@ -1133,7 +1133,7 @@ def light_frames(b, tier='F'):
 
 # ---- the probe's models --------------------------------------------------------
 # item of each form, and where the hand holds it (model y, at x = z = 8)
-PROBE = [('sword_shield', 'egsf:triform_sword', -9.5), ('greatsword', 'egsf:triform_greatsword', -9.5),
+GAME_FORMS = [('sword_shield', 'egsf:triform_sword', -9.5), ('greatsword', 'egsf:triform_greatsword', -9.5),
          ('claw_spear', 'egsf:triform_spear', -4.5), ('chain_blade', 'egsf:triform_chain', GRIP_AT),
          ('banner_spear', 'egsf:triform_banner', -4.5), ('scythe', 'egsf:triform_scythe', -9),      # near the foot, or it cuts through the body in a swing
          ('crossbow', 'egsf:triform_crossbow', -3.5)]     # behind the nut, the hilt is its stock
@@ -1171,10 +1171,10 @@ def flat_display(shown, form, grip, k):
 
 
 def path(a, b):
-    """The 14 step models for a change from form a to form b (numbers in PROBE).
+    """The 14 step models for a change from form a to form b (numbers in GAME_FORMS).
     The greatsword is the hub: an extra form closes into it and opens again, so
     each needs only its own steps."""
-    names = [n for n, _, _ in PROBE]
+    names = [n for n, _, _ in GAME_FORMS]
     own = {(0, 1): 1, (1, 2): 2, (2, 0): 0, **{(1, n): n for n in range(3, len(names))}}
     if (a, b) in own:
         return [f'{names[own[a, b]]}_{s}' for s in range(1, STEPS)]
@@ -1280,9 +1280,9 @@ def write_pack(b):
     rest = {'sword_shield': {**{n: None for n in SHIELD}, **change(2, 1), **{n: None for n in SHIELD}},
             'greatsword': FORMS['greatsword'], 'claw_spear': FORMS['claw_spear'], 'chain_blade': FORMS['chain_blade'],
             'banner_spear': waving(FORMS['banner_spear'], 0), 'scythe': FORMS['scythe'], 'crossbow': FORMS['crossbow']}
-    ends = {n: (grip, *extent(to_model(b, rest[n]))) for n, _, grip in PROBE}
-    for i, (name, item, grip) in enumerate(PROBE):
-        before = PROBE[i - 1 if i < 3 else 1][0]    # the form its own steps start from
+    ends = {n: (grip, *extent(to_model(b, rest[n]))) for n, _, grip in GAME_FORMS}
+    for i, (name, item, grip) in enumerate(GAME_FORMS):
+        before = GAME_FORMS[i - 1 if i < 3 else 1][0]    # the form its own steps start from
         for s in range(1, STEPS):
             k = ease(s / STEPS)
             now = [p + (q - p) * k for p, q in zip(ends[before], ends[name])]
@@ -1295,7 +1295,7 @@ def write_pack(b):
         save('egsf', f'triform/{name}', game_model(b, rest[name], still))
         tint(name)
         groups = [({'egsf:form_from': max(0, round(a / 10 - .05, 2)), 'egsf:form_morph': round(s / STEPS - .02, 3)}, model)
-                  for a in range(len(PROBE)) if a != i for s, model in enumerate(path(a, i), 1)]
+                  for a in range(len(GAME_FORMS)) if a != i for s, model in enumerate(path(a, i), 1)]
         if name == 'chain_blade':
             for n, out in enumerate(WHIP, 1):
                 long, low, small = packed(to_model(b, stretched(out)), grip)

@@ -146,7 +146,7 @@ hash = "ef5bd271d96f9652641761fadf6c58a7fb2613aadbc5cd84f80652731280c5e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/quartermaster.snbt"
-hash = "41d96a9066cd7e07ffaa267ff73e9a7f9d86d3ed6897f73baf6cc1d482b90851"
+hash = "3d2d342127e96a503801a166a5173a307b39ac863dd64bb8c23ff961b7352869"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
@@ -2334,7 +2334,7 @@ hash = "16aa9248a67e3c6e410b6f7302a38866090469fabd8e53ebdfa4af3f3b70332b"
 
 [[files]]
 file = "kubejs/client_scripts/eg_repair_bench_scene.js"
-hash = "29c44dee979acf28913fffec8789cdb0597bfdae0a48335525179b88541b2788"
+hash = "ac0e48f34fd2c376fcb69148ef754112796e4ce7ce2da82f44388a830888d092"
 
 [[files]]
 file = "kubejs/client_scripts/eg_repair_bench_sparkle.js"
@@ -2354,19 +2354,19 @@ hash = "db7dbfcd5a86a50b48b77cd03c1d120c7956c7152836e2b9b2152e1cbc7f82c7"
 
 [[files]]
 file = "kubejs/client_scripts/eg_transform_bench_scene.js"
-hash = "c07f8c33f90546e5cdf89edafdad1a6a4cc4cddfbab0c9dea1ce0b7ce91a8df4"
+hash = "b8f3d51c1d541d3695b1cf4bbd5e67550d3dec6585337b46e9bfaa783d536e09"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_morph.js"
-hash = "935bf28fbd54aff4bb02bef0b16f14056f754813815df62ca9807a8b800569dd"
+hash = "ce7c47df08204d0e83efd6350180d901fbd295b68e0f7796e441ebdd10abb14e"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_pose.js"
-hash = "485a61a6677e5094a00d4789945e68cd273d47d0d9bfbfeb27a8baef3dbd90a3"
+hash = "456233bc92dd919ea325f084845e62e0d3a087efd3e7eec6c9114ca85f118cb8"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_wheel.js"
-hash = "433838b86bd39837ab4558f2d1d1fb0cb74362233d70ab13682a298dc57ba70a"
+hash = "e6e285ed13a25420973202344c6d55d3631bd7a0eb1f7014a375e35cfc6f81c9"
 
 [[files]]
 file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
@@ -3854,7 +3854,7 @@ hash = "bc066414c00573e716bf3ff348e26bea40b321a389ec9becad8d04adefcaafb4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_repair.js"
-hash = "deeb5af62413a0854a856d49cec6eeb0c01adb56a209bfd5a06ba9663fdaf3b2"
+hash = "7f1c5d9ed0143aa01bdce0eaac87003b90df2b86d4ddbfc158fc4e42d3eb7f9d"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_tier.js"
@@ -3938,7 +3938,7 @@ hash = "fc3fa593b555d1e5f2a2c72e2b1515f6288b3311f824e8330dfde4f433a8e35e"
 
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_gates.js"
-hash = "a531fe8b73b84c6786fef2b3f51e799491237675d3a9aa0c46ee2c8a0afebe81"
+hash = "7156d9744cc5af269ccbff9e617aaef4560112f1afed1df0e8104d8dca127700"
 
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_mags.js"
@@ -3950,23 +3950,23 @@ hash = "cda659ad8495fb4e24c2488d411b661ddca64ad0b87df64cdd03405c24dd06f6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms.js"
-hash = "d55179dcbd63e6cfe9bd7fe86f63fa3fbaa5fac70f3ea9d8a30e61d6cd4bff62"
+hash = "3b2b4ccc7bfb22762879b6f550c91d5b42dfebb851654f0ae6a778a9b24716eb"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_bench.js"
-hash = "26de7344bee17bbbb6f1d998eee969c7958a19476ddd94e44351e65a7fbb3600"
+hash = "b2868fa18e82c77df991be62d07a5d262b3d6d9e2567f22b4a3833606ac62f25"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_growth.js"
-hash = "da60316d093abd085fb424e31144fdb2f782b60178803a427f7a6d536ba943f1"
+hash = "61c6ebbe4d3218d7c3bec49c9a5ae88daec6e1f5d45564ff8e077b548a61c1ee"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_shoot.js"
-hash = "bec4554cc5f5eb670ab4e579639b173d8ccb99657c346c09bcade4af3309f3ec"
+hash = "c8f85472ecc9bb34329ffb86f793290bfa11463eef0296bb918951838f3302a5"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_skills.js"
-hash = "cb16ec796465c52e74be0b8702f096f922db4dccfa8ffea853af64fc369b286a"
+hash = "c3a25ad71ff9c1469d42745019649607551d7d652fb26838043a1ff0a2ee9998"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
@@ -4046,7 +4046,7 @@ hash = "e829a3118013bbb0207e4c5e417c9c37dd24352fa06d2dcf37b779f62074c4b1"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_repair_bench_scene.js"
-hash = "4f390652ee7d3679831ab1207c852e28a390914b5143867533a801cd1b733eb6"
+hash = "8e70294764bbcebea22878423ab9f3c5de11ff26c7043cd7044d8f14d4705a8a"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_shelf_seals.js"
@@ -4074,35 +4074,35 @@ hash = "267ca2a3b16ac0a776b2a560bb16157defa22f22b850020ec31aad9ec9561335"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_transform_bench_scene.js"
-hash = "6eab3480691d16190f39b63e3104e50688d3477e5eb807840b3c5193aa95514d"
+hash = "76cfcbd5617d42304aa062042ce0f92a52faa41d064286100f217aec8a3ee0e1"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_banner.js"
-hash = "e7de0e0b5f472a8feeb33a91b3904058163fc39772502056cfe0ea609835ac08"
+hash = "2248353e42cbce97e0815413c869a8e6c76d3aae5e40f9ee9e6192f9bce7f43c"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_bench.js"
-hash = "9b14a0088bdad5a270c35f08bdbcc0141e53cb3bbc80e66458f14ce1242b7e30"
+hash = "3c721860d8fdfa25f550a009d0e7cd9162a67748a3a62d28843ea2c94f0536d9"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_growth.js"
-hash = "e366cb6dc801c9e7c09aac919d952f8dc0b5e88cf3a9b48c52b3931c5f32821e"
+hash = "aaa212db1d25f2ee585e3ba606396909d85d97c86c3a143005b848dcd322951c"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_key.js"
-hash = "026d902cf31c6579201caa25e9841f26cc2187a8f8f996b15ffd7c139caedf3c"
+hash = "2dbbbd5f18b08dd549dbfcb7ae41848ef301d92387fde3324b45b4af626ec849"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_model.js"
-hash = "633a87fbf877df8024abffe463a5d44dc92e3411ac52ebbf4adaabc4afc9e930"
+hash = "3f3a98ee64ee14e14af0f4e1a06961c9cc2cc878b4094ade0433d67679e153b8"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_shoot.js"
-hash = "5b4945602e00125058fdccc3cab3c74ab34f3eabf6e9efd8bd4527122534702c"
+hash = "94d3c5e41d168c19877d11f5213f17b6ae5a72b0b7daa41f9a4b53d70164192b"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_wheel.js"
-hash = "60efaa3810f495e895a5f0f04e040e5de7e866dc989ad55595ddb236c311b9e5"
+hash = "87358a2d8318dc5ea6f0f038e0fb60b7aaba513bf8c3548f3792adb3a0e91187"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weak_point_vulnerability.js"
@@ -4920,7 +4920,7 @@ hash = "44a5471a6b8bad72419b65e4bd00dc9d0d58e264546e8e131b781d45392dea5f"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/setting_sun_data.json"
-hash = "7ad4f3516e6060cdc930ff890a4ef13848039838ad67048ea2a5df93070bc74c"
+hash = "42da730b16e40f907460161183d069ac5e4c3fe34e85c75bee45abcc9e55f316"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/thunder_assault_data.json"

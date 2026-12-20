@@ -1,7 +1,8 @@
-// Expedition Guild: PROBE, three forms of one Vanguard weapon
+// Expedition Guild: three forms of one Vanguard weapon
 //
-// docs/design/11_EGSF_Guild_Arsenal.md §2 單線三型態. Test branch only, not to
-// be merged (Project Maintainer, 2026-12-19). The three forms are our own items
+// docs/design/11_EGSF_Guild_Arsenal.md §2 單線三型態.
+// Players cannot get the weapon yet: its quests come later.
+// The three forms are our own items
 // (startup_scripts/eg_vanguard_forms_model.js) with Chapter 4 numbers; the
 // first version borrowed three Simply Swords weapons, whose own right-click
 // abilities were in the way of ours. Skills, charge and the bound shield are in

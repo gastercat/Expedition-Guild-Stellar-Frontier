@@ -86,8 +86,8 @@ def check_models():
 
 
 def check_changes():
-    count = len(forms.PROBE)
-    for to, (name, item, _) in enumerate(forms.PROBE):
+    count = len(forms.GAME_FORMS)
+    for to, (name, item, _) in enumerate(forms.GAME_FORMS):
         for n, tier in enumerate(forms.OPEN):
             for start in range(count):
                 if start == to:
@@ -103,8 +103,8 @@ def check_view():
     line = re.search(r'const VM_FIRST = \{(.*)\}', source).group(1)
     now = {k: (float(a), float(b)) for k, a, b in re.findall(r"'(\d>\d)': \[([\d.]+), ([\d.]+)\]", line)}
     new = {}
-    for a in range(len(forms.PROBE)):
-        for b in range(len(forms.PROBE)):
+    for a in range(len(forms.GAME_FORMS)):
+        for b in range(len(forms.GAME_FORMS)):
             if a == b:
                 continue
             hidden = [covered(m) for m in forms.path(a, b)]

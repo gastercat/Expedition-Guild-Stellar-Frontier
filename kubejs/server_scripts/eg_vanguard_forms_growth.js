@@ -1,7 +1,8 @@
-// Expedition Guild: PROBE, stronger weapons and new forms
+// Expedition Guild: stronger weapons and new forms
 //
-// docs/design/11_EGSF_Guild_Arsenal.md §2 變形神兵的解鎖與成長. Test branch only,
-// not to be merged. The steps are in startup_scripts/eg_vanguard_forms_growth.js.
+// docs/design/11_EGSF_Guild_Arsenal.md §2 變形神兵的解鎖與成長.
+// Players cannot get the weapon yet: its quests come later.
+// The steps are in startup_scripts/eg_vanguard_forms_growth.js.
 //
 // - What counts is who holds the weapon: the wheel, sneak + F and the bench only
 //   offer forms this player has learned. Somebody holding a form they do not

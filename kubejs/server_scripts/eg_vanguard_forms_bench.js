@@ -1,7 +1,8 @@
-// Expedition Guild: PROBE, picking the four forms at the transform bench
+// Expedition Guild: picking the four forms at the transform bench
 //
-// docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵. Test branch only, not to
-// be merged. Right-click the bench with the weapon in hand: the camera goes to
+// docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵.
+// Players cannot get the weapon yet: its quests come later.
+// Right-click the bench with the weapon in hand: the camera goes to
 // the bench and the forms float round it as discs (client_scripts/
 // eg_transform_bench_scene.js), which tell this script what goes where. Sneaking
 // opens the plain screen instead, which needs no camera. There the upper row is

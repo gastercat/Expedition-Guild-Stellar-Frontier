@@ -7,7 +7,7 @@ description: 新增或修改 EG:SF 前鋒的「變形神兵」（永晝、碎星
 
 一把會變形的武器，所有型態共用同一組零件。規則以 [`AGENTS.md`](../../../AGENTS.md) 為準，設計決定以 [`11`](../../../docs/design/11_EGSF_Guild_Arsenal.md) §2 為準，KubeJS 寫法照 [`/kubejs`](../kubejs/SKILL.md)。一般的單一武器外觀用 [`/weapon-model`](../weapon-model/SKILL.md)，不用這份。
 
-**目前狀態**：實作在本機的探針 branch `claude/vanguard-form-probe`，還沒合併。下面的檔案在那條 branch 才齊全，動工前先確認自己在哪條 branch。
+**目前狀態**：武器、配置台與技能都已實作，Project Maintainer 單人試玩過（2026-12-20）。玩家還拿不到：任務還沒做，只有 OP 能用 `/egsf_vanguard` 或 `/give` 測試。
 
 ## 1. 已經定案的規則
 
@@ -224,4 +224,4 @@ node .claude/skills/transforming-weapon/check_wheel.js
 6. 更新 `VM_FIRST`，`check_form.py`、`check_client.js`、`check_wheel.js` 都通過。
 7. 驗證、匯出、更新 `11` §2。新踩到的陷阱補進這份與 `VERIFIED_FORMATS.md`。
 
-還沒做的：Ch1–6 的任務與「舊換新」、配置台的配方、軍需處補發、多人測試。
+還沒做的：Ch1–6 的任務與「舊換新」、配置台的配方、軍需處補發、多人測試。任務做好時，把 `scripts/build_contracts.py` 的 `FORMS_OUT` 改成 `True`，軍需處才會賣箭匣。

@@ -1,4 +1,4 @@
-// PROBE, 變形神兵 · 落日. Based on zeta:crossbow_data (the CB-9 of "[TaCZ]Helldivers:Escalation
+// 變形神兵 · 落日. Based on zeta:crossbow_data (the CB-9 of "[TaCZ]Helldivers:Escalation
 // of freedom" by zeta1918, CC BY-NC-SA 4.0): its reload, draw and aim times, so its animations fit.
 // Guild changes: reloading needs no ammo; damage, fire rate and range are ours. 5 bolts of 50 in
 // 5 x 1.5 s + 3.85 s of reload are 22 a second, the panel DPS of the other forms. The bullet flies

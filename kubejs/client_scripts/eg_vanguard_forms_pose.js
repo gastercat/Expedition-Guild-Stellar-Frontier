@@ -1,7 +1,8 @@
-// Expedition Guild: PROBE, the arms that put the transforming weapon together
+// Expedition Guild: the arms that put the transforming weapon together
 //
-// docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵. Test branch only, not to
-// be merged. When a player in view switches forms, play one of three short
+// docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵.
+// Players cannot get the weapon yet: its quests come later.
+// When a player in view switches forms, play one of three short
 // playerAnimator poses (kubejs/assets/egsf/player_animation/triform_*.json, our
 // own): the left hand brings the shield to the sword, the claws open, or the
 // left hand pulls the shield off again. They run 15 ticks, the same as the
