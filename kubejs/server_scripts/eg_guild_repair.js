@@ -80,6 +80,13 @@ function rbChapter(stack) {
   return gear ? (gear.chapter || 1) : 0
 }
 
+// The transforming weapon while it is a TaCZ gun, which has no durability.
+function rbIsFormGun(stack) {
+  if (stack.isEmpty() || String(stack.getId()) !== RB_GUN) return false
+  const gun = global.EG_GEAR ? global.EG_GEAR.gunOf(stack) : null
+  return !!gun && gun.id === 'egsf:setting_sun'
+}
+
 // The first inventory stack of the cheapest kit that can fix this chapter.
 // Plain index loops with the counters declared up front, as in
 // eg_guild_gear_gem_refund.js (Rhino and block-scoped loop variables).
@@ -112,6 +119,10 @@ function rbRepair(event) {
   const player = event.player
   const held = event.item
   const chapter = rbChapter(held)
+  if (chapter === 0 && rbIsFormGun(held)) {
+    player.setStatusMessage(Text.gold('[工程部] 落日要先變成別的型態才能修，弓弦繃著我們不敢拆。'))
+    return true
+  }
   if (chapter === 0) {
     player.setStatusMessage(Text.gold('[工程部] 拿著受損的公會裝備點維修台，背包裡要有修補包。一般裝備請用鐵砧。'))
     return true

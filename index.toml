@@ -194,7 +194,7 @@ hash = "ea926568a30cc4c97dd9d88861997d6cc7fe7d52bae9488024b54c21c8242157"
 
 [[files]]
 file = "config/itemborders-common.toml"
-hash = "012e97387fda7db84bb0e9504f92c8b3f0a8cfa72e47166eb62767972b93fb94"
+hash = "e69350de8db202e888dd9fda63c1551323dda0fc558b372e5fb3c7c839ba92d7"
 
 [[files]]
 file = "config/lightmanscurrency-client.txt"
@@ -2306,7 +2306,7 @@ hash = "4aa78dcc251ff7d6590775c30be32e713fb1d2203ce537eb70dc5397cd769697"
 
 [[files]]
 file = "kubejs/client_scripts/eg_gear_tier_tooltip.js"
-hash = "46735cbcea77da67f6c412aa41b7dd851686a00352d7d611acab2fd14112cd6d"
+hash = "2b9ad1a722f41e5751e13686280a5de5ff8f46a782ba0d3abf43ca212196e8ea"
 
 [[files]]
 file = "kubejs/client_scripts/eg_lc_simplify.js"
@@ -2314,7 +2314,7 @@ hash = "0d0e4a81f791beb3d80216f3ac0608c52adfd17d9881a99492664f80f753531d"
 
 [[files]]
 file = "kubejs/client_scripts/eg_loot_beam_tiers.js"
-hash = "e3a5f582193052d41b2d24ee10e578aa391d144b2c82c98f25518f4b96879540"
+hash = "16aa9248a67e3c6e410b6f7302a38866090469fabd8e53ebdfa4af3f3b70332b"
 
 [[files]]
 file = "kubejs/client_scripts/eg_repair_bench_sparkle.js"
@@ -3818,7 +3818,7 @@ hash = "b82b9b99edf27a2234ba6aca2aee9170e1a588b095c96d2e4a6d539dab011dcc"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_gear_affix_lock.js"
-hash = "9f987324d74f735f498dd375ad7db6fbeb4c96ff66531adfa457026419086152"
+hash = "f80c147fc6eb64d0bce4910459ca8eafa609b4ccbd48ad8459c0db4664e677aa"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_gear_gem_refund.js"
@@ -3830,7 +3830,7 @@ hash = "bc066414c00573e716bf3ff348e26bea40b321a389ec9becad8d04adefcaafb4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_repair.js"
-hash = "e7a16ff23a9522e89f07cfdd1bb2fc6140d53ea514f2694cd1e4f067fc5372c0"
+hash = "8201cfec338c6a4ce6a8b7f6392672a223e8d53959a7017368f1bd3a38a12120"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_tier.js"
@@ -3938,11 +3938,11 @@ hash = "da60316d093abd085fb424e31144fdb2f782b60178803a427f7a6d536ba943f1"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_shoot.js"
-hash = "b6dfd7c14b1e2ae26bba1e18e7596a6b0b1108c16613de4f49d6a8419f37ecc5"
+hash = "2b65f13f294fa1825ccd0657d568ae8b027ac47840c4f023a3b2ebd8cec182f6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_skills.js"
-hash = "21921b011f96337b68a642ce6ee6824a724eac1b0cdc1253d2375c76aab670be"
+hash = "c9e1cf4fd8c3b6c40979ed90451e7a807948c984cff84cf6470a6c92f034a3a6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
@@ -4002,7 +4002,7 @@ hash = "11b532a50a1d434cb043ff77b0d8e757d95d3f72e3c28842fc3d8f6a9e75d1c7"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_gear_sockets.js"
-hash = "54493d6c37e815f35862de0c51a77158a4e353859e67f73602dd1d1bc4554552"
+hash = "40c59cc68b13b3db4108b12b02a305e92f11cf5597b1df73351bf1431699dabf"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_repair_items.js"
@@ -4054,7 +4054,7 @@ hash = "9b14a0088bdad5a270c35f08bdbcc0141e53cb3bbc80e66458f14ce1242b7e30"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_growth.js"
-hash = "4297cdc071c807dbdab9c377d1404a3371330fe8943978585d266d9eaed47467"
+hash = "e366cb6dc801c9e7c09aac919d952f8dc0b5e88cf3a9b48c52b3931c5f32821e"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_key.js"
@@ -4078,7 +4078,7 @@ hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "5c7aba6f42dfe7c0a3d26f17baca8d8fceaa092c4f77c8e9e685177c1fbd8824"
+hash = "330591aeb101ab67486e791bad7c90a32db4da3c03bc8a207e1288ff1cf9afc6"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"

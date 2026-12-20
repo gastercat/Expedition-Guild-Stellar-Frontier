@@ -67,6 +67,14 @@ function gtTooltipScaleLine(scale) {
   ] })
 }
 
+// 落日 is a gun and has no durability bar; its wear waits for the other forms.
+function gtTooltipRepairLine() {
+  return Text.of({ text: '', italic: false, extra: [
+    { text: '維修：', color: GT_TOOLTIP_GRAY },
+    { text: '先變成別的型態，再拿去公會維修台', color: GT_TOOLTIP_WHITE }
+  ] })
+}
+
 ItemEvents.tooltip(event => {
   const gear = global.EG_GEAR
   if (!gear) return
@@ -87,14 +95,12 @@ ItemEvents.tooltip(event => {
     })
   })
   event.addAdvanced('tacz:modern_kinetic_gun', (stack, advanced, text) => {
-    const nbt = stack.nbt
-    if (!nbt) return
-    const gunId = String(nbt.getString('GunId'))
-    const chapter = gear.guns[gunId]
-    if (chapter === undefined) return
-    gtTooltipLines('gunner', chapter).forEach(line => text.add(line))
+    const gun = gear.gunOf(stack)
+    if (!gun || gun.chapter === undefined) return
+    gtTooltipLines(gun.cls, gun.chapter).forEach(line => text.add(line))
+    if (gun.id === 'egsf:setting_sun') text.add(gtTooltipRepairLine())
     // TaCZ's tooltip shows the gun pack's damage, before the guild's scale.
-    const scale = gear.gunScale ? gear.gunScale[gunId] : undefined
+    const scale = gear.gunScale ? gear.gunScale[gun.id] : undefined
     if (scale !== undefined) text.add(gtTooltipScaleLine(scale))
   })
 })

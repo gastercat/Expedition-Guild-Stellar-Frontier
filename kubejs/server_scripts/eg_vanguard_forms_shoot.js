@@ -122,7 +122,8 @@ function sbScale(player) {
 
 function sbHurt(player, entity, factor) {
   entity.invulnerableTime = 0
-  entity.attack(player.damageSources().playerAttack(player), SB_DAMAGE * sbScale(player) * factor)
+  // too early or the wrong class: TaCZ's own hit is cut in eg_weapon_penalty.js
+  entity.attack(player.damageSources().playerAttack(player), SB_DAMAGE * sbScale(player) * factor * global.EG_GEAR.gunMultiplier(player, global.EG_FORM_GUN.id))
 }
 
 // ---- the blast

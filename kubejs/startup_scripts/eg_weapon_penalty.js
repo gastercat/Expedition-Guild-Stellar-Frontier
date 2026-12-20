@@ -114,9 +114,19 @@ const WP_GUN_DAMAGE_SCALE = {
   'tacz:vector45': 0.9,
   'tacz:ai_awp': 0.85, 'tacz:m107': 0.85, 'tacz:m95': 0.6  // 42-45 a shot
 }
-// PROBE: the Vanguard's transforming weapon as a crossbow. No class yet, like its
-// other forms.
-const WP_GUN_CLASS = { 'egsf:setting_sun': 'all' }
+// The Vanguard's transforming weapon (docs/design/11 §2): one weapon for the
+// whole campaign, so its chapter is not fixed but comes from its step, the
+// EgStage tag (EG_FORM_STEPS in eg_vanguard_forms_growth.js). 落日 is a TaCZ
+// gun and keeps the same tag. Without a step it has the Chapter 4 numbers.
+const WP_FORM_ITEMS = [
+  'egsf:triform_sword', 'egsf:triform_greatsword', 'egsf:triform_spear', 'egsf:triform_chain',
+  'egsf:triform_banner', 'egsf:triform_scythe', 'egsf:triform_crossbow'
+]
+const WP_FORM_GUN = 'egsf:setting_sun'
+const WP_FORM_BASE_CHAPTER = 4
+const WP_FORM_STEP_TAG = /EgStage:(\d+)/
+// Guns are the Gunner's unless listed here.
+const WP_GUN_CLASS = { 'egsf:setting_sun': 'vanguard' }
 const WP_SWORD_CHAPTER = {
   'simplyswords:righteous_relic': 3, 'simplyswords:soulkeeper': 3, 'simplyswords:soulpyre': 3,
   'simplyswords:sunfire': 4, 'simplyswords:hiveheart': 4, 'simplyswords:icewhisper': 4,
@@ -170,6 +180,8 @@ function wpBuildGear() {
       })
     })
   })
+  // the chapter here is only the fallback, see wpGearOf
+  WP_FORM_ITEMS.forEach(id => { items[id] = { cls: 'vanguard', chapter: WP_FORM_BASE_CHAPTER, form: true } })
   return items
 }
 const WP_GEAR = wpBuildGear()
@@ -182,17 +194,36 @@ const WP_NBT_GEAR = {
 }
 const WP_NBT_GEAR_TAG = /EgGear:"([^"]+)"/
 
-// The guild gear entry for an item stack, or undefined.
+// The chapter of a transforming weapon, from its NBT.
+function wpFormChapter(nbt) {
+  const match = WP_FORM_STEP_TAG.exec(String(nbt))
+  const step = match && global.EG_FORM_STEPS ? global.EG_FORM_STEPS[Number(match[1])] : null
+  return step ? step.chapter : WP_FORM_BASE_CHAPTER
+}
+
+// { id, cls, chapter } of a TaCZ gun, or undefined without a GunId. The chapter
+// is undefined for a gun outside the gun ladder.
+const WP_GUN_ID_TAG = /GunId:"([^"]+)"/
+function wpGunOf(stack) {
+  const nbt = stack.nbt
+  const match = nbt ? WP_GUN_ID_TAG.exec(String(nbt)) : null
+  if (!match) return undefined
+  const id = match[1]
+  return { id: id, cls: WP_GUN_CLASS[id] || 'gunner', chapter: id === WP_FORM_GUN ? wpFormChapter(nbt) : WP_GUN_CHAPTER[id] }
+}
+
+// The guild gear entry for an item stack, or undefined. Not for guns: wpGunOf.
 function wpGearOf(stack) {
   const nbt = stack.nbt
   if (nbt) {
     const match = WP_NBT_GEAR_TAG.exec(String(nbt))
     if (match && WP_NBT_GEAR[match[1]]) return WP_NBT_GEAR[match[1]]
   }
-  return WP_GEAR[String(stack.getId())]
+  const gear = WP_GEAR[String(stack.getId())]
+  return gear && gear.form ? { cls: gear.cls, chapter: wpFormChapter(nbt) } : gear
 }
 
-global.EG_GEAR = { items: WP_GEAR, nbtItems: WP_NBT_GEAR, gearOf: wpGearOf, guns: WP_GUN_CHAPTER, gunScale: WP_GUN_DAMAGE_SCALE, penalty: WP_PENALTY, finishedChapter: player => wpFinishedChapter(player) }
+global.EG_GEAR = { items: WP_GEAR, nbtItems: WP_NBT_GEAR, gearOf: wpGearOf, gunOf: wpGunOf, guns: WP_GUN_CHAPTER, gunScale: WP_GUN_DAMAGE_SCALE, penalty: WP_PENALTY, finishedChapter: player => wpFinishedChapter(player) }
 
 const WP_SPELL_CHAPTER = {
   'irons_spellbooks:magic_missile': 1, 'irons_spellbooks:slow': 1, 'irons_spellbooks:heal': 1,
@@ -262,12 +293,23 @@ function wpNotice(player, result) {
   player.setStatusMessage(Text.red(`${reason}：${stat}只剩 ${Math.round(result.multiplier * 100)}%`))
 }
 
+// The bullet only knows its GunId; the step of 落日 is on the gun in hand.
+function wpCheckGun(player, gunId) {
+  const held = wpGunOf(player.getMainHandItem())
+  const chapter = held && held.id === gunId ? held.chapter : WP_GUN_CHAPTER[gunId]
+  return wpCheck(player, { cls: 'eg.class.' + (WP_GUN_CLASS[gunId] || 'gunner'), chapter: chapter })
+}
+
+// For damage a gun's script deals itself, which never reaches wpOnGunHurt
+// (the blasts of 落日, eg_vanguard_forms_shoot.js).
+global.EG_GEAR.gunMultiplier = (player, gunId) => wpCheckGun(player, gunId).multiplier
+
 function wpOnGunHurt(event) {
   if (String(event.getLogicalSide()) !== 'SERVER') return
   const player = event.getAttacker()
   if (!player || !player.isPlayer()) return
   const gunId = String(event.getGunId())
-  const result = wpCheck(player, { cls: 'eg.class.' + (WP_GUN_CLASS[gunId] || 'gunner'), chapter: WP_GUN_CHAPTER[gunId] })
+  const result = wpCheckGun(player, gunId)
   const scale = result.multiplier * (WP_GUN_DAMAGE_SCALE[gunId] || 1)
   if (scale >= 1) return
   event.setBaseAmount(event.getBaseAmount() * scale)

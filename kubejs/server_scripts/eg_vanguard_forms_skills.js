@@ -685,9 +685,11 @@ function skSwingFlames(player) {
 }
 
 // ---- events
-// A right click on the transform bench is not meant for the weapon.
+// A right click on the transform bench or the repair bench is not meant for the
+// weapon. The repair bench cancels the item use itself, but handlers for one
+// item, like these, run before that one.
 function skUse(player, skill) {
-  if (!vlAtBench(player)) skill(player)
+  if (!vlAtBench(player) && !rbJustClickedBench(player)) skill(player)
 }
 
 function skGuard(label, action) {

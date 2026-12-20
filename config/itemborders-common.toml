@@ -5,6 +5,8 @@
 #the Twilight Forest trophies outside the 1.0 main line use A 超新星 #C77DFF.
 #Selectors (Iceberg 1.1.25 Selectors): item id, @mod, &NBT tag[=value].
 #All guns are tacz:modern_kinetic_gun, so they are told apart by &GunId.
+#The transforming weapon (egsf:triform_*, and its gun) grows with the chapters:
+#&EgStage is its step, EG_FORM_STEPS in eg_vanguard_forms_growth.js.
 #Only the keys below are set; Forge fills in the rest with their defaults.
 
 [client]
@@ -17,6 +19,7 @@
 
 		[client.options.manual_borders]
 			"#E06D3B" = [
+				"&EgStage=1", "&EgStage=2",
 				"&GunId=tacz:glock_17", "&GunId=tacz:hk_mp5a5",
 				"irons_spellbooks:copper_spell_book", "irons_spellbooks:graybeard_staff",
 				"immersive_armors:warrior_helmet", "immersive_armors:warrior_chestplate", "immersive_armors:warrior_leggings", "immersive_armors:warrior_boots",
@@ -24,6 +27,7 @@
 				"lrarmor:scout_helmet", "lrarmor:scout_chestplate", "lrarmor:scout_leggings", "lrarmor:scout_boots"
 			]
 			"#5CE1E6" = [
+				"&EgStage=3", "&EgStage=4", "&EgStage=5",
 				"&GunId=tacz:m870", "&GunId=tacz:m1911", "&GunId=tacz:m16a4",
 				"&egsf_guild_issued",
 				"simplyswords:righteous_relic", "simplyswords:soulkeeper", "simplyswords:soulpyre",
@@ -47,6 +51,7 @@
 				"artifacts:thorn_pendant", "artifacts:umbrella", "artifacts:universal_attractor", "artifacts:villager_hat", "artifacts:whoopee_cushion"
 			]
 			"#FFD166" = [
+				"&EgStage=6", "&EgStage=7", "&EgStage=8",
 				"&GunId=tacz:svd", "&GunId=tacz:sks_tactical", "&GunId=tacz:scar_mk20", "&GunId=egsf:corona_decree", "&GunId=egsf:corona_decree_tempered",
 				"&GunId=tacz:ump45", "&GunId=tacz:p90", "&GunId=tacz:vector45", "&GunId=tacz:ak12", "&GunId=tacz:g36k", "&GunId=tacz:hk416d", "&GunId=tacz:spr15hb", "&GunId=egsf:dual_mac10",
 				"&GunId=daffas_arsenal:ak472nd", "&GunId=daffas_arsenal:hk417", "&GunId=tacz:hcar", "&GunId=tacz:mk14", "&GunId=tacz:pkm", "&GunId=tacz:rpk", "&GunId=egsf:mg3", "&GunId=tacz:ai_awp", "&GunId=tacz:m107", "&GunId=tacz:m95",
