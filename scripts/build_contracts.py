@@ -331,9 +331,11 @@ SHOP_LATE = [
      "裝進擴容彈匣那一格，一次只能裝一個。瞄具和雷射去配件課買。", [
          ("釘箭匣", attachment_icon("egsf:pin_bolt_case"), 6, CH6, "Ch6",
           ("attachment", "egsf:pin_bolt_case"), 0,
-          "一匣 3 發。把敵人釘在原地，1.5 秒後引爆，充能越多炸得越大。頭目釘不住，但照樣會炸。"),
+          "一匣 3 發。把敵人釘在原地，1.5 秒後引爆，充能越多炸得越大。頭目釘不住，但照樣會炸。"
+          "放上工程部的組裝線，加精密機構和 2 個動力熔岩電池，可以改成一匣 5 發。"),
          ("擴充箭匣", attachment_icon("egsf:large_bolt_case"), 6, CH6, "Ch6",
-          ("attachment", "egsf:large_bolt_case"), 0, "一匣 8 發爆裂箭，少換幾次。"),
+          ("attachment", "egsf:large_bolt_case"), 0, "一匣 8 發爆裂箭，少換幾次。"
+          "放上工程部的組裝線，加精密機構和 2 個動力熔岩電池，可以改成一匣 12 發。"),
      ]),
 ]
 

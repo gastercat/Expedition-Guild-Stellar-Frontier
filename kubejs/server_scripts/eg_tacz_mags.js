@@ -82,8 +82,17 @@ const MAG_UPGRADES = [
   ['ammo_mod_he', anyMag3, 1, [CRYING_OBSIDIAN, CRYING_OBSIDIAN, tg('forge:gunpowder'), it('iceandfire:fire_dragon_blood')]]
 ]
 
+// The bolt cases of 變形神兵 · 落日 (docs/design/11 §2, 2026-12-20): the case the
+// 軍需處 sells goes on the belt. 3 -> 5 pinning bolts, 8 -> 12 bursting ones.
+// The lava power cells come from the Chapter 6 Netherite Monstrosity.
+const LAVA_CELL = it('cataclysm:lava_power_cell')
+const CASE_UPGRADES = ['pin_bolt_case', 'large_bolt_case']
+
 ServerEvents.recipes(event => {
-  MAG_UPGRADES.forEach(entry => addMagAssembly(event, entry[0], entry[1], entry[2], entry[3]))
+  MAG_UPGRADES.forEach(entry => addMagAssembly(event, 'tacz:' + entry[0], entry[1], entry[2], entry[3]))
+  CASE_UPGRADES.forEach(name => {
+    addMagAssembly(event, 'egsf:' + name + '_2', { type: 'forge:partial_nbt', item: 'tacz:attachment', nbt: '{AttachmentId:"egsf:' + name + '"}' }, 1, [PRECISION, LAVA_CELL, LAVA_CELL])
+  })
 })
 
 function addMagAssembly(event, attachment, input, loops, deployed) {
@@ -93,8 +102,8 @@ function addMagAssembly(event, attachment, input, loops, deployed) {
     type: 'create:sequenced_assembly',
     ingredient: input,
     loops: loops,
-    results: [{ item: 'tacz:attachment', nbt: '{AttachmentId:"tacz:' + attachment + '"}' }],
+    results: [{ item: 'tacz:attachment', nbt: '{AttachmentId:"' + attachment + '"}' }],
     sequence: sequence,
     transitionalItem: MAG_PART
-  }).id('egsf:attachments/' + attachment)
+  }).id('egsf:attachments/' + attachment.split(':')[1])
 }

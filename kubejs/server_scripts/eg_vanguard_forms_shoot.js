@@ -15,6 +15,7 @@
 //   later. The player's charge makes that blast harder and wider, and is spent
 //   on a hit. Bosses are not held, but it goes off.
 // - 擴充箭匣: more plain bolts.
+// - Both have an improved version with more bolts (eg_tacz_mags.js).
 // The blasts are ours, not TaCZ's or vanilla's: no blocks, no players, no pets.
 //
 // Sources: EntityHurtByGunEvent$Pre (both sides; getHurtEntity can be a part of a
@@ -24,7 +25,7 @@
 const SB_WEAPON = global.EG_FORM_GUN.item
 const SB_IGUN = Java.loadClass('com.tacz.guns.api.item.IGun')
 const SB_SLOT = Java.loadClass('com.tacz.guns.api.item.attachment.AttachmentType').EXTENDED_MAG
-const SB_PIN_CASE = 'egsf:pin_bolt_case'
+const SB_PIN_CASES = ['egsf:pin_bolt_case', 'egsf:pin_bolt_case_2']
 const SB_DAMAGE = 50               // as in setting_sun_data.json, at 22 panel DPS
 const SB_FULL = 5                  // bolts in a fresh weapon
 const SB_CHANGE_TICKS = 15         // MILLIS in scripts/art/build_triform.py
@@ -80,7 +81,7 @@ function sbShot(event) {
 function sbPinning(player) {
   const held = player.getMainHandItem()
   const gun = SB_IGUN.getIGunOrNull(held)
-  return !!gun && String(gun.getAttachmentId(held, SB_SLOT)) === SB_PIN_CASE
+  return !!gun && SB_PIN_CASES.indexOf(String(gun.getAttachmentId(held, SB_SLOT))) >= 0
 }
 
 // ---- hitting

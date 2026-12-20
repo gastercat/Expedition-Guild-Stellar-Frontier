@@ -1,6 +1,8 @@
 [
   "egsf:pin_bolt_case",
   "egsf:large_bolt_case",
+  "egsf:pin_bolt_case_2",
+  "egsf:large_bolt_case_2",
   "#tacz:scope",
   "#tacz:ar_laser",
   "#tacz:pistol_laser"

@@ -166,7 +166,7 @@ def geo(pack, parts):
     return g
 
 
-def case_icon(path, lava, long):
+def case_icon(path, lava, long, improved=False):
     """A case of bolts in its slot, 32 pixels: flat shapes, light from above."""
     im = np.zeros((32, 32, 4), 'uint8')
     def put(x0, y0, x1, y1, c):
@@ -185,6 +185,12 @@ def case_icon(path, lava, long):
         x = round(20 - wide + i * step + .5)
         put(x, 13, x + max(2, int(step) - 1), 21, lava[0])
         put(x, 15, x + max(2, int(step) - 1), 19, lava[1])
+    if improved:                                      # more brass, and a star of it on the front
+        put(17 - wide, 20, 15 + wide, 21, BRASS[2])
+        put(17 - wide, 12, 15 + wide, 13, BRASS[2])
+        for x0, y0, x1, y1 in ((15, 13, 17, 21), (12, 16, 20, 18), (13, 15, 19, 19)):
+            put(x0, y0, x1, y1, BRASS[2])
+        put(15, 16, 17, 18, (255, 244, 210))
     Image.fromarray(im).save(path)
 
 
@@ -228,6 +234,8 @@ def main():
     os.makedirs(ROOT + 'textures/attachment/slot', exist_ok=True)
     case_icon(ROOT + 'textures/attachment/slot/pin_bolt_case.png', [(150, 30, 22), (255, 92, 40)], False)
     case_icon(ROOT + 'textures/attachment/slot/large_bolt_case.png', LAVA[:2], True)
+    case_icon(ROOT + 'textures/attachment/slot/pin_bolt_case_2.png', [(150, 30, 22), (255, 92, 40)], False, True)
+    case_icon(ROOT + 'textures/attachment/slot/large_bolt_case_2.png', LAVA[:2], True, True)
     print('cubes', sum(len(c) for c in parts.values()))
 
 

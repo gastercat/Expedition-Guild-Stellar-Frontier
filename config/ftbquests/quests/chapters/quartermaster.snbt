@@ -2283,7 +2283,7 @@
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000066", "6D10000000000015"]
-		description: ["一匣 3 發。把敵人釘在原地，1.5 秒後引爆，充能越多炸得越大。頭目釘不住，但照樣會炸。價格 6 枚星輝幣。（Ch6 完成後開放）"]
+		description: ["一匣 3 發。把敵人釘在原地，1.5 秒後引爆，充能越多炸得越大。頭目釘不住，但照樣會炸。放上工程部的組裝線，加精密機構和 2 個動力熔岩電池，可以改成一匣 5 發。價格 6 枚星輝幣。（Ch6 完成後開放）"]
 		hide_dependency_lines: true
 		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"egsf:pin_bolt_case"}}
 		id: "4100000000000067"
@@ -2314,7 +2314,7 @@
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000066", "6D10000000000015"]
-		description: ["一匣 8 發爆裂箭，少換幾次。價格 6 枚星輝幣。（Ch6 完成後開放）"]
+		description: ["一匣 8 發爆裂箭，少換幾次。放上工程部的組裝線，加精密機構和 2 個動力熔岩電池，可以改成一匣 12 發。價格 6 枚星輝幣。（Ch6 完成後開放）"]
 		hide_dependency_lines: true
 		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"egsf:large_bolt_case"}}
 		id: "4100000000000068"
