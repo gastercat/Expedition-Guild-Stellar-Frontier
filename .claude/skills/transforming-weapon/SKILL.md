@@ -33,7 +33,8 @@ Project Maintainer 2026-12-19 決定，要改先問：
 | 變形播到哪一格、第一人稱跳過哪一段、鎖鏈伸長 | `kubejs/client_scripts/eg_vanguard_forms_morph.js` |
 | 變形與技能的動作播放、踏步 | `kubejs/client_scripts/eg_vanguard_forms_pose.js` |
 | 配置台的方塊、帶哪四個的規則 | `scripts/art/build_transform_bench.py`、`kubejs/startup_scripts/eg_vanguard_forms_bench.js`（`EG_FORM_LOADOUT`） |
-| 配置台的介面 | `kubejs/server_scripts/eg_vanguard_forms_bench.js` |
+| 配置台的懸浮圓盤 | `kubejs/client_scripts/eg_transform_bench_scene.js`（位置、文字），圖用 `scripts/art/build_form_discs.py`，鏡頭在 `eg_repair_bench_scene.js` 的 `bsEnter` |
+| 配置台寫入型態、備用的箱子介面 | `kubejs/server_scripts/eg_vanguard_forms_bench.js` |
 | 落日的爆炸、釘住、換成槍 | `eg_vanguard_forms_shoot.js`，startup（TaCZ 掛鉤）與 server 各一份；槍在 `tacz/egsf_armory/`（`setting_sun`、`*_bolt_case`） |
 | 強度階段、每階的 DPS 與型態 | `kubejs/startup_scripts/eg_vanguard_forms_growth.js`（`EG_FORM_STEPS`） |
 | 解鎖紀錄、強化武器、測試指令 | `kubejs/server_scripts/eg_vanguard_forms_growth.js` |
@@ -177,6 +178,7 @@ Project Maintainer 2026-12-19 決定，要改先問：
 - 技能的右鍵要先問 `skUse`：它會擋掉點配置台與維修台的那一下。指定物品的 `ItemEvents.rightClicked` 比不指定的先跑，維修台自己擋不到。
 - KubeJS 給假玩家的 `player.stages` 永遠是空的，登記 GameStages 的假玩家資料也沒用。探針要測懲罰規則，就在測試 server 的 startup script 包住 `wpCheck`，傳入自己的 stage 清單。
 - 星紋的規則在 `11` §4。用玩家名義造成、但不是近戰的傷害（落日的爆炸），要在 `enMuted` 為 true 時打，否則會觸發近戰星紋。技能的右鍵要走 `skClicked`，副手的武器才不會跟著放技能。
+- 把滑鼠放開的介面只攔「按下」，不要攔「放開」：打開它的那個右鍵還按著，放開的訊號被吃掉，遊戲會以為一直按著。新增第八個型態時，`BD_FORMS` 要多一個圓盤位置。
 - 讀寫 stage 一律經過 `vgStages`：GameStages 不替假玩家存紀錄，本機 server 的探針要換掉它。所以**真正的 stage 讀寫只有遊戲內測得到**。
 
 ## 12. 驗證
