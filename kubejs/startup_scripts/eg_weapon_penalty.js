@@ -117,7 +117,7 @@ const WP_GUN_DAMAGE_SCALE = {
 // gun and keeps the same tag. Without a step it has the Chapter 4 numbers.
 const WP_FORM_ITEMS = [
   'egsf:triform_sword', 'egsf:triform_greatsword', 'egsf:triform_spear', 'egsf:triform_chain',
-  'egsf:triform_banner', 'egsf:triform_scythe', 'egsf:triform_crossbow'
+  'egsf:triform_banner', 'egsf:triform_scythe', 'egsf:triform_crossbow', 'egsf:triform_twin'
 ]
 const WP_FORM_GUN = 'egsf:setting_sun'
 const WP_FORM_BASE_CHAPTER = 4

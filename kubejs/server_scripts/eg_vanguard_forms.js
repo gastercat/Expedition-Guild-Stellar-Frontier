@@ -142,8 +142,8 @@ function vfSwitch(player) {
   if (!player || !player.isPlayer()) return false
   const held = player.getMainHandItem()
   const found = vfFind(held)
-  // the bound shield never changes hands
-  if (!player.isShiftKeyDown()) return vfIsShield(vfOffhand(player))
+  // what is bound to the off hand never changes hands
+  if (!player.isShiftKeyDown()) return vfIsBound(vfOffhand(player))
   if (!found) return false
   // the next one the weapon carries; a form that is not carried goes to the first
   const list = vfLoadout(held, found.set.length, vgKnown(player))
@@ -164,7 +164,7 @@ function vfChange(player, index) {
   next.nbt = vfTagFor(held, form, player.level.getTime(), found.index)
   const lock = vfLockLeft(player, held)
   player.setMainHandItem(next)
-  vfBindShield(player)
+  vfBindOffhand(player)
   // Its own cooldown is left alone unless the lock is longer, so the grey
   // sweep on the icon does not start over.
   // not for the gun: every TaCZ gun is the same item

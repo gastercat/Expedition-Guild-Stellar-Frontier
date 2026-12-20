@@ -24,7 +24,7 @@ const BD_WIDE = BD_FRAME * BD_STEPS
 const BD_HIGH = BD_FRAME * BD_STATES.length
 // Middles, from the middle of the screen, in GUI pixels. The smallest screen is
 // 320 by 240; narrower than BD_ROOM everything shrinks.
-const BD_FORMS = [[-160, 8], [-140, -48], [-78, -86], [0, -92], [78, -86], [140, -48], [160, 8]]
+const BD_FORMS = [[-162, 22], [-154, -40], [-102, -70], [-36, -92], [36, -92], [102, -70], [154, -40], [162, 22]]
 const BD_PLACES = [[-66, 78], [-22, 78], [22, 78], [66, 78]]
 const BD_FORM_SIZE = 44
 const BD_PLACE_SIZE = 38

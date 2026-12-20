@@ -108,9 +108,17 @@ def check_view():
             if a == b:
                 continue
             hidden = [covered(m) for m in forms.path(a, b)]
-            over = [i for i, v in enumerate(hidden) if v > LIMIT]
-            if over:                    # the shield flies in at the start, or off at the end
-                new[f'{a}>{b}'] = (.07, round((over[0] + 1) / 15 - .03, 2)) if b == 0 else (round((over[-1] + 2) / 15 - .01, 2), 1)
+            # what is bound to the off hand flies in at the start, or off at the end:
+            # keep the longest stretch without it
+            if max(hidden) > LIMIT:
+                clear = [[]]
+                for i, v in enumerate(hidden):
+                    if v > LIMIT:
+                        clear.append([])
+                    else:
+                        clear[-1].append(i)
+                run = max(clear, key=len)
+                new[f'{a}>{b}'] = (.07 if run[0] == 0 else round((run[0] + 1) / 15 - .01, 2), 1 if run[-1] == 13 else round((run[-1] + 2) / 15 - .03, 2))
             low, high = now.get(f'{a}>{b}', (.07, 1))
             worst = max((v for i, v in enumerate(hidden, 1) if i / 15 + 1 / 15 - .02 > low and i / 15 - .02 < high), default=0)
             print(f'{a}>{b}: {worst}% of the middle at most')

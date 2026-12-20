@@ -1,5 +1,5 @@
 """Writes the arm and body animations of the transforming weapon's skills
-(kubejs/assets/egsf/player_animation/triform_{sweep,spin,haul,whirl,plant,reap}.json, played by
+(kubejs/assets/egsf/player_animation/triform_{sweep,spin,haul,whirl,plant,reap,dash}.json, played by
 kubejs/client_scripts/eg_vanguard_forms_pose.js).
 
   python3 scripts/art/build_triform_poses.py [preview.png]
@@ -21,7 +21,7 @@ import numpy as np
 OUT = 'kubejs/assets/egsf/player_animation/triform_{}.json'
 MODEL = 'kubejs/assets/egsf/models/item/triform/{}.json'
 REACH = (-6, 14, .25)                                  # along the shaft, from the right hand
-GRIP = {'greatsword': -9.5, 'claw_spear': -4.5, 'banner_spear': -4.5, 'scythe': -9, 'chain_blade_out_4': None}   # None: the bar called grip       # GAME_FORMS in build_triform.py
+GRIP = {'greatsword': -9.5, 'claw_spear': -4.5, 'banner_spear': -4.5, 'scythe': -9, 'twin': -9.5, 'twin_dusk': -9.5, 'chain_blade_out_4': None}   # None: the bar called grip       # GAME_FORMS in build_triform.py
 BOXES = {'torso': ((-4, 0, -2), (4, 12, 2)), 'head': ((-4, -8, -4), (4, 0, 4)),
          'leftLeg': ((-2, 0, -2), (2, 12, 2)), 'rightLeg': ((-2, 0, -2), (2, 12, 2))}
 
@@ -83,7 +83,19 @@ REAP = ('scythe', {
     14: (-54, 0, (-54, -6), (-118, -20), (0.5, 0.45)),
     18: (-58, 3, (-62, -2), (-132, -26), (0.45, 0.4)),
     24: (-19, 2, (-14, 30), (-50, -24), (0.15, 0.15))}, 24, 30)
-SKILLS = {'sweep': SWEEP, 'spin': SPIN, 'haul': HAUL, 'whirl': WHIRL, 'plant': PLANT, 'reap': REAP}
+# The twin swords: two more pairs, left arm and left blade. The dash goes from
+# tick 3 to 8 (SK_DASH): both blades trail behind a body that leans far ahead,
+# then cross in front, the right one over the left.
+DASH = ('twin', {
+    1: (0, 4, (48, 30), (70, -10), (0.1, 0.1), (-48, 30), (-70, -10)),
+    3: (0, 26, (106, 26), (158, -4), (0.8, 0.6), (-106, 26), (-158, -4)),
+    7: (0, 30, (110, 22), (160, -6), (0.95, 0.75), (-110, 22), (-160, -6)),
+    8: (0, 22, (80, 14), (112, -4), (0.8, 0.6), (-80, 30), (-112, 6)),
+    9: (0, 14, (24, 10), (38, -2), (0.65, 0.5), (-24, 36), (-38, 12)),
+    10: (0, 10, (-14, 14), (-38, 0), (0.6, 0.45), (14, 42), (38, 14)),
+    13: (0, 6, (-22, 22), (-66, 2), (0.4, 0.3), (22, 48), (66, 16)),
+    18: (0, 2, (24, 56), (10, -30), (0.1, 0.1), (-24, 56), (-10, -30))}, 18, 24)
+SKILLS = {'dash': DASH, 'sweep': SWEEP, 'spin': SPIN, 'haul': HAUL, 'whirl': WHIRL, 'plant': PLANT, 'reap': REAP}
 FEET = {'whirl': (60, -728, -720), 'spin': (60, -372, -360)}     # the body's first and last turn, and the feet's: they go round with it
 
 
@@ -108,7 +120,9 @@ def in_hand(form):
     (grip and tip first)."""
     model = json.load(open(MODEL.format(form)))
     d = model['display']['thirdperson_righthand']
-    box = [[x, y, z] for e in model['elements'] for x in (e['from'][0], e['to'][0])
+    # the light is a sheet as big as the whole weapon, mostly see-through: not what can touch the body
+    solid = [e for e in model['elements'] if not any(f['texture'] in ('#1', '#3') for f in e['faces'].values())]
+    box = [[x, y, z] for e in solid for x in (e['from'][0], e['to'][0])
            for y in np.linspace(e['from'][1], e['to'][1], 5) for z in (e['from'][2], e['to'][2])]
     grip = GRIP[form]
     if grip is None:                        # stored smaller (packed() in build_triform.py): the bar in the hand
@@ -134,7 +148,17 @@ def aim(v):
     return [-math.acos(np.clip(v[1], -1, 1)), math.atan2(-v[0], -v[2]), 0]
 
 
+def mirrored(place, turned):
+    """The same on the player's other side."""
+    return np.array(place) * [-1, 1, 1], [turned[0], -turned[1], -turned[2]]
+
+
 def solve(key, weapon, feet=None):
+    if len(key) == 7:               # a weapon in each hand; the game holds the left one mirrored
+        body, lean, arm, blade, step, left_arm, left_blade = key
+        out = solve((body, lean, arm, blade, step), weapon)
+        other = solve((-body, lean, (-left_arm[0], left_arm[1]), (-left_blade[0], left_blade[1]), step), weapon)
+        return {**out, 'leftArm': mirrored(*other['rightArm']), 'leftItem': mirrored(*other['rightItem'])}
     body, lean, arm, blade, step = key
     yaw, pitch = math.radians(body), math.radians(lean)
     trunk = ry(yaw) @ rx(pitch)
@@ -169,12 +193,12 @@ def solve(key, weapon, feet=None):
 
 def baked(keys):
     """Every tick between the keys, so angles never take a strange way round."""
-    flat = {t: np.array([k[0], k[1], *k[2], *k[3], *k[4]], float) for t, k in keys.items()}
+    flat = {t: np.array([k[0], k[1], *k[2], *k[3], *k[4], *(k[5] + k[6] if len(k) == 7 else ())], float) for t, k in keys.items()}
     ticks = sorted(flat)
     for t in range(ticks[0], ticks[-1] + 1):
         a, b = max(q for q in ticks if q <= t), min(q for q in ticks if q >= t)
         v = flat[a] + (flat[b] - flat[a]) * ((t - a) / (b - a) if b > a else 0)
-        yield t, (v[0], v[1], v[2:4], v[4:6], v[6:8])
+        yield t, (v[0], v[1], *(v[i:i + 2] for i in range(2, len(v), 2)))
 
 
 def build(name):
@@ -204,8 +228,10 @@ def build(name):
 def sample(data, tick):
     """The limbs at a tick, read back from the file's keys."""
     out = {}
-    for limb in ('torso', 'head', 'rightArm', 'leftArm', 'rightItem', 'leftLeg', 'rightLeg'):
+    for limb in ('torso', 'head', 'rightArm', 'leftArm', 'rightItem', 'leftItem', 'leftLeg', 'rightLeg'):
         rows = [(m['tick'], m[limb]) for m in data['emote']['moves'] if limb in m]
+        if not rows:
+            continue
         lo = max([r for r in rows if r[0] <= tick], default=rows[0], key=lambda r: r[0])
         hi = min([r for r in rows if r[0] >= tick], default=rows[-1], key=lambda r: r[0])
         k = (tick - lo[0]) / (hi[0] - lo[0]) if hi[0] > lo[0] else 0
@@ -214,8 +240,17 @@ def sample(data, tick):
     return out
 
 
+def held(limbs, weapon):
+    """The points of what is in each hand."""
+    if 'leftItem' not in limbs:
+        return [placed(limbs, weapon)]
+    flip = np.diag([-1, 1, 1])
+    other = {a: (flip @ limbs[b][0], flip @ limbs[b][1] @ flip) for a, b in (('rightArm', 'leftArm'), ('rightItem', 'leftItem'))}
+    return [placed(limbs, weapon), placed(other, weapon) @ flip]
+
+
 def clearance(limbs, weapon):
-    points, worst = placed(limbs, weapon), (99, '')
+    points, worst = np.vstack(held(limbs, weapon)), (99, '')
     for name, (lo, hi) in BOXES.items():
         at, r = limbs[name]
         v = (points - at) @ r
@@ -227,7 +262,7 @@ def clearance(limbs, weapon):
 
 def picture(path, made):
     from PIL import Image, ImageDraw
-    ticks = (6, 8, 9, 10, 11, 12, 13, 16, 19, 22)
+    ticks = (3, 8, 9, 10, 11, 12, 13, 16, 19, 22)
     img = Image.new('RGB', (len(ticks) * 190, len(made) * 2 * 190), (30, 30, 40))
     pen = ImageDraw.Draw(img)
     for row, (name, data) in enumerate(made.items()):
@@ -246,8 +281,8 @@ def picture(path, made):
                         pen.polygon([at(p) for p in pts], outline=colour)
                     else:
                         pen.line([at(place), at(place + m @ [0, 10, 0])], fill=colour, width=5)
-                ends = placed(limbs, weapon)
-                pen.line([at(ends[0]), at(ends[1])], fill=(120, 225, 240), width=3)
+                for ends, colour in zip(held(limbs, weapon), ((120, 225, 240), (190, 130, 255))):
+                    pen.line([at(ends[0]), at(ends[1])], fill=colour, width=3)
             pen.text((col * 190 + 4, row * 380 + 4), f'{name} {tick}', fill=(255, 255, 255))
     img.save(path)
 
@@ -260,12 +295,14 @@ def main():
         miss = []
         for t in range(min(keys), end + 1):
             limbs = sample(data, t)
+            if 'leftItem' in limbs:
+                continue
             ends = placed(limbs, in_hand(form))
             shaft = unit(ends[1] - ends[0])
             palm = limbs['leftArm'][0] + limbs['leftArm'][1] @ [0, 10, 0]
             k = np.clip((palm - ends[0]) @ shaft, *REACH[:2])
             miss.append(np.linalg.norm(ends[0] + shaft * k - palm))
-        print(name, 'closest to the body', sorted(gaps)[:2], 'left hand off the shaft by up to', round(max(miss), 1))
+        print(name, 'closest to the body', sorted(gaps)[:2], *(('left hand off the shaft by up to', round(max(miss), 1)) if miss else ()))
     if len(sys.argv) > 1:
         picture(sys.argv[1], made)
 

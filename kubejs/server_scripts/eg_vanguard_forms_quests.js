@@ -27,7 +27,7 @@ const VQ_JOBS = {
   ch2: { step: 2, learn: ['spear'], free: true },
   ch3_drill: { step: 3, free: true },
   ch3: { step: 4, cost: [['twilightforest:naga_scale', 4, 'Naga 鱗片']] },
-  ch4: { step: 5, cost: [['invmod:rift_flux', 4, '裂隙通量']] },
+  ch4: { step: 5, learn: ['twin'], cost: [['invmod:rift_flux', 4, '裂隙通量']] },
   ch5: { step: 6, cost: [['invmod:rift_flux', 6, '裂隙通量']] },
   ch5_dragon: { step: 7, learn: ['chain'], cost: [['iceandfire:dragonbone', 8, '龍骨']], bench: true },
   ch5_scythe: { learn: ['scythe'], cost: [['egsf:soulfire_ember', 4, '叛焰魂燼']] },

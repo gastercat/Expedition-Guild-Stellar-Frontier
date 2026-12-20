@@ -29,13 +29,17 @@ global.EG_FORM_SETS = [
     // the last extra form: from the stolen arms of Chapter 6. This item is only
     // there while the weapon changes; then it becomes a TaCZ gun
     // (eg_vanguard_forms_shoot.js), which has its own damage and speed.
-    { id: 'egsf:triform_crossbow', name: '落日', source: 'Ch6 失竊軍械 · 徘徊者', gun: true, note: '爆裂箭，右鍵瞄準，R 換箭匣', click: 'minecraft:item.crossbow.loading_end player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 3, speed: -3 }
+    { id: 'egsf:triform_crossbow', name: '落日', source: 'Ch6 失竊軍械 · 徘徊者', gun: true, note: '爆裂箭，右鍵瞄準，R 換箭匣', click: 'minecraft:item.crossbow.loading_end player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 3, speed: -3 },
+    // 晨曦 in the main hand and 暮影 in the other (Project Maintainer,
+    // 2026-12-20). Last in this list because the numbers are saved on weapons.
+    // Better Combat makes two weapons strike 1.2 times as fast: 9.17 x 2 x 1.2 = 22.
+    { id: 'egsf:triform_twin', name: '晨昏', source: 'Ch4 打完死者之王', twin: true, note: '雙劍連斬，右鍵往前衝，穿過的敵人都會中刀', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.6', damage: 8.17, speed: -2 }
   ]
 ]
 
 const VF_SHIELD_ITEM = Java.loadClass('net.minecraft.world.item.ShieldItem')
 const VF_PROPERTIES = Java.loadClass('net.minecraft.world.item.Item$Properties')
-const VF_MODEL_ITEMS = ['egsf:triform_sword', 'egsf:triform_greatsword', 'egsf:triform_spear', 'egsf:triform_chain', 'egsf:triform_banner', 'egsf:triform_scythe', 'egsf:triform_crossbow', 'egsf:triform_shield']
+const VF_MODEL_ITEMS = ['egsf:triform_sword', 'egsf:triform_greatsword', 'egsf:triform_spear', 'egsf:triform_chain', 'egsf:triform_banner', 'egsf:triform_scythe', 'egsf:triform_crossbow', 'egsf:triform_twin', 'egsf:triform_shield', 'egsf:triform_dusk']
 
 ItemEvents.modelProperties(event => {
   VF_MODEL_ITEMS.forEach(id => {
@@ -99,6 +103,10 @@ StartupEvents.registry('item', event => {
   vfRegisterWeapon(event, 'egsf:triform_banner', 15.92, -2.7)
   vfRegisterWeapon(event, 'egsf:triform_scythe', 17.33, -2.8)
   vfRegisterWeapon(event, 'egsf:triform_crossbow', 4, -3)
+  vfRegisterWeapon(event, 'egsf:triform_twin', 8.17, -2)
+  // 暮影: a real sword, or Better Combat would not strike with it. Like the
+  // shield it only exists in the off hand.
+  vfRegisterWeapon(event, 'egsf:triform_dusk', 8.17, -2)
   event.createCustom('egsf:triform_shield', () => new VF_SHIELD_ITEM(new VF_PROPERTIES()))
 })
 
