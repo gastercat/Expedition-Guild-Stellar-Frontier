@@ -97,6 +97,7 @@ Project Maintainer 2026-12-19 決定，要改先問：
 - 武器的方向要用 `rightItem` 轉，只轉手臂時刀會翹起來。
 - 要跟著普通攻擊的時機，每 tick 讀 `getUpswingTicks()`，數字變大就是開始揮。**不要把 JS 函式登記給 Better Combat 的 `ATTACK_START`**，會在揮任何武器時直接崩潰。
 - 傷害在第 10 tick 生效（`SK_WINDUP`），動作的出手也要對在第 10 tick。
+- **動作層用 `AnimationStack` 當鑰匙存，不要用玩家。** 實體的 `equals` 只比 ID，重生後的玩家沿用舊 ID，`WeakHashMap` 會給回死掉那個身體的動作層，動作就全部不見，而且沒有錯誤訊息（2026-12-20 試玩）。`check_client.js` 會模擬死一次再放技能。
 - 踏步只能由玩家自己的 client 執行（`VP_STEPS`）；蹲下或在空中時不移動。
 
 ## 7. 普通攻擊的手感
