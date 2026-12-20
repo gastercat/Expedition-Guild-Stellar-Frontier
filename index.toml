@@ -2330,7 +2330,7 @@ hash = "16aa9248a67e3c6e410b6f7302a38866090469fabd8e53ebdfa4af3f3b70332b"
 
 [[files]]
 file = "kubejs/client_scripts/eg_repair_bench_scene.js"
-hash = "6d354452daf7558905072dac3d1836dbbfb4fab6a269944c5baf8a04737685ed"
+hash = "995f3df52bc402f1cb5eb6cbab97f9aa97fa7806e096ad742ca542a21b43eedd"
 
 [[files]]
 file = "kubejs/client_scripts/eg_repair_bench_sparkle.js"
@@ -2354,7 +2354,7 @@ hash = "935bf28fbd54aff4bb02bef0b16f14056f754813815df62ca9807a8b800569dd"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_pose.js"
-hash = "a90d176cb7268e97d00aeaa751ca1b359c2dfb19ea519de77a842dc4f1b54c41"
+hash = "485a61a6677e5094a00d4789945e68cd273d47d0d9bfbfeb27a8baef3dbd90a3"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_wheel.js"
@@ -4038,7 +4038,7 @@ hash = "e829a3118013bbb0207e4c5e417c9c37dd24352fa06d2dcf37b779f62074c4b1"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_repair_bench_scene.js"
-hash = "0e8fcd2dec47af943af158f07d001d43964cc2b242b96dd71f3a16e01240a76c"
+hash = "4f390652ee7d3679831ab1207c852e28a390914b5143867533a801cd1b733eb6"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_shelf_seals.js"

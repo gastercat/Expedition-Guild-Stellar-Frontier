@@ -41,7 +41,7 @@ const BS_RAD = 57.29577951
 const BS_FIRST = { eye: [0.62, 0, 1.42], look: [0.18, 0, 0.74] }
 const BS_THIRD = { eye: [1.35, 0.8, 1.85], look: [0.3, 0, 0.95] }
 
-const bsLayers = new BS_WEAK()
+const bsLayers = new BS_WEAK()    // by animation stack: see eg_vanguard_forms_pose.js
 const bsScenes = {}               // entity id -> tick its hammering ends
 const bsMe = { until: 0, since: 0, bench: null, now: 0, before: 0 }
 const bsHand = { player: null, slot: 0, stack: null }
@@ -61,12 +61,13 @@ function bsGuard(label, action) {
 
 // ---- the hammering
 function bsPlay(player, on) {
-  let layer = bsLayers.get(player)
+  const stack = BS_ACCESS.getPlayerAnimLayer(player)
+  let layer = bsLayers.get(stack)
   if (!layer) {
     if (!on) return
     layer = new BS_LAYER()
-    BS_ACCESS.getPlayerAnimLayer(player).addAnimLayer(BS_PRIORITY, layer)
-    bsLayers.put(player, layer)
+    stack.addAnimLayer(BS_PRIORITY, layer)
+    bsLayers.put(stack, layer)
   }
   const animation = on ? BS_REGISTRY.getAnimation(new BS_RL('egsf:repair_hammer')) : null
   if (!animation) {

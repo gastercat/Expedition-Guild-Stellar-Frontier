@@ -14,7 +14,7 @@
 //
 // Sources: ViewportEvent$ComputeCameraAngles (setYaw / setPitch, getCamera),
 // RenderPlayerEvent$Pre / $Post, RenderGuiEvent$Post,
-// InputEvent$InteractionKeyMappingTriggered (cancelable): forge 47.4.10, javap.
+// RenderHandEvent and InputEvent$InteractionKeyMappingTriggered (cancelable): forge 47.4.10, javap.
 // First use of the first, second and last: confirm in game.
 
 StartupEvents.registry('item', event => {
@@ -34,6 +34,11 @@ if (Platform.isClientEnvironment()) {
   })
   ForgeEvents.onEvent('net.minecraftforge.client.event.RenderGuiEvent$Post', event => {
     if (global.EG_BENCH_BARS) global.EG_BENCH_BARS(event.getGuiGraphics())
+  })
+  // the weapon lies on the bench, so it is not in the first-person hand, whether
+  // or not the hammering plays
+  ForgeEvents.onEvent('net.minecraftforge.client.event.RenderHandEvent', event => {
+    if (global.EG_BENCH_BUSY) event.setCanceled(true)
   })
   // no swing of the weapon that lies on the bench
   ForgeEvents.onEvent('net.minecraftforge.client.event.InputEvent$InteractionKeyMappingTriggered', event => {

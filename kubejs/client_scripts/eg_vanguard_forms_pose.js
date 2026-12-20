@@ -78,20 +78,25 @@ const VP_STEPS = {
 }
 const vpSteps = []
 
+// By the player's animation stack, not by the player: entities are equal when
+// their ids are, and after a death the new player has the old one's id. The map
+// then gave back layers that sat on the dead player, and no move showed until
+// Java had cleared it away (client test, 2026-12-20).
 const vpState = new VP_WEAK()
 let vpErrorLogged = false
 
 function vpStateOf(player) {
-  let state = vpState.get(player)
+  const stack = VP_ACCESS.getPlayerAnimLayer(player)
+  let state = vpState.get(stack)
   if (!state) {
     const layer = new VP_LAYER()
-    VP_ACCESS.getPlayerAnimLayer(player).addAnimLayer(VP_PRIORITY, layer)
+    stack.addAnimLayer(VP_PRIORITY, layer)
     const guard = new VP_LAYER()
-    VP_ACCESS.getPlayerAnimLayer(player).addAnimLayer(VP_GUARD_PRIORITY, guard)
+    stack.addAnimLayer(VP_GUARD_PRIORITY, guard)
     const skill = new VP_LAYER()
-    VP_ACCESS.getPlayerAnimLayer(player).addAnimLayer(VP_SKILL_PRIORITY, skill)
+    stack.addAnimLayer(VP_SKILL_PRIORITY, skill)
     state = { layer: layer, at: -1, guard: guard, guarding: '', skill: skill }
-    vpState.put(player, state)
+    vpState.put(stack, state)
   }
   return state
 }
@@ -105,7 +110,7 @@ function vpGuard(player, time) {
   }
   const raised = global.EG_FORM_BLOCK(player) === 1
   const pose = raised ? VP_BLOCK : hold ? VP_GUARD : ''
-  if (!pose && !vpState.get(player)) return
+  if (!pose && !vpState.get(VP_ACCESS.getPlayerAnimLayer(player))) return
   const state = vpStateOf(player)
   if (pose === state.guarding) return
   const animation = pose ? VP_REGISTRY.getAnimation(new VP_RL(pose)) : null
