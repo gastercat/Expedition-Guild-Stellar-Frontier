@@ -32,17 +32,89 @@
 		y: 0.0d
 	}, {
 		dependencies: ["5A00000000000001"]
-		description: ["火龍會噴火、會飛，碰到牠才開始找弓就太晚了。盾牌、弓箭和子彈都要備好。打法是這樣：前鋒在龍靠近時吹戰號角，被拉住的龍會被硬拖到地上 6 秒，全隊趁這段時間集火；龍又飛起來時，換銃士和奧術師從遠處打。公會補你們兩瓶抗火藥水。"]
-		icon: "minecraft:shield"
+		description: ["火龍會噴火、會飛，碰到牠才開始找弓就太晚了。打法是這樣：前鋒在龍靠近時吹戰號角，被拉住的龍會被硬拖到地上 6 秒，全隊趁這段時間集火；龍又飛起來時，換銃士和奧術師從遠處打。", "", "這次的規矩只有一條：每隊先備好 2 張回城卷軸，軍需處的補給課就有賣。打不過不丟臉，燒成灰才丟臉。準備好了就來挑一份升級版的開戰補給，軍械部另外塞一瓶抗火藥水給你，只有一瓶，留著著火的時候救命。"]
+		icon: "waystones:return_scroll"
 		id: "611F9BF133449581"
 		rewards: [{
-			count: 2
-			id: "6E00000000000502"
+			id: "5E00000000000002"
+			table_data: {
+				rewards: [{
+					count: 2
+					id: "5E00000000000003"
+					item: "irons_spellbooks:greater_oakskin_elixir"
+					title: "前鋒：強效橡膚藥劑 2 瓶"
+					type: "item"
+				}, {
+					count: 60
+					id: "5E00000000000004"
+					item: {
+						Count: 1
+						id: "tacz:ammo"
+						tag: {
+							AmmoId: "tacz:556x45"
+						}
+					}
+					title: "銃士：5.56 60 發"
+					type: "item"
+				}, {
+					count: 30
+					id: "5E00000000000005"
+					item: {
+						Count: 1
+						id: "tacz:ammo"
+						tag: {
+							AmmoId: "tacz:762x54"
+						}
+					}
+					title: "銃士：7.62x54 30 發"
+					type: "item"
+				}, {
+					count: 40
+					id: "5E00000000000006"
+					item: {
+						Count: 1
+						id: "tacz:ammo"
+						tag: {
+							AmmoId: "tacz:762x39"
+						}
+					}
+					title: "銃士：7.62x39 40 發"
+					type: "item"
+				}, {
+					count: 30
+					id: "5E00000000000007"
+					item: {
+						Count: 1
+						id: "tacz:ammo"
+						tag: {
+							AmmoId: "tacz:308"
+						}
+					}
+					title: "銃士：.308 30 發"
+					type: "item"
+				}, {
+					count: 6
+					id: "5E00000000000008"
+					item: {
+						Count: 1
+						id: "minecraft:potion"
+						tag: {
+							Potion: "irons_spellbooks:instant_mana_three"
+						}
+					}
+					title: "奧術師：法力藥水 6 瓶"
+					type: "item"
+				}]
+			}
+			title: "開戰補給：挑一份"
+			type: "choice"
+		}, {
+			id: "5E00000000000009"
 			item: {
 				Count: 1
 				id: "minecraft:potion"
 				tag: {
-					Potion: "minecraft:long_fire_resistance"
+					Potion: "minecraft:fire_resistance"
 				}
 			}
 			type: "item"
@@ -50,15 +122,10 @@
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
-			id: "6E00000000000504"
-			item: "minecraft:shield"
-			title: "帶上一面盾牌"
-			type: "item"
-		}, {
-			count: 64
-			id: "6E00000000000505"
-			item: "minecraft:arrow"
-			title: "備好 64 支箭"
+			count: 2
+			id: "5E00000000000001"
+			item: "waystones:return_scroll"
+			title: "備好 2 張回城卷軸"
 			type: "item"
 		}]
 		title: "軍械部：屠龍備戰"
@@ -93,29 +160,29 @@
 		y: 0.0d
 	}, {
 		dependencies: ["5A00000000000001"]
-		description: ["這一戰可能打很久，出發前炊事部要辦一場宴席。烤全雞和蜜汁火腿擺上桌，拿碗對著它按右鍵就能盛一份，整隊都吃得到。金蘋果留給快倒的人。"]
-		icon: "minecraft:golden_apple"
+		description: ["這一戰可能打很久，沒有人有空坐下來吃飯。炊事部把討伐便當改良了一版：烤培根兩份、高麗菜、番茄、烤馬鈴薯和麵包各一份，一次裝兩盒。菜就用公會農田種的，培根讓燻肉線去忙。", "", "吃下去有 3 分鐘的抗性和 1 分鐘的回復，開打之前吃，效果到了再吃一盒。再吃只會重新計時，不會疊上去。它不防火，別因為肚子飽飽的就站著給龍噴。做 8 盒來，炊事部再加碼 4 盒和一顆金蘋果，留給快倒的人。"]
+		icon: "egsf:dragon_hunt_bento"
 		id: "404FB0539DF1497E"
 		rewards: [{
-			count: 3
-			id: "6E00000000000509"
+			count: 4
+			id: "5E00000000000011"
+			item: "egsf:dragon_hunt_bento"
+			type: "item"
+		}, {
+			id: "5E00000000000012"
 			item: "minecraft:golden_apple"
 			type: "item"
 		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
-			id: "6E0000000000050A"
-			item: "farmersdelight:roast_chicken_block"
-			title: "做一隻烤全雞"
-			type: "item"
-		}, {
-			id: "6E000000000005F0"
-			item: "farmersdelight:honey_glazed_ham_block"
-			title: "做一份蜜汁火腿"
+			count: 8
+			id: "5E00000000000010"
+			item: "egsf:dragon_hunt_bento"
+			title: "做好 8 盒屠龍便當"
 			type: "item"
 		}]
-		title: "炊事部：決戰糧食"
+		title: "炊事部：屠龍便當"
 		x: 1.5d
 		y: 1.2d
 	}, {
@@ -168,6 +235,37 @@
 		title: "屠龍：帶回龍心"
 		x: 5.0d
 		y: 0.0d
+	}, {
+		dependencies: ["222D5CC7873F2922"]
+		description: ["可選的慶祝。龍都打完了，現在可以坐下來好好吃了。烤全雞和蜜汁火腿擺上桌，拿碗對著它們按右鍵就能盛一份，整隊都吃得到。", "炊事長說這頓不算訂單，是他請的：菜你們做，錢他出，再聽你們把打龍的故事講三遍。"]
+		icon: "farmersdelight:roast_chicken_block"
+		id: "5A00000000000039"
+		rewards: [{
+			count: 5
+			id: "5E00000000000022"
+			item: "egsf:star_coin"
+			type: "item"
+		}, {
+			id: "5E00000000000023"
+			type: "xp_levels"
+			xp_levels: 5
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "5E00000000000020"
+			item: "farmersdelight:roast_chicken_block"
+			title: "做一隻烤全雞"
+			type: "item"
+		}, {
+			id: "5E00000000000021"
+			item: "farmersdelight:honey_glazed_ham_block"
+			title: "做一份蜜汁火腿"
+			type: "item"
+		}]
+		title: "炊事部：慶功宴"
+		x: 6.5d
+		y: -1.5d
 	}, {
 		dependencies: ["222D5CC7873F2922"]
 		description: ["你們從一塊空地蓋起本部，訓練、討伐 Naga、擊倒死者之王，還把火龍的心帶了回來。這份紀錄會一直留在公會的牆上，你們名字前面的牌子也換成了 C · 曜星。每個人都能領一面屠龍紀念旗，鑑定所也打開了保險櫃，讓你從秘藏池抽一件遺物。", "", "不過先別急著收行李。龍心掛上牆三天了還是燙的，鍛造部的老師傅搬了張椅子坐在下面看，說這東西不該拿來當裝飾。領完獎勵去第 6 章找老師傅，聽聽看這次要做什麼。"]

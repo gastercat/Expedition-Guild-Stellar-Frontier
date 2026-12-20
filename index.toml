@@ -98,15 +98,15 @@ hash = "b7d31309bfc18c518e33d2a9c3599489e54db0e150405bba2e4ca3eb73223cba"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "79dfa10d5f27958d968badea49b3bf90c191c015596892df397701d8b8a2617c"
+hash = "c208941afab826b2645676ca296df334fb870cb125eb3d199b1fc34949f8cb77"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "f3124409445c5211dd4b24c8ae6811835d8ce0483815025e7b07984b8c150aa6"
+hash = "30805bc68ab580eb4cf4c2b35c109a42d96277cfb2cce523f01af59a58a32680"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "b57b2f9342e1a908065e1fb1b6ad7eb16971db4f1857940e2ab1ed93aab9a24a"
+hash = "208b3716e0ef92bdd4fe11771d1c48b7c38aadedccf8e324ae8701d3b32f1a34"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -322,11 +322,11 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "4fdf5ab057a2a80e5ebcf398f6237a5999d7e3310d369c6383b14f981a7f1f71"
+hash = "4fbe96d70fc4ebe39337c177c80c48d84dfd0681e06ce2655230b798520c3815"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "51ac580d6be230333ed65a8a343d83d17bfab43130db428e85e519cc5ec03d74"
+hash = "c6e1b0a921d4c18a33748d5b9cd226b6e7a2ac86eb4a35e92362759f1e23789d"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_repair_bench_model.json"
@@ -1999,6 +1999,10 @@ hash = "eae6d4d3ba58626b95210297c5e8e69e181b24d89365618cf554a59c9d4fdc22"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/corona_judgment_core.png.mcmeta"
 hash = "a13695c99e26d22baef4caa3fa7283578b579f861f346c153499ca66a99aa0f1"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/dragon_hunt_bento.png"
+hash = "67a94dfb913534bf4fb3176b7cd9009231e1d8f52a8ca3b1cb97ff2e86ecae9d"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/dragon_soul_boots.png"
@@ -4177,6 +4181,10 @@ file = "kubejs/server_scripts/eg_dragon_finale.js"
 hash = "b813f7c0b8ef95f96cf3b619819b7954804a72156ed3b9a04a18f5fe2eaf8fb9"
 
 [[files]]
+file = "kubejs/server_scripts/eg_dragon_hunt_bento.js"
+hash = "885e55f236d074284a798cb2f42547937b13421bf0eb7921db9848fc86cba765"
+
+[[files]]
 file = "kubejs/server_scripts/eg_dragon_soul_armor.js"
 hash = "1c150bbd7af675ea81dc3c106c199fdc96a044ade6451844b3e7a6f3878000c8"
 
@@ -4371,6 +4379,10 @@ hash = "81fab017cc86a09d04ffed7754483a528f367e937ae83069060588785c43572b"
 [[files]]
 file = "kubejs/startup_scripts/eg_dimension_gates.js"
 hash = "59b0b38bf0352c8d2d2747516c82435021934eea65501d77778d25291ceb04ea"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_dragon_hunt_bento.js"
+hash = "5d85872aa93e0f5b762b2870bbef346f6270609c217a9d9b6305532f6fc66961"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dragon_soul_armor.js"
@@ -5073,6 +5085,10 @@ metafile = true
 file = "mods/xaeros-world-map.pw.toml"
 hash = "5290b1a5c4624ba20a080385052eb55cfdc42170dfc5cd5aeecd570115d5f947"
 metafile = true
+
+[[files]]
+file = "schematics/eg_defense_post.nbt"
+hash = "8bc7234c98f16cd59860b422e76f5e16e1deba776b98f6a9324bf42db0cf9245"
 
 [[files]]
 file = "schematics/eg_guild_hq.nbt"
