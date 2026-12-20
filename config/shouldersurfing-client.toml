@@ -1,0 +1,13 @@
+#Expedition Guild: Shoulder Surfing Reloaded. Only the keys below are set;
+#Forge fills in the rest with their defaults.
+
+[camera]
+	#Mod default: true. The player would face where they walk and turn to the
+	#crosshair for 4 ticks at most, while the Vanguard's skills and Better Combat's
+	#swings land up to 10 ticks after the click, in the direction the player faces.
+	decoupled_camera = false
+
+[perspective]
+	#Mod default: SHOULDER_SURFING. Nobody is put into another view unasked: the
+	#perspective key (K) goes there, and the mod remembers the last one.
+	default_perspective = "FIRST_PERSON"

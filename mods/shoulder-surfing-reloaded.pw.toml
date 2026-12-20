@@ -1,0 +1,13 @@
+name = "Shoulder Surfing Reloaded"
+filename = "ShoulderSurfing-Forge-1.20.1-5.4.0.jar"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/kepjj2sy/versions/wgYOwruQ/ShoulderSurfing-Forge-1.20.1-5.4.0.jar"
+hash-format = "sha512"
+hash = "9d17a10effd1e20050e50f538be08b3934875690c1663b1330e79e6ffd5ec13feaf592230f37211bfb6b05f53133432839c71e3ef6ef98382776826927a82209"
+
+[update]
+[update.modrinth]
+mod-id = "kepjj2sy"
+version = "wgYOwruQ"
