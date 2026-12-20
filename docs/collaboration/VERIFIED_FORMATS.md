@@ -776,6 +776,7 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 
 - 動作檔放在 `kubejs/assets/<ns>/player_animation/<檔名>.json`。id 是 `<ns>:<檔案裡 "name" 的小寫>`，不是檔名。格式是 emote JSON：`emote.moves` 每一格寫 `tick`、`easing`，加上身體部位（`rightArm`、`leftArm`、`torso`、`head`、`rightLeg`、`leftLeg`）的 `pitch`／`yaw`／`roll`／`x`／`y`／`z`。`degrees: false` 時角度用弧度。
 - 播放：`PlayerAnimationAccess.getPlayerAnimLayer(player).addAnimLayer(優先度, new ModifierLayer())`，每個玩家只加一次。要播時 `layer.setAnimation(new KeyframeAnimationPlayer(PlayerAnimationRegistry.getAnimation(id)))`，停的時候 `setAnimation(null)`。
+- 「每個玩家只加一次」要用 `getPlayerAnimLayer(player)` 回傳的 `AnimationStack` 當 `WeakHashMap` 的鑰匙，不要用玩家。`Entity#equals` 只比 ID，重生後的玩家沿用舊 ID（1.20.1 javap），會拿到舊身體上的動作層，動作不見又沒有錯誤訊息。
 - 只在 client 發生，`ClientEvents.tick` 裡把 `player.level.getPlayers()` 每個人都檢查一次，其他玩家的動作才看得到。不要寫 `level.players()`：KubeJS 的 `getPlayers()` 讓 `players` 變成清單，呼叫它會丟 `TypeError`，姿勢不會播（#321 修正，2026-12-20 Project Maintainer 遊戲內確認；CI 的 `check_kubejs_rhino.py` 會檢查）。dedicated server 不載入 client script，本機驗證看不到。
 
 ## 從 KubeJS 啟用資源包（client script）
