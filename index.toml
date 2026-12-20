@@ -2302,7 +2302,7 @@ hash = "31c662bc068568e69036e817854ef0f0b4bf74424be9ad99e9841413d466778e"
 
 [[files]]
 file = "kubejs/client_scripts/eg_engraving_tooltip.js"
-hash = "4aa78dcc251ff7d6590775c30be32e713fb1d2203ce537eb70dc5397cd769697"
+hash = "955c30e7fc7a6aff5f7aa2564af1022acc6ee8ea47d8c7e0b5cb9d0b8fb88a89"
 
 [[files]]
 file = "kubejs/client_scripts/eg_gear_tier_tooltip.js"
@@ -3794,7 +3794,7 @@ hash = "92485a85242f4d11e1b0666854847b2de85fe05fa9c4f5d60c7b2c915cf261d1"
 
 [[files]]
 file = "kubejs/server_scripts/eg_engravings.js"
-hash = "7b7ec88ff1cd68db4fe6c7656596fe4633b08c7e2a363af6874862bd7b5019b2"
+hash = "2b0148d5f34110396696ebed69ab7e46b8ce4a8fee9278881fafe6bc258e177e"
 
 [[files]]
 file = "kubejs/server_scripts/eg_frost_staff.js"
@@ -3938,11 +3938,11 @@ hash = "da60316d093abd085fb424e31144fdb2f782b60178803a427f7a6d536ba943f1"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_shoot.js"
-hash = "2b65f13f294fa1825ccd0657d568ae8b027ac47840c4f023a3b2ebd8cec182f6"
+hash = "faeb2e0f3f47db524acd6cbf833cbe37cad48a57631e2634cf61f67fe761977c"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_skills.js"
-hash = "05278c76ba9a54023b563a79deae3f954caacdcdc5cea8df50203d088b9f590f"
+hash = "07ff8e2e498cf067c8a9c39952a9f949436732f32ea49187283ef92eef6bf193"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
@@ -3990,7 +3990,7 @@ hash = "9806f893246d5e8967fdcff80c0166f7a3ed4f1acb273557c67e676e6d7c8369"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_engravings.js"
-hash = "bc17859bc4f054957c2ce8620c5efdecbb1a2cfa7c9ad25eb18b4ab27e84f628"
+hash = "8a0a7081d0cc252e477d6c008706a9f04e60e1028209c78dda65f354eb3266c6"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_frost_staff.js"

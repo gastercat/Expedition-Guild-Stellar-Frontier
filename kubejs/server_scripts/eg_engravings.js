@@ -78,6 +78,9 @@ const enLast = {}       // player uuid + key -> Date.now() of the last effect
 const enHunts = {}      // player uuid -> { target, count, at }
 const enSongs = {}      // player uuid -> [{ spell, at }]
 const enConfirms = {}   // player uuid -> { text, at }
+// True while a script deals damage in the player's name that is no melee hit
+// (the blasts of 落日, eg_vanguard_forms_shoot.js).
+let enMuted = false
 
 function enSpell(id) {
   return EN_SPELLS['getSpell(java.lang.String)'](id)
@@ -163,6 +166,7 @@ function enLater(player, key, action) {
 
 // The engraved weapon behind a hit: { key, weapon } or null.
 function enHitWith(player, projectile) {
+  if (enMuted) return null
   const hand = player.getMainHandItem()
   if (String(projectile.getStringUuid()) === String(player.getStringUuid())) {
     return { key: global.EG_ENGRAVING.of(hand), weapon: 'melee' }
@@ -240,11 +244,14 @@ function enOnCast(event) {
 // Returns what to tell the player. Takes the engraving only on success.
 function enEngrave(player, item, key) {
   const engraving = global.EG_ENGRAVING.list[key]
-  const weapon = player.getOffHandItem()
+  // the slot itself: Better Combat hides two-handed weapons from getOffHandItem
+  const weapon = player.getInventory().getItem(40)
+  const formChapter = global.EG_ENGRAVING.formChapter(weapon)
   if (!player.stages.has('eg.class.' + engraving.cls)) {
     return `[鍛造部] 這是${engraving.who}的星紋，你刻不了。拿去交易所問問，總有人要。`
   }
   if (global.EG_ENGRAVING.weaponClass(weapon) !== engraving.cls) {
+    if (formChapter > 0 && engraving.cls === 'vanguard') return '[鍛造部] 這把變形神兵還吃不住星紋，強化到第 6 章再拿來。星紋先還你。'
     return `[鍛造部] 副手要拿${engraving.who}的${global.EG_ENGRAVING.fits(engraving.cls)}，其他的刻不進去。星紋先還你。`
   }
   const old = global.EG_ENGRAVING.of(weapon)
@@ -260,6 +267,7 @@ function enEngrave(player, item, key) {
   weapon.getOrCreateTag().putString('EgEngraving', key)
   item.shrink(1)
   player.getInventory().setChanged()
+  if (formChapter > 0) return `[鍛造部] 「${engraving.name}」刻好了，怎麼變形都不會掉，技能也照常。只有落日射出去的箭不會觸發。`
   return `[鍛造部] 「${engraving.name}」刻好了。武器原本的特效退場，換它上班。`
 }
 

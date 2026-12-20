@@ -122,6 +122,15 @@ function sbScale(player) {
 
 function sbHurt(player, entity, factor) {
   entity.invulnerableTime = 0
+  enMuted = true      // a blast is no melee hit: eg_engravings.js
+  try {
+    sbDeal(player, entity, factor)
+  } finally {
+    enMuted = false
+  }
+}
+
+function sbDeal(player, entity, factor) {
   // too early or the wrong class: TaCZ's own hit is cut in eg_weapon_penalty.js
   entity.attack(player.damageSources().playerAttack(player), SB_DAMAGE * sbScale(player) * factor * global.EG_GEAR.gunMultiplier(player, global.EG_FORM_GUN.id))
 }

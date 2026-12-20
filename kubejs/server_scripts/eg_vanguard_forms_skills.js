@@ -719,6 +719,11 @@ function skUse(player, skill) {
   if (!vlAtBench(player) && !rbJustClickedBench(player)) skill(player)
 }
 
+// In the off hand the weapon is only waiting to be engraved (eg_engravings.js).
+function skClicked(event, skill) {
+  if (String(event.getHand()) === 'MAIN_HAND') skUse(event.player, skill)
+}
+
 function skGuard(label, action) {
   try {
     action()
@@ -743,11 +748,11 @@ function skIsShieldEntity(entity) {
 
 global.EG_FORM_BLOCKED = (entity, source, amount) => skGuard('block', () => skBlocked(entity, source, amount))
 
-ItemEvents.rightClicked('egsf:triform_greatsword', event => skGuard('sweep', () => skUse(event.player, skSweep)))
-ItemEvents.rightClicked('egsf:triform_spear', event => skGuard('thrust', () => skUse(event.player, skThrust)))
-ItemEvents.rightClicked('egsf:triform_chain', event => skGuard('whirl', () => skUse(event.player, skWhirl)))
-ItemEvents.rightClicked('egsf:triform_banner', event => skGuard('plant', () => skUse(event.player, skPlant)))
-ItemEvents.rightClicked('egsf:triform_scythe', event => skGuard('reap', () => skUse(event.player, skReap)))
+ItemEvents.rightClicked('egsf:triform_greatsword', event => skGuard('sweep', () => skClicked(event, skSweep)))
+ItemEvents.rightClicked('egsf:triform_spear', event => skGuard('thrust', () => skClicked(event, skThrust)))
+ItemEvents.rightClicked('egsf:triform_chain', event => skGuard('whirl', () => skClicked(event, skWhirl)))
+ItemEvents.rightClicked('egsf:triform_banner', event => skGuard('plant', () => skClicked(event, skPlant)))
+ItemEvents.rightClicked('egsf:triform_scythe', event => skGuard('reap', () => skClicked(event, skReap)))
 ServerEvents.tick(event => {
   if (event.server.getTickCount() % 10 === 0) skGuard('banner', () => skBannerAura(event.server))
   if (event.server.getTickCount() % 40 === 0) skGuard('marks', () => skFadeMarks(event.server))
