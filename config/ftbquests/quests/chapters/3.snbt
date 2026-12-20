@@ -244,6 +244,182 @@
 		x: 1.5d
 		y: -2.4d
 	}, {
+		dependencies: ["3A00000000000001"]
+		description: ["討伐便當，可選的支線，跟演習一起做就好。炊事部要替遠征隊做一批培根三明治，工程部說：「切菜我們不會，吹風我們會。」", "", "先做一台鼓風機：傳動軸、安山機殼，加一個用鐵板拼的螺旋槳。接上水車就會吹，風往哪邊吹看軸往哪邊轉，吹反了就把它轉個面。護目鏡戴著，看得到風吹多遠。"]
+		icon: "create:encased_fan"
+		id: "3B00000000000010"
+		rewards: [{
+			count: 8
+			id: "3D00000000000111"
+			item: "create:andesite_alloy"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "3D00000000000110"
+			item: "create:encased_fan"
+			title: "做一台鼓風機"
+			type: "item"
+		}]
+		title: "工程部：鼓風機"
+		x: 0.0d
+		y: -3.6d
+	}, {
+		dependencies: ["3B00000000000010"]
+		description: ["風吹過不同的東西，就會做不同的事。在鼓風機前面放一格水，風就變成水洗。", "", "把圓石丟進石磨，磨成砂礫，再丟到那陣風裡。四塊砂礫大約洗得出一個燧石，偶爾還會多一顆鐵粒。燧石留著，等一下炊事部要用。工程部從海邊撈了一批乾海帶給你，下一題的輸送帶就是拿它做的。"]
+		icon: "minecraft:flint"
+		id: "3B00000000000011"
+		rewards: [{
+			count: 12
+			id: "3D00000000000113"
+			item: "minecraft:dried_kelp"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			count: 8
+			id: "3D00000000000112"
+			item: "minecraft:flint"
+			title: "備好 8 個燧石"
+			type: "item"
+		}]
+		title: "工程部：洗砂礫"
+		x: 1.5d
+		y: -3.6d
+	}, {
+		dependencies: ["3B00000000000011"]
+		description: ["站在風口一把一把丟，丟到後來你會開始懷疑人生。工程部的答案是輸送帶：6 個乾海帶做一條，對兩根同方向的傳動軸各按一下右鍵就接起來了。", "", "讓帶子從鼓風機前面經過，東西放上去，走到風裡會自己處理好，再從另一頭出來。兩個安山漏斗送你：一個從箱子把東西放上帶子，一個在尾巴收進箱子。"]
+		icon: "create:belt_connector"
+		id: "3B00000000000012"
+		rewards: [{
+			count: 2
+			id: "3D00000000000115"
+			item: "create:andesite_funnel"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "3D00000000000114"
+			item: "create:belt_connector"
+			title: "做一條輸送帶"
+			type: "item"
+		}]
+		title: "工程部：輸送帶"
+		x: 3.0d
+		y: -3.6d
+	}, {
+		dependencies: ["3B00000000000010"]
+		description: ["三明治要有菜，菜要有人種。把高麗菜和番茄種在本部旁邊，記得灌溉、記得點燈。", "", "高麗菜熟了直接拔；番茄熟了按右鍵摘，藤會留著繼續長，旁邊掛上繩索還會往上爬。種子還沒有的話，去野外找野生的：高麗菜在沙灘，番茄在乾燥的地方。收成各 8 個拿來，炊事部送你 4 塊沃土，種在上面長得特別快。"]
+		icon: "farmersdelight:cabbage"
+		id: "3B00000000000013"
+		rewards: [{
+			count: 4
+			id: "3D00000000000118"
+			item: "farmersdelight:rich_soil"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			count: 8
+			id: "3D00000000000116"
+			item: "farmersdelight:cabbage"
+			title: "收成 8 個高麗菜"
+			type: "item"
+		}, {
+			count: 8
+			id: "3D00000000000117"
+			item: "farmersdelight:tomato"
+			title: "收成 8 個番茄"
+			type: "item"
+		}]
+		title: "炊事部：公會農田"
+		x: 1.5d
+		y: -4.8d
+	}, {
+		dependencies: ["3B00000000000011", "3B00000000000013"]
+		description: ["上次切牛絞肉的刀鈍了。炊事長說，買什麼新的，你們不是洗了一堆燧石嗎？一個燧石加一根木棒，就是一把燧石刀。", "豬排放上砧板，用刀對它按右鍵，一塊切成兩片生培根。切 8 片來看看手藝，炊事部再補你 8 塊豬排。"]
+		icon: "farmersdelight:flint_knife"
+		id: "3B00000000000014"
+		rewards: [{
+			count: 8
+			id: "3D0000000000011B"
+			item: "minecraft:porkchop"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "3D00000000000119"
+			item: "farmersdelight:flint_knife"
+			title: "做一把燧石刀"
+			type: "item"
+		}, {
+			count: 8
+			id: "3D0000000000011A"
+			item: "farmersdelight:bacon"
+			title: "切出 8 片生培根"
+			type: "item"
+		}]
+		title: "炊事部：燧石刀"
+		x: 3.0d
+		y: -4.8d
+	}, {
+		dependencies: ["3B00000000000012", "3B00000000000014"]
+		description: ["把鼓風機前面那格水換成點著的營火，風就變成煙燻。生培根放上輸送帶，走過去就熟了，不用顧火，也不會有人忘記翻面。", "別拿岩漿代替營火：岩漿的風是拿來煉礦的，培根飛進去只會燒成灰，什麼都不剩。燻好 8 片烤培根，這條線就算通了，炊事部送你一籃麵包。"]
+		icon: "farmersdelight:cooked_bacon"
+		id: "3B00000000000015"
+		rewards: [{
+			count: 12
+			id: "3D0000000000011D"
+			item: "minecraft:bread"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			count: 8
+			id: "3D0000000000011C"
+			item: "farmersdelight:cooked_bacon"
+			title: "燻好 8 片烤培根"
+			type: "item"
+		}]
+		title: "炊事部：自動燻肉"
+		x: 4.5d
+		y: -3.6d
+	}, {
+		dependencies: ["3B00000000000015"]
+		description: ["整支遠征隊的便當，24 個培根三明治。一個要麵包、烤培根、高麗菜（或高麗菜葉）和番茄各一份，一顆高麗菜切得出兩片葉子，省著用剛剛好。", "肉交給帶子，你專心顧田。做好交來，公會付 8 枚星輝幣，再分 8 個給你們帶去打 Naga。之後合約板的炊事部會一直收這個，想賺零用錢就讓它繼續轉。"]
+		icon: "farmersdelight:bacon_sandwich"
+		id: "3B00000000000016"
+		rewards: [{
+			count: 8
+			id: "3D0000000000011F"
+			item: "egsf:star_coin"
+			type: "item"
+		}, {
+			count: 8
+			id: "3D00000000000120"
+			item: "farmersdelight:bacon_sandwich"
+			type: "item"
+		}]
+		shape: "diamond"
+		size: 0.95d
+		tasks: [{
+			consume_items: true
+			count: 24
+			id: "3D0000000000011E"
+			item: "farmersdelight:bacon_sandwich"
+			title: "交出 24 個培根三明治"
+			type: "item"
+		}]
+		title: "大訂單：討伐便當"
+		x: 6.0d
+		y: -3.6d
+	}, {
 		dependencies: ["3A00000000000004", "3A00000000000008", "3A0000000000000D"]
 		dependency_requirement: "one_completed"
 		description: ["隊上只要有人完成一項職業演習，這一則就能打勾。"]

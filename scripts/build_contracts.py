@@ -401,12 +401,21 @@ DEPARTMENTS = [
 ]
 
 
+# 後來才加的合約（2026-12-20 起）。ID 接在軍需處所有商品的後面，前面的才不會移位；位置排在
+# 那個部門那一列的最後。(部門, 額外的前置任務, 前置的說明, 合約)
+CONTRACTS_LATE = [
+    # `12` §1 討伐便當：做完 Ch3 的大訂單才開。比雞肉三明治多一道燻肉，量也多，所以算 2 份。
+    ("炊事部", "3B00000000000016", "Ch3「大訂單：討伐便當」",
+     ("訂單：培根三明治", "farmersdelight:bacon_sandwich", 24, 2,
+      "上次那批便當在討伐課口碑很好，現在每個部門都想訂。一樣 24 個，燻肉線別停。")),
+]
+
 # 抗通膨（2026-12-10，Project Maintainer 之後要開玩家商店與拍賣所）：
 # - 星輝幣只有合約板發得出來，沒有其他來源。
 # - 每張合約交完要等 REPEAT_COOLDOWN 秒才能再接，所以一天能賺的錢有上限，
 #   跟玩家刷多快無關。1200 秒＝一個遊戲日（20 分鐘）。
 # - 報酬就是份量，不另外給後面章節的部門加成：章節越後面開放的合約越多，
-#   收入本來就會跟著進度成長。全部合約都開放時，每 20 分鐘最多 23 枚。
+#   收入本來就會跟著進度成長。全部合約都開放時，每 20 分鐘最多 25 枚。
 REPEAT_COOLDOWN = 1200
 
 
@@ -722,6 +731,24 @@ def build() -> dict[Path, str]:
 
     for category in SHOP_LATE:
         shop_category(*category)
+
+    added = {}      # 部門 -> 已經加了幾張
+    for dept, after, after_name, (title, item, count, effort, desc) in CONTRACTS_LATE:
+        row_i = [d[0] for d in DEPARTMENTS].index(dept)
+        place = len(DEPARTMENTS[row_i][4]) + added.get(dept, 0)
+        added[dept] = added.get(dept, 0) + 1
+        # 部門公告的編號：入口是 1，前面每個部門佔公告 1 個加上它的合約
+        head_n = 2 + sum(1 + len(d[4]) for d in DEPARTMENTS[:row_i])
+        cq, ct, cr = ids()
+        pay = star_coins(dept, effort)
+        x, y = row_pos(-2.6, -1.0, row_i, place)
+        contracts.append(quest_block(
+            qid=cq, title=title, icon=item,
+            desc=f"{desc}報酬 {pay} 枚星輝幣。交完要等 {REPEAT_COOLDOWN // 60} 分鐘才能再接。（{after_name}完成後開放）",
+            x=x, y=y, deps=[f"41{head_n:014X}", after], repeat=True, kind="item",
+            tasks=[item_task(ct, f"交出 {count} 個{title.split('：')[-1]}", item, count)],
+            rewards=[item_reward(cr, COIN, pay)],
+        ))
 
     return {
         OUT: chapter("contracts", CHAPTER_ID, 1, "公會合約板", contracts),
