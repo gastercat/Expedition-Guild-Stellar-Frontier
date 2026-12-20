@@ -1,7 +1,6 @@
-// Expedition Guild: the bound shield and the three skills
+// Expedition Guild: what is bound to the off hand, and the skills
 //
 // docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵.
-// Players cannot get the weapon yet: its quests come later.
 // Switching is in eg_vanguard_forms.js (vfFind, vfStateOf).
 //
 // The loop: blocking and the thrust fill the charge, the sweep spends it.
@@ -25,6 +24,9 @@
 // - Scythe: every hit leaves a mark on the mob, five at most. Right click
 //   reaps: one wide cut that uses them up. Each mark makes it hurt more and
 //   heals the player. For one strong target, where the others are for groups.
+// - Twin swords, right click: a dash ahead, through everything. Each mob on the
+//   way is cut once. If one was, the dash is ready again sooner and gives 1
+//   charge. The only form that moves the player (Project Maintainer, 2026-12-20).
 // - Heavy crossbow: see eg_vanguard_forms_shoot.js.
 // Bosses (bospIsBoss) are hit but never pulled or thrown.
 //
@@ -37,6 +39,12 @@
 // because every player's copies outside the off hand are removed. If the off
 // hand is taken, that item stays and the player is told once in a while.
 //
+// 暮影, the second of the twin swords, is bound the same way. Better Combat
+// strikes with it in turn and then counts the attributes and enchantments of
+// that item, so it carries those of the weapon (skDuskTag). It has none of the
+// affixes themselves, engravings or anything else that could count twice. Its
+// wear goes to the weapon.
+//
 // Sources: as in eg_vanguard_war_cry.js, eg_gunner_weak_point.js and
 // eg_rare_engravings.js (surgeIsHostile, bospIsBoss, bospLater, bospCommand,
 // EN_VEC3, hurtMarked, modifyAttribute). damageSources().playerAttack(player),
@@ -44,8 +52,13 @@
 // Inventory slot 40 (off hand) are vanilla 1.20.1. EntityEvents.spawned can be cancelled
 // (EntityJoinLevelEvent). LivingDeathEvent comes before the drops. First use
 // of these here: confirm in game.
+// For 暮影: ItemStack getAttributeModifiers(slot) and addAttributeModifier(attribute,
+// modifier, slot) are vanilla 1.20.1; which item a left strike counts is in
+// PlayerAttackHelper#setAttributesForOffHandAttack and PlayerEntityMixin (Better
+// Combat 1.9.0, javap). Server probe, 2026-12-20.
 
 const SK_SHIELD = 'egsf:triform_shield'
+const SK_DUSK = 'egsf:triform_dusk'
 const SK_MAX_CHARGE = 5
 // Charge stays while the player fights: any damage dealt to or taken from
 // somebody starts the wait again. After it, one is lost per SK_CHARGE_FADE.
@@ -56,7 +69,14 @@ const SK_PERFECT = 12               // vanilla blocks from tick 5 on
 const SK_BLOCK_GAP = 10
 const SK_MAX_WEAR = 5               // weapon durability per blocked hit
 const SK_WINDUP = 10                // from the click to the blow
-const SK_BUSY = { sweep: 13, spin: 16, thrust: 18, whirl: 22, plant: 17, reap: 15 }   // no switching until the move is over
+const SK_BUSY = { sweep: 13, spin: 16, thrust: 18, whirl: 22, plant: 17, reap: 15, dash: 12 }   // no switching until the move is over
+const SK_QUICK = { dash: 3 }        // skills with a shorter wind-up
+// The caster's own client moves them: VP_DASH in eg_vanguard_forms_pose.js.
+// ticks: how long the blades cut, a little longer than that for a slow line.
+// again: the cooldown instead of the full one, after a hit.
+const SK_DASH = { cooldown: 8 * 20, again: 5 * 20, ticks: 8, width: 1.4, damage: 1 }
+const SK_DAWN_LIGHT = '1 0.85 0.45'
+const SK_DUSK_LIGHT = '0.62 0.32 1'
 const SK_REAP = { cooldown: 9 * 20, range: 5, damage: 0.8, perMark: 0.3, heal: 1, healMost: 8 }
 const SK_MARKS = { most: 5, ticks: 8 * 20 }
 // Project Maintainer, 2026-12-20: the more charge, the stronger. damage, guard
@@ -88,6 +108,14 @@ let skBreakCount = 0
 
 function vfIsShield(stack) {
   return !!stack && !stack.isEmpty() && String(stack.getId()) === SK_SHIELD
+}
+
+function vfIsDusk(stack) {
+  return !!stack && !stack.isEmpty() && String(stack.getId()) === SK_DUSK
+}
+
+function vfIsBound(stack) {
+  return vfIsShield(stack) || vfIsDusk(stack)
 }
 
 // ---- charge
@@ -134,7 +162,7 @@ function vfShowCharge(player, text) {
   player.setStatusMessage(charge >= SK_MAX_CHARGE ? Text.aqua(`${bar} ${text}`) : Text.gold(`${bar} ${text}`))
 }
 
-// ---- the bound shield
+// ---- the off hand
 // What is really in the off hand slot: while a two-handed weapon is held,
 // Better Combat makes getOffhandItem() return nothing (server probe, 2026-12-19).
 function vfOffhand(player) {
@@ -148,43 +176,81 @@ function skFreshWeapon(held, found) {
   held.nbt = vfTagFor(held, found.set[found.index], 0, 0)
 }
 
-function vfBindShield(player) {
+function vfBindOffhand(player) {
   const held = player.getMainHandItem()
   const found = vfFind(held)
   if (found && found.set[found.index].gun) sbArm(player, held)
   else if (found) skFreshWeapon(held, found)
-  const wants = !!found && found.set[found.index].shield === true
+  const form = found ? found.set[found.index] : {}
+  const wants = form.shield ? SK_SHIELD : form.twin ? SK_DUSK : ''
   const off = vfOffhand(player)
-  if (wants && off.isEmpty()) {
-    player.setOffHandItem(Item.of(SK_SHIELD))
-  } else if (!wants && vfIsShield(off)) {
-    if (vfIsShield(player.getUseItem())) player.stopUsingItem()
-    player.setOffHandItem(SK_EMPTY)
-  } else if (wants && !vfIsShield(off)) {
-    skHintOffhand(player)
+  const has = vfIsBound(off)
+  if (has && String(off.getId()) === wants) {
+    if (wants === SK_DUSK) skKeepDusk(player, held, off)
+  } else if (has || off.isEmpty()) {
+    if (has && vfIsShield(player.getUseItem())) player.stopUsingItem()
+    if (has || wants) player.setOffHandItem(wants ? skBound(player, held, wants) : SK_EMPTY)
+  } else if (wants) {
+    skHintOffhand(player, wants === SK_DUSK ? '暮影' : '盾')
   }
 }
 
-function skHintOffhand(player) {
+function skBound(player, held, id) {
+  const stack = Item.of(id)
+  if (id === SK_DUSK) skCopyToDusk(player, held, stack)
+  return stack
+}
+
+// What the weapon is worth in the other hand: all its attributes as plain
+// numbers, those from affixes and gems too, and its enchantments.
+function skCopyToDusk(player, held, dusk) {
+  const tag = VF_TAG_PARSER.parseTag('{}')
+  ;['EgStage', 'EgTier', 'Enchantments'].forEach(key => {
+    if (held.nbt.contains(key)) tag.put(key, held.nbt.get(key).copy())
+  })
+  dusk.nbt = tag
+  held.getAttributeModifiers('mainhand').entries().forEach(entry => dusk.addAttributeModifier(entry.getKey(), entry.getValue(), 'mainhand'))
+  vfStateOf(player).duskOf = skDuskSource(held)
+}
+
+// The weapon's NBT without what does not matter here.
+function skDuskSource(held) {
+  const tag = held.nbt.copy()
+  ;['Damage', 'EgMorph', 'EgFrom', 'EgForms'].forEach(key => tag.remove(key))
+  return tag
+}
+
+function skKeepDusk(player, held, dusk) {
+  if (player.getServer().getTickCount() % 4 !== 0) return
+  const wear = dusk.getDamageValue()
+  if (wear > 0) {
+    dusk.setDamageValue(0)
+    player.damageHeldItem('main_hand', wear)
+  }
+  if (held.isEmpty() || skDuskSource(held).equals(vfStateOf(player).duskOf)) return
+  player.setOffHandItem(skBound(player, held, SK_DUSK))
+}
+
+function skHintOffhand(player, what) {
   const state = vfStateOf(player)
   const now = player.getServer().getTickCount()
   if (state.hinted && now - state.hinted < 600) return
   state.hinted = now
-  player.setStatusMessage(Text.red('[鍛造部] 副手有東西，盾裝不上去。清空副手就會出現'))
+  player.setStatusMessage(Text.red(`[鍛造部] 副手有東西，${what}裝不上去。清空副手就會出現`))
 }
 
 // Copies that were moved out of the off hand: the bag, the cursor, an open chest.
-function skSweepShields(player) {
+function skSweepBound(player) {
   const inventory = player.getInventory()
   const menu = player.containerMenu
   for (let i = 0; i < 36; i++) {
-    if (vfIsShield(inventory.getItem(i))) inventory.setItem(i, SK_EMPTY)
+    if (vfIsBound(inventory.getItem(i))) inventory.setItem(i, SK_EMPTY)
   }
   if (!menu) return
-  if (vfIsShield(menu.getCarried())) menu.setCarried(SK_EMPTY)
+  if (vfIsBound(menu.getCarried())) menu.setCarried(SK_EMPTY)
   if (menu.equals(player.inventoryMenu)) return
   menu.slots.forEach(slot => {
-    if (!slot.container.equals(inventory) && vfIsShield(slot.getItem())) slot.set(SK_EMPTY)
+    if (!slot.container.equals(inventory) && vfIsBound(slot.getItem())) slot.set(SK_EMPTY)
   })
 }
 
@@ -282,7 +348,7 @@ function skCast(player, id, skill, cooldown, blow) {
   state.busy = now + SK_BUSY[skill]
   player.getCooldowns().addCooldown(player.getMainHandItem().getItem(), cooldown)
   skTell(player, skill)
-  bospLater(player, SK_WINDUP, () => {
+  bospLater(player, SK_QUICK[skill] || SK_WINDUP, () => {
     if (player.isAlive() && String(player.getMainHandItem().getId()) === id) blow()
   })
 }
@@ -778,6 +844,54 @@ function skFadeMarks(server) {
   })
 }
 
+// ---- twin swords
+function skDash(player) {
+  if (vfStateOf(player).busy > player.getServer().getTickCount() || player.isPassenger()) return
+  skCast(player, 'egsf:triform_twin', 'dash', SK_DASH.cooldown, () => skDashBlow(player))
+}
+
+function skDashBlow(player) {
+  const cut = {}
+  bospCommand(player.level, player.getX(), player.getY(), player.getZ(), 'playsound minecraft:item.trident.riptide_1 player @a[distance=..24] ~ ~ ~ 0.7 1.5')
+  skDashCut(player, cut)
+  for (let t = 1; t < SK_DASH.ticks; t++) bospLater(player, t, () => skDashCut(player, cut))
+  bospLater(player, SK_DASH.ticks, () => skDashEnd(player, Object.keys(cut).length))
+}
+
+// Wherever the player is right now; every mob once for each dash.
+function skDashCut(player, cut) {
+  if (!player.isAlive()) return
+  skDashTrail(player)
+  skTargets(player, SK_DASH.width).forEach(mob => {
+    let uuid = String(mob.getStringUuid())
+    if (cut[uuid]) return
+    cut[uuid] = true
+    skHit(player, mob, SK_DASH.damage)
+    let y = mob.getY() + mob.getBbHeight() / 2
+    bospCommand(player.level, mob.getX(), y, mob.getZ(), 'particle minecraft:sweep_attack ~ ~ ~ 0.1 0.1 0.1 0 1 force')
+    bospCommand(player.level, mob.getX(), y, mob.getZ(), 'playsound bettercombat:sword_slash player @a[distance=..24] ~ ~ ~ 1 1.3')
+  })
+}
+
+// Dawn's light on the right, dusk's on the left.
+function skDashTrail(player) {
+  const yaw = player.getYaw() * 0.017453292
+  ;[[1, SK_DAWN_LIGHT], [-1, SK_DUSK_LIGHT]].forEach(side => {
+    const x = player.getX() - Math.cos(yaw) * 0.8 * side[0]
+    const z = player.getZ() - Math.sin(yaw) * 0.8 * side[0]
+    bospCommand(player.level, x, player.getY() + 0.9, z, `particle minecraft:dust ${side[1]} 1.2 ~ ~ ~ 0.15 0.15 0.15 0 10 force`)
+  })
+}
+
+function skDashEnd(player, count) {
+  if (!player.isAlive()) return
+  if (count > 0) {
+    skSetCharge(player, skCharge(player) + 1)
+    if (String(player.getMainHandItem().getId()) === 'egsf:triform_twin') player.getCooldowns().addCooldown(player.getMainHandItem().getItem(), SK_DASH.again)
+  }
+  vfShowCharge(player, count > 0 ? `穿過 ${count} 隻，很快就能再衝` : '衝刺')
+}
+
 // ---- fire
 // Any hit with the chain blade in hand (the scythe's marks go the same way), Better Combat's swings and the whirl
 // alike. The fire damage comes a tick later: this runs before the hit itself
@@ -842,16 +956,16 @@ function skGuard(label, action) {
 
 function skTick(player) {
   if (!player.getServer()) return
-  vfBindShield(player)
-  if (player.getServer().getTickCount() % 4 === 0) skSweepShields(player)
+  vfBindOffhand(player)
+  if (player.getServer().getTickCount() % 4 === 0) skSweepBound(player)
 }
 
-function skDropShield(player) {
-  if (vfIsShield(vfOffhand(player))) player.setOffHandItem(SK_EMPTY)
+function skDropBound(player) {
+  if (vfIsBound(vfOffhand(player))) player.setOffHandItem(SK_EMPTY)
 }
 
-function skIsShieldEntity(entity) {
-  return vfIsShield(entity.getItem())
+function skIsBoundEntity(entity) {
+  return vfIsBound(entity.getItem())
 }
 
 global.EG_FORM_BLOCKED = (entity, source, amount) => skGuard('block', () => skBlocked(entity, source, amount))
@@ -861,6 +975,7 @@ ItemEvents.rightClicked('egsf:triform_spear', event => skGuard('thrust', () => s
 ItemEvents.rightClicked('egsf:triform_chain', event => skGuard('whirl', () => skClicked(event, skWhirl)))
 ItemEvents.rightClicked('egsf:triform_banner', event => skGuard('plant', () => skClicked(event, skPlant)))
 ItemEvents.rightClicked('egsf:triform_scythe', event => skGuard('reap', () => skClicked(event, skReap)))
+ItemEvents.rightClicked('egsf:triform_twin', event => skGuard('dash', () => skClicked(event, skDash)))
 ServerEvents.tick(event => {
   if (event.server.getTickCount() % 10 === 0) skGuard('banner', () => skBannerAura(event.server))
   if (event.server.getTickCount() % 40 === 0) skGuard('marks', () => skFadeMarks(event.server))
@@ -868,13 +983,13 @@ ServerEvents.tick(event => {
 PlayerEvents.tick(event => skGuard('tick', () => skTick(event.player)))
 EntityEvents.hurt(event => skGuard('charge', () => skFought(event.getEntity(), event.getSource())))
 EntityEvents.hurt(event => skGuard('fire', () => skKindle(event.getEntity(), event.getSource())))
-EntityEvents.death('minecraft:player', event => skGuard('death', () => skDropShield(event.entity)))
+EntityEvents.death('minecraft:player', event => skGuard('death', () => skDropBound(event.entity)))
 // cancel() ends the handler by throwing, so it stays outside try/catch
 EntityEvents.spawned('minecraft:item_display', event => {
   if (skIsLostBanner(event.entity)) event.cancel()
 })
 EntityEvents.spawned('minecraft:item', event => {
-  if (skIsShieldEntity(event.entity)) event.cancel()
+  if (skIsBoundEntity(event.entity)) event.cancel()
 })
 
 // A swing of the chain blade, for the other players' clients.

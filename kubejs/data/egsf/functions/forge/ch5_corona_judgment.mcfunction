@@ -1,7 +1,7 @@
 # 鍛造部第 5 章「奧術院：日冕聖裁」：用一根第 4 章的元素法杖（tag egsf:ch4_staves）和 8 根龍骨，換奧術師的公會神裝 日冕聖裁 · 焚天（egsf:corona_judgment）。
 # 由 Ch5「奧術院：日冕聖裁」的 command reward 呼叫（elevate_perms）。
 # 原本用 Item Filters 的標籤過濾器當交件任務，但 FTB Quests 2001.4.22 不再認得它，法杖永遠交不出去（2026-12-13，見 VERIFIED_FORMATS）。
-# 照 ch5_solaris 的寫法用指令收：「clear ... 0」只數不扣，數夠了才扣。任務設 can_repeat，交失敗不會用掉任務。
+# 照 ch5_corona_decree 的寫法用指令收：「clear ... 0」只數不扣，數夠了才扣。任務設 can_repeat，交失敗不會用掉任務。
 # 寶石：第 4 章的裝備沒有寶石孔，但 egsf_refund_gems 照樣先跑一次，之後開放打孔也不會吃掉寶石。
 scoreboard players set @s eg_qm_ok 0
 execute store result score @s eg_qm run clear @s iceandfire:dragonbone 0

@@ -51,6 +51,39 @@
           "type": "minecraft:item",
           "name": "cataclysm:soul_render",
           "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "simplyswords:awakened_lichblade",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{AttributeModifiers:[{Amount:28.00d,AttributeName:\"minecraft:generic.attack_damage\",Name:\"eg_stolen_arms_0\",Operation:0,Slot:\"mainhand\",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.80d,AttributeName:\"minecraft:generic.attack_speed\",Name:\"eg_stolen_arms_1\",Operation:0,Slot:\"mainhand\",UUID:[I;770002,88124,-99121,55311]}]}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "simplyswords:thunderbrand",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{AttributeModifiers:[{Amount:27.50d,AttributeName:\"minecraft:generic.attack_damage\",Name:\"eg_stolen_arms_0\",Operation:0,Slot:\"mainhand\",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.70d,AttributeName:\"minecraft:generic.attack_speed\",Name:\"eg_stolen_arms_1\",Operation:0,Slot:\"mainhand\",UUID:[I;770002,88124,-99121,55311]}]}"
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "simplyswords:hearthflame",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_nbt",
+              "tag": "{AttributeModifiers:[{Amount:42.00d,AttributeName:\"minecraft:generic.attack_damage\",Name:\"eg_stolen_arms_0\",Operation:0,Slot:\"mainhand\",UUID:[I;770001,88123,-99120,55310]},{Amount:-3.20d,AttributeName:\"minecraft:generic.attack_speed\",Name:\"eg_stolen_arms_1\",Operation:0,Slot:\"mainhand\",UUID:[I;770002,88124,-99121,55311]}]}"
+            }
+          ]
         }
       ]
     }

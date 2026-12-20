@@ -82,7 +82,7 @@ hash = "35a80e644b6afce6e1baa237305a278b89268eb96b1f15603dc26ae61bf3f1a2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "cae66e7070955a170ce1d0fa453f4c420f2aeced190c1c5b4252f100226d6930"
+hash = "c650fd862a758509c5f383110a59352301710e81006a393a9a2cb93fd2ad1776"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -94,23 +94,23 @@ hash = "46996c759015fe863abc8d11543461fc7fce1a0636e354764ff86fc36c54361e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/2.snbt"
-hash = "4225774e975d0264f38df6c5b64fb2e5c2e0c97dab0ec2ecae00b9fe4e493a7d"
+hash = "b7d31309bfc18c518e33d2a9c3599489e54db0e150405bba2e4ca3eb73223cba"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "871e7cb1d6616acd5f5bcf2cb5a6ef4ce3040dbb8651f3e561466e3621caeae3"
+hash = "abd1e60c797c5c84ff8f0e30b218b605cb41446593f2464ee3d88c236a015fb1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "0dc5560b34fe47666c9904bc9c381beeb25205d03e616790e075a819ff490ae7"
+hash = "f3124409445c5211dd4b24c8ae6811835d8ce0483815025e7b07984b8c150aa6"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "1c22ba911c05577d77e5e274bdfce36895d071398c2114ec6e4dcda7a7b9c00b"
+hash = "b57b2f9342e1a908065e1fb1b6ad7eb16971db4f1857940e2ab1ed93aab9a24a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "380675478445098ef11328991ec49709415af10a08ac5e26130c42bdc88c1266"
+hash = "055da8e78135d411e92e4cfee6ec072f5c42159b8fd8b67700e797c3cb0c44d4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -146,7 +146,7 @@ hash = "ef5bd271d96f9652641761fadf6c58a7fb2613aadbc5cd84f80652731280c5e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/quartermaster.snbt"
-hash = "3d2d342127e96a503801a166a5173a307b39ac863dd64bb8c23ff961b7352869"
+hash = "41d96a9066cd7e07ffaa267ff73e9a7f9d86d3ed6897f73baf6cc1d482b90851"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
@@ -154,7 +154,7 @@ hash = "ec35a097004fc6719697ea2f94b370d6857f383517a5147a625030c31abad40b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/stolen_arms.snbt"
-hash = "447a89425bd3432249e1259b271a4813e82651246ef240a8f9b2f1c11893fa3b"
+hash = "39e05b2582cd55528f925d2d9cd88671da76a53e9bc3c4225242a9ea2a2cdb24"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -194,7 +194,7 @@ hash = "ea926568a30cc4c97dd9d88861997d6cc7fe7d52bae9488024b54c21c8242157"
 
 [[files]]
 file = "config/itemborders-common.toml"
-hash = "e69350de8db202e888dd9fda63c1551323dda0fc558b372e5fb3c7c839ba92d7"
+hash = "2ee8bb8eaf620576c56f8ab23db0051ca3bf604299c71430a7298eb7cfe6785d"
 
 [[files]]
 file = "config/lightmanscurrency-client.txt"
@@ -322,11 +322,11 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "fd34b4dc23a9aad04aafd7bf9aec9cc4be4bb66cf924a5fec8d83fea5ffd6126"
+hash = "4fdf5ab057a2a80e5ebcf398f6237a5999d7e3310d369c6383b14f981a7f1f71"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "11dbe6268197ccd1c79e0c4a4f0c6c56d47d706588f77807d0aef190c4f75e24"
+hash = "51ac580d6be230333ed65a8a343d83d17bfab43130db428e85e519cc5ec03d74"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_repair_bench_model.json"
@@ -647,6 +647,182 @@ hash = "9ba3e4c5d1d3ecfb256c243f76ce95c4ab7974a1f40fe77f712f1d0461653f86"
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/c/sword_shield_9.json"
 hash = "7e7fa33c093dacb04b11fd24ab8083f3c1e08f18e5c1e2e04d7e943426891fe0"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin.json"
+hash = "4b9a11f872075585de29b7b0a7f8586e319367886b48e7ce0f94118267b98e7c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_1.json"
+hash = "38e47a9753cb54b20f7cbdfa18bfbaf2f48195e0c8c1f21b8b988ce32b24e83f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_10.json"
+hash = "546ec15b404d097c4fa7e324c8f5f8414ed2079e867bc5689dae3f7db04aa367"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_11.json"
+hash = "68cae6ae8d7a4367ba4d01ab784f3fe6edde4a9f5c38693fe34fe9b232522d50"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_12.json"
+hash = "ecd188cbcf9c1d00cae6fe501448de8ed8f28e6f28634bb7e0be36f3c3d5172e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_13.json"
+hash = "662ed2f50b589cf307236ea0d7caca3ceab745f36641717cbb6d78ddf4d64cad"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_14.json"
+hash = "8184cbb051458ba27e8c6dad6c96d64a141e14cd311909503c66225a5e78610c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_2.json"
+hash = "9c21b794f046dad055b1a013a5e8daf00684016d23e15c5811cda6728c43e93c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_3.json"
+hash = "9d14f61e794f0910c96deb7918b1176c68976ed520dae8cc56cc881a4a7cd1bb"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_4.json"
+hash = "d639535e9135d71e9a37ebd4a7d84484b8314344984ffad8251e7c0d78e3cc68"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_5.json"
+hash = "d9d845e57a742f3cd83f6215e491b4a17d9c106062ed06062e0f66bcd645699d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_6.json"
+hash = "3d22277f9ae36f640386daf4cfe430af411e308a5ab959de0cccd2f78b85c7a8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_7.json"
+hash = "4f91aa3049fc831c7c9749bd9bcc69b17edb67edd1022d9474100b26b2b9a9b2"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_8.json"
+hash = "2d0456e80617286e56c62e6d72af533e208c8873d8f85b18688299e53ba2675c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_9.json"
+hash = "fc06687bfc22a79f07e74c644a6301f4aa8a2c7ede00ef18fdba1668831ee0cc"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_dusk.json"
+hash = "20999d12d79559a4283a1f42f0ea4f63f08b890e712801e07d7cf62479b42767"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_1.json"
+hash = "2edde0103f8f86b14a2e5eabe548de88430f3a426244d76a854d65d599acbd7a"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_10.json"
+hash = "e9a104741aea14116facc9620dd05af2c0111a4f9e48404937ad5091fdb5c2a4"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_11.json"
+hash = "410496b6a052e1e388967d66313c1c4c182441c9abc386675f027eee333f0234"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_12.json"
+hash = "e174775ea99348de110b94945afe792d07e6cab8e9ad3384b69994ebdc643a9f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_13.json"
+hash = "f926db12af95d21f85a9493994d372ca1b37b00eb3e410a2aed0139f3e13d388"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_14.json"
+hash = "c7447f1095b3e23751e69df3c3ff0f39c127cda82a62005f1d31b3afc72d8824"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_2.json"
+hash = "adb0400dd94ab7e9906a71b3fe60418826da5dee2368b0f5a100445c71c42ff6"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_3.json"
+hash = "17b1ac8f258ddde7a9def2d0e59ef57baf04f4a9f7c3caae43ade188e0fe88a7"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_4.json"
+hash = "435d62168eec14f90de262259b1e09fcb81395082e5834bf0ab786da11e853d2"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_5.json"
+hash = "815635ab7a86ff1c10fbf104ec8330a4358b12cfb1daed61d1a157b928a460c8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_6.json"
+hash = "93df4b65ab66a747131e39ab2e95c5179b250af8cc692922336f51a3d1afbfb5"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_7.json"
+hash = "974435a9ba9749264b0da7e204ee698b4a80b7de9ac968d707fbab8efeca501e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_8.json"
+hash = "dace2caeb76f3731d3854cdbee5e4db7191ac5d45ee79436bb9a99ac9a4f9543"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_9.json"
+hash = "f90a10bf3622a267b47f4b7f633fc1dd364efdafb60946c8ee633344313a870b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_dusk_1.json"
+hash = "1df048f2a591b4cad84f944b1001147c0ecca60e3384e146d9e7b88a912dbe4a"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_dusk_10.json"
+hash = "693e77d0854a05b48c49fb28d567a0d86d972af7cc5e8a5c188445d5f8523c91"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_dusk_11.json"
+hash = "8620ee0b8433e9745e53ad19deaba24d485f1e127f33360fed1e53d2fa3fd577"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_dusk_12.json"
+hash = "2e1d9c025f421ef085f8682a55598f5c7330ddaa43ef7a5c53bc6b5555c56d83"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_dusk_13.json"
+hash = "fd08e26540a2196e8eb66bb4d4588006be02a8a8abe00d9aaaf29b3233ff8a7d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_dusk_14.json"
+hash = "f52c40503ca894be7e85cb19c2a44e401e936399b6c79859f1be57ee9fac6554"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_dusk_2.json"
+hash = "6527248514921505755fee06b69d5bd97ae6962535ccbceb8c80757afce9aca3"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_dusk_3.json"
+hash = "58badd2227c6de58d4c535337a13d915cbe117bceb581dd4b66f4755b12127ce"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_dusk_4.json"
+hash = "a570e6fe641e0f7738731885fbcfaaed908c2ba08213ace6a5cf6caaf43f1406"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_dusk_5.json"
+hash = "bce3cd7e711aa2ce12a6fb094f84f7d84835264d60ffc25fc9255a8fab4d1750"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_dusk_6.json"
+hash = "498d10be92a9b0833fd86b091224de19dd502a3b204dca3938fad58c5f4a963d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_dusk_7.json"
+hash = "fd666425a7f299921931f70913bf3be36275cd7edecb81f96fd94bdfdbbac95c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_dusk_8.json"
+hash = "24c9c784f009260b7f8947664644c40736221cfc265e73a72dfd78502aa90014"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/c/twin_swap_dusk_9.json"
+hash = "576541285467f6b17a12d5f5a29323cd05862e6de957db3ca7fcbc91e311128f"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/chain_blade.json"
@@ -1358,91 +1534,275 @@ hash = "1e646a983cd59c4ade34fef65e98cea11f66bee38abca18eb4b6947d2277e18d"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/sword_shield_1.json"
-hash = "2a5cde53b4816546a46f0be7203f37d87a42a2d384e7ce88e7592257cc1574ff"
+hash = "3b72f9594d7fba2571cb62126ef5f5769283f2f16108ce36e41970e995f9a85a"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/sword_shield_10.json"
-hash = "eefccd18bfdf9c9a3f33c67e23872a9d311896d690f2b5abb81c1b15c936c4fc"
+hash = "ba03e0b4db975eaec2847840152b578421fac681479edab54b5ec4db8a7edb8d"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/sword_shield_11.json"
-hash = "3a9836e3ffa739479a8f933401bdf3173a3eee3f3282f151c941110813db75f1"
+hash = "5917d7b2316e509a07d25cc96a7aa69d11d427cd83e1728eb3834ceb45f3abbe"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/sword_shield_12.json"
-hash = "57d05e74fd1d8c2061802badd5241fc1d3643f6b044c0ab67afa4a92ad910fd7"
+hash = "24030093685cddea775c3e94271c5de3a3d1b9955d669e90d899f6e68bbddbcc"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/sword_shield_13.json"
-hash = "77a6befcf94b27d9d3af193100871908b51653cacd912cc2f8afd49168c72eda"
+hash = "36fb016b96de204ed67d1af8908b90c589cfd6354eff738d8d25e60ad51f416c"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/sword_shield_14.json"
-hash = "d5ddd22972eb6e00c5b2a57a8e7a3902953f58e379a9569d8219a239f810ea92"
+hash = "731df4eb52ce27fe3581a834cf03f998b15ee1a3fe66bbe128619da7b3bb7621"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/sword_shield_2.json"
-hash = "9b851e540fbb40091d705c1584f5276331aa9ef3960c64bce8ea0ef85d6c9636"
+hash = "ffa6cade03bc08c0ac87651d8d608a510b72c9115093d8caec231d89af58c31b"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/sword_shield_3.json"
-hash = "0e191b822b0de1121659bd30515e12b954a2bb89e64688dd14dac15a3ab82e16"
+hash = "a9732ca46f4d965cae16a346af9e9a481713b850f23be99504814734a532e526"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/sword_shield_4.json"
-hash = "fd10d449955e784b91b6bfd35dcd8680a1ec11a4c0a86217a2fcdbc5f8a818b5"
+hash = "f7fddaf97fdb464864b317e4f1ced5d5401856f0fbef0b04c66b49ee26b776b3"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/sword_shield_5.json"
-hash = "a175e5ac4ba30c783cba2aaf0a3beea1c53bd47cc750ca397aedd31226342ef4"
+hash = "8f383657af510512b09a964744b518fa7c66f969dda8f1c61f60699d4901f968"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/sword_shield_6.json"
-hash = "94f503799d29c04ecbde58f9e60637589e24518929508ede773b05638fe52c22"
+hash = "7617cca28cdf63226ecbed35cbe49d6a457af7aef28cf57ddfc2f8a603f9dec9"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/sword_shield_7.json"
-hash = "eab6859eaac707076fb428152ba2588e832d5d84302287ebe1db9018ff24ac1e"
+hash = "8e14ac7f0a4f4c882aa144abc7e161df2951f7ea8115c5cfbc3076ca6a82a5f6"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/sword_shield_8.json"
-hash = "9af9898d26d7bbd5179abc3bcb785a7e719692a3ac978f90b9441e36eb056fa5"
+hash = "3b7a14e520c33d3972014c583def3c594206d1c0eb73d53d8efb1a1ff8f15ce7"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/sword_shield_9.json"
-hash = "ee2a69b4a981693e8ccc5360e878b0866bd80645176efebff3946a1422f14419"
+hash = "76a5bd44ac93ab96b4d85f4e2993ddfb12a379224669464b0efd415dd73eeace"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin.json"
+hash = "594de925f7d0b2ea9b22ba3aeb1fff9c89b8f270644c7558f5718a2c63970bf9"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_1.json"
+hash = "b40c90a6c1c8eb915985ccb832735e420bdbd8ce3214bff9cb401688a4fbb36d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_10.json"
+hash = "90c6321dc56165faf07aa6bdeffef5e5c59b09df4eff720348e1f6ebd2998b76"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_11.json"
+hash = "9b133757d42a914db5fbe4a94e49acc6cf211c7733b5db5d50815fe03e1c6145"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_12.json"
+hash = "45e6aa1d42c27736ae592940f0de970e0f8a528b005ada859e27afc3496ae425"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_13.json"
+hash = "3e75d041a986d493242792cf6be4c3faff7f725855d3232c16e7f0d2a6d53819"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_14.json"
+hash = "ee9e1346b316a7bda6878523952099ec04adada6d8e532dd00b3adf36a8a45d5"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_2.json"
+hash = "ca6cd2b842999b7e5d3f6db3a5a304abf51114053b0aae0bb3e2c4e9d5fa9167"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_3.json"
+hash = "5078c46221aab39455a4b35970e9135cb5458997fdefb2b8cf418d5f4953eed2"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_4.json"
+hash = "893b697c1227a8374d4fa287497b598663c4f0e9048f64dd21b5df49a925b947"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_5.json"
+hash = "876f5246366aee9f7f318d1af4cb6242b039153b0405e3154c0fe131474d8c67"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_6.json"
+hash = "fb4b5e2e9ce0f598b8b1746c7a02820f8119aa8e48dd7dd2958bb28198d19094"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_7.json"
+hash = "16ef3b2131fb30ea707748266db98262806b3338675e7c5a53b16f36e20ee2f6"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_8.json"
+hash = "6990037196aa0a3cee9e41e2a476e1d7b6755b3166c0f7e41198d89b97a40ea3"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_9.json"
+hash = "ba4e187151d86b171d9a45aa99b7bc553f67577d9cb9e91fde37556ae48e274c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_dusk.json"
+hash = "d7a61a93e7da2caac6c63654332d3f571de9573ea4302e48eef3611d8c54bc09"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_1.json"
+hash = "f183074a87c93c2968b2768ffd7b836ec883f2c93555cd8b810116466bdeca63"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_10.json"
+hash = "f1a489e6615c51d939dbb9daab71a82c1f571b111e399c516178d9daaf19d6e3"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_11.json"
+hash = "2a15be1093eed4692347f4355ee1e00cf13a3684d9f04272370e5a6c08dc180f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_12.json"
+hash = "c49a63d980f392bcd24d882e4f864b8ab85608d560cb1218ed16df8e52154169"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_13.json"
+hash = "9c7ff6f159bdab8c206cdb15ef939130c666e0ab1b81b84f0c13128fff24a4e2"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_14.json"
+hash = "05b5f75009facc353596e7be2925e0e19edb5bab0f05e957cf62dba0e47797fb"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_2.json"
+hash = "4b1eebf7fcf9a1c1e79ff95cbff68eb5c60dd11095840e289ba3f23bcb01f5ff"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_3.json"
+hash = "d12559f3df745b116952f75a2e45d877109aed3fc8180e3cc0ca21311b3e07a9"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_4.json"
+hash = "d5fcb6aefdd157677d5c86267f39f107369d55972fcb7e80745090ca71e76d16"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_5.json"
+hash = "837b605d7aea19589b8891b97701b7c358509c98aa8e66d16030e105858a0115"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_6.json"
+hash = "8af9e3c19cc3b116e4fcfd628f02a553786064113204a2b692b204ec2d5e127a"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_7.json"
+hash = "4f0d8ba5f1dcc389730128992610e535e2e9bfab83bb6f931eebc52aaef56b32"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_8.json"
+hash = "91591aafd195cda5f2cd7efa381f6263c7cf6076f7c5e03561ecafb448295e3c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_9.json"
+hash = "267ca781f7f90ee3813ba257dd33a4912b40603f3c504044d554682fc6e45d1d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_dusk_1.json"
+hash = "321267bbdb072e901ce9301e7205fe24a2303c10e72156b17871fde9bb729d3e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_dusk_10.json"
+hash = "b1984458937a2e0b67c099c31ebb63c64259bc5692c751aebab78fc78e4887fd"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_dusk_11.json"
+hash = "8502bc791ec08005f306866df83d8e9ef48f7d0dd28f9e4a9f5147df73b25540"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_dusk_12.json"
+hash = "f6fe2b993ad51688ea0b2289a63847cdb7cd40c1659673ce21d0e7e582dafd65"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_dusk_13.json"
+hash = "0370789b1516c116600b7b66555e40c785c922d3c0d299d4edb4f54698e8b683"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_dusk_14.json"
+hash = "85afef23b435f68812a4c3f33ccf37be9641842aeef89b2d3fb56ad8773f544a"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_dusk_2.json"
+hash = "941b2c0f8b2de2008c5321c714496e1440f300c7bc1f41ef1e93fbe4589ec099"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_dusk_3.json"
+hash = "b079aaa3ae00d1a05c2de83d8f234ebd7e7c3f304df6431277ea8cc3d59036de"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_dusk_4.json"
+hash = "5ccb5c3b306c43c7e8893a275e0ee9817656609ee067d056dd5c24bba68f3067"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_dusk_5.json"
+hash = "aae034d6853276f5e92669aa6dbadb6d960648a4a8d396bb07d4e981d2571227"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_dusk_6.json"
+hash = "c82e704f456ac3296b85fbb205cc7a5c39d19c51dacc37ec37636e8d02408403"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_dusk_7.json"
+hash = "3353f240fcddc3e7350c21765d8172b302d6ea17084dddc7c4187669868a32f0"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_dusk_8.json"
+hash = "98f5414049b393ffbebe67441b9774f45d54b83e77ecfc205cbf5febafc0afcd"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform/twin_swap_dusk_9.json"
+hash = "fc1dca3c458dbe0c5365a19894e5761f22f1566cb3203c40ecc7c79075e7516e"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform_banner.json"
-hash = "8369395cc0c3c8fb3f182bd350f24fa19c4ade273615b9f6a31e7e4b189507cd"
+hash = "98c4a196bed8b6140bb7827787bf915f243bffdd562fe6c078c716cc385b6619"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform_chain.json"
-hash = "2ba5c8a960c0b2500e4be60f6b7fd13c4cc081632cde4cfafec09badb9f0204f"
+hash = "dc22378a437e6dfc68a99553bbe2de50936b286255ff0876ee02e3659d63369e"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform_crossbow.json"
-hash = "2c3bd15798e95070d4a7ce9193b6699248ccb0daff37e6bbb3c272d2d210a858"
+hash = "b4fbe9b1415a43aedd55ce00a60136e56fcfa4279376b5cf3c987ba6b2a6df4b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform_dusk.json"
+hash = "4a5cc00ed7a829b6dc33ee7320368f8fa419a52561f5d19b1c8ae9d3fcec15b3"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform_greatsword.json"
-hash = "ea45a67ed938b1f3a53831c19004ae435f1dcf350a8e93ce21b80cb1e4d65e95"
+hash = "521da9a86054228bc35a564af798107ce43c93c4d9e23bb1332bce5cc2409e01"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform_scythe.json"
-hash = "79053561e09c75551336985ec8e9846ef344bc327fa035ee7046d613c8590866"
+hash = "c85dd1f7d9d252017c3d05f4469f8661553f54782d16fe71163ce753a827a449"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform_shield.json"
-hash = "0283c34f359d27353da818007589dd52d608f36397613352e66e7b48ab301dba"
+hash = "ffaa92aa7f871d3d5858cfe4964c43a1582b2b7167f541fc3cb23230ee092871"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform_spear.json"
-hash = "bc082afbb7b03a0e9a06ca8d4a1f6e75100a8361d94b062da4c32c6f2269a606"
+hash = "9de980203fc6e6022d75b7324a4bb43d14b4dab6951b65c5e72c5b98b6f27a80"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform_sword.json"
-hash = "54ed236ab044163ca0ffc4f396f13bdb9ca0d505e87b1344a3746c417071ab4c"
+hash = "fc009348d2ba9d79aaaeb4983efb78adf365528801b9becaeb8e7288eb61345b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/triform_twin.json"
+hash = "217ea43faf3e0dddcf83b28f109fb1c3a81c727c7bb9a0e31472305ac44a4d5a"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/repair_hammer.json"
@@ -1455,6 +1815,10 @@ hash = "58cf03336dced666b778e2f7373279b25e0948cae03addd4fd5c696952198585"
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_block.json"
 hash = "d3a8c347b50f1ec4271cca74837d303b8fa878d2a725c213050cca71c6e854de"
+
+[[files]]
+file = "kubejs/assets/egsf/player_animation/triform_dash.json"
+hash = "284078cd7c2f29adab6b9f9b3411f19b8d8711f312ccb6dee9c5d14b65597a6e"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_dock.json"
@@ -1491,6 +1855,14 @@ hash = "5615b74277e7469ab49effd06028f68f69be5cdb8d777e8763aad521178687c1"
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_spread_back.json"
 hash = "797b549d63010c1d3ae2749bb82063ddd4696fdec9550c8f5220f27042225ebb"
+
+[[files]]
+file = "kubejs/assets/egsf/player_animation/triform_swap.json"
+hash = "055fec88ef4b83a53983ec74cfe42f5df319dc1390f441a5ebc58a955419f52c"
+
+[[files]]
+file = "kubejs/assets/egsf/player_animation/triform_swap_back.json"
+hash = "f8158213575cd8697328642768da4008d620a21f22466c7a69e23d886da1713a"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_sweep.json"
@@ -1901,6 +2273,30 @@ file = "kubejs/assets/egsf/textures/item/vanguard_triform_soul_light.png.mcmeta"
 hash = "eff87e20a6480b66c71dc368b31cd02737f04b8e3bc46e909077eee2e7934c60"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/vanguard_twin_c.png"
+hash = "9a9a711097d6a440d6dd9f74da3bfcb54f92196a89f340e20b0e26c73629e891"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/vanguard_twin_c_light.png"
+hash = "3deb95067afb60fdc2ecd3ee39f2afec0bb9341a23032e014f51d6aeaa8e83e4"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/vanguard_twin_c_light.png.mcmeta"
+hash = "eff87e20a6480b66c71dc368b31cd02737f04b8e3bc46e909077eee2e7934c60"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/vanguard_twin_d.png"
+hash = "a42f37b19c9a01117018aea8c95b85997a75f74dff8e3d6c8ab9812e11f3a05b"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/vanguard_twin_d_light.png"
+hash = "8653c83e8d0333a837c505e23cd0cf1dfc1498e9d5f5afe091d34380b6c7d95a"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/vanguard_twin_d_light.png.mcmeta"
+hash = "eff87e20a6480b66c71dc368b31cd02737f04b8e3bc46e909077eee2e7934c60"
+
+[[files]]
 file = "kubejs/assets/embeddium/lang/zh_tw.json"
 hash = "dc979e35948208fed661ca936134e4cecb3016d04d2380986f8b0ed657664d34"
 
@@ -1994,7 +2390,7 @@ hash = "eaa17f1e8bebd4a1a3fd91a841ddbfdc1fd88ecfed1d42892cf8348970ee6dca"
 
 [[files]]
 file = "kubejs/assets/legendarytooltips/frame_definitions.json"
-hash = "8cf8e38d84c00254c8b43d47d1e11a41cdee30302f287459ba1d065dbfb9a50f"
+hash = "1f80e5b185aea5f2bd9e4706db847dd7eb3574b9e8d1175dabe55493b9b3b1c9"
 
 [[files]]
 file = "kubejs/assets/lightmanscurrency/lang/zh_tw.json"
@@ -2318,11 +2714,11 @@ hash = "31c662bc068568e69036e817854ef0f0b4bf74424be9ad99e9841413d466778e"
 
 [[files]]
 file = "kubejs/client_scripts/eg_engraving_tooltip.js"
-hash = "955c30e7fc7a6aff5f7aa2564af1022acc6ee8ea47d8c7e0b5cb9d0b8fb88a89"
+hash = "11ba45ce068439ecc0ad1f40d1bb04e40632e658b57a914337b65008b200c888"
 
 [[files]]
 file = "kubejs/client_scripts/eg_gear_tier_tooltip.js"
-hash = "2b9ad1a722f41e5751e13686280a5de5ff8f46a782ba0d3abf43ca212196e8ea"
+hash = "4e052458e8f42d97ba28adb0229db2b9a5adc6a1b624605fb1e04e10e7feb8fb"
 
 [[files]]
 file = "kubejs/client_scripts/eg_lc_simplify.js"
@@ -2354,19 +2750,19 @@ hash = "db7dbfcd5a86a50b48b77cd03c1d120c7956c7152836e2b9b2152e1cbc7f82c7"
 
 [[files]]
 file = "kubejs/client_scripts/eg_transform_bench_scene.js"
-hash = "b8f3d51c1d541d3695b1cf4bbd5e67550d3dec6585337b46e9bfaa783d536e09"
+hash = "303dcfc90db59eb2d77c5b6cf682a475980a63528449f45f31502aa886ec16f8"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_morph.js"
-hash = "ce7c47df08204d0e83efd6350180d901fbd295b68e0f7796e441ebdd10abb14e"
+hash = "0f0a96f5cecb5a87b81d2c4feab4da1adc606475bff272b1abbac6efd00be4ad"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_pose.js"
-hash = "456233bc92dd919ea325f084845e62e0d3a087efd3e7eec6c9114ca85f118cb8"
+hash = "6194fcbc111a107c3f44401a8957baef4a83e3e121674030cf2703adea042395"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_wheel.js"
-hash = "e6e285ed13a25420973202344c6d55d3631bd7a0eb1f7014a375e35cfc6f81c9"
+hash = "ce41f9796475e92b1887dd2466e7a9d5707ea581622b0d490790aaefb5282684"
 
 [[files]]
 file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
@@ -2926,7 +3322,7 @@ hash = "8fe6e10be5f5d32fbf4032ffcd58f7dabf19747349f7fea4a6befe34bc0a882c"
 
 [[files]]
 file = "kubejs/data/egsf/functions/class/grant/vanguard.mcfunction"
-hash = "5fc0b04e23b0d14289ccf5ef3fa1f6cce152134d4a5bb3574f25713f3caa8088"
+hash = "1653a60a0446483eff3cdf94c105962750cd57757345894758648eb789cdf7cc"
 
 [[files]]
 file = "kubejs/data/egsf/functions/class/register/arcanist.mcfunction"
@@ -2970,11 +3366,7 @@ hash = "a411f845398ef2f9d5d287ef4e708c8664c579b14ed3e905d65bbdc64fb6e6be"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch5_corona_judgment.mcfunction"
-hash = "836dfa80bdbef21fb94c5aff120a72357a51c022518ef66aca726f69216e61cc"
-
-[[files]]
-file = "kubejs/data/egsf/functions/forge/ch5_solaris.mcfunction"
-hash = "777ab7804f5ecc4b29a025654a0c4978e42d1e6d4cf118684852d70a2413925c"
+hash = "0f921864b064e2702f4c5b9663ae231e12463e3e3a8183100c5767f3366006f2"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_dragon_soul_boots.mcfunction"
@@ -2993,12 +3385,8 @@ file = "kubejs/data/egsf/functions/forge/ch6_dragon_soul_leggings.mcfunction"
 hash = "ae817c729d8336278244ecb85a29f6f591bfdfb8260c732bae288d5dc34bd902"
 
 [[files]]
-file = "kubejs/data/egsf/functions/forge/ch6_fire_dragonsteel_starforged.mcfunction"
-hash = "69198dc7bcd13192693ec7482cdeed4387e69706565aa16ee14f6425b6ca2432"
-
-[[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_ice_staff.mcfunction"
-hash = "8667f2e90fb8ad1b81bc0340c7f13e1e50c0f8b6337a0908caaf673957647709"
+hash = "c8773d9917bcde4c2f33b63c0c6b6eebf1988ba7aeebf379b23320dc2428aeea"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_assault.mcfunction"
@@ -3018,7 +3406,7 @@ hash = "05fddbf26e703902fb29aa3d147a9e9bca330cff0e310258fa86cceaae44e31e"
 
 [[files]]
 file = "kubejs/data/egsf/functions/load.mcfunction"
-hash = "4e01175c6783a822bd8f28bd907eae830429427f7df56952d4504e1c5d0c7e84"
+hash = "4e0b1517f3b0d65195d31d32eea1bf33ace65657f963d3c7f2da3cf394d36b8e"
 
 [[files]]
 file = "kubejs/data/egsf/functions/pvp/off.mcfunction"
@@ -3038,7 +3426,7 @@ hash = "6b209cb3bfba82ca3626c959dbf59ed190ac019b87cedb5822f57ef55d2acddd"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch1/vanguard.mcfunction"
-hash = "7e3cbce716f0b1b111b76c960d5f28e364828415c3e23c9119ce295fe072ac5a"
+hash = "ce35584c2c41e609365766f0e2075d910660b02efdabf82d49072a99bc1255d6"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch2/arcanist.mcfunction"
@@ -3050,7 +3438,7 @@ hash = "71d665e93aad13236a791c4078c6fd361aa82bf79e2e4360191e34409755df56"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch2/vanguard.mcfunction"
-hash = "75c38e380fceffeff093ffa2ca55c8985c07209fc33a480a1bee4e5a55aacb54"
+hash = "7bddd57b600c6df1be069aa838bab3bec4903ebd652adca593622eeeafa77540"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch3/arcanist.mcfunction"
@@ -3065,16 +3453,8 @@ file = "kubejs/data/egsf/functions/quartermaster/ch3/gunner_m870.mcfunction"
 hash = "df07e5ff0b9a4fcf750e83836118cb33fe8bdb96a76a731b526f5f277607d6a3"
 
 [[files]]
-file = "kubejs/data/egsf/functions/quartermaster/ch3/vanguard_relic.mcfunction"
-hash = "7daac365b5da6c475f95bfc278099959d6bc2ddeaa2c6f5179626e3008e67e47"
-
-[[files]]
-file = "kubejs/data/egsf/functions/quartermaster/ch3/vanguard_soulkeeper.mcfunction"
-hash = "aa18e4df32cd9e44f5328bfceb2c9790809de2710ef7086bad8d7c28a93e6480"
-
-[[files]]
-file = "kubejs/data/egsf/functions/quartermaster/ch3/vanguard_soulpyre.mcfunction"
-hash = "1f97f0e6ecd3e0b9cb4d29f785da22d5d470911c6e819e8196e6805417ba33c7"
+file = "kubejs/data/egsf/functions/quartermaster/ch3/vanguard.mcfunction"
+hash = "5342ad11e5f39cafb3b99e4d762975a116f1f7818b69deaace846b5f64e874a2"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch4/arcanist_cryomancer.mcfunction"
@@ -3093,16 +3473,8 @@ file = "kubejs/data/egsf/functions/quartermaster/ch4/gunner.mcfunction"
 hash = "2ef9f8fa3fc6b9ad9c3bf5ab1e62afe948361e8ee3be7c3c6a119aed69a0b60f"
 
 [[files]]
-file = "kubejs/data/egsf/functions/quartermaster/ch4/vanguard_hiveheart.mcfunction"
-hash = "6216926d458eb01823fdfd75ef2c1bf1c906742e8f13f300a8824097b054604f"
-
-[[files]]
-file = "kubejs/data/egsf/functions/quartermaster/ch4/vanguard_icewhisper.mcfunction"
-hash = "edbec616845a9dde06df3677badd22178d5ebf7a26ffbd6fbf2c88e60ddf090d"
-
-[[files]]
-file = "kubejs/data/egsf/functions/quartermaster/ch4/vanguard_sunfire.mcfunction"
-hash = "b808c9672d46022bea86b6f40043236a00cedbb52d8f9b34cb9ab394128fc472"
+file = "kubejs/data/egsf/functions/quartermaster/ch4/vanguard.mcfunction"
+hash = "76f83a934eebadd513295c6b90ea3556c3583029582dcecf9b8bf8317bfb1b67"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch5/arcanist.mcfunction"
@@ -3121,16 +3493,8 @@ file = "kubejs/data/egsf/functions/quartermaster/ch5/gunner_svd.mcfunction"
 hash = "794158612188a484090db741fd26d4d066d01e9538eb5c93b217a9d4c4f5fdc0"
 
 [[files]]
-file = "kubejs/data/egsf/functions/quartermaster/ch5/vanguard_hearthflame.mcfunction"
-hash = "025956cafc4ef355d6ea41728809729b66d001d9bbfd786146642a2eeff7f5e6"
-
-[[files]]
-file = "kubejs/data/egsf/functions/quartermaster/ch5/vanguard_lichblade.mcfunction"
-hash = "402b76c8d0ccb204efe92d05a1621ea524bd16fdeb7de7940f0b2a549138269b"
-
-[[files]]
-file = "kubejs/data/egsf/functions/quartermaster/ch5/vanguard_thunderbrand.mcfunction"
-hash = "8f257dce1975b728870976a623cd8383d294b78a62333a6ba42122ffaea7afb4"
+file = "kubejs/data/egsf/functions/quartermaster/ch5/vanguard.mcfunction"
+hash = "4846bb9c6ebeb4fb13f4583dadfe4d1c11e647cbbce0bde808bedcb75b56223a"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch6/arcanist.mcfunction"
@@ -3142,7 +3506,7 @@ hash = "2b341d4cd28564d10de0e14314d0e288f38f3cff01c23e6ff1638805e5c864d6"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch6/vanguard.mcfunction"
-hash = "efad822d628fe4f4a443f726452304a537771fe4a6edf857e07bfc01e80deb21"
+hash = "8402f285bddd4f4d603d1af94ac57d123fbf2e7983aa7f432fa7e759c0283fea"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/kit/ch2/arcanist.mcfunction"
@@ -3182,7 +3546,7 @@ hash = "d7bfeaa705186851c6657b77d7210cca76ab8baa022e33adcdd2b520cfe50d4c"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ration/ch2.mcfunction"
-hash = "75a3be72805f9b87b370f7a3a6b16577afa2f3d381e7cc6159a3f673610ea372"
+hash = "12cc0c7ecc55b7a8ca03431c7e5c63a12f95354c2cd99051ab3e199f864522ed"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch4_dead_king.json"
@@ -3386,7 +3750,7 @@ hash = "ed152f16ecaf824ebb2586596bcdab6f083e4a5056d434ace8e5ad0baba64d4c"
 
 [[files]]
 file = "kubejs/data/egsf/loot_tables/stolen_arms/ch5/vanguard.json"
-hash = "e9fb7c39f033aaeff9cb9c7f897f1a6f1b3bed776841681dd52b35587c72aee0"
+hash = "1d7dd4c094861c493620d8cabe1d55c359627212f1f61bbc1783bd5d5718d973"
 
 [[files]]
 file = "kubejs/data/egsf/loot_tables/stolen_arms/ch6/arcanist.json"
@@ -3398,7 +3762,7 @@ hash = "86190321e5d1a77ec18ad997fa7212cd90a2687220c56da87dd1740b70da9c53"
 
 [[files]]
 file = "kubejs/data/egsf/loot_tables/stolen_arms/ch6/vanguard.json"
-hash = "3825eacca049feeda05461378f0d9ba808de7f344c77a27c4df8662442e7a37d"
+hash = "68aca2f3df1598f075e03814d25a42e4670a742bdb3417b1942ffb7a28054c16"
 
 [[files]]
 file = "kubejs/data/egsf/loot_tables/stolen_arms/crate_ch5.json"
@@ -3517,6 +3881,10 @@ file = "kubejs/data/egsf/weapon_attributes/triform_crossbow.json"
 hash = "7d125fb80fcb43548f8922ccfec8841629b40ffbc547a4ca448b5d3af62929c6"
 
 [[files]]
+file = "kubejs/data/egsf/weapon_attributes/triform_dusk.json"
+hash = "a2d0a22391f46fd32eec2eb4d0a9c70f987a3bbb94822d7a3d1aab6f388974d6"
+
+[[files]]
 file = "kubejs/data/egsf/weapon_attributes/triform_greatsword.json"
 hash = "1f12209d113fa5ec05291a7be3172fe33c54acc54d15143f8b3c079035db6e0b"
 
@@ -3531,6 +3899,10 @@ hash = "a7a64127c24bf73e6fe3cea54004851446ef46b5e2d8a1c9467f8cd3bbd8e655"
 [[files]]
 file = "kubejs/data/egsf/weapon_attributes/triform_sword.json"
 hash = "3e4167cc215e1c4945df0e5ecbd6f3076418cbf04b09f0dfa227a6ae3bd88d1c"
+
+[[files]]
+file = "kubejs/data/egsf/weapon_attributes/triform_twin.json"
+hash = "c8349a8a3b45f76bec65abe4e5a2c80889a5fe665682ea28d662fedd655b961f"
 
 [[files]]
 file = "kubejs/data/iceandfire/loot_tables/chest/mausoleum_chest.json"
@@ -3786,7 +4158,7 @@ hash = "41d620951cff5536ffa96547620ec8f078e9fc61858bcbf26835bbf6115a215c"
 
 [[files]]
 file = "kubejs/server_scripts/eg_celestisynth_gates.js"
-hash = "bec78f7d08a0b7e9a7d0192701295ee0ab2abb9476bca5a1ec07df3db03173fd"
+hash = "1c49f410c8b2f10c40223953cf14f2a1ddc921194d56349b46d7dd8c6871abea"
 
 [[files]]
 file = "kubejs/server_scripts/eg_classes.js"
@@ -3914,15 +4286,11 @@ hash = "4ddc59ef48a23dd1892f95a8c9f1c98b1c4d638bfc89f2cb9bee956443de6f4a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_simplyswords_gates.js"
-hash = "ec825f28dc780dbcd0ef8f4c54cee47668aedd002d7bbc47852c721fa2fdb2f6"
+hash = "24e15a36f74d0bf9a2357d62ff43964ec610b141c0ee5ebe9ffcccfa5ac0b51c"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stages.js"
 hash = "8efcc759157a083778110ded867a79a7eecbab7f149f7bf9b15820fd7e772d95"
-
-[[files]]
-file = "kubejs/server_scripts/eg_starforged_strike.js"
-hash = "13578da4bd84c64c4b1132ec254c32c5041d41c1e0214d4c1a5d2edf0eaa23b3"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stolen_arms.js"
@@ -3950,23 +4318,27 @@ hash = "cda659ad8495fb4e24c2488d411b661ddca64ad0b87df64cdd03405c24dd06f6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms.js"
-hash = "3b2b4ccc7bfb22762879b6f550c91d5b42dfebb851654f0ae6a778a9b24716eb"
+hash = "eec56ed15ae6e8133a010d10735ec6792363a93b2de48c306c38795feccd0c3d"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_bench.js"
-hash = "b2868fa18e82c77df991be62d07a5d262b3d6d9e2567f22b4a3833606ac62f25"
+hash = "d889ad2fd4bb2dfc70bd1bf292b9a1f2183c77580f0152f9c9a0920275936512"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_growth.js"
-hash = "61c6ebbe4d3218d7c3bec49c9a5ae88daec6e1f5d45564ff8e077b548a61c1ee"
+hash = "90802924e12cd29063bbdb20fc0429b6df73f27082c49d76be9234b4f1393836"
+
+[[files]]
+file = "kubejs/server_scripts/eg_vanguard_forms_quests.js"
+hash = "0c7ab78db1ae9d4701979a00c8db150c47b389bf5f8027f646de09f8af20e035"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_shoot.js"
-hash = "c8f85472ecc9bb34329ffb86f793290bfa11463eef0296bb918951838f3302a5"
+hash = "363c59e67f661380742e985e49ba3ff5855cd9a80b28ca910f31eb44b8fb6903"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_skills.js"
-hash = "c3a25ad71ff9c1469d42745019649607551d7d652fb26838043a1ff0a2ee9998"
+hash = "f3dbc3c5b08a25a5cc994a2f2f7aff83d3e874ef41ed662908f787ca207dfe68"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
@@ -4014,7 +4386,7 @@ hash = "9806f893246d5e8967fdcff80c0166f7a3ed4f1acb273557c67e676e6d7c8369"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_engravings.js"
-hash = "8a0a7081d0cc252e477d6c008706a9f04e60e1028209c78dda65f354eb3266c6"
+hash = "022034bdde2d2f81f04181beada913b74bc93ccbfe282b1ba645737d8476d888"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_frost_staff.js"
@@ -4074,35 +4446,35 @@ hash = "267ca2a3b16ac0a776b2a560bb16157defa22f22b850020ec31aad9ec9561335"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_transform_bench_scene.js"
-hash = "76cfcbd5617d42304aa062042ce0f92a52faa41d064286100f217aec8a3ee0e1"
+hash = "258c7413ede3aab692c8b434f6f7f21f0850006ea3fb5140d02b9d059f7a3699"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_banner.js"
-hash = "2248353e42cbce97e0815413c869a8e6c76d3aae5e40f9ee9e6192f9bce7f43c"
+hash = "e5d0fb2b9ee012d071f798d58c812c8f29984ed8b2248567fd26d53088ad10ef"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_bench.js"
-hash = "3c721860d8fdfa25f550a009d0e7cd9162a67748a3a62d28843ea2c94f0536d9"
+hash = "988f98e25a7cc4170c96e90ef96ea0f5f5f3371d911272fb84b601b76556ac33"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_growth.js"
-hash = "aaa212db1d25f2ee585e3ba606396909d85d97c86c3a143005b848dcd322951c"
+hash = "873a245b81353130095b902c99eacc67334c1933fa414ea5d93fc1dad08c6c61"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_key.js"
-hash = "2dbbbd5f18b08dd549dbfcb7ae41848ef301d92387fde3324b45b4af626ec849"
+hash = "3d7acc76958a46a64e599fd035776f8a0f4bbcc1d5bbca093d1d3001dc5ac421"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_model.js"
-hash = "3f3a98ee64ee14e14af0f4e1a06961c9cc2cc878b4094ade0433d67679e153b8"
+hash = "42b3d72c7dd3a6458f03ec30e082b412ed48febe38d1bb35e010c6709efde398"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_shoot.js"
-hash = "94d3c5e41d168c19877d11f5213f17b6ae5a72b0b7daa41f9a4b53d70164192b"
+hash = "dff2cf60ab2631a1501f5f5173b9daa2e04a82983f734044a624043bffadf356"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_wheel.js"
-hash = "87358a2d8318dc5ea6f0f038e0fb60b7aaba513bf8c3548f3792adb3a0e91187"
+hash = "c3511838adcf14c6bdfc862ded933f50ab70a5adbdc95760f6bd29b83fc74d9d"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weak_point_vulnerability.js"
@@ -4110,7 +4482,7 @@ hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "330591aeb101ab67486e791bad7c90a32db4da3c03bc8a207e1288ff1cf9afc6"
+hash = "c34deacf6ee7ca15317a0523a868922041daf6fb6b4400df3de9b91d04632d0f"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"

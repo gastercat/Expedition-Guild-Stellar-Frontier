@@ -1,6 +1,6 @@
 # 鍛造部第 6 章「冰龍鋼法器」：用日冕聖裁 · 焚天和 2 錠冰龍鋼，換奧術師的 霜淵聖諭 · 凜冬（egsf:ice_dragonsteel_staff）。
 # 由 Ch6「鍛造部：冰龍鋼法器」的 command reward 呼叫（elevate_perms）。
-# 照 ch6_fire_dragonsteel_starforged 的寫法用指令收：「clear ... 0」只數不扣，數夠了才扣。任務設 can_repeat，交失敗不會用掉任務。
+# 照 ch5_corona_judgment 的寫法用指令收：「clear ... 0」只數不扣，數夠了才扣。任務設 can_repeat，交失敗不會用掉任務。
 # 數值與施法觸發的冰霜波在 eg_frost_staff.js（startup 與 server）。物品是 KubeJS 註冊的，屬性在物品本身，不用寫 NBT。
 # 寶石（Project Maintainer 2026-12-11）：每次 clear 裝備前先 egsf_refund_gems 同一個條件，舊裝備上鑲的寶石退回背包（eg_guild_gear_gem_refund.js）。
 scoreboard players set @s eg_qm_ok 0

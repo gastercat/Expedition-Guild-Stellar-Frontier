@@ -15,7 +15,7 @@ const mc={player,screen:null,font:{},getWindow:()=>({getGuiScaledWidth:()=>600,g
 class RL{constructor(a,b){this.id=b}}const classes={'net.minecraft.client.Minecraft':{getInstance:()=>mc},'net.minecraft.resources.ResourceLocation':RL,'com.mojang.blaze3d.systems.RenderSystem':{enableBlend:none},'io.redspace.ironsspellbooks.gui.overlays.SpellWheelOverlay':{instance:{active:false}}};
 const errors=[];const net={};let tick;const env={global,Java:{loadClass:n=>classes[n]},Item:{of:id=>({id,getItem:()=>id,getOrCreateTag:()=>({putString:none})})},ClientEvents:{tick:f=>tick=f},NetworkEvents:{dataReceived:(c,f)=>net[c]=f},Text:{},console:{error:m=>errors.push(m)}};
 new Function(...Object.keys(env),read('client_scripts/eg_vanguard_forms_wheel.js'))(...Object.values(env));global.EG_FORM_WHEEL_KEY={isDown:()=>down};
-const know=t=>net.egsf_triform_known({data:{getString:()=>t}});know('0,1,2,3,4,5,6');
+const know=t=>net.egsf_triform_known({data:{getString:()=>t}});know('0,1,2,3,4,5,6,7');
 const weapon=(n,forms)=>({isEmpty:()=>false,getId:()=>set[n].id,nbt:{getString:k=>k==='EgForms'?forms:''}});
 for(const [forms,want] of [['',[0,1,2,3]],['4,2,0,1',[4,2,0,1]],['3,4,1,2',[3,4,1,2]]])for(const now of [0,4]){
   held=weapon(now,forms);log=[];global.EG_FORM_WHEEL_OPEN=true;mouse=[0,0];global.EG_FORM_WHEEL_DRAW(g);
@@ -28,7 +28,7 @@ for(const [forms,want] of [['',[0,1,2,3]],['4,2,0,1',[4,2,0,1]],['3,4,1,2',[3,4,
 const opens=()=>{down=true;for(let i=0;i<9;i++)tick({player});const o=global.EG_FORM_WHEEL_OPEN;down=false;tick({player});return o};
 know('');held=weapon(1,'');expect('nothing learned: no wheel',!opens());know('0,1');expect('two forms: opens',opens());log=[];global.EG_FORM_WHEEL_OPEN=true;global.EG_FORM_WHEEL_DRAW(g);global.EG_FORM_WHEEL_OPEN=false;
 expect('two icons, ring of two',log.filter(e=>e.icon).map(e=>e.icon).join()===[0,1].map(n=>set[n].id).join()&&log[0].ring.endsWith('_2.png'));
-held=weapon(0,'');sent=[];down=true;tick({player});mouse=[0,50];down=false;tick({player});expect('the lower half picks the second: '+sent,String(sent)==='1');held=weapon(0,'6,5,1,0');sent=[];mouse=[0,0];down=true;tick({player});mouse=[0,-50];down=false;tick({player});expect('unknown ones are left out, order kept: '+sent,String(sent)==='1');know('0,1,2,3,4,5,6');
+held=weapon(0,'');sent=[];down=true;tick({player});mouse=[0,50];down=false;tick({player});expect('the lower half picks the second: '+sent,String(sent)==='1');held=weapon(0,'6,5,1,0');sent=[];mouse=[0,0];down=true;tick({player});mouse=[0,-50];down=false;tick({player});expect('unknown ones are left out, order kept: '+sent,String(sent)==='1');know('0,1,2,3,4,5,6,7');
 // the crossbow: a tap of the key reloads, holding it opens the wheel
 held={isEmpty:()=>false,getId:()=>'tacz:modern_kinetic_gun',nbt:{getString:k=>k==='GunId'?'egsf:setting_sun':''}};sent=[];mouse=[0,-50];down=true;for(let i=0;i<4;i++)tick({player});expect('gun: a tap opens nothing',!global.EG_FORM_WHEEL_OPEN);down=false;tick({player});down=true;for(let i=0;i<7;i++)tick({player});expect('gun: holding opens it',global.EG_FORM_WHEEL_OPEN);down=false;tick({player});expect('gun: picks',String(sent)==='0');
 held={isEmpty:()=>false,getId:()=>'tacz:modern_kinetic_gun',nbt:{getString:k=>k==='GunId'?'tacz:glock_17':''}};down=true;for(let i=0;i<9;i++)tick({player});expect('another gun: no wheel',!global.EG_FORM_WHEEL_OPEN);down=false;tick({player});

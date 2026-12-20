@@ -6,7 +6,7 @@
 // Source: addAdvanced with a (stack, advanced, text) handler, as in
 // eg_gear_tier_tooltip.js.
 
-const ET_ITEMS = ['celestisynth:solaris', 'iceandfire:dragonbone_bow', 'tacz:modern_kinetic_gun', 'egsf:ice_dragonsteel_staff']
+const ET_ITEMS = ['iceandfire:dragonbone_bow', 'tacz:modern_kinetic_gun', 'egsf:ice_dragonsteel_staff']
 // and every form of the transforming weapon
 global.EG_FORM_SETS.forEach(set => set.forEach(form => ET_ITEMS.push(form.id)))
 

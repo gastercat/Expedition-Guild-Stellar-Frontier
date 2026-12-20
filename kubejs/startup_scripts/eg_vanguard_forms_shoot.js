@@ -1,7 +1,6 @@
 // Expedition Guild: the hooks of the heavy crossbow
 //
 // docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵.
-// Players cannot get the weapon yet: its quests come later.
 // 落日 is a TaCZ gun (egsf:setting_sun in tacz/egsf_armory; Project
 // Maintainer, 2026-12-20). What its bolts do is in
 // server_scripts/eg_vanguard_forms_shoot.js, called through global: ForgeEvents

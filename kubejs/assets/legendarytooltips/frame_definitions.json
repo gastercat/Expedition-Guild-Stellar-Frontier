@@ -21,15 +21,6 @@
 		{
 			"image": "egsf:textures/gui/tooltip_frames.png",
 			"index": 3,
-			"startColor": "4_#D11F2E_#FFF1D6",
-			"endColor": "4_#FFF1D6_#D11F2E",
-			"bgColor": "#F0140608",
-			"priority": 30,
-			"selectors": [ "&EgGear=fire_dragonsteel_starforged" ]
-		},
-		{
-			"image": "egsf:textures/gui/tooltip_frames.png",
-			"index": 3,
 			"startColor": "4_#5FD3FF_#F2FBFF",
 			"endColor": "4_#F2FBFF_#2F7DD1",
 			"bgColor": "#F0061220",
@@ -43,7 +34,7 @@
 			"endColor": "4_#E83A1E_#FFD54A",
 			"bgColor": "#F01C0A06",
 			"priority": 20,
-			"selectors": [ "egsf:corona_judgment", "&GunId=egsf:corona_decree", "&GunId=egsf:corona_decree_tempered", "celestisynth:solaris" ]
+			"selectors": [ "egsf:corona_judgment", "&GunId=egsf:corona_decree", "&GunId=egsf:corona_decree_tempered" ]
 		},
 		{
 			"image": "egsf:textures/gui/tooltip_frames.png",

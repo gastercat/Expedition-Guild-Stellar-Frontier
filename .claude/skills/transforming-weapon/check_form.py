@@ -96,6 +96,16 @@ def check_changes():
                 got = [picked(item.split(':')[1], form_tier=n / 10, form_from=start / 10, form_morph=s / 15) for s in range(1, 15)]
                 if want != got:
                     problems.append(f'{start}>{to} tier {tier}: wrong steps')
+    # the off hand: in place between 永晝 and 晨昏, away during every other change
+    for item, to, other in (('triform_dusk', 7, 0), ('triform_shield', 0, 7)):
+        for n, tier in enumerate(forms.OPEN):
+            for start in range(count):
+                if start == to:
+                    continue
+                want = [forms.coloured(f'twin_swap_dusk_{s if to == 7 else 15 - s}' if start == other else 'nothing', n) for s in range(1, 15)]
+                got = [picked(item, form_tier=n / 10, form_from=start / 10, form_morph=s / 15) for s in range(1, 15)]
+                if want != got:
+                    problems.append(f'{item} from {start} tier {tier}: wrong steps')
 
 
 def check_view():
@@ -108,9 +118,17 @@ def check_view():
             if a == b:
                 continue
             hidden = [covered(m) for m in forms.path(a, b)]
-            over = [i for i, v in enumerate(hidden) if v > LIMIT]
-            if over:                    # the shield flies in at the start, or off at the end
-                new[f'{a}>{b}'] = (.07, round((over[0] + 1) / 15 - .03, 2)) if b == 0 else (round((over[-1] + 2) / 15 - .01, 2), 1)
+            # what is bound to the off hand flies in at the start, or off at the end:
+            # keep the longest stretch without it
+            if max(hidden) > LIMIT:
+                clear = [[]]
+                for i, v in enumerate(hidden):
+                    if v > LIMIT:
+                        clear.append([])
+                    else:
+                        clear[-1].append(i)
+                run = max(clear, key=len)
+                new[f'{a}>{b}'] = (.07 if run[0] == 0 else round((run[0] + 1) / 15 - .01, 2), 1 if run[-1] == 13 else round((run[-1] + 2) / 15 - .03, 2))
             low, high = now.get(f'{a}>{b}', (.07, 1))
             worst = max((v for i, v in enumerate(hidden, 1) if i / 15 + 1 / 15 - .02 > low and i / 15 - .02 < high), default=0)
             print(f'{a}>{b}: {worst}% of the middle at most')
@@ -118,6 +136,13 @@ def check_view():
                 problems.append(f'{a}>{b} covers {worst}% of the middle in first person; see --windows')
     if '--windows' in sys.argv:
         print('const VM_FIRST = { ' + ', '.join(f"'{k}': [{a}, {b}]" for k, (a, b) in new.items()) + ' }')
+
+
+def check_off_hand():
+    worst = max(covered(f'twin_swap_dusk_{s}') for s in range(1, 15))
+    print(f'shield to dusk: {worst}% of the middle at most')
+    if worst > LIMIT:
+        problems.append(f'shield to dusk covers {worst}% of the middle in first person')
 
 
 def check_swings():
@@ -135,6 +160,7 @@ def main():
     check_models()
     check_changes()
     check_view()
+    check_off_hand()
     check_swings()
     for p in problems:
         print('PROBLEM', p)

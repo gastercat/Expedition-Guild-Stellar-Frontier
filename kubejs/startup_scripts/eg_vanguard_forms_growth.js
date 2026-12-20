@@ -2,7 +2,6 @@
 //
 // docs/design/11_EGSF_Guild_Arsenal.md §2 變形神兵的解鎖與成長 (Project
 // Maintainer, 2026-12-20).
-// Players cannot get the weapon yet: its quests come later.
 // A Vanguard has
 // one weapon from start to end. The chapters make it stronger: its step is the
 // number EgStage on the weapon, which sets damage and colours. Bosses teach the
@@ -23,10 +22,10 @@ global.EG_FORM_STEPS = [
   { name: 'Ch2 公會配給', chapter: 2, dps: 10, tier: 'E', forms: ['sword', 'greatsword', 'spear'] },
   { name: 'Ch3 前鋒演習', chapter: 3, dps: 11.2, tier: 'E', forms: ['sword', 'greatsword', 'spear'] },
   { name: 'Ch3 打完 Naga', chapter: 3, dps: 15, tier: 'D', forms: ['sword', 'greatsword', 'spear'] },
-  { name: 'Ch4 打完死者之王', chapter: 4, dps: 22, tier: 'D', forms: ['sword', 'greatsword', 'spear'] },
-  { name: 'Ch5 屠龍備戰', chapter: 5, dps: 30, tier: 'D', forms: ['sword', 'greatsword', 'spear'] },
-  { name: 'Ch5 打完火龍', chapter: 5, dps: 36, tier: 'C', forms: ['sword', 'greatsword', 'spear', 'chain'] },
-  { name: 'Ch6 火龍鋼', chapter: 6, dps: 43.5, tier: 'C', forms: ['sword', 'greatsword', 'spear', 'chain', 'banner'] }
+  { name: 'Ch4 打完死者之王', chapter: 4, dps: 22, tier: 'D', forms: ['sword', 'greatsword', 'spear', 'twin'] },
+  { name: 'Ch5 屠龍備戰', chapter: 5, dps: 30, tier: 'D', forms: ['sword', 'greatsword', 'spear', 'twin'] },
+  { name: 'Ch5 打完火龍', chapter: 5, dps: 36, tier: 'C', forms: ['sword', 'greatsword', 'spear', 'twin', 'chain'] },
+  { name: 'Ch6 火龍鋼', chapter: 6, dps: 43.5, tier: 'C', forms: ['sword', 'greatsword', 'spear', 'twin', 'chain', 'banner'] }
 ]
 
 // How much stronger than the base numbers a weapon is, from its NBT.

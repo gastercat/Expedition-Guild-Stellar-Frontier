@@ -289,34 +289,19 @@
 		x: 0.0d
 		y: 3.6d
 	}, {
+		can_repeat: true
 		dependencies: ["5A00000000000025"]
-		description: ["日炎燒得動亡者大軍，燒不動火龍。鍛造部說最後一階要換一把會自己找目標的。交出日炎和 6 個裂隙通量，換一把覺醒巫妖劍（Awakened Lichblade）。它是雙手大劍，身邊繞著一圈受折磨的靈魂，持續傷害附近的敵人；技能派靈魂去打遠處的目標，龍飛在天上也追得到，靈魂回來時還會給你吸收護盾。"]
-		icon: "simplyswords:awakened_lichblade"
+		description: ["龍鱗比死者之王的骨頭硬多了，現在這把還敲不太動。鍛造部要把它整把拆開、灌滿裂隙通量再裝回去。帶著武器和 6 個裂隙通量過來。老師傅保證零件一個都不會少，雖然他上次也是這樣說的。", "東西放在自己背包裡，打勾之後按領取，材料從你身上收。少了哪樣都不會收。隊上每個前鋒都要各自來一趟。"]
+		icon: {Count:1,id:"egsf:triform_greatsword",tag:{EgTier:"D"}}
 		id: "5A00000000000021"
 		rewards: [{
+			auto: "disabled"
+			command: "egsf_form ch5"
+			elevate_perms: true
+			icon: {Count:1,id:"egsf:triform_greatsword",tag:{EgTier:"D"}}
 			id: "5F00000000000002"
-			item: {
-				Count: 1
-				id: "simplyswords:awakened_lichblade"
-				tag: {
-					AttributeModifiers: [{
-						Amount: 24.00d
-						AttributeName: "minecraft:generic.attack_damage"
-						Name: "eg_evolution_damage"
-						Operation: 0
-						Slot: "mainhand"
-						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
-					}, {
-						Amount: -2.80d
-						AttributeName: "minecraft:generic.attack_speed"
-						Name: "eg_evolution_speed"
-						Operation: 0
-						Slot: "mainhand"
-						UUID: [I;-98353636,1098926181,-1340359474,-1752847197]
-					}]
-				}
-			}
-			type: "item"
+			title: "交 6 個裂隙通量給鍛造部"
+			type: "command"
 		}]
 		shape: "circle"
 		size: 0.9d
@@ -326,129 +311,12 @@
 			title: "公會認證：前鋒"
 			type: "gamestage"
 		}, {
-			consume_items: true
 			id: "5F00000000000004"
-			item: "simplyswords:sunfire"
-			title: "交出日炎"
-			type: "item"
-		}, {
-			consume_items: true
-			count: 6
-			id: "5F00000000000005"
-			item: "invmod:rift_flux"
-			title: "交出 6 個裂隙通量"
-			type: "item"
+			title: "武器和通量都帶在身上了"
+			type: "checkmark"
 		}]
-		title: "遺兵覺醒：覺醒巫妖劍"
-		x: -3.7d
-		y: 3.6d
-	}, {
-		dependencies: ["5A00000000000025"]
-		description: ["蜂巢之心治得了傷，敲不破龍鱗。最後一階，鍛造部把爐火巨錘燒到最燙。交出蜂巢之心和 6 個裂隙通量，換一把爐火巨錘（Hearthflame）。每一擊都很慢、很重，龍被戰吼拉下來的那幾秒就是它的回合。技能燒掉自己一點血換來抗性，順便把周圍的怪拉過來。火龍不怕燒，但怕鎚子。"]
-		icon: "simplyswords:hearthflame"
-		id: "5A00000000000022"
-		rewards: [{
-			id: "5F00000000000006"
-			item: {
-				Count: 1
-				id: "simplyswords:hearthflame"
-				tag: {
-					AttributeModifiers: [{
-						Amount: 42.13d
-						AttributeName: "minecraft:generic.attack_damage"
-						Name: "eg_evolution_damage"
-						Operation: 0
-						Slot: "mainhand"
-						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
-					}, {
-						Amount: -3.20d
-						AttributeName: "minecraft:generic.attack_speed"
-						Name: "eg_evolution_speed"
-						Operation: 0
-						Slot: "mainhand"
-						UUID: [I;-98353636,1098926181,-1340359474,-1752847197]
-					}]
-				}
-			}
-			type: "item"
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "5F00000000000007"
-			stage: "eg.class.vanguard"
-			title: "公會認證：前鋒"
-			type: "gamestage"
-		}, {
-			consume_items: true
-			id: "5F00000000000008"
-			item: "simplyswords:hiveheart"
-			title: "交出蜂巢之心"
-			type: "item"
-		}, {
-			consume_items: true
-			count: 6
-			id: "5F00000000000009"
-			item: "invmod:rift_flux"
-			title: "交出 6 個裂隙通量"
-			type: "item"
-		}]
-		title: "遺兵覺醒：爐火巨錘"
+		title: "鍛造部：屠龍重鍛"
 		x: -2.5d
-		y: 3.6d
-	}, {
-		dependencies: ["5A00000000000025"]
-		description: ["冰語拖得住亡者大軍，拖不住會飛的東西。換一把會打雷的。交出冰語和 6 個裂隙通量，換一把雷霆烙印（Thunderbrand）。技能先蓄力打一圈範圍傷害，蓄滿後往前衝刺，路上的敵人吃到巨大傷害；打中時還有機率重置冷卻。"]
-		icon: "simplyswords:thunderbrand"
-		id: "5A00000000000023"
-		rewards: [{
-			id: "5F0000000000000A"
-			item: {
-				Count: 1
-				id: "simplyswords:thunderbrand"
-				tag: {
-					AttributeModifiers: [{
-						Amount: 22.08d
-						AttributeName: "minecraft:generic.attack_damage"
-						Name: "eg_evolution_damage"
-						Operation: 0
-						Slot: "mainhand"
-						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
-					}, {
-						Amount: -2.70d
-						AttributeName: "minecraft:generic.attack_speed"
-						Name: "eg_evolution_speed"
-						Operation: 0
-						Slot: "mainhand"
-						UUID: [I;-98353636,1098926181,-1340359474,-1752847197]
-					}]
-				}
-			}
-			type: "item"
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "5F0000000000000B"
-			stage: "eg.class.vanguard"
-			title: "公會認證：前鋒"
-			type: "gamestage"
-		}, {
-			consume_items: true
-			id: "5F0000000000000C"
-			item: "simplyswords:icewhisper"
-			title: "交出冰語"
-			type: "item"
-		}, {
-			consume_items: true
-			count: 6
-			id: "5F0000000000000D"
-			item: "invmod:rift_flux"
-			title: "交出 6 個裂隙通量"
-			type: "item"
-		}]
-		title: "遺兵覺醒：雷霆烙印"
-		x: -1.3d
 		y: 3.6d
 	}, {
 		dependencies: ["5A00000000000026"]
@@ -850,15 +718,16 @@
 	}, {
 		can_repeat: true
 		dependencies: ["222D5CC7873F2922"]
-		description: ["火龍是前鋒扛下來的，鍛造部記得。帶一把第 5 章的武器（覺醒巫妖劍、爐火巨錘、雷霆烙印哪一把都行）和 8 根龍骨過來，他們拿龍骨做劍柄、把熾陽封進劍刃，打出前鋒的公會神裝：日冕誓約 · 燎原。它是一把會燒的劍：拿在手上就不怕火，砍到的東西會著火；右鍵旋身連斬，周圍的東西全部點著；蹲下右鍵是靈魂衝刺，直接穿過敵陣；按住右鍵會在身邊召出最多 5 顆太陽炸彈，打到誰就飛過去炸誰。技能的傷害跟著攻擊力走，所以它比上一把更狠。", "", "東西放在自己背包裡，打勾之後按領取，鍛造部會收一把武器和 8 根龍骨。少了哪樣都不會收。劍弄丟了可以再來打一把，材料照收。"]
-		icon: "celestisynth:solaris"
+		description: ["火龍是前鋒扛下來的，鍛造部記得。帶著變形神兵和 8 根龍骨過來，他們拿龍骨串成鎖鏈，教它一種新的變法。&l燎原&r是鎖鏈刃：砍到什麼，什麼就著火；右鍵甩兩圈，第一圈點燃，第二圈引爆。武器本身也跟著升到 C 級，換上新的光。", "", "另外送你一台&l變形配置台&r。武器一次只帶得了四種型態，而你學到第五種了。拿著它點配置台，挑要帶哪四個。", "東西放在自己背包裡，打勾之後按領取，材料從你身上收。少了哪樣都不會收。隊上每個前鋒都要各自來一趟。"]
+		icon: {Count:1,id:"egsf:triform_chain",tag:{EgTier:"C"}}
 		id: "5A00000000000037"
 		rewards: [{
-			command: "function egsf:forge/ch5_solaris"
+			auto: "disabled"
+			command: "egsf_form ch5_dragon"
 			elevate_perms: true
-			icon: "celestisynth:solaris"
+			icon: {Count:1,id:"egsf:triform_chain",tag:{EgTier:"C"}}
 			id: "6E00000000000583"
-			title: "交武器和龍骨給鍛造部"
+			title: "交 8 根龍骨給鍛造部"
 			type: "command"
 		}]
 		shape: "circle"
@@ -873,7 +742,7 @@
 			title: "武器和龍骨都帶在身上了"
 			type: "checkmark"
 		}]
-		title: "鍛造部：日冕誓約"
+		title: "鍛造部：燎原"
 		x: 6.5d
 		y: 1.5d
 	}, {
@@ -887,27 +756,11 @@
 			table_data: {
 				rewards: [{
 					auto: "disabled"
-					command: "function egsf:quartermaster/ch5/vanguard_lichblade"
+					command: "function egsf:quartermaster/ch5/vanguard"
 					elevate_perms: true
-					icon: "simplyswords:awakened_lichblade"
+					icon: {Count:1,id:"egsf:triform_greatsword",tag:{EgTier:"D"}}
 					id: "6E00000000000577"
-					title: "前鋒：神聖甲與覺醒巫妖劍"
-					type: "command"
-				}, {
-					auto: "disabled"
-					command: "function egsf:quartermaster/ch5/vanguard_hearthflame"
-					elevate_perms: true
-					icon: "simplyswords:hearthflame"
-					id: "6E00000000000578"
-					title: "前鋒：神聖甲與爐火巨錘"
-					type: "command"
-				}, {
-					auto: "disabled"
-					command: "function egsf:quartermaster/ch5/vanguard_thunderbrand"
-					elevate_perms: true
-					icon: "simplyswords:thunderbrand"
-					id: "6E00000000000579"
-					title: "前鋒：神聖甲與雷霆烙印"
+					title: "前鋒：神聖甲與變形神兵"
 					type: "command"
 				}, {
 					auto: "disabled"

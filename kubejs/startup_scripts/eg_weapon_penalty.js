@@ -14,17 +14,14 @@
 //
 // Class weapons:
 // - Gunner: every TaCZ gun (damage from EntityHurtByGunEvent$Pre).
-// - Vanguard: the nine Simply Swords evolution weapons of Ch3-5 and the Ch5
-//   guild legendary celestisynth:solaris, whose skills read the player's
-//   attack damage too (CSWeaponUtil#calculateAttributeDependentDamage) (attack
-//   damage modifier while held in the main hand). The iron Simply Swords
-//   weapons of Ch1 can be crafted by anyone and stay free.
-// - Guild gear that reuses another chapter's item id is told apart by an
-//   EgGear NBT tag (WP_NBT_GEAR). The Ch6 Fire Dragonsteel Star-Forged is the
-//   same celestisynth:solaris as the Ch5 one, with EgGear:
-//   "fire_dragonsteel_starforged" (function egsf:forge/
-//   ch6_fire_dragonsteel_starforged). The tag is read from String(nbt) (SNBT)
-//   with a regex instead of CompoundTag methods, which are vanilla names.
+// - Vanguard: the transforming weapon, whose chapter follows its step
+//   (WP_FORM_ITEMS), and the swords of the stolen arms (attack damage modifier
+//   while held in the main hand). The iron Simply Swords weapons can be crafted
+//   by anyone and stay free.
+// - Guild gear that shares its item id with something else is told apart by an
+//   EgGear NBT tag (WP_NBT_GEAR), like the Gunner's Ch6 bow. The tag is read
+//   from String(nbt) (SNBT) with a regex instead of CompoundTag methods, which
+//   are vanilla names.
 // - Arcanist: every Iron's Spells spell, damage only (SpellDamageEvent).
 //   Healing, buffs and movement spells are not touched (decided 2026-12-06).
 // - Arcanist staves (staff ladder, 2026-12-08): spell power modifier while
@@ -120,7 +117,7 @@ const WP_GUN_DAMAGE_SCALE = {
 // gun and keeps the same tag. Without a step it has the Chapter 4 numbers.
 const WP_FORM_ITEMS = [
   'egsf:triform_sword', 'egsf:triform_greatsword', 'egsf:triform_spear', 'egsf:triform_chain',
-  'egsf:triform_banner', 'egsf:triform_scythe', 'egsf:triform_crossbow'
+  'egsf:triform_banner', 'egsf:triform_scythe', 'egsf:triform_crossbow', 'egsf:triform_twin'
 ]
 const WP_FORM_GUN = 'egsf:setting_sun'
 const WP_FORM_BASE_CHAPTER = 4
@@ -128,14 +125,13 @@ const WP_FORM_STEP_TAG = /EgStage:(\d+)/
 // Guns are the Gunner's unless listed here.
 const WP_GUN_CLASS = { 'egsf:setting_sun': 'vanguard' }
 const WP_SWORD_CHAPTER = {
-  'simplyswords:righteous_relic': 3, 'simplyswords:soulkeeper': 3, 'simplyswords:soulpyre': 3,
-  'simplyswords:sunfire': 4, 'simplyswords:hiveheart': 4, 'simplyswords:icewhisper': 4,
-  'simplyswords:awakened_lichblade': 5, 'simplyswords:hearthflame': 5, 'simplyswords:thunderbrand': 5,
-  'celestisynth:solaris': 5,
   // Stolen arms crate (docs/design/04 13.13; Project Maintainer, 2026-12-14)
   'simplyswords:stormbringer': 5, 'simplyswords:whisperwind': 5, 'simplyswords:molten_edge': 5,
   'simplyswords:arcanethyst': 5, 'simplyswords:watcher_claymore': 5, 'cataclysm:gauntlet_of_guard': 5,
   'simplyswords:soulrender': 6, 'simplyswords:wickpiercer': 6, 'simplyswords:stars_edge': 6,
+  // the Vanguard's quest weapons until the transforming weapon took their place (2026-12-20)
+  'simplyswords:soulpyre': 5, 'simplyswords:sunfire': 5, 'simplyswords:icewhisper': 5,
+  'simplyswords:awakened_lichblade': 6, 'simplyswords:thunderbrand': 6, 'simplyswords:hearthflame': 6,
   'cataclysm:gauntlet_of_maelstrom': 6, 'cataclysm:the_incinerator': 6, 'cataclysm:soul_render': 6,
   // rare pool
   'simplyswords:tempest': 6, 'simplyswords:caelestis': 6
@@ -189,7 +185,6 @@ const WP_GEAR = wpBuildGear()
 // EgGear NBT value -> { cls, chapter }. Checked before the item id.
 const WP_NBT_GEAR = {
   // item: the item id the tag sits on, so the tooltip can register it
-  fire_dragonsteel_starforged: { cls: 'vanguard', chapter: 6, item: 'celestisynth:solaris' },
   thunder_bow: { cls: 'gunner', chapter: 6, item: 'iceandfire:dragonbone_bow' }   // the Gunner's Ch6 bow line
 }
 const WP_NBT_GEAR_TAG = /EgGear:"([^"]+)"/
@@ -317,7 +312,7 @@ function wpOnGunHurt(event) {
 }
 
 function wpOnSpellDamage(event) {
-  // A guild weapon casting a spell for its holder (eg_starforged_strike.js)
+  // A guild weapon casting a spell for its holder (eg_engravings.js)
   // sets this flag around the cast: the spell is the weapon's, not the
   // player's, so the Arcanist rule does not apply.
   if (global.EG_SPELL_EXEMPT) return

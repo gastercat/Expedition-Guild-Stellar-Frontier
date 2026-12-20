@@ -1,7 +1,6 @@
 // Expedition Guild: the arms that put the transforming weapon together
 //
 // docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵.
-// Players cannot get the weapon yet: its quests come later.
 // When a player in view switches forms, play one of three short
 // playerAnimator poses (kubejs/assets/egsf/player_animation/triform_*.json, our
 // own): the left hand brings the shield to the sword, the claws open, or the
@@ -50,10 +49,17 @@ const VP_GUARD_WEAPON = 'egsf:triform_sword'
 const VP_SHIELD = 'egsf:triform_shield'
 const VP_CHANGE_TICKS = 16      // the shield is on its way back until then
 // Numbers as in EG_FORM_SETS: 0 永晝, 1 碎星, 2 裂空, then the extra forms, which
-// close into the greatsword first and so share its moves.
+// close into the greatsword first and so share its moves. 7 晨昏 parts like the
+// shield from the greatsword: the left hand pulls the second sword off. Between
+// 永晝 and 晨昏 both hands keep what they have while it changes.
+const VP_TWIN = 7
 function vpPoseOf(from, to) {
+  if (from === 0 && to === VP_TWIN) return 'swap'
+  if (from === VP_TWIN && to === 0) return 'swap_back'
   if (from === 0) return to === 2 ? 'undock_back' : 'dock'
   if (to === 0) return from === 1 ? 'dock_back' : 'undock'
+  if (to === VP_TWIN) return 'dock_back'
+  if (from === VP_TWIN) return 'dock'
   if (to === 1) return 'spread_back'
   return from === 1 || to === 2 ? 'spread' : 'spread_back'
 }
@@ -67,7 +73,8 @@ const VP_SKILLS = {
   thrust: 'egsf:triform_haul',
   whirl: 'egsf:triform_whirl',
   plant: 'egsf:triform_plant',
-  reap: 'egsf:triform_reap'
+  reap: 'egsf:triform_reap',
+  dash: 'egsf:triform_dash'
 }
 const VP_STEPS = {
   sweep: [[8, 0.42]],
@@ -75,8 +82,15 @@ const VP_STEPS = {
   thrust: [[8, 0.5], [14, -0.35]],
   whirl: [],
   plant: [],
-  reap: [[8, 0.4]]
+  reap: [[8, 0.4]],
+  dash: []
 }
+// The dash, in ticks after the click: straight ahead at this speed, also in the
+// air, about 7 blocks. Sneaking still keeps the player from falling off an edge.
+// setMotion(x, y, z) is KubeJS' name for setDeltaMovement
+// (EntityMixin, javap), like addMotion. Seen in game, 2026-12-20.
+const VP_DASH = { from: 3, ticks: 5, speed: 1.4, after: 0.3 }
+let vpDash = 0
 const vpSteps = []
 
 // By the player's animation stack, not by the player: entities are equal when
@@ -131,7 +145,18 @@ function vpSkill(event) {
   play.setFirstPersonConfiguration(new VP_FP_CONFIG(true, true, true, false))
   vpStateOf(caster).skill.setAnimation(play)
   if (skill === 'whirl') global.EG_FORM_WHIP_SET(caster.getId(), 350, 1120)
-  if (caster.getId() === event.player.getId()) VP_STEPS[skill].forEach(step => vpSteps.push({ left: step[0], speed: step[1] }))
+  if (caster.getId() !== event.player.getId()) return
+  if (skill === 'dash') vpDash = VP_DASH.from + VP_DASH.ticks
+  VP_STEPS[skill].forEach(step => vpSteps.push({ left: step[0], speed: step[1] }))
+}
+
+function vpDashOn(player) {
+  if (vpDash === 0) return
+  vpDash--
+  if (vpDash > VP_DASH.ticks || player.isPassenger()) return
+  const yaw = player.getYaw() * 0.017453292
+  const speed = vpDash === 0 ? VP_DASH.after : VP_DASH.speed
+  player.setMotion(-Math.sin(yaw) * speed, 0, Math.cos(yaw) * speed)
 }
 
 // Not while sneaking (to stay on an edge) or in the air.
@@ -175,6 +200,7 @@ function vpTick(event) {
   if (!level) return
   const time = Number(level.getTime())
   vpStep(event.player)
+  vpDashOn(event.player)
   vpWatchSwing(event.player)
   // not level.players(): KubeJS' getPlayers() makes players a list, and the call
   // failed every tick in game (client log, 2026-12-19)

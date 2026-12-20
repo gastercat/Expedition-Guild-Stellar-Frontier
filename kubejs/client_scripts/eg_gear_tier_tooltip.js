@@ -78,8 +78,7 @@ function gtTooltipRepairLine() {
 ItemEvents.tooltip(event => {
   const gear = global.EG_GEAR
   if (!gear) return
-  // addAdvanced so gear.gearOf can read the EgGear tag: the Ch6
-  // celestisynth:solaris shares its id with the Ch5 one.
+  // addAdvanced so gear.gearOf can read the NBT: EgGear, or a weapon's step.
   // Items that only count as gear with an EgGear tag (the Ch6 dragonbone bow)
   // are registered too.
   const ids = Object.keys(gear.items)

@@ -162,6 +162,68 @@
 	}, {
 		can_repeat: true
 		dependencies: ["5B00000000000001"]
+		description: ["提洛斯的鐮刀追回來了，上面那團青色的火誰也不敢碰。變形神兵倒是一口就吞了下去，還學會了牠的架式。帶 4 枚叛焰魂燼過來。", "", "&l殘月&r是鐮刀：每砍中一次，就在敵人身上留一個印記，最多五個。右鍵收割，把印記一次引爆，印記越多越痛，還會幫你回血。專門對付血厚的。", "", "材料從領取的人身上收，不夠就什麼都不收。四格滿了的話，到變形配置台把它換上來。"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"egsf:triform_scythe",tag:{EgTier:"C"}}
+		id: "5B00000000050000"
+		rewards: [{
+			auto: "disabled"
+			command: "egsf_form ch5_scythe"
+			elevate_perms: true
+			icon: {Count:1,id:"egsf:triform_scythe",tag:{EgTier:"C"}}
+			id: "5B00000000050001"
+			title: "交 4 枚叛焰魂燼給鍛造部"
+			type: "command"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "5B00000000050002"
+			stage: "eg.class.vanguard"
+			title: "公會認證：前鋒"
+			type: "gamestage"
+		}, {
+			id: "5B00000000050003"
+			title: "材料都帶在身上了"
+			type: "checkmark"
+		}]
+		title: "鍛造部：殘月"
+		x: -4.4d
+		y: 0.8d
+	}, {
+		can_repeat: true
+		dependencies: ["5B00000000000001", "6D10000000000015"]
+		description: ["徘徊者背上那排熔岩罐，工程部說拆下來會爆炸，鍛造部說那正好。帶 4 組供彈機和 8 個動力熔岩電池過來，變形神兵就能變成一把重弩。", "", "&l落日&r射的是爆裂箭，落在哪裡，太陽就落在哪裡。右鍵瞄準，R 換彈，不吃子彈。軍需處的「軍械部：落日箭匣」有釘箭、擴充、破甲三種箭匣可以換。", "", "材料從領取的人身上收，不夠就什麼都不收。它沒有耐久，要先變回別的型態才能修。"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"egsf:triform_crossbow",tag:{EgTier:"C"}}
+		id: "5B00000000060000"
+		rewards: [{
+			auto: "disabled"
+			command: "egsf_form ch6_crossbow"
+			elevate_perms: true
+			icon: {Count:1,id:"egsf:triform_crossbow",tag:{EgTier:"C"}}
+			id: "5B00000000060001"
+			title: "交供彈機和電池給鍛造部"
+			type: "command"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "5B00000000060002"
+			stage: "eg.class.vanguard"
+			title: "公會認證：前鋒"
+			type: "gamestage"
+		}, {
+			id: "5B00000000060003"
+			title: "材料都帶在身上了"
+			type: "checkmark"
+		}]
+		title: "鍛造部：落日"
+		x: 4.4d
+		y: 0.8d
+	}, {
+		can_repeat: true
+		dependencies: ["5B00000000000001"]
 		description: ["不想賭運氣的，10 張公會特許券換一件第 5 章的前鋒武器，款式自己挑。數值跟箱子開出來的一樣。這張單可以一直交。", "", "券是從隊伍裡按交出的那個人身上收的，所以請要領的人自己交、自己領。"]
 		hide_dependency_lines: true
 		icon: {Count:1,id:"simplyswords:stormbringer",tag:{AttributeModifiers:[{Amount:18.00d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_stolen_arms_0",Operation:0,Slot:"mainhand",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.40d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_stolen_arms_1",Operation:0,Slot:"mainhand",UUID:[I;770002,88124,-99121,55311]}]}}
@@ -192,6 +254,18 @@
 				}, {
 					id: "5B00000005010015"
 					item: {Count:1,id:"cataclysm:gauntlet_of_guard"}
+					type: "item"
+				}, {
+					id: "5B00000005010016"
+					item: {Count:1,id:"simplyswords:soulpyre",tag:{AttributeModifiers:[{Amount:23.00d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_stolen_arms_0",Operation:0,Slot:"mainhand",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.80d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_stolen_arms_1",Operation:0,Slot:"mainhand",UUID:[I;770002,88124,-99121,55311]}]}}
+					type: "item"
+				}, {
+					id: "5B00000005010017"
+					item: {Count:1,id:"simplyswords:sunfire",tag:{AttributeModifiers:[{Amount:18.00d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_stolen_arms_0",Operation:0,Slot:"mainhand",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.40d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_stolen_arms_1",Operation:0,Slot:"mainhand",UUID:[I;770002,88124,-99121,55311]}]}}
+					type: "item"
+				}, {
+					id: "5B00000005010018"
+					item: {Count:1,id:"simplyswords:icewhisper",tag:{AttributeModifiers:[{Amount:22.50d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_stolen_arms_0",Operation:0,Slot:"mainhand",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.70d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_stolen_arms_1",Operation:0,Slot:"mainhand",UUID:[I;770002,88124,-99121,55311]}]}}
 					type: "item"
 				}]
 			}
@@ -378,6 +452,18 @@
 				}, {
 					id: "5B00000006010015"
 					item: {Count:1,id:"cataclysm:soul_render"}
+					type: "item"
+				}, {
+					id: "5B00000006010016"
+					item: {Count:1,id:"simplyswords:awakened_lichblade",tag:{AttributeModifiers:[{Amount:28.00d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_stolen_arms_0",Operation:0,Slot:"mainhand",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.80d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_stolen_arms_1",Operation:0,Slot:"mainhand",UUID:[I;770002,88124,-99121,55311]}]}}
+					type: "item"
+				}, {
+					id: "5B00000006010017"
+					item: {Count:1,id:"simplyswords:thunderbrand",tag:{AttributeModifiers:[{Amount:27.50d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_stolen_arms_0",Operation:0,Slot:"mainhand",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.70d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_stolen_arms_1",Operation:0,Slot:"mainhand",UUID:[I;770002,88124,-99121,55311]}]}}
+					type: "item"
+				}, {
+					id: "5B00000006010018"
+					item: {Count:1,id:"simplyswords:hearthflame",tag:{AttributeModifiers:[{Amount:42.00d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_stolen_arms_0",Operation:0,Slot:"mainhand",UUID:[I;770001,88123,-99120,55310]},{Amount:-3.20d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_stolen_arms_1",Operation:0,Slot:"mainhand",UUID:[I;770002,88124,-99121,55311]}]}}
 					type: "item"
 				}]
 			}

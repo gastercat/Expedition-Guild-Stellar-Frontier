@@ -96,7 +96,9 @@ CRATES = {
     5: {
         "vanguard": [
             sword("stormbringer", 18, -2.4), sword("whisperwind", 14, -2.0), sword("molten_edge", 15, -2.1),
-            sword("arcanethyst", 23, -2.7), sword("watcher_claymore", 23, -2.8), plain("cataclysm:gauntlet_of_guard")],
+            sword("arcanethyst", 23, -2.7), sword("watcher_claymore", 23, -2.8), plain("cataclysm:gauntlet_of_guard"),
+            # 2026-12-20：變形神兵取代前鋒的任務武器後，留下六把放這裡（Project Maintainer）
+            sword("soulpyre", 23, -2.8), sword("sunfire", 18, -2.4), sword("icewhisper", 22.5, -2.7)],
         "gunner": [
             gun("tacz:ump45", "AUTO", 25, "tacz:45acp"), gun("tacz:p90", "AUTO", 50, "tacz:57x28"),
             gun("tacz:vector45", "AUTO", 20, "tacz:45acp"), gun("tacz:ak12", "AUTO", 30, "tacz:545x39"),
@@ -108,7 +110,9 @@ CRATES = {
     6: {
         "vanguard": [
             sword("soulrender", 22, -2.4), sword("wickpiercer", 18, -2.1), sword("stars_edge", 17, -2.0),
-            plain("cataclysm:gauntlet_of_maelstrom"), plain("cataclysm:the_incinerator"), plain("cataclysm:soul_render")],
+            plain("cataclysm:gauntlet_of_maelstrom"), plain("cataclysm:the_incinerator"), plain("cataclysm:soul_render"),
+            # 爐火巨錘每秒不到一下，單發超過 28 才有同章的 DPS
+            sword("awakened_lichblade", 28, -2.8), sword("thunderbrand", 27.5, -2.7), sword("hearthflame", 42, -3.2)],
         "gunner": [
             gun("daffas_arsenal:ak472nd", "AUTO", 30, "tacz:762x39"), gun("daffas_arsenal:hk417", "AUTO", 20, "tacz:308"),
             gun("tacz:hcar", "AUTO", 20, "tacz:30_06"), gun("tacz:mk14", "AUTO", 10, "tacz:308"),
@@ -355,6 +359,65 @@ def build_forge():
     return blocks
 
 
+# 變形神兵的兩個型態，跟銃士的兩把槍並排：(章節前置, 圖示, 指令, 標題, 說明, 獎勵名稱)。
+# 材料由 egsf_form 從領取的人身上收，條件不符就不收（eg_vanguard_forms_quests.js）。
+FORMS = [
+    (CH5_DONE, "scythe", "ch5_scythe", "鍛造部：殘月", [
+        "提洛斯的鐮刀追回來了，上面那團青色的火誰也不敢碰。變形神兵倒是一口就吞了下去，還學會了牠的架式。帶 4 枚叛焰魂燼過來。",
+        "",
+        "&l殘月&r是鐮刀：每砍中一次，就在敵人身上留一個印記，最多五個。右鍵收割，把印記一次引爆，印記越多越痛，還會幫你回血。專門對付血厚的。",
+        "",
+        "材料從領取的人身上收，不夠就什麼都不收。四格滿了的話，到變形配置台把它換上來。"], "交 4 枚叛焰魂燼給鍛造部"),
+    (CH6_DONE, "crossbow", "ch6_crossbow", "鍛造部：落日", [
+        "徘徊者背上那排熔岩罐，工程部說拆下來會爆炸，鍛造部說那正好。帶 4 組供彈機和 8 個動力熔岩電池過來，變形神兵就能變成一把重弩。",
+        "",
+        "&l落日&r射的是爆裂箭，落在哪裡，太陽就落在哪裡。右鍵瞄準，R 換彈，不吃子彈。軍需處的「軍械部：落日箭匣」有釘箭、擴充、破甲三種箭匣可以換。",
+        "",
+        "材料從領取的人身上收，不夠就什麼都不收。它沒有耐久，要先變回別的型態才能修。"], "交供彈機和電池給鍛造部"),
+]
+
+
+def build_forms():
+    blocks = []
+    for i, (done, form, job, title, text, reward) in enumerate(FORMS):
+        slot = 5 + i
+        deps = f'"{new_id(slot=1)}"' + (f', "{done}"' if done != CH5_DONE else "")
+        desc = ", ".join(json.dumps(line, ensure_ascii=False) for line in text)
+        icon = f'{{Count:1,id:"egsf:triform_{form}",tag:{{EgTier:"C"}}}}'
+        blocks.append(f'''		can_repeat: true
+		dependencies: [{deps}]
+		description: [{desc}]
+		hide_dependency_lines: true
+		icon: {icon}
+		id: "{new_id(0, slot)}"
+		rewards: [{{
+			auto: "disabled"
+			command: "egsf_form {job}"
+			elevate_perms: true
+			icon: {icon}
+			id: "{new_id(0, slot, 1)}"
+			title: "{reward}"
+			type: "command"
+		}}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{{
+			id: "{new_id(0, slot, 2)}"
+			stage: "eg.class.vanguard"
+			title: "公會認證：前鋒"
+			type: "gamestage"
+		}}, {{
+			id: "{new_id(0, slot, 3)}"
+			title: "材料都帶在身上了"
+			type: "checkmark"
+		}}]
+		title: "{title}"
+		x: {-4.4 + i * 8.8:.1f}d
+		y: 0.8d
+''')
+    return blocks
+
+
 def build_quests():
     intro = new_id(slot=1)
     desc = ", ".join(json.dumps(line, ensure_ascii=False) for line in INTRO)
@@ -373,7 +436,7 @@ def build_quests():
 		x: 0.0d
 		y: -3.4d
 ''']
-    blocks += build_warrants(intro) + build_forge()
+    blocks += build_warrants(intro) + build_forge() + build_forms()
     for row, (chapter, done) in enumerate(((5, CH5_DONE), (6, CH6_DONE))):
         for col, (cls, name) in enumerate(CLASSES.items()):
             items = CRATES[chapter][cls]

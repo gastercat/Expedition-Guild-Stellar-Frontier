@@ -1,7 +1,6 @@
 // Expedition Guild: three forms of one Vanguard weapon
 //
 // docs/design/11_EGSF_Guild_Arsenal.md §2 單線三型態.
-// Players cannot get the weapon yet: its quests come later.
 // The three forms are our own items
 // (startup_scripts/eg_vanguard_forms_model.js) with Chapter 4 numbers; the
 // first version borrowed three Simply Swords weapons, whose own right-click
@@ -143,8 +142,8 @@ function vfSwitch(player) {
   if (!player || !player.isPlayer()) return false
   const held = player.getMainHandItem()
   const found = vfFind(held)
-  // the bound shield never changes hands
-  if (!player.isShiftKeyDown()) return vfIsShield(vfOffhand(player))
+  // what is bound to the off hand never changes hands
+  if (!player.isShiftKeyDown()) return vfIsBound(vfOffhand(player))
   if (!found) return false
   // the next one the weapon carries; a form that is not carried goes to the first
   const list = vfLoadout(held, found.set.length, vgKnown(player))
@@ -165,7 +164,7 @@ function vfChange(player, index) {
   next.nbt = vfTagFor(held, form, player.level.getTime(), found.index)
   const lock = vfLockLeft(player, held)
   player.setMainHandItem(next)
-  vfBindShield(player)
+  vfBindOffhand(player)
   // Its own cooldown is left alone unless the lock is longer, so the grey
   // sweep on the icon does not start over.
   // not for the gun: every TaCZ gun is the same item
@@ -175,7 +174,8 @@ function vfChange(player, index) {
   }
   vfShowCharge(player, `${form.name}：${form.note}`)
   player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run playsound minecraft:item.armor.equip_netherite player @a[distance=..12] ~ ~ ~ 0.8 1.2`)
-  vfClick(player, form, form.shield === true)
+  // the shield comes off the greatsword early, but out of 暮影 it grows to the end
+  vfClick(player, form, form.shield === true && !found.set[found.index].twin)
 }
 
 global.EG_FORM_SWITCH = player => {

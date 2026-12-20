@@ -1,7 +1,6 @@
 // Expedition Guild: the hooks of the transform wheel
 //
 // docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵.
-// Players cannot get the weapon yet: its quests come later.
 // Client only. The wheel itself is in
 // client_scripts/eg_vanguard_forms_wheel.js and is called through global:
 // ForgeEvents and ForgeModEvents exist in startup scripts only, and vanilla

@@ -624,7 +624,7 @@
 		}]
 		title: "奧術院：基礎進修"
 		x: 1.6d
-		y: 8.6d
+		y: 10.0d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000002D", "2A0000000000001D"]
@@ -652,7 +652,7 @@
 		}]
 		title: "治療術 II"
 		x: 3.1d
-		y: 8.6d
+		y: 10.0d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000002D", "2A0000000000001D"]
@@ -680,7 +680,7 @@
 		}]
 		title: "遲緩術 II"
 		x: 4.2d
-		y: 8.6d
+		y: 10.0d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000002D", "2A0000000000001D"]
@@ -708,7 +708,7 @@
 		}]
 		title: "魔法飛彈 II"
 		x: 5.3d
-		y: 8.6d
+		y: 10.0d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["第 3、4 章學到的法術的 2 級捲軸。刻進法術書，會取代原本的 1 級。"]
@@ -724,7 +724,7 @@
 		}]
 		title: "奧術院：進階進修"
 		x: 1.6d
-		y: 10.0d
+		y: 11.4d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -752,7 +752,7 @@
 		}]
 		title: "火牆術 II"
 		x: 3.1d
-		y: 10.0d
+		y: 11.4d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -780,7 +780,7 @@
 		}]
 		title: "召喚惱鬼 II"
 		x: 4.2d
-		y: 10.0d
+		y: 11.4d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -808,7 +808,7 @@
 		}]
 		title: "治愈之環 II"
 		x: 5.3d
-		y: 10.0d
+		y: 11.4d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -836,7 +836,7 @@
 		}]
 		title: "雷鳴長槍 II"
 		x: 6.4d
-		y: 10.0d
+		y: 11.4d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -864,7 +864,7 @@
 		}]
 		title: "刺骨寒風 II"
 		x: 7.5d
-		y: 10.0d
+		y: 11.4d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -892,7 +892,7 @@
 		}]
 		title: "神聖守護 II"
 		x: 8.6d
-		y: 10.0d
+		y: 11.4d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["奧術院調的戰鬥藥劑，三個職業都喝得到。"]
@@ -2185,7 +2185,7 @@
 		}]
 		title: "奧術院：墨水櫃"
 		x: 1.6d
-		y: 11.4d
+		y: 12.8d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000062", "4D00000000000001"]
@@ -2211,7 +2211,7 @@
 		}]
 		title: "稀有墨水"
 		x: 3.1d
-		y: 11.4d
+		y: 12.8d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000062", "5D00000000000001"]
@@ -2237,7 +2237,7 @@
 		}]
 		title: "史詩墨水"
 		x: 4.2d
-		y: 11.4d
+		y: 12.8d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000062", "6D10000000000015"]
@@ -2263,7 +2263,116 @@
 		}]
 		title: "傳說墨水"
 		x: 5.3d
-		y: 11.4d
+		y: 12.8d
+	}, {
+		dependencies: ["4100000000000017"]
+		description: ["「變形神兵 · 落日」的箭匣，別的槍裝不上。什麼都不裝就是一匣 5 發爆裂箭；想換打法，拿著落日按改裝鍵，裝進擴容彈匣那一格，一次只能裝一個。瞄具和雷射去配件課買。"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"egsf:pin_bolt_case"}}
+		id: "4100000000000066"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "4200000000000066"
+			title: "看過軍械部：落日箭匣"
+			type: "checkmark"
+		}]
+		title: "軍械部：落日箭匣"
+		x: 1.6d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000066", "6D10000000000015"]
+		description: ["一匣 3 發。把敵人釘在原地，1.5 秒後引爆，充能越多炸得越大。頭目釘不住，但照樣會炸。放上工程部的組裝線，加精密機構和 2 個動力熔岩電池，可以改成一匣 5 發。價格 6 枚星輝幣。（Ch6 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"egsf:pin_bolt_case"}}
+		id: "4100000000000067"
+		rewards: [{
+			id: "4300000000000067"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "egsf:pin_bolt_case"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 6L
+			id: "4200000000000067"
+			item: "egsf:star_coin"
+			title: "付 6 枚星輝幣"
+			type: "item"
+		}]
+		title: "釘箭匣"
+		x: 3.1d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000066", "6D10000000000015"]
+		description: ["一匣 8 發爆裂箭，少換幾次。放上工程部的組裝線，加精密機構和 2 個動力熔岩電池，可以改成一匣 12 發。價格 6 枚星輝幣。（Ch6 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"egsf:large_bolt_case"}}
+		id: "4100000000000068"
+		rewards: [{
+			id: "4300000000000068"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "egsf:large_bolt_case"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 6L
+			id: "4200000000000068"
+			item: "egsf:star_coin"
+			title: "付 6 枚星輝幣"
+			type: "item"
+		}]
+		title: "擴充箭匣"
+		x: 4.2d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000066", "6D10000000000015"]
+		description: ["一匣 5 發，專打硬的。不會爆炸，但每中一箭護甲少 5%，最多疊 5 層；有充能時每發用 1 格，傷害再加四成。價格 6 枚星輝幣。（Ch6 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"egsf:pierce_bolt_case"}}
+		id: "4100000000000069"
+		rewards: [{
+			id: "4300000000000069"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "egsf:pierce_bolt_case"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 6L
+			id: "4200000000000069"
+			item: "egsf:star_coin"
+			title: "付 6 枚星輝幣"
+			type: "item"
+		}]
+		title: "破甲箭匣"
+		x: 5.3d
+		y: 8.6d
 	}]
 	title: "軍需處"
 }
