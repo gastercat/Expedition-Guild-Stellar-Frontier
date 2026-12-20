@@ -96,6 +96,16 @@ def check_changes():
                 got = [picked(item.split(':')[1], form_tier=n / 10, form_from=start / 10, form_morph=s / 15) for s in range(1, 15)]
                 if want != got:
                     problems.append(f'{start}>{to} tier {tier}: wrong steps')
+    # the off hand: in place between 永晝 and 晨昏, away during every other change
+    for item, to, other in (('triform_dusk', 7, 0), ('triform_shield', 0, 7)):
+        for n, tier in enumerate(forms.OPEN):
+            for start in range(count):
+                if start == to:
+                    continue
+                want = [forms.coloured(f'twin_swap_dusk_{s if to == 7 else 15 - s}' if start == other else 'nothing', n) for s in range(1, 15)]
+                got = [picked(item, form_tier=n / 10, form_from=start / 10, form_morph=s / 15) for s in range(1, 15)]
+                if want != got:
+                    problems.append(f'{item} from {start} tier {tier}: wrong steps')
 
 
 def check_view():
@@ -128,6 +138,13 @@ def check_view():
         print('const VM_FIRST = { ' + ', '.join(f"'{k}': [{a}, {b}]" for k, (a, b) in new.items()) + ' }')
 
 
+def check_off_hand():
+    worst = max(covered(f'twin_swap_dusk_{s}') for s in range(1, 15))
+    print(f'shield to dusk: {worst}% of the middle at most')
+    if worst > LIMIT:
+        problems.append(f'shield to dusk covers {worst}% of the middle in first person')
+
+
 def check_swings():
     for path in sorted(glob.glob('kubejs/data/egsf/weapon_attributes/triform_*.json')):
         swings = load(path)['attributes'].get('attacks')
@@ -143,6 +160,7 @@ def main():
     check_models()
     check_changes()
     check_view()
+    check_off_hand()
     check_swings()
     for p in problems:
         print('PROBLEM', p)

@@ -7,7 +7,7 @@ description: 新增或修改 EG:SF 前鋒的「變形神兵」（永晝、碎星
 
 一把會變形的武器，所有型態共用同一組零件。規則以 [`AGENTS.md`](../../../AGENTS.md) 為準，設計決定以 [`11`](../../../docs/design/11_EGSF_Guild_Arsenal.md) §2 為準，KubeJS 寫法照 [`/kubejs`](../kubejs/SKILL.md)。一般的單一武器外觀用 [`/weapon-model`](../weapon-model/SKILL.md)，不用這份。
 
-**目前狀態**：武器、配置台與技能都已實作，Project Maintainer 單人試玩過（2026-12-20）。Ch1–6 的任務、補發與配置台都接好了，還沒在遊戲內走過一遍；晨昏也還沒在遊戲內看過。測試可以用 `/egsf_vanguard step <1-8>` 直接跳，或用 `/egsf_form <工作>` 照任務的規則走。
+**目前狀態**：武器、配置台與技能都已實作，Project Maintainer 單人試玩過（2026-12-20）。Ch1–6 的任務、補發與配置台都接好了，還沒在遊戲內走過一遍。測試可以用 `/egsf_vanguard step <1-8>` 直接跳，或用 `/egsf_form <工作>` 照任務的規則走。
 
 ## 1. 已經定案的規則
 
@@ -63,6 +63,7 @@ Project Maintainer 2026-12-19 決定，要改先問：
 2. 把零件加進 `PIVOT`、`TIMING`，在 `FORMS` 放上新型態的姿勢。其他型態沒有的零件設成 `HIDDEN`。
 3. 變形**只做「碎星 → 新型態」一段**（`change()`）。其他組合由 `path()` 經過碎星自動接起來，倒著播就是變回去，不用另外產生模型。
 4. 新零件要從其他零件後面滑出來，不要憑空出現。
+   - 例外是永晝與晨昏：兩手各自直接互換（`swap()`，模型 `twin_swap_*`、`twin_swap_dusk_*`）。舊的往護手收，新的從護手長出來，靠 `clipped()` 依高度裁切方塊。左手的位置由 `swap_display()` 從盾的拿法轉到劍的拿法。
 5. 攻擊時要伸長的武器，另外做幾個長度的模型（燎原的 `WHIP`、`stretched()`），用條件值快速切換。燎原是鎖鏈戰刃：整把戰刃橫著飛出去，握把留在手上。
 6. 布料切成 1 單位寬的直條，逐條前後移動做出幾個模型輪播（星焰的 `waving()`），就會飄。這類模型排在變形之後，會蓋掉變形，所以變形期間條件值要回傳 0。
 7. 刀鋒要朝模型的 −x，+x 會朝向手臂。
@@ -88,7 +89,7 @@ Project Maintainer 2026-12-19 決定，要改先問：
 
 | 動作 | 檔案 | 優先度 |
 | --- | --- | --- |
-| 變形（接盾、展開、收合，各有倒播版） | `triform_{dock,spread,undock}[_back].json` | 1500 |
+| 變形（接盾、展開、收合，各有倒播版） | `triform_{dock,spread,undock,swap}[_back].json` | 1500 |
 | Better Combat 的攻擊 | 模組自帶 | 2000 |
 | 技能 | `triform_{sweep,spin,haul,whirl,plant,reap,dash}.json` | 2050 |
 | 左手架盾、舉盾 | `triform_{guard,block}.json` | 2100 |

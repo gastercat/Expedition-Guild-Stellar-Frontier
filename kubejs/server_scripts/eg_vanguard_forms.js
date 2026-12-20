@@ -174,7 +174,8 @@ function vfChange(player, index) {
   }
   vfShowCharge(player, `${form.name}：${form.note}`)
   player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run playsound minecraft:item.armor.equip_netherite player @a[distance=..12] ~ ~ ~ 0.8 1.2`)
-  vfClick(player, form, form.shield === true)
+  // the shield comes off the greatsword early, but out of 暮影 it grows to the end
+  vfClick(player, form, form.shield === true && !found.set[found.index].twin)
 }
 
 global.EG_FORM_SWITCH = player => {

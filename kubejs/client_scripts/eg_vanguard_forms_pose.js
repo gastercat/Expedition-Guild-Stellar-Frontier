@@ -50,9 +50,12 @@ const VP_SHIELD = 'egsf:triform_shield'
 const VP_CHANGE_TICKS = 16      // the shield is on its way back until then
 // Numbers as in EG_FORM_SETS: 0 永晝, 1 碎星, 2 裂空, then the extra forms, which
 // close into the greatsword first and so share its moves. 7 晨昏 parts like the
-// shield from the greatsword: the left hand pulls the second sword off.
+// shield from the greatsword: the left hand pulls the second sword off. Between
+// 永晝 and 晨昏 both hands keep what they have while it changes.
 const VP_TWIN = 7
 function vpPoseOf(from, to) {
+  if (from === 0 && to === VP_TWIN) return 'swap'
+  if (from === VP_TWIN && to === 0) return 'swap_back'
   if (from === 0) return to === 2 ? 'undock_back' : 'dock'
   if (to === 0) return from === 1 ? 'dock_back' : 'undock'
   if (to === VP_TWIN) return 'dock_back'
@@ -84,7 +87,8 @@ const VP_STEPS = {
 }
 // The dash, in ticks after the click: straight ahead at this speed, also in the
 // air, about 7 blocks. Sneaking still keeps the player from falling off an edge.
-// setMotion(x, y, z) is KubeJS' EntityKJS, like addMotion. First use: confirm in game.
+// setMotion(x, y, z) is KubeJS' name for setDeltaMovement
+// (EntityMixin, javap), like addMotion. Seen in game, 2026-12-20.
 const VP_DASH = { from: 3, ticks: 5, speed: 1.4, after: 0.3 }
 let vpDash = 0
 const vpSteps = []

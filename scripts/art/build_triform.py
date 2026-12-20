@@ -1137,6 +1137,70 @@ def change(index, t, exact=False):
     return change(0, 1 - (t - .4) / .6, exact)
 
 
+# ---- shield to dusk, sword to dawn ---------------------------------------------
+# 永晝 and 晨昏 change into each other directly, each hand for itself (Project
+# Maintainer, 2026-12-20), not by way of the greatsword. The old piece draws in
+# towards the middle of the guard and the new one grows out of it. Backwards it
+# is the way back.
+SUN_AT = 9.5                                # model y of the sun on the shield alone
+SWAP_LIFT = SUN_AT - TWIN_MID
+
+
+def clipped(elements, low, high):
+    """The boxes between two heights, cut where they cross them."""
+    out = []
+    for e in elements:
+        y0, y1 = e['from'][1], e['to'][1]
+        a, z = max(y0, low), min(y1, high)
+        if z - a < .05:
+            continue
+        if a > y0 or z < y1:
+            if 'rotation' in e:
+                continue
+            e = {**e, 'from': [e['from'][0], a, e['from'][2]], 'to': [e['to'][0], z, e['to'][2]], 'faces': dict(e['faces'])}
+            for side in ('north', 'south', 'east', 'west'):
+                if side in e['faces']:
+                    f = e['faces'][side]
+                    assert 'rotation' not in f, 'a turned face cannot be cut'
+                    u0, v0, u1, v1 = f['uv']
+                    each = (v1 - v0) / (y1 - y0)
+                    e['faces'][side] = {**f, 'uv': [u0, v0 + (y1 - z) * each, u1, v1 - (a - y0) * each]}
+            f = e['faces'].get('south')
+            if f and e['to'][2] - e['from'][2] > .1:            # no looking into the cut
+                u0, v0, u1, v1 = f['uv']
+                for side, cut, v in (('up', z < y1, v0), ('down', a > y0, v1 - 16 / ATLAS)):
+                    if cut:
+                        e['faces'][side] = {'uv': [u0, v, u1, v + 16 / ATLAS], 'texture': f['texture']}
+        out.append(e)
+    return out
+
+
+def swap(b, hand, t):
+    """The model in the main ('dawn') or off hand ('dusk'), t from 0 (永晝) to 1."""
+    none = {n: None for n in b.parts}
+    if hand == 'dusk':
+        down, up = -SWAP_LIFT * ease(t), SWAP_LIFT * (1 - ease(t))
+        old = {n: ((m[0] + 9, m[1] + down, m[2]), turned) for n, (m, turned) in ((n, FORMS['sword_shield'][n]) for n in SHIELD)}
+        k = span(t, .1, .55)
+        for name in ('upper_left', 'upper_right', 'lower_left', 'lower_right', 'claw_left', 'claw_right'):
+            (x, y, z), turned = old[name]
+            old[name] = ((x + (1 if name.endswith('left') else -1) * 2.4 * k, y, z), turned)
+        top, foot, gone = 12, 19, .58
+    else:
+        held = change(2, 1)                     # the sword as it is in the hand
+        up, old = 0, {n: held[n] for n in ('blade', 'hilt')}
+        top, foot, gone = 20, 11, .62
+    middle = TWIN_MID + up
+    left = 1 - span(t, .1, .6)
+    model = to_model(b, {**none, **old})
+    body = clipped(model['elements'], middle - foot * left - .5, middle + top * left + .5) if t < gone else []
+    if t > .26:
+        grown = to_model(b, {**none, hand: ((0, up, 0), (0, 0))})['elements']
+        body += clipped(grown, middle - 1.5 - 9.5 * span(t, .25, .75), middle + 1.5 + 15.6 * span(t, .3, .95))
+    model['elements'] = body
+    return model
+
+
 def rotation(axis, degrees):
     return np.rint(preview_weapon.rot(axis, degrees))
 
@@ -1342,6 +1406,19 @@ HAND = {'thirdperson_righthand': ((0, -1.5, 1.4), 55, 1.3), 'firstperson_rightha
 FLAT = {'crossbow': {'thirdperson_righthand': ((0, -.5, -1), (-90, -15), .85), 'firstperson_righthand': ((-1, -1, -1), (-86, 4), .8)}}
 
 
+# The shield on the left arm, written for the right one as every off hand item.
+SHIELD_SHOWN = {
+    # 25 units tall in the hand, 烈焰壁壘 has 28. Clear of the body by 1.4 in
+    # every Better Combat sword swing with the arm held as in
+    # player_animation/triform_guard.json; with the arm swinging freely none
+    # of 720 placements was (simulated from its animation files, 2026-12-19).
+    'thirdperson_righthand': {'rotation': [90, 110, 0], 'translation': [4, 0, 3], 'scale': [1.2] * 3},
+    # low and to the left: 7% of the view, it was 30%
+    'firstperson_righthand': {'rotation': [0, 165, 5], 'translation': [7, -7, -4], 'scale': [.95] * 3},
+    'gui': {'scale': [.72] * 3}, 'fixed': {'rotation': [0, 180, 0], 'scale': [.72] * 3},
+    'ground': {'translation': [0, 3, 0], 'scale': [.5] * 3}}
+
+
 def turned_between(a, b, k):
     """The rotation a share k of the way from a to b."""
     d = a.T @ b
@@ -1372,12 +1449,34 @@ def path(a, b):
     The greatsword is the hub: an extra form closes into it and opens again, so
     each needs only its own steps."""
     names = [n for n, _, _ in GAME_FORMS]
-    own = {(0, 1): 1, (1, 2): 2, (2, 0): 0, **{(1, n): n for n in range(3, len(names))}}
+    own = {(0, 7): 7, (0, 1): 1, (1, 2): 2, (2, 0): 0, **{(1, n): n for n in range(3, len(names))}}
+    if (a, b) == (0, 7):
+        return [f'twin_swap_{s}' for s in range(1, STEPS)]
     if (a, b) in own:
         return [f'{names[own[a, b]]}_{s}' for s in range(1, STEPS)]
     if (b, a) in own:
         return path(b, a)[::-1]
     return path(a, 1)[1::2] + path(1, b)[1::2]
+
+
+def turned_by(shown):
+    x, y, z = shown.get('rotation', (0, 0, 0))
+    return preview_weapon.rot('x', x) @ preview_weapon.rot('y', y) @ preview_weapon.rot('z', z)
+
+
+def swap_display(sword, k):
+    """Off hand: from the shield's place on the arm to dusk's grip in the hand.
+    The held point of swap()'s model runs down evenly with k = ease(t)."""
+    out = {n: (SHIELD_SHOWN if k < .5 else sword)[n] for n in ('gui', 'fixed', 'ground')}
+    grip = np.array([0, GAME_FORMS[7][2] - 8, 0])
+    for context in HAND:
+        a, z = SHIELD_SHOWN[context], sword[context]
+        hand = np.array(z['translation']) + turned_by(z) @ grip * z['scale'][0]
+        at = np.array(a['translation']) + (hand - np.array(a['translation'])) * k
+        m, size = turned_between(turned_by(a), turned_by(z), k), a['scale'][0] + (z['scale'][0] - a['scale'][0]) * k
+        angles = (math.atan2(-m[1, 2], m[2, 2]), math.asin(np.clip(m[0, 2], -1, 1)), math.atan2(-m[0, 1], m[0, 0]))
+        out[context] = {'rotation': [round(math.degrees(v), 2) for v in angles], 'translation': [round(float(v), 3) for v in at - m @ grip * k * size], 'scale': [round(size, 4)] * 3}
+    return out
 
 
 def lowest(model):
@@ -1517,19 +1616,24 @@ def write_pack(b):
     dusk = {**{n: None for n in b.parts}, 'dusk': ((0, 0, 0), (0, 0)), 'dusk_orbit': ((0, 0, 0), (0, 0))}
     save('egsf', 'triform/twin_dusk', game_model(b, dusk, display(-9.5, *ends['twin'][1:])))
     tint('twin_dusk')
-    save('egsf', 'triform_dusk', {'parent': 'egsf:item/triform/twin_dusk', 'overrides': overrides('twin_dusk', [({'egsf:form_morph': .01}, 'nothing')])})
+    # between 永晝 and 晨昏 each hand changes by itself
+    sword = display(-9.5, *ends['twin'][1:])
+    for s in range(1, STEPS):
+        k = ease(s / STEPS)
+        shown = display(*(p + (q - p) * k for p, q in zip(ends['sword_shield'], ends['twin'])))
+        save('egsf', f'triform/twin_swap_{s}', game_model(b, None, shown, swap(b, 'dawn', s / STEPS)))
+        tint(f'twin_swap_{s}')
+        save('egsf', f'triform/twin_swap_dusk_{s}', game_model(b, None, swap_display(sword, k), swap(b, 'dusk', s / STEPS)))
+        tint(f'twin_swap_dusk_{s}')
+    def off_hand(other, back):
+        """The steps from form number other; from any other form it is away at first."""
+        steps = [({'egsf:form_from': max(0, round(other / 10 - .05, 2)), 'egsf:form_morph': round(s / STEPS - .02, 3)}, f'twin_swap_dusk_{STEPS - s if back else s}') for s in range(1, STEPS)]
+        away = ({'egsf:form_morph': .01}, 'nothing')
+        return [away] + steps if other == 7 else steps + [({'egsf:form_from': .05, **away[0]}, 'nothing')]
+    save('egsf', 'triform_dusk', {'parent': 'egsf:item/triform/twin_dusk', 'overrides': overrides('twin_dusk', off_hand(0, False))})
     # the shield on its own, for the off hand; only its looks
     alone = {n: ((lambda m, r: ((m[0] + 9, m[1], m[2]), r))(*FORMS['sword_shield'][n]) if n in SHIELD else None) for n in b.parts}
-    shield = game_model(b, alone, {
-        # 25 units tall in the hand, 烈焰壁壘 has 28. Clear of the body by 1.4 in
-        # every Better Combat sword swing with the arm held as in
-        # player_animation/triform_guard.json; with the arm swinging freely none
-        # of 720 placements was (simulated from its animation files, 2026-12-19).
-        'thirdperson_righthand': {'rotation': [90, 110, 0], 'translation': [4, 0, 3], 'scale': [1.2] * 3},
-        # low and to the left: 7% of the view, it was 30%
-        'firstperson_righthand': {'rotation': [0, 165, 5], 'translation': [7, -7, -4], 'scale': [.95] * 3},
-        'gui': {'scale': [.72] * 3}, 'fixed': {'rotation': [0, 180, 0], 'scale': [.72] * 3},
-        'ground': {'translation': [0, 3, 0], 'scale': [.5] * 3}})
+    shield = game_model(b, alone, SHIELD_SHOWN)
     # gone while its parts are still flying back from the main hand
     save('egsf', 'triform/shield', shield)
     # raised (egsf:form_block): upright, facing forward, for the arm as in
@@ -1544,7 +1648,7 @@ def write_pack(b):
     tint('shield')
     tint('shield_block')
     save('egsf', 'triform_shield', {'parent': 'egsf:item/triform/shield', 'overrides': overrides(
-        'shield', [({'egsf:form_morph': .01}, 'nothing'), ({'egsf:form_block': 1}, 'shield_block')])})
+        'shield', off_hand(7, True) + [({'egsf:form_block': 1}, 'shield_block')])})
     save('egsf', 'triform/nothing', {'textures': {'particle': 'egsf:item/vanguard_triform_f'}, 'elements': []})
 
 

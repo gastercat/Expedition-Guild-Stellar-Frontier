@@ -48,7 +48,7 @@ ItemEvents.modelProperties(event => {
     })
     // the number of the form it came from, / 10 (EgFrom on the weapon)
     event.register(id, 'egsf:form_from', (stack, level, entity, seed) => {
-      return global.EG_FORM_FROM ? global.EG_FORM_FROM(stack) / 10 : 0
+      return global.EG_FORM_FROM ? global.EG_FORM_FROM(stack, entity) / 10 : 0
     })
     // guild tier colours: F 0, E 0.1, D 0.2, C 0.3, from EgTier on the weapon
     event.register(id, 'egsf:form_tier', (stack, level, entity, seed) => {

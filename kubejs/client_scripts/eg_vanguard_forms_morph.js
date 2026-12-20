@@ -24,7 +24,7 @@ const VM_HAND_UP = 0.35
 // it is 10% at most. [first, last] share of the change, 'from>to' by number in
 // EG_FORM_SETS; the rest plays whole. From the models' own view transforms.
 const VM_WHOLE = [0.07, 1]
-const VM_FIRST = { '0>1': [0.52, 1], '0>2': [0.32, 1], '0>3': [0.26, 1], '0>4': [0.26, 1], '0>5': [0.26, 1], '0>6': [0.26, 1], '0>7': [0.26, 0.77], '1>0': [0.07, 0.5], '1>7': [0.07, 0.64], '2>0': [0.07, 0.7], '2>7': [0.07, 0.77], '3>0': [0.07, 0.7], '3>7': [0.07, 0.77], '4>0': [0.07, 0.7], '4>7': [0.07, 0.77], '5>0': [0.07, 0.7], '5>7': [0.07, 0.77], '6>0': [0.07, 0.7], '6>7': [0.07, 0.77], '7>0': [0.19, 0.7], '7>1': [0.39, 1], '7>2': [0.19, 1], '7>3': [0.19, 1], '7>4': [0.19, 1], '7>5': [0.19, 1], '7>6': [0.19, 1] }
+const VM_FIRST = { '0>1': [0.52, 1], '0>2': [0.32, 1], '0>3': [0.26, 1], '0>4': [0.26, 1], '0>5': [0.26, 1], '0>6': [0.26, 1], '1>0': [0.07, 0.5], '1>7': [0.07, 0.64], '2>0': [0.07, 0.7], '2>7': [0.07, 0.77], '3>0': [0.07, 0.7], '3>7': [0.07, 0.77], '4>0': [0.07, 0.7], '4>7': [0.07, 0.77], '5>0': [0.07, 0.7], '5>7': [0.07, 0.77], '6>0': [0.07, 0.7], '6>7': [0.07, 0.77], '7>1': [0.39, 1], '7>2': [0.19, 1], '7>3': [0.19, 1], '7>4': [0.19, 1], '7>5': [0.19, 1], '7>6': [0.19, 1] }
 const vmStart = {}
 let vmErrorLogged = false
 
@@ -62,7 +62,8 @@ function vmProgress(stack, entity, seed) {
   return done >= part[1] ? 0 : Math.max(part[0], done)
 }
 
-// What is bound to the off hand is not there until it has flown over.
+// What is bound to the off hand changes with the weapon: it is not there until it
+// has flown over, or turns from shield to sword in place.
 const VM_BOUND = ['egsf:triform_shield', 'egsf:triform_dusk']
 function vmTarget(stack, entity) {
   return entity && VM_BOUND.indexOf(String(stack.getId())) >= 0 ? entity.getMainHandItem() : stack
@@ -99,10 +100,15 @@ global.EG_FORM_MORPH = (stack, level, entity, seed) => {
   }
 }
 
-// The number of the form the weapon came from.
-global.EG_FORM_FROM = stack => {
+function vmFrom(weapon) {
+  return weapon.nbt ? weapon.nbt.getByte('EgFrom') : 0
+}
+
+// The number of the form the weapon came from. With the holder it also works for
+// what is bound to the off hand.
+global.EG_FORM_FROM = (stack, entity) => {
   try {
-    return stack.nbt ? stack.nbt.getByte('EgFrom') : 0
+    return vmFrom(vmTarget(stack, entity))
   } catch (e) {
     return 0
   }
