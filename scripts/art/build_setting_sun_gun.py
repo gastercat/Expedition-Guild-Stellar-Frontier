@@ -166,6 +166,9 @@ def geo(pack, parts):
     return g
 
 
+PIERCE = [(112, 120, 138), (222, 230, 240)]             # bare steel tips, no lava
+
+
 def case_icon(path, lava, long, improved=False):
     """A case of bolts in its slot, 32 pixels: flat shapes, light from above."""
     im = np.zeros((32, 32, 4), 'uint8')
@@ -236,6 +239,7 @@ def main():
     case_icon(ROOT + 'textures/attachment/slot/large_bolt_case.png', LAVA[:2], True)
     case_icon(ROOT + 'textures/attachment/slot/pin_bolt_case_2.png', [(150, 30, 22), (255, 92, 40)], False, True)
     case_icon(ROOT + 'textures/attachment/slot/large_bolt_case_2.png', LAVA[:2], True, True)
+    case_icon(ROOT + 'textures/attachment/slot/pierce_bolt_case.png', PIERCE, False)
     print('cubes', sum(len(c) for c in parts.values()))
 
 

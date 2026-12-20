@@ -15,7 +15,9 @@
 //   later. The player's charge makes that blast harder and wider, and is spent
 //   on a hit. Bosses are not held, but it goes off.
 // - 擴充箭匣: more plain bolts.
-// - Both have an improved version with more bolts (eg_tacz_mags.js).
+// - 破甲箭匣: for one strong target. No blast; every hit takes armor off, and a
+//   bolt spends one charge, if there is one, to hit harder.
+// - The first two have an improved version with more bolts (eg_tacz_mags.js).
 // The blasts are ours, not TaCZ's or vanilla's: no blocks, no players, no pets.
 //
 // Sources: EntityHurtByGunEvent$Pre (both sides; getHurtEntity can be a part of a
@@ -26,6 +28,7 @@ const SB_WEAPON = global.EG_FORM_GUN.item
 const SB_IGUN = Java.loadClass('com.tacz.guns.api.item.IGun')
 const SB_SLOT = Java.loadClass('com.tacz.guns.api.item.attachment.AttachmentType').EXTENDED_MAG
 const SB_PIN_CASES = ['egsf:pin_bolt_case', 'egsf:pin_bolt_case_2']
+const SB_PIERCE_CASE = 'egsf:pierce_bolt_case'
 const SB_DAMAGE = 50               // as in setting_sun_data.json, at 22 panel DPS
 const SB_FULL = 5                  // bolts in a fresh weapon
 const SB_CHANGE_TICKS = 15         // MILLIS in scripts/art/build_triform.py
@@ -35,7 +38,10 @@ const SB_LAVA = '1 0.42 0.12'
 // hit: the bolt itself. The blast: damage for all it reaches, more per charge.
 const SK_PIN = { hit: 0.4, fuse: 30, blast: 0.6, perCharge: 0.22, radius: 3, perChargeRadius: 0.3 }
 const SB_PIN_ID = 'eg_triform_pin'
+// armor: share per hit, the same limit as the greatsword's sweep at full charge
+const SK_PIERCE = { hit: 1.2, charged: 1.4, armor: 0.05, stacks: 5, ticks: 6 * 20 }
 
+const sbPierced = {}               // mob uuid -> { stacks, until }
 const sbPins = {}                  // mob uuid -> { mob, until }, held until the bolt goes off
 
 // ---- from our item to the gun
@@ -78,10 +84,18 @@ function sbShot(event) {
   stack.nbt.put('Damage', VF_TAG_PARSER.parseTag(`{n:${worn}}`).get('n'))
 }
 
-function sbPinning(player) {
+function sbCase(player) {
   const held = player.getMainHandItem()
   const gun = SB_IGUN.getIGunOrNull(held)
-  return !!gun && SB_PIN_CASES.indexOf(String(gun.getAttachmentId(held, SB_SLOT))) >= 0
+  return gun ? String(gun.getAttachmentId(held, SB_SLOT)) : ''
+}
+
+function sbPinning(player) {
+  return SB_PIN_CASES.indexOf(sbCase(player)) >= 0
+}
+
+function sbPiercing(player) {
+  return sbCase(player) === SB_PIERCE_CASE
 }
 
 // ---- hitting
@@ -100,10 +114,13 @@ function sbHit(event) {
   if (!player || !player.isPlayer() || !entity) return
   const mob = entity.isLiving() ? entity : typeof entity.getParent === 'function' ? entity.getParent() : null
   const pin = sbPinning(player)
-  event.setBaseAmount(event.getBaseAmount() * sbScale(player) * (pin ? SK_PIN.hit : 1))
+  const pierce = sbPiercing(player)
+  const charged = pierce && skCharge(player) > 0
+  event.setBaseAmount(event.getBaseAmount() * sbScale(player) * (pin ? SK_PIN.hit : pierce ? SK_PIERCE.hit * (charged ? SK_PIERCE.charged : 1) : 1))
   const spot = { level: player.level, x: entity.getX(), y: entity.getY() + entity.getBbHeight() / 2, z: entity.getZ() }
   bospLater(player, 1, () => {
     if (pin) sbNail(player, entity, mob, spot)
+    else if (pierce) sbPierce(player, mob, spot, charged)
     else sbBlast(player, spot.x, spot.y, spot.z, SB_BLAST.radius, SB_BLAST.share, mob, 1)
   })
 }
@@ -113,6 +130,7 @@ function sbWall(event) {
   const player = bolt.getOwner()
   if (!player || !player.isPlayer()) return
   const at = event.getHitResult().getLocation()
+  if (sbPiercing(player)) return sbPierceLook({ level: player.level, x: at.x(), y: at.y(), z: at.z() }, 0)
   sbBlast(player, at.x(), at.y(), at.z(), SB_BLAST.radius, SB_BLAST.share, null, 1)
 }
 
@@ -171,6 +189,32 @@ function sbBlastLook(level, x, y, z, radius, size) {
     bospCommand(level, x + Math.cos(angle) * radius, y, z + Math.sin(angle) * radius, `particle minecraft:dust ${SB_LAVA} 1.1 ~ ~ ~ 0.1 0.1 0.1 0 1 force`)
   }
   bospCommand(level, x, y, z, `playsound minecraft:entity.generic.explode player @a[distance=..32] ~ ~ ~ ${size > 1 ? '0.9 0.8' : '0.5 1.25'}`)
+}
+
+// ---- the piercing bolt
+function sbPierce(player, mob, spot, charged) {
+  if (charged) skSetCharge(player, skCharge(player) - 1)
+  let stacks = 0
+  if (mob && mob.isLiving() && mob.isAlive()) {
+    const uuid = String(mob.getStringUuid())
+    const now = player.getServer().getTickCount()
+    const old = sbPierced[uuid]
+    stacks = Math.min(SK_PIERCE.stacks, (old && old.until > now ? old.stacks : 0) + 1)
+    sbPierced[uuid] = { stacks: stacks, until: now + SK_PIERCE.ticks }
+    skBreakArmor(mob, SK_PIERCE.armor * stacks)
+  }
+  sbPierceLook(spot, stacks)
+  vfShowCharge(player, `破甲 ${stacks} 層：護甲 -${Math.round(SK_PIERCE.armor * stacks * 100)}%`)
+}
+
+function sbPierceLook(spot, stacks) {
+  bospCommand(spot.level, spot.x, spot.y, spot.z, `particle minecraft:crit ~ ~ ~ 0.2 0.3 0.2 0.5 ${12 + stacks * 4} force`)
+  bospCommand(spot.level, spot.x, spot.y, spot.z, `playsound minecraft:item.trident.hit player @a[distance=..24] ~ ~ ~ 1 ${(0.7 + stacks * 0.08).toFixed(2)}`)
+}
+
+function sbForgetPierced(server) {
+  const now = server.getTickCount()
+  Object.keys(sbPierced).forEach(uuid => { if (sbPierced[uuid].until <= now) delete sbPierced[uuid] })
 }
 
 // ---- the pin
@@ -264,3 +308,6 @@ global.EG_FORM_BOLT_WALL = event => sbGuard('wall', event, sbWall)
 global.EG_FORM_BOLT_SHOT = event => sbGuard('shot', event, sbShot)
 
 ServerEvents.tick(event => skGuard('pins', () => sbHoldPins(event.server)))
+ServerEvents.tick(event => {
+  if (event.server.getTickCount() % 40 === 0) skGuard('pierced', () => sbForgetPierced(event.server))
+})

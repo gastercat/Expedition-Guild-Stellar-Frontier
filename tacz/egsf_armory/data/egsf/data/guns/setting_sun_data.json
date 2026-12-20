@@ -8,7 +8,7 @@
 {
   "ammo": "zeta:arrow_ammo",
   "ammo_amount": 5,
-  // pinning case 3, large case 8, improved large case 12; the improved pinning case has no level and so the plain 5
+  // pinning case 3, large case 8, improved large case 12; the improved pinning case and the piercing case have no level and so the plain 5
   "extended_mag_ammo_amount": [3, 8, 12],
   "bolt": "closed_bolt",
   "rpm": 40,

@@ -23,5 +23,7 @@
   "egsf.attachment.pin_bolt_case_2.name": "Improved Pinning Bolt Case",
   "egsf.attachment.pin_bolt_case_2.desc": "5 bolts. Nails a foe in place and goes off 1.5 seconds later. Charge makes the blast bigger.",
   "egsf.attachment.large_bolt_case_2.name": "Improved Large Bolt Case",
-  "egsf.attachment.large_bolt_case_2.desc": "12 bursting bolts. Engineering found room for every one of them."
+  "egsf.attachment.large_bolt_case_2.desc": "12 bursting bolts. Engineering found room for every one of them.",
+  "egsf.attachment.pierce_bolt_case.name": "Piercing Bolt Case",
+  "egsf.attachment.pierce_bolt_case.desc": "5 bolts that do not burst. Heavier and deeper: each hit takes 5% of the armor, up to five times. With charge, each bolt spends one for 40% more damage."
 }

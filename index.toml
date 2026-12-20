@@ -146,7 +146,7 @@ hash = "ef5bd271d96f9652641761fadf6c58a7fb2613aadbc5cd84f80652731280c5e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/quartermaster.snbt"
-hash = "d55ccf407092844443074a88bbea51680dd00de39ed495cd182b2764872cc97e"
+hash = "41d96a9066cd7e07ffaa267ff73e9a7f9d86d3ed6897f73baf6cc1d482b90851"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
@@ -322,11 +322,11 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "c94f450687b8f12743e707558783a0d43c292cd8356f8bed27644b88d8ef69b9"
+hash = "fd34b4dc23a9aad04aafd7bf9aec9cc4be4bb66cf924a5fec8d83fea5ffd6126"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "e449b4dcfb2f065d8883cee535fe61a010601bf7d7c65a7c5e55154e30ef294c"
+hash = "11dbe6268197ccd1c79e0c4a4f0c6c56d47d706588f77807d0aef190c4f75e24"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_repair_bench_model.json"
@@ -359,6 +359,10 @@ hash = "ee3bfbed482af04ae7e164f69bdc8ce9a836a111094c6ac6ff12d92481bd90b5"
 [[files]]
 file = "kubejs/assets/egsf/models/item/ice_dragonsteel_staff_model.json"
 hash = "dce6069b182544ca0b0cf062d8e65e28786b7bbceeb1346c597c1add9ab20eac"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/repair_hammer.json"
+hash = "232f80df271606d83289334b41ebc05698dd8483ff49d577b22a209b6e9e611b"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/thunder_bow.json"
@@ -1441,6 +1445,10 @@ file = "kubejs/assets/egsf/models/item/triform_sword.json"
 hash = "54ed236ab044163ca0ffc4f396f13bdb9ca0d505e87b1344a3746c417071ab4c"
 
 [[files]]
+file = "kubejs/assets/egsf/player_animation/repair_hammer.json"
+hash = "ab6508f240ebf1df5ea60a7a2a480b7e300b31748502a5f7575bfc5bfcf8c03f"
+
+[[files]]
 file = "kubejs/assets/egsf/player_animation/thunder_bow_aim.json"
 hash = "58cf03336dced666b778e2f7373279b25e0948cae03addd4fd5c696952198585"
 
@@ -2319,6 +2327,10 @@ hash = "0d0e4a81f791beb3d80216f3ac0608c52adfd17d9881a99492664f80f753531d"
 [[files]]
 file = "kubejs/client_scripts/eg_loot_beam_tiers.js"
 hash = "16aa9248a67e3c6e410b6f7302a38866090469fabd8e53ebdfa4af3f3b70332b"
+
+[[files]]
+file = "kubejs/client_scripts/eg_repair_bench_scene.js"
+hash = "6d354452daf7558905072dac3d1836dbbfb4fab6a269944c5baf8a04737685ed"
 
 [[files]]
 file = "kubejs/client_scripts/eg_repair_bench_sparkle.js"
@@ -3834,7 +3846,7 @@ hash = "bc066414c00573e716bf3ff348e26bea40b321a389ec9becad8d04adefcaafb4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_repair.js"
-hash = "8201cfec338c6a4ce6a8b7f6392672a223e8d53959a7017368f1bd3a38a12120"
+hash = "deeb5af62413a0854a856d49cec6eeb0c01adb56a209bfd5a06ba9663fdaf3b2"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_tier.js"
@@ -3942,7 +3954,7 @@ hash = "da60316d093abd085fb424e31144fdb2f782b60178803a427f7a6d536ba943f1"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_shoot.js"
-hash = "f3b1a5cfab62e51b0f6c405aa006de796131a2e5c7c94b9ec7396637a7636755"
+hash = "bec4554cc5f5eb670ab4e579639b173d8ccb99657c346c09bcade4af3309f3ec"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_skills.js"
@@ -4023,6 +4035,10 @@ hash = "c0f08c120a2c1377914cceb91f3baeb3c62e73a5d13532d2ca9d6c96bf99a637"
 [[files]]
 file = "kubejs/startup_scripts/eg_reforge_rules.js"
 hash = "e829a3118013bbb0207e4c5e417c9c37dd24352fa06d2dcf37b779f62074c4b1"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_repair_bench_scene.js"
+hash = "0e8fcd2dec47af943af158f07d001d43964cc2b242b96dd71f3a16e01240a76c"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_shelf_seals.js"
@@ -4687,6 +4703,10 @@ file = "tacz/egsf_armory/assets/egsf/display/attachments/large_bolt_case_display
 hash = "221edca81d3e87f55bba0110adb92760a423f5d6602a3a9ac712dd7d880dae30"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/display/attachments/pierce_bolt_case_display.json"
+hash = "1cda1a2ea10970ef5a472ecab1aec9545d6963af08ea644ceb4f4206b0741a34"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/display/attachments/pin_bolt_case_2_display.json"
 hash = "c756a19e15cebe536c61ef5e21dcbb054863d7ffe27a3c12c298736783342eb3"
 
@@ -4748,11 +4768,11 @@ hash = "435b4a07be1e45f06f954c23cd7387c775dfc3b4e82d7a485ba10d48fcfffc31"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/en_us.json"
-hash = "22bedf1d3e0a0dcf3a2bedb132c6b00341836fa2fd7ccede43bea3b328a018e7"
+hash = "9a8237bdc296e9290a6903452a16a593b2914c719174fbe6d541924bd4ad8685"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/zh_tw.json"
-hash = "0a617e6d2ef4eba400a58295d39f2236423dc42a1620dc6dd2eaf9d763a6ed84"
+hash = "6158dc504920a4e9eba53ee7f2c85f22c9902057e63e4727500c31dc6accfd17"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/corona_decree_state_machine.lua"
@@ -4777,6 +4797,10 @@ hash = "4099ec9c1fbed5d8fc9b349f976f84e193072428464d6fb94e80063a6b85914f"
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/attachment/slot/large_bolt_case_2.png"
 hash = "6c254031942be49de6632a335f49970b0d057f557dc6e2f4e99a2223892a7f1c"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/attachment/slot/pierce_bolt_case.png"
+hash = "6b0747015b59ffde0fcf9b74cf33a4e46253fed8345b94da01a0f97ec470fc1d"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/attachment/slot/pin_bolt_case.png"
@@ -4859,6 +4883,10 @@ file = "tacz/egsf_armory/data/egsf/data/attachments/large_bolt_case_data.json"
 hash = "d3a51f7a3898fe74cb02321422ea14a444e3d1199bdce4d9535dc40c99261260"
 
 [[files]]
+file = "tacz/egsf_armory/data/egsf/data/attachments/pierce_bolt_case_data.json"
+hash = "cf902b8f16d3e08cddd3a970f2cdce5ca9e3441d8b3c734fcf5edf2951fab914"
+
+[[files]]
 file = "tacz/egsf_armory/data/egsf/data/attachments/pin_bolt_case_2_data.json"
 hash = "e8dd66233cc0631706247d532f4a68ca398cba1fbb2f482d4216e0a4b1401ce7"
 
@@ -4880,7 +4908,7 @@ hash = "44a5471a6b8bad72419b65e4bd00dc9d0d58e264546e8e131b781d45392dea5f"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/setting_sun_data.json"
-hash = "1528e77c209c1afe7a20d223ad2183274d6c49a0016825c45d8cb7eff55d2cf2"
+hash = "7ad4f3516e6060cdc930ff890a4ef13848039838ad67048ea2a5df93070bc74c"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/thunder_assault_data.json"
@@ -4897,6 +4925,10 @@ hash = "f8af40a0a9c4ebe13f418ed29e52da1608cd81d5ba78020031eef6394bbeceb0"
 [[files]]
 file = "tacz/egsf_armory/data/egsf/index/attachments/large_bolt_case_2.json"
 hash = "50d01446dab3cca1507920ecd4105891fb679068f58719b9743a7edb17af264e"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/index/attachments/pierce_bolt_case.json"
+hash = "5f2770a502d53766d0eb1aca3180c8bfa195c3200927163d5b0074bcd377b54f"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/index/attachments/pin_bolt_case.json"
@@ -4952,7 +4984,7 @@ hash = "3b4950fe90ee6433d4a73ffb31216ecbd4498a0fc445a3fbb5292b143668cbae"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/setting_sun.json"
-hash = "7df7393df9301ccd04918612f4a538fa1f14e5e9de6639996fbdaab6e811ef65"
+hash = "9e51ab8260cb3c33eaf54d1732c04659115321cf1cbc5245b549083cfe6aace3"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/thunder_assault.json"

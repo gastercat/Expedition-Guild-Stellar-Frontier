@@ -336,6 +336,9 @@ SHOP_LATE = [
          ("擴充箭匣", attachment_icon("egsf:large_bolt_case"), 6, CH6, "Ch6",
           ("attachment", "egsf:large_bolt_case"), 0, "一匣 8 發爆裂箭，少換幾次。"
           "放上工程部的組裝線，加精密機構和 2 個動力熔岩電池，可以改成一匣 12 發。"),
+         ("破甲箭匣", attachment_icon("egsf:pierce_bolt_case"), 6, CH6, "Ch6",
+          ("attachment", "egsf:pierce_bolt_case"), 0,
+          "一匣 5 發，專打硬的。不會爆炸，但每中一箭護甲少 5%，最多疊 5 層；有充能時每發用 1 格，傷害再加四成。"),
      ]),
 ]
 

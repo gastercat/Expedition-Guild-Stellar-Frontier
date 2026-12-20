@@ -2342,6 +2342,37 @@
 		title: "擴充箭匣"
 		x: 4.2d
 		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000066", "6D10000000000015"]
+		description: ["一匣 5 發，專打硬的。不會爆炸，但每中一箭護甲少 5%，最多疊 5 層；有充能時每發用 1 格，傷害再加四成。價格 6 枚星輝幣。（Ch6 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"egsf:pierce_bolt_case"}}
+		id: "4100000000000069"
+		rewards: [{
+			id: "4300000000000069"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "egsf:pierce_bolt_case"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 6L
+			id: "4200000000000069"
+			item: "egsf:star_coin"
+			title: "付 6 枚星輝幣"
+			type: "item"
+		}]
+		title: "破甲箭匣"
+		x: 5.3d
+		y: 8.6d
 	}]
 	title: "軍需處"
 }
