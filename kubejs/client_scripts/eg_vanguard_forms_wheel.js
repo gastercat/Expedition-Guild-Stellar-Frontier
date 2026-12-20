@@ -38,7 +38,7 @@ const VW_DEAD = 22        // closer than this, nothing is picked
 const VW_MAX_CHARGE = 5
 const VW_DRAW_STRING = 'drawString(net.minecraft.client.gui.Font,java.lang.String,float,float,int,boolean)'
 const VW_TAP = 5          // ticks
-const vwState = { held: 0, known: [], widths: {}, charge: 0, chargeEnd: 0, icons: {} }
+const vwState = { held: 0, known: [], widths: {}, charge: 0, chargeEnd: 0, chargeFade: 3000, icons: {} }
 global.EG_FORM_WHEEL_OPEN = false
 
 // The weapon in the main hand, or null: the forms it carries, their numbers, the
@@ -160,8 +160,14 @@ function vwDrawForm(graphics, mc, found, form, index, x, y) {
   pose.popPose()
 }
 
+// As skChargeAt on the server: after the wait, one is lost per chargeFade.
+function vwCharge(now) {
+  if (now < vwState.chargeEnd) return vwState.charge
+  return Math.max(0, vwState.charge - 1 - Math.floor((now - vwState.chargeEnd) / vwState.chargeFade))
+}
+
 function vwDrawCentre(graphics, mc, found, picked, x, y) {
-  const charge = Date.now() < vwState.chargeEnd ? vwState.charge : 0
+  const charge = vwCharge(Date.now())
   vwText(graphics, mc, '◆'.repeat(charge) + '◇'.repeat(VW_MAX_CHARGE - charge), x, y + 8, 0x5CE1E6)
   const form = picked >= 0 ? found.set[picked] : found.now
   // above the ring: the action bar is right below it
@@ -198,4 +204,5 @@ NetworkEvents.dataReceived('egsf_triform_known', event => vwGuard('known', () =>
 NetworkEvents.dataReceived('egsf_triform_charge', event => vwGuard('charge', () => {
   vwState.charge = event.data.getInt('charge')
   vwState.chargeEnd = Date.now() + event.data.getInt('ticks') * 50
+  vwState.chargeFade = event.data.getInt('fade') * 50
 }))

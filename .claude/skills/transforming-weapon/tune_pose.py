@@ -28,7 +28,7 @@ def moves(keys):
     """What build() writes, without the file."""
     out, last = [], {}
     for tick, key in poses.baked(keys):
-        for limb, (place, turned) in poses.solve(key, weapon).items():
+        for limb, (place, turned) in poses.solve(key, weapon, poses.FEET.get(name)).items():
             value = dict(zip('xyz', map(float, place)))
             if turned:
                 if limb in last:

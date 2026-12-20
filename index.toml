@@ -1466,7 +1466,7 @@ hash = "523f970dfd57075a186c1e77c25768f71707cc41711e008a698edca21323e4c6"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_reap.json"
-hash = "b70961382cfd7b473706ae41f46a3e373e3a09dce8963c68409e73de2d4687ad"
+hash = "ca699a15fbf78e500648712abb68bf28cb859eb4c49023637cc8e6a5b30f19d8"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_spin.json"
@@ -1494,7 +1494,7 @@ hash = "770c1887491c5a225a941f1146964566d7092e2ce8ce896da91506b1bf36cc4f"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_whirl.json"
-hash = "2ae5b37c56edfdc329daad8f18e21489a4f693a148ef6be95e173fd94fb6b68e"
+hash = "370dbc5d6fee890ca1464c5d9c1c9f4f5edf193c7dc4ad8a230b03d187709886"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/block/guild_repair_bench.png"
@@ -2342,7 +2342,7 @@ hash = "a90d176cb7268e97d00aeaa751ca1b359c2dfb19ea519de77a842dc4f1b54c41"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_wheel.js"
-hash = "247a795dccd35f7c276f79ed5bc0f6cba75a8c263cbc9c4cbe486e6d2c61c9a2"
+hash = "cd5e5d0f376a7a11d8fa2b3262e55f9a6605a5b08d0ed0179b324580e39b6a99"
 
 [[files]]
 file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
@@ -3942,7 +3942,7 @@ hash = "2b65f13f294fa1825ccd0657d568ae8b027ac47840c4f023a3b2ebd8cec182f6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_skills.js"
-hash = "c9e1cf4fd8c3b6c40979ed90451e7a807948c984cff84cf6470a6c92f034a3a6"
+hash = "05278c76ba9a54023b563a79deae3f954caacdcdc5cea8df50203d088b9f590f"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"

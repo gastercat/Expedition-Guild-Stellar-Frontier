@@ -46,7 +46,11 @@
 
 const SK_SHIELD = 'egsf:triform_shield'
 const SK_MAX_CHARGE = 5
-const SK_CHARGE_TICKS = 15 * 20     // charge is gone this long after the last gain
+// Charge stays while the player fights: any damage dealt to or taken from
+// somebody starts the wait again. After it, one is lost per SK_CHARGE_FADE.
+const SK_CHARGE_TICKS = 20 * 20
+const SK_CHARGE_FADE = 3 * 20
+const SK_CHARGE_TELL = 10           // the wheel hears of a new wait this often at most
 const SK_PERFECT = 12               // vanilla blocks from tick 5 on
 const SK_BLOCK_GAP = 10
 const SK_MAX_WEAR = 5               // weapon durability per blocked hit
@@ -79,8 +83,13 @@ function vfIsShield(stack) {
 // ---- charge
 function skCharge(player) {
   const state = vfStateOf(player)
-  if (state.charge > 0 && player.getServer().getTickCount() > state.chargeEnd) state.charge = 0
-  return state.charge
+  return skChargeAt(state, player.getServer().getTickCount())
+}
+
+// state.charge is what there was at state.chargeEnd. The wheel counts the same way.
+function skChargeAt(state, now) {
+  if (now < state.chargeEnd) return state.charge
+  return Math.max(0, state.charge - 1 - Math.floor((now - state.chargeEnd) / SK_CHARGE_FADE))
 }
 
 function skSetCharge(player, amount) {
@@ -88,7 +97,25 @@ function skSetCharge(player, amount) {
   state.charge = Math.max(0, Math.min(SK_MAX_CHARGE, amount))
   state.chargeEnd = player.getServer().getTickCount() + SK_CHARGE_TICKS
   // for the wheel
-  player.sendData('egsf_triform_charge', { charge: state.charge, ticks: SK_CHARGE_TICKS })
+  player.sendData('egsf_triform_charge', { charge: state.charge, ticks: SK_CHARGE_TICKS, fade: SK_CHARGE_FADE })
+}
+
+// Still fighting: the wait starts again with what is left.
+function skKeepCharge(player) {
+  if (!player || !player.isPlayer() || !player.getServer()) return
+  const state = vfState[String(player.getStringUuid())]
+  if (!state || state.charge === 0) return
+  const now = player.getServer().getTickCount()
+  if (state.chargeEnd - now > SK_CHARGE_TICKS - SK_CHARGE_TELL) return
+  skSetCharge(player, skChargeAt(state, now))
+}
+
+// Falling, drowning or burning has no attacker and is no fight.
+function skFought(entity, source) {
+  const attacker = source.getActual()
+  if (!attacker || attacker.getId() === entity.getId()) return
+  skKeepCharge(attacker)
+  skKeepCharge(entity)
 }
 
 function vfShowCharge(player, text) {
@@ -726,6 +753,7 @@ ServerEvents.tick(event => {
   if (event.server.getTickCount() % 40 === 0) skGuard('marks', () => skFadeMarks(event.server))
 })
 PlayerEvents.tick(event => skGuard('tick', () => skTick(event.player)))
+EntityEvents.hurt(event => skGuard('charge', () => skFought(event.getEntity(), event.getSource())))
 EntityEvents.hurt(event => skGuard('fire', () => skKindle(event.getEntity(), event.getSource())))
 EntityEvents.death('minecraft:player', event => skGuard('death', () => skDropShield(event.entity)))
 // cancel() ends the handler by throwing, so it stays outside try/catch

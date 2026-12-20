@@ -51,12 +51,15 @@ HAUL = ('claw_spear', {
     16: (44, -12, (90, 50), (0, -26), (0.4, 0.45)),
     19: (48, -12, (88, 50), (0, -28), (0.4, 0.4)),
     24: (20, 0, (62, 53), (2, -20), (0.15, 0.15))}, 24, 30)
-# Two turns with the chain out, 51 degrees a tick.
+# Two turns with the chain out, 51 degrees a tick. The blade goes first and the
+# body follows: upright, because a body that leans while it turns carries the
+# head round in a circle (Project Maintainer, 2026-12-20). The feet step along.
 WHIRL = ('chain_blade_out_4', {
     5: (48, 0, (62, 8), (128, -12), (0.2, 0.2)),
-    8: (56, 4, (84, 8), (150, -6), (0.3, 0.3)),
-    **{9 + i: (34 - 51.43 * i, 8, (56 - 51.43 * i, 14), (100 - 51.43 * i, 2), (0.35, 0.35)) for i in range(14)},
-    24: (-700, 6, (-690, 10), (-735, -4), (0.4, 0.35)),
+    8: (60, 4, (84, 8), (150, -6), (0.3, 0.3)),
+    **{9 + i: (min(62, 78 - 51.43 * i), 0, (56 - 51.43 * i, 14), (100 - 51.43 * i, 2),
+               (round(.4 * math.cos(math.pi * i / 3.5), 3),) * 2) for i in range(14)},
+    24: (-690, 0, (-690, 10), (-735, -4), (0.4, 0.35)),
     28: (-728, 2, (-728, 23), (-765, -20), (0.2, 0.2))}, 28, 34)
 # Lifts the banner high and drives its foot into the ground.
 PLANT = ('banner_spear', {
@@ -65,18 +68,20 @@ PLANT = ('banner_spear', {
     10: (-6, 16, (26, 34), (0, -86), (0.5, 0.45)),
     15: (-6, 18, (26, 36), (0, -86), (0.5, 0.45)),
     22: (4, 2, (30, 40), (0, -70), (0.15, 0.15))}, 22, 28)
-# Low and far back, then one long cut that rises to the left.
+# Low and far back, then one long cut that rises to the left. Upright from the
+# cut until the body has stopped turning, and behind the blade, as in WHIRL.
 REAP = ('scythe', {
     5: (38, 2, (42, 2), (122, 0), (0.2, 0.2)),
     8: (48, 6, (72, 10), (152, 8), (0.35, 0.35)),
-    9: (32, 12, (76, 14), (112, 8), (0.6, 0.5)),
-    10: (8, 16, (34, 16), (56, 6), (0.75, 0.6)),
-    11: (-18, 16, (-2, 3), (0, 2), (0.75, 0.6)),
-    12: (-38, 12, (-24, 10), (-56, -5), (0.65, 0.55)),
-    14: (-56, 2, (-58, -6), (-118, -20), (0.5, 0.45)),
-    18: (-58, 0, (-62, -2), (-132, -26), (0.45, 0.4)),
+    9: (36, 2, (76, 14), (112, 8), (0.6, 0.5)),
+    10: (14, 0, (34, 16), (56, 6), (0.75, 0.6)),
+    11: (-12, 0, (18, 3), (0, 2), (0.75, 0.6)),
+    12: (-34, 0, (-24, 10), (-56, -5), (0.65, 0.55)),
+    14: (-54, 0, (-54, -6), (-118, -20), (0.5, 0.45)),
+    18: (-58, 3, (-62, -2), (-132, -26), (0.45, 0.4)),
     24: (-19, 2, (-14, 30), (-50, -24), (0.15, 0.15))}, 24, 30)
 SKILLS = {'sweep': SWEEP, 'spin': SPIN, 'haul': HAUL, 'whirl': WHIRL, 'plant': PLANT, 'reap': REAP}
+FEET = {'whirl': (60, -728, -720)}     # the body's first and last turn, and the feet's: they go round with it
 
 
 def rx(a): c, s = math.cos(a), math.sin(a); return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
@@ -126,7 +131,7 @@ def aim(v):
     return [-math.acos(np.clip(v[1], -1, 1)), math.atan2(-v[0], -v[2]), 0]
 
 
-def solve(key, weapon):
+def solve(key, weapon, feet=None):
     body, lean, arm, blade, step = key
     yaw, pitch = math.radians(body), math.radians(lean)
     trunk = ry(yaw) @ rx(pitch)
@@ -150,6 +155,9 @@ def solve(key, weapon):
     out = {'torso': (neck, [pitch, yaw, 0]), 'head': (neck, None), 'rightArm': (right, r),
            'leftArm': (left, aim(hold - left)), 'rightItem': (move, angles(item))}
     far = round(body / 360) * 2 * math.pi
+    if feet:                                                  # a straight line from a third of the turn to whole turns
+        first, last, whole = map(math.radians, feet)
+        far = whole * np.clip((first - yaw) / (first - last), 0, 1)
     part = (yaw - far) * .35 + far
     for name, x, swing in (('leftLeg', 1.9, -step[0]), ('rightLeg', -1.9, step[1])):
         out[name] = (ry(part) @ [x, 12, 0], [swing, part, 0])
@@ -170,7 +178,7 @@ def build(name):
     form, keys, end, stop = SKILLS[name]
     weapon, moves, last = in_hand(form), [], {}
     for tick, key in baked(keys):
-        for limb, (place, turned) in solve(key, weapon).items():
+        for limb, (place, turned) in solve(key, weapon, FEET.get(name)).items():
             value = dict(zip('xyz', (round(float(v), 3) for v in place)))
             if turned:
                 if limb in last:                              # the short way round
