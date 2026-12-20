@@ -428,6 +428,7 @@ GUI 材質也一樣可以蓋。2026-12-12 Project Maintainer 遊戲內確認（L
 - 本機 server 沒有真人在線時，`ServerLevel` 過 300 tick 就停止更新實體（箭停在半空、怪不會移動），除非有強制載入的區塊。用假玩家的探針要先下 `forceload add`。2026-12-19 本機 server 探針確認。
 - Ad Astra 的單一實體重力：startup script 用 `Java.loadClass('earth.terrarium.adastra.api.events.AdAstraEvents$EntityGravityEvent').register((entity, gravity) => ...)`，回傳 1 是正常重力，其他實體要原樣回傳 `gravity`。2026-12-21 本機 server 探針確認（先驅者在月球不再往上飄）。
 - Ad Astra 的 `OxygenApi`、`TemperatureApi`、`GravityApi` 從 server script 呼叫時要寫完整簽名，例如 `API['setOxygen(net.minecraft.world.level.Level,net.minecraft.core.BlockPos,boolean)'](level, pos, true)`。氧氣與溫度要分開設定。2026-12-21 本機 server 探針確認。
+- 讓怪走到指定位置：server script 每 10 tick 對沒有目標的怪呼叫 `mob.getNavigation().moveTo(x, y, z, 1)`，揮手用 `mob.swing('main_hand')`。有自己閒逛 AI 的怪會改走別的路，所以要重複下。2026-12-21 本機 server 探針確認（Watcher、Prowler、掠奪者、殭屍、蜘蛛；Corrupted Lunarian 走不到）。
 - Waystones 的 `WaystoneTeleportEvent$Pre` 會發到 Forge event bus，startup script 的 `ForgeEvents.onEvent` 收得到。`event.setDimensionalTeleportResult(EventResult.DENY)`（`net.blay09.mods.waystones.api.EventResult`）擋下跨維度傳送。2026-12-21 本機 server 探針確認（用豬測，真人玩家沒測）。
 - TaCZ 的 `GunShootEvent` 在 startup script 用 `event.setCanceled(true)` 取消，server 回傳 `FORGE_EVENT_CANCEL`，彈藥不變；維度用 `String(event.getShooter().getLevel().getDimension())` 判斷。2026-12-21 本機 server 探針確認（M16A4，client 沒測）。
 - `event.custom({ type: 'ad_astra:nasa_workbench', ingredients: [14 個], result: { count: 1, id: '...' } })` 可以新增火箭配方，原配方用 `event.remove({ id: 'ad_astra:nasa_workbench/tier_1_rocket_from_nasa_workbench' })` 移除。2026-12-21 本機 server 探針確認配方讀得到。
