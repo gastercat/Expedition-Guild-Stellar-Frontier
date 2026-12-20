@@ -532,34 +532,19 @@
 		x: 7.5d
 		y: 0.0d
 	}, {
+		can_repeat: true
 		dependencies: ["4D00000000000001"]
-		description: ["守城那一夜，正義遺劍終於醒了。用裂隙通量把它燒透，就是日炎。交出正義遺劍和 4 個裂隙通量，換一把日炎（Sunfire）。技能會插下一面戰旗，燒傷附近的敵人，也幫範圍內的隊友回血、加力量。打龍的時候，站在旗子旁邊。"]
-		icon: "simplyswords:sunfire"
+		description: ["死者之王倒下的那一夜，裂隙裡漏出來的東西都被變形神兵喝掉了一點。鍛造部說既然它愛喝，就讓它喝個夠：帶著武器和 4 個裂隙通量過來，傷害直接往上跳一大截。", "東西放在自己背包裡，打勾之後按領取，材料從你身上收。少了哪樣都不會收。隊上每個前鋒都要各自來一趟。"]
+		icon: {Count:1,id:"egsf:triform_spear",tag:{EgTier:"D"}}
 		id: "4A00000000000020"
 		rewards: [{
+			auto: "disabled"
+			command: "egsf_form ch4"
+			elevate_perms: true
+			icon: {Count:1,id:"egsf:triform_spear",tag:{EgTier:"D"}}
 			id: "6E00000000000432"
-			item: {
-				Count: 1
-				id: "simplyswords:sunfire"
-				tag: {
-					AttributeModifiers: [{
-						Amount: 12.75d
-						AttributeName: "minecraft:generic.attack_damage"
-						Name: "eg_evolution_damage"
-						Operation: 0
-						Slot: "mainhand"
-						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
-					}, {
-						Amount: -2.40d
-						AttributeName: "minecraft:generic.attack_speed"
-						Name: "eg_evolution_speed"
-						Operation: 0
-						Slot: "mainhand"
-						UUID: [I;-98353636,1098926181,-1340359474,-1752847197]
-					}]
-				}
-			}
-			type: "item"
+			title: "交 4 個裂隙通量給鍛造部"
+			type: "command"
 		}]
 		shape: "circle"
 		size: 0.9d
@@ -569,130 +554,13 @@
 			title: "公會認證：前鋒"
 			type: "gamestage"
 		}, {
-			consume_items: true
 			id: "6E00000000000430"
-			item: "simplyswords:righteous_relic"
-			title: "交出正義遺劍"
-			type: "item"
-		}, {
-			consume_items: true
-			count: 4
-			id: "6E00000000000431"
-			item: "invmod:rift_flux"
-			title: "交出 4 個裂隙通量"
-			type: "item"
+			title: "武器和通量都帶在身上了"
+			type: "checkmark"
 		}]
-		title: "遺兵覺醒：日炎"
-		x: 9.0d
-		y: -2.4d
-	}, {
-		dependencies: ["4D00000000000001"]
-		description: ["亡者大軍死了那麼多，聚魂也吸飽了。鍛造部把它換成一把會自己回血的重錘。交出聚魂和 4 個裂隙通量，換一把蜂巢之心（Hiveheart）。打中時會放出一隻憤怒的蜜蜂去叮目標；技能讓蜂群改做蜂蜜，持續幫你回血。守城要撐整晚，就靠它。"]
-		icon: "simplyswords:hiveheart"
-		id: "4A00000000000021"
-		rewards: [{
-			id: "6E00000000000435"
-			item: {
-				Count: 1
-				id: "simplyswords:hiveheart"
-				tag: {
-					AttributeModifiers: [{
-						Amount: 24.30d
-						AttributeName: "minecraft:generic.attack_damage"
-						Name: "eg_evolution_damage"
-						Operation: 0
-						Slot: "mainhand"
-						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
-					}, {
-						Amount: -3.00d
-						AttributeName: "minecraft:generic.attack_speed"
-						Name: "eg_evolution_speed"
-						Operation: 0
-						Slot: "mainhand"
-						UUID: [I;-98353636,1098926181,-1340359474,-1752847197]
-					}]
-				}
-			}
-			type: "item"
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "4F00000000000003"
-			stage: "eg.class.vanguard"
-			title: "公會認證：前鋒"
-			type: "gamestage"
-		}, {
-			consume_items: true
-			id: "6E00000000000433"
-			item: "simplyswords:soulkeeper"
-			title: "交出聚魂"
-			type: "item"
-		}, {
-			consume_items: true
-			count: 4
-			id: "6E00000000000434"
-			item: "invmod:rift_flux"
-			title: "交出 4 個裂隙通量"
-			type: "item"
-		}]
-		title: "遺兵覺醒：蜂巢之心"
+		title: "鍛造部：裂隙灌注"
 		x: 9.0d
 		y: -1.2d
-	}, {
-		dependencies: ["4D00000000000001"]
-		description: ["魂焰把怪拉過來，冰語讓牠們走不掉。交出魂焰和 4 個裂隙通量，換一把冰語（Icewhisper）。拿在手上，身邊的怪會自己變慢；技能會召來一場暴風雪，代價是你會餓得比較快。守城的時候，城門前就是它的地盤。"]
-		icon: "simplyswords:icewhisper"
-		id: "4A00000000000022"
-		rewards: [{
-			id: "6E00000000000438"
-			item: {
-				Count: 1
-				id: "simplyswords:icewhisper"
-				tag: {
-					AttributeModifiers: [{
-						Amount: 15.92d
-						AttributeName: "minecraft:generic.attack_damage"
-						Name: "eg_evolution_damage"
-						Operation: 0
-						Slot: "mainhand"
-						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
-					}, {
-						Amount: -2.70d
-						AttributeName: "minecraft:generic.attack_speed"
-						Name: "eg_evolution_speed"
-						Operation: 0
-						Slot: "mainhand"
-						UUID: [I;-98353636,1098926181,-1340359474,-1752847197]
-					}]
-				}
-			}
-			type: "item"
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "4F00000000000004"
-			stage: "eg.class.vanguard"
-			title: "公會認證：前鋒"
-			type: "gamestage"
-		}, {
-			consume_items: true
-			id: "6E00000000000436"
-			item: "simplyswords:soulpyre"
-			title: "交出魂焰"
-			type: "item"
-		}, {
-			consume_items: true
-			count: 4
-			id: "6E00000000000437"
-			item: "invmod:rift_flux"
-			title: "交出 4 個裂隙通量"
-			type: "item"
-		}]
-		title: "遺兵覺醒：冰語"
-		x: 9.0d
-		y: 0.0d
 	}, {
 		dependencies: ["4D00000000000001"]
 		description: ["奧術院第二堂課，學費改收裂隙通量。交出 4 個裂隙通量，領三張捲軸：雷鳴長槍打遠、刺骨寒風打近、神聖守護保命。抄進法術書，龍來之前多練幾次。", "", "學費裡包一本附魔法術書：10 格，法力 +100，到這一章學的法術剛好裝滿。舊書裡的法術可以在法術抄寫台取出來變回捲軸，再抄進新書，一個都不會少。"]
@@ -1133,27 +1001,11 @@
 			table_data: {
 				rewards: [{
 					auto: "disabled"
-					command: "function egsf:quartermaster/ch4/vanguard_sunfire"
+					command: "function egsf:quartermaster/ch4/vanguard"
 					elevate_perms: true
-					icon: "simplyswords:sunfire"
+					icon: {Count:1,id:"egsf:triform_greatsword",tag:{EgTier:"D"}}
 					id: "6E0000000000056E"
-					title: "前鋒：海晶甲與日炎"
-					type: "command"
-				}, {
-					auto: "disabled"
-					command: "function egsf:quartermaster/ch4/vanguard_hiveheart"
-					elevate_perms: true
-					icon: "simplyswords:hiveheart"
-					id: "6E0000000000056F"
-					title: "前鋒：海晶甲與蜂巢之心"
-					type: "command"
-				}, {
-					auto: "disabled"
-					command: "function egsf:quartermaster/ch4/vanguard_icewhisper"
-					elevate_perms: true
-					icon: "simplyswords:icewhisper"
-					id: "6E00000000000570"
-					title: "前鋒：海晶甲與冰語"
+					title: "前鋒：海晶甲與變形神兵"
 					type: "command"
 				}, {
 					auto: "disabled"

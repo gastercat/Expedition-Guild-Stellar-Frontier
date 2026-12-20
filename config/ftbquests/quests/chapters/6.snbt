@@ -290,15 +290,16 @@
 	}, {
 		can_repeat: true
 		dependencies: ["6D10000000000005"]
-		description: ["第一錠火龍鋼出爐，鍛造部的老師傅第一個想到的就是前鋒那把日冕誓約。帶著日冕誓約 · 燎原和 2 錠火龍鋼過來，他們用火龍鋼星鑄之法把劍放回龍爐重鑄一次，打出餘燼終誓 · 星焰：攻擊從 24 升到 29，技能跟著攻擊力一起變強。劍裡還封了一口火龍的火：砍中敵人時，會順勢往前甩出一記熾焰斬擊，每 8 秒一次，傷害跟著劍的攻擊力走。旋身連斬、靈魂衝刺、太陽炸彈都還在，劍還是那把劍，只是更燙了。", "", "東西放在自己背包裡，打勾之後按領取，鍛造部會收日冕誓約和 2 錠火龍鋼。少了哪樣都不會收。劍弄丟了可以再來打一把，但要再帶一把日冕誓約。"]
-		icon: "celestisynth:solaris"
+		description: ["第一錠火龍鋼出爐，鍛造部的老師傅第一個想到的就是前鋒那把武器。帶著變形神兵和 2 錠火龍鋼過來，整把放回龍爐重鍛，這是它目前最強的樣子。", "", "還會多一種變法：&l星焰&r，一面戰旗槍。右鍵把旗子插在地上，15 格內的隊友傷害更高、受傷更少，還會慢慢回血，前面的怪則被星焰一直燒。插旗會用掉所有充能，充能越多越強。四格滿了的話，到變形配置台把它換上來。", "", "到了這一階，前鋒的星紋也刻得上去了。", "東西放在自己背包裡，打勾之後按領取，材料從你身上收。少了哪樣都不會收。隊上每個前鋒都要各自來一趟。"]
+		icon: {Count:1,id:"egsf:triform_banner",tag:{EgTier:"C"}}
 		id: "6D1000000000000C"
 		rewards: [{
-			command: "function egsf:forge/ch6_fire_dragonsteel_starforged"
+			auto: "disabled"
+			command: "egsf_form ch6"
 			elevate_perms: true
-			icon: {Count:1,id:"celestisynth:solaris",tag:{EgGear:"fire_dragonsteel_starforged",Enchantments:[{id:"minecraft:unbreaking",lvl:3s}]}}
+			icon: {Count:1,id:"egsf:triform_banner",tag:{EgTier:"C"}}
 			id: "6D20000000000011"
-			title: "交日冕誓約和火龍鋼給鍛造部"
+			title: "交 2 錠火龍鋼給鍛造部"
 			type: "command"
 		}]
 		shape: "circle"
@@ -310,10 +311,10 @@
 			type: "gamestage"
 		}, {
 			id: "6D3000000000000D"
-			title: "劍和火龍鋼都帶在身上了"
+			title: "武器和火龍鋼都帶在身上了"
 			type: "checkmark"
 		}]
-		title: "鍛造部：火龍鋼星鑄"
+		title: "鍛造部：星焰"
 		x: 6.0d
 		y: -1.2d
 	}, {
@@ -723,7 +724,7 @@
 	}, {
 		can_repeat: true
 		dependencies: ["6D10000000000001"]
-		description: ["Ch5 的公會神裝弄丟了，就沒東西拿去龍爐重鑄？軍需處照第 5 章的圖紙再發一把，每份 15 個裂隙通量，從按下領取的人自己的背包扣。只發給你現在的職業：職業不對或錢不夠，什麼都不會扣。打勾之後在獎勵裡挑一份，這張單可以一直交。", "", "銃士注意：雷龍鋼的三條線收的是 Ch4、Ch5 的槍或弓，不收日冕軍令。那些槍到前兩章的軍需處補。"]
+		description: ["公會神裝弄丟了，就沒東西拿去龍爐重鍛？軍需處再發一把，每份 15 個裂隙通量，從按下領取的人自己的背包扣。只發給你現在的職業：職業不對或錢不夠，什麼都不會扣。打勾之後在獎勵裡挑一份，這張單可以一直交。", "", "前鋒拿回來的變形神兵，會是你自己強化到的那一階；學過的型態不會忘。附魔、詞綴和寶石拿不回來。", "", "銃士注意：雷龍鋼的三條線收的是 Ch4、Ch5 的槍或弓，不收日冕軍令。那些槍到前兩章的軍需處補。"]
 		icon: "minecraft:barrel"
 		id: "6D10000000000017"
 		rewards: [{
@@ -733,9 +734,9 @@
 					auto: "disabled"
 					command: "function egsf:quartermaster/ch6/vanguard"
 					elevate_perms: true
-					icon: "celestisynth:solaris"
+					icon: {Count:1,id:"egsf:triform_chain",tag:{EgTier:"C"}}
 					id: "6D20000000000041"
-					title: "前鋒：日冕誓約 · 燎原"
+					title: "前鋒：變形神兵"
 					type: "command"
 				}, {
 					auto: "disabled"

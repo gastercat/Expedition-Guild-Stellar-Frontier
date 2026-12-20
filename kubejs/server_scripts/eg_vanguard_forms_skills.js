@@ -1,7 +1,6 @@
 // Expedition Guild: the bound shield and the three skills
 //
 // docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵.
-// Players cannot get the weapon yet: its quests come later.
 // Switching is in eg_vanguard_forms.js (vfFind, vfStateOf).
 //
 // The loop: blocking and the thrust fill the charge, the sweep spends it.

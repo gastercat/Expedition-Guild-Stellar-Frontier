@@ -30,7 +30,7 @@ unzip -l <scratchpad>/glintapi/META-INF/jarjar/glint-and-glamour-api-1.9.0.jar |
 
 | 裝備 | 層 |
 | --- | --- |
-| 餘燼終誓 · 星焰（`ch6_fire_dragonsteel_starforged`） | `ember`、`stars`、`sheen`、`glow` 四層，紅到白 |
+| 餘燼終誓 · 星焰（2026-12-20 由變形神兵取代，寫法留著參考） | `ember`、`stars`、`sheen`、`glow` 四層，紅到白 |
 | 蒼雷天威 · 雷弦（`ch6_thunder_bow`） | `lightning`、`sparkle` 兩層，紫、青、白 |
 
 顏色跟那件裝備的名稱漸層用同一組色票，看起來才是同一件東西。

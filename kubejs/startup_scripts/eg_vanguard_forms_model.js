@@ -1,7 +1,6 @@
 // Expedition Guild: the change between forms, as item model steps
 //
 // docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵.
-// Players cannot get the weapon yet: its quests come later.
 // The three weapon models (assets/egsf/models/item/triform_*.json) list
 // 14 steps each as overrides on egsf:form_morph, written by
 // scripts/art/build_triform.py --pack. The value comes from

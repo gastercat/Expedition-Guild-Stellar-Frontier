@@ -2,7 +2,6 @@
 //
 // docs/design/11_EGSF_Guild_Arsenal.md §2 變形神兵的解鎖與成長 (Project
 // Maintainer, 2026-12-20).
-// Players cannot get the weapon yet: its quests come later.
 // A Vanguard has
 // one weapon from start to end. The chapters make it stronger: its step is the
 // number EgStage on the weapon, which sets damage and colours. Bosses teach the

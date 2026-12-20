@@ -3,10 +3,12 @@
 # 任務不能重複，所以每人只領一次；轉職以後要再拿，走軍需處的付費補發（quartermaster/ch2/<class>）。
 # 職業看 eg.class.<name> 實體標籤，由 kubejs/server_scripts/eg_classes.js 跟 GameStage 同步。
 execute if entity @s[tag=eg.class.vanguard] run function egsf:quartermaster/kit/ch2/vanguard
+# 變形神兵多學「裂空」；沒帶在身上就補一把（eg_vanguard_forms_quests.js）
+execute if entity @s[tag=eg.class.vanguard] run egsf_form ch2
 execute if entity @s[tag=eg.class.gunner] run function egsf:quartermaster/kit/ch2/gunner
 execute if entity @s[tag=eg.class.gunner] run give @s tacz:ammo{AmmoId:"tacz:9mm"} 60
 execute if entity @s[tag=eg.class.arcanist] run function egsf:quartermaster/kit/ch2/arcanist
-execute if entity @s[tag=eg.class.vanguard] run tellraw @s {"text":"[軍需處] 配給到手：前鋒的戰士甲。站前面挨打的人，盔甲要先穿好。","color":"gold"}
+execute if entity @s[tag=eg.class.vanguard] run tellraw @s {"text":"[軍需處] 配給到手：前鋒的戰士甲，變形神兵也多了一種變法。站前面挨打的人，盔甲要先穿好。","color":"gold"}
 execute if entity @s[tag=eg.class.gunner] run tellraw @s {"text":"[軍需處] 配給到手：MP5A5、60 發 9mm 和偵察服。子彈打得很快，記得多做。","color":"gold"}
 execute if entity @s[tag=eg.class.arcanist] run tellraw @s {"text":"[軍需處] 配給到手：流浪法師袍和長者手杖。手杖要拿在主手才有效。","color":"gold"}
 # 2026-12-18（Project Maintainer 定，`11` §10）：修補包要工坊的機械手才做得出來，

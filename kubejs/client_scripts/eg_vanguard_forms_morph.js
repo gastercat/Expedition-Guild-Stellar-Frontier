@@ -1,7 +1,6 @@
 // Expedition Guild: how far a weapon is into its change of form
 //
 // docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵.
-// Players cannot get the weapon yet: its quests come later.
 // Returns 0 for the finished form, or 0-1 during the change, for
 // the model overrides (startup_scripts/eg_vanguard_forms_model.js).
 //

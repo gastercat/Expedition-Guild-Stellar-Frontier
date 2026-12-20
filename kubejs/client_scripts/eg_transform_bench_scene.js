@@ -1,7 +1,6 @@
 // Expedition Guild: the transform bench's discs
 //
 // docs/design/11_EGSF_Guild_Arsenal.md §10.
-// Players cannot get the weapon yet: its quests come later.
 // The camera goes to the bench (bsEnter, eg_repair_bench_scene.js) and the
 // weapon's forms float round it as discs, the four it carries below (Project
 // Maintainer, 2026-12-20, after the floating choices of an enchanting scene).

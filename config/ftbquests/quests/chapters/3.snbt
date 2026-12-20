@@ -29,28 +29,17 @@
 		y: 0.0d
 	}, {
 		dependencies: ["3A00000000000001"]
-		description: ["Naga 會衝撞、會纏人。前鋒要站在最前面吸引牠，讓銃士和奧術師有機會出手。鍛造部替完成演習的前鋒換上一整套重甲：幾乎不會被撞退，代價是走得慢一點，反正前鋒本來就不該跑。再從長劍、巨錘、戟挑一把鑽石武器。打完 Naga，記得用 Ch1 那把鐵武器去換遺兵。"]
+		description: ["Naga 會衝撞、會纏人。前鋒要站在最前面吸引牠，讓銃士和奧術師有機會出手。鍛造部替完成演習的前鋒換上一整套重甲：幾乎不會被撞退，代價是走得慢一點，反正前鋒本來就不該跑。變形神兵也順便磨利一階，領取時帶在身上。打完 Naga 記得撿鱗片，鍛造部等著用。"]
 		icon: "minecraft:shield"
 		id: "3A00000000000004"
 		rewards: [{
+			auto: "disabled"
+			command: "egsf_form ch3_drill"
+			elevate_perms: true
+			icon: {Count:1,id:"egsf:triform_greatsword",tag:{EgTier:"E"}}
 			id: "3E00000000000001"
-			table_data: {
-				rewards: [{
-					id: "3E00000000000002"
-					item: "simplyswords:diamond_longsword"
-					type: "item"
-				}, {
-					id: "3E00000000000003"
-					item: "simplyswords:diamond_greathammer"
-					type: "item"
-				}, {
-					id: "3E00000000000004"
-					item: "simplyswords:diamond_halberd"
-					type: "item"
-				}]
-			}
-			title: "挑一把鑽石武器"
-			type: "choice"
+			title: "把變形神兵磨利"
+			type: "command"
 		}, {
 			id: "3E00000000000005"
 			item: "immersive_armors:heavy_helmet"
@@ -384,34 +373,19 @@
 		x: 9.0d
 		y: 0.0d
 	}, {
+		can_repeat: true
 		dependencies: ["3C00000000000001"]
-		description: ["Naga 的鱗片磨成粉，抹在你那把鐵長劍上，鍛造部說它會想起自己原本是什麼。交出鐵長劍和 4 片 Naga 鱗片（Naga Scale），換一把正義遺劍（Righteous Relic）。出手一樣快，但每一下都比以前重；它還在沉睡，下一場硬仗也許會叫醒它。"]
-		icon: "simplyswords:righteous_relic"
+		description: ["Naga 的鱗片磨成粉，抹進變形神兵的接縫裡，變形時就不會再卡住，砍起來也重得多。帶著武器和 4 片 Naga 鱗片（Naga Scale）過來，鍛造部當場處理。", "東西放在自己背包裡，打勾之後按領取，材料從你身上收。少了哪樣都不會收。隊上每個前鋒都要各自來一趟。"]
+		icon: {Count:1,id:"egsf:triform_greatsword",tag:{EgTier:"D"}}
 		id: "3A00000000000020"
 		rewards: [{
+			auto: "disabled"
+			command: "egsf_form ch3"
+			elevate_perms: true
+			icon: {Count:1,id:"egsf:triform_greatsword",tag:{EgTier:"D"}}
 			id: "6E00000000000322"
-			item: {
-				Count: 1
-				id: "simplyswords:righteous_relic"
-				tag: {
-					AttributeModifiers: [{
-						Amount: 8.38d
-						AttributeName: "minecraft:generic.attack_damage"
-						Name: "eg_evolution_damage"
-						Operation: 0
-						Slot: "mainhand"
-						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
-					}, {
-						Amount: -2.40d
-						AttributeName: "minecraft:generic.attack_speed"
-						Name: "eg_evolution_speed"
-						Operation: 0
-						Slot: "mainhand"
-						UUID: [I;-98353636,1098926181,-1340359474,-1752847197]
-					}]
-				}
-			}
-			type: "item"
+			title: "交 4 片 Naga 鱗片給鍛造部"
+			type: "command"
 		}]
 		shape: "circle"
 		size: 0.9d
@@ -421,130 +395,13 @@
 			title: "公會認證：前鋒"
 			type: "gamestage"
 		}, {
-			consume_items: true
 			id: "6E00000000000320"
-			item: "simplyswords:iron_longsword"
-			title: "交出鐵長劍"
-			type: "item"
-		}, {
-			consume_items: true
-			count: 4
-			id: "6E00000000000321"
-			item: "twilightforest:naga_scale"
-			title: "交出 4 片 Naga 鱗片"
-			type: "item"
+			title: "武器和鱗片都帶在身上了"
+			type: "checkmark"
 		}]
-		title: "遺兵覺醒：長劍"
-		x: 10.5d
-		y: -2.4d
-	}, {
-		dependencies: ["3C00000000000001"]
-		description: ["鐵巨錘砸 Naga 砸到變形了，鍛造部乾脆幫你重鑄一把會吸魂的。交出鐵巨錘和 4 片 Naga 鱗片（Naga Scale），換一把聚魂（Soulkeeper）。打中敵人時有機會吸收周圍的靈魂，讓你變得更硬；技能把靈魂放出去，回你的血，再讓附近的敵人打得更慢。"]
-		icon: "simplyswords:soulkeeper"
-		id: "3A00000000000021"
-		rewards: [{
-			id: "6E00000000000325"
-			item: {
-				Count: 1
-				id: "simplyswords:soulkeeper"
-				tag: {
-					AttributeModifiers: [{
-						Amount: 14.68d
-						AttributeName: "minecraft:generic.attack_damage"
-						Name: "eg_evolution_damage"
-						Operation: 0
-						Slot: "mainhand"
-						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
-					}, {
-						Amount: -2.90d
-						AttributeName: "minecraft:generic.attack_speed"
-						Name: "eg_evolution_speed"
-						Operation: 0
-						Slot: "mainhand"
-						UUID: [I;-98353636,1098926181,-1340359474,-1752847197]
-					}]
-				}
-			}
-			type: "item"
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "3F00000000000003"
-			stage: "eg.class.vanguard"
-			title: "公會認證：前鋒"
-			type: "gamestage"
-		}, {
-			consume_items: true
-			id: "6E00000000000323"
-			item: "simplyswords:iron_greathammer"
-			title: "交出鐵巨錘"
-			type: "item"
-		}, {
-			consume_items: true
-			count: 4
-			id: "6E00000000000324"
-			item: "twilightforest:naga_scale"
-			title: "交出 4 片 Naga 鱗片"
-			type: "item"
-		}]
-		title: "遺兵覺醒：巨錘"
+		title: "鍛造部：鱗粉淬鍊"
 		x: 10.5d
 		y: -1.2d
-	}, {
-		dependencies: ["3C00000000000001"]
-		description: ["戟搆得遠，是好事；能把怪拖到你面前，是更好的事。交出鐵戟和 4 片 Naga 鱗片（Naga Scale），換一把魂焰（Soul Pyre）。技能會跟目標交換位置、把牠凍住，你則獲得急迫和抗性；到位後點燃附近的敵人、把牠們拉過來，幾秒後再換一次位置。"]
-		icon: "simplyswords:soulpyre"
-		id: "3A00000000000022"
-		rewards: [{
-			id: "6E00000000000328"
-			item: {
-				Count: 1
-				id: "simplyswords:soulpyre"
-				tag: {
-					AttributeModifiers: [{
-						Amount: 11.50d
-						AttributeName: "minecraft:generic.attack_damage"
-						Name: "eg_evolution_damage"
-						Operation: 0
-						Slot: "mainhand"
-						UUID: [I;-885041709,1683771192,-1533567981,-1556236849]
-					}, {
-						Amount: -2.80d
-						AttributeName: "minecraft:generic.attack_speed"
-						Name: "eg_evolution_speed"
-						Operation: 0
-						Slot: "mainhand"
-						UUID: [I;-98353636,1098926181,-1340359474,-1752847197]
-					}]
-				}
-			}
-			type: "item"
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "3F00000000000004"
-			stage: "eg.class.vanguard"
-			title: "公會認證：前鋒"
-			type: "gamestage"
-		}, {
-			consume_items: true
-			id: "6E00000000000326"
-			item: "simplyswords:iron_halberd"
-			title: "交出鐵戟"
-			type: "item"
-		}, {
-			consume_items: true
-			count: 4
-			id: "6E00000000000327"
-			item: "twilightforest:naga_scale"
-			title: "交出 4 片 Naga 鱗片"
-			type: "item"
-		}]
-		title: "遺兵覺醒：戟"
-		x: 10.5d
-		y: 0.0d
 	}, {
 		dependencies: ["3C00000000000001"]
 		description: ["奧術院開新課了，學費是 Naga 的鱗片，牠的皮聽說特別會導魔力。交出 4 片 Naga 鱗片（Naga Scale），領三張捲軸：火牆術擋路、召喚惱鬼幫你打、治愈之環救隊友。抄進法術書就是你的了。", "", "鐵箍書卷只有 6 格，這下裝不完，所以再送一本學徒法術書：8 格，詠唱快 15%，法力 +50。舊書裡的法術可以在法術抄寫台取出來變回捲軸，再抄進新書，一個都不會少。"]
@@ -842,27 +699,11 @@
 			table_data: {
 				rewards: [{
 					auto: "disabled"
-					command: "function egsf:quartermaster/ch3/vanguard_relic"
+					command: "function egsf:quartermaster/ch3/vanguard"
 					elevate_perms: true
-					icon: "simplyswords:righteous_relic"
+					icon: {Count:1,id:"egsf:triform_greatsword",tag:{EgTier:"E"}}
 					id: "6E00000000000566"
-					title: "前鋒：重甲與正義遺劍"
-					type: "command"
-				}, {
-					auto: "disabled"
-					command: "function egsf:quartermaster/ch3/vanguard_soulkeeper"
-					elevate_perms: true
-					icon: "simplyswords:soulkeeper"
-					id: "6E00000000000567"
-					title: "前鋒：重甲與聚魂"
-					type: "command"
-				}, {
-					auto: "disabled"
-					command: "function egsf:quartermaster/ch3/vanguard_soulpyre"
-					elevate_perms: true
-					icon: "simplyswords:soulpyre"
-					id: "6E00000000000568"
-					title: "前鋒：重甲與魂焰"
+					title: "前鋒：重甲與變形神兵"
 					type: "command"
 				}, {
 					auto: "disabled"

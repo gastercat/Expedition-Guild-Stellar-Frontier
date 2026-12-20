@@ -1,7 +1,6 @@
 // Expedition Guild: the heavy crossbow's bolts
 //
 // docs/design/11_EGSF_Guild_Arsenal.md §2 三變形神兵.
-// Players cannot get the weapon yet: its quests come later.
 // 落日 is a TaCZ gun (egsf:setting_sun, tacz/egsf_armory), so it
 // shoots, aims and reloads like one; its skills are cases of bolts in the
 // extended magazine's place (Project Maintainer, 2026-12-20).

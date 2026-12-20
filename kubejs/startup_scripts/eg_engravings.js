@@ -13,7 +13,7 @@
 // - Engraving a weapon and the six effects: server_scripts/eg_engravings.js.
 // - The weapon line in the tooltip: client_scripts/eg_engraving_tooltip.js.
 // - The weapons' own effects check global.EG_ENGRAVING.of(stack) and stand
-//   down: eg_starforged_strike.js, eg_thunder_guns.js, eg_frost_staff.js
+//   down: eg_thunder_guns.js, eg_frost_staff.js
 //   (server) and eg_thunder_marksman.js (startup).
 //
 // Rare ones (rare: true, Project Maintainer, 2026-12-13): one per class, mixed
@@ -50,7 +50,7 @@ const EN_GUN_TAG = /GunId:"([^"]+)"/
 // two have no effect of their own to replace, so on them it is a plain bonus.
 // A new gun also needs a line in EN_GUN_KINDS (server_scripts/eg_engravings.js).
 const EN_WEAPONS = {
-  gear: { fire_dragonsteel_starforged: 'vanguard', thunder_bow: 'gunner' },
+  gear: { thunder_bow: 'gunner' },
   gun: { 'egsf:thunder_assault': 'gunner', 'egsf:thunder_marksman': 'gunner', 'egsf:mg3': 'gunner', 'egsf:dual_mac10': 'gunner' },
   item: { 'egsf:ice_dragonsteel_staff': 'arcanist' }
 }
@@ -74,7 +74,7 @@ function enFormChapter(stack) {
 // What to call those weapons in front of a player.
 function enFits(cls) {
   if (cls === 'gunner') return '第 6 章公會武器，或是叛焰、轟鳴'
-  return cls === 'vanguard' ? '第 6 章公會武器，或是強化到第 6 章的變形神兵' : '第 6 章公會武器'
+  return cls === 'vanguard' ? '變形神兵（要強化到第 6 章）' : '第 6 章公會武器'
 }
 
 // The class of an engravable weapon, or null for anything else.

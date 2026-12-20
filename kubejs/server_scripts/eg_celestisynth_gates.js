@@ -1,11 +1,9 @@
-// Expedition Guild: Celestisynth only supplies the Vanguard's Ch5 guild
-// legendary (celestisynth:solaris)
+// Expedition Guild: nothing of Celestisynth can be had
 //
-// Why (Project Maintainer, 2026-12-08): Celestisynth is installed for one
-// weapon, Solaris, which the forge quest trades for the Ch5 Vanguard weapon
-// (function egsf:forge/ch5_solaris). Its other seven weapons, two armor sets
-// and spell book are kept for later chapters or postgame, so nothing of it may
-// be crafted:
+// Why (Project Maintainer, 2026-12-08): it was installed for one weapon,
+// Solaris, the Vanguard's Ch5 and Ch6 guild legendary. Since 2026-12-20 the
+// Vanguard has the transforming weapon instead. The mod stays for later chapters
+// (the Gunner's bow line plans its Rainfall Serenity, docs/design/11), so:
 // - every recipe of the mod is removed, including the Starlit Factory and the
 //   Celestial Workbench, so JEI shows no Celestisynth recipe.
 // The rest is switched off with datapack overrides, because the mod's own

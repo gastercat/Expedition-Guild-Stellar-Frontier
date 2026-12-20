@@ -7,7 +7,7 @@ description: 新增或修改 EG:SF 前鋒的「變形神兵」（永晝、碎星
 
 一把會變形的武器，所有型態共用同一組零件。規則以 [`AGENTS.md`](../../../AGENTS.md) 為準，設計決定以 [`11`](../../../docs/design/11_EGSF_Guild_Arsenal.md) §2 為準，KubeJS 寫法照 [`/kubejs`](../kubejs/SKILL.md)。一般的單一武器外觀用 [`/weapon-model`](../weapon-model/SKILL.md)，不用這份。
 
-**目前狀態**：武器、配置台與技能都已實作，Project Maintainer 單人試玩過（2026-12-20）。玩家還拿不到：任務還沒做，只有 OP 能用 `/egsf_vanguard` 或 `/give` 測試。
+**目前狀態**：武器、配置台與技能都已實作，Project Maintainer 單人試玩過（2026-12-20）。Ch1–6 的任務、補發與配置台都接好了，還沒在遊戲內走過一遍。測試可以用 `/egsf_vanguard step <1-8>` 直接跳，或用 `/egsf_form <工作>` 照任務的規則走。
 
 ## 1. 已經定案的規則
 
@@ -37,6 +37,7 @@ Project Maintainer 2026-12-19 決定，要改先問：
 | 配置台寫入型態、備用的箱子介面 | `kubejs/server_scripts/eg_vanguard_forms_bench.js` |
 | 落日的爆炸、釘住、換成槍 | `eg_vanguard_forms_shoot.js`，startup（TaCZ 掛鉤）與 server 各一份；槍在 `tacz/egsf_armory/`（`setting_sun`、`*_bolt_case`） |
 | 強度階段、每階的 DPS 與型態 | `kubejs/startup_scripts/eg_vanguard_forms_growth.js`（`EG_FORM_STEPS`） |
+| 任務、配給與補發做什麼、收什麼材料 | `kubejs/server_scripts/eg_vanguard_forms_quests.js`（`VQ_JOBS`、`VQ_ISSUE`） |
 | 解鎖紀錄、強化武器、測試指令 | `kubejs/server_scripts/eg_vanguard_forms_growth.js` |
 | 輪盤介面 | `kubejs/client_scripts/eg_vanguard_forms_wheel.js`，按鍵與掛鉤在 `kubejs/startup_scripts/eg_vanguard_forms_wheel.js` |
 | 攻擊範圍、連段、持握姿勢、音效 | `kubejs/data/egsf/weapon_attributes/triform_*.json` |
@@ -224,4 +225,4 @@ node .claude/skills/transforming-weapon/check_wheel.js
 6. 更新 `VM_FIRST`，`check_form.py`、`check_client.js`、`check_wheel.js` 都通過。
 7. 驗證、匯出、更新 `11` §2。新踩到的陷阱補進這份與 `VERIFIED_FORMATS.md`。
 
-還沒做的：Ch1–6 的任務與「舊換新」、配置台的配方、軍需處補發、多人測試。任務做好時，把 `scripts/build_contracts.py` 的 `FORMS_OUT` 改成 `True`，軍需處才會賣箭匣。
+還沒做的：晨曦與暮影（`11` §2）、多人測試。
