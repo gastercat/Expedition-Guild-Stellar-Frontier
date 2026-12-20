@@ -173,6 +173,7 @@ Project Maintainer 2026-12-19 決定，要改先問：
 - 公會裝備規則的章節寫在 `EG_FORM_STEPS` 的 `chapter`。新增型態時，`eg_weapon_penalty.js` 的 `WP_FORM_ITEMS` 也要加，漏掉就沒有框、也修不了。
 - 技能的右鍵要先問 `skUse`：它會擋掉點配置台與維修台的那一下。指定物品的 `ItemEvents.rightClicked` 比不指定的先跑，維修台自己擋不到。
 - KubeJS 給假玩家的 `player.stages` 永遠是空的，登記 GameStages 的假玩家資料也沒用。探針要測懲罰規則，就在測試 server 的 startup script 包住 `wpCheck`，傳入自己的 stage 清單。
+- 星紋的規則在 `11` §4。用玩家名義造成、但不是近戰的傷害（落日的爆炸），要在 `enMuted` 為 true 時打，否則會觸發近戰星紋。技能的右鍵要走 `skClicked`，副手的武器才不會跟著放技能。
 - 讀寫 stage 一律經過 `vgStages`：GameStages 不替假玩家存紀錄，本機 server 的探針要換掉它。所以**真正的 stage 讀寫只有遊戲內測得到**。
 
 ## 12. 驗證
@@ -218,4 +219,4 @@ node .claude/skills/transforming-weapon/check_wheel.js
 6. 更新 `VM_FIRST`，`check_form.py`、`check_client.js`、`check_wheel.js` 都通過。
 7. 驗證、匯出、更新 `11` §2。新踩到的陷阱補進這份與 `VERIFIED_FORMATS.md`。
 
-還沒做的：Ch1–6 的任務與「舊換新」、配置台的配方、軍需處補發、星紋（規則見 [`/guild-gear`](../guild-gear/SKILL.md) 第 4 節）、多人測試。
+還沒做的：Ch1–6 的任務與「舊換新」、配置台的配方、軍需處補發、多人測試。
