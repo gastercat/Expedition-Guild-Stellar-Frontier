@@ -443,6 +443,33 @@
 		title: "訂單：5.56 彈殼"
 		x: 1.1d
 		y: 3.2d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000002", "3B00000000000016"]
+		description: ["上次那批便當在討伐課口碑很好，現在每個部門都想訂。一樣 24 個，燻肉線別停。報酬 2 枚星輝幣。交完要等 20 分鐘才能再接。（Ch3「大訂單：討伐便當」完成後開放）"]
+		hide_dependency_lines: true
+		icon: "farmersdelight:bacon_sandwich"
+		id: "410000000000006A"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 2
+			id: "430000000000006A"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 24L
+			id: "420000000000006A"
+			item: "farmersdelight:bacon_sandwich"
+			title: "交出 24 個培根三明治"
+			type: "item"
+		}]
+		title: "訂單：培根三明治"
+		x: 3.3d
+		y: -1.0d
 	}]
 	title: "公會合約板"
 }

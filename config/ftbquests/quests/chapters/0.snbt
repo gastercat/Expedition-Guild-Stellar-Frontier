@@ -7,7 +7,7 @@
 	order_index: 0
 	quest_links: [ ]
 	quests: [{
-		description: ["歡迎入會。這裡沒有人會幫你蓋房子，但會有一群隊友陪你一起犯錯。先點個名，領了補給就出發。"]
+		description: ["歡迎入會。這裡沒有人會幫你蓋房子，但會有一群隊友陪你一起犯錯。先點個名，領了補給就出發。", "背包內襯繡著一個名字，被人用黑線劃掉了。櫃台看了一眼：「喔，之前那位用不到了。」"]
 		icon: "minecraft:compass"
 		id: "5323818AFD57B584"
 		rewards: [{
@@ -151,7 +151,38 @@
 		y: 0.0d
 	}, {
 		dependencies: ["2ACAE79F82D3099F", "55E2A7F64C9130BD"]
-		description: ["第一晚是新人的期末考。帶上照明和口糧，天黑以後出去打倒 3 隻殭屍，證明你撐得過夜晚。櫃台會再補一點集合用的物資，之後的物資，就得靠你們自己生出來了。"]
+		description: ["太陽快下山了，櫃台趁空檔叫你幫忙：後面有個舊箱子，底都爛了，拿一個新的來換。", "", "搬的時候，底下掉出一本沾滿灰塵的日誌，封面寫著「第一遠征隊」。「第一？」櫃台把它塞進你懷裡，「你想看就拿去，反正他們也沒回來要。」拿在手上按右鍵就能讀。"]
+		icon: "minecraft:written_book"
+		id: "0E00000000000001"
+		rewards: [{
+			id: "0E00000000000003"
+			item: {
+				Count: 1
+				id: "minecraft:written_book"
+				tag: {
+					author: "第一遠征隊"
+					pages: ["{\"text\": \"第 1 天\\n\\n今天報到。櫃台發了一個背包，要我在內襯繡上名字，說這樣比較好認。\\n\\n我問認什麼，櫃台沒有回答。\"}", "{\"text\": \"第 3 天\\n\\n我們一共六個人。隊長規定天黑前一定要回來，結果第一個天黑了還沒回來的就是隊長。\"}", "{\"text\": \"第 9 天\\n\\n據點總算有屋頂了。炊事的種了一排菜，每天去看三次。\\n\\n沒有人敢跟他說那是雜草。\"}", "{\"text\": \"第 21 天\\n\\n隊長在廢墟裡撿到一塊鐵片，上面刻著字，誰都看不懂。\\n\\n他把鐵片壓在枕頭底下睡。\"}", "{\"text\": \"第 34 天\\n\\n隊長看懂了。\\n\\n他三天沒睡，在牆上畫滿了圖。我看不出畫的是什麼，只看得出他很開心。\"}", "{\"text\": \"第 40 天\\n\\n我們找到路了。\\n明天出發。\"}", "{\"text\": \"\"}", "{\"text\": \"\"}"]
+					title: "第一遠征隊的日誌"
+				}
+			}
+			title: "第一遠征隊的日誌"
+			type: "item"
+		}]
+		shape: "diamond"
+		size: 0.95d
+		tasks: [{
+			consume_items: true
+			id: "0E00000000000002"
+			item: "minecraft:chest"
+			title: "拿一個新箱子來換"
+			type: "item"
+		}]
+		title: "櫃台後面的舊箱子"
+		x: 6.0d
+		y: 0.0d
+	}, {
+		dependencies: ["0E00000000000001"]
+		description: ["第一晚是新人的期末考。帶上照明和口糧，天黑以後出去打倒 3 隻殭屍，證明你撐得過夜晚。櫃台會再補一點集合用的物資，之後的物資，就得靠你們自己生出來了。", "", "天亮回來的時候，櫃台翻開名冊，把你的名字寫了進去，就在那個被劃掉的名字下面。「這次用鉛筆寫，」櫃台說，「開玩笑的。」"]
 		icon: "minecraft:torch"
 		id: "32D617E88A77E20B"
 		rewards: [{
@@ -204,8 +235,120 @@
 			value: 3L
 		}]
 		title: "第一晚的補給"
-		x: 6.0d
+		x: 7.5d
 		y: 0.0d
+	}, {
+		dependencies: ["6A5D13B0E91C4F27"]
+		description: ["可選的外勤。炊事部聽說你要出門，塞給你一張紙條：「路上看到長得不像雜草的，記下來。」", "", "野外找得到野生的高麗菜（沙灘上）、番茄（乾燥的地方）、洋蔥（草地）、胡蘿蔔、馬鈴薯、甜菜根和水稻。找到任何一種，準星對著它看一秒就算回報，不用拔。順手敲下來也行，會掉作物或種子。炊事部會把湊好的種子分你一份，以後種田用得到。"]
+		icon: "farmersdelight:wild_cabbages"
+		id: "0E00000000000010"
+		rewards: [{
+			count: 4
+			id: "0E00000000000012"
+			item: "farmersdelight:cabbage_seeds"
+			type: "item"
+		}, {
+			count: 4
+			id: "0E00000000000013"
+			item: "farmersdelight:tomato_seeds"
+			type: "item"
+		}, {
+			count: 4
+			id: "0E00000000000014"
+			item: "farmersdelight:onion"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "0E00000000000011"
+			observe_type: 1
+			timer: 20L
+			title: "看著一株野生作物"
+			to_observe: "farmersdelight:wild_crops"
+			type: "observation"
+		}]
+		title: "炊事部：野菜採集"
+		x: 3.0d
+		y: -1.2d
+	}, {
+		dependencies: ["0E00000000000001"]
+		description: ["可選的加班。殭屍只會走直線，外面還有會射箭的跟會爬牆的。各打倒一隻，討伐課就把夜班加給算給你。", "骷髏要繞著牠跑，或是拿盾牌頂著走過去；蜘蛛白天不太理人，晚上會從牆上下來找你。"]
+		icon: "minecraft:bone"
+		id: "0E00000000000020"
+		rewards: [{
+			count: 16
+			id: "0E00000000000023"
+			item: "minecraft:arrow"
+			type: "item"
+		}, {
+			count: 4
+			id: "0E00000000000024"
+			item: "minecraft:iron_ingot"
+			type: "item"
+		}, {
+			id: "0E00000000000025"
+			type: "xp_levels"
+			xp_levels: 2
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			entity: "minecraft:skeleton"
+			id: "0E00000000000021"
+			title: "打倒 1 隻骷髏"
+			type: "kill"
+			value: 1L
+		}, {
+			entity: "minecraft:spider"
+			id: "0E00000000000022"
+			title: "打倒 1 隻蜘蛛"
+			type: "kill"
+			value: 1L
+		}]
+		title: "討伐課：夜班加給"
+		x: 7.5d
+		y: 1.5d
+	}, {
+		dependencies: ["0E00000000000001"]
+		description: ["可選的調查。探險部翻了翻那本日誌，說第 9 天跟第 21 天中間少了好幾頁，想知道他們那陣子去了哪裡。", "去找一座廢棄傳送門：一扇歪掉的黑曜石門框，旁邊散著地獄石和岩漿，沙漠、叢林、沼澤、山上都有，也可能沉在海裡。走到旁邊就算找到了。門還不能用，別急著把它補好。"]
+		icon: "minecraft:crying_obsidian"
+		id: "0E00000000000030"
+		rewards: [{
+			id: "0E00000000000032"
+			item: {
+				Count: 1
+				id: "minecraft:paper"
+				tag: {
+					display: {
+						Lore: ["{\"text\": \"第 12 天\", \"color\": \"gray\", \"italic\": false}", "{\"text\": \"路邊有一扇燒剩一半的門。\", \"color\": \"gray\", \"italic\": false}", "{\"text\": \"隊長繞著它走了一個下午，說：「不是這扇。」\", \"color\": \"gray\", \"italic\": false}"]
+						Name: "{\"text\": \"燒焦的紙條\", \"color\": \"gold\", \"italic\": false}"
+					}
+				}
+			}
+			title: "燒焦的紙條"
+			type: "item"
+		}, {
+			count: 16
+			id: "0E00000000000033"
+			item: "minecraft:torch"
+			type: "item"
+		}, {
+			id: "0E00000000000034"
+			type: "xp_levels"
+			xp_levels: 2
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "0E00000000000031"
+			structure: "#minecraft:ruined_portal"
+			title: "找到一座廢棄傳送門"
+			type: "structure"
+		}]
+		title: "探險部：有人來過"
+		x: 7.5d
+		y: -1.5d
 	}, {
 		can_repeat: true
 		dependencies: ["6A5D13B0E91C4F27"]
