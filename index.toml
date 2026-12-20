@@ -38,7 +38,7 @@ hash = "cf4b9410c66ff09daeb0d8f4bb8d4150ecc1f769f0098b0cc636cf599c2f61ab"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "18a0c71fd1ecf80a2a29e66ac9ebcbc271978a70c30099af14491cd2d18b6b80"
+hash = "60b8154ef246c392176900be83cedbbea434f32c2b64ca0f1e1a914d6aa89055"
 
 [[files]]
 file = "config/enigmaticlegacy-common.omniconf"
@@ -227,6 +227,10 @@ hash = "0d7e0731577a0183e9644a354ea5488ed18f7d80ff33ef7fbb9f3bde2207276e"
 [[files]]
 file = "config/lootbeams/loot_information_config.toml"
 hash = "96f693329f8b7fae878a00d19f0f7bdef887833018c1a29eacb16820d5e6a95e"
+
+[[files]]
+file = "config/shouldersurfing-client.toml"
+hash = "7f4a2a7b97776a138da27ee035bd13fac909c97407d17b552a791be408c939b1"
 
 [[files]]
 file = "config/simplyswords_main/loot.json5"
@@ -4593,6 +4597,11 @@ metafile = true
 [[files]]
 file = "mods/rightclickharvest.pw.toml"
 hash = "bdb05a37f76cf1f6c808511121620382abff7752ecc1e71c3c851465bf2439ca"
+metafile = true
+
+[[files]]
+file = "mods/shoulder-surfing-reloaded.pw.toml"
+hash = "a019964b7d4d77a3df68ef7da6bc164a2e850c0a52dec57e20eb9029c6a0b810"
 metafile = true
 
 [[files]]
