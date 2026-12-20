@@ -205,3 +205,5 @@ key_cos.key.opencosarmorinventory:key.keyboard.unknown
 key_key.ad_astra.toggle_suit_flight:key.keyboard.v
 key_key.ad_astra.open_radio:key.keyboard.r
 key_key.apprenticecodex.quickcast_cartridge:key.keyboard.unknown
+key_key.shouldersurfing.swap_shoulder:key.keyboard.comma
+key_key.shouldersurfing.free_look:key.keyboard.unknown
