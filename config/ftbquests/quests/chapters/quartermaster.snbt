@@ -67,12 +67,12 @@
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000018"]
-		description: ["修裝備、上附魔都用得到。價格 3 枚星輝幣。（Ch1 完成後開放）"]
+		description: ["修裝備、上附魔都用得到。價格 5 枚星輝幣。（Ch1 完成後開放）"]
 		hide_dependency_lines: true
 		icon: "minecraft:experience_bottle"
 		id: "410000000000001A"
 		rewards: [{
-			count: 16
+			count: 32
 			id: "430000000000001A"
 			item: "minecraft:experience_bottle"
 			type: "item"
@@ -81,13 +81,13 @@
 		size: 0.8d
 		tasks: [{
 			consume_items: true
-			count: 3L
+			count: 5L
 			id: "420000000000001A"
 			item: "egsf:star_coin"
-			title: "付 3 枚星輝幣"
+			title: "付 5 枚星輝幣"
 			type: "item"
 		}]
-		title: "經驗瓶 ×16"
+		title: "經驗瓶 ×32"
 		x: -3.8d
 		y: -1.2d
 	}, {

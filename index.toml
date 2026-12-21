@@ -146,7 +146,7 @@ hash = "ef5bd271d96f9652641761fadf6c58a7fb2613aadbc5cd84f80652731280c5e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/quartermaster.snbt"
-hash = "b0706c0e3310324be8827e347e09824a386dad1a51cedf5a176a2e0c6f916caa"
+hash = "47c848288aae157696228c9564eb40b85de22e278eda8771fc76a82f3b6f3e96"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
@@ -2110,7 +2110,7 @@ hash = "3c557ecca4d012af502ebc6e61b8354b8ec01d4f9178244c7fe2b5c527f91270"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/incomplete_extended_mag.png"
-hash = "8e2e076ea66105f30790036109302ed6d75ad0b30ef680de5e9e4a0a35f9b3d5"
+hash = "d79e2e50ab520347a5233dcf84703d1def91fe2ef38d09d4020acf59067cdea3"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/prowler_feeder.png"
@@ -4334,7 +4334,7 @@ hash = "7156d9744cc5af269ccbff9e617aaef4560112f1afed1df0e8104d8dca127700"
 
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_mags.js"
-hash = "f121be8afcf241b9a9266845405ea9c6376defa06b83582cabd6d37acd8f9ef6"
+hash = "2a099bc05e8c7b7adf1a41aab5a857b048301f9962683208be6201cfccd8b447"
 
 [[files]]
 file = "kubejs/server_scripts/eg_thunder_guns.js"
