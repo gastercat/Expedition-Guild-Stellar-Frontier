@@ -10,6 +10,18 @@ Expedition Guild: Stellar Frontier — 開服說明
 EGSF-COMMIT.txt 記錄這個 server 是從哪一個 commit 打包的，回報問題時請附上。
 
 
+沿用舊世界時
+------------
+defaultconfigs/ 裡的設定只在新建世界時複製進 world/serverconfig/。舊世界要手動改
+world/serverconfig/ 裡的同名檔案（server 關著時改，改完再開）：
+
+world/serverconfig/create-server.toml
+  [schematics.schematicannon]
+    schematicannonDelay = 2           藍圖加農炮 5 倍速（Create 預設 10）。
+  [fluids]
+    hosePulleyBlockThreshold = 511    軟管滑輪找到 511 格液體就當作無限（Create 預設 10000）。
+
+
 經濟設定（星輝幣）
 ------------------
 EGSF 的貨幣是星輝幣（egsf:star_coin），1 星輝幣 : 10 = 1 白金 : 10 = 1 星界。

@@ -15,6 +15,11 @@
 //   daffas_arsenal:acp45 and the AK-12's tacz:545x39. The guild "conversion"
 //   recipes below put them on the ammo line, one extra ingredient each so they
 //   don't clash with the plain .45 / 5.56 recipes.
+// - Every recipe that makes rounds gives twice as many since 2026-12-21
+//   (Project Maintainer, after the multiplayer test: ammo was too hard to
+//   make). Hand-loaded, conversion and the Create line alike, so the Create
+//   line is still the cheaper way. The 軍需處 fallback is bought, not made,
+//   and keeps its price.
 //
 // Every gun a player can get (quests, the 失竊軍械 boxes, the guild's own
 // guns) uses one of: 9mm, .45 ACP, 12g, 5.56, 5.7x28, 5.45x39, 7.62x39, .308,
@@ -49,21 +54,23 @@ const TINY_GUNPOWDER = { item: 'createtaczauto:tiny_gunpowder_pile' }
 // - 12g: 15 copper + 6 gunpowder + 18 iron nuggets -> 18 is 13 items even at
 //   a third, so the nuggets become 1 iron ingot (9 nuggets instead of 6):
 //   5 + 2 + 1 ingot -> 6. A touch more iron than before, never cheaper.
-// For comparison, per copper ingot: 5 rounds of 9mm here, about 18 on the
-// Create line (1 copper + 1 zinc -> 2 brass -> 18 casings; 1 gunpowder covers
-// 54 rounds).
+// Doubled on 2026-12-21 (see the top): 50, 30 and 12.
+// For comparison, per copper ingot: 10 rounds of 9mm here, about 36 on the
+// Create line (1 copper + 1 zinc -> 2 brass -> 18 casings -> 36 rounds; 1
+// gunpowder covers 108 rounds).
 const COPPER = { tag: 'forge:ingots/copper' }
 const GUNPOWDER = { tag: 'forge:gunpowder' }
 const HAND_LOADED = [
-  ['9mm', 'tacz:9mm', 25, [COPPER, COPPER, COPPER, COPPER, COPPER, GUNPOWDER]],
-  ['45acp', 'tacz:45acp', 15, [COPPER, COPPER, COPPER, COPPER, COPPER, GUNPOWDER, { tag: 'forge:nuggets/iron' }]],
-  ['12g', 'tacz:12g', 6, [COPPER, COPPER, COPPER, COPPER, COPPER, GUNPOWDER, GUNPOWDER, { tag: 'forge:ingots/iron' }]]
+  ['9mm', 'tacz:9mm', 50, [COPPER, COPPER, COPPER, COPPER, COPPER, GUNPOWDER]],
+  ['45acp', 'tacz:45acp', 30, [COPPER, COPPER, COPPER, COPPER, COPPER, GUNPOWDER, { tag: 'forge:nuggets/iron' }]],
+  ['12g', 'tacz:12g', 12, [COPPER, COPPER, COPPER, COPPER, COPPER, GUNPOWDER, GUNPOWDER, { tag: 'forge:ingots/iron' }]]
 ]
 
 ServerEvents.recipes(event => {
   removeAmmoWorkbench(event)
   HAND_LOADED.forEach(entry => addRounds(event, 'hand_loaded/' + entry[0], entry[1], entry[2], entry[3]))
   addConversionRounds(event)
+  ammoDoubleCreateLine(event)
 })
 
 function removeAmmoWorkbench(event) {
@@ -88,9 +95,42 @@ function addRounds(event, name, ammoId, count, ingredients) {
 function addConversionRounds(event) {
   const sixOf = item => [item, item, item, item, item, item]
   // 叛焰's .45: the plain .45 ACP casing, primed with soul sand (or soul soil).
-  addRounds(event, 'conversion/daffas_acp45', 'daffas_arsenal:acp45', 6,
+  addRounds(event, 'conversion/daffas_acp45', 'daffas_arsenal:acp45', 12,
     sixOf({ item: 'createtaczauto:casing_45acp' }).concat([TINY_GUNPOWDER, [{ item: 'minecraft:soul_sand' }, { item: 'minecraft:soul_soil' }]]))
   // 5.45x39: a 5.56 casing necked down around a steel core (an iron nugget).
-  addRounds(event, 'conversion/545x39', 'tacz:545x39', 6,
+  addRounds(event, 'conversion/545x39', 'tacz:545x39', 12,
     sixOf({ item: 'createtaczauto:casing_556x_45mm' }).concat([TINY_GUNPOWDER, { tag: 'forge:nuggets/iron' }]))
+}
+
+// The Create line (Create: TaCZ Automation): casings + a tiny gunpowder pile ->
+// rounds. Each recipe below is the mod's own, copied from
+// data/createtaczauto/recipes/<name>.json in createtaczauto-1.4.8-forge-1.20.1
+// with the count doubled, and the original removed by id. Only the calibers a
+// player's gun can use (see the top); the rest keep the mod's numbers.
+// [recipe name, casing, casings, extra ingredients, AmmoId, the mod's count]
+// Doubled counts stay within the stack sizes (.338 and .50 BMG 30, 12g 36,
+// the others 48-60).
+const AMMO_LAPIS = { item: 'minecraft:lapis_lazuli' }
+const AMMO_CREATE_LINE = [
+  ['bullet_9mm_recipe', 'casing_9mm', 6, [TINY_GUNPOWDER], 'tacz:9mm', 6],
+  ['bullet_45_acp_recipe', 'casing_45acp', 6, [TINY_GUNPOWDER], 'tacz:45acp', 6],
+  ['bullet_12_gauge_recipe', 'casing_12g', 6, [TINY_GUNPOWDER], 'tacz:12g', 6],
+  ['bullet_556x_45mm_recipe', 'casing_556x_45mm', 6, [TINY_GUNPOWDER], 'tacz:556x45', 6],
+  ['bullet_57x_28_recipe', 'casing_57x28', 6, [TINY_GUNPOWDER], 'tacz:57x28', 6],
+  ['bullet_762x_39mm_recipe', 'casing_762x_39mm', 5, [TINY_GUNPOWDER], 'tacz:762x39', 5],
+  ['bullet_308_recipe', 'casing_308', 6, [TINY_GUNPOWDER, AMMO_LAPIS], 'tacz:308', 6],
+  ['bullet_3006_recipe', 'casing_30_06', 6, [TINY_GUNPOWDER], 'tacz:30_06', 6],
+  ['bullet_762x_54_recipe', 'casing_762x54', 6, [TINY_GUNPOWDER], 'tacz:762x54', 6],
+  ['recipe_338_lapua_recipe', 'casing_338_lapua', 6, [TINY_GUNPOWDER, AMMO_LAPIS], 'tacz:338', 6],
+  ['bullet_50_bmg_recipe', 'casing_50_bmg', 1, [{ item: 'minecraft:blaze_rod' }, { item: 'minecraft:gunpowder' }, AMMO_LAPIS], 'tacz:50bmg', 1]
+]
+
+function ammoDoubleCreateLine(event) {
+  AMMO_CREATE_LINE.forEach(entry => {
+    const casings = []
+    let i = 0
+    for (i = 0; i < entry[2]; i++) casings.push({ item: 'createtaczauto:' + entry[1] })
+    event.remove({ id: 'createtaczauto:' + entry[0] })
+    addRounds(event, 'line/' + entry[4].split(':')[1], entry[4], entry[5] * 2, casings.concat(entry[3]))
+  })
 }

@@ -13,3 +13,15 @@
 		#EGSF: 10 -> 2 (5x speed). The guild HQ blueprint is about 15,800 blocks:
 		#about 2 h 12 min at the default, about 26 min at 2.
 		schematicannonDelay = 2
+
+[fluids]
+
+	#.
+	#[in Blocks]
+	#[-1 to disable this behaviour]
+	#The minimum amount of fluid blocks the hose pulley needs to find before deeming it an infinite source.
+	#Range: > -1
+	#EGSF: 10000 -> 511, as in Create: The Brass Concerto (Project Maintainer,
+	#2026-12-21, after the multiplayer test). A pool of 511 water or lava blocks
+	#is endless; at 10000 nobody ever got there.
+	hosePulleyBlockThreshold = 511

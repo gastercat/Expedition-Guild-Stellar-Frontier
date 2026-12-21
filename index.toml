@@ -82,7 +82,7 @@ hash = "891c2cee7ec2333e3fdeb9f35bdb6fe6b2b7ed1280e4e320956dc30e8c05c3f7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "c650fd862a758509c5f383110a59352301710e81006a393a9a2cb93fd2ad1776"
+hash = "cb3011d82d01f5825896dcde15127879b84f90ae21038dfc94302b1a98bd9d10"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -98,11 +98,11 @@ hash = "b7d31309bfc18c518e33d2a9c3599489e54db0e150405bba2e4ca3eb73223cba"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "c208941afab826b2645676ca296df334fb870cb125eb3d199b1fc34949f8cb77"
+hash = "1552fa11c8e78438f38181761e04674deacd6977ee5cc140b54b65d44ed2c363"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "c091eb45f1a3d2f9ff3099da83680c080c47368923e187b3e1966b242526a16d"
+hash = "2ef7bde4f4e4ad7fe14d0d39b3e91561d0fa893c071a8e6d5a0559f10a9421af"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
@@ -154,7 +154,7 @@ hash = "ec35a097004fc6719697ea2f94b370d6857f383517a5147a625030c31abad40b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/stolen_arms.snbt"
-hash = "39e05b2582cd55528f925d2d9cd88671da76a53e9bc3c4225242a9ea2a2cdb24"
+hash = "b2f8c85c8e7d021cae8e9afd5f497ca9c195d1f8e5f84a88856611554f3d22af"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -246,7 +246,7 @@ hash = "91faecb986bfe8210b06d6a1fe62167a7fd2c341f62fbab97ccd1c1f4315ccaa"
 
 [[files]]
 file = "defaultconfigs/create-server.toml"
-hash = "b75887290d8a8ce588bdbf7ecbe16c0e1522a49cf8d421ee2fbf71e796ffc53e"
+hash = "05ff950d529239f5ccd03b2c6f5f34f7dcbdde3248fd3c476ef79dedda7903db"
 
 [[files]]
 file = "kubejs/assets/ad_astra/lang/zh_tw.json"
@@ -4310,7 +4310,7 @@ hash = "324c4f462034bb888609484d96ace23cb751c47ba1592d957496fdf88cfd322d"
 
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_ammo.js"
-hash = "4bfa3d1b8424449618bfe83f778ac67a8c1dd5dfa13d07830d814ffd2e3b5982"
+hash = "a3b344f5db71309f9774cfd76c7cc633007340f4f7fe657b6924c0c5a4d4ab77"
 
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_attachments.js"
@@ -4486,7 +4486,7 @@ hash = "3d7acc76958a46a64e599fd035776f8a0f4bbcc1d5bbca093d1d3001dc5ac421"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_model.js"
-hash = "42b3d72c7dd3a6458f03ec30e082b412ed48febe38d1bb35e010c6709efde398"
+hash = "9f83967e6fcbe6ad83f2dd3d6d1e8fe87cb08e8fd887ca9496feb0b5c6c1907c"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_shoot.js"
