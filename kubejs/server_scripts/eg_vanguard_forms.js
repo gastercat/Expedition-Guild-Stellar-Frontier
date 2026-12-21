@@ -96,6 +96,12 @@ function vfTagFor(stack, form, time, from) {
   return tag
 }
 
+// The item that holds a form's ability cooldown (startup EG_FORM_COOLDOWN_ITEM):
+// 碎星's sweep waits on a stand-in, so the guard is never on cooldown.
+function vfCooldownItem(id) {
+  return Item.of(global.EG_FORM_COOLDOWN_ITEM(id)).getItem()
+}
+
 // Ticks left on an item's cooldown, and its full length.
 function vfCooldown(player, item) {
   const now = player.getCooldowns().getCooldownPercent(item, 0)
@@ -118,7 +124,7 @@ function vfStateOf(player) {
 function vfLockLeft(player, held) {
   const state = vfStateOf(player)
   const now = player.getServer().getTickCount()
-  const own = vfCooldown(player, held.getItem())
+  const own = vfCooldown(player, vfCooldownItem(held.getId()))
   const lockEnd = state.locks[String(held.getId())]
   const isLock = lockEnd !== undefined && Math.abs(now + own.left - lockEnd) <= 1
   if (own.left > 0 && !isLock) state.cast = Math.max(state.cast, now + own.left - own.length)
@@ -168,8 +174,8 @@ function vfChange(player, index) {
   // Its own cooldown is left alone unless the lock is longer, so the grey
   // sweep on the icon does not start over.
   // not for the gun: every TaCZ gun is the same item
-  if (!form.shield && !form.gun && lock > vfCooldown(player, next.getItem()).left) {
-    player.getCooldowns().addCooldown(next.getItem(), lock)
+  if (!form.shield && !form.gun && lock > vfCooldown(player, vfCooldownItem(form.id)).left) {
+    player.getCooldowns().addCooldown(vfCooldownItem(form.id), lock)
     vfStateOf(player).locks[form.id] = player.getServer().getTickCount() + lock
   }
   vfShowCharge(player, `${form.name}：${form.note}`)

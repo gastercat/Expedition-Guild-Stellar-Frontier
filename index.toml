@@ -82,7 +82,7 @@ hash = "891c2cee7ec2333e3fdeb9f35bdb6fe6b2b7ed1280e4e320956dc30e8c05c3f7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "cb3011d82d01f5825896dcde15127879b84f90ae21038dfc94302b1a98bd9d10"
+hash = "c09f8177f0802462ebeb701434d7653683a11e92ab99909cd36a86c878bfa063"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -102,7 +102,7 @@ hash = "1552fa11c8e78438f38181761e04674deacd6977ee5cc140b54b65d44ed2c363"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "2ef7bde4f4e4ad7fe14d0d39b3e91561d0fa893c071a8e6d5a0559f10a9421af"
+hash = "d9cdb89420179ec139176320369547791c66a91c12a0ce1f6056d4c08a9f123a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
@@ -1817,6 +1817,10 @@ file = "kubejs/assets/egsf/player_animation/triform_block.json"
 hash = "d3a8c347b50f1ec4271cca74837d303b8fa878d2a725c213050cca71c6e854de"
 
 [[files]]
+file = "kubejs/assets/egsf/player_animation/triform_counter.json"
+hash = "b68cce9a21dc101e205e93b39c875b4f5c79e78d8d23981c8428ed159565b743"
+
+[[files]]
 file = "kubejs/assets/egsf/player_animation/triform_dash.json"
 hash = "284078cd7c2f29adab6b9f9b3411f19b8d8711f312ccb6dee9c5d14b65597a6e"
 
@@ -1855,6 +1859,10 @@ hash = "5615b74277e7469ab49effd06028f68f69be5cdb8d777e8763aad521178687c1"
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_spread_back.json"
 hash = "797b549d63010c1d3ae2749bb82063ddd4696fdec9550c8f5220f27042225ebb"
+
+[[files]]
+file = "kubejs/assets/egsf/player_animation/triform_starburst.json"
+hash = "0818b92d2625924c6b817467b0ae7961fb340b387519f2ee1202208cce3b293f"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_swap.json"
@@ -2757,16 +2765,20 @@ file = "kubejs/client_scripts/eg_transform_bench_scene.js"
 hash = "303dcfc90db59eb2d77c5b6cf682a475980a63528449f45f31502aa886ec16f8"
 
 [[files]]
+file = "kubejs/client_scripts/eg_vanguard_forms_jei.js"
+hash = "92302a3733abd5b2a49508800b4915f8cb8550d76f95f34e94b00b16d2f4c8ac"
+
+[[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_morph.js"
 hash = "0f0a96f5cecb5a87b81d2c4feab4da1adc606475bff272b1abbac6efd00be4ad"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_pose.js"
-hash = "6194fcbc111a107c3f44401a8957baef4a83e3e121674030cf2703adea042395"
+hash = "3bf0482534042bb68318b4c8764b043d3db3651ed9c71ae5a22362e25bd6395c"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_wheel.js"
-hash = "ce41f9796475e92b1887dd2466e7a9d5707ea581622b0d490790aaefb5282684"
+hash = "9d0495e4e4818cd3b14c160d110e1dfdc9e273d8475ba49b93831df78a455ee2"
 
 [[files]]
 file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
@@ -4330,7 +4342,7 @@ hash = "cda659ad8495fb4e24c2488d411b661ddca64ad0b87df64cdd03405c24dd06f6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms.js"
-hash = "eec56ed15ae6e8133a010d10735ec6792363a93b2de48c306c38795feccd0c3d"
+hash = "c39a9786687b25ec436cba8658f3296905d1949dc5566faa1a12c0c23267e679"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_bench.js"
@@ -4350,7 +4362,7 @@ hash = "363c59e67f661380742e985e49ba3ff5855cd9a80b28ca910f31eb44b8fb6903"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_skills.js"
-hash = "f3dbc3c5b08a25a5cc994a2f2f7aff83d3e874ef41ed662908f787ca207dfe68"
+hash = "40f33ed156ac401552de37edf0734b83c8c779674bd4e131218d7c0d892cfa85"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
@@ -4486,7 +4498,7 @@ hash = "3d7acc76958a46a64e599fd035776f8a0f4bbcc1d5bbca093d1d3001dc5ac421"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_model.js"
-hash = "9f83967e6fcbe6ad83f2dd3d6d1e8fe87cb08e8fd887ca9496feb0b5c6c1907c"
+hash = "5f5f9cf5c521c78cf8b9bb36a019a52038082c0a620cfcdce7e44996f2d83d74"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_shoot.js"

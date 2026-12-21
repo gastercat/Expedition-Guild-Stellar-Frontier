@@ -74,7 +74,9 @@ const VP_SKILLS = {
   whirl: 'egsf:triform_whirl',
   plant: 'egsf:triform_plant',
   reap: 'egsf:triform_reap',
-  dash: 'egsf:triform_dash'
+  dash: 'egsf:triform_dash',
+  counter: 'egsf:triform_counter',
+  starburst: 'egsf:triform_starburst'
 }
 const VP_STEPS = {
   sweep: [[8, 0.42]],
@@ -83,7 +85,9 @@ const VP_STEPS = {
   whirl: [],
   plant: [],
   reap: [[8, 0.4]],
-  dash: []
+  dash: [],
+  counter: [[2, 0.3]],
+  starburst: [[8, 0.2], [26, 0.12], [44, 0.12]]
 }
 // The dash, in ticks after the click: straight ahead at this speed, also in the
 // air, about 7 blocks. Sneaking still keeps the player from falling off an edge.

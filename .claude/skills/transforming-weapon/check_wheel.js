@@ -3,7 +3,7 @@
 // Fails when a text or icon leaves the ring, when the wheel does not follow the
 // forms the weapon carries, or when the pose stack is left open.
 const fs=require('fs');const read=f=>fs.readFileSync('kubejs/'+f,'utf8');let bad=0;const expect=(m,a)=>{console.log(a?'ok':'FAIL',m);if(!a)bad++};
-const global={};const none=()=>{};
+const global={EG_FORM_COOLDOWN_ITEM:id=>id==='egsf:triform_greatsword'?'egsf:triform_sweep_cooldown':id};const none=()=>{};
 const list=read('startup_scripts/eg_vanguard_forms_model.js').match(/global\.EG_FORM_SETS = \[[\s\S]*?\n\]\n/)[0];new Function('global',list)(global);
 new Function('global','StartupEvents',read('startup_scripts/eg_vanguard_forms_bench.js'))(global,{registry:none});new Function('global','ForgeEvents',read('startup_scripts/eg_vanguard_forms_shoot.js'))(global,{onEvent:none});
 const set=global.EG_FORM_SETS[0];const DRAW='drawString(net.minecraft.client.gui.Font,java.lang.String,float,float,int,boolean)';
@@ -13,7 +13,7 @@ const g={pose:()=>pose,blit:(...a)=>{if(a.length!==9||!a[0])throw Error('blit');
 const player={isAlive:()=>true,getMainHandItem:()=>held,sendData:(c,d)=>sent.push(d.form),getCooldowns:()=>({getCooldownPercent:(i,p)=>cool?.9-p/240:0})};let down=false;
 const mc={player,screen:null,font:{},getWindow:()=>({getGuiScaledWidth:()=>600,getGuiScaledHeight:()=>340,getScreenWidth:()=>600,getScreenHeight:()=>340}),mouseHandler:{xpos:()=>300+mouse[0],ypos:()=>170+mouse[1],releaseMouse:none,grabMouse:none}};
 class RL{constructor(a,b){this.id=b}}const classes={'net.minecraft.client.Minecraft':{getInstance:()=>mc},'net.minecraft.resources.ResourceLocation':RL,'com.mojang.blaze3d.systems.RenderSystem':{enableBlend:none},'io.redspace.ironsspellbooks.gui.overlays.SpellWheelOverlay':{instance:{active:false}}};
-const errors=[];const net={};let tick;const env={global,Java:{loadClass:n=>classes[n]},Item:{of:id=>({id,getItem:()=>id,getOrCreateTag:()=>({putString:none})})},ClientEvents:{tick:f=>tick=f},NetworkEvents:{dataReceived:(c,f)=>net[c]=f},Text:{},console:{error:m=>errors.push(m)}};
+const errors=[];const net={};let tick;const env={global,Java:{loadClass:n=>classes[n]},Item:{of:id=>({id,getId:()=>id,getItem:()=>id,getOrCreateTag:()=>({putString:none})})},ClientEvents:{tick:f=>tick=f},NetworkEvents:{dataReceived:(c,f)=>net[c]=f},Text:{},console:{error:m=>errors.push(m)}};
 new Function(...Object.keys(env),read('client_scripts/eg_vanguard_forms_wheel.js'))(...Object.values(env));global.EG_FORM_WHEEL_KEY={isDown:()=>down};
 const know=t=>net.egsf_triform_known({data:{getString:()=>t}});know('0,1,2,3,4,5,6,7');
 const weapon=(n,forms)=>({isEmpty:()=>false,getId:()=>set[n].id,nbt:{getString:k=>k==='EgForms'?forms:''}});
