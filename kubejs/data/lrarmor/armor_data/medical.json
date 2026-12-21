@@ -4,7 +4,7 @@
     "toughness": 0,
     "knockbackResistance": 0,
     "enchantmentValue": 16,
-    "maxDurability": 198,
+    "maxDurability": 495,
     "sound": "minecraft:item.armor.equip_iron",
     "repairIngredient": {
       "item": "minecraft:iron_ingot"
@@ -15,7 +15,7 @@
     "toughness": 0,
     "knockbackResistance": 0,
     "enchantmentValue": 16,
-    "maxDurability": 288,
+    "maxDurability": 720,
     "sound": "minecraft:item.armor.equip_iron",
     "repairIngredient": {
       "item": "minecraft:iron_ingot"
@@ -26,7 +26,7 @@
     "toughness": 0,
     "knockbackResistance": 0,
     "enchantmentValue": 16,
-    "maxDurability": 270,
+    "maxDurability": 675,
     "sound": "minecraft:item.armor.equip_iron",
     "repairIngredient": {
       "item": "minecraft:iron_ingot"
@@ -37,7 +37,7 @@
     "toughness": 0,
     "knockbackResistance": 0,
     "enchantmentValue": 3,
-    "maxDurability": 234,
+    "maxDurability": 585,
     "sound": "minecraft:item.armor.equip_leather",
     "repairIngredient": {
       "item": "minecraft:leather"
