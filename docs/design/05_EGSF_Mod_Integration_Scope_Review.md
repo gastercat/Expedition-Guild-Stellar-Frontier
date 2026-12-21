@@ -262,7 +262,7 @@ Project Maintainer 在 ChatGPT 的設計對話中討論過下面這些 mod，202
 | Prefab、Capsule | `1.10.0.2`、`8.0.251`（Modrinth） | 小型據點與補給部署 | 同上 |
 | Structurize | CurseForge？ | 開發者與管理員的藍圖工具 | 不給玩家用 |
 | Silence's Turrets、Warlery's HQ、Advanced Tower Defense | Silence's Turrets：CurseForge？；另外兩個未查 | 守城砲台 | 砲台強在守城，不能秒殺單體 Boss；要吃彈藥與維修。2026-12-18 改評估 TACZ Turrets（MIT，用玩家的槍與子彈，黃銅槍台吃 Create 轉速），門邊架槍台的風險見 `11` §11 |
-| Create Crafts & Additions | `1.3.3`（Modrinth） | Create 電力 | |
+| Create Crafts & Additions | `1.3.3`（Modrinth） | Create 電力 | 2026-12-21 加入：多人測試回饋應力來源不夠，電動馬達把 Ad Astra 燃煤發電機的電轉成應力 |
 | Create Slice & Dice | `3.6.0`（Modrinth） | Create 自動料理 | 可接 Farmer's Delight 補給。2026-12-17 定：Central Kitchen 為主，這個只留切片機或不裝（`04` §9） |
 
 **後勤、探索與生活**

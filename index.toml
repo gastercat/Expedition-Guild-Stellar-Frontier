@@ -4655,6 +4655,11 @@ hash = "fb5c251cf4997fa65ca043bab7c9ecbd02e108031584a3e26276b77d212de23c"
 metafile = true
 
 [[files]]
+file = "mods/createaddition.pw.toml"
+hash = "e6d1f36e9e0193fe410d136e0cda8a7f6dbbc809c0644f06a601bddf5b38a395"
+metafile = true
+
+[[files]]
 file = "mods/creeper-artillery.pw.toml"
 hash = "63c4152cba4ee2c5deaa31e61b5148723940091129ae0cc5f7685b899ff2ad73"
 metafile = true
