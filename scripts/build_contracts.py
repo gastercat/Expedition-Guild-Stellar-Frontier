@@ -110,8 +110,9 @@ SHOP = [
          ("回城卷軸 ×2", "waystones:return_scroll", 2, CH1, "Ch1",
           ("item", "waystones:return_scroll", 2), 0,
           "遠征被圍住的時候，撕一張就回本部。"),
-         ("經驗瓶 ×16", "minecraft:experience_bottle", 3, CH1, "Ch1",
-          ("item", "minecraft:experience_bottle", 16), 0,
+         # 2026-12-21（Project Maintainer）：16 瓶 3 枚改成 32 瓶 5 枚
+         ("經驗瓶 ×32", "minecraft:experience_bottle", 5, CH1, "Ch1",
+          ("item", "minecraft:experience_bottle", 32), 0,
           "修裝備、上附魔都用得到。"),
          ("傳送卷軸", "waystones:warp_scroll", 4, CH2, "Ch2",
           ("item", "waystones:warp_scroll", 1), 0,
