@@ -134,7 +134,7 @@ hash = "4bbe5d58b1aab2828ae2c4eb2e0d8eec0b15927396ca2f3dc7e6b3e63a4346bd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/contracts.snbt"
-hash = "fa880ecfa9df88e06347db6f10f57e92066299b775c80ff981ad26d78c527a1f"
+hash = "310285ef4e0481c816e092b48244c3ae0990f9b301a05c0840db09e00a3f864f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/facilities.snbt"
@@ -146,7 +146,7 @@ hash = "ef5bd271d96f9652641761fadf6c58a7fb2613aadbc5cd84f80652731280c5e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/quartermaster.snbt"
-hash = "41d96a9066cd7e07ffaa267ff73e9a7f9d86d3ed6897f73baf6cc1d482b90851"
+hash = "b0706c0e3310324be8827e347e09824a386dad1a51cedf5a176a2e0c6f916caa"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
