@@ -138,7 +138,7 @@ hash = "fa880ecfa9df88e06347db6f10f57e92066299b775c80ff981ad26d78c527a1f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/facilities.snbt"
-hash = "cf0691eae93308ba4201a82621e1f3e73c6625d57d133886d2d8498a0ed4cbac"
+hash = "627629fd1d494f214db7b9e16202b138943f677aec26540de69568f83fb0983b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hall.snbt"
@@ -3302,7 +3302,7 @@ hash = "6e2d5f2a01025e2ffbb4441c24bd5315facac627950f96e46f2c8e9f2b2bd01c"
 
 [[files]]
 file = "kubejs/data/egsf/armor_data/dragon_soul.json"
-hash = "5643364f5cc77f10328ff9c2bec537ebeee9507132bfcf29cb4332645670e1a9"
+hash = "ee827137b0ba0d69b1f38756eaaad2f3b73164ee00666b301982d4b10f89ef85"
 
 [[files]]
 file = "kubejs/data/egsf/functions/armor/cryomancer.mcfunction"
@@ -4094,15 +4094,19 @@ hash = "2a753819eeec0e7b6a9efad87f8f33a1cd8cb0a046d3d0aded1405709dfcd6f0"
 
 [[files]]
 file = "kubejs/data/lrarmor/armor_data/attacker.json"
-hash = "980d38402d3f268df868c29c937ea0215151d9cd0ac0a5c0af5f301a7b07a0a8"
+hash = "d28dea36791a1a5642ebd20abd6a4326ace495bf0a736f5875a601d301fa502e"
+
+[[files]]
+file = "kubejs/data/lrarmor/armor_data/defender.json"
+hash = "587853b1a4ce428583d48241c8785b1dcf890b614789e7c1fa235f9d0f0061e1"
 
 [[files]]
 file = "kubejs/data/lrarmor/armor_data/medical.json"
-hash = "5c254ae355501b6141feb8593ea70b31750726a9a892642b06644bfd7c739dce"
+hash = "d75521fe95c9d26d109afb5be59af9d8c0145257b7c8587d559afb224461caf3"
 
 [[files]]
 file = "kubejs/data/lrarmor/armor_data/scout.json"
-hash = "ce193c614c8d4aee6c2d10595297d4eaf92a2170a8e9927e55f9e8c0e35edec7"
+hash = "fc58e14eb8229823c4e4deee84eeca41378ef25796f50bd7d548c2d5ccdc3039"
 
 [[files]]
 file = "kubejs/data/minecraft/tags/functions/load.json"
@@ -4234,7 +4238,7 @@ hash = "bc066414c00573e716bf3ff348e26bea40b321a389ec9becad8d04adefcaafb4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_repair.js"
-hash = "7f1c5d9ed0143aa01bdce0eaac87003b90df2b86d4ddbfc158fc4e42d3eb7f9d"
+hash = "8b42a95ecc03113cb06f5a3536dac1449094e62efb79ef56a0e4d742518aa208"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_tier.js"
@@ -4405,6 +4409,10 @@ file = "kubejs/startup_scripts/eg_frost_staff.js"
 hash = "49241a5ad1c61da1c6f427b01b41801281ab396a144c064144cda9bf3e69fab2"
 
 [[files]]
+file = "kubejs/startup_scripts/eg_guild_armor_durability.js"
+hash = "1160d2d68261a4163dca163e8a93d7a12cc1073919387b8a014f177cdedb6ea5"
+
+[[files]]
 file = "kubejs/startup_scripts/eg_guild_gear_anvil.js"
 hash = "11b532a50a1d434cb043ff77b0d8e757d95d3f72e3c28842fc3d8f6a9e75d1c7"
 
@@ -4414,7 +4422,7 @@ hash = "40c59cc68b13b3db4108b12b02a305e92f11cf5597b1df73351bf1431699dabf"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_repair_items.js"
-hash = "d7d17256f02587ed94b9858e76b468aa0b810752e30a28a2e7d18ff25824aa6e"
+hash = "ca2ba74a4f551ad7ed3bb59d16436dc987add130c4bcdb4eb0b4784e128a54c3"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_gunner_stealth.js"

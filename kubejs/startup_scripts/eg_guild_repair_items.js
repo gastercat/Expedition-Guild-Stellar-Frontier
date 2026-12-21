@@ -5,7 +5,7 @@
 // repair bench with repair kits instead of XP and the anvil. The bench logic
 // is in server_scripts/eg_guild_repair.js, the kit recipes too.
 // - egsf:guild_repair_bench: right-click it holding damaged guild gear. No Create power needed (Project Maintainer, 2026-12-18).
-// - egsf:repair_kit_iron / _rift / _dragon: one kit per click, three tiers by
+// - egsf:repair_kit_iron / _rift / _dragon: one kit per click fixes the whole piece, three tiers by
 //   the chapter of the gear (Ch1-3 / Ch4 / Ch5-6). A higher kit also fixes
 //   lower gear.
 // Names come from kubejs/assets/egsf/lang. The kit textures are cut from a GPT
@@ -25,9 +25,9 @@ StartupEvents.registry('item', event => {
   const kit = (id, rarity, text) => event.create(id)
     .rarity(rarity)
     .tooltip(Text.of({ text: text, color: 'gray', italic: true }))
-  kit('egsf:repair_kit_iron', 'common', '拿著受損的公會裝備點公會維修台，修好 1/4 耐久。修得了第 1–3 章的裝備。')
-  kit('egsf:repair_kit_rift', 'uncommon', '拿著受損的公會裝備點公會維修台，修好 1/4 耐久。修得了第 1–4 章的裝備。')
-  kit('egsf:repair_kit_dragon', 'rare', '拿著受損的公會裝備點公會維修台，修好 1/4 耐久。修得了第 1–6 章的裝備。')
+  kit('egsf:repair_kit_iron', 'common', '拿著受損的公會裝備點公會維修台，一包修好一件。修得了第 1–3 章的裝備。')
+  kit('egsf:repair_kit_rift', 'uncommon', '拿著受損的公會裝備點公會維修台，一包修好一件。修得了第 1–4 章的裝備。')
+  kit('egsf:repair_kit_dragon', 'rare', '拿著受損的公會裝備點公會維修台，一包修好一件。修得了第 1–6 章的裝備。')
 })
 
 StartupEvents.registry('block', event => {

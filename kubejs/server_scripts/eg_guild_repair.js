@@ -13,7 +13,9 @@
 // - Kit tier by the gear's chapter: Ch1-3 iron, Ch4 rift, Ch5-6 dragon. A
 //   higher kit fixes lower gear; the bench uses the cheapest kit that fits.
 //   A gun no quest hands out counts as Ch1.
-// - One kit per click repairs RB_REPAIR_SHARE of full durability.
+// - One kit per click repairs RB_REPAIR_SHARE of full durability: the whole
+//   piece since 2026-12-21 (Project Maintainer, after the multiplayer test;
+//   a quarter was too little once armor got sturdier).
 // - No Create power needed (Project Maintainer, 2026-12-18); the kits are the
 //   Create part: iron sheet + andesite alloy on a deployer, then rift flux,
 //   then dragon bone dust.
@@ -36,7 +38,7 @@
 
 const RB_BENCH = 'egsf:guild_repair_bench'
 const RB_GUN = 'tacz:modern_kinetic_gun'
-const RB_REPAIR_SHARE = 0.25
+const RB_REPAIR_SHARE = 1
 // Cheapest first, so the bench never spends a dragon kit on a pistol.
 const RB_KITS = [
   { id: 'egsf:repair_kit_iron', maxChapter: 3, name: '鐵製修補包' },

@@ -4,7 +4,7 @@
     "toughness": 3,
     "knockbackResistance": 0,
     "enchantmentValue": 15,
-    "maxDurability": 500,
+    "maxDurability": 880,
     "sound": "minecraft:item.armor.equip_netherite",
     "repairIngredient": {
       "item": "iceandfire:dragonbone"
@@ -15,7 +15,7 @@
     "toughness": 3,
     "knockbackResistance": 0,
     "enchantmentValue": 15,
-    "maxDurability": 740,
+    "maxDurability": 1280,
     "sound": "minecraft:item.armor.equip_netherite",
     "repairIngredient": {
       "item": "iceandfire:dragonbone"
@@ -26,7 +26,7 @@
     "toughness": 3,
     "knockbackResistance": 0,
     "enchantmentValue": 15,
-    "maxDurability": 690,
+    "maxDurability": 1200,
     "sound": "minecraft:item.armor.equip_netherite",
     "repairIngredient": {
       "item": "iceandfire:dragonbone"
@@ -37,7 +37,7 @@
     "toughness": 3,
     "knockbackResistance": 0,
     "enchantmentValue": 15,
-    "maxDurability": 600,
+    "maxDurability": 1040,
     "sound": "minecraft:item.armor.equip_netherite",
     "repairIngredient": {
       "item": "iceandfire:dragonbone"
