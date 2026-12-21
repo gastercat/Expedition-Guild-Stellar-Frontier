@@ -24,7 +24,7 @@ const VM_HAND_UP = 0.35
 // it is 10% at most. [first, last] share of the change, 'from>to' by number in
 // EG_FORM_SETS; the rest plays whole. From the models' own view transforms.
 const VM_WHOLE = [0.07, 1]
-const VM_FIRST = { '1>7': [0.07, 0.64], '2>7': [0.07, 0.77], '3>7': [0.07, 0.77], '4>7': [0.07, 0.77], '5>7': [0.07, 0.77], '6>7': [0.07, 0.77], '7>1': [0.39, 1], '7>2': [0.19, 1], '7>3': [0.19, 1], '7>4': [0.19, 1], '7>5': [0.19, 1], '7>6': [0.19, 1] }
+const VM_FIRST = { '0>1': [0.07, 0.5], '0>2': [0.39, 1], '0>3': [0.39, 1], '0>4': [0.39, 1], '0>5': [0.39, 1], '0>6': [0.39, 1], '0>7': [0.39, 0.77], '1>0': [0.52, 1], '1>7': [0.07, 0.64], '2>0': [0.07, 0.64], '2>7': [0.07, 0.77], '3>0': [0.07, 0.64], '3>7': [0.07, 0.77], '4>0': [0.07, 0.64], '4>7': [0.07, 0.77], '5>0': [0.07, 0.64], '5>7': [0.07, 0.77], '6>0': [0.07, 0.64], '6>7': [0.07, 0.77], '7>0': [0.19, 0.64], '7>1': [0.39, 1], '7>2': [0.19, 1], '7>3': [0.19, 1], '7>4': [0.19, 1], '7>5': [0.19, 1], '7>6': [0.19, 1] }
 const vmStart = {}
 let vmErrorLogged = false
 
@@ -114,8 +114,8 @@ global.EG_FORM_FROM = (stack, entity) => {
   }
 }
 
-// 1 while a shield is up: the bound one, or 永晝's tower (2026-12-21).
-const VM_GUARDS = ['egsf:triform_shield', 'egsf:triform_sword']
+// 1 while a guard is up: the bound shield, 永晝's tower or 碎星 (2026-12-21).
+const VM_GUARDS = ['egsf:triform_shield', 'egsf:triform_sword', 'egsf:triform_greatsword']
 global.EG_FORM_BLOCK = entity => {
   try {
     return entity && entity.isUsingItem() && VM_GUARDS.indexOf(String(entity.getUseItem().getId())) >= 0 ? 1 : 0

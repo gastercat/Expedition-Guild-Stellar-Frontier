@@ -79,7 +79,7 @@ ItemEvents.modelProperties(event => {
 
 // The raised shield has its own place in both views.
 ItemEvents.modelProperties(event => {
-  ['egsf:triform_shield', 'egsf:triform_sword'].forEach(id => event.register(id, 'egsf:form_block', (stack, level, entity, seed) => {
+  ['egsf:triform_shield', 'egsf:triform_sword', 'egsf:triform_greatsword'].forEach(id => event.register(id, 'egsf:form_block', (stack, level, entity, seed) => {
     return global.EG_FORM_BLOCK ? global.EG_FORM_BLOCK(entity) : 0
   }))
 })

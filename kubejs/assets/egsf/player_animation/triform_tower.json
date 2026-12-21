@@ -1,7 +1,7 @@
 {
   "name": "triform_tower",
   "author": "Expedition Guild",
-  "description": "Both arms hold \u6c38\u665d's tower shield in front of the chest. Played by kubejs/client_scripts/eg_vanguard_forms_pose.js; the item's place comes from these angles (TOWER_SHOWN in scripts/art/build_triform.py).",
+  "description": "Holds \u6c38\u665d's tower shield in front and a little to the left, the right hand across on its grip (after the Project Maintainer's sheet, 2026-12-21). Played by kubejs/client_scripts/eg_vanguard_forms_pose.js; the item is placed for these arms (TOWER_SHOWN / TOWER_RAISED / GREAT_RAISED in scripts/art/build_triform.py), so change both together.",
   "emote": {
     "isLoop": "true",
     "beginTick": 0,
@@ -15,8 +15,11 @@
         "easing": "EASEOUTQUAD",
         "turn": 0,
         "rightArm": {
-          "pitch": -0.9,
-          "yaw": 0.35,
+          "x": -5.0,
+          "y": 2.0,
+          "z": 0.0,
+          "pitch": -0.8,
+          "yaw": -0.45,
           "roll": 0
         }
       },
@@ -25,8 +28,11 @@
         "easing": "EASEOUTQUAD",
         "turn": 0,
         "leftArm": {
+          "x": 5.0,
+          "y": 2.0,
+          "z": 0.0,
           "pitch": -0.9,
-          "yaw": -0.35,
+          "yaw": 0.1,
           "roll": 0
         }
       }

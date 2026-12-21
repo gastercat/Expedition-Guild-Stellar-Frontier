@@ -1209,3 +1209,11 @@ function skWhip(player, blow) {
 }
 
 NetworkEvents.dataReceived('egsf_triform_whip', event => skGuard('whip', () => skWhip(event.player, event.data.getInt('blow'))))
+
+// 永晝's bash swing (client eg_vanguard_forms_pose.js): only the move, for
+// everybody close by; Better Combat deals the hit and skBash the knockback.
+function skBashMove(player) {
+  if (String(player.getMainHandItem().getId()) === 'egsf:triform_sword') skTell(player, 'bash')
+}
+
+NetworkEvents.dataReceived('egsf_triform_bash', event => skGuard('bash move', () => skBashMove(event.player)))

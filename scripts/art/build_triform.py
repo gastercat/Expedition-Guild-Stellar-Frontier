@@ -904,15 +904,23 @@ def twin_sheets(b, tier):
 TOWER_HIGH = 26                             # model units from the crown to the foot
 TOWER_TOP = 21                              # model y of the crown
 TOWER = {'tower': ((0, 0, 0), (0, 0))}         # 永晝's pose, the tower alone
-TOWER_GRIP = 5                              # model y the tower shrinks to and grows from
-# Held in both hands in front of the chest, face ahead, with the arms of
-# player_animation/triform_tower(_block).json. Third person worked out from
-# those arm angles so the tower stands upright (scratch tool, 2026-12-21); first
-# person low under the crosshair, raised to it while guarding.
-TOWER_SHOWN = {'thirdperson_righthand': {'rotation': [-141.57, -20.05, -180.0], 'translation': [-8.44, 0.039, 4.213], 'scale': [.8] * 3},
-               'firstperson_righthand': {'rotation': [0, 175, 0], 'translation': [-7, -6, -4], 'scale': [.55] * 3}}
-TOWER_RAISED = {'thirdperson_righthand': {'rotation': [-161.62, -17.19, -180.0], 'translation': [-8.732, 1.495, 2.652], 'scale': [.8] * 3},
-                'firstperson_righthand': {'rotation': [0, 175, 0], 'translation': [-4, 2, -6], 'scale': [.55] * 3}}
+# Held in both hands in front and a little to the left, face ahead, with the
+# arms of player_animation/triform_tower(_block).json; bigger than a vanilla
+# shield, from about the feet to the head (Project Maintainer in game and a
+# sheet of poses, 2026-12-21, .claude/art-briefs/vanguard_triform/
+# tower_poses.webp). Third person worked out from those arm angles so the tower
+# stands upright 4 units clear of the body, and the bash (triform_tower_bash)
+# never goes nearer than 2.5; first person low under the crosshair, raised to
+# it while guarding.
+TOWER_SHOWN = {'thirdperson_righthand': {'rotation': [-135.84, 25.78, -180.0], 'translation': [-3.621, 2.646, -1.96], 'scale': [1.15] * 3},
+               'firstperson_righthand': {'rotation': [0, 175, 0], 'translation': [-6, -7, -4], 'scale': [.75] * 3}}
+TOWER_RAISED = {'thirdperson_righthand': {'rotation': [-152.24, 22.79, 177.47], 'translation': [-3.359, .628, -2.279], 'scale': [1.15] * 3},
+                'firstperson_righthand': {'rotation': [0, 175, 0], 'translation': [-3, 0, -6], 'scale': [.75] * 3}}
+# 碎星 guarding (player_animation/triform_great_guard.json): the hilt up to the
+# right, the blade across to the bottom left, its flat ahead; the same in first
+# person (Project Maintainer, 2026-12-21).
+GREAT_RAISED = {'thirdperson_righthand': {'rotation': [162.78, -17.78, 50.76], 'translation': [-18.396, -14.693, 8.128], 'scale': [1.3] * 3},
+                'firstperson_righthand': {'rotation': [8.48, -9.31, 132.68], 'translation': [-6.34, 7.64, -6.57], 'scale': [.55] * 3}}
 
 
 def draw_tower(b, path):
@@ -1515,6 +1523,65 @@ def flat_display(shown, form, grip, k):
     return shown
 
 
+def clipped_x(elements, low, high):
+    """The boxes between two x, cut where they cross them; a box with a turned
+    face shows only when it is all inside."""
+    out = []
+    for e in elements:
+        x0, x1 = e['from'][0], e['to'][0]
+        a, z = max(x0, low), min(x1, high)
+        if z - a < .05:
+            continue
+        if a > x0 or z < x1:
+            if 'rotation' in e or any('rotation' in f for f in e['faces'].values()):
+                continue
+            e = {**e, 'from': [a, e['from'][1], e['from'][2]], 'to': [z, e['to'][1], e['to'][2]], 'faces': dict(e['faces'])}
+            for side in ('south', 'north', 'up', 'down'):
+                if side in e['faces']:
+                    f = e['faces'][side]
+                    u0, v0, u1, v1 = f['uv']
+                    each = (u1 - u0) / (x1 - x0)
+                    # the north face runs from +x, the others from -x
+                    cut = (u0 + (x1 - z) * each, u1 - (a - x0) * each) if side == 'north' else (u0 + (a - x0) * each, u1 - (x1 - z) * each)
+                    e['faces'][side] = {**f, 'uv': [cut[0], v0, cut[1], v1]}
+            f = e['faces'].get('south')
+            if f:                                   # no looking into the cut
+                u0, v0, u1, v1 = f['uv']
+                for side, cut, u in (('west', a > x0, u0), ('east', z < x1, u1 - 16 / ATLAS)):
+                    if cut:
+                        e['faces'][side] = {'uv': [u, v0, u + 16 / ATLAS, v1], 'texture': f['texture']}
+        out.append(e)
+    return out
+
+
+def expand(b, great, t):
+    """碎星 opening into the tower (Project Maintainer, 2026-12-21: out of the
+    blade): a strip of the tower the width of the blade, then wider to its full
+    width, while the greatsword goes; t from 0 to 1."""
+    tower = to_model(b, TOWER)['elements']
+    middle, half = TOWER_TOP - TOWER_HIGH / 2, TOWER_HIGH / 2
+    tall = 6 + (half - 6) * span(t, .05, .5)
+    wide = 1.2 + 7.3 * span(t, .15, .9)
+    body = clipped(tower, middle - tall, middle + tall) if t > .05 else []
+    body = clipped_x(body, 8 - wide, 8 + wide)
+    if t < .4:
+        body += to_model(b, great)['elements']
+    return {**to_model(b, {}), 'elements': body}
+
+
+def blended(a, b, k):
+    """A display k of the way from a to b, turning the short way round."""
+    out = {n: (a if k < .5 else b)[n] for n in a if n not in HAND}
+    for context in HAND:
+        p, q = a[context], b[context]
+        m = turned_between(turned_by(p), turned_by(q), k)
+        angles = (math.atan2(-m[1, 2], m[2, 2]), math.asin(np.clip(m[0, 2], -1, 1)), math.atan2(-m[0, 1], m[0, 0]))
+        out[context] = {'rotation': [round(math.degrees(v), 2) for v in angles],
+                        'translation': [round(p['translation'][i] + (q['translation'][i] - p['translation'][i]) * k, 3) for i in range(3)],
+                        'scale': [round(p['scale'][0] + (q['scale'][0] - p['scale'][0]) * k, 4)] * 3}
+    return out
+
+
 def growing(b, poses, grip, share):
     """The model of a form grown out of its grip by share (0-1), cut flat."""
     model = to_model(b, poses)
@@ -1532,14 +1599,8 @@ def path(a, b):
     The greatsword is the hub: an extra form closes into it and opens again, so
     each needs only its own steps."""
     names = [n for n, _, _ in GAME_FORMS]
-    own = {(1, 2): 2, **{(1, n): n for n in range(3, len(names))}}
-    # 永晝, the tower shield (2026-12-21): it draws into the grip, then the
-    # other form grows out of its own grip; backwards the other way round
-    half = STEPS // 2
-    if a == 0:
-        return [f'tower_in_{s}' for s in range(1, half + 1)] + [f'{names[b]}_grow_{s}' for s in range(1, STEPS - half)]
-    if b == 0:
-        return path(0, a)[::-1]
+    # 永晝 (the tower shield since 2026-12-21) opens out of the greatsword's blade
+    own = {(1, 0): 0, (1, 2): 2, **{(1, n): n for n in range(3, len(names))}}
     if (a, b) in own:
         return [f'{names[own[a, b]]}_{s}' for s in range(1, STEPS)]
     if (b, a) in own:
@@ -1686,18 +1747,15 @@ def write_pack(b):
     ends = {n: (grip, *extent(to_model(b, rest[n]))) for n, _, grip in GAME_FORMS}
     def tower_display(shown):
         return {**display(*ends['sword_shield']), **shown}
-    half = STEPS // 2
-    for s in range(1, half + 1):            # the tower drawing in to its grip
-        save('egsf', f'triform/tower_in_{s}', game_model(b, None, tower_display(TOWER_SHOWN), growing(b, TOWER, TOWER_GRIP, 1 - s / (half + 1))))
-        tint(f'tower_in_{s}')
     for i, (name, item, grip) in enumerate(GAME_FORMS):
         before = GAME_FORMS[i - 1 if i < 3 else 1][0]    # the form its own steps start from
-        if i:                               # every other form growing out of its grip after the tower
-            for s in range(1, STEPS - half):
-                shown = flat_display(display(*ends[name]), name, grip, 1) if name in FLAT else display(*ends[name])
-                save('egsf', f'triform/{name}_grow_{s}', game_model(b, None, shown, growing(b, rest[name], grip, s / (STEPS - half))))
-                tint(f'{name}_grow_{s}')
-        for s in (range(1, STEPS) if i > 1 else ()):  # 永晝 and the greatsword have no steps of their own now
+        if i == 0:                          # out of the greatsword's blade
+            for s in range(1, STEPS):
+                k = s / STEPS
+                shown = blended(display(*ends['greatsword']), tower_display(TOWER_SHOWN), span(k, 0, .6))
+                save('egsf', f'triform/{name}_{s}', game_model(b, None, shown, expand(b, rest['greatsword'], k)))
+                tint(f'{name}_{s}')
+        for s in (range(1, STEPS) if i > 1 else ()):  # the greatsword has no steps of its own
             k = ease(s / STEPS)
             now = [p + (q - p) * k for p, q in zip(ends[before], ends[name])]
             shown = display(*now)
@@ -1721,28 +1779,23 @@ def write_pack(b):
                 save('egsf', f'triform/{name}_wave_{n}', game_model(b, waving(FORMS[name], n), display(*ends[name])))
                 tint(f'{name}_wave_{n}')
                 groups.append(({'egsf:form_wave': round(n / WAVES - .03, 2)}, f'{name}_wave_{n}'))
-        if name == 'sword_shield':          # raised while guarding (egsf:form_block)
-            save('egsf', 'triform/sword_shield_block', {'parent': 'egsf:item/triform/sword_shield', 'display': TOWER_RAISED})
-            tint('sword_shield_block')
-            groups.append(({'egsf:form_block': 1}, 'sword_shield_block'))
+        raised = {'sword_shield': TOWER_RAISED, 'greatsword': GREAT_RAISED}.get(name)
+        if raised:                          # while guarding (egsf:form_block)
+            save('egsf', f'triform/{name}_block', {'parent': f'egsf:item/triform/{name}', 'display': raised})
+            tint(f'{name}_block')
+            groups.append(({'egsf:form_block': 1}, f'{name}_block'))
         save(*item.split(':'), {'parent': f'egsf:item/triform/{name}', 'overrides': overrides(name, groups)})
     # dusk, for the off hand; away while it is still on its way there
     dusk = {**{n: None for n in b.parts}, 'dusk': ((0, 0, 0), (0, 0)), 'dusk_orbit': ((0, 0, 0), (0, 0))}
     save('egsf', 'triform/twin_dusk', game_model(b, dusk, display(-9.5, *ends['twin'][1:])))
     tint('twin_dusk')
-    # between 永晝 and 晨昏 dusk grows in the off hand while dawn grows in the
-    # main one, after the tower has drawn in (path())
-    sword = display(-9.5, *ends['twin'][1:])
-    for s in range(1, STEPS):
-        grown = growing(b, dusk, -9.5, (s - half) / (STEPS - half)) if s > half else {'elements': []}
-        save('egsf', f'triform/twin_swap_dusk_{s}', game_model(b, None, sword, {**to_model(b, {}), 'elements': grown['elements']}))
-        tint(f'twin_swap_dusk_{s}')
     def off_hand(other, back):
         """The steps from form number other; from any other form it is away at first."""
         steps = [({'egsf:form_from': max(0, round(other / 10 - .05, 2)), 'egsf:form_morph': round(s / STEPS - .02, 3)}, f'twin_swap_dusk_{STEPS - s if back else s}') for s in range(1, STEPS)]
         away = ({'egsf:form_morph': .01}, 'nothing')
         return [away] + steps if other == 7 else steps + [({'egsf:form_from': .05, **away[0]}, 'nothing')]
-    save('egsf', 'triform_dusk', {'parent': 'egsf:item/triform/twin_dusk', 'overrides': overrides('twin_dusk', off_hand(0, False))})
+    # away during every change; 永晝 no longer hands it over from the shield
+    save('egsf', 'triform_dusk', {'parent': 'egsf:item/triform/twin_dusk', 'overrides': overrides('twin_dusk', [({'egsf:form_morph': .01}, 'nothing')])})
     # the shield on its own, for the off hand; only its looks
     alone = {n: ((lambda m, r: ((m[0] + 9, m[1], m[2]), r))(*FORMS['sword_shield'][n]) if n in SHIELD else None) for n in b.parts}
     shield = game_model(b, alone, SHIELD_SHOWN)
@@ -1760,7 +1813,7 @@ def write_pack(b):
     tint('shield')
     tint('shield_block')
     save('egsf', 'triform_shield', {'parent': 'egsf:item/triform/shield', 'overrides': overrides(
-        'shield', off_hand(7, True) + [({'egsf:form_block': 1}, 'shield_block')])})
+        'shield', [({'egsf:form_morph': .01}, 'nothing'), ({'egsf:form_block': 1}, 'shield_block')])})
     save('egsf', 'triform/nothing', {'textures': {'particle': 'egsf:item/vanguard_triform_f'}, 'elements': []})
 
 

@@ -51,6 +51,9 @@ const VP_SHIELD = 'egsf:triform_shield'
 // Combat's swings so the bash shows; raised while guarding, over everything.
 const VP_TOWER = 'egsf:triform_tower'
 const VP_TOWER_BLOCK = 'egsf:triform_tower_block'
+// 碎星 guarding: hilt up to the right, left hand on the blade (2026-12-21)
+const VP_GREAT = 'egsf:triform_greatsword'
+const VP_GREAT_GUARD = 'egsf:triform_great_guard'
 const VP_HOLD_PRIORITY = 1990
 const VP_CHANGE_TICKS = 16      // the shield is on its way back until then
 // Numbers as in EG_FORM_SETS: 0 永晝, 1 碎星, 2 裂空, then the extra forms, which
@@ -81,7 +84,8 @@ const VP_SKILLS = {
   reap: 'egsf:triform_reap',
   dash: 'egsf:triform_dash',
   counter: 'egsf:triform_counter',
-  starburst: 'egsf:triform_starburst'
+  starburst: 'egsf:triform_starburst',
+  bash: 'egsf:triform_tower_bash'
 }
 const VP_STEPS = {
   sweep: [[8, 0.42]],
@@ -92,7 +96,8 @@ const VP_STEPS = {
   reap: [[8, 0.4]],
   dash: [],
   counter: [[2, 0.3]],
-  starburst: [[8, 0.2], [26, 0.12], [44, 0.12]]
+  starburst: [[8, 0.2], [26, 0.12], [44, 0.12]],
+  bash: [[3, 0.25]]
 }
 // The dash, in ticks after the click: straight ahead at this speed, also in the
 // air, about 7 blocks. Sneaking still keeps the player from falling off an edge.
@@ -137,7 +142,8 @@ function vpGuard(player, time) {
     if (age >= 0 && age < VP_CHANGE_TICKS) hold = carry = false
   }
   const raised = global.EG_FORM_BLOCK(player) === 1
-  const pose = raised ? (tower ? VP_TOWER_BLOCK : VP_BLOCK) : hold ? VP_GUARD : ''
+  const great = !weapon.isEmpty() && String(weapon.getId()) === VP_GREAT
+  const pose = raised ? (tower ? VP_TOWER_BLOCK : great ? VP_GREAT_GUARD : VP_BLOCK) : hold ? VP_GUARD : ''
   vpSetLayer(player, 'guard', 'guarding', pose)
   vpSetLayer(player, 'hold', 'holding', carry && !raised ? VP_TOWER : '')
 }
@@ -264,6 +270,9 @@ function vpWatchSwing(player) {
   const started = left > vpUpswing
   vpUpswing = left
   if (started && String(player.getMainHandItem().getId()) === VP_WHIP) vpWhip(player, left * 50)
+  // 永晝's bash is a move of our own, over Better Combat's: its two-handed
+  // stabs drew the tower back through the body (Project Maintainer, 2026-12-21)
+  if (started && String(player.getMainHandItem().getId()) === VP_GUARD_WEAPON) player.sendData('egsf_triform_bash', {})
 }
 
 function vpWhip(player, blow) {
