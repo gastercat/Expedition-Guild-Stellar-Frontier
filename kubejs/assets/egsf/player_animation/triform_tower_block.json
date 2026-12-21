@@ -1,0 +1,35 @@
+{
+  "name": "triform_tower_block",
+  "author": "Expedition Guild",
+  "description": "Both arms raise \u6c38\u665d's tower shield while guarding (TOWER_RAISED in scripts/art/build_triform.py).",
+  "emote": {
+    "isLoop": "true",
+    "beginTick": 0,
+    "endTick": 3,
+    "returnTick": 3,
+    "stopTick": 5,
+    "degrees": false,
+    "moves": [
+      {
+        "tick": 3,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightArm": {
+          "pitch": -1.25,
+          "yaw": 0.3,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "pitch": -1.25,
+          "yaw": -0.3,
+          "roll": 0
+        }
+      }
+    ]
+  }
+}

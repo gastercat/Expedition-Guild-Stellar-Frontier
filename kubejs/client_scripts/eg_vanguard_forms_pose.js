@@ -47,6 +47,11 @@ const VP_GUARD = 'egsf:triform_guard'
 const VP_BLOCK = 'egsf:triform_block'
 const VP_GUARD_WEAPON = 'egsf:triform_sword'
 const VP_SHIELD = 'egsf:triform_shield'
+// 永晝's tower shield (2026-12-21): both arms hold it in front, under Better
+// Combat's swings so the bash shows; raised while guarding, over everything.
+const VP_TOWER = 'egsf:triform_tower'
+const VP_TOWER_BLOCK = 'egsf:triform_tower_block'
+const VP_HOLD_PRIORITY = 1990
 const VP_CHANGE_TICKS = 16      // the shield is on its way back until then
 // Numbers as in EG_FORM_SETS: 0 永晝, 1 碎星, 2 裂空, then the extra forms, which
 // close into the greatsword first and so share its moves. 7 晨昏 parts like the
@@ -54,10 +59,10 @@ const VP_CHANGE_TICKS = 16      // the shield is on its way back until then
 // 永晝 and 晨昏 both hands keep what they have while it changes.
 const VP_TWIN = 7
 function vpPoseOf(from, to) {
-  if (from === 0 && to === VP_TWIN) return 'swap'
-  if (from === VP_TWIN && to === 0) return 'swap_back'
-  if (from === 0) return to === 2 ? 'undock_back' : 'dock'
-  if (to === 0) return from === 1 ? 'dock_back' : 'undock'
+  // 永晝 is a two-handed tower since 2026-12-21: nothing to bring over from the
+  // left arm, the arms only spread as the tower draws in or grows
+  if (from === 0) return 'spread'
+  if (to === 0) return 'spread_back'
   if (to === VP_TWIN) return 'dock_back'
   if (from === VP_TWIN) return 'dock'
   if (to === 1) return 'spread_back'
@@ -112,9 +117,11 @@ function vpStateOf(player) {
     stack.addAnimLayer(VP_PRIORITY, layer)
     const guard = new VP_LAYER()
     stack.addAnimLayer(VP_GUARD_PRIORITY, guard)
+    const hold = new VP_LAYER()
+    stack.addAnimLayer(VP_HOLD_PRIORITY, hold)
     const skill = new VP_LAYER()
     stack.addAnimLayer(VP_SKILL_PRIORITY, skill)
-    state = { layer: layer, at: -1, guard: guard, guarding: '', skill: skill }
+    state = { layer: layer, at: -1, guard: guard, guarding: '', hold: hold, holding: '', skill: skill }
     vpState.put(stack, state)
   }
   return state
@@ -122,20 +129,27 @@ function vpStateOf(player) {
 
 function vpGuard(player, time) {
   const weapon = player.getMainHandItem()
-  let hold = !weapon.isEmpty() && String(weapon.getId()) === VP_GUARD_WEAPON && String(player.getOffhandItem().getId()) === VP_SHIELD
-  if (hold && weapon.nbt && weapon.nbt.contains('EgMorph')) {
+  const tower = !weapon.isEmpty() && String(weapon.getId()) === VP_GUARD_WEAPON
+  let hold = tower && String(player.getOffhandItem().getId()) === VP_SHIELD
+  let carry = tower
+  if (tower && weapon.nbt && weapon.nbt.contains('EgMorph')) {
     const age = time - Number(weapon.nbt.getLong('EgMorph'))
-    if (age >= 0 && age < VP_CHANGE_TICKS) hold = false
+    if (age >= 0 && age < VP_CHANGE_TICKS) hold = carry = false
   }
   const raised = global.EG_FORM_BLOCK(player) === 1
-  const pose = raised ? VP_BLOCK : hold ? VP_GUARD : ''
+  const pose = raised ? (tower ? VP_TOWER_BLOCK : VP_BLOCK) : hold ? VP_GUARD : ''
+  vpSetLayer(player, 'guard', 'guarding', pose)
+  vpSetLayer(player, 'hold', 'holding', carry && !raised ? VP_TOWER : '')
+}
+
+function vpSetLayer(player, layer, key, pose) {
   if (!pose && !vpState.get(VP_ACCESS.getPlayerAnimLayer(player))) return
   const state = vpStateOf(player)
-  if (pose === state.guarding) return
+  if (pose === state[key]) return
   const animation = pose ? VP_REGISTRY.getAnimation(new VP_RL(pose)) : null
   if (pose && !animation) return
-  state.guard.setAnimation(pose ? new VP_PLAYER(animation) : null)
-  state.guarding = pose
+  state[layer].setAnimation(pose ? new VP_PLAYER(animation) : null)
+  state[key] = pose
 }
 
 function vpSkill(event) {

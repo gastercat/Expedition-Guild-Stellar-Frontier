@@ -4,10 +4,15 @@
 // Switching is in eg_vanguard_forms.js (vfFind, vfStateOf).
 //
 // The loop: blocking and the thrust fill the charge, the sweep spends it.
-// - Sword and shield, hold right click: block. A blocked hit gives 1 charge,
-//   at most one every SK_BLOCK_GAP ticks. A hit within SK_PERFECT ticks of
-//   raising the shield is a perfect block: 2 charges, and the attackers close
-//   by are thrown back and slowed.
+// - Tower shield (永晝, two-handed since 2026-12-21), hold right click: guard,
+//   stopped like 碎星's (skGuardHit). A guarded hit gives 1 charge, at most one
+//   every SK_BLOCK_GAP ticks. One within SK_PERFECT ticks of raising it is a
+//   perfect block: 2 charges, and the attackers close by are thrown back and
+//   slowed. Any guarded hit also sends out a shockwave that hurts but does not
+//   push (Project Maintainer, 2026-12-21) and a small war cry, at most every
+//   SK_TOWER.cooldown ticks. Left click is a shield bash that knocks back.
+//   The bound off-hand shield of the old sword and shield is no longer given;
+//   one left in an off hand from before is taken away like any bound item.
 // - Greatsword, hold right click: guard (Project Maintainer, 2026-12-21, after
 //   the multiplayer test). A hit from the front is stopped (skGuardHit), gives
 //   1 charge, and answers with a counter-cut at once: the sweep's damage for
@@ -87,6 +92,10 @@ const SK_BYPASS = Java.loadClass('net.minecraft.tags.DamageTypeTags').BYPASSES_S
 // 星爆連斬: 16 cuts, one every 3 ticks from the wind-up, each a share of the
 // attack damage, plus perCharge of that for every charge spent. 16 x 0.35 =
 // 5.6 attacks without charge, 8.4 with all five.
+// 永晝's tower: the shockwave's reach and share of the attack damage, the
+// small war cry (eg_vanguard_war_cry.js's taunt, shorter, and a short
+// Regeneration for allies close by), and the bash's knockback.
+const SK_TOWER = { cooldown: 8 * 20, range: 3.5, damage: 0.6, taunt: 4, rally: 6, regen: 3, bash: 0.7 }
 const SK_STAR = { cooldown: 20 * 20, cuts: 16, every: 3, range: 3.5, damage: 0.35, perCharge: 0.1 }
 // The caster's own client moves them: VP_DASH in eg_vanguard_forms_pose.js.
 // ticks: how long the blades cut, a little longer than that for a slow line.
@@ -199,7 +208,7 @@ function vfBindOffhand(player) {
   if (found && found.set[found.index].gun) sbArm(player, held)
   else if (found) skFreshWeapon(held, found)
   const form = found ? found.set[found.index] : {}
-  const wants = form.shield ? SK_SHIELD : form.twin ? SK_DUSK : ''
+  const wants = form.twin ? SK_DUSK : ''
   const off = vfOffhand(player)
   const has = vfIsBound(off)
   if (has && String(off.getId()) === wants) {
@@ -471,9 +480,12 @@ function skSweep(player) {
 // The guard: a hit the vanilla shield rules would block (from the front, not
 // one that bypasses shields) while 碎星 is raised. True means the hurt event is
 // cancelled. Forge's isBlocking never counts it: see the startup script.
+const SK_GUARDS = ['egsf:triform_greatsword', 'egsf:triform_sword']
+
 function skGuardHit(entity, source, amount) {
   if (!entity || !entity.isPlayer() || !entity.isUsingItem()) return false
-  if (String(entity.getUseItem().getId()) !== 'egsf:triform_greatsword') return false
+  const raised = String(entity.getUseItem().getId())
+  if (SK_GUARDS.indexOf(raised) < 0) return false
   if (entity.getTicksUsingItem() < SK_GUARD.delay || source.is(SK_BYPASS)) return false
   const at = source.getSourcePosition()
   if (!at) return false
@@ -483,8 +495,76 @@ function skGuardHit(entity, source, amount) {
   const length = Math.sqrt(dx * dx + dz * dz)
   const look = entity.getViewVector(1)
   if (length > 0 && (dx * look.x() + dz * look.z()) / length >= 0) return false
-  skGuarded(entity, amount)
+  if (raised === 'egsf:triform_sword') skTowerGuarded(entity, amount)
+  else skGuarded(entity, amount)
   return true
+}
+
+// 永晝: charge as the old shield gave it, then the shockwave and the small war cry.
+function skTowerGuarded(player, amount) {
+  const state = vfStateOf(player)
+  const now = player.getServer().getTickCount()
+  if (amount >= 3) player.damageHeldItem('main_hand', Math.min(SK_MAX_WEAR, 1 + Math.floor(amount / 4)))
+  bospCommand(player.level, player.getX(), player.getY() + 1, player.getZ(), 'playsound minecraft:item.shield.block player @a[distance=..16] ~ ~ ~ 1 0.7')
+  if (now - state.blockAt >= SK_BLOCK_GAP) {
+    state.blockAt = now
+    const perfect = player.getTicksUsingItem() <= SK_PERFECT
+    skSetCharge(player, skCharge(player) + (perfect ? 2 : 1))
+    vfShowCharge(player, perfect ? '完美格擋！' : '格擋')
+    if (perfect) skRepel(player)
+  }
+  if (now - (state.waveAt || -SK_TOWER.cooldown) < SK_TOWER.cooldown) return
+  state.waveAt = now
+  skShockwave(player)
+}
+
+// Hurts all around and leaves the mobs where they are; bosses too.
+let skWaving = false                        // the shockwave's own hits are no bash
+function skShockwave(player) {
+  const x = player.getX()
+  const y = player.getY()
+  const z = player.getZ()
+  const uuid = String(player.getStringUuid())
+  const hit = skTargets(player, SK_TOWER.range)
+  skWaving = true
+  try {
+    hit.forEach(mob => skWave(player, mob, uuid))
+  } finally {
+    skWaving = false
+  }
+  skTowerRally(player)
+  bospCommand(player.level, x, y + 0.2, z, `particle minecraft:dust ${skColour(player)} 1.6 ~ ~ ~ 1.6 0.05 1.6 0 60 force`)
+  bospCommand(player.level, x, y + 0.2, z, 'particle minecraft:sonic_boom ~ ~0.8 ~ 0 0 0 0 1 force')
+  bospCommand(player.level, x, y, z, 'playsound minecraft:entity.warden.sonic_boom player @a[distance=..24] ~ ~ ~ 0.5 1.4')
+  bospCommand(player.level, x, y, z, 'playsound minecraft:item.goat_horn.sound.0 player @a[distance=..32] ~ ~ ~ 0.6 1.3')
+  vfShowCharge(player, `震波：${hit.length} 隻轉向你`)
+}
+
+function skWave(player, mob, uuid) {
+  const before = mob.getDeltaMovement()
+  skHit(player, mob, SK_TOWER.damage)
+  mob.setDeltaMovement(before)              // no push (Project Maintainer, 2026-12-21)
+  mob.hurtMarked = true
+  if (shouldTaunt(mob, player)) startTaunt(mob, player, uuid, SK_TOWER.taunt)
+}
+
+function skTowerRally(player) {
+  player.level.getEntitiesWithin(player.getBoundingBox().inflate(SK_TOWER.rally)).forEach(ally => {
+    if (ally.isPlayer() && ally.isAlive() && !ally.isSpectator()) ally.potionEffects.add('minecraft:regeneration', SK_TOWER.regen * 20, 0)
+  })
+}
+
+// A shield bash knocks back what it hits; bosses stay put.
+function skBash(mob, source) {
+  const player = source.getActual()
+  if (!player || !player.isPlayer() || String(source.getType()) !== 'player' || mob.isPlayer()) return
+  if (skWaving || String(player.getMainHandItem().getId()) !== 'egsf:triform_sword' || bospIsBoss(mob)) return
+  if (vfStateOf(player).busy > player.getServer().getTickCount()) return
+  bospLater(player, 1, () => {
+    if (!mob.isAlive()) return
+    mob.knockback(SK_TOWER.bash, player.getX() - mob.getX(), player.getZ() - mob.getZ())
+    mob.hurtMarked = true
+  })
 }
 
 function skGuarded(player, amount) {
@@ -1108,6 +1188,7 @@ EntityEvents.hurt(event => {
 })
 EntityEvents.hurt(event => skGuard('charge', () => skFought(event.getEntity(), event.getSource())))
 EntityEvents.hurt(event => skGuard('fire', () => skKindle(event.getEntity(), event.getSource())))
+EntityEvents.hurt(event => skGuard('bash', () => skBash(event.getEntity(), event.getSource())))
 EntityEvents.death('minecraft:player', event => skGuard('death', () => skDropBound(event.entity)))
 // cancel() ends the handler by throwing, so it stays outside try/catch
 EntityEvents.spawned('minecraft:item_display', event => {
