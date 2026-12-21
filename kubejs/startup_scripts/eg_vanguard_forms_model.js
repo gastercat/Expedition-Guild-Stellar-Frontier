@@ -15,7 +15,9 @@
 // In switching order. damage + 1 and speed + 4 are what the player gets.
 global.EG_FORM_SETS = [
   [
-    { id: 'egsf:triform_sword', name: '永晝', source: 'Ch1 登記前鋒', shield: true, note: '右鍵舉盾，擋下攻擊累積充能', click: 'minecraft:item.armor.equip_iron player @a[distance=..12] ~ ~ ~ 1 0.9', damage: 12.75, speed: -2.4 },
+    // 永晝 is a two-handed tower shield since 2026-12-21 (Project Maintainer, after
+    // the multiplayer test): shield bashes, slower and heavier, 18.33 x 1.2 = 22.
+    { id: 'egsf:triform_sword', name: '永晝', source: 'Ch1 登記前鋒', tower: true, note: '按住右鍵舉盾，擋下攻擊會放出震波', click: 'minecraft:item.armor.equip_iron player @a[distance=..12] ~ ~ ~ 1 0.9', damage: 17.33, speed: -2.8 },
     { id: 'egsf:triform_greatsword', name: '碎星', source: 'Ch1 登記前鋒', note: '按住右鍵格擋並反劈，蹲下右鍵橫掃', click: 'minecraft:block.anvil.place player @a[distance=..12] ~ ~ ~ 0.35 1.7', damage: 21, speed: -3 },
     { id: 'egsf:triform_spear', name: '裂空', source: 'Ch2 公會配給', note: '右鍵突刺，把敵人抓過來', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.1', damage: 15.92, speed: -2.7 },
     // the first extra form (Project Maintainer, 2026-12-19): from the Chapter 5
@@ -77,9 +79,9 @@ ItemEvents.modelProperties(event => {
 
 // The raised shield has its own place in both views.
 ItemEvents.modelProperties(event => {
-  event.register('egsf:triform_shield', 'egsf:form_block', (stack, level, entity, seed) => {
+  ['egsf:triform_shield', 'egsf:triform_sword', 'egsf:triform_greatsword'].forEach(id => event.register(id, 'egsf:form_block', (stack, level, entity, seed) => {
     return global.EG_FORM_BLOCK ? global.EG_FORM_BLOCK(entity) : 0
-  })
+  }))
 })
 
 // The weapons are plain swords: damage and speed come from the NBT the switch
@@ -100,7 +102,11 @@ function vfRegisterWeapon(event, id, damage, speed) {
 // in eg_dragon_soul_armor.js. It belongs to the weapon and only exists in the
 // off hand (server_scripts/eg_vanguard_forms_skills.js).
 StartupEvents.registry('item', event => {
-  vfRegisterWeapon(event, 'egsf:triform_sword', 12.75, -2.4)
+  // 永晝 guards like 碎星 below: the use gives the pose, skGuardHit stops the hit.
+  vfRegisterWeapon(event, 'egsf:triform_sword', 17.33, -2.8)
+    .useAnimation('block')
+    .useDuration(stack => 72000)
+    .use((level, player, hand) => true)
   // 碎星 guards while right click is held (Project Maintainer, 2026-12-21). The
   // use only gives the BLOCK pose: Forge's isBlocking still asks for
   // SHIELD_BLOCK, so the hit is stopped by server_scripts/

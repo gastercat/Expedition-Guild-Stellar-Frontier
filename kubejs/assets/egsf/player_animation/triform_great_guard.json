@@ -1,0 +1,41 @@
+{
+  "name": "triform_great_guard",
+  "author": "Expedition Guild",
+  "description": "\u788e\u661f's guard: the hilt raised up to the right, the left hand on the flat, the blade across from top right to bottom left (Project Maintainer, 2026-12-21). Played by kubejs/client_scripts/eg_vanguard_forms_pose.js; the item is placed for these arms (TOWER_SHOWN / TOWER_RAISED / GREAT_RAISED in scripts/art/build_triform.py), so change both together.",
+  "emote": {
+    "isLoop": "true",
+    "beginTick": 0,
+    "endTick": 3,
+    "returnTick": 3,
+    "stopTick": 5,
+    "degrees": false,
+    "moves": [
+      {
+        "tick": 3,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightArm": {
+          "x": -5.0,
+          "y": 2.0,
+          "z": 0.0,
+          "pitch": -2.0,
+          "yaw": 0.45,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "x": 5.0,
+          "y": 2.0,
+          "z": 0.0,
+          "pitch": -1.2,
+          "yaw": -0.7,
+          "roll": 0
+        }
+      }
+    ]
+  }
+}

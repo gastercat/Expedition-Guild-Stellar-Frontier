@@ -1,1 +1,1 @@
-{"parent":"egsf:item/triform/twin_9","textures":{"0":"egsf:item/vanguard_triform_c","1":"egsf:item/vanguard_triform_c_light","particle":"egsf:item/vanguard_triform_c","2":"egsf:item/vanguard_twin_c","3":"egsf:item/vanguard_twin_c_light"}}
+{"parent":"egsf:item/triform/twin_9","textures":{"0":"egsf:item/vanguard_triform_c","1":"egsf:item/vanguard_triform_c_light","particle":"egsf:item/vanguard_triform_c","4":"egsf:item/vanguard_tower_c","5":"egsf:item/vanguard_tower_c_light","2":"egsf:item/vanguard_twin_c","3":"egsf:item/vanguard_twin_c_light"}}

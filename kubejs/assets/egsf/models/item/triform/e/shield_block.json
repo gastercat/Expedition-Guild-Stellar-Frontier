@@ -1,1 +1,1 @@
-{"parent":"egsf:item/triform/shield_block","textures":{"0":"egsf:item/vanguard_triform_e","1":"egsf:item/vanguard_triform_e_light","particle":"egsf:item/vanguard_triform_e"}}
+{"parent":"egsf:item/triform/shield_block","textures":{"0":"egsf:item/vanguard_triform_e","1":"egsf:item/vanguard_triform_e_light","particle":"egsf:item/vanguard_triform_e","4":"egsf:item/vanguard_tower_e","5":"egsf:item/vanguard_tower_e_light"}}

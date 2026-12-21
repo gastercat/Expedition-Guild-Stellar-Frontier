@@ -1,7 +1,7 @@
 """The Vanguard's transforming weapon, one set of parts in three forms.
 
 Usage, from the repo root (needs Pillow and numpy; run without -I):
-  python3 scripts/art/build_triform.py <forms sheet> <crossbow sheet> <output folder> [--pack]
+  python3 scripts/art/build_triform.py <forms sheet> <crossbow sheet> <tower sheet> <output folder> [--pack]
 
 For looking at the idea before it goes in the game (docs/design/
 11_EGSF_Guild_Arsenal.md §2 三變形神兵). --pack also writes it into kubejs/ for
@@ -322,7 +322,7 @@ def flat(b, rgb, points, centre, axis_edge=None):
     return at, cells(cover, .45), 8 + left * CELL / D, 8 - up * CELL / D
 
 
-def build(path, second):
+def build(path, second, third=None):
     sheet = Image.open(path).convert('RGB')
     assert sheet.size == (1672, 941), sheet.size
     raw = np.array(sheet)
@@ -430,6 +430,8 @@ def build(path, second):
     draw_reaper(b)
     draw_crossbow(b, second)
     draw_twins(b)
+    if third:
+        draw_tower(b, third)
     return b
 
 
@@ -894,6 +896,83 @@ def twin_sheets(b, tier):
     return sheet, frames
 
 
+# ---- 永晝 as a two-handed tower shield (Project Maintainer, 2026-12-21, after
+# the multiplayer test). Sampled from .claude/art-briefs/vanguard_triform/
+# tower_shield.webp (1536x1024, front view on the left, side view on the right,
+# plain background), on a texture of its own like the twins: the main sheet is
+# full. Its colours are ramp colours, so the tiers recolour it like the rest.
+TOWER_HIGH = 26                             # model units from the crown to the foot
+TOWER_TOP = 21                              # model y of the crown
+TOWER = {'tower': ((0, 0, 0), (0, 0))}         # 永晝's pose, the tower alone
+# Held in both hands in front and a little to the left, face ahead, with the
+# arms of player_animation/triform_tower(_block).json; bigger than a vanilla
+# shield, from about the feet to the head (Project Maintainer in game and a
+# sheet of poses, 2026-12-21, .claude/art-briefs/vanguard_triform/
+# tower_poses.webp). Third person worked out from those arm angles so the tower
+# stands upright 4 units clear of the body, and the bash (triform_tower_bash)
+# never goes nearer than 2.5; first person low under the crosshair, raised to
+# it while guarding.
+TOWER_SHOWN = {'thirdperson_righthand': {'rotation': [-135.84, 25.78, -180.0], 'translation': [-3.621, 2.646, -1.96], 'scale': [1.15] * 3},
+               'firstperson_righthand': {'rotation': [0, 175, 0], 'translation': [-6, -7, -4], 'scale': [.75] * 3}}
+TOWER_RAISED = {'thirdperson_righthand': {'rotation': [-152.24, 22.79, 177.47], 'translation': [-3.359, .628, -2.279], 'scale': [1.15] * 3},
+                'firstperson_righthand': {'rotation': [0, 175, 0], 'translation': [-3, 0, -6], 'scale': [.75] * 3}}
+# 碎星 guarding (player_animation/triform_great_guard.json): the hilt up to the
+# right, the blade across to the bottom left, its flat ahead; the same in first
+# person (Project Maintainer, 2026-12-21).
+GREAT_RAISED = {'thirdperson_righthand': {'rotation': [162.78, -17.78, 50.76], 'translation': [-18.396, -14.693, 8.128], 'scale': [1.3] * 3},
+                'firstperson_righthand': {'rotation': [8.48, -9.31, 132.68], 'translation': [-6.34, 7.64, -6.57], 'scale': [.55] * 3}}
+
+
+def draw_tower(b, path):
+    """The tower shield as part 'tower' of b; its own sheet is b.tower."""
+    b.tower = t = Parts()
+    rgb = np.array(Image.open(path).convert('RGB'))
+    assert rgb.shape[:2] == (1024, 1536), rgb.shape
+    mask = np.abs(rgb.astype(int) - rgb[0, 0].astype(int)).max(-1) > 22
+    mask[:, 1000:] = False                  # the side view
+    ys, xs = np.nonzero(mask)
+    x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+    c = (x0 + x1) / 2
+    # the left half mirrored onto the right, for a clean, even shield
+    for d in range(int(c - x0) + 2):
+        rgb[:, int(c + d)], mask[:, int(c + d)] = rgb[:, int(c - 1 - d)], mask[:, int(c - 1 - d)]
+    # the violet and blue crystals are light: painted in the light's own ramp,
+    # which pick keeps as it is (it only knows bright blue light by itself)
+    hsv = np.array(Image.fromarray(rgb).convert('HSV')).astype(int)
+    crystal = (hsv[..., 0] >= 140) & (hsv[..., 0] <= 215) & (hsv[..., 1] > 60) & (hsv[..., 2] > 115)
+    step = np.digitize(hsv[..., 2], (120, 170, 215))
+    rgb[crystal] = np.array(RAMPS['energy'], 'uint8')[step[crystal]]
+    unit = (y1 - y0) / TOWER_HIGH
+    wide = 2 * math.ceil((x1 - x0) / unit / 2)                  # whole units, even
+    left_px = round(c - wide / 2 * unit)
+    crop = (slice(y0, y0 + round(TOWER_HIGH * unit)), slice(left_px, left_px + round(wide * unit)))
+    texels, cover, glow = clean(rgb[crop], mask[crop], wide * D, TOWER_HIGH * D)
+    at = t.put(texels, glow & (cover > .4))
+    grid = cells(cover, .45)
+    gold = np.zeros(cover.shape)
+    for colour in RAMPS['gold']:
+        gold += (np.abs(texels - colour).max(-1) < 1) * (cover > .45)
+    left = 8 - wide / 2
+    t.relief('tower', grid, at, left, TOWER_TOP, .7)             # the plates
+    t.relief('tower', cells(gold, .5), at, left, TOWER_TOP, 1.05)  # the gold frame stands out
+    t.shine('tower', at, (wide * D, TOWER_HIGH * D), left, TOWER_TOP, 1.09)
+    b.parts['tower'] = [{**e, 'tower': True} for e in t.parts['tower']]
+
+
+def tower_sheet(b, tier):
+    """The tower shield's texture and its light frames in a tier's colours."""
+    main = (b.sheet, b.light, getattr(b, 'frames', None))
+    b.sheet, b.light, b.frames = b.tower.sheet, b.tower.light, {}
+    try:
+        return tier_sheet(b, tier), light_frames(b, tier)
+    finally:
+        b.sheet, b.light = main[0], main[1]
+        if main[2] is None:
+            del b.frames
+        else:
+            b.frames = main[2]
+
+
 def ease(t):
     return t * t * (3 - 2 * t)
 
@@ -908,7 +987,7 @@ BOW = ('stock', 'arm_left', 'arm_right', 'bolt', 'core', 'string_left', 'string_
 PIVOT = {'upper_left': (4, 12, 8), 'upper_right': (12, 12, 8), 'lower_left': (5, 2, 8), 'lower_right': (11, 2, 8),
          'spine': (8, 8, 8), 'sun': (8, 8, 8), 'blade': (8, 8, 8), 'hilt': (8, 8, 8), 'chain': (8, 8, 8),
          'claw_left': (6.5, 9, 8), 'claw_right': (9.5, 9, 8), **{n: (8, 8, 8) for n in ('wing_up', 'wing_down', 'grip', 'bar', 'ring', 'reaper', 'mast', *BOW, *(f'flag_{i}' for i in range(FLAG_LONG)))}, **{f'link_{i}': (8, 8, 8) for i in range(LINKS)},
-         **{n: (8, 0, 8) for n in ('dawn', 'dusk')}, **{f'{n}_orbit': (8, 0, 8) for n in ORBIT}}
+         **{n: (8, 0, 8) for n in ('dawn', 'dusk')}, **{f'{n}_orbit': (8, 0, 8) for n in ORBIT}, 'tower': (8, 8, 8)}
 HIDDEN = None
 TWIN = ('dawn', 'dusk', 'dawn_orbit', 'dusk_orbit')
 SHIELD = ('upper_left', 'upper_right', 'lower_left', 'lower_right', 'spine', 'sun', 'claw_left', 'claw_right')
@@ -954,7 +1033,7 @@ FORMS = {
         **{n: HIDDEN for n in (*SHIELD, 'blade', 'hilt', 'chain')},
         'dawn': ((0, 0, 0), (0, 0)), 'dawn_orbit': ((0, 0, 0), (0, 0))},
 }
-NEW = (*TWIN, 'wing_up', 'wing_down', 'grip', 'bar', 'ring', 'reaper', 'mast', *BOW, *(f'flag_{i}' for i in range(FLAG_LONG)), *(f'link_{i}' for i in range(LINKS)))
+NEW = (*TWIN, 'tower', 'wing_up', 'wing_down', 'grip', 'bar', 'ring', 'reaper', 'mast', *BOW, *(f'flag_{i}' for i in range(FLAG_LONG)), *(f'link_{i}' for i in range(LINKS)))
 for poses in FORMS.values():
     for name in NEW:
         poses.setdefault(name, HIDDEN)
@@ -1266,7 +1345,7 @@ def to_model(b, poses):
                 j['rotation'] = {'origin': [round(float(v), 3) for v in p['rotation']['origin']], 'axis': p['rotation']['axis'], 'angle': p['rotation']['angle']}
             if p['glow']:
                 j['forge_data'] = {'block_light': 15, 'sky_light': 15}
-            j['faces'] = {s: {'uv': [v * 16 / ATLAS for v in uv], 'texture': ('#3' if e.get('light') else '#2') if e.get('own') else '#1' if e.get('light') else '#0', **({'rotation': r * 90} if r else {})} for s, (uv, r) in p['faces'].items()}
+            j['faces'] = {s: {'uv': [v * 16 / ATLAS for v in uv], 'texture': ('#5' if e.get('light') else '#4') if e.get('tower') else ('#3' if e.get('light') else '#2') if e.get('own') else '#1' if e.get('light') else '#0', **({'rotation': r * 90} if r else {})} for s, (uv, r) in p['faces'].items()}
             elements.append(j)
     return {'credit': 'Expedition Guild, scripts/art/build_triform.py', 'texture_size': [ATLAS, ATLAS], 'textures': {'0': 'triform', '1': 'triform_light'}, 'elements': elements}
 
@@ -1275,7 +1354,7 @@ def to_model(b, poses):
 TIMING = {'upper_left': (.1, .9), 'upper_right': (.1, .9), 'lower_left': (.2, .85), 'lower_right': (.2, .85),
           'spine': (0, .55), 'sun': (.45, 1), 'blade': (0, .7), 'hilt': (0, .5), 'chain': (.8, 1), 'claw_left': (.3, .9), 'claw_right': (.3, .9),
           'wing_up': (.2, .9), 'wing_down': (.2, .9), 'grip': (0, 1), 'bar': (0, 1), 'ring': (0, 1), 'reaper': (.3, .95), 'mast': (.1, .8), **{n: (.3, .9) for n in BOW},
-          'core': (.45, 1), **{n: (.2, .8) for n in TWIN}, 'dusk': (.35, 1),
+          'core': (.45, 1), **{n: (.2, .8) for n in TWIN}, 'dusk': (.35, 1), 'tower': (.2, .8),
           **{f'flag_{i}': (.4, .7 + .025 * i) for i in range(FLAG_LONG)}, **{f'link_{i}': (.8, 1) for i in range(LINKS)}}
 
 
@@ -1444,14 +1523,84 @@ def flat_display(shown, form, grip, k):
     return shown
 
 
+def clipped_x(elements, low, high):
+    """The boxes between two x, cut where they cross them; a box with a turned
+    face shows only when it is all inside."""
+    out = []
+    for e in elements:
+        x0, x1 = e['from'][0], e['to'][0]
+        a, z = max(x0, low), min(x1, high)
+        if z - a < .05:
+            continue
+        if a > x0 or z < x1:
+            if 'rotation' in e or any('rotation' in f for f in e['faces'].values()):
+                continue
+            e = {**e, 'from': [a, e['from'][1], e['from'][2]], 'to': [z, e['to'][1], e['to'][2]], 'faces': dict(e['faces'])}
+            for side in ('south', 'north', 'up', 'down'):
+                if side in e['faces']:
+                    f = e['faces'][side]
+                    u0, v0, u1, v1 = f['uv']
+                    each = (u1 - u0) / (x1 - x0)
+                    # the north face runs from +x, the others from -x
+                    cut = (u0 + (x1 - z) * each, u1 - (a - x0) * each) if side == 'north' else (u0 + (a - x0) * each, u1 - (x1 - z) * each)
+                    e['faces'][side] = {**f, 'uv': [cut[0], v0, cut[1], v1]}
+            f = e['faces'].get('south')
+            if f:                                   # no looking into the cut
+                u0, v0, u1, v1 = f['uv']
+                for side, cut, u in (('west', a > x0, u0), ('east', z < x1, u1 - 16 / ATLAS)):
+                    if cut:
+                        e['faces'][side] = {'uv': [u, v0, u + 16 / ATLAS, v1], 'texture': f['texture']}
+        out.append(e)
+    return out
+
+
+def expand(b, great, t):
+    """碎星 opening into the tower (Project Maintainer, 2026-12-21: out of the
+    blade): a strip of the tower the width of the blade, then wider to its full
+    width, while the greatsword goes; t from 0 to 1."""
+    tower = to_model(b, TOWER)['elements']
+    middle, half = TOWER_TOP - TOWER_HIGH / 2, TOWER_HIGH / 2
+    tall = 6 + (half - 6) * span(t, .05, .5)
+    wide = 1.2 + 7.3 * span(t, .15, .9)
+    body = clipped(tower, middle - tall, middle + tall) if t > .05 else []
+    body = clipped_x(body, 8 - wide, 8 + wide)
+    if t < .4:
+        body += to_model(b, great)['elements']
+    return {**to_model(b, {}), 'elements': body}
+
+
+def blended(a, b, k):
+    """A display k of the way from a to b, turning the short way round."""
+    out = {n: (a if k < .5 else b)[n] for n in a if n not in HAND}
+    for context in HAND:
+        p, q = a[context], b[context]
+        m = turned_between(turned_by(p), turned_by(q), k)
+        angles = (math.atan2(-m[1, 2], m[2, 2]), math.asin(np.clip(m[0, 2], -1, 1)), math.atan2(-m[0, 1], m[0, 0]))
+        out[context] = {'rotation': [round(math.degrees(v), 2) for v in angles],
+                        'translation': [round(p['translation'][i] + (q['translation'][i] - p['translation'][i]) * k, 3) for i in range(3)],
+                        'scale': [round(p['scale'][0] + (q['scale'][0] - p['scale'][0]) * k, 4)] * 3}
+    return out
+
+
+def growing(b, poses, grip, share):
+    """The model of a form grown out of its grip by share (0-1), cut flat."""
+    model = to_model(b, poses)
+    low, high = extent(model)
+    bottom, top = grip - (grip - low) * share - .01, grip + (high - grip) * share + .01
+    # a box with a turned face cannot be cut: it shows once it is all inside
+    turned = [e for e in model['elements'] if 'rotation' in e or any('rotation' in f for f in e['faces'].values())]
+    whole = [e for e in turned if e['from'][1] >= bottom and e['to'][1] <= top]
+    model['elements'] = clipped([e for e in model['elements'] if e not in turned], bottom, top) + whole
+    return model
+
+
 def path(a, b):
     """The 14 step models for a change from form a to form b (numbers in GAME_FORMS).
     The greatsword is the hub: an extra form closes into it and opens again, so
     each needs only its own steps."""
     names = [n for n, _, _ in GAME_FORMS]
-    own = {(0, 7): 7, (0, 1): 1, (1, 2): 2, (2, 0): 0, **{(1, n): n for n in range(3, len(names))}}
-    if (a, b) == (0, 7):
-        return [f'twin_swap_{s}' for s in range(1, STEPS)]
+    # 永晝 (the tower shield since 2026-12-21) opens out of the greatsword's blade
+    own = {(1, 0): 0, (1, 2): 2, **{(1, n): n for n in range(3, len(names))}}
     if (a, b) in own:
         return [f'{names[own[a, b]]}_{s}' for s in range(1, STEPS)]
     if (b, a) in own:
@@ -1533,10 +1682,11 @@ def extent(model):
 
 def game_model(b, poses, shown, m=None):
     m = m or to_model(b, poses)
-    m['textures'] = {'0': 'egsf:item/vanguard_triform_f', '1': 'egsf:item/vanguard_triform_f_light', 'particle': 'egsf:item/vanguard_triform_f'}
+    m['textures'] = {'0': 'egsf:item/vanguard_triform_f', '1': 'egsf:item/vanguard_triform_f_light', 'particle': 'egsf:item/vanguard_triform_f',
+                     '4': 'egsf:item/vanguard_tower_f', '5': 'egsf:item/vanguard_tower_f_light'}
     m['gui_light'] = 'front'
     used = [v for e in m['elements'] for v in e['from'] + e['to']]
-    assert -16 <= min(used) and max(used) <= 32, ('out of range', min(used), max(used))
+    assert not used or -16 <= min(used) and max(used) <= 32, ('out of range', min(used), max(used))
     m['display'] = shown
     return m
 
@@ -1553,7 +1703,9 @@ def write_pack(b):
             json.dump(model, f, separators=(',', ':'))
     def textures(tier, model=''):
         name, twin = 'egsf:item/vanguard_triform_' + tier.lower(), 'egsf:item/vanguard_twin_' + tier.lower()
-        return {'0': name, '1': name + '_light', 'particle': name, **({'2': twin, '3': twin + '_light'} if model.startswith('twin') else {})}
+        tower = 'egsf:item/vanguard_tower_' + tier.lower()
+        return {'0': name, '1': name + '_light', 'particle': name, '4': tower, '5': tower + '_light',
+                **({'2': twin, '3': twin + '_light'} if model.startswith('twin') else {})}
     for tier in (*OPEN, *OWN.values()):
         texture = f'{root}/egsf/textures/item/vanguard_triform_{tier.lower()}'
         Image.fromarray(tier_sheet(b, tier)).save(f'{texture}.png')
@@ -1564,6 +1716,14 @@ def write_pack(b):
     for tier in OPEN[OPEN.index(FLOOR['twin']):]:
         sheet, frames = twin_sheets(b, tier)
         texture = f'{root}/egsf/textures/item/vanguard_twin_{tier.lower()}'
+        Image.fromarray(sheet).save(f'{texture}.png')
+        Image.fromarray(np.vstack(frames)).save(f'{texture}_light.png')
+        with open(f'{texture}_light.png.mcmeta', 'w') as f:
+            json.dump({'animation': {'frametime': 2, 'interpolate': True}}, f, indent=2)
+            f.write('\n')
+    for tier in OPEN:
+        sheet, frames = tower_sheet(b, tier)
+        texture = f'{root}/egsf/textures/item/vanguard_tower_{tier.lower()}'
         Image.fromarray(sheet).save(f'{texture}.png')
         Image.fromarray(np.vstack(frames)).save(f'{texture}_light.png')
         with open(f'{texture}_light.png.mcmeta', 'w') as f:
@@ -1581,13 +1741,21 @@ def write_pack(b):
             for when, model in ([({}, name)] if n else []) + groups:
                 found.append({'predicate': {**level, **when}, 'model': f'egsf:item/triform/{coloured(model, n)}'})
         return found
-    rest = {'sword_shield': {**{n: None for n in SHIELD}, **change(2, 1), **{n: None for n in SHIELD}},
+    rest = {'sword_shield': TOWER,
             'greatsword': FORMS['greatsword'], 'claw_spear': FORMS['claw_spear'], 'chain_blade': FORMS['chain_blade'],
             'banner_spear': waving(FORMS['banner_spear'], 0), 'scythe': FORMS['scythe'], 'crossbow': FORMS['crossbow'], 'twin': FORMS['twin']}
     ends = {n: (grip, *extent(to_model(b, rest[n]))) for n, _, grip in GAME_FORMS}
+    def tower_display(shown):
+        return {**display(*ends['sword_shield']), **shown}
     for i, (name, item, grip) in enumerate(GAME_FORMS):
         before = GAME_FORMS[i - 1 if i < 3 else 1][0]    # the form its own steps start from
-        for s in range(1, STEPS):
+        if i == 0:                          # out of the greatsword's blade
+            for s in range(1, STEPS):
+                k = s / STEPS
+                shown = blended(display(*ends['greatsword']), tower_display(TOWER_SHOWN), span(k, 0, .6))
+                save('egsf', f'triform/{name}_{s}', game_model(b, None, shown, expand(b, rest['greatsword'], k)))
+                tint(f'{name}_{s}')
+        for s in (range(1, STEPS) if i > 1 else ()):  # the greatsword has no steps of its own
             k = ease(s / STEPS)
             now = [p + (q - p) * k for p, q in zip(ends[before], ends[name])]
             shown = display(*now)
@@ -1595,7 +1763,7 @@ def write_pack(b):
                 flat_display(shown, name, now[0], k)
             save('egsf', f'triform/{name}_{s}', game_model(b, change((i - 1) % 3 if i < 3 else i, s / STEPS), shown))
             tint(f'{name}_{s}')
-        still = flat_display(display(*ends[name]), name, grip, 1) if name in FLAT else display(*ends[name])
+        still = flat_display(display(*ends[name]), name, grip, 1) if name in FLAT else tower_display(TOWER_SHOWN) if i == 0 else display(*ends[name])
         save('egsf', f'triform/{name}', game_model(b, rest[name], still))
         tint(name)
         groups = [({'egsf:form_from': max(0, round(a / 10 - .05, 2)), 'egsf:form_morph': round(s / STEPS - .02, 3)}, model)
@@ -1611,26 +1779,23 @@ def write_pack(b):
                 save('egsf', f'triform/{name}_wave_{n}', game_model(b, waving(FORMS[name], n), display(*ends[name])))
                 tint(f'{name}_wave_{n}')
                 groups.append(({'egsf:form_wave': round(n / WAVES - .03, 2)}, f'{name}_wave_{n}'))
+        raised = {'sword_shield': TOWER_RAISED, 'greatsword': GREAT_RAISED}.get(name)
+        if raised:                          # while guarding (egsf:form_block)
+            save('egsf', f'triform/{name}_block', {'parent': f'egsf:item/triform/{name}', 'display': raised})
+            tint(f'{name}_block')
+            groups.append(({'egsf:form_block': 1}, f'{name}_block'))
         save(*item.split(':'), {'parent': f'egsf:item/triform/{name}', 'overrides': overrides(name, groups)})
     # dusk, for the off hand; away while it is still on its way there
     dusk = {**{n: None for n in b.parts}, 'dusk': ((0, 0, 0), (0, 0)), 'dusk_orbit': ((0, 0, 0), (0, 0))}
     save('egsf', 'triform/twin_dusk', game_model(b, dusk, display(-9.5, *ends['twin'][1:])))
     tint('twin_dusk')
-    # between 永晝 and 晨昏 each hand changes by itself
-    sword = display(-9.5, *ends['twin'][1:])
-    for s in range(1, STEPS):
-        k = ease(s / STEPS)
-        shown = display(*(p + (q - p) * k for p, q in zip(ends['sword_shield'], ends['twin'])))
-        save('egsf', f'triform/twin_swap_{s}', game_model(b, None, shown, swap(b, 'dawn', s / STEPS)))
-        tint(f'twin_swap_{s}')
-        save('egsf', f'triform/twin_swap_dusk_{s}', game_model(b, None, swap_display(sword, k), swap(b, 'dusk', s / STEPS)))
-        tint(f'twin_swap_dusk_{s}')
     def off_hand(other, back):
         """The steps from form number other; from any other form it is away at first."""
         steps = [({'egsf:form_from': max(0, round(other / 10 - .05, 2)), 'egsf:form_morph': round(s / STEPS - .02, 3)}, f'twin_swap_dusk_{STEPS - s if back else s}') for s in range(1, STEPS)]
         away = ({'egsf:form_morph': .01}, 'nothing')
         return [away] + steps if other == 7 else steps + [({'egsf:form_from': .05, **away[0]}, 'nothing')]
-    save('egsf', 'triform_dusk', {'parent': 'egsf:item/triform/twin_dusk', 'overrides': overrides('twin_dusk', off_hand(0, False))})
+    # away during every change; 永晝 no longer hands it over from the shield
+    save('egsf', 'triform_dusk', {'parent': 'egsf:item/triform/twin_dusk', 'overrides': overrides('twin_dusk', [({'egsf:form_morph': .01}, 'nothing')])})
     # the shield on its own, for the off hand; only its looks
     alone = {n: ((lambda m, r: ((m[0] + 9, m[1], m[2]), r))(*FORMS['sword_shield'][n]) if n in SHIELD else None) for n in b.parts}
     shield = game_model(b, alone, SHIELD_SHOWN)
@@ -1648,22 +1813,24 @@ def write_pack(b):
     tint('shield')
     tint('shield_block')
     save('egsf', 'triform_shield', {'parent': 'egsf:item/triform/shield', 'overrides': overrides(
-        'shield', off_hand(7, True) + [({'egsf:form_block': 1}, 'shield_block')])})
+        'shield', [({'egsf:form_morph': .01}, 'nothing'), ({'egsf:form_block': 1}, 'shield_block')])})
     save('egsf', 'triform/nothing', {'textures': {'particle': 'egsf:item/vanguard_triform_f'}, 'elements': []})
 
 
 # ---- pictures ------------------------------------------------------------------
 
 def main():
-    out = sys.argv[3]
+    out = sys.argv[4]
     os.makedirs(out, exist_ok=True)
-    b = build(*sys.argv[1:3])
+    b = build(*sys.argv[1:4])
     Image.fromarray(tier_sheet(b, 'F')).save(f'{out}/triform.png')
     tier = ['F']
     sheets = {n: tier_sheet(b, n) for n in TIERS}
     twins = {n: twin_sheets(b, 'C' if n in ('C', *OWN.values()) else 'D') for n in TIERS}
+    towers = {n: tower_sheet(b, n) for n in OPEN}
     preview_weapon.texture = lambda model, key: {'#0': lambda: sheets[tier[0]], '#1': lambda: light_frames(b, tier[0])[2],
-                                                 '#2': lambda: twins[tier[0]][0], '#3': lambda: twins[tier[0]][1][2]}[key]()
+                                                 '#2': lambda: twins[tier[0]][0], '#3': lambda: twins[tier[0]][1][2],
+                                                 '#4': lambda: towers.get(tier[0], towers['C'])[0], '#5': lambda: towers.get(tier[0], towers['C'])[1][2]}[key]()
     counts = {n: len(p) for n, p in b.parts.items()}
     print('boxes per part', counts, 'total', sum(counts.values()), 'sheet rows', b.y + b.row)
     with open(f'{out}/triform.png', 'rb') as f:
@@ -1709,8 +1876,8 @@ def main():
 
 
 if __name__ == '__main__':
-    if len(sys.argv) not in (4, 5):
+    if len(sys.argv) not in (5, 6):
         sys.exit(__doc__)
     main()
     if '--pack' in sys.argv:
-        write_pack(build(*sys.argv[1:3]))
+        write_pack(build(*sys.argv[1:4]))

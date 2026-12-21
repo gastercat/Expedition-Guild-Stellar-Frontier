@@ -1,0 +1,41 @@
+{
+  "name": "triform_tower_block",
+  "author": "Expedition Guild",
+  "description": "Raises \u6c38\u665d's tower shield while guarding, the body behind it. Played by kubejs/client_scripts/eg_vanguard_forms_pose.js; the item is placed for these arms (TOWER_SHOWN / TOWER_RAISED / GREAT_RAISED in scripts/art/build_triform.py), so change both together.",
+  "emote": {
+    "isLoop": "true",
+    "beginTick": 0,
+    "endTick": 3,
+    "returnTick": 3,
+    "stopTick": 5,
+    "degrees": false,
+    "moves": [
+      {
+        "tick": 3,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightArm": {
+          "x": -5.0,
+          "y": 2.0,
+          "z": 0.0,
+          "pitch": -1.2,
+          "yaw": -0.4,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "x": 5.0,
+          "y": 2.0,
+          "z": 0.0,
+          "pitch": -1.3,
+          "yaw": 0.15,
+          "roll": 0
+        }
+      }
+    ]
+  }
+}

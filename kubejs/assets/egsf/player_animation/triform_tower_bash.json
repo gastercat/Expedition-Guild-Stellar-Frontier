@@ -1,0 +1,145 @@
+{
+  "name": "triform_tower_bash",
+  "author": "Expedition Guild",
+  "description": "\u6c38\u665d's shield bash: draws the tower in, then drives both arms ahead so it hits flat and upright, never through the body (clearance 2.5 and up). Played by kubejs/client_scripts/eg_vanguard_forms_pose.js; the item is placed for these arms (TOWER_SHOWN / TOWER_RAISED / GREAT_RAISED in scripts/art/build_triform.py), so change both together.",
+  "emote": {
+    "isLoop": "false",
+    "beginTick": 0,
+    "endTick": 14,
+    "returnTick": 14,
+    "stopTick": 16,
+    "degrees": false,
+    "moves": [
+      {
+        "tick": 0,
+        "easing": "LINEAR",
+        "turn": 0,
+        "rightArm": {
+          "x": -5.0,
+          "y": 2.0,
+          "z": 0.0,
+          "pitch": -0.8,
+          "yaw": -0.45,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 0,
+        "easing": "LINEAR",
+        "turn": 0,
+        "leftArm": {
+          "x": 5.0,
+          "y": 2.0,
+          "z": 0.0,
+          "pitch": -0.9,
+          "yaw": 0.1,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEINQUAD",
+        "turn": 0,
+        "rightArm": {
+          "x": -5.0,
+          "y": 2.0,
+          "z": 1.5,
+          "pitch": -0.7,
+          "yaw": -0.5,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 3,
+        "easing": "EASEINQUAD",
+        "turn": 0,
+        "leftArm": {
+          "x": 5.0,
+          "y": 2.0,
+          "z": 1.5,
+          "pitch": -0.8,
+          "yaw": 0.1,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 5,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "rightArm": {
+          "x": -5.0,
+          "y": 2.0,
+          "z": -3.5,
+          "pitch": -0.95,
+          "yaw": -0.42,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 5,
+        "easing": "EASEOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "x": 5.0,
+          "y": 2.0,
+          "z": -3.5,
+          "pitch": -1.05,
+          "yaw": 0.08,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 9,
+        "easing": "LINEAR",
+        "turn": 0,
+        "rightArm": {
+          "x": -5.0,
+          "y": 2.0,
+          "z": -3.5,
+          "pitch": -0.95,
+          "yaw": -0.42,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 9,
+        "easing": "LINEAR",
+        "turn": 0,
+        "leftArm": {
+          "x": 5.0,
+          "y": 2.0,
+          "z": -3.5,
+          "pitch": -1.05,
+          "yaw": 0.08,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 14,
+        "easing": "EASEINOUTQUAD",
+        "turn": 0,
+        "rightArm": {
+          "x": -5.0,
+          "y": 2.0,
+          "z": 0.0,
+          "pitch": -0.8,
+          "yaw": -0.45,
+          "roll": 0
+        }
+      },
+      {
+        "tick": 14,
+        "easing": "EASEINOUTQUAD",
+        "turn": 0,
+        "leftArm": {
+          "x": 5.0,
+          "y": 2.0,
+          "z": 0.0,
+          "pitch": -0.9,
+          "yaw": 0.1,
+          "roll": 0
+        }
+      }
+    ]
+  }
+}

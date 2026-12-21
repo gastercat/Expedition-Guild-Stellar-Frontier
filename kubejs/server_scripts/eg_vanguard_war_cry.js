@@ -108,13 +108,15 @@ function targetsPlayer(mob, playerUuid) {
   return !!target && String(target.getStringUuid()) === playerUuid
 }
 
-function startTaunt(mob, player, playerUuid) {
+// seconds: 永晝's small war cry (eg_vanguard_forms_skills.js) taunts for less.
+function startTaunt(mob, player, playerUuid, seconds) {
+  const length = seconds || TAUNT_SECONDS
   const mobUuid = String(mob.getStringUuid())
   // A second war cry on the same mob restarts its timer instead of stacking.
   activeTaunts = activeTaunts.filter(t => String(t.mob.getStringUuid()) !== mobUuid)
-  activeTaunts.push({ mob: mob, player: player, playerUuid: playerUuid, ticksLeft: TAUNT_SECONDS * 20, stolen: 0, total: 0 })
+  activeTaunts.push({ mob: mob, player: player, playerUuid: playerUuid, ticksLeft: length * 20, stolen: 0, total: 0 })
   mob.setTarget(player)
-  mob.getServer().runCommand(`effect give ${mobUuid} minecraft:glowing ${TAUNT_SECONDS} 0 true`)
+  mob.getServer().runCommand(`effect give ${mobUuid} minecraft:glowing ${length} 0 true`)
 }
 
 function endTaunt(taunt) {

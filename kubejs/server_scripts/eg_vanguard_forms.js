@@ -174,14 +174,15 @@ function vfChange(player, index) {
   // Its own cooldown is left alone unless the lock is longer, so the grey
   // sweep on the icon does not start over.
   // not for the gun: every TaCZ gun is the same item
-  if (!form.shield && !form.gun && lock > vfCooldown(player, vfCooldownItem(form.id)).left) {
+  // not the tower: a form on cooldown cannot be raised (vanilla will not use it)
+  if (!form.tower && !form.gun && lock > vfCooldown(player, vfCooldownItem(form.id)).left) {
     player.getCooldowns().addCooldown(vfCooldownItem(form.id), lock)
     vfStateOf(player).locks[form.id] = player.getServer().getTickCount() + lock
   }
   vfShowCharge(player, `${form.name}：${form.note}`)
   player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run playsound minecraft:item.armor.equip_netherite player @a[distance=..12] ~ ~ ~ 0.8 1.2`)
   // the shield comes off the greatsword early, but out of 暮影 it grows to the end
-  vfClick(player, form, form.shield === true && !found.set[found.index].twin)
+  vfClick(player, form, false)
 }
 
 global.EG_FORM_SWITCH = player => {
