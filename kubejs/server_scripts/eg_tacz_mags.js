@@ -75,11 +75,16 @@ const MAG_UPGRADES = [
   ['shotgun_extended_mag_3', mag('shotgun_extended_mag', 2), 1, [PRECISION, IRON_BLOCK, GOLD, GOLD, GOLD, LAPIS_BLOCK]],
   ['sniper_extended_mag_3', mag('sniper_extended_mag', 2), 1, [PRECISION, IRON_BLOCK, QUARTZ_BLOCK, QUARTZ_BLOCK, DIAMOND, DIAMOND, DIAMOND]],
   // Special ammo, on a level-3 mag. A JSON array means "any of these".
-  ['ammo_mod_hp', anyMag3, 2, [CRYING_OBSIDIAN, GOLD, GOLD]],
-  ['ammo_mod_fmj', anyMag3, 2, [CRYING_OBSIDIAN, DIAMOND]],
-  ['ammo_mod_i', anyMag3, 2, [CRYING_OBSIDIAN, tg('forge:rods/blaze'), it('minecraft:fire_charge')]],
-  ['ammo_mod_slug', mag('shotgun_extended_mag', 3), 1, [CRYING_OBSIDIAN, CRYING_OBSIDIAN, it('minecraft:copper_block')]],
-  ['ammo_mod_he', anyMag3, 1, [CRYING_OBSIDIAN, CRYING_OBSIDIAN, tg('forge:gunpowder'), it('iceandfire:fire_dragon_blood')]]
+  // The first deployed item must differ between recipes on the same belt input:
+  // Create picks the recipe by the input and that first step only, so when they
+  // all began with crying obsidian every mag came out as the first recipe
+  // (Project Maintainer, multiplayer test, 2026-12-21). The rest follows the
+  // recipe the half-built mag already belongs to.
+  ['ammo_mod_hp', anyMag3, 2, [GOLD, CRYING_OBSIDIAN, GOLD]],
+  ['ammo_mod_fmj', anyMag3, 2, [DIAMOND, CRYING_OBSIDIAN]],
+  ['ammo_mod_i', anyMag3, 2, [tg('forge:rods/blaze'), CRYING_OBSIDIAN, it('minecraft:fire_charge')]],
+  ['ammo_mod_slug', mag('shotgun_extended_mag', 3), 1, [it('minecraft:copper_block'), CRYING_OBSIDIAN, CRYING_OBSIDIAN]],
+  ['ammo_mod_he', anyMag3, 1, [it('iceandfire:fire_dragon_blood'), CRYING_OBSIDIAN, CRYING_OBSIDIAN, tg('forge:gunpowder')]]
 ]
 
 // The bolt cases of 變形神兵 · 落日 (docs/design/11 §2, 2026-12-20): the case the
