@@ -32,8 +32,12 @@ global.EG_FORM_SETS = [
     { id: 'egsf:triform_crossbow', name: '落日', source: 'Ch6 失竊軍械 · 徘徊者', gun: true, note: '爆裂箭，右鍵瞄準，R 換箭匣', click: 'minecraft:item.crossbow.loading_end player @a[distance=..12] ~ ~ ~ 1.2 0.8', damage: 3, speed: -3 },
     // 晨曦 in the main hand and 暮影 in the other (Project Maintainer,
     // 2026-12-20). Last in this list because the numbers are saved on weapons.
-    // Better Combat makes two weapons strike 1.2 times as fast: 9.17 x 2 x 1.2 = 22.
-    { id: 'egsf:triform_twin', name: '晨昏', source: 'Ch4 打完死者之王', twin: true, note: '雙劍連斬，右鍵往前衝，穿過的敵人都會中刀', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.6', damage: 8.17, speed: -2 }
+    // Better Combat makes two weapons strike 1.2 times as fast. Was 8.17 / -2:
+    // 9.17 x 2 x 1.2 = 22, but each strike is x0.9 (weapon_attributes), so
+    // 19.8, the weakest form in the multiplayer test. 2026-12-21 (Project
+    // Maintainer): 9 / -1.7, 10 x 2.3 x 1.2 x 0.9 = 24.8, a little above the
+    // others' 22 for the form that asks the most of the player.
+    { id: 'egsf:triform_twin', name: '晨昏', source: 'Ch4 打完死者之王', twin: true, note: '雙劍連斬，右鍵往前衝，穿過的敵人都會中刀', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.6', damage: 9, speed: -1.7 }
   ]
 ]
 
@@ -103,10 +107,10 @@ StartupEvents.registry('item', event => {
   vfRegisterWeapon(event, 'egsf:triform_banner', 15.92, -2.7)
   vfRegisterWeapon(event, 'egsf:triform_scythe', 17.33, -2.8)
   vfRegisterWeapon(event, 'egsf:triform_crossbow', 4, -3)
-  vfRegisterWeapon(event, 'egsf:triform_twin', 8.17, -2)
+  vfRegisterWeapon(event, 'egsf:triform_twin', 9, -1.7)
   // 暮影: a real sword, or Better Combat would not strike with it. Like the
   // shield it only exists in the off hand.
-  vfRegisterWeapon(event, 'egsf:triform_dusk', 8.17, -2)
+  vfRegisterWeapon(event, 'egsf:triform_dusk', 9, -1.7)
   event.createCustom('egsf:triform_shield', () => new VF_SHIELD_ITEM(new VF_PROPERTIES()))
 })
 
