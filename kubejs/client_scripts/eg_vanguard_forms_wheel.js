@@ -74,10 +74,12 @@ function vwMouse(mc, count) {
   return vwPointed((mc.mouseHandler.xpos() - window.getScreenWidth() / 2) * scale, (mc.mouseHandler.ypos() - window.getScreenHeight() / 2) * scale, count)
 }
 
+// 碎星's sweep waits on a stand-in item (startup EG_FORM_COOLDOWN_ITEM).
 function vwSeconds(player, stack) {
   const cooldowns = player.getCooldowns()
-  const now = cooldowns.getCooldownPercent(stack.getItem(), 0)
-  const step = now - cooldowns.getCooldownPercent(stack.getItem(), 1)
+  const item = Item.of(global.EG_FORM_COOLDOWN_ITEM(stack.getId())).getItem()
+  const now = cooldowns.getCooldownPercent(item, 0)
+  const step = now - cooldowns.getCooldownPercent(item, 1)
   return now <= 0 || step <= 0 ? 0 : Math.ceil(now / step / 20)
 }
 

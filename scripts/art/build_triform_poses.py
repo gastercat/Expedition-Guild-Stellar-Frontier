@@ -1,5 +1,5 @@
 """Writes the arm and body animations of the transforming weapon's skills
-(kubejs/assets/egsf/player_animation/triform_{sweep,spin,haul,whirl,plant,reap,dash}.json, played by
+(kubejs/assets/egsf/player_animation/triform_{sweep,spin,haul,whirl,plant,reap,dash,counter,starburst}.json, played by
 kubejs/client_scripts/eg_vanguard_forms_pose.js).
 
   python3 scripts/art/build_triform_poses.py [preview.png]
@@ -95,7 +95,41 @@ DASH = ('twin', {
     10: (0, 10, (-14, 14), (-38, 0), (0.6, 0.45), (14, 42), (38, 14)),
     13: (0, 6, (-22, 22), (-66, 2), (0.4, 0.3), (22, 48), (66, 16)),
     18: (0, 2, (24, 56), (10, -30), (0.1, 0.1), (-24, 56), (-10, -30))}, 18, 24)
-SKILLS = {'dash': DASH, 'sweep': SWEEP, 'spin': SPIN, 'haul': HAUL, 'whirl': WHIRL, 'plant': PLANT, 'reap': REAP}
+# 碎星's counter-cut after a guarded hit (2026-12-21): the sweep's cut, but it
+# lands at tick 3 (SK_QUICK.counter), straight out of the guard.
+COUNTER = ('greatsword', {
+    0: (20, 0, (40, -6), (70, -40), (0.1, 0.1)),
+    2: (48, 2, (78, 6), (140, -12), (0.3, 0.3)),
+    3: (9, 0, (12, 4), (36, 4), (0.6, 0.5)),
+    4: (-20, 0, (-17, 17), (-34, 6), (0.65, 0.55)),
+    6: (-54, 0, (-52, 12), (-100, 0), (0.6, 0.5)),
+    10: (-60, 4, (-56, 6), (-118, -10), (0.5, 0.4)),
+    15: (-25, 3, (-15, 30), (-50, -20), (0.2, 0.2))}, 15, 21)
+
+
+def starburst():
+    """晨昏's 星爆連斬 (2026-12-21): 16 cuts from tick 10, one every 3 ticks
+    (SK_STAR), right and left blade in turn, the body swaying after them."""
+    keys = {1: (0, 6, (30, 30), (50, -10), (0.1, 0.1), (-30, 30), (-50, -10)),
+            7: (0, 10, (66, 14), (116, -8), (0.3, 0.25), (-66, 14), (-116, -8))}
+    for k in range(16):
+        t = 10 + 3 * k
+        side = 1 if k % 2 == 0 else -1
+        def pair(cut_arm, cut_blade, rest_arm, rest_blade):
+            right = (cut_arm, cut_blade) if side == 1 else (rest_arm, rest_blade)
+            left = (rest_arm, rest_blade) if side == 1 else (cut_arm, cut_blade)
+            return right[0], right[1], left[0], left[1]
+        ra, rb, la, lb = pair((70 * side, 10), (120 * side, -6), (-40 * side, 34), (-70 * side, -6))
+        keys[t - 1] = (12 * side, 8, ra, rb, (0.35, 0.3), la, lb)
+        ra, rb, la, lb = pair((-20 * side, 18), (-50 * side, 4), (-40 * side, 34), (-70 * side, -6))
+        keys[t + 1] = (-12 * side, 8, ra, rb, (0.35, 0.3), la, lb)
+    keys[61] = (0, 4, (30, 40), (40, -20), (0.15, 0.15), (-30, 40), (-40, -20))
+    return ('twin', keys, 61, 67)
+
+
+STARBURST = starburst()
+SKILLS = {'dash': DASH, 'sweep': SWEEP, 'spin': SPIN, 'haul': HAUL, 'whirl': WHIRL, 'plant': PLANT, 'reap': REAP,
+          'counter': COUNTER, 'starburst': STARBURST}
 FEET = {'whirl': (60, -728, -720), 'spin': (60, -372, -360)}     # the body's first and last turn, and the feet's: they go round with it
 
 

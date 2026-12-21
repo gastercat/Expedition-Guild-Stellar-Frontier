@@ -8,8 +8,13 @@
 //   at most one every SK_BLOCK_GAP ticks. A hit within SK_PERFECT ticks of
 //   raising the shield is a perfect block: 2 charges, and the attackers close
 //   by are thrown back and slowed.
-// - Greatsword, right click: a sweep in front. Every charge adds damage and
-//   armor break; at full charge it goes all the way round.
+// - Greatsword, hold right click: guard (Project Maintainer, 2026-12-21, after
+//   the multiplayer test). A hit from the front is stopped (skGuardHit), gives
+//   1 charge, and answers with a counter-cut at once: the sweep's damage for
+//   the charge held, which it does not spend, at most every SK_GUARD.again
+//   ticks. Sneak + right click: a sweep in front. Every charge adds damage and
+//   armor break; at full charge it goes all the way round. Its cooldown sits on
+//   egsf:triform_sweep_cooldown, so the guard is never on cooldown.
 // - Claw spear, right click: a thrust along the crosshair. It pulls what it
 //   hits to the player, makes it target the player and gives Absorption, plus
 //   1 charge, so bosses whose attacks cannot be blocked still fill it.
@@ -27,6 +32,10 @@
 // - Twin swords, right click: a dash ahead, through everything. Each mob on the
 //   way is cut once. If one was, the dash is ready again sooner and gives 1
 //   charge. The only form that moves the player (Project Maintainer, 2026-12-20).
+//   Sneak + right click: 星爆連斬 (Project Maintainer, 2026-12-21), SK_STAR.cuts
+//   cuts at whatever is in front, left and right in turn, that spend the
+//   charge for more damage. Its cooldown is its own (state.starEnd), not the
+//   item's, so the dash keeps its own.
 // - Heavy crossbow: see eg_vanguard_forms_shoot.js.
 // Bosses (bospIsBoss) are hit but never pulled or thrown.
 //
@@ -69,8 +78,16 @@ const SK_PERFECT = 12               // vanilla blocks from tick 5 on
 const SK_BLOCK_GAP = 10
 const SK_MAX_WEAR = 5               // weapon durability per blocked hit
 const SK_WINDUP = 10                // from the click to the blow
-const SK_BUSY = { sweep: 13, spin: 16, thrust: 18, whirl: 22, plant: 17, reap: 15, dash: 12 }   // no switching until the move is over
-const SK_QUICK = { dash: 3 }        // skills with a shorter wind-up
+const SK_BUSY = { sweep: 13, spin: 16, thrust: 18, whirl: 22, plant: 17, reap: 15, dash: 12, starburst: 58 }   // no switching until the move is over
+const SK_QUICK = { dash: 3, counter: 3 }   // skills with a shorter wind-up
+// 碎星's guard: blocks from this many ticks after raising it (a shield's 5), and
+// a counter-cut at most this often, so a crowd cannot chain them.
+const SK_GUARD = { delay: 5, again: 30 }
+const SK_BYPASS = Java.loadClass('net.minecraft.tags.DamageTypeTags').BYPASSES_SHIELD
+// 星爆連斬: 16 cuts, one every 3 ticks from the wind-up, each a share of the
+// attack damage, plus perCharge of that for every charge spent. 16 x 0.35 =
+// 5.6 attacks without charge, 8.4 with all five.
+const SK_STAR = { cooldown: 20 * 20, cuts: 16, every: 3, range: 3.5, damage: 0.35, perCharge: 0.1 }
 // The caster's own client moves them: VP_DASH in eg_vanguard_forms_pose.js.
 // ticks: how long the blades cut, a little longer than that for a slow line.
 // again: the cooldown instead of the full one, after a hit.
@@ -346,7 +363,7 @@ function skCast(player, id, skill, cooldown, blow) {
   const now = player.getServer().getTickCount()
   if (state.busy > now) return
   state.busy = now + SK_BUSY[skill]
-  player.getCooldowns().addCooldown(player.getMainHandItem().getItem(), cooldown)
+  player.getCooldowns().addCooldown(vfCooldownItem(player.getMainHandItem().getId()), cooldown)
   skTell(player, skill)
   bospLater(player, SK_QUICK[skill] || SK_WINDUP, () => {
     if (player.isAlive() && String(player.getMainHandItem().getId()) === id) blow()
@@ -386,10 +403,10 @@ const SK_PATHS = {
   spin: [[100, 38], [38, -24], [-24, -86], [-86, -148], [-148, -210], [-210, -272]]
 }
 
-function skTrail(player, skill, charge) {
+function skTrail(player, skill, charge, start) {
   const colour = skColour(player)
   SK_PATHS[skill].forEach((part, i) => {
-    bospLater(player, SK_WINDUP - 1 + i, () => skTrailPart(player, part, colour, charge))
+    bospLater(player, (start || SK_WINDUP) - 1 + i, () => skTrailPart(player, part, colour, charge))
   })
 }
 
@@ -406,7 +423,7 @@ function skTrailPart(player, part, colour, charge) {
   bospCommand(player.level, player.getX() - Math.sin(middle) * 2.8, player.getY() + 1, player.getZ() + Math.cos(middle) * 2.8, 'particle minecraft:sweep_attack ~ ~ ~ 0 0 0 0 1 force')
 }
 
-function skSweepBlow(player, charge) {
+function skSweepBlow(player, charge, what) {
   const around = charge >= SK_MAX_CHARGE
   const x = player.getX()
   const y = player.getY()
@@ -418,7 +435,8 @@ function skSweepBlow(player, charge) {
   })
   bospCommand(player.level, x, y, z, 'playsound bettercombat:claymore_swing player @a[distance=..24] ~ ~ ~ 1 0.8')
   if (charge > 0) bospCommand(player.level, x, y, z, `playsound minecraft:item.trident.thunder player @a[distance=..24] ~ ~ ~ ${(0.1 * charge).toFixed(1)} 1.6`)
-  vfShowCharge(player, charge > 0 ? `橫掃 ${hit.length} 隻：護甲 -${Math.round(SK_SWEEP.armorPerCharge * charge * 100)}%` : `橫掃 ${hit.length} 隻（沒有充能）`)
+  const name = what || '橫掃'
+  vfShowCharge(player, charge > 0 ? `${name} ${hit.length} 隻：護甲 -${Math.round(SK_SWEEP.armorPerCharge * charge * 100)}%` : `${name} ${hit.length} 隻（沒有充能）`)
 }
 
 function skBreakArmor(mob, share) {
@@ -437,11 +455,60 @@ function skBreakArmor(mob, share) {
 
 function skSweep(player) {
   if (vfStateOf(player).busy > player.getServer().getTickCount()) return
+  // the greatsword itself is never on cooldown (the guard), so vanilla does not stop this click
+  const wait = vfCooldown(player, vfCooldownItem('egsf:triform_greatsword')).left
+  if (wait > 0) {
+    vfShowCharge(player, `橫掃還要 ${Math.ceil(wait / 20)} 秒`)
+    return
+  }
   const charge = skCharge(player)
   skSetCharge(player, 0)
   const skill = charge >= SK_MAX_CHARGE ? 'spin' : 'sweep'
   skTrail(player, skill, charge)
   skCast(player, 'egsf:triform_greatsword', skill, SK_SWEEP.cooldown, () => skSweepBlow(player, charge))
+}
+
+// The guard: a hit the vanilla shield rules would block (from the front, not
+// one that bypasses shields) while 碎星 is raised. True means the hurt event is
+// cancelled. Forge's isBlocking never counts it: see the startup script.
+function skGuardHit(entity, source, amount) {
+  if (!entity || !entity.isPlayer() || !entity.isUsingItem()) return false
+  if (String(entity.getUseItem().getId()) !== 'egsf:triform_greatsword') return false
+  if (entity.getTicksUsingItem() < SK_GUARD.delay || source.is(SK_BYPASS)) return false
+  const at = source.getSourcePosition()
+  if (!at) return false
+  // vanilla LivingEntity#isDamageSourceBlocked: from the source to the player, flat, against the look
+  const dx = entity.getX() - at.x()
+  const dz = entity.getZ() - at.z()
+  const length = Math.sqrt(dx * dx + dz * dz)
+  const look = entity.getViewVector(1)
+  if (length > 0 && (dx * look.x() + dz * look.z()) / length >= 0) return false
+  skGuarded(entity, amount)
+  return true
+}
+
+function skGuarded(player, amount) {
+  const state = vfStateOf(player)
+  const now = player.getServer().getTickCount()
+  if (amount >= 3) player.damageHeldItem('main_hand', Math.min(SK_MAX_WEAR, 1 + Math.floor(amount / 4)))
+  bospCommand(player.level, player.getX(), player.getY() + 1, player.getZ(), 'playsound minecraft:item.shield.block player @a[distance=..16] ~ ~ ~ 1 0.8')
+  if (now - state.blockAt >= SK_BLOCK_GAP) {
+    state.blockAt = now
+    skSetCharge(player, skCharge(player) + 1)
+  }
+  if (now - (state.counterAt || -SK_GUARD.again) < SK_GUARD.again) return
+  state.counterAt = now
+  skCounter(player)
+}
+
+// Answers at once (SK_QUICK), with the charge held then, and leaves it.
+function skCounter(player) {
+  const charge = skCharge(player)
+  skTell(player, 'counter')
+  skTrail(player, 'sweep', charge, SK_QUICK.counter)
+  bospLater(player, SK_QUICK.counter, () => {
+    if (player.isAlive() && String(player.getMainHandItem().getId()) === 'egsf:triform_greatsword') skSweepBlow(player, charge, '反劈')
+  })
 }
 
 // ---- claw spear
@@ -892,6 +959,46 @@ function skDashEnd(player, count) {
   vfShowCharge(player, count > 0 ? `穿過 ${count} 隻，很快就能再衝` : '衝刺')
 }
 
+// 星爆連斬: no item cooldown, the dash keeps its own. The 3-second lock on the
+// other forms comes from state.cast, as an item cooldown would give it.
+function skStarburst(player) {
+  const state = vfStateOf(player)
+  const now = player.getServer().getTickCount()
+  if (state.busy > now || player.isPassenger()) return
+  if ((state.starEnd || 0) > now) {
+    vfShowCharge(player, `星爆連斬還要 ${Math.ceil((state.starEnd - now) / 20)} 秒`)
+    return
+  }
+  const charge = skCharge(player)
+  skSetCharge(player, 0)
+  state.starEnd = now + SK_STAR.cooldown
+  state.cast = Math.max(state.cast, now)
+  state.busy = now + SK_BUSY.starburst
+  skTell(player, 'starburst')
+  bospCommand(player.level, player.getX(), player.getY(), player.getZ(), 'playsound minecraft:item.trident.riptide_2 player @a[distance=..24] ~ ~ ~ 0.6 1.7')
+  for (let k = 0; k < SK_STAR.cuts; k++) skStarLater(player, k, charge)
+}
+
+// A function of its own, so each cut keeps its own k: a let in a Rhino loop is one variable for all.
+function skStarLater(player, k, charge) {
+  bospLater(player, SK_WINDUP + k * SK_STAR.every, () => skStarCut(player, k, charge))
+}
+
+function skStarCut(player, k, charge) {
+  if (!player.isAlive() || String(player.getMainHandItem().getId()) !== 'egsf:triform_twin') return
+  const last = k === SK_STAR.cuts - 1
+  const light = k % 2 === 0 ? SK_DAWN_LIGHT : SK_DUSK_LIGHT
+  const hit = skTargets(player, SK_STAR.range).filter(mob => skInFront(player, mob, 0))
+  hit.forEach(mob => {
+    skHit(player, mob, SK_STAR.damage * (1 + SK_STAR.perCharge * charge))
+    let y = mob.getY() + mob.getBbHeight() / 2
+    bospCommand(player.level, mob.getX(), y, mob.getZ(), `particle minecraft:dust ${light} 1.4 ~ ~ ~ 0.3 0.4 0.3 0 ${last ? 30 : 8} force`)
+    bospCommand(player.level, mob.getX(), y, mob.getZ(), 'particle minecraft:sweep_attack ~ ~ ~ 0.1 0.1 0.1 0 1 force')
+  })
+  bospCommand(player.level, player.getX(), player.getY() + 1, player.getZ(), `playsound bettercombat:sword_slash player @a[distance=..24] ~ ~ ~ 0.9 ${(1.1 + k * 0.03).toFixed(2)}`)
+  if (last) vfShowCharge(player, `星爆連斬：${SK_STAR.cuts} 連斬${charge > 0 ? `，用掉 ${charge} 格充能` : ''}`)
+}
+
 // ---- fire
 // Any hit with the chain blade in hand (the scythe's marks go the same way), Better Combat's swings and the whirl
 // alike. The fire damage comes a tick later: this runs before the hit itself
@@ -970,17 +1077,35 @@ function skIsBoundEntity(entity) {
 
 global.EG_FORM_BLOCKED = (entity, source, amount) => skGuard('block', () => skBlocked(entity, source, amount))
 
-ItemEvents.rightClicked('egsf:triform_greatsword', event => skGuard('sweep', () => skClicked(event, skSweep)))
+// Sneak + right click sweeps; a plain one starts the guard, so the use goes on.
+// cancel() ends the handler by throwing, so it stays outside try/catch.
+function skGreatswordClick(event) {
+  if (!event.player.isShiftKeyDown()) return false
+  skGuard('sweep', () => skClicked(event, skSweep))
+  return true
+}
+ItemEvents.rightClicked('egsf:triform_greatsword', event => {
+  if (skGreatswordClick(event)) event.cancel()
+})
 ItemEvents.rightClicked('egsf:triform_spear', event => skGuard('thrust', () => skClicked(event, skThrust)))
 ItemEvents.rightClicked('egsf:triform_chain', event => skGuard('whirl', () => skClicked(event, skWhirl)))
 ItemEvents.rightClicked('egsf:triform_banner', event => skGuard('plant', () => skClicked(event, skPlant)))
 ItemEvents.rightClicked('egsf:triform_scythe', event => skGuard('reap', () => skClicked(event, skReap)))
-ItemEvents.rightClicked('egsf:triform_twin', event => skGuard('dash', () => skClicked(event, skDash)))
+ItemEvents.rightClicked('egsf:triform_twin', event => skGuard('dash', () => skClicked(event, event.player.isShiftKeyDown() ? skStarburst : skDash)))
 ServerEvents.tick(event => {
   if (event.server.getTickCount() % 10 === 0) skGuard('banner', () => skBannerAura(event.server))
   if (event.server.getTickCount() % 40 === 0) skGuard('marks', () => skFadeMarks(event.server))
 })
 PlayerEvents.tick(event => skGuard('tick', () => skTick(event.player)))
+// The guard first: a stopped hit is no fight for the charge either.
+function skGuardEvent(event) {
+  let stopped = false
+  skGuard('guard', () => { stopped = skGuardHit(event.getEntity(), event.getSource(), event.getDamage()) })
+  return stopped
+}
+EntityEvents.hurt(event => {
+  if (skGuardEvent(event)) event.cancel()
+})
 EntityEvents.hurt(event => skGuard('charge', () => skFought(event.getEntity(), event.getSource())))
 EntityEvents.hurt(event => skGuard('fire', () => skKindle(event.getEntity(), event.getSource())))
 EntityEvents.death('minecraft:player', event => skGuard('death', () => skDropBound(event.entity)))

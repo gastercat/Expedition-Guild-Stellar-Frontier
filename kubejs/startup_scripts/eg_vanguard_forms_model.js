@@ -16,7 +16,7 @@
 global.EG_FORM_SETS = [
   [
     { id: 'egsf:triform_sword', name: '永晝', source: 'Ch1 登記前鋒', shield: true, note: '右鍵舉盾，擋下攻擊累積充能', click: 'minecraft:item.armor.equip_iron player @a[distance=..12] ~ ~ ~ 1 0.9', damage: 12.75, speed: -2.4 },
-    { id: 'egsf:triform_greatsword', name: '碎星', source: 'Ch1 登記前鋒', note: '右鍵橫掃，用掉所有充能', click: 'minecraft:block.anvil.place player @a[distance=..12] ~ ~ ~ 0.35 1.7', damage: 21, speed: -3 },
+    { id: 'egsf:triform_greatsword', name: '碎星', source: 'Ch1 登記前鋒', note: '按住右鍵格擋並反劈，蹲下右鍵橫掃', click: 'minecraft:block.anvil.place player @a[distance=..12] ~ ~ ~ 0.35 1.7', damage: 21, speed: -3 },
     { id: 'egsf:triform_spear', name: '裂空', source: 'Ch2 公會配給', note: '右鍵突刺，把敵人抓過來', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.1', damage: 15.92, speed: -2.7 },
     // the first extra form (Project Maintainer, 2026-12-19): from the Chapter 5
     // 燎原, whose name it keeps. Its fire makes up
@@ -37,7 +37,7 @@ global.EG_FORM_SETS = [
     // 19.8, the weakest form in the multiplayer test. 2026-12-21 (Project
     // Maintainer): 9 / -1.7, 10 x 2.3 x 1.2 x 0.9 = 24.8, a little above the
     // others' 22 for the form that asks the most of the player.
-    { id: 'egsf:triform_twin', name: '晨昏', source: 'Ch4 打完死者之王', twin: true, note: '雙劍連斬，右鍵往前衝，穿過的敵人都會中刀', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.6', damage: 9, speed: -1.7 }
+    { id: 'egsf:triform_twin', name: '晨昏', source: 'Ch4 打完死者之王', twin: true, note: '右鍵往前衝，蹲下右鍵星爆連斬', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.6', damage: 9, speed: -1.7 }
   ]
 ]
 
@@ -87,7 +87,7 @@ ItemEvents.modelProperties(event => {
 // Models are files of the same name, not .parentModel: overrides are not
 // inherited from a parent model.
 function vfRegisterWeapon(event, id, damage, speed) {
-  event.create(id, 'sword')
+  return event.create(id, 'sword')
     .tier('netherite')
     .attackDamageBaseline(damage - 4)
     .speedBaseline(speed)
@@ -101,7 +101,21 @@ function vfRegisterWeapon(event, id, damage, speed) {
 // off hand (server_scripts/eg_vanguard_forms_skills.js).
 StartupEvents.registry('item', event => {
   vfRegisterWeapon(event, 'egsf:triform_sword', 12.75, -2.4)
+  // 碎星 guards while right click is held (Project Maintainer, 2026-12-21). The
+  // use only gives the BLOCK pose: Forge's isBlocking still asks for
+  // SHIELD_BLOCK, so the hit is stopped by server_scripts/
+  // eg_vanguard_forms_skills.js (skGuardHit). Sneak + right click sweeps, and
+  // ItemEvents.rightClicked cancels the use first. ItemBuilder useAnimation /
+  // useDuration / use on a 'sword' type: local-server probe 2026-12-21
+  // (getUseAnimation BLOCK, use -> CONSUME, isUsingItem true, isBlocking false).
   vfRegisterWeapon(event, 'egsf:triform_greatsword', 21, -3)
+    .useAnimation('block')
+    .useDuration(stack => 72000)
+    .use((level, player, hand) => true)
+  // The sweep's cooldown sits on this item instead of the greatsword: vanilla
+  // will not use an item on cooldown, so on the greatsword it would stop the
+  // guard too. Nobody ever holds it; the wheel reads it (EG_FORM_COOLDOWN_ITEM).
+  event.create('egsf:triform_sweep_cooldown').maxStackSize(1)
   vfRegisterWeapon(event, 'egsf:triform_spear', 15.92, -2.7)
   vfRegisterWeapon(event, 'egsf:triform_chain', 14.2, -2.7)
   vfRegisterWeapon(event, 'egsf:triform_banner', 15.92, -2.7)
@@ -117,6 +131,11 @@ StartupEvents.registry('item', event => {
 ItemEvents.modification(event => {
   event.modify('egsf:triform_shield', item => { item.maxStackSize = 1 })
 })
+
+// Which item holds a form's ability cooldown: its own, or a stand-in when the
+// form must still be usable while the ability waits.
+const VF_COOLDOWN_ITEM = { 'egsf:triform_greatsword': 'egsf:triform_sweep_cooldown' }
+global.EG_FORM_COOLDOWN_ITEM = id => VF_COOLDOWN_ITEM[String(id)] || String(id)
 
 // Source: net.minecraftforge.event.entity.living.ShieldBlockEvent (javap,
 // 47.4.10). LivingEntity#hurt posts it on the server only, after the block

@@ -23,7 +23,7 @@ const swing=()=>{let out=0;for(upswing=8;upswing>0;upswing--){tick();out=Math.ma
 tick();let o=swing();expect('chain blade: head runs out '+o.toFixed(2),o===1);expect('told the server once',sent.length===1&&sent[0][1].blow>=300&&sent[0][1].blow<=450);expect('head is back',global.EG_FORM_WHIP(player)===0);
 o=swing();expect('second swing too',o===1&&sent.length===2);held='minecraft:iron_sword';o=swing();expect('another weapon: nothing',o===0&&sent.length===2);
 held='egsf:triform_chain';hooks.net['egsf_triform_whip']({player,data:{getInt:k=>k==='id'?7:400}});now+=400;expect('seen by others',global.EG_FORM_WHIP(player)===1);
-for(const s of ['sweep','spin','thrust','whirl','plant','reap','dash']){hooks.net['egsf_triform_skill']({player,data:{getInt:()=>7,getString:()=>s}});for(let i=0;i<20;i++)tick()}
+for(const s of ['sweep','spin','thrust','whirl','plant','reap','dash','counter','starburst']){hooks.net['egsf_triform_skill']({player,data:{getInt:()=>7,getString:()=>s}});for(let i=0;i<20;i++)tick()}
 expect('skill moves '+played.join(','),played.length>=7);
 // what the left hand holds asks the weapon where it came from
 {const was=held;held='egsf:triform_twin';const weapon={isEmpty:()=>false,getId:()=>held,nbt:{getByte:()=>3}};const who={...player,getMainHandItem:()=>weapon};expect('dusk and shield follow the weapon',global.EG_FORM_FROM({getId:()=>'egsf:triform_dusk',nbt:null},who)===3&&global.EG_FORM_FROM({getId:()=>'egsf:triform_shield',nbt:null},who)===3&&global.EG_FORM_FROM(weapon)===3);held=was}
