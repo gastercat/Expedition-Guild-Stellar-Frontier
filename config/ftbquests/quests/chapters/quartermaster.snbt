@@ -624,7 +624,7 @@
 		}]
 		title: "奧術院：基礎進修"
 		x: 1.6d
-		y: 10.0d
+		y: 11.4d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000002D", "2A0000000000001D"]
@@ -652,7 +652,7 @@
 		}]
 		title: "治療術 II"
 		x: 3.1d
-		y: 10.0d
+		y: 11.4d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000002D", "2A0000000000001D"]
@@ -680,7 +680,7 @@
 		}]
 		title: "遲緩術 II"
 		x: 4.2d
-		y: 10.0d
+		y: 11.4d
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000002D", "2A0000000000001D"]
@@ -708,7 +708,7 @@
 		}]
 		title: "魔法飛彈 II"
 		x: 5.3d
-		y: 10.0d
+		y: 11.4d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["第 3、4 章學到的法術的 2 級捲軸。刻進法術書，會取代原本的 1 級。"]
@@ -724,7 +724,7 @@
 		}]
 		title: "奧術院：進階進修"
 		x: 1.6d
-		y: 11.4d
+		y: 12.8d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -752,7 +752,7 @@
 		}]
 		title: "火牆術 II"
 		x: 3.1d
-		y: 11.4d
+		y: 12.8d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -780,7 +780,7 @@
 		}]
 		title: "召喚惱鬼 II"
 		x: 4.2d
-		y: 11.4d
+		y: 12.8d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -808,7 +808,7 @@
 		}]
 		title: "治愈之環 II"
 		x: 5.3d
-		y: 11.4d
+		y: 12.8d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -836,7 +836,7 @@
 		}]
 		title: "雷鳴長槍 II"
 		x: 6.4d
-		y: 11.4d
+		y: 12.8d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -864,7 +864,7 @@
 		}]
 		title: "刺骨寒風 II"
 		x: 7.5d
-		y: 11.4d
+		y: 12.8d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000031", "4D00000000000001"]
@@ -892,7 +892,7 @@
 		}]
 		title: "神聖守護 II"
 		x: 8.6d
-		y: 11.4d
+		y: 12.8d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["奧術院調的戰鬥藥劑，三個職業都喝得到。"]
@@ -2185,7 +2185,7 @@
 		}]
 		title: "奧術院：墨水櫃"
 		x: 1.6d
-		y: 12.8d
+		y: 14.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000062", "4D00000000000001"]
@@ -2211,7 +2211,7 @@
 		}]
 		title: "稀有墨水"
 		x: 3.1d
-		y: 12.8d
+		y: 14.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000062", "5D00000000000001"]
@@ -2237,7 +2237,7 @@
 		}]
 		title: "史詩墨水"
 		x: 4.2d
-		y: 12.8d
+		y: 14.2d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000062", "6D10000000000015"]
@@ -2263,7 +2263,7 @@
 		}]
 		title: "傳說墨水"
 		x: 5.3d
-		y: 12.8d
+		y: 14.2d
 	}, {
 		dependencies: ["4100000000000017"]
 		description: ["「變形神兵 · 落日」的箭匣，別的槍裝不上。什麼都不裝就是一匣 5 發爆裂箭；想換打法，拿著落日按改裝鍵，裝進擴容彈匣那一格，一次只能裝一個。瞄具和雷射去配件課買。"]
@@ -2279,7 +2279,7 @@
 		}]
 		title: "軍械部：落日箭匣"
 		x: 1.6d
-		y: 8.6d
+		y: 10.0d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000066", "6D10000000000015"]
@@ -2310,7 +2310,7 @@
 		}]
 		title: "釘箭匣"
 		x: 3.1d
-		y: 8.6d
+		y: 10.0d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000066", "6D10000000000015"]
@@ -2341,7 +2341,7 @@
 		}]
 		title: "擴充箭匣"
 		x: 4.2d
-		y: 8.6d
+		y: 10.0d
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000066", "6D10000000000015"]
@@ -2372,6 +2372,332 @@
 		}]
 		title: "破甲箭匣"
 		x: 5.3d
+		y: 10.0d
+	}, {
+		dependencies: ["4100000000000017"]
+		description: ["每一款雷射指示器都賣，一個 3 枚，買了自己挑槍裝。開著雷射，腰射的時候比較知道子彈會往哪裡去。不是每把槍都裝得上每一款，拿著槍按改裝鍵就看得到雷射那一格收不收。"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:laser_peq15"}}
+		id: "4100000000000079"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "4200000000000079"
+			title: "看過軍械部：雷射指示器"
+			type: "checkmark"
+		}]
+		title: "軍械部：雷射指示器"
+		x: 1.6d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000079", "4D00000000000001"]
+		description: ["Militech 緊湊型雷射指示器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:laser_compact"}}
+		id: "410000000000007A"
+		rewards: [{
+			id: "430000000000007A"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:laser_compact"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "420000000000007A"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "Militech 緊湊型"
+		x: 3.1d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000079", "4D00000000000001"]
+		description: ["Nightstick 緊湊型雷射指示器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:laser_nightstick"}}
+		id: "410000000000007B"
+		rewards: [{
+			id: "430000000000007B"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:laser_nightstick"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "420000000000007B"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "Nightstick 緊湊型"
+		x: 4.2d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000079", "4D00000000000001"]
+		description: ["PEQ-15雷射指示器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:laser_peq15"}}
+		id: "410000000000007C"
+		rewards: [{
+			id: "430000000000007C"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:laser_peq15"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "420000000000007C"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "PEQ-15"
+		x: 5.3d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000079", "4D00000000000001"]
+		description: ["PEQ-6 戰術燈與雷射雷射指示器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:laser_peq6"}}
+		id: "410000000000007D"
+		rewards: [{
+			id: "430000000000007D"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:laser_peq6"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "420000000000007D"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "PEQ-6 戰術燈與雷射"
+		x: 6.4d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000079", "4D00000000000001"]
+		description: ["LoPro 戰術型雷射指示器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:laser_lopro"}}
+		id: "410000000000007E"
+		rewards: [{
+			id: "430000000000007E"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:laser_lopro"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "420000000000007E"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "LoPro 戰術型"
+		x: 7.5d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000079", "4D00000000000001"]
+		description: ["NGAL雷射指示器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:laser_ngal"}}
+		id: "410000000000007F"
+		rewards: [{
+			id: "430000000000007F"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:laser_ngal"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "420000000000007F"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "NGAL"
+		x: 8.6d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000079", "4D00000000000001"]
+		description: ["Daffa 戰術雷射雷射指示器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"daffas_arsenal:laser_regular"}}
+		id: "4100000000000080"
+		rewards: [{
+			id: "4300000000000080"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "daffas_arsenal:laser_regular"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "4200000000000080"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "Daffa 戰術雷射"
+		x: 9.7d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000079", "4D00000000000001"]
+		description: ["Daffa 純雷射雷射指示器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"daffas_arsenal:laser_only"}}
+		id: "4100000000000081"
+		rewards: [{
+			id: "4300000000000081"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "daffas_arsenal:laser_only"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "4200000000000081"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "Daffa 純雷射"
+		x: 10.8d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000079", "4D00000000000001"]
+		description: ["「民主」雷射雷射指示器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"helldiver2:laser_democracy"}}
+		id: "4100000000000082"
+		rewards: [{
+			id: "4300000000000082"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "helldiver2:laser_democracy"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "4200000000000082"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "「民主」雷射"
+		x: 11.9d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000079", "4D00000000000001"]
+		description: ["「名正言順」戰術雷射雷射指示器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"zeta:laser_de"}}
+		id: "4100000000000083"
+		rewards: [{
+			id: "4300000000000083"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "zeta:laser_de"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "4200000000000083"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "「名正言順」戰術雷射"
+		x: 13.0d
 		y: 8.6d
 	}]
 	title: "軍需處"

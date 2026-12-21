@@ -347,14 +347,14 @@ SHOP_LATE = [
 QM_LAYOUT = [
     (-6.4, ["補給課", "背包工坊", "藥劑櫃", "書架印記"]),
     (1.6, ["鍛造部：第一課", "鍛造部：第二課", "軍械部：第一課", "軍械部：第二課",
-           "軍械部：保底彈藥", "軍械部：擴容彈匣", "軍械部：配件課", "軍械部：落日箭匣", "奧術院：基礎進修", "奧術院：進階進修",
+           "軍械部：保底彈藥", "軍械部：擴容彈匣", "軍械部：配件課", "軍械部：雷射指示器", "軍械部：落日箭匣", "奧術院：基礎進修", "奧術院：進階進修",
            "奧術院：墨水櫃"]),
 ]
 
 # (部門, 開放的前置任務, 進駐的設施, 部門公告, 合約…)
 # 前置是後勤設施的進駐任務（scripts/build_facilities.py，2026-12-12 起）：設施蓋好、
 # 部門搬進本部，才開始收訂單。那邊的 ID 照產生順序編，這裡跟著寫死。
-# 合約：(標題, 物品, 數量, 份量 1–3, 描述)
+# 合約：(標題, 物品, 數量, 份量 1–5（PAY）, 描述)
 DEPARTMENTS = [
     ("炊事部", "4500000000000002", "廚房",
      "炊事部的大鍋從早煮到晚，還是不夠遠征隊吃。交熟食來，一份一份算錢，不賒帳。",
@@ -408,6 +408,78 @@ CONTRACTS_LATE = [
     ("炊事部", "3B00000000000016", "Ch3「大訂單：討伐便當」",
      ("訂單：培根三明治", "farmersdelight:bacon_sandwich", 24, 2,
       "上次那批便當在討伐課口碑很好，現在每個部門都想訂。一樣 24 個，燻肉線別停。")),
+    # 2026-12-21（Project Maintainer，多人測試後）：每個部門補後面章節的合約，報酬 5–8 枚。
+    ("炊事部", CH4, "Ch4",
+     ("訂單：牧羊人派", "farmersdelight:shepherds_pie_block", 2, 4,
+      "守完城的隔天，全公會都想吃點熱的。兩整盤牧羊人派，馬鈴薯泥要鋪滿。")),
+    ("工程部", CH3, "Ch3",
+     ("訂單：黃銅錠", "create:brass_ingot", 32, 3,
+      "32 個黃銅錠。工程部要換一整排的齒輪箱，安山合金撐不住了。")),
+    ("工程部", CH4, "Ch4",
+     ("訂單：精密構件", "create:precision_mechanism", 4, 4,
+      "4 個精密構件。序列組裝線拉好了，就交幾個來證明它真的會動。")),
+    ("工程部", CH5, "Ch5",
+     ("訂單：電動馬達", "createaddition:electric_motor", 2, 4,
+      "2 台電動馬達。本部的廠房要通電了，工程部長說這次不想再爬上去換風車帆。")),
+    ("奧術院", CH4, "Ch4",
+     ("訂單：裂隙通量", "invmod:rift_flux", 8, 4,
+      "8 個裂隙通量。守城留下的裂隙還在發光，院長想知道它們是從哪裡漏過來的。")),
+    ("奧術院", CH5, "Ch5",
+     ("訂單：奧術錠", "irons_spellbooks:arcane_ingot", 4, 4,
+      "4 塊奧術錠。新進的學徒要打自己的第一根法杖，院長不想讓他們拿鐵棍湊合。")),
+    ("軍械部", CH5, "Ch5",
+     ("訂單：.308 彈殼", "createtaczauto:casing_308", 32, 3,
+      "32 個 .308 彈殼。精準射手越來越多，軍械部的庫存一直見底。")),
+    ("軍械部", CH6, "Ch6",
+     ("訂單：龍骨", "iceandfire:dragonbone", 8, 5,
+      "8 根龍骨。鍛造部想試試看龍骨能不能拿來做槍托，軍械部先幫他們收。")),
+]
+
+# 討伐課（2026-12-21，Project Maintainer，多人測試後）：合約板第五列，交的是戰果不是物品。
+# 任務是擊殺數，接單之後才開始算，隊伍裡誰打的都算。(標題, 圖示, 怪物, 數量, 份量, 前置, 前置的說明, 描述)
+HUNT_DEPARTMENT = ("討伐課", "minecraft:iron_sword",
+                   "討伐課的夜班永遠缺人。外面有什麼就打什麼，數字到了就來領錢，不用交屍體。")
+HUNTS = [
+    ("夜班：殭屍", "minecraft:zombie_head", "minecraft:zombie", 30, 2, CH1, "Ch1",
+     "30 隻殭屍。據點外圍每天晚上都有，打到天亮差不多就湊滿了。"),
+    ("夜班：骷髏", "minecraft:skeleton_skull", "minecraft:skeleton", 20, 2, CH1, "Ch1",
+     "20 隻骷髏。牠們會躲在暗處放冷箭，前鋒擋、銃士收。"),
+    ("外勤：烈焰使者", "minecraft:blaze_rod", "minecraft:blaze", 10, 4, CH3, "Ch3",
+     "10 隻烈焰使者。下界要塞裡的那種，工程部的燃燒室也等著牠們的棒子。"),
+    ("外勤：凋零骷髏", "minecraft:wither_skeleton_skull", "minecraft:wither_skeleton", 10, 4, CH4, "Ch4",
+     "10 隻凋零骷髏。牠們打到會讓人凋零，帶牛奶去。"),
+    ("外勤：終界使者", "minecraft:ender_pearl", "minecraft:enderman", 16, 4, CH5, "Ch5",
+     "16 隻終界使者。別盯著牠們的眼睛看，除非你已經準備好了。"),
+]
+
+# 討伐課之後才加的商品分類。ID 接在討伐課後面：加在 SHOP_LATE 會讓後加的合約整批位移。
+SHOP_LATER = [
+    # 2026-12-21（Project Maintainer，多人測試後）：所有槍包的雷射指示器都在這裡單買，不用從配件課的選單挑。
+    # 一次買斷、不設冷卻，跟配件課一樣第 4 章開。裝不裝得上看槍，配件課的選單只放了三個。
+    ("軍械部：雷射指示器", attachment_icon("tacz:laser_peq15"),
+     "每一款雷射指示器都賣，一個 3 枚，買了自己挑槍裝。開著雷射，腰射的時候比較知道子彈會往哪裡去。"
+     "不是每把槍都裝得上每一款，拿著槍按改裝鍵就看得到雷射那一格收不收。", [
+         ("Militech 緊湊型", attachment_icon("tacz:laser_compact"), 3, CH4, "Ch4",
+          ("attachment", "tacz:laser_compact"), 0, "Militech 緊湊型雷射指示器。"),
+         ("Nightstick 緊湊型", attachment_icon("tacz:laser_nightstick"), 3, CH4, "Ch4",
+          ("attachment", "tacz:laser_nightstick"), 0, "Nightstick 緊湊型雷射指示器。"),
+         ("PEQ-15", attachment_icon("tacz:laser_peq15"), 3, CH4, "Ch4",
+          ("attachment", "tacz:laser_peq15"), 0, "PEQ-15雷射指示器。"),
+         ("PEQ-6 戰術燈與雷射", attachment_icon("tacz:laser_peq6"), 3, CH4, "Ch4",
+          ("attachment", "tacz:laser_peq6"), 0, "PEQ-6 戰術燈與雷射雷射指示器。"),
+         ("LoPro 戰術型", attachment_icon("tacz:laser_lopro"), 3, CH4, "Ch4",
+          ("attachment", "tacz:laser_lopro"), 0, "LoPro 戰術型雷射指示器。"),
+         ("NGAL", attachment_icon("tacz:laser_ngal"), 3, CH4, "Ch4",
+          ("attachment", "tacz:laser_ngal"), 0, "NGAL雷射指示器。"),
+         ("Daffa 戰術雷射", attachment_icon("daffas_arsenal:laser_regular"), 3, CH4, "Ch4",
+          ("attachment", "daffas_arsenal:laser_regular"), 0, "Daffa 戰術雷射雷射指示器。"),
+         ("Daffa 純雷射", attachment_icon("daffas_arsenal:laser_only"), 3, CH4, "Ch4",
+          ("attachment", "daffas_arsenal:laser_only"), 0, "Daffa 純雷射雷射指示器。"),
+         ("「民主」雷射", attachment_icon("helldiver2:laser_democracy"), 3, CH4, "Ch4",
+          ("attachment", "helldiver2:laser_democracy"), 0, "「民主」雷射雷射指示器。"),
+         ("「名正言順」戰術雷射", attachment_icon("zeta:laser_de"), 3, CH4, "Ch4",
+          ("attachment", "zeta:laser_de"), 0, "「名正言順」戰術雷射雷射指示器。"),
+     ]),
 ]
 
 # 抗通膨（2026-12-10，Project Maintainer 之後要開玩家商店與拍賣所）：
@@ -415,13 +487,19 @@ CONTRACTS_LATE = [
 # - 每張合約交完要等 REPEAT_COOLDOWN 秒才能再接，所以一天能賺的錢有上限，
 #   跟玩家刷多快無關。1200 秒＝一個遊戲日（20 分鐘）。
 # - 報酬就是份量，不另外給後面章節的部門加成：章節越後面開放的合約越多，
-#   收入本來就會跟著進度成長。全部合約都開放時，每 20 分鐘最多 25 枚。
+#   收入本來就會跟著進度成長。全部合約都開放時，每 20 分鐘最多 25 枚
+#   （2026-12-21 改了報酬、加了合約與討伐課之後是 113 枚，見 PAY）。
 REPEAT_COOLDOWN = 1200
 
 
+# 2026-12-21（Project Maintainer，多人測試後：星輝幣太難賺）：舊合約的份量 1–3 從原本的
+# 1–3 枚調成 2／3／5 枚；後面章節的新合約用 4、5 兩級，6／8 枚。
+PAY = {1: 2, 2: 3, 3: 5, 4: 6, 5: 8}
+
+
 def star_coins(department: str, effort: int) -> int:
-    """一張合約發幾枚星輝幣。effort 是 1（隨手）到 3（要花時間做）。"""
-    return effort
+    """一張合約發幾枚星輝幣。effort 是 1（隨手）到 5（後面章節、要花時間做）。"""
+    return PAY[effort]
 
 
 # ---------------------------------------------------------------------------
@@ -479,6 +557,17 @@ def item_task(tid, title, item, count) -> str:
             f"\t\t\titem: {q(item)}\n"
             f"\t\t\ttitle: {q(title)}\n"
             "\t\t\ttype: \"item\"\n"
+            "\t\t}")
+
+
+def kill_task(tid, title, entity, count) -> str:
+    # 寫法照 0.snbt「討伐課：夜班加給」的 kill task。
+    return ("{\n"
+            f"\t\t\tentity: {q(entity)}\n"
+            f"\t\t\tid: {q(tid)}\n"
+            f"\t\t\ttitle: {q(title)}\n"
+            "\t\t\ttype: \"kill\"\n"
+            f"\t\t\tvalue: {count}L\n"
             "\t\t}")
 
 
@@ -685,7 +774,7 @@ def build() -> dict[Path, str]:
     # 版面：左邊「公共櫃檯」、右邊「職業進修」兩塊，一個分類一列。ID 照 SHOP 的順序配，
     # 這裡只決定位置，所以 QM_LAYOUT 的順序可以跟 SHOP 不同。
     placed = {cat: (ox, r) for ox, cats in QM_LAYOUT for r, cat in enumerate(cats)}
-    missing = [cat for cat, *_ in SHOP + SHOP_LATE if cat not in placed]
+    missing = [cat for cat, *_ in SHOP + SHOP_LATE + SHOP_LATER if cat not in placed]
     if missing:
         raise SystemExit("QM_LAYOUT 少了：" + "、".join(missing))
 
@@ -749,6 +838,33 @@ def build() -> dict[Path, str]:
             tasks=[item_task(ct, f"交出 {count} 個{title.split('：')[-1]}", item, count)],
             rewards=[item_reward(cr, COIN, pay)],
         ))
+
+    # 討伐課：ID 接在最後面，位置是部門下面那一列。
+    hunt_row = len(DEPARTMENTS)
+    dept, icon, notice = HUNT_DEPARTMENT
+    hx, hy = row_pos(-2.6, -1.0, hunt_row)
+    head_q, head_t, _ = ids()
+    contracts.append(quest_block(
+        qid=head_q, title=f"{dept}公告", icon=icon, desc=notice,
+        x=hx, y=hy, deps=[entry_q, CH1], kind="head",
+        tasks=[checkmark_task(head_t, f"讀完{dept}公告")],
+        rewards=None,
+    ))
+    for i, (title, icon, entity, count, effort, gate, gate_name, desc) in enumerate(HUNTS):
+        cq, ct, cr = ids()
+        pay = star_coins(dept, effort)
+        x, y = row_pos(-2.6, -1.0, hunt_row, i)
+        contracts.append(quest_block(
+            qid=cq, title=title, icon=icon,
+            desc=(f"{desc}報酬 {pay} 枚星輝幣。接單後才開始算，隊伍裡誰打的都算。"
+                  f"交完要等 {REPEAT_COOLDOWN // 60} 分鐘才能再接。（{gate_name} 完成後開放）"),
+            x=x, y=y, deps=[head_q] if gate == CH1 else [head_q, gate], repeat=True, kind="item",
+            tasks=[kill_task(ct, f"打倒 {count} 隻{title.split('：')[-1]}", entity, count)],
+            rewards=[item_reward(cr, COIN, pay)],
+        ))
+
+    for category in SHOP_LATER:
+        shop_category(*category)
 
     return {
         OUT: chapter("contracts", CHAPTER_ID, 1, "公會合約板", contracts),
