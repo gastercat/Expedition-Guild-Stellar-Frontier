@@ -356,9 +356,6 @@ def build():
                 pane(b, x, y, 0, "x")
             if y0 == 2:                               # the library shelves cover this one upstairs
                 pane(b, 36, y, 0, "x")
-            else:
-                pane(b, 21, y, 0, "x")
-                pane(b, 25, y, 0, "x")
             for z in (2, 3, 7, 8):
                 pane(b, W, y, z, "z")
                 pane(b, E, y, z, "z")
@@ -448,7 +445,10 @@ def build():
         b.put(x, 1, 5, PLANKS)
     for x in (MID - 3, MID + 3):
         b.log(x, 1, 5)
-    b.guild_flag(MID, UP + 4, 1, "south")
+    for dx in range(-3, 4):                           # set into the back wall: the gallery is narrow
+        for dy in range(-2, 3):
+            star = abs(dx) + abs(dy) <= 2
+            b.put(MID + dx, UP + 3 + dy, 0, "yellow_wool" if star else "blue_wool")
     for z in (5, 14):
         for x in range(HW + 1, HE):
             b.log(x, PLATE, z, "x")
