@@ -133,30 +133,7 @@ def build():
         for z in (4, 10):
             b.lantern(x, PLATE - 1, z, True)
 
-    # ---- stairs: 4 steps east along the back wall, a landing in the corner, 4 steps south
-    def step(x, k, z, up, down):
-        b.stairs(x, k, z, "spruce_stairs", up)
-        if k > 1:
-            b.stairs(x, k - 1, z, "spruce_stairs", down, "top")
-
-    for k in range(1, 5):
-        for z in (1, 2):
-            step(15 + k, k, z, "east", "west")
-    b.fill(20, 4, 1, 21, 4, 2, "spruce_planks")
-    for k in range(5, 9):
-        for x in (20, 21):
-            step(x, k, k - 2, "south", "north")
-    for x in (20, 21):                                # headroom over the upper flight
-        for z in (3, 4, 5):
-            b.put(x, ROOF, z, "air")
-    for y in (1, 2, 3):                               # post under the open corner of the landing
-        b.log(20, y, 2)
-    rail = [(19, z) for z in range(2, 7)]             # rail around the opening, open to the south
-    for x, z in rail:
-        sides = [s for s, ok in (("north", z > 2), ("south", z < 6), ("east", z == 2)) if ok]
-        b.connected(x, ROOF + 1, z, "spruce_fence", *sides)
-    b.connected(20, ROOF + 1, 2, "spruce_fence", "west", "east")
-    b.connected(21, ROOF + 1, 2, "spruce_fence", "west")
+    b.corner_stairs(X1, ROOF)
 
     # ---- bookshelves, 30 in all, framed by uprights
     def shelves(x, z0, z1):
@@ -215,7 +192,6 @@ def build():
     # ---- clear the inside
     b.air_inside(MID - 1, 1, Z1, MID + 1, 4, Z1)
     b.air_inside(1, 1, 1, X1 - 1, PLATE, Z1 - 1)
-    b.air_inside(20, ROOF + 1, 3, 21, ROOF + 2, 6)
     return b
 
 

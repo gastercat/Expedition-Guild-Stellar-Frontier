@@ -152,6 +152,39 @@ class Build:
         self.nbt[(x, y, z)] = {"id": "minecraft:banner", "Patterns": [
             {"Pattern": "mr", "Color": 4}, {"Pattern": "bo", "Color": 4}]}
 
+    def corner_stairs(self, x1, roof):
+        """L-shaped stairs, 2 wide, in the back right corner of a flat-roofed building.
+
+        x1 is the outer east wall, z = 0 the back wall, y = 0 the floor. Four steps go east
+        along the back wall to a landing, four more go south to the roof floor at y = roof (8).
+        """
+        assert roof == 8
+
+        def step(x, y, z, up, down):
+            self.stairs(x, y, z, "spruce_stairs", up)
+            if y > 1:
+                self.stairs(x, y - 1, z, "spruce_stairs", down, "top")
+
+        inner, outer = x1 - 2, x1 - 1
+        for y in range(1, 5):
+            for z in (1, 2):
+                step(x1 - 7 + y, y, z, "east", "west")
+        self.fill(inner, 4, 1, outer, 4, 2, "spruce_planks")
+        for y in range(5, 9):
+            for x in (inner, outer):
+                step(x, y, y - 2, "south", "north")
+        for x in (inner, outer):                      # headroom over the upper flight
+            for z in (3, 4, 5):
+                self.put(x, roof, z, "air")
+        for y in (1, 2, 3):                           # post under the open corner of the landing
+            self.log(inner, y, 2)
+        for z in range(2, 7):                         # rail around the opening, open to the south
+            sides = [s for s, ok in (("north", z > 2), ("south", z < 6), ("east", z == 2)) if ok]
+            self.connected(inner - 1, roof + 1, z, "spruce_fence", *sides)
+        self.connected(inner, roof + 1, 2, "spruce_fence", "west", "east")
+        self.connected(outer, roof + 1, 2, "spruce_fence", "west")
+        self.air_inside(inner, roof + 1, 3, outer, roof + 2, 6)
+
     def connected(self, x, y, z, name, *sides):
         """Fences and panes store their connections, so they have to be given."""
         self.put(x, y, z, name, waterlogged="false",
