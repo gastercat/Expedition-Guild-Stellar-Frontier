@@ -3,53 +3,68 @@
 
     python3 scripts/art/build_building_voucher.py
 
-A dark blue ticket with a gold border and a small house on it, in the colours of
-the guild flag. Needs Pillow.
+Redrawn pixel by pixel from the Project Maintainer's GPT concept (2026-12-22):
+a blue ticket with a gold frame, a timber-framed guild house and a star on the
+stub. Scaling the concept down blurred the windows and the star. Needs Pillow.
 """
 from PIL import Image
 
 OUT = 'kubejs/assets/egsf/textures/item/building_voucher.png'
-COLORS = {'.': (0, 0, 0, 0), 'k': (12, 14, 34, 255), 'b': (36, 48, 120, 255), 'B': (50, 66, 152, 255),
-          'g': (222, 170, 52, 255), 'G': (255, 214, 96, 255), 'd': (160, 112, 30, 255), 'w': (240, 232, 208, 255)}
-W, H, TOP = 32, 32, 6
+SIZE, TOP = 32, 7
+COLORS = {'k': (2, 5, 32), 'K': (9, 10, 23), 'b': (6, 17, 97), 'B': (8, 26, 124), 'd': (3, 10, 66),
+          'Y': (255, 251, 136), 'G': (255, 203, 34), 'g': (212, 138, 0), 'o': (168, 100, 0),
+          'w': (245, 232, 208), 's': (220, 203, 178), 'n': (142, 84, 40), 'N': (92, 48, 18)}
+HOUSE = (4, 2, [
+    '......YY.........',
+    '.....GooG........',
+    '....YgoogY.......',
+    '...YgoGGogY......',
+    '..YgoGGGGogY.....',
+    '.YgoggggggogY....',
+    'YgowwwwwwwwogY...',
+    'gowNwwNNwwNwog.G.',
+    '.nswwwwwwwwsnGGGG',
+    '.nnnnnnnnnnnngggg',
+    '.nwNssssssNwnwwwN',
+    '.nwnwwKKwwnwnwNwN',
+    '.nwnwwKKwwnwnwwwN',
+    '.nnnswKKwsnnnnnnn'])
+STAR = (24, 6, ['..G..', '..Y..', 'GYYYG', '..Y..', '..G..'])
+W, H = 32, 18
 
 
-def draw():
+def ticket():
     rows = [['.'] * W for _ in range(H)]
-    x0, x1, y0, y1 = 1, 30, TOP, TOP + 19
-    for y in range(y0, y1 + 1):
-        for x in range(x0, x1 + 1):
-            edge = x in (x0, x1) or y in (y0, y1)
-            border = x in (x0 + 1, x1 - 1) or y in (y0 + 1, y1 - 1)
-            light = y < y0 + 10
-            rows[y][x] = 'k' if edge else ('G' if light else 'g') if border else ('B' if light else 'b')
-    middle = (y0 + y1) // 2                       # ticket notches on both short sides
-    for y, depth in ((middle - 1, 1), (middle, 2), (middle + 1, 2), (middle + 2, 1)):
-        for i in range(depth):
-            rows[y][x0 + i] = rows[y][x1 - i] = '.'
-        rows[y][x0 + depth] = rows[y][x1 - depth] = 'k'
-    for y in range(y0 + 3, y1 - 2, 2):            # perforation of the stub
-        rows[y][23] = 'd'
-    cx, roof = 12, y0 + 3                         # house
-    for i in range(7):
-        for x in range(cx - i, cx + i + 2):
-            rows[roof + i][x] = 'G' if x in (cx - i, cx + i + 1) or i == 0 else 'g'
-    for y in range(roof + 7, y1 - 2):
-        for x in range(cx - 4, cx + 6):
-            rows[y][x] = 'w'
-    for y in range(y1 - 5, y1 - 2):
-        for x in (cx, cx + 1):
-            rows[y][x] = 'k'
-    for dy, half in ((-2, 0), (-1, 1), (0, 2), (1, 1), (2, 0)):    # seal on the stub
-        for x in range(26 - half, 26 + half + 1):
-            rows[middle + dy][x] = 'G' if dy <= 0 else 'g'
+    for y in range(H):
+        for x in range(W):
+            ex, ey = min(x, W - 1 - x), min(y, H - 1 - y)
+            if (ex, ey) == (0, 0) or (ex == 0 and ey == 8):      # corners and notches
+                continue
+            if ex == 0 or ey == 0 or (ex, ey) in ((1, 1), (1, 7), (1, 8)):
+                key = 'k'
+            elif ex == 1 or ey == 1 or (ex, ey) in ((2, 2), (2, 7)):
+                lit = y == 1 and 12 <= x <= 18 or y == H - 2 and 12 <= x <= 18 or (ex, ey) == (2, 2)
+                key = 'Y' if lit else 'g' if y == H - 2 or (ex, ey) == (2, 7) else 'G'
+            elif (ex, ey) == (2, 8):
+                key = 'd'
+            else:
+                key = 'B' if y < H // 2 else 'b'
+            rows[y][x] = key
+    for y in range(3, H - 2, 2):                                 # perforation
+        rows[y][22] = 'G'
+    for ox, oy, sprite in (HOUSE, STAR):
+        for dy, line in enumerate(sprite):
+            for dx, key in enumerate(line):
+                if key != '.':
+                    rows[oy + dy][ox + dx] = key
     return rows
 
 
 if __name__ == '__main__':
-    image = Image.new('RGBA', (W, H))
-    for y, row in enumerate(draw()):
+    image = Image.new('RGBA', (SIZE, SIZE))
+    for y, row in enumerate(ticket()):
         for x, key in enumerate(row):
-            image.putpixel((x, y), COLORS[key])
+            if key != '.':
+                image.putpixel((x, TOP + y), COLORS[key] + (255,))
     image.save(OUT)
     print(f'wrote {OUT}')
