@@ -4760,6 +4760,10 @@ hash = "5290b1a5c4624ba20a080385052eb55cfdc42170dfc5cd5aeecd570115d5f947"
 metafile = true
 
 [[files]]
+file = "schematics/eg_armory.nbt"
+hash = "37489af6ac87664ae72c742a92c8c86b0544ce65b026d41e16ebf5e672962daf"
+
+[[files]]
 file = "schematics/eg_defense_post.nbt"
 hash = "8bc7234c98f16cd59860b422e76f5e16e1deba776b98f6a9324bf42db0cf9245"
 
