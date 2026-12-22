@@ -111,8 +111,18 @@ class Build:
                     if (x, y, z) not in self.blocks:
                         self.put(x, y, z, "air")
 
-    def log(self, x, y, z, axis="y", name="spruce_log"):
+    def log(self, x, y, z, axis="y", name="stripped_spruce_log"):
         self.put(x, y, z, name, axis=axis)
+
+    def button(self, x, y, z, facing, name="oak_button"):
+        """A button on the side of the block behind it; facing points away from that block."""
+        self.put(x, y, z, name, face="wall", facing=facing, powered="false")
+
+    def beam_end(self, x, y, z, facing):
+        """The end of a beam sticking one block out of a wall, capped with a button."""
+        dx, dz = {"north": (0, -1), "south": (0, 1), "west": (-1, 0), "east": (1, 0)}[facing]
+        self.log(x, y, z, "x" if dx else "z")
+        self.button(x + dx, y, z + dz, facing)
 
     def stairs(self, x, y, z, name, facing, half="bottom"):
         self.put(x, y, z, name, facing=facing, half=half, shape="straight", waterlogged="false")

@@ -92,9 +92,9 @@ def build(cream):
                 else:
                     b.put(x, y, z, cream, **CREAM_PROPS.get(cream, {}))
 
-    # ---- copper on the opening and the gable (13 blocks)
+    # ---- copper on the opening and the gable (12 blocks)
     copper = [(x, PLATE) for x in (5, 6, 14, 15)] + [(x, y) for x in (6, 14) for y in (2, 3)]
-    copper += [(9, 8), (10, 8), (11, 8), (10, 9), (10, 10)]
+    copper += [(9, 8), (10, 8), (11, 8), (10, 9)]
     for x, y in copper:
         b.put(x, y, HZ1, "waxed_cut_copper")   # waxed, so it never turns green
 
@@ -117,7 +117,7 @@ def build(cream):
     # ---- tie beams above the clear height, with lanterns standing on them
     for z in (3, 7, 11):
         for x in range(HX0 + 1, HX1):
-            b.log(x, PLATE + 1, z, "x", "stripped_spruce_log")
+            b.log(x, PLATE + 1, z, "x")
         for x in (MID - 3, MID + 3):
             b.lantern(x, PLATE + 2, z, False)
 
@@ -170,10 +170,22 @@ def build(cream):
     b.put(17, 1, 5, "barrel", facing="up", open="false")
     b.lantern(19, 5, 8, True)
 
-    # ---- lanterns on the front, each under a small bracket
-    for x, y in ((HX0, 5), (6, 6), (14, 6), (HX1, 5)):
-        b.slab(x, y, HZ1 + 1, "spruce_slab")
+    # ---- beams standing proud of the walls
+    for x, y in ((HX0, 5), (6, 6), (14, 6), (HX1, 5)):     # front, each carrying a lantern
+        b.beam_end(x, y, HZ1 + 1, "south")
         b.lantern(x, y - 1, HZ1 + 1, True)
+    for x in (HX0, MID - 3, MID, MID + 3, HX1):
+        b.beam_end(x, 5, HZ0 - 1, "north")
+    b.beam_end(18, 4, SZ1 + 1, "south")
+    for z in (SZ0, 8, SZ1):
+        b.beam_end(SX1 + 1, 3, z, "east")
+    for x in range(MID - 3, MID + 4):                      # lintel over the opening
+        b.log(x, PLATE, HZ1 + 1, "x")
+    b.button(MID - 4, PLATE, HZ1 + 1, "west")
+    b.button(MID + 4, PLATE, HZ1 + 1, "east")
+    for z in (HZ0 - 1, HZ1 + 1):                           # collar beams between the rakes
+        for x in range(MID - 2, MID + 3):
+            b.log(x, 10, z, "x")
     b.lantern(21, 4, SZ1 + 1, True)
 
     # ---- opening for the axle
@@ -205,8 +217,8 @@ def build(cream):
         sides = [s for s, ok in (("north", z > 4), ("south", z < end)) if ok]
         b.connected(1, 7, z, "spruce_fence", *sides)
     for z in (4, 8):
-        b.fill(1, 1, z, 1, 4, z, "spruce_log", axis="y")
-        b.fill(3, 2, z, 3, 4, z, "spruce_log", axis="y")
+        b.fill(1, 1, z, 1, 4, z, "stripped_spruce_log", axis="y")
+        b.fill(3, 2, z, 3, 4, z, "stripped_spruce_log", axis="y")
 
     # ---- clear the inside
     b.air_inside(1, 1, 3, 2, 6, 14)
