@@ -133,17 +133,35 @@ def cone_course(b, cx, cz, r, y, name, full):
                 paint(b, {(x - sx, z), (x, z - sz)} & disc(r - 1), cx, cz, y, full)
 
 
+# The big flags, column by column away from the pole: sideways bend, then the rows that are cloth,
+# counted down from the top of the flag. The ends split into two tails that drift apart.
+FLAG = (
+    (0, (1, 2, 3, 4, 5)), (1, (1, 2, 3, 4, 5)), (1, (0, 1, 2, 3, 4, 5)), (1, (0, 1, 2, 3, 4, 5)),
+    (1, (0, 1, 2, 3, 4, 5)), (0, (0, 1, 2, 4, 5)), (0, (-1, 0, 1, 4, 5)), (-1, (-1, 0, 1, 5, 6)),
+    (-1, (-1, 0, 5, 6)), (-1, (-1, 6)),
+)
+
+
 def flagpole(b, x, y, z, height):
-    """A fence pole with a 3x3 wool flag: blue with a yellow middle."""
+    """A pole with a golden top and a waving swallow-tailed wool flag, blue with a yellow star."""
     for i in range(height):
-        b.connected(x, y + i, z, "spruce_fence")
-    top = y + height - 1
-    for dx in range(1, 4):
-        for dy in range(3):
-            b.put(x + dx, top - dy, z, "yellow_wool" if (dx, dy) == (2, 1) else "blue_wool")
-    b.connected(x, top - 1, z, "spruce_fence", "east")
-    b.connected(x, top, z, "spruce_fence", "east")
-    b.connected(x, top - 2, z, "spruce_fence", "east")
+        b.log(x, y + i, z)
+    b.put(x, y + height, z, "bamboo_planks")
+    top = y + height - 2
+    for i, (bend, rows) in enumerate(FLAG, 1):
+        for row in rows:
+            star = abs(i - 3) + abs(row - 3) <= 2
+            b.put(x + i, top - row, z + bend, "yellow_wool" if star else "blue_wool")
+
+
+def gable_flag(b):
+    """The wool flag over the entrance: 7 wide, two tails, with the guild's four-pointed star."""
+    z = FRONT + 1
+    for dx in range(-3, 4):
+        b.log(MID + dx, 15, z, "x")
+        for y in range({2: 7, 3: 6}.get(abs(dx), 8), 15):      # the tails hang beside the arch
+            star = abs(dx) + abs(y - 11) <= 2 or (dx == 0 and abs(y - 11) == 3)
+            b.put(MID + dx, y, z, "yellow_wool" if star else "blue_wool")
 
 
 def pane(b, x, y, z, along):
@@ -214,7 +232,7 @@ def lookout(b):
         level += 2
     b.put(cx, level + 1, cz, BLUE)
     b.put(cx, level, cz, BLUE)
-    flagpole(b, cx, level + 2, cz, 5)
+    flagpole(b, cx, level + 2, cz, 9)
     for x in (cx - 2, cx + 2):
         for z in (cz - 2, cz + 2):
             b.lantern(x, y + 4, z, True)
@@ -236,7 +254,7 @@ def belfry(b):
         cone_course(b, cx, cz, r, y + 5 + i, copper + "_stairs", copper)
     b.put(cx, y + 7, cz, copper)
     b.put(cx, y + 8, cz, copper)
-    flagpole(b, cx, y + 9, cz, 5)
+    flagpole(b, cx, y + 9, cz, 9)
     b.put(cx, y + 4, cz, "bell", attachment="ceiling", facing="south", powered="false")
     for x in (cx - 1, cx + 1):
         b.lantern(x, y + 4, cz - 1, True)
@@ -346,7 +364,7 @@ def build():
                 pane(b, E, y, z, "z")
             for x in (17, 29):
                 pane(b, x, y, FRONT, "x")
-    for y in (15, 16):
+    for y in (16, 17):
         pane(b, MID, y, FRONT, "x")
 
     # ---- upper floor: both wings, and a gallery around three sides of the hall
@@ -411,9 +429,7 @@ def build():
             b.put(x, -1, FRONT + 4, "stone_bricks")
             b.put(x, 1, FRONT + 3, "stone_bricks")
             b.lantern(x, 2, FRONT + 3, False)
-    b.guild_flag(MID, 13, FRONT + 1, "south")
-    for x in (MID - 2, MID + 2):
-        b.guild_flag(x, 12, FRONT + 1, "south")
+    gable_flag(b)
 
     # ---- balcony of the west wing, with a double door
     for x in range(W, HW):
