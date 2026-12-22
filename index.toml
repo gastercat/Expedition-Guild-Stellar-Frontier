@@ -4768,6 +4768,10 @@ file = "schematics/eg_defense_post.nbt"
 hash = "8bc7234c98f16cd59860b422e76f5e16e1deba776b98f6a9324bf42db0cf9245"
 
 [[files]]
+file = "schematics/eg_forge.nbt"
+hash = "bdff0329e5df1731bb51b4f7add822d8dda631e1946f3af4e412e83267d8a193"
+
+[[files]]
 file = "schematics/eg_guild_hq.nbt"
 hash = "31e9f9c6fe2d519ec4ad6540e562cf15c017f5b25bfcba35a9464ef5a908045b"
 
