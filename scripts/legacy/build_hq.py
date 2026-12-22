@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Generate the Expedition Guild headquarters castle as a Create schematic.
 
+Archived 2026-12-22: new buildings follow docs/design/BUILD_STYLE.md. Chapter 1
+still hands out this schematic, so it stays until a new headquarters replaces it.
+
 Output: schematics/eg_guild_hq.nbt, a gzipped vanilla structure NBT, which is
 what Create's Schematic Table and Schematicannon read. The design follows
-docs/design/BUILD_STYLE.md; section 13 (the Project Maintainer's directives)
+docs/design/archive/BUILD_STYLE_castle.md; section 13 (the Project Maintainer's directives)
 takes priority and is enforced by check().
 
 Usage (from the repo root):
-    python3 scripts/build_hq.py                     # write the schematic and run checks
-    python3 scripts/build_hq.py --preview out_dir   # also write preview PNGs
+    python3 scripts/legacy/build_hq.py                     # write the schematic and run checks
+    python3 scripts/legacy/build_hq.py --preview out_dir   # also write preview PNGs
 
 Coordinates: x = west to east, y = up, z = north to south. The gate faces
 south (+z). y = 0 is the ground course. The castle is mirror-symmetric about
@@ -684,7 +687,7 @@ def preview(blocks, path, flip=False, cut=None, s=6):
 def main():
     blocks, problems, mn, metrics, interior_air = build()
     here = os.path.dirname(os.path.abspath(__file__))
-    out = os.path.join(here, "..", "schematics", "eg_guild_hq.nbt")
+    out = os.path.join(here, "..", "..", "schematics", "eg_guild_hq.nbt")
     size, n, p = write_structure(out, with_air(blocks, interior_air))
     nbytes = os.path.getsize(out)
     print(f"wrote {os.path.normpath(out)}: size {size}, {len(blocks)} blocks + {len(interior_air)} interior air, "

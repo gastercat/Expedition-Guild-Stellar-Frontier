@@ -23,7 +23,7 @@
 | 星界灌注、Astral-Witnessed 稱號（Ad Astra 進度上的武器紀念） | [`08`](08_EGSF_Astral_Infusion_Design.md)。提案；依賴的武器記憶系統與 Celestisynth 都還沒有 |
 | Forbidden Debt 的世界反噬、七詛咒之戒 | [`09`](09_EGSF_Seven_Curses_Backlash_Design.md)。提案；Enigmatic Legacy 已安裝，但只當秘藏池獎勵 |
 | 公會研究圖鑑、後勤設施、戰利品殿堂這類輕量生活系統，以及公會聚落藍圖的提案 | [`backlog/EGSF_Hypixel_Style_Life_RPG_Backlog.md`](backlog/EGSF_Hypixel_Style_Life_RPG_Backlog.md) |
-| 公會建築的設計語言（`scripts/build_hq.py` 用） | [`BUILD_STYLE.md`](BUILD_STYLE.md) |
+| 公會建築的外觀與藍圖做法 | [`BUILD_STYLE.md`](BUILD_STYLE.md)。2026-12-22 換成聚落風格；舊的灰色城堡版封存在 [`archive/BUILD_STYLE_castle.md`](archive/BUILD_STYLE_castle.md) |
 | 任務文案與 mod 物品的中文用語 | [`TRANSLATION_GLOSSARY.zh-TW.md`](TRANSLATION_GLOSSARY.zh-TW.md) |
 
 ## 已移除的設計文件

@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Generate the Chapter 4 defence post as a Create schematic.
 
+Archived 2026-12-22 together with build_hq.py. Chapter 4 still hands out this
+schematic.
+
 Output: schematics/eg_defense_post.nbt. Blocks, palette and file format come
-from build_hq.py, so it looks like a piece of the headquarters (BUILD_STYLE
+from build_hq.py, so it looks like a piece of the headquarters (BUILD_STYLE_castle
 sections 13 and 14: upright stairs only, flat tops with merlons, symmetric).
 
 A wall with one gap to hold, a walk on top for the Gunner and the Arcanist,
@@ -12,7 +15,7 @@ the Chapter 4 gateway appear up to 8 blocks from the gate, so the gate belongs
 about 12 blocks in front of the wall.
 
 Usage (from the repo root):
-    python3 scripts/build_defense_post.py [--preview out_dir]
+    python3 scripts/legacy/build_defense_post.py [--preview out_dir]
 """
 import os
 import sys
@@ -117,7 +120,7 @@ def main():
     problems = check(W)
     low = [min(p[i] for p in W) for i in range(3)]
     blocks = {(x - low[0], y - low[1], z - low[2]): v for (x, y, z), v in W.items()}
-    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "schematics", "eg_defense_post.nbt")
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "schematics", "eg_defense_post.nbt")
     size, n, kinds = hq.write_structure(out, blocks)
     print(f"size {size}, {n} blocks, {kinds} palette entries, {os.path.getsize(out)} bytes")
     print(Counter(name.split(":")[1] for name, _ in blocks.values()).most_common())
