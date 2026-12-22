@@ -1,0 +1,346 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "exchange"
+	group: "6F00000000000002"
+	icon: "egsf:building_voucher"
+	id: "4000000000000007"
+	order_index: 8
+	quest_links: [ ]
+	quests: [{
+		dependencies: ["1A0000000000001B"]
+		description: ["想蓋房子又不想燒幾千塊石磚？捐一點建材換兌換券，再用券換一整棟的藍圖，外加裝滿建材和火藥的界伏盒。拿藍圖對地面按右鍵擺好位置，放進藍圖加農炮（第 1 章「工程部：總部藍圖」會發），界伏盒貼著它放，按下開始就會自己蓋，伺服器重開過要再按一次。每棟整個公會只換一次，建材只給一份，拿到先收好。"]
+		icon: "create:schematicannon"
+		id: "0200000000000000"
+		shape: "octagon"
+		size: 1.6d
+		tasks: [{
+			id: "0600000000000000"
+			title: "知道怎麼換了"
+			type: "checkmark"
+		}]
+		title: "建築兌換"
+		x: 0.0d
+		y: -2.4d
+	}, {
+		can_repeat: true
+		dependencies: ["0200000000000000"]
+		description: ["圓石、雲杉原木、安山岩各 32 個，換一張建築兌換券。剩下的建材公會倉庫補齊。可以一直捐，券也可以先存著等下一棟。"]
+		icon: "egsf:building_voucher"
+		id: "0200000000000100"
+		rewards: [{
+			id: "0700000000000100"
+			item: "egsf:building_voucher"
+			team_reward: true
+			type: "item"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			consume_items: true
+			count: 32L
+			id: "0600000000000100"
+			item: "minecraft:cobblestone"
+			title: "交 32 個圓石"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 32L
+			id: "0600000000000101"
+			item: "minecraft:spruce_log"
+			title: "交 32 個雲杉原木"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 32L
+			id: "0600000000000102"
+			item: "minecraft:andesite"
+			title: "交 32 個安山岩"
+			type: "item"
+		}]
+		title: "工程部：建材募集"
+		x: 3.0d
+		y: -2.4d
+	}, {
+		dependencies: ["0200000000000000", "1A0000000000001B"]
+		description: ["炊事部的紅磚屋頂大食堂。灶台中間留了位置放烹飪鍋，食堂的桌椅也請你們自己挑，免得大家嫌公會的眼光。占地 32×17、高 17 格，建材裝成 2 盒。"]
+		icon: "farmersdelight:cooking_pot"
+		id: "0200000000001000"
+		rewards: [{
+			id: "0700000000001000"
+			item: {Count:1,id:"create:schematic",tag:{Anchor:{X:0,Y:0,Z:0},Bounds:[32,17,17],Deployed:0b,File:"eg_kitchen.nbt",Mirror:"NONE",Owner:"egsf",Rotation:"NONE",display:{Name:"{\"text\":\"藍圖：廚房與食堂\",\"color\":\"aqua\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}, {
+			id: "0700000000001001"
+			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:64b,Slot:0b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:1b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:2b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:3b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:4b,id:"minecraft:spruce_stairs"},{Count:45b,Slot:5b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:6b,id:"minecraft:brick_stairs"},{Count:64b,Slot:7b,id:"minecraft:brick_stairs"},{Count:64b,Slot:8b,id:"minecraft:brick_stairs"},{Count:64b,Slot:9b,id:"minecraft:brick_stairs"},{Count:64b,Slot:10b,id:"minecraft:brick_stairs"},{Count:4b,Slot:11b,id:"minecraft:brick_stairs"},{Count:64b,Slot:12b,id:"minecraft:spruce_planks"},{Count:64b,Slot:13b,id:"minecraft:spruce_planks"},{Count:64b,Slot:14b,id:"minecraft:spruce_planks"},{Count:64b,Slot:15b,id:"minecraft:spruce_planks"},{Count:8b,Slot:16b,id:"minecraft:spruce_planks"},{Count:64b,Slot:17b,id:"minecraft:stone_bricks"},{Count:64b,Slot:18b,id:"minecraft:stone_bricks"},{Count:64b,Slot:19b,id:"minecraft:stone_bricks"},{Count:50b,Slot:20b,id:"minecraft:stone_bricks"},{Count:64b,Slot:21b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:22b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:23b,id:"minecraft:stripped_spruce_log"},{Count:44b,Slot:24b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:25b,id:"minecraft:calcite"},{Count:64b,Slot:26b,id:"minecraft:calcite"}]},display:{Name:"{\"text\":\"建材箱：廚房與食堂（1／2）\",\"color\":\"gold\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}, {
+			id: "0700000000001002"
+			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:42b,Slot:0b,id:"minecraft:calcite"},{Count:64b,Slot:1b,id:"minecraft:polished_andesite"},{Count:35b,Slot:2b,id:"minecraft:polished_andesite"},{Count:58b,Slot:3b,id:"minecraft:bricks"},{Count:33b,Slot:4b,id:"minecraft:cobblestone"},{Count:21b,Slot:5b,id:"minecraft:stone_brick_stairs"},{Count:17b,Slot:6b,id:"minecraft:oak_button"},{Count:12b,Slot:7b,id:"farmersdelight:spruce_cabinet"},{Count:11b,Slot:8b,id:"minecraft:andesite"},{Count:10b,Slot:9b,id:"minecraft:glass_pane"},{Count:9b,Slot:10b,id:"minecraft:lantern"},{Count:6b,Slot:11b,id:"minecraft:barrel"},{Count:6b,Slot:12b,id:"minecraft:cracked_stone_bricks"},{Count:2b,Slot:13b,id:"minecraft:stone_brick_slab"},{Count:1b,Slot:14b,id:"minecraft:campfire"},{Count:1b,Slot:15b,id:"minecraft:flower_pot"},{Count:6b,Slot:16b,id:"minecraft:gunpowder"}]},display:{Name:"{\"text\":\"建材箱：廚房與食堂（2／2）\",\"color\":\"gold\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			consume_items: true
+			count: 2L
+			id: "0600000000001000"
+			item: "egsf:building_voucher"
+			title: "交 2 張建築兌換券"
+			type: "item"
+		}]
+		title: "兌換：廚房與食堂"
+		x: -4.8d
+		y: 0.0d
+	}, {
+		can_repeat: true
+		dependencies: ["0200000000001000"]
+		description: ["藍圖蓋完就變回白紙了。房子被苦力怕咬了一口想補，或是藍圖弄丟了，再來領一張。不收錢，建材自備。"]
+		icon: "create:schematic"
+		id: "0200000000001100"
+		rewards: [{
+			id: "0700000000001100"
+			item: {Count:1,id:"create:schematic",tag:{Anchor:{X:0,Y:0,Z:0},Bounds:[32,17,17],Deployed:0b,File:"eg_kitchen.nbt",Mirror:"NONE",Owner:"egsf",Rotation:"NONE",display:{Name:"{\"text\":\"藍圖：廚房與食堂\",\"color\":\"aqua\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			id: "0600000000001100"
+			title: "再領一張藍圖"
+			type: "checkmark"
+		}]
+		title: "補領藍圖：廚房與食堂"
+		x: -4.8d
+		y: 1.4d
+	}, {
+		dependencies: ["0200000000000000", "2A0000000000001D"]
+		description: ["工程部的機具間，裡面全空，機器隨你擺。左邊水道留了大型水車的位置：水車裝在牆上的軸心開口旁，再往上面的水槽倒一桶水。占地 25×19、高 15 格，建材裝成 2 盒。"]
+		icon: "create:water_wheel"
+		id: "0200000000002000"
+		rewards: [{
+			id: "0700000000002000"
+			item: {Count:1,id:"create:schematic",tag:{Anchor:{X:0,Y:0,Z:0},Bounds:[25,15,19],Deployed:0b,File:"eg_workshop.nbt",Mirror:"NONE",Owner:"egsf",Rotation:"NONE",display:{Name:"{\"text\":\"藍圖：工坊\",\"color\":\"aqua\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}, {
+			id: "0700000000002001"
+			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:64b,Slot:0b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:1b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:2b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:3b,id:"minecraft:stripped_spruce_log"},{Count:16b,Slot:4b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:5b,id:"minecraft:deepslate_tile_stairs"},{Count:64b,Slot:6b,id:"minecraft:deepslate_tile_stairs"},{Count:64b,Slot:7b,id:"minecraft:deepslate_tile_stairs"},{Count:46b,Slot:8b,id:"minecraft:deepslate_tile_stairs"},{Count:64b,Slot:9b,id:"minecraft:stone_bricks"},{Count:64b,Slot:10b,id:"minecraft:stone_bricks"},{Count:64b,Slot:11b,id:"minecraft:stone_bricks"},{Count:38b,Slot:12b,id:"minecraft:stone_bricks"},{Count:64b,Slot:13b,id:"minecraft:calcite"},{Count:64b,Slot:14b,id:"minecraft:calcite"},{Count:27b,Slot:15b,id:"minecraft:calcite"},{Count:64b,Slot:16b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:17b,id:"minecraft:spruce_stairs"},{Count:24b,Slot:18b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:19b,id:"minecraft:polished_andesite"},{Count:64b,Slot:20b,id:"minecraft:polished_andesite"},{Count:4b,Slot:21b,id:"minecraft:polished_andesite"},{Count:64b,Slot:22b,id:"minecraft:deepslate_tile_slab"},{Count:29b,Slot:23b,id:"minecraft:deepslate_tile_slab"},{Count:63b,Slot:24b,id:"minecraft:polished_deepslate"},{Count:37b,Slot:25b,id:"minecraft:spruce_planks"},{Count:26b,Slot:26b,id:"minecraft:cobblestone"}]},display:{Name:"{\"text\":\"建材箱：工坊（1／2）\",\"color\":\"gold\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}, {
+			id: "0700000000002002"
+			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:17b,Slot:0b,id:"minecraft:deepslate_tiles"},{Count:15b,Slot:1b,id:"minecraft:oak_button"},{Count:12b,Slot:2b,id:"minecraft:glass_pane"},{Count:12b,Slot:3b,id:"minecraft:lantern"},{Count:12b,Slot:4b,id:"minecraft:waxed_cut_copper"},{Count:11b,Slot:5b,id:"minecraft:andesite"},{Count:9b,Slot:6b,id:"minecraft:stone_brick_stairs"},{Count:7b,Slot:7b,id:"minecraft:barrel"},{Count:6b,Slot:8b,id:"minecraft:spruce_fence"},{Count:5b,Slot:9b,id:"minecraft:cracked_stone_bricks"},{Count:3b,Slot:10b,id:"minecraft:spruce_slab"},{Count:1b,Slot:11b,id:"minecraft:crafting_table"},{Count:5b,Slot:12b,id:"minecraft:gunpowder"}]},display:{Name:"{\"text\":\"建材箱：工坊（2／2）\",\"color\":\"gold\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			consume_items: true
+			count: 2L
+			id: "0600000000002000"
+			item: "egsf:building_voucher"
+			title: "交 2 張建築兌換券"
+			type: "item"
+		}]
+		title: "兌換：工坊"
+		x: -2.4d
+		y: 0.0d
+	}, {
+		can_repeat: true
+		dependencies: ["0200000000002000"]
+		description: ["藍圖蓋完就變回白紙了。房子被苦力怕咬了一口想補，或是藍圖弄丟了，再來領一張。不收錢，建材自備。"]
+		icon: "create:schematic"
+		id: "0200000000002100"
+		rewards: [{
+			id: "0700000000002100"
+			item: {Count:1,id:"create:schematic",tag:{Anchor:{X:0,Y:0,Z:0},Bounds:[25,15,19],Deployed:0b,File:"eg_workshop.nbt",Mirror:"NONE",Owner:"egsf",Rotation:"NONE",display:{Name:"{\"text\":\"藍圖：工坊\",\"color\":\"aqua\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			id: "0600000000002100"
+			title: "再領一張藍圖"
+			type: "checkmark"
+		}]
+		title: "補領藍圖：工坊"
+		x: -2.4d
+		y: 1.4d
+	}, {
+		dependencies: ["0200000000000000", "2A0000000000001D"]
+		description: ["奧術院的石造小樓，屋頂有一座大望遠鏡，沿著室內的樓梯就走得上去。後牆中央的空地留給法術抄寫台。占地 27×19、高 19 格，建材裝成 2 盒。"]
+		icon: "irons_spellbooks:inscription_table"
+		id: "0200000000003000"
+		rewards: [{
+			id: "0700000000003000"
+			item: {Count:1,id:"create:schematic",tag:{Anchor:{X:0,Y:0,Z:0},Bounds:[27,19,19],Deployed:0b,File:"eg_scriptorium.nbt",Mirror:"NONE",Owner:"egsf",Rotation:"NONE",display:{Name:"{\"text\":\"藍圖：抄寫室\",\"color\":\"aqua\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}, {
+			id: "0700000000003001"
+			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:64b,Slot:0b,id:"minecraft:stone_bricks"},{Count:64b,Slot:1b,id:"minecraft:stone_bricks"},{Count:64b,Slot:2b,id:"minecraft:stone_bricks"},{Count:64b,Slot:3b,id:"minecraft:stone_bricks"},{Count:64b,Slot:4b,id:"minecraft:stone_bricks"},{Count:64b,Slot:5b,id:"minecraft:stone_bricks"},{Count:62b,Slot:6b,id:"minecraft:stone_bricks"},{Count:64b,Slot:7b,id:"minecraft:spruce_planks"},{Count:64b,Slot:8b,id:"minecraft:spruce_planks"},{Count:64b,Slot:9b,id:"minecraft:spruce_planks"},{Count:64b,Slot:10b,id:"minecraft:spruce_planks"},{Count:20b,Slot:11b,id:"minecraft:spruce_planks"},{Count:64b,Slot:12b,id:"minecraft:polished_andesite"},{Count:64b,Slot:13b,id:"minecraft:polished_andesite"},{Count:64b,Slot:14b,id:"minecraft:polished_andesite"},{Count:64b,Slot:15b,id:"minecraft:polished_andesite"},{Count:5b,Slot:16b,id:"minecraft:polished_andesite"},{Count:64b,Slot:17b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:18b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:19b,id:"minecraft:stripped_spruce_log"},{Count:45b,Slot:20b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:21b,id:"minecraft:calcite"},{Count:64b,Slot:22b,id:"minecraft:calcite"},{Count:58b,Slot:23b,id:"minecraft:calcite"},{Count:52b,Slot:24b,id:"minecraft:waxed_cut_copper"},{Count:35b,Slot:25b,id:"minecraft:blue_carpet"},{Count:34b,Slot:26b,id:"minecraft:cobblestone"}]},display:{Name:"{\"text\":\"建材箱：抄寫室（1／2）\",\"color\":\"gold\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}, {
+			id: "0700000000003002"
+			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:32b,Slot:0b,id:"minecraft:glass_pane"},{Count:30b,Slot:1b,id:"minecraft:bookshelf"},{Count:30b,Slot:2b,id:"minecraft:spruce_stairs"},{Count:30b,Slot:3b,id:"minecraft:stone_brick_slab"},{Count:30b,Slot:4b,id:"minecraft:waxed_cut_copper_slab"},{Count:25b,Slot:5b,id:"minecraft:andesite"},{Count:16b,Slot:6b,id:"minecraft:oak_button"},{Count:15b,Slot:7b,id:"minecraft:spruce_fence"},{Count:14b,Slot:8b,id:"minecraft:lantern"},{Count:10b,Slot:9b,id:"minecraft:spruce_slab"},{Count:5b,Slot:10b,id:"minecraft:stone_brick_stairs"},{Count:4b,Slot:11b,id:"minecraft:cracked_stone_bricks"},{Count:2b,Slot:12b,id:"minecraft:blue_banner"},{Count:1b,Slot:13b,id:"minecraft:black_concrete"},{Count:6b,Slot:14b,id:"minecraft:gunpowder"}]},display:{Name:"{\"text\":\"建材箱：抄寫室（2／2）\",\"color\":\"gold\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			consume_items: true
+			count: 2L
+			id: "0600000000003000"
+			item: "egsf:building_voucher"
+			title: "交 2 張建築兌換券"
+			type: "item"
+		}]
+		title: "兌換：抄寫室"
+		x: 0.0d
+		y: 0.0d
+	}, {
+		can_repeat: true
+		dependencies: ["0200000000003000"]
+		description: ["藍圖蓋完就變回白紙了。房子被苦力怕咬了一口想補，或是藍圖弄丟了，再來領一張。不收錢，建材自備。"]
+		icon: "create:schematic"
+		id: "0200000000003100"
+		rewards: [{
+			id: "0700000000003100"
+			item: {Count:1,id:"create:schematic",tag:{Anchor:{X:0,Y:0,Z:0},Bounds:[27,19,19],Deployed:0b,File:"eg_scriptorium.nbt",Mirror:"NONE",Owner:"egsf",Rotation:"NONE",display:{Name:"{\"text\":\"藍圖：抄寫室\",\"color\":\"aqua\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			id: "0600000000003100"
+			title: "再領一張藍圖"
+			type: "checkmark"
+		}]
+		title: "補領藍圖：抄寫室"
+		x: 0.0d
+		y: 1.4d
+	}, {
+		dependencies: ["0200000000000000", "2A0000000000001D"]
+		description: ["中間是敞開的鍛造棚，爐火已經點好了，鐵砧和熔爐自己帶。左邊那間是維修間，後牆中央留給公會維修台。占地 33×20、高 17 格，建材裝成 2 盒。"]
+		icon: "minecraft:anvil"
+		id: "0200000000004000"
+		rewards: [{
+			id: "0700000000004000"
+			item: {Count:1,id:"create:schematic",tag:{Anchor:{X:0,Y:0,Z:0},Bounds:[33,17,20],Deployed:0b,File:"eg_forge.nbt",Mirror:"NONE",Owner:"egsf",Rotation:"NONE",display:{Name:"{\"text\":\"藍圖：鍛造部與維修間\",\"color\":\"aqua\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}, {
+			id: "0700000000004001"
+			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:64b,Slot:0b,id:"minecraft:stone_bricks"},{Count:64b,Slot:1b,id:"minecraft:stone_bricks"},{Count:64b,Slot:2b,id:"minecraft:stone_bricks"},{Count:64b,Slot:3b,id:"minecraft:stone_bricks"},{Count:64b,Slot:4b,id:"minecraft:stone_bricks"},{Count:64b,Slot:5b,id:"minecraft:stone_bricks"},{Count:64b,Slot:6b,id:"minecraft:stone_bricks"},{Count:43b,Slot:7b,id:"minecraft:stone_bricks"},{Count:64b,Slot:8b,id:"minecraft:deepslate_tile_stairs"},{Count:64b,Slot:9b,id:"minecraft:deepslate_tile_stairs"},{Count:64b,Slot:10b,id:"minecraft:deepslate_tile_stairs"},{Count:64b,Slot:11b,id:"minecraft:deepslate_tile_stairs"},{Count:64b,Slot:12b,id:"minecraft:deepslate_tile_stairs"},{Count:64b,Slot:13b,id:"minecraft:deepslate_tile_stairs"},{Count:64b,Slot:14b,id:"minecraft:deepslate_tile_stairs"},{Count:25b,Slot:15b,id:"minecraft:deepslate_tile_stairs"},{Count:64b,Slot:16b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:17b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:18b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:19b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:20b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:21b,id:"minecraft:spruce_stairs"},{Count:12b,Slot:22b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:23b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:24b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:25b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:26b,id:"minecraft:stripped_spruce_log"}]},display:{Name:"{\"text\":\"建材箱：鍛造部與維修間（1／2）\",\"color\":\"gold\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}, {
+			id: "0700000000004002"
+			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:64b,Slot:0b,id:"minecraft:stripped_spruce_log"},{Count:23b,Slot:1b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:2b,id:"minecraft:calcite"},{Count:64b,Slot:3b,id:"minecraft:calcite"},{Count:64b,Slot:4b,id:"minecraft:calcite"},{Count:64b,Slot:5b,id:"minecraft:calcite"},{Count:32b,Slot:6b,id:"minecraft:calcite"},{Count:64b,Slot:7b,id:"minecraft:spruce_planks"},{Count:64b,Slot:8b,id:"minecraft:spruce_planks"},{Count:64b,Slot:9b,id:"minecraft:spruce_planks"},{Count:64b,Slot:10b,id:"minecraft:spruce_planks"},{Count:14b,Slot:11b,id:"minecraft:spruce_planks"},{Count:64b,Slot:12b,id:"minecraft:andesite"},{Count:9b,Slot:13b,id:"minecraft:andesite"},{Count:63b,Slot:14b,id:"minecraft:cobblestone"},{Count:54b,Slot:15b,id:"minecraft:deepslate_tiles"},{Count:22b,Slot:16b,id:"minecraft:oak_button"},{Count:13b,Slot:17b,id:"minecraft:lantern"},{Count:11b,Slot:18b,id:"minecraft:stone_brick_stairs"},{Count:9b,Slot:19b,id:"minecraft:barrel"},{Count:6b,Slot:20b,id:"minecraft:cracked_stone_bricks"},{Count:6b,Slot:21b,id:"minecraft:iron_bars"},{Count:6b,Slot:22b,id:"minecraft:spruce_slab"},{Count:4b,Slot:23b,id:"minecraft:campfire"},{Count:2b,Slot:24b,id:"minecraft:blue_banner"},{Count:2b,Slot:25b,id:"minecraft:cauldron"},{Count:8b,Slot:26b,id:"minecraft:gunpowder"}]},display:{Name:"{\"text\":\"建材箱：鍛造部與維修間（2／2）\",\"color\":\"gold\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			consume_items: true
+			count: 2L
+			id: "0600000000004000"
+			item: "egsf:building_voucher"
+			title: "交 2 張建築兌換券"
+			type: "item"
+		}]
+		title: "兌換：鍛造部與維修間"
+		x: 2.4d
+		y: 0.0d
+	}, {
+		can_repeat: true
+		dependencies: ["0200000000004000"]
+		description: ["藍圖蓋完就變回白紙了。房子被苦力怕咬了一口想補，或是藍圖弄丟了，再來領一張。不收錢，建材自備。"]
+		icon: "create:schematic"
+		id: "0200000000004100"
+		rewards: [{
+			id: "0700000000004100"
+			item: {Count:1,id:"create:schematic",tag:{Anchor:{X:0,Y:0,Z:0},Bounds:[33,17,20],Deployed:0b,File:"eg_forge.nbt",Mirror:"NONE",Owner:"egsf",Rotation:"NONE",display:{Name:"{\"text\":\"藍圖：鍛造部與維修間\",\"color\":\"aqua\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			id: "0600000000004100"
+			title: "再領一張藍圖"
+			type: "checkmark"
+		}]
+		title: "補領藍圖：鍛造部與維修間"
+		x: 2.4d
+		y: 1.4d
+	}, {
+		dependencies: ["0200000000000000", "4D00000000000001"]
+		description: ["軍械部的石堡，右邊附一座露天靶場。後牆那面木板牆是留來釘穿孔板掛槍的。開槍前先看一眼場地裡有沒有人在撿子彈。占地 36×22、高 12 格，建材裝成 2 盒。"]
+		icon: "minecraft:target"
+		id: "0200000000005000"
+		rewards: [{
+			id: "0700000000005000"
+			item: {Count:1,id:"create:schematic",tag:{Anchor:{X:0,Y:0,Z:0},Bounds:[36,12,22],Deployed:0b,File:"eg_armory.nbt",Mirror:"NONE",Owner:"egsf",Rotation:"NONE",display:{Name:"{\"text\":\"藍圖：軍械庫與靶場\",\"color\":\"aqua\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}, {
+			id: "0700000000005001"
+			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:64b,Slot:0b,id:"minecraft:stone_bricks"},{Count:64b,Slot:1b,id:"minecraft:stone_bricks"},{Count:64b,Slot:2b,id:"minecraft:stone_bricks"},{Count:64b,Slot:3b,id:"minecraft:stone_bricks"},{Count:64b,Slot:4b,id:"minecraft:stone_bricks"},{Count:64b,Slot:5b,id:"minecraft:stone_bricks"},{Count:64b,Slot:6b,id:"minecraft:stone_bricks"},{Count:64b,Slot:7b,id:"minecraft:stone_bricks"},{Count:45b,Slot:8b,id:"minecraft:stone_bricks"},{Count:64b,Slot:9b,id:"minecraft:spruce_planks"},{Count:64b,Slot:10b,id:"minecraft:spruce_planks"},{Count:64b,Slot:11b,id:"minecraft:spruce_planks"},{Count:64b,Slot:12b,id:"minecraft:spruce_planks"},{Count:64b,Slot:13b,id:"minecraft:spruce_planks"},{Count:64b,Slot:14b,id:"minecraft:spruce_planks"},{Count:40b,Slot:15b,id:"minecraft:spruce_planks"},{Count:64b,Slot:16b,id:"minecraft:polished_andesite"},{Count:64b,Slot:17b,id:"minecraft:polished_andesite"},{Count:64b,Slot:18b,id:"minecraft:polished_andesite"},{Count:64b,Slot:19b,id:"minecraft:polished_andesite"},{Count:49b,Slot:20b,id:"minecraft:polished_andesite"},{Count:64b,Slot:21b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:22b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:23b,id:"minecraft:stripped_spruce_log"},{Count:37b,Slot:24b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:25b,id:"minecraft:calcite"},{Count:64b,Slot:26b,id:"minecraft:calcite"}]},display:{Name:"{\"text\":\"建材箱：軍械庫與靶場（1／2）\",\"color\":\"gold\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}, {
+			id: "0700000000005002"
+			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:39b,Slot:0b,id:"minecraft:calcite"},{Count:64b,Slot:1b,id:"minecraft:coarse_dirt"},{Count:36b,Slot:2b,id:"minecraft:coarse_dirt"},{Count:49b,Slot:3b,id:"minecraft:stone_brick_slab"},{Count:46b,Slot:4b,id:"minecraft:spruce_slab"},{Count:34b,Slot:5b,id:"minecraft:andesite"},{Count:32b,Slot:6b,id:"minecraft:iron_bars"},{Count:30b,Slot:7b,id:"minecraft:cobblestone"},{Count:30b,Slot:8b,id:"minecraft:spruce_stairs"},{Count:29b,Slot:9b,id:"minecraft:spruce_fence"},{Count:18b,Slot:10b,id:"minecraft:lantern"},{Count:13b,Slot:11b,id:"minecraft:oak_button"},{Count:12b,Slot:12b,id:"minecraft:barrel"},{Count:7b,Slot:13b,id:"minecraft:stone_brick_stairs"},{Count:6b,Slot:14b,id:"minecraft:cracked_stone_bricks"},{Count:6b,Slot:15b,id:"minecraft:spruce_trapdoor"},{Count:3b,Slot:16b,id:"minecraft:blue_banner"},{Count:3b,Slot:17b,id:"minecraft:target"},{Count:7b,Slot:18b,id:"minecraft:gunpowder"}]},display:{Name:"{\"text\":\"建材箱：軍械庫與靶場（2／2）\",\"color\":\"gold\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			consume_items: true
+			count: 2L
+			id: "0600000000005000"
+			item: "egsf:building_voucher"
+			title: "交 2 張建築兌換券"
+			type: "item"
+		}]
+		title: "兌換：軍械庫與靶場"
+		x: 4.8d
+		y: 0.0d
+	}, {
+		can_repeat: true
+		dependencies: ["0200000000005000"]
+		description: ["藍圖蓋完就變回白紙了。房子被苦力怕咬了一口想補，或是藍圖弄丟了，再來領一張。不收錢，建材自備。"]
+		icon: "create:schematic"
+		id: "0200000000005100"
+		rewards: [{
+			id: "0700000000005100"
+			item: {Count:1,id:"create:schematic",tag:{Anchor:{X:0,Y:0,Z:0},Bounds:[36,12,22],Deployed:0b,File:"eg_armory.nbt",Mirror:"NONE",Owner:"egsf",Rotation:"NONE",display:{Name:"{\"text\":\"藍圖：軍械庫與靶場\",\"color\":\"aqua\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			id: "0600000000005100"
+			title: "再領一張藍圖"
+			type: "checkmark"
+		}]
+		title: "補領藍圖：軍械庫與靶場"
+		x: 4.8d
+		y: 1.4d
+	}]
+	title: "建築兌換"
+}

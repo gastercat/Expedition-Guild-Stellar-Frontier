@@ -195,7 +195,7 @@ def build():
         b.put(x, top, 1, "air")
     b.put(MID, top - 1, 1, "campfire", facing="south", lit="true", signal_fire="false", waterlogged="false")
     for x in (MID - 4, MID + 4):
-        b.put(x, 1, 2, "water_cauldron", level="3")
+        b.put(x, 1, 2, "cauldron")
 
     # ---- store room: barrels and stacked logs on the outer wall
     for z in (2, 6, 10):
