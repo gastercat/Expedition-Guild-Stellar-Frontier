@@ -6,7 +6,7 @@ argument-hint: [來源 .mrpack，或要匯出的 branch]
 
 # /offline
 
-Yoi 的網路慢，Prism 匯入一般版 `.mrpack` 時要下載 50 多個 mod，常常卡住。離線版把這些 jar 直接包進檔案（約 260 MB），匯入時不用下載。
+Yoi 的網路慢，Prism 匯入一般版 `.mrpack` 時要下載將近一百個檔案，常常卡住。離線版把這些 jar 直接包進檔案（2026-12-21 約 550 MB，會隨 mod 增加），匯入時不用下載。
 
 **離線版只給 Yoi 本機測試。** 裡面重新打包了第三方 mod 的 jar，不能上傳、附在 PR 或 Release，也不能分享給別人。要給別人的永遠是一般版 `.mrpack`。
 
@@ -44,7 +44,7 @@ Script 最後會印出結果，確認：
 
 - `files to download: 0`
 - `dependencies` 的 Forge 版本和 `pack.toml` 相同
-- `jars in overrides/mods` 等於 `index.toml` 裡的 mod 數量
+- `jars in overrides/mods` 和一般版相同：等於一般版要下載的 mod 加上原本就包在 `overrides/mods/` 的 jar。不會等於 `mods/*.pw.toml` 的數量，因為 client 限定的 jar 可能在 `client-overrides/`，槍包 zip 另外算在 `gun pack zips`
 
 再確認 Prism 已經有這個 Forge 版本，否則匯入時 Prism 還是要下載 Forge：
 
@@ -59,4 +59,4 @@ ls ~/Library/Application\ Support/PrismLauncher/libraries/net/minecraftforge/for
 - 告訴 Yoi 兩個檔案的位置、大小和包含的 commit，網路慢的話用離線版。
 - 提醒 Yoi：匯入完可以刪掉離線版，不要分享出去。
 - 在 PR 或 `/smoke` 測試紀錄寫用的是離線版，並註明「jar 以 sha512 驗證過，與一般版相同」。
-- 舊的離線版每個約 260 MB，Yoi 確認不用之後再刪，刪之前先問。
+- 舊的離線版很占空間（每個約 550 MB），Yoi 確認不用之後再刪，刪之前先問。

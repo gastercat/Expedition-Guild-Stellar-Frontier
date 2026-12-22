@@ -36,7 +36,7 @@ Project Maintainer 手動呼叫本 skill，即授權本次發佈的下列寫入�
 
 ### 1-1 確認輸入
 
-- 沒有提供 `<tag>` 時，先問 Project Maintainer。Tag 慣例為 `vX.Y.Z-<slug>`，例如 `v0.8.1-friends-feedback-test`。
+- 沒有提供 `<tag>` 時，先問 Project Maintainer。正式 release 的 tag 是 `vX.Y.Z`，例如 `v1.2.0`；pre-release 才加 slug，例如 `v0.8.1-friends-feedback-test`。
 - 確認 release 類型：GitHub pre-release 或正式 release。
 - 確認 GitHub 上沒有同名的 tag 或 release，`CHANGELOG.md` 也還沒有這個版本的段落。
 
@@ -71,7 +71,7 @@ git diff --stat <prev>..origin/main -- config/ kubejs/
 1. `pack.toml` 的 `version` 改為 tag 中的版本號（例如 `0.9.0`），執行 `packwiz refresh`，確認 `index.toml` 沒有變動、`pack.toml` 只變動 `version`（與隨之改變的 `[index].hash`，若有）。
 2. `CHANGELOG.md`：把 `## Unreleased` 中屬於本版的項目整理成新的版本段落，放在 Unreleased 之下，並補上 1-3 的重點。保留未納入本版的 Unreleased 項目。
    版本段落的開頭加兩行：`發佈：TBD（closeout 時填入 commit 與 asset）`、`Runtime 測試：UNVERIFIED（等待 Project Maintainer 依 TESTING_GUIDE.md 測試）`，不得預先寫 `PASS`。段落最後列出「這版沒有的東西」，參考 `PROGRESS.md` 的「尚未實作」。
-3. 執行 `scripts/` 的三個檢查，commit、push，開 draft PR。PR 描述附上「步驟 2–4 的操作清單」（見下方），方便 Project Maintainer 照做。
+3. 執行 `.github/workflows/pack-ci.yml` 列出的所有 `scripts/` 檢查，commit、push，開 draft PR。PR 描述附上「步驟 2–4 的操作清單」（見下方），方便 Project Maintainer 照做。
 
 ### 給 Project Maintainer 的步驟 2–4 操作清單
 
@@ -92,8 +92,10 @@ git diff --stat <prev>..origin/main -- config/ kubejs/
 
    ```bash
    awk '/^## <tag>$/{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
-   gh release create <tag> EGSF-<tag>.mrpack --prerelease --title "<版本名稱>" --notes-file notes.md
+   gh release create <tag> EGSF-<tag>.mrpack --title "<版本名稱>" --notes-file notes.md
    ```
+
+   是 pre-release 的話，加上 `--prerelease`。
 
 6. 完成後呼叫 `/release <tag> closeout`，並附上測試結果。
 
@@ -135,7 +137,7 @@ Project Maintainer 用這個指令授權 Agent 對指定 commit 建立 tag 與 G
 
 1. `CHANGELOG.md` 該版本段落：把「發佈」改成 commit（short SHA）、asset 名稱與大小、release 類型，「Runtime 測試」換成 Project Maintainer 提供的結果與範圍，用 `PASS`／`PARTIAL`／`UNVERIFIED` 如實標記。
 2. `PROGRESS.md`：更新「目前版本」（目前 release、release 狀態、commit）。「目前目標」只依 Project Maintainer 的指示修改；沒有指示時維持原樣，並在 PR 中列出建議。
-3. 執行 `scripts/` 的三個檢查，commit、push，開 draft PR。
+3. 執行 `.github/workflows/pack-ci.yml` 列出的所有 `scripts/` 檢查，commit、push，開 draft PR。
 
 ## 回報
 
