@@ -649,95 +649,76 @@ Project Maintainer 的想法，參考附魔台的懸浮選項。模擬與本機 
 - TaCZ Magazines（實體彈匣）：會讓擴容彈匣與 §8 的特製彈匣失效。
 - TaCZ Addon、TaCZ Accessory Table：改善的是槍匠台的介面，而槍匠台已經拔掉。
 
-## 12. 鍛造外觀變異（Forge Variation System，2026-12-23 提案）
+## 12. 鍛造外觀變異（2026-12-23 提案）
 
-狀態：設計提案（PROPOSED / FEASIBILITY FIRST），**尚未核准實作**。不改現行 5% 機率、交易、武器、任務、經濟或版本；不插隊目前的多人測試、Ch4 倉管與 Ch7 工作。第一個實作 PR 如獲核准，只做兩種外觀的相容性探針。
+狀態：提案，**只有第一步的探針可以排進工作，其他都等探針結果**。不改現行 5% 機率、交易、數值與任務，也不插隊多人測試、Ch4 倉管與 Ch7。
 
-### 12.1 玩家體驗與邊界
+### 要解決什麼
 
-- 日冕軍令 · 淬火是外觀收藏的第一個案例。玩家照原本的 Ch5 鍛造流程取得武器，偶爾得到不同的淬紋，能辨認模板、收藏並與隊友分享。
-- 所有淬紋的傷害、配件、技能、職業與章節要求皆相同；外觀不影響戰力、任務完成條件或公會階級。不為高稀有模板加數值，不要求刷出特定模板才能推進主線。
-- 先限定淬火，不把普通貫日、其他職業或 Transmog（§1）納入第一版。日後可重用收藏資料概念，但其他物品的渲染介面須另外驗證。
-- 金、紫、藍淬紋及頂部高藍覆蓋是美術方向；以自家程序化紋理生成原創圖案，不複製其他遊戲的具體皮膚、模板編號或素材。
+- 日冕軍令 · 淬火（[#189](https://github.com/gastercat/Expedition-Guild-Stellar-Frontier/pull/189)）是 5% 的彩蛋，現在只有一種花紋。想讓每把淬火的紋路不同，玩家可以收藏、跟隊友比。
+- 外觀不影響傷害、配件、職業與章節限制，也不是任何任務的條件。
+- 花紋是自己用程序產生的原創圖案，不照抄其他遊戲的皮膚或模板編號。
 
-### 12.2 現況與核心設計
+### 做法
 
-[#189 鍛造部爐溫調整](https://github.com/gastercat/Expedition-Guild-Stellar-Frontier/pull/189) 加了 5% 淬火彩蛋。現行鍛造函式 [ch5_corona_decree.mcfunction](../../kubejs/data/egsf/functions/forge/ch5_corona_decree.mcfunction) 在材料通過後以 [tempered_chance.json](../../kubejs/data/egsf/predicates/forge/tempered_chance.json) 擲一次，分發貫日或淬火。兩者的武器索引共用同一個數值資源，淬火有獨立 display 與公會珍藏類別。
-
-| 層 | 現況／提案 |
-| --- | --- |
-| Minecraft 物品 | `tacz:modern_kinetic_gun`（已有） |
-| 武器身分 | `GunId: "egsf:corona_decree_tempered"`（沿用，不為每個模板新增 GunId） |
-| 數值資源 | `egsf:corona_decree_data`（現行共用） |
-| 外觀索引 | `GunDisplayId`（TaCZ 上游已存在，鎖定版本待驗證） |
-| 收藏資訊 | `EgSkinSeed`、`EgSkinTier`、`EgSerial`、`EgSkinVersion`（候選 EGSF 自訂 NBT，TaCZ 不會自動解讀） |
-
-來源：現行 [淬火 index](../../tacz/egsf_armory/data/egsf/index/guns/corona_decree_tempered.json)、[淬火 display](../../tacz/egsf_armory/assets/egsf/display/guns/corona_decree_tempered_display.json)、[TaCZ 版本鎖定](../../mods/timeless-and-classics-zero.pw.toml)、上游 1.20.1 分支的 [GunItemDataAccessor](https://github.com/MCModderAnchor/TACZ/blob/1.20.1/src/main/java/com/tacz/guns/api/item/nbt/GunItemDataAccessor.java) 與 [TimelessAPI](https://github.com/MCModderAnchor/TACZ/blob/1.20.1/src/main/java/com/tacz/guns/api/TimelessAPI.java)。前者定義並讀寫 `GunDisplayId` 字串 NBT，後者按外觀 ID 解析 display，無指定或找不到時回退到 GunId 的預設外觀。這是上游分支的原始碼證據，**不是本包 TaCZ 1.2.0-hotfix 的執行證據**；先驗證 jar 與 client，再補進 VERIFIED_FORMATS。
-
-候選 ItemStack 的 tag（示意，不是已驗證指令；編號與機率未定）：
+每個外觀只多一份 display 與材質，不新增 GunId。武器維持 `GunId: "egsf:corona_decree_tempered"`，用 TaCZ 的 `GunDisplayId` 換外觀：
 
 ```snbt
-{
-  GunId: "egsf:corona_decree_tempered",
-  GunDisplayId: "egsf:corona_tempered_0274_display",
-  EgSkinSeed: 274,
-  EgSkinTier: 1,
-  EgSkinVersion: 1,
-  EgSerial: "EG-C-000128"
-}
+{ GunId: "egsf:corona_decree_tempered", GunDisplayId: "egsf:<外觀>_display" }
 ```
 
-資料來源以 server 產生的模板清單為準。清單記錄穩定的 seed／模板 ID、演算法版本、display ID、稀有等級、頂部／整體藍色覆蓋率與資源路徑。NBT 只引用既有模板；不在 client 任意依 NBT 載入外部路徑或自行認定稀有度。若啟用序號，需有跨重啟的 server 配發計數器，重複請求不能多發武器。序號僅供收藏展示，不代表防複製或所有權驗證。
+- **只存 `GunDisplayId`。** 花紋的 seed 與稀有度寫在產生 script 的清單，用外觀 ID 去查。同一件事不在 NBT 再記一次，才不會對不上。
+- 已經發出去的外觀 ID 不改、不重複使用。舊的淬火沒有這個欄位，維持原本的外觀。
+- 新增外觀只換 `texture`、`lod.texture` 與 `slot`，模型、動畫、狀態機照用現在的 [`corona_decree_tempered_display.json`](../../tacz/egsf_armory/assets/egsf/display/guns/corona_decree_tempered_display.json)。花紋由 [`build_corona_decree_tempered.py`](../../scripts/art/build_corona_decree_tempered.py) 換 seed 產生。
 
-### 12.3 程序化材質與資源管線
+已知與未知（2026-12-23 用 `javap` 查 pack 鎖定的 `tacz-forge-1.20.1-1.2.0-hotfix.jar`）：
 
-沿用 [build_corona_decree_tempered.py](../../scripts/art/build_corona_decree_tempered.py) 的 UV 像素到模型三維位置映射、3D Value Noise、fBm、Domain Warping 和淬火色帶。
+| 項目 | 結果 |
+| --- | --- |
+| 欄位 | `GunItemDataAccessor` 讀寫的 NBT 鍵是 `GunDisplayId` |
+| 沒寫這個欄位 | `TimelessAPI#getGunDisplay` 用 GunId 的預設外觀 |
+| 指定的外觀不存在 | 退回 GunId 的預設外觀，client log 警告一次 `Gun display ... is unavailable` |
+| 畫面、多人同步、裝卸配件後會不會留著 | **還不知道，要靠探針** |
 
-1. 以固定 seed 生成三維噪聲場，用 fBm 疊加不同尺度，再以 Domain Warping 改變色斑走向。
-2. 必要時對三維噪聲場或同一表面的取樣值作 Gaussian smoothing（待美術比較），再映射金／銅／紫／藍色帶並保留原本明暗。不能直接模糊整張 UV atlas，避免跨 UV island 污染與接縫。
-3. 對模型可見表面做面積加權採樣，分別計算指定頂部區域與整體的藍色覆蓋率；不計透明像素、未使用 UV 或不可見重疊區。藍色判準、採樣區域與 Tier 門檻固定寫入演算法版本。
-4. 生成 UV 材質、物品欄圖示及對應 display JSON；共用現行模型、動畫、state machine、變換與其他外觀參數。只允許所需材質／圖示識別與純外觀欄位不同，避免誤改瞄準參數或戰鬥手感。
-5. 先做 2 種對照外觀，再看 64／128 個離線模板的資源大小、載入時間、記憶體與 client 表現；同一 seed＋版本要能重現相同資源，已發行的 ID 不改指向。產物由腳本生成並打包，不手寫數百個 GunId。
+### 第一步：探針
 
-| 方案 | 優點 | 代價／採用條件 |
-| --- | --- | --- |
-| 預生成 display＋NBT（第一選擇） | 一個淬火 GunId 對多個外觀，既有資源包分發 | 仍需每個模板的 display／材質／圖示；不是零資源成本，先驗證渲染 |
-| Runtime Generation（後續探索） | 可從 seed 即時產生大量紋路 | 需客戶端擴充及渲染整合、材質快取上限與回收、重載和同步測試；不能只靠自訂 NBT 達成 |
-| 多 GunId | 現有固定淬火已採用過 | 每個模板都要維護武器索引及相關規則；若探針失敗先保留現行單一彩蛋，不直接擴成上百個 ID |
+獨立的 PR，要 Project Maintainer 同意才動工。不改機率、交易與任務，兩種外觀只用指令拿。
 
-### 12.4 機率與收藏稀有度（候選，非定案）
+1. **淬火的兩種花紋**：同一個 GunId，兩個差異明顯的 `GunDisplayId`。
+2. **時代外觀能不能用同一招**：拿一把 Ch1–5 的現有槍，GunId 不變，只把 `GunDisplayId` 指到另一個模型。成功的話，§11「時代外觀」就不用把槍換成新的 GunId，任務獎勵、軍需處補發與口徑樣品表都不用跟著改，舊存檔的槍也能留著。**這一項的價值可能比淬火收藏大。** 要看的是動畫、槍口、瞄具與配件掛點對不對得上。模型只能用授權允許的來源（§11）。
 
-把「取得淬火」與「淬火的模板」分成兩次判定。沿用現行 5% 作為比較基線（獨立擲骰時首次取得平均 20 次），暫不改動。以下候選示意只用來討論平衡，不是設定值：
+通過的條件：
 
-| 模板 | 淬火中的條件權重 | 以 5% 為基線的單次總機率 |
-| --- | ---: | ---: |
-| Tier IV 琥珀淬紋（金銅為主） | 50% | 2.5% |
-| Tier III 紫晶流紋（金紫藍混合） | 35% | 1.75% |
-| Tier II 蒼藍淬晶（大面積藍） | 14% | 0.7% |
-| Tier I 天穹淬星（頂部高藍） | 1% | 0.05% |
+- 第一人稱、第三人稱、物品欄、掉在地上、物品展示框都是指定的外觀；切換快捷列、重新登入與 `F3+T` 之後不變。
+- 裝卸配件、換彈、維修台、鑲寶石與刻星紋之後，`GunDisplayId` 還在。
+- 兩把的傷害、配件槽與職業限制相同。
+- 指定不存在的外觀時，看到的是預設外觀，不會崩潰。
+- 兩名玩家（至少一人不是 OP）在 dedicated server 看到同一個外觀，丟給對方撿起來也不變。
 
-候選流程：先在 server 決定淬火、再依獨立權重決定 Tier、最後從該 Tier 的有效模板抽一次。生成時量出的覆蓋率與 Tier 對應固定，不因擲骰而修改；若候選清單有空 Tier，發版前應由驗證程序拒絕，不可悄悄改掉權重。模板數量不同時，以「先抽 Tier、再抽模板」避免模板較多的 Tier 被動提高機率。
+任何一項不過就停在這裡，保留現在的單一淬火。結果與確認過的格式寫進 [`VERIFIED_FORMATS.md`](../collaboration/VERIFIED_FORMATS.md)。
 
-- 可評估 2%、1%、0.5% 等全體淬火率，但先量實際鍛造材料供應、交易次數與多人取得速度，不因稀有而提高強度或強迫刷取。
-- 「偽隨機」分兩種：一般 PRNG 已是基於演算法的隨機數；本提案的 PRD 指連續失敗時提高下一次淬火率，成功後重設。若採用，失敗計數由 server 按玩家保存，僅有效、完成付費的交易更新，重登入或換隊不能重置；候選方案不對最高外觀 Tier 強制保底。
-- PRD 的初始機率／遞增曲線／上限須用模擬校準，報告長期成功率、首次取得分布及最長乾旱段；直接從 5% 向上疊加不等於長期 5%。先保留現行機制，動工前由 Project Maintainer 決定。
-- 不新增付費抽取、重抽或新貨幣，不為彩蛋更動原本交易材料。取得一般貫日仍是完整的章節獎勵。
+### 探針通過後才決定
 
-### 12.5 相容性、舊存檔與實作順序
+**機率。** 任務可以重複，但每打一把要交一把 Ch5 的槍和 8 根龍骨，所以稀有度要用代價來看：
 
-保持現有淬火 GunId、預設 display 與 Lore 可正常使用；舊物品沒有新 NBT 時視為原版固定外觀，不自動重抽、降階或覆寫名稱、附魔、寶石、配件及星紋。無效 display 必須驗證是否安全回退到預設淬火外觀；若鎖定版本沒有回退能力，拒絕發放不存在的模板。若已有收藏資訊，只允許受控的版本遷移，不以重登入、修理或交易更新 seed 或序號。
+| 單次總機率 | 平均要打幾把 | 龍骨 |
+| ---: | ---: | ---: |
+| 5%（現在，任何淬火） | 20 | 160 |
+| 0.5% | 200 | 1,600 |
+| 0.05% | 2,000 | 16,000 |
 
-1. **Probe（獨立 PR，需授權）**：從現有淬火 display 造兩個可清楚分辨的原創外觀，兩個 ItemStack 共用同一 GunId，只改 GunDisplayId。不改交易、機率或常態玩家獎勵，不加模組。
-2. **離線生成器（待 Probe PASS）**：兩個對照 seed 重跑一致；檢查 UV 接縫、預覽、藍色覆蓋率、模板 manifest 與合法 ID。經 Project Maintainer 選樣後再定模板數量。
-3. **發放與保存**：獨立 PR 實作 server 端抽取、有效交易只扣一次／發一次、候選 NBT、舊存檔回退、交易與收藏資訊。確認機率／PRD 後才改現行鍛造。
-4. **擴充／效能**：視玩家回饋決定其他公會武器或 Runtime Generation，另做授權、相容性研究與測試。不屬於本提案實作範圍。
+- 單一外觀的總機率低於 0.5% 就等於拿不到，不要做。建議先維持 5%，淬火裡的花紋機率相同或只差幾倍。
+- 用原版 loot table 抽：`weight` 加 `set_nbt`，寫法照 `kubejs/data/egsf/loot_tables/stolen_arms/`。不用另外寫抽選程式。
+- 改機率時，淬火的 Lore「一百把裡大概只會出現五把」（[`ch5_corona_decree.mcfunction`](../../kubejs/data/egsf/functions/forge/ch5_corona_decree.mcfunction)）要一起改。
 
-Probe 驗收：
+**數量。** 以現在的淬火材質估算（512×512，材質加圖示約 134 KB）：
 
-- 鎖定的 TaCZ 1.2.0-hotfix 下確認欄位、資源載入路徑與預設／不存在 display 的回退；dedicated server 能啟動並無錯誤。
-- Client 測兩個同 ID 不同 display 的武器：第一／第三人稱、背包、掉落物、物品展示、切換熱鍵欄、重新登入及資源重載。
-- 確認兩者的數值、配件與職業／章節限制一致；實際裝卸配件、維修台（按當前支援狀態）、詞綴、寶石、星紋等相容操作不丟失 seed 或 display；不能操作的項目記為不適用並說明，不假定支援。
-- 至少兩名玩家（含非 OP）在 dedicated server 互相看見同一外觀，交換、掉落拾回與重新登入後不改變；測試外觀錯誤不影響核心武器行為。
-- 若有任何阻斷、渲染錯誤或資料遺失，停止擴張模板；不通過的機制保留為待評估，不寫成 VERIFIED 格式。CI PASS 不等於上述遊戲內驗證 PASS。
+| 外觀數 | 增加的檔案 | 材質全部載入時的顯示記憶體 |
+| ---: | ---: | ---: |
+| 8 | 約 1 MB | 約 8 MB |
+| 32 | 約 4 MB | 約 32 MB |
+| 128 | 約 17 MB | 約 128 MB |
 
-本文件只記錄構想與驗證入口；成功的 Probe 另寫測試紀錄與來源。機率、模板命名、材質生成門檻、序號及實作優先順序仍待 Project Maintainer 決定。
+建議從 8 個開始，由 Project Maintainer 從產生的預覽圖挑。內顯玩家受影響最大，要加更多之前先在 Windows 內顯上測。
+
+**不做**：每把的序號、連續失敗的保底（PRD）、在 client 即時產生材質。前兩項要另外存玩家或世界資料，第三項要自己寫 client mod，跟收藏的樂趣不成比例。
