@@ -34,6 +34,9 @@ ALLOWED_COMMANDS = {
     "summon", "kill", "xp", "experience", "attribute",
     # Yoi asked for these (2026-12-07): no time to type them mid-fight
     "enchant", "difficulty",
+    # keeps a test area ticking; without a player online the server stops
+    # updating entities after 300 ticks (/transforming-weapon section 12)
+    "forceload",
     # server control: op is needed once so Yoi can type commands, and the
     # server only listens on 127.0.0.1 (see SKILL.md step 3)
     "op", "say", "stop",
