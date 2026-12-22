@@ -56,7 +56,8 @@ def roof_height(x, z):
 
 
 def roof_stairs(b, x, y, z, name, facing, half="bottom", shape="straight"):
-    b.put(x, y, z, name, facing=facing, half=half, shape=shape, waterlogged="false")
+    props = {} if name.startswith("mcwroofs:") else {"waterlogged": "false"}     # Macaw's roofs have none
+    b.put(x, y, z, name, facing=facing, half=half, shape=shape, **props)
 
 
 def roof(b):
@@ -126,7 +127,7 @@ def cone_course(b, cx, cz, r, y, name, full):
         else:
             facing = "south" if z < 0 else "north"
             left = (x < 0) == (z < 0)
-            shape = "straight" if abs(x) < abs(z) else "outer_left" if left else "outer_right"
+            shape = "straight" if abs(x) < abs(z) or r in (3, 4) else "outer_left" if left else "outer_right"
             roof_stairs(b, cx + x, y, cz + z, name, facing, shape=shape)
             if abs(x) == abs(z):                      # a corner stair is open at the back
                 sx, sz = (1 if x > 0 else -1), (1 if z > 0 else -1)
@@ -361,8 +362,8 @@ def build():
                 pane(b, E, y, z, "z")
             for x in (17, 29):
                 pane(b, x, y, FRONT, "x")
-    for y in (16, 17):
-        pane(b, MID, y, FRONT, "x")
+    pane(b, MID, 16, FRONT, "x")
+    b.put(MID, 17, FRONT, PLANKS)
 
     # ---- upper floor: both wings, and a gallery around three sides of the hall
     for z in range(1, Z1):
@@ -439,6 +440,9 @@ def build():
         for y, half in ((UP + 1, "lower"), (UP + 2, "upper")):
             b.put(x, y, Z1, "spruce_door", facing="south", half=half, hinge=hinge, open="false", powered="false")
         b.log(x, UP + 3, Z1, "x")
+    for x in (10, 13):                                # door posts: panes would not join the door
+        for y in (UP + 2, UP + 3):
+            b.log(x, y, Z1)
 
     # ---- hall: counter, flag, trusses and light
     for x in range(MID - 3, MID + 4):
