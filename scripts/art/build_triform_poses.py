@@ -109,22 +109,34 @@ COUNTER = ('greatsword', {
 
 def starburst():
     """晨昏's 星爆連斬 (2026-12-21): 16 cuts from tick 10, one every 3 ticks
-    (SK_STAR), right and left blade in turn, the body swaying after them."""
-    keys = {1: (0, 6, (30, 30), (50, -10), (0.1, 0.1), (-30, 30), (-50, -10)),
-            7: (0, 10, (66, 14), (116, -8), (0.3, 0.25), (-66, 14), (-116, -8))}
-    for k in range(16):
-        t = 10 + 3 * k
-        side = 1 if k % 2 == 0 else -1
-        def pair(cut_arm, cut_blade, rest_arm, rest_blade):
-            right = (cut_arm, cut_blade) if side == 1 else (rest_arm, rest_blade)
-            left = (rest_arm, rest_blade) if side == 1 else (cut_arm, cut_blade)
-            return right[0], right[1], left[0], left[1]
-        ra, rb, la, lb = pair((70 * side, 10), (120 * side, -6), (-40 * side, 34), (-70 * side, -6))
-        keys[t - 1] = (12 * side, 8, ra, rb, (0.35, 0.3), la, lb)
-        ra, rb, la, lb = pair((-20 * side, 18), (-50 * side, 4), (-40 * side, 34), (-70 * side, -6))
-        keys[t + 1] = (-12 * side, 8, ra, rb, (0.35, 0.3), la, lb)
-    keys[61] = (0, 4, (30, 40), (40, -20), (0.15, 0.15), (-30, 40), (-40, -20))
-    return ('twin', keys, 61, 67)
+    (SK_STAR), right and left blade in turn.
+
+    The body leads: one slow turn to each side over the whole move. It used to
+    turn back and forth with every cut, which looked as if the blades threw the
+    player about (Project Maintainer, 2026-12-23). For the same reason a blade
+    goes back low and over four ticks, under the other one's cut; it used to
+    jump back 120 degrees in a single tick."""
+    first, last, end = 10, 55, 61
+    ready, through = ((70, 10), (120, -6)), ((-20, 18), (-50, 4))      # arm and blade, outwards positive
+
+    def hand(start):
+        track = {1: ((30, 30), (50, -10)), 7: ((66, 14), (116, -8)), end: ((30, 40), (40, -20))}
+        for t in range(start, last + 1, 6):
+            track |= {t - 1: ready, t + 1: through, t + 2: ((-10, 36), (-30, 15)), t + 3: ((48, 46), (50, 15))}
+        return {t: np.array(v, float).ravel() for t, v in track.items()}
+
+    def at(track, t):
+        a, b = max(q for q in track if q <= t), min(q for q in track if q >= t)
+        return track[a] + (track[b] - track[a]) * ((t - a) / (b - a) if b > a else 0)
+
+    right, left, keys = hand(first), hand(first + 3), {}
+    for t in range(1, end + 1):
+        body = 8 * math.sin(2 * math.pi * max(0, t - 7) / (end - 7))
+        lean = np.interp(t, (1, 7, last + 1, end), (6, 9, 8, 4))
+        step = np.interp(t, (1, 9, last + 1, end), (.1, .35, .35, .15)), np.interp(t, (1, 9, last + 1, end), (.1, .3, .3, .15))
+        r, l = at(right, t), at(left, t) * (-1, 1, -1, 1)
+        keys[t] = (body, lean, tuple(r[:2]), tuple(r[2:]), step, tuple(l[:2]), tuple(l[2:]))
+    return ('twin', keys, end, 67)
 
 
 STARBURST = starburst()
