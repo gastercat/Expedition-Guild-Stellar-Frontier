@@ -11,7 +11,7 @@ bucket into the flume and hangs the wheel at WHEEL.
 import argparse
 import os
 
-from schematic_lib import Build
+from schematic_lib import Build, base_block
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -28,12 +28,6 @@ CREAM_PROPS = {                        # blocks that need more than their name
     "bone_block": {"axis": "y"},
     "mushroom_stem": {s: "true" for s in ("down", "east", "north", "south", "up", "west")},
 }
-
-
-def base_block(x, z):
-    """Mostly stone bricks, with a few worn ones so the plinth is not flat."""
-    n = (x * 7 + z * 13 + x * z) % 17
-    return "cracked_stone_bricks" if n == 0 else "andesite" if n == 5 else "stone_bricks"
 
 
 def build(cream):

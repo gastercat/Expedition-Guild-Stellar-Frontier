@@ -90,6 +90,12 @@ def _full(name):
     return name if ":" in name else "minecraft:" + name
 
 
+def base_block(x, z):
+    """Mostly stone bricks, with a few worn ones so the plinth is not flat."""
+    n = (x * 7 + z * 13 + x * z) % 17
+    return "cracked_stone_bricks" if n == 0 else "andesite" if n == 5 else "stone_bricks"
+
+
 class Build:
     def __init__(self):
         self.blocks = {}  # {(x, y, z): (name, props)}
