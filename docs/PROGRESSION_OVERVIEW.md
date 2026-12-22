@@ -101,6 +101,18 @@
 | 抄寫室 | `irons_spellbooks:inscription_table`（法術抄寫台） | Ch2「四個部門都點頭了」 | 奧術院合約 |
 | 軍械庫 | `tacz:gun_pegboard`（穿孔板） | Ch4「討伐完成：死者之王」 | 軍械部合約 |
 
+## 建築兌換（「公會設施」群組）
+
+`chapters/exchange.snbt` 與 `schematics/uploaded/egsf/*.nbt`，由 `scripts/build_exchange.py` 產生（2026-12-22，只改 script）。玩家交圓石、雲杉原木、安山岩各 32 個換 1 張建築兌換券（`egsf:building_voucher`，可重複），再用券換一棟建築的藍圖，加上裝好全部建材與火藥的界伏盒。每棟每隊換一次，獎勵整隊一份；換過之後可以免費再領藍圖，不附建材。
+
+| 建築 | 券 | 前置 |
+| --- | --- | --- |
+| 廚房與食堂 | 2 | Ch1「本部驗收：E 級」 |
+| 工坊 | 2 | Ch2「四個部門都點頭了」 |
+| 抄寫室 | 2 | Ch2「四個部門都點頭了」 |
+| 鍛造部與維修間 | 2 | Ch2「四個部門都點頭了」 |
+| 軍械庫與靶場 | 2 | Ch4「討伐完成：死者之王」 |
+
 ## 戰利品殿堂（「公會設施」群組）
 
 `chapters/hall.snbt` 與 `kubejs/data/egsf/tags/blocks/hall/*.json`，由 `scripts/build_hall.py` 產生（2026-12-12，只改 script）。玩家在本部自己蓋展示牆，擺好 Boss 的頭像或頭骨、看著它 1 秒就完成（`observation` task），不發物品。擺完可以挖起來拿去遺物鑑定所。

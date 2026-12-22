@@ -77,6 +77,7 @@ python3 -I .claude/skills/smoke/rcon.py "<WORK_DIR>" list
   - 問 Yoi 看到了什麼。
   - 讀 `logs/latest.log` 和 `logs/kubejs/server.log` 新增的部分，找 `ERROR`、`Exception`、script 的 `console.info`。
 - 用 RCON 幫 Yoi 跳到測試點，例如發 stage、設定時間、跳 invasion 波次、給測試物品。`rcon.py` 只會送出白名單裡的指令，被擋下的指令要先問 Yoi。
+- 有些指令只能由玩家執行，從 RCON 送出一定失敗，要請 Yoi 在遊戲裡打（需要 OP）：變形神兵的 `/egsf_vanguard`、`/egsf_form`。
 - 每個指令都在對話中寫出來，讓 Yoi 知道 server 上發生了什麼。
 - 讀 RCON 回傳的文字判斷成功與否。指令語法錯誤時（例如 `Incorrect argument for command`），`rcon.py` 一樣會以 exit 0 結束。
 - 有錯誤時，先把 log 原文貼給 Yoi，再判斷是 script、config 還是 mod 本身的問題。測試中不要修改 repo；記下來，測完再開 branch 修。

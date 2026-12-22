@@ -137,6 +137,10 @@ file = "config/ftbquests/quests/chapters/contracts.snbt"
 hash = "310285ef4e0481c816e092b48244c3ae0990f9b301a05c0840db09e00a3f864f"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/exchange.snbt"
+hash = "ec329da0402d1dec3f2a64a99c8a4eaa923abc45627a2e6b32fdda2d3b35564f"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/facilities.snbt"
 hash = "627629fd1d494f214db7b9e16202b138943f677aec26540de69568f83fb0983b"
 
@@ -322,11 +326,11 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "4072999bef57ef441850f256e87c8c07cf2e479dc583ccbaec1f5e83670a7e79"
+hash = "db755a25167ce9de378fa1c3e578043eaf98e06714d60158ed47302806128ad6"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "09d025b1efbe299ef76f959ff1e5935e146276db7837951ad2ce152dd4388e5f"
+hash = "df2add035e7b0dc25d0558e58aa935e90bbc9537462180c950deff35ee41a646"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_repair_bench_model.json"
@@ -1597,6 +1601,10 @@ file = "kubejs/assets/egsf/textures/item/boss_medal_silver.png"
 hash = "1016e2aad3f44be4348812406d66ebff5231cca09229181335da34bb90091e14"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/building_voucher.png"
+hash = "55afb56582341098c29392f67975ca8dea20e26becb2338c6fd8bc812c0960c8"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/corona_judgment.png"
 hash = "d42a0fe90abf2f2307dbeb3be8d94a4a8272682b5bad0c88d7354c202cc3d7b0"
 
@@ -2411,6 +2419,10 @@ hash = "835b919bccd8acff122a8c127886769131a12114d556b9752ebc1139b0fa7151"
 [[files]]
 file = "kubejs/client_scripts/eg_thunder_bow_aim.js"
 hash = "db7dbfcd5a86a50b48b77cd03c1d120c7956c7152836e2b9b2152e1cbc7f82c7"
+
+[[files]]
+file = "kubejs/client_scripts/eg_toms_storage_jei.js"
+hash = "e566a1ef1fd4fda71839c9bafb1111b598377b72443bc1cb7d616a3fa18b6c6b"
 
 [[files]]
 file = "kubejs/client_scripts/eg_transform_bench_scene.js"
@@ -4005,6 +4017,10 @@ file = "kubejs/server_scripts/eg_thunder_guns.js"
 hash = "cda659ad8495fb4e24c2488d411b661ddca64ad0b87df64cdd03405c24dd06f6"
 
 [[files]]
+file = "kubejs/server_scripts/eg_toms_storage.js"
+hash = "d39a101644e028b6a7c5a486f67aaa909830616315d62d24d9d1870c23ae07eb"
+
+[[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms.js"
 hash = "367d6c97229921aa41f8fd0d862f20a0be0cbbed00be46ad3309679b7fc3110d"
 
@@ -4043,6 +4059,10 @@ hash = "be069259984f2a01e1f6badd72a0e3cf85de127a7f903ba6e36097f2b569ff0b"
 [[files]]
 file = "kubejs/startup_scripts/eg_boss_spells.js"
 hash = "0c99cdf83da6819d276be2af88aeccc33ba9dc38bd8b386df4d21044faedf4f7"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_building_voucher.js"
+hash = "b6702c79e1489b3db5585275315401c3407b79a38207e77f4adc9d0a733167a0"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_cataclysm_griefing.js"
@@ -4755,6 +4775,11 @@ hash = "849e15667d1d13988f773ceae2cc9ba8e090381d45a3815f42366b50e8258c06"
 metafile = true
 
 [[files]]
+file = "mods/toms-storage.pw.toml"
+hash = "131c818cca79586fdca0535062a63581e7c438efd108be4403ab8faea92e6368"
+metafile = true
+
+[[files]]
 file = "mods/touhou-little-maid.pw.toml"
 hash = "b8045b5cd3b12a300913a6fc066fb4d7a0c9c9ece468dcf604a5648d4c283d59"
 metafile = true
@@ -4789,7 +4814,7 @@ hash = "8bc7234c98f16cd59860b422e76f5e16e1deba776b98f6a9324bf42db0cf9245"
 
 [[files]]
 file = "schematics/eg_forge.nbt"
-hash = "bdff0329e5df1731bb51b4f7add822d8dda631e1946f3af4e412e83267d8a193"
+hash = "2fa1bfb55cd6b171c0fe16090046d30252fdd3f92e995d909687ba4ac956fce7"
 
 [[files]]
 file = "schematics/eg_guild_hall.nbt"
@@ -4809,6 +4834,26 @@ hash = "b64bccb8e56128b7ad8acd58b83915e9aba483a63c6db9801bfee19ca1fd36fa"
 
 [[files]]
 file = "schematics/eg_workshop.nbt"
+hash = "b3a0ba3318c527c8fb27ca1c6c7260054686a00b64cc0059cfcc545e9c4bcd25"
+
+[[files]]
+file = "schematics/uploaded/egsf/eg_armory.nbt"
+hash = "37489af6ac87664ae72c742a92c8c86b0544ce65b026d41e16ebf5e672962daf"
+
+[[files]]
+file = "schematics/uploaded/egsf/eg_forge.nbt"
+hash = "2fa1bfb55cd6b171c0fe16090046d30252fdd3f92e995d909687ba4ac956fce7"
+
+[[files]]
+file = "schematics/uploaded/egsf/eg_kitchen.nbt"
+hash = "7d18d791a96139bcc131edfa93610fb2d1189a99a1b292f85a9dda12ed36781e"
+
+[[files]]
+file = "schematics/uploaded/egsf/eg_scriptorium.nbt"
+hash = "b64bccb8e56128b7ad8acd58b83915e9aba483a63c6db9801bfee19ca1fd36fa"
+
+[[files]]
+file = "schematics/uploaded/egsf/eg_workshop.nbt"
 hash = "b3a0ba3318c527c8fb27ca1c6c7260054686a00b64cc0059cfcc545e9c4bcd25"
 
 [[files]]

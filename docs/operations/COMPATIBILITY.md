@@ -131,6 +131,7 @@
 - 狀態：`CURRENTLY_INSTALLED`
 - Sophisticated Backpacks、Sophisticated Core 與 Sophisticated Storage 均存在於目前 metadata。
 - 測試狀態：v0.8.1 RC smoke-test 紀錄將 Sophisticated Storage／Backpacks 標記為 `TESTED`。
+- Tom's Simple Storage（`toms_storage-1.20-1.7.1.jar`，MIT，Modrinth `XZNI4Cpy`／`XELeoPjZ`，2025-04）為 `CURRENTLY_INSTALLED`（2026-12-22）。只需要 Forge `[46,)` 與 Minecraft `[1.20,)`，沒有必要前置，`side = "both"`。用物品連接器把相鄰的箱子串起來，一台終端搜尋全部、直接合成（[`04`](../design/04_EGSF_System_Integration.md) §3）。無線終端與進階無線終端的配方由 `eg_toms_storage.js` 移除，JEI 裡也藏起來；其他配方與 config 用預設值。
 - Refined Storage、Applied Energistics 2 與 Storage Drawers 不存在於目前 metadata。
 
 ### 食物／農業
