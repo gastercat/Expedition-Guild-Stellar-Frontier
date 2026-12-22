@@ -98,9 +98,9 @@ def build():
             b.put(x, ROOF + 1, z, "stone_bricks")
         else:
             b.slab(x, ROOF + 1, z, "stone_brick_slab")
-    for x0 in (5, 14):
+    for x0 in (5, 14):                                # outer ends join the merlon next to them
         for x in range(x0, x0 + 4):
-            sides = [s for s, ok in (("west", x > x0), ("east", x < x0 + 3)) if ok]
+            sides = [s for s, ok in (("west", x != 14), ("east", x != 8)) if ok]
             b.connected(x, ROOF + 1, Z1, "spruce_fence", *sides)
 
     # ---- front pillars, one block proud of the wall, each with a lantern and a flag
