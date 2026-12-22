@@ -2409,6 +2409,10 @@ file = "kubejs/client_scripts/eg_thunder_bow_aim.js"
 hash = "db7dbfcd5a86a50b48b77cd03c1d120c7956c7152836e2b9b2152e1cbc7f82c7"
 
 [[files]]
+file = "kubejs/client_scripts/eg_toms_storage_jei.js"
+hash = "e566a1ef1fd4fda71839c9bafb1111b598377b72443bc1cb7d616a3fa18b6c6b"
+
+[[files]]
 file = "kubejs/client_scripts/eg_transform_bench_scene.js"
 hash = "303dcfc90db59eb2d77c5b6cf682a475980a63528449f45f31502aa886ec16f8"
 
@@ -3989,6 +3993,10 @@ file = "kubejs/server_scripts/eg_thunder_guns.js"
 hash = "cda659ad8495fb4e24c2488d411b661ddca64ad0b87df64cdd03405c24dd06f6"
 
 [[files]]
+file = "kubejs/server_scripts/eg_toms_storage.js"
+hash = "d39a101644e028b6a7c5a486f67aaa909830616315d62d24d9d1870c23ae07eb"
+
+[[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms.js"
 hash = "367d6c97229921aa41f8fd0d862f20a0be0cbbed00be46ad3309679b7fc3110d"
 
@@ -4732,6 +4740,11 @@ metafile = true
 [[files]]
 file = "mods/timeless-and-classics-zero.pw.toml"
 hash = "849e15667d1d13988f773ceae2cc9ba8e090381d45a3815f42366b50e8258c06"
+metafile = true
+
+[[files]]
+file = "mods/toms-storage.pw.toml"
+hash = "131c818cca79586fdca0535062a63581e7c438efd108be4403ab8faea92e6368"
 metafile = true
 
 [[files]]
