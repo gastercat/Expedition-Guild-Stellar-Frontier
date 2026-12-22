@@ -4772,6 +4772,10 @@ file = "schematics/eg_kitchen.nbt"
 hash = "7d18d791a96139bcc131edfa93610fb2d1189a99a1b292f85a9dda12ed36781e"
 
 [[files]]
+file = "schematics/eg_scriptorium.nbt"
+hash = "b64bccb8e56128b7ad8acd58b83915e9aba483a63c6db9801bfee19ca1fd36fa"
+
+[[files]]
 file = "schematics/eg_workshop.nbt"
 hash = "b3a0ba3318c527c8fb27ca1c6c7260054686a00b64cc0059cfcc545e9c4bcd25"
 

@@ -57,7 +57,7 @@ def _write_payload(out, v):
         out += struct.pack(">b", TAG_END)
 
 
-def write_structure(path, blocks):
+def write_structure(path, blocks, block_nbt=None):
     """blocks: dict {(x, y, z): (name, props)} with the minimum corner at (0, 0, 0)."""
     size = [max(p[i] for p in blocks) + 1 for i in range(3)]
     palette, index, entries = [], {}, []
@@ -70,7 +70,10 @@ def write_structure(path, blocks):
             if props:
                 state["Properties"] = {k: str(v) for k, v in sorted(props.items())}
             palette.append(state)
-        entries.append({"pos": list(pos), "state": index[key]})
+        entry = {"pos": list(pos), "state": index[key]}
+        if block_nbt and pos in block_nbt:
+            entry["nbt"] = block_nbt[pos]
+        entries.append(entry)
     root = {"DataVersion": DATA_VERSION, "size": size, "palette": palette,
             "blocks": entries, "entities": []}
     out = bytearray()
@@ -99,6 +102,7 @@ def base_block(x, z):
 class Build:
     def __init__(self):
         self.blocks = {}  # {(x, y, z): (name, props)}
+        self.nbt = {}     # {(x, y, z): block entity data}
 
     def put(self, x, y, z, name, **props):
         self.blocks[(x, y, z)] = (_full(name), props)
@@ -139,6 +143,15 @@ class Build:
     def lantern(self, x, y, z, hanging):
         self.put(x, y, z, "lantern", hanging=str(hanging).lower(), waterlogged="false")
 
+    def guild_flag(self, x, y, z, facing):
+        """A wall banner: dark blue with a yellow border and rhombus. Vanilla has no four-pointed star.
+
+        The schematicannon asks for a plain blue banner as the material, not a patterned one.
+        """
+        self.put(x, y, z, "blue_wall_banner", facing=facing)
+        self.nbt[(x, y, z)] = {"id": "minecraft:banner", "Patterns": [
+            {"Pattern": "mr", "Color": 4}, {"Pattern": "bo", "Color": 4}]}
+
     def connected(self, x, y, z, name, *sides):
         """Fences and panes store their connections, so they have to be given."""
         self.put(x, y, z, name, waterlogged="false",
@@ -147,7 +160,8 @@ class Build:
     def save(self, path):
         low = [min(p[i] for p in self.blocks) for i in range(3)]
         moved = {tuple(p[i] - low[i] for i in range(3)): v for p, v in self.blocks.items()}
-        size, _, _ = write_structure(path, moved)
+        moved_nbt = {tuple(p[i] - low[i] for i in range(3)): v for p, v in self.nbt.items()}
+        size, _, _ = write_structure(path, moved, moved_nbt)
         bytes_ = os.path.getsize(path)
         assert bytes_ <= MAX_FILE_BYTES, f"{path}: {bytes_} bytes is over Create's upload limit"
         count = collections.Counter(n for n, _ in self.blocks.values() if n != "minecraft:air")
