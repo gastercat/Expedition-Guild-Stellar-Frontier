@@ -4769,7 +4769,7 @@ hash = "31e9f9c6fe2d519ec4ad6540e562cf15c017f5b25bfcba35a9464ef5a908045b"
 
 [[files]]
 file = "schematics/eg_workshop.nbt"
-hash = "e2b42d87d026581d5582700b4926af153edeb8f20241c6936f98791d3d8d0cc0"
+hash = "7ae670a62770dcdd7c49d167ebb274879d8ce0406f1d1a77d4cb1fb0955d38e7"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/attachments/large_bolt_case_2_display.json"

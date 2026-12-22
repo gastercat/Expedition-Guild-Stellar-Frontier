@@ -223,6 +223,6 @@ def build(cream):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("output", nargs="?", default=os.path.join(HERE, "..", "schematics", "eg_workshop.nbt"))
-    ap.add_argument("--cream", default="bone_block", help="block between the timber")
+    ap.add_argument("--cream", default="calcite", help="block between the timber")
     args = ap.parse_args()
     build(args.cream).save(os.path.normpath(args.output))
