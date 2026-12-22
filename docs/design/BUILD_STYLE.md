@@ -70,7 +70,7 @@ Project Maintainer 2026-12-22 決定：新建築都以下面兩張預覽圖為�
 | `schematics/eg_scriptorium.nbt` | 奧術院抄寫室，還沒有任務發它。後牆中央留空，因為抄寫室任務要玩家自己放法術抄寫台；屋頂可以走上去，樓梯口是露天的，下雨會淋進來 | `scripts/build_scriptorium.py` |
 | `schematics/eg_armory.nbt` | 軍械庫與露天靶場，還沒有任務發它。後牆的木板牆留空，因為軍械庫任務要玩家自己釘穿孔板；靶是原版的標靶方塊 | `scripts/build_armory.py` |
 | `schematics/eg_forge.nbt` | 鍛造部與維修間，還沒有任務發它。維修間後牆中央留空，因為維修間任務要玩家自己放公會維修台；鍛造棚中央留空給鐵砧與熔爐。爐火是點著的營火 | `scripts/build_forge.py` |
-| `schematics/eg_guild_hall.nbt` | 公會總部，還沒有任務發它，Ch1 目前仍發舊的 `eg_guild_hq`。寬約是舊總部的 3/4（Project Maintainer 2026-12-22）；大廳中央 5×5 的石磚地留給 Waystone，兩翼留空；入口是沒有門的拱門；老虎窗只是裝飾 | `scripts/build_guild_hall.py` |
+| `schematics/eg_guild_hall.nbt` | 公會總部，還沒有任務發它，Ch1 目前仍發舊的 `eg_guild_hq`。寬約是舊總部的 3/4（Project Maintainer 2026-12-22）；大廳中央 5×5 的石磚地留給 Waystone，兩翼留空；兩座塔是圓塔（Project Maintainer 2026-12-22）；入口是沒有門的拱門；老虎窗只是裝飾 | `scripts/build_guild_hall.py` |
 
 ## 6. 使用中的舊藍圖
 
