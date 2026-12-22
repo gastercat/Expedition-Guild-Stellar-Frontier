@@ -52,6 +52,7 @@ Project Maintainer 2026-12-22 決定：新建築都以下面兩張預覽圖為�
 - 寬度用奇數，門、窗、屋脊才有正中央。
 - 建築內部的空格要寫成空氣，否則原地的水與地形會留在室內；但不要整個範圍都寫，Create 的藍圖上限是 256 KB（gzip 後）。
 - 可以用倒放的樓梯（`half=top`）做屋簷、托架與窗台（Project Maintainer 2026-12-22 解禁，舊版規定完全不用）。
+- 種好花的盆栽不要放進藍圖，藍圖加農炮會略過它，只放空花盆。帶圖案的旗幟可以放，點著的營火也可以（讀 Create `6.0.8` 的 bytecode，還沒在遊戲內確認）。
 - 樓梯要接得到上層地板，屋頂不能有開口，門口與塔樓出入口不能被欄杆擋住。
 - 產生後看圖：`node scripts/render_schematic/render.mjs <藍圖.nbt> <輸出資料夾>` 會用遊戲材質畫出正面、斜角、俯視、玩家視角與剖面（安裝方式寫在 script 開頭）。圖裡沒有光影，走起來的感覺還是要在遊戲內確認。
 
@@ -65,6 +66,7 @@ Project Maintainer 2026-12-22 決定：新建築都以下面兩張預覽圖為�
 | 藍圖 | 建築 | 產生 script |
 | --- | --- | --- |
 | `schematics/eg_workshop.nbt` | 工程部工坊，還沒有任務發它 | `scripts/build_workshop.py`（共用工具在 `scripts/schematic_lib.py`） |
+| `schematics/eg_kitchen.nbt` | 炊事部廚房與食堂，還沒有任務發它。食堂不放桌椅，由玩家擺傢俱（Project Maintainer 2026-12-22）；灶台留空，因為廚房任務要玩家自己放烹飪鍋。紅橘屋頂用紅磚 | `scripts/build_kitchen.py` |
 
 ## 6. 使用中的舊藍圖
 
