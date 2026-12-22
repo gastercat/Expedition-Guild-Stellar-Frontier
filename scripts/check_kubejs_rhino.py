@@ -38,6 +38,11 @@ callback 的情況：把邏輯抽到具名的一般 function，callback 只負�
 所以除了字面上在 try 本體裡的呼叫，也抓「同檔案的具名 function 會結束事件，又在 try 裡被呼叫」。
 修法：把 `cancel()` 移到 try/catch 後面，例如 handler 最後一行 `if (handled) event.cancel()`。
 
+第四條規則（2026-12-23 加）：同一類 script（startup／server／client 各自一類）共用一個 scope，
+所以兩個檔案的最上層不能宣告同名的 `const`／`let`／`var`／`function`。2026-12-21 `const LAPIS`
+和 `function skRally` 都跟別的檔案撞過。修法：名稱加上該檔案自己的前綴。
+只給單一檔案當參數時，只會跟同時給的檔案比對。
+
 用法：python3 scripts/check_kubejs_rhino.py [檔案或資料夾 ...]
 （不給參數時掃 kubejs/startup_scripts、server_scripts、client_scripts）
 """
@@ -509,6 +514,71 @@ def _after_case_label(tokens, colon_idx):
     return False
 
 
+def top_level_names(src):
+    """回傳 [(名稱, 行號)]：檔案最上層（不在任何括號裡）宣告的 const／let／var／function。
+
+    解構（`const { a, b: c } = ...`）取實際綁定的名稱；`let a = 1, b = 2` 兩個都算。
+    """
+    tokens = tokenize(src)
+    names = []
+    depth = 0
+    declaring = False  # 正在一個 const／let／var 陳述句裡，最上層的逗號後面是下一個名稱
+    idx = 0
+    while idx < len(tokens):
+        tok = tokens[idx]
+        nxt = tokens[idx + 1] if idx + 1 < len(tokens) else None
+        if tok.kind == "punct" and tok.value in ("(", "[", "{"):
+            depth += 1
+        elif tok.kind == "punct" and tok.value in (")", "]", "}"):
+            depth -= 1
+        elif depth == 0 and nxt is not None:
+            if tok.kind == "punct" and tok.value == ";":
+                declaring = False
+            elif tok.kind == "ident" and tok.value == "function" and nxt.kind == "ident":
+                prev = tokens[idx - 1].value if idx else None
+                if prev not in EXPRESSION_BEFORE_FUNCTION:
+                    names.append((nxt.value, nxt.line))
+                    declaring = False
+            elif (tok.kind == "ident" and tok.value in ("const", "let", "var")) or (declaring and tok.value == ","):
+                declaring = True
+                if nxt.kind == "ident":
+                    names.append((nxt.value, nxt.line))
+                elif nxt.value in ("{", "["):
+                    idx = _destructured_names(tokens, idx + 1, names)
+        idx += 1
+    return names
+
+
+def _destructured_names(tokens, start, names):
+    """從解構的開頭括號掃到對應的結尾，把綁定的名稱加進 names，回傳結尾的位置。"""
+    depth = 0
+    for idx in range(start, len(tokens)):
+        tok = tokens[idx]
+        if tok.value in ("{", "[") and tok.kind == "punct":
+            depth += 1
+        elif tok.value in ("}", "]") and tok.kind == "punct":
+            depth -= 1
+            if depth == 0:
+                return idx
+        elif tok.kind == "ident" and tokens[idx + 1].value in (",", "}", "]", "="):
+            if tokens[idx - 1].value in ("{", "[", ",", ":", "..."):
+                names.append((tok.value, tok.line))
+    return len(tokens) - 1
+
+
+def check_shared_names(sources):
+    """sources：[(路徑, 內容)]。回傳 [(路徑, 行號, 名稱, 先宣告的路徑, 行號)]，只比同一類的不同檔案。"""
+    seen = {}  # (哪一類, 名稱) → (路徑, 行號)
+    hits = []
+    for path, src in sources:
+        kind = next((p for p in reversed(path.resolve().parts) if p.endswith("_scripts")), str(path.resolve().parent))
+        for name, line in top_level_names(src):
+            first = seen.setdefault((kind, name), (path, line))
+            if first[0] != path:
+                hits.append((path, line, name, *first))
+    return hits
+
+
 def iter_files(args):
     if args:
         for a in args:
@@ -527,8 +597,10 @@ def main(argv):
     failures = 0
     method_failures = 0
     exit_failures = 0
+    sources = []
     for path in iter_files(argv[1:]):
         src = path.read_text(encoding="utf-8")
+        sources.append((path, src))
         try:
             rel = path.resolve().relative_to(ROOT)
         except ValueError:
@@ -564,15 +636,23 @@ def main(argv):
                 f"（例如 handler 最後一行 `if (handled) event.{method}()`）。"
                 f"見 docs/collaboration/VERIFIED_FORMATS.md 提到 EventExit 的那一條。"
             )
+    shared = check_shared_names(sources)
+    for path, line, name, first_path, first_line in shared:
+        print(
+            f"{path.name}:{line}: 最上層的 `{name}` 和 {first_path.name}:{first_line} 同名（都在 {path.resolve().parent.name}/）。"
+            f"同一類 script 共用一個 scope，名稱會互相衝突或蓋掉。加上這個檔案自己的前綴。"
+        )
+    if shared:
+        print(f"\n共 {len(shared)} 個跨檔案同名的最上層宣告。")
     if exit_failures:
         print(f"\n共 {exit_failures} 個在 try 裡結束事件的呼叫（cancel／success／exit 會丟 EventExit）。")
     if method_failures:
         print(f"\n共 {method_failures} 個 KubeJS 叫不到的原版方法呼叫（清單見本 script 的 UNMAPPED_METHODS）。")
     if failures:
         print(f"\n共 {failures} 個 Rhino 區塊宣告問題（規則見 docs/collaboration/VERIFIED_FORMATS.md 的 Rhino 段落）。")
-    if failures or method_failures or exit_failures:
+    if failures or method_failures or exit_failures or shared:
         return 1
-    print("KubeJS Rhino 區塊宣告、原版方法與 EventExit 檢查通過。")
+    print("KubeJS Rhino 區塊宣告、原版方法、EventExit 與跨檔案同名檢查通過。")
     return 0
 
 

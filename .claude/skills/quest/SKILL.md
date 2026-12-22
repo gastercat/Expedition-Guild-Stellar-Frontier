@@ -24,7 +24,18 @@ description: 新增或修改 EG:SF 的 FTB Quests 任務（`config/ftbquests/que
 
 ## 2. 讀現況
 
-- 打開要改的章節檔，看現有的任務、依賴與座標（`x`、`y`），不要整份重寫。
+- **先確認這一章是不是 script 產生的。** 是的話只改 script 再重跑，直接改 `.snbt` 會被 CI 的 `--check` 擋下，下次重跑也會被蓋掉（2026-12-21 #336 踩過）：
+
+| 章節檔 | 產生它的 script |
+| --- | --- |
+| `codex` | `scripts/build_codex.py` |
+| `contracts`、`quartermaster` | `scripts/build_contracts.py` |
+| `facilities` | `scripts/build_facilities.py` |
+| `hall` | `scripts/build_hall.py` |
+| `stolen_arms` | `scripts/build_stolen_arms.py` |
+
+這張表可能過期，不確定就用 `grep -ln 'quests/chapters' scripts/build_*.py` 查。第 3 節的格式與 ID 規則一樣適用，只是寫在 script 裡。
+- 其他章節打開檔案，看現有的任務、依賴與座標（`x`、`y`），不要整份重寫。
 - 跨章節的解鎖：看前一章最後一個任務的 ID。Ch1–5 的第一個任務都依賴前一章發 `eg.chapter.<n>` stage 的那個任務（Ch1–3 是 2026-12-06 加的）。
 - 任務發放的 GameStage 名稱以 `kubejs/server_scripts/eg_stages.js` 為準（`eg.chapter.<n>.<name>`、`eg.class.<name>`、`eg.gate.<name>`），不要自己發明新的命名規則。
 
@@ -60,9 +71,9 @@ description: 新增或修改 EG:SF 的 FTB Quests 任務（`config/ftbquests/que
 python3 scripts/check_quests.py
 ```
 
-它檢查 ID 重複、GameStage 重複發放、依賴不存在、command reward 缺 `elevate_perms: true`，以及版面（節點重疊、連線穿過其他節點）。後兩項跳過 1.0 隱藏的 Ch6–11，重新開放那些章節前，從 script 的 `HIDDEN_CHAPTERS` 拿掉。
+它檢查 ID 重複、GameStage 重複發放、依賴不存在、command reward 缺 `elevate_perms: true`，以及版面（節點重疊、連線穿過其他節點）。後兩項跳過還沒開放的章節，清單是 script 的 `HIDDEN_CHAPTERS`；開放一章之前，先把它從清單拿掉。
 
-新增任務時先排座標再跑，版面問題照它印出的節點名稱與座標調整。接著跑 `scripts/` 的其他檢查，再跑 `packwiz refresh`，並一起 commit `index.toml`。
+新增任務時先排座標再跑，版面問題照它印出的節點名稱與座標調整。接著跑其他檢查（清單以 `.github/workflows/pack-ci.yml` 為準，包含各個 `build_*.py --check`），再跑 `packwiz refresh`，並一起 commit `index.toml`。
 
 有新的 KubeJS 一起改的話，照 `/kubejs` skill 第 4 步在本機啟動 server。FTB Quests 的 SNBT 語法錯誤不一定會讓 server 起不來，所以要 grep `logs/latest.log` 裡 `ftbquests` 的錯誤行。
 
