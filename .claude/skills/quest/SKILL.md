@@ -30,6 +30,7 @@ description: 新增或修改 EG:SF 的 FTB Quests 任務（`config/ftbquests/que
 | --- | --- |
 | `codex` | `scripts/build_codex.py` |
 | `contracts`、`quartermaster` | `scripts/build_contracts.py` |
+| `exchange` | `scripts/build_exchange.py` |
 | `facilities` | `scripts/build_facilities.py` |
 | `hall` | `scripts/build_hall.py` |
 | `stolen_arms` | `scripts/build_stolen_arms.py` |
