@@ -9,7 +9,7 @@
 //
 // Writes front, front_right, back_left, top, eye_level and cutaway (west half
 // removed), plus sheet.png with all of them. The front is south (+z), as in
-// build_hq.py. Options:
+// legacy/build_hq.py. Options:
 //     --cut x:20-40            only draw this slice (x, y or z; may repeat)
 //     --eye 30,3,70 --at 31,8,0   one more picture, custom.png, from this spot
 //     --jar namespace=path     jar of a mod that mods/<namespace>.pw.toml lacks

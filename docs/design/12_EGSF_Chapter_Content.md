@@ -91,7 +91,7 @@
 實作（2026-12-20，數量是 Claude 提案）：
 
 - 開戰補給一次挑一份。Ch3：橡膚藥劑 2、9mm 60、12 鉛徑 18、.45 45、法力藥水（`instant_mana_two`）4。Ch5：強效橡膚 2、5.56 60、7.62x54 30、7.62x39 40、.308 30、法力藥水（`instant_mana_three`）6。子彈依口徑分開選，免得拿到自己的槍不吃的。
-- 守城工事藍圖是 `schematics/eg_defense_post.nbt`（29×11×11、749 個方塊），由 `scripts/build_defense_post.py` 產生，方塊與風格沿用總部。中間一個 3 格寬的缺口、牆頂走道、兩座塔樓、後面有插旗的台座。公告另外送一張空白藍圖。條件是看著任何一種旗幟（方塊 tag `minecraft:banners`），獎勵是 16 個火藥與 3 枚星輝幣。
+- 守城工事藍圖是 `schematics/eg_defense_post.nbt`（29×11×11、749 個方塊），由 `scripts/legacy/build_defense_post.py` 產生，方塊與風格沿用總部。中間一個 3 格寬的缺口、牆頂走道、兩座塔樓、後面有插旗的台座。公告另外送一張空白藍圖。條件是看著任何一種旗幟（方塊 tag `minecraft:banners`），獎勵是 16 個火藥與 3 枚星輝幣。
 - 守夜大鍋飯的疊法：營火、漏斗、烹飪鍋由下往上。漏斗會導熱（`farmersdelight:heat_conductors`），湯也從它流出去。本機 server 實際煮出 12 碗，約 2 分 15 秒。
 - 屠龍便當 `egsf:dragon_hunt_bento`：抗性 I 3 分鐘、回復 I 1 分鐘，隨時能吃，疊 16 個。烤培根 2、高麗菜、番茄、烤馬鈴薯、麵包做 2 盒。慶功宴是打贏火龍後的可選任務，給 5 枚星輝幣。
 
