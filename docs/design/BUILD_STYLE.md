@@ -69,6 +69,7 @@ Project Maintainer 2026-12-22 決定：新建築都以下面兩張預覽圖為�
 | `schematics/eg_kitchen.nbt` | 炊事部廚房與食堂，還沒有任務發它。食堂不放桌椅，由玩家擺傢俱（Project Maintainer 2026-12-22）；灶台留空，因為廚房任務要玩家自己放烹飪鍋。紅橘屋頂用紅磚 | `scripts/build_kitchen.py` |
 | `schematics/eg_scriptorium.nbt` | 奧術院抄寫室，還沒有任務發它。後牆中央留空，因為抄寫室任務要玩家自己放法術抄寫台；屋頂可以走上去，樓梯口是露天的，下雨會淋進來 | `scripts/build_scriptorium.py` |
 | `schematics/eg_armory.nbt` | 軍械庫與露天靶場，還沒有任務發它。後牆的木板牆留空，因為軍械庫任務要玩家自己釘穿孔板；靶是原版的標靶方塊 | `scripts/build_armory.py` |
+| `schematics/eg_forge.nbt` | 鍛造部與維修間，還沒有任務發它。維修間後牆中央留空，因為維修間任務要玩家自己放公會維修台；鍛造棚中央留空給鐵砧與熔爐。爐火是點著的營火 | `scripts/build_forge.py` |
 
 ## 6. 使用中的舊藍圖
 
