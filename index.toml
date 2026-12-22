@@ -322,11 +322,11 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "4fbe96d70fc4ebe39337c177c80c48d84dfd0681e06ce2655230b798520c3815"
+hash = "4072999bef57ef441850f256e87c8c07cf2e479dc583ccbaec1f5e83670a7e79"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "c6e1b0a921d4c18a33748d5b9cd226b6e7a2ac86eb4a35e92362759f1e23789d"
+hash = "09d025b1efbe299ef76f959ff1e5935e146276db7837951ad2ce152dd4388e5f"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_repair_bench_model.json"
@@ -1731,6 +1731,10 @@ hash = "7b22c10248383761b945d7291379d0d08bfef0e63ebf7ad8d6493c9909b58078"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/repair_kit_rift.png"
 hash = "47a0cec852bbf0c06bfbf202d82ad7e77379a8d02c331a84933c2d2be954dc06"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/road_stake.png"
+hash = "07feb09d7b455398d72f3d4d8e7abd961c248b83c8895fcabe37444e65aefaeb"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/shelf_seal_abyss.png"
@@ -3533,6 +3537,14 @@ file = "kubejs/data/egsf/tags/blocks/hall/wither_skull.json"
 hash = "a79efd912c812c8baf6ce3eb4baaa68e0166373b70b347b84741ad48c1ed75a1"
 
 [[files]]
+file = "kubejs/data/egsf/tags/blocks/road/ground.json"
+hash = "94e08c0c668002cb3f945966df65c1a1e75c4addfe6ee748285c4160c4a2f452"
+
+[[files]]
+file = "kubejs/data/egsf/tags/blocks/road/plants.json"
+hash = "c82928a9a4d8885188f3c92a637f6e6601c0f74de8fa84e3960f4874f18f38ee"
+
+[[files]]
 file = "kubejs/data/egsf/weapon_attributes/triform_banner.json"
 hash = "7fefde3a3bee27e3188f070582b7eb0f504ebac5552e936e828c718a4289b6e6"
 
@@ -3945,6 +3957,10 @@ file = "kubejs/server_scripts/eg_rare_engravings.js"
 hash = "cfd240bc1650a09e28203b130732d05c8048b5985a14596a91ab5ac45c597fff"
 
 [[files]]
+file = "kubejs/server_scripts/eg_road_stake.js"
+hash = "332c8a4f8bd16d0f36347118c2e2c724d6819e4834cac806a975f3f97560b9d0"
+
+[[files]]
 file = "kubejs/server_scripts/eg_scroll_training.js"
 hash = "b36c148599db1e03e567125539e20c32302d0a55ea0e3cb0a831aa4e952187fa"
 
@@ -4099,6 +4115,10 @@ hash = "e829a3118013bbb0207e4c5e417c9c37dd24352fa06d2dcf37b779f62074c4b1"
 [[files]]
 file = "kubejs/startup_scripts/eg_repair_bench_scene.js"
 hash = "8e70294764bbcebea22878423ab9f3c5de11ff26c7043cd7044d8f14d4705a8a"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_road_stake.js"
+hash = "b4cffdc885368053194b5782304da900f013805ef6e30850c2cc37926127d975"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_shelf_seals.js"
