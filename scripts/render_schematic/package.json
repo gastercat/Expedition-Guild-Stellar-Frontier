@@ -1,0 +1,12 @@
+{
+  "name": "egsf-render-schematic",
+  "private": true,
+  "type": "module",
+  "description": "Render schematics/*.nbt to PNG without starting the game",
+  "dependencies": {
+    "deepslate": "0.27.3",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "gl-matrix": "3.4.4"
+  }
+}
