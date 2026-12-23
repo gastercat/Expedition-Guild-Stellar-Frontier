@@ -71,16 +71,13 @@ def lamp(two):
     """A post 5 high with one lantern over the road, or two."""
     b = Build()
     b.put(0, 0, 0, "stone_bricks")
-    b.put(0, 1, 0, "stone_brick_wall", up="true", north="none", south="none", east="none", west="none", waterlogged="false")
-    for y in (2, 3):
-        b.connected(0, y, 0, "spruce_fence")
-    b.log(0, 4, 0)
+    for y in (1, 2, 3, 4):
+        b.log(0, y, 0)
     for side, z in (("south", 1), ("north", -1)):
         if side == "south" or two:
             b.log(0, 4, z, "z")
             b.button(0, 4, 2 * z, side)
             b.lantern(0, 3, z, True)
-    b.slab(0, 5, 0, "spruce_slab")
     return b
 
 
@@ -115,7 +112,8 @@ def bridge():
 
 
 def dock():
-    """21 wide: a quay on land and two piers of spruce reaching 12 out over the water."""
+    """21 wide: a quay on land and two piers of spruce reaching 12 out over the water, all railed.
+    The way in is the 3 wide gap in the middle of the back."""
     b = Build()
     for x in range(21):
         for z in range(5):
@@ -123,28 +121,46 @@ def dock():
                 if z == 4 or x in (0, 20):
                     b.put(x, y, z, base_block(x, y + z))
             b.put(x, 0, z, base_block(x, z) if z == 4 or z == 0 else "spruce_planks")
+    rails = {(x, 0) for x in range(21) if abs(x - 10) > 1} | {(x, z) for x in (0, 20) for z in range(5)} | {(x, 4) for x in range(8, 13)}
+    rails |= {(0, 4), (1, 4), (19, 4), (20, 4)}
+    posts = set()
     for left in (2, 13):
-        for x in range(left, left + 5):
+        for x in range(left, left + 6):
             for z in range(5, 17):
-                b.put(x, 0, z, "spruce_planks") if (z - 5) % 4 != 3 else b.log(x, 0, z, "x")
-        for z in (8, 12, 16):
-            for x in (left - 1, left + 5):
-                for y in range(-5, 2):
+                b.log(x, 0, z, "x") if (z - 5) % 4 == 3 else b.put(x, 0, z, "spruce_planks")
+        for z in range(5, 17):
+            for x in (left, left + 5):
+                rails.add((x, z))
+                b.log(x, -1, z, "z")                  # beams under the edges
+        for z in (4, 8, 12, 16):
+            for x in (left, left + 5):
+                posts.add((x, z))
+                b.put(x, -5, z, "stone_bricks")
+                for y in range(-4, 2):
                     b.log(x, y, z)
-            for x in (left - 1, left + 5):
-                if z == 16:
-                    b.lantern(x, 2, z, False)
-                else:
-                    b.slab(x, 2, z, "spruce_slab")
-        for z in range(5, 17):                        # beams under the edges
-            for x in (left, left + 4):
-                b.log(x, -1, z, "z")
-    for x, y, z, up in ((8, 1, 1, True), (9, 1, 1, True), (8, 2, 1, False), (9, 1, 2, True), (18, 1, 1, True), (18, 1, 2, False)):
+                b.slab(x, 2, z, "spruce_slab")
+    for x, z in sorted(rails - posts):
+        near = {"west": (x - 1, z), "east": (x + 1, z), "north": (x, z - 1), "south": (x, z + 1)}
+        b.connected(x, 1, z, "spruce_fence", *[s for s, p in near.items() if p in rails or p in posts])
+
+    def light(x, z, side):                            # a post with an arm over the walk
+        for y in (1, 2, 3, 4):
+            b.log(x, y, z)
+        b.log(x + side, 4, z, "x")
+        b.lantern(x + side, 3, z, True)
+
+    for x, z, side in ((2, 12, 1), (18, 12, -1), (6, 0, 1), (14, 0, -1)):
+        light(x, z, side)
+    b.put(0, 1, 0, "stone_bricks")                    # flagpole
+    for y in range(2, 8):
+        b.log(0, y, 0)
+    for x in (1, 2, 3):
+        b.log(x, 7, 0, "x")
+    for h, row in enumerate(("...", ".*.", "***", ".*.")):
+        for i, cell in enumerate(row):
+            b.put(1 + i, 3 + h, 0, "yellow_wool" if cell == "*" else "blue_wool")
+    for x, y, z, up in ((3, 1, 1, True), (4, 1, 1, True), (3, 2, 1, False), (17, 1, 1, True), (18, 1, 1, True), (17, 2, 1, True), (18, 1, 2, False)):
         b.put(x, y, z, "barrel", facing="up" if up else "south", open="false")
-    for x in (0, 20):
-        b.connected(x, 1, 4, "spruce_fence")
-        b.connected(x, 2, 4, "spruce_fence")
-        b.lantern(x, 3, 4, False)
     return b
 
 

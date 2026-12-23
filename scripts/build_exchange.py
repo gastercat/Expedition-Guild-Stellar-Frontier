@@ -90,6 +90,14 @@ HALLS = [
     (7, "公會倉庫", "eg_warehouse.nbt", CH2, "minecraft:barrel",
      "正門寬到能把整車貨推進去，裡面全空，箱子和終端照你們的習慣擺。"
      "門口右邊的木平台留給青蛙港，要不要養青蛙你們決定。"),
+    (8, "戰利品殿堂", "eg_trophy_hall.nbt", CH2, "minecraft:dragon_head",
+     "屋簷上三顆龍頭都是羊毛做的，放心，不會噴火。後牆整面留空，"
+     "照「戰利品殿堂」那一章把打下來的頭掛上去，客人一進門就看得到。"),
+    (9, "遺物鑑定所", "eg_relic_house.nbt", CH2, "minecraft:amethyst_block",
+     "鑑定師堅持屋頂要長水晶，說這樣看東西比較準。裡面是空的，桌子和展示櫃請自備。"),
+    (10, "酒館", "eg_tavern.nbt", CH1, "minecraft:honey_bottle",
+     "兩層樓高的大廳，招牌是兩杯冒泡的啤酒。門口的公告板是空白的，想寫什麼自己寫，"
+     "菜單、懸賞、誰欠誰錢都可以。桌椅和花也請自備。"),
 ]
 HOMES = [
     (11, "小屋", "eg_cottage.nbt", CH1, "minecraft:red_bed",
@@ -98,6 +106,9 @@ HOMES = [
      "樓上往外多一格，還有小陽台，適合看隊友在樓下被苦力怕追。兩層都是空的，傢俱自備。"),
     (13, "農莊", "eg_farmhouse.nbt", CH1, "minecraft:wheat",
      "小農舍加一塊圍好柵欄的田。水溝是空的，加農炮不會倒水，請自己提一桶水來，再把地鋤開播種。"),
+    (14, "風車", "eg_windmill.nbt", CH1, "minecraft:white_wool",
+     "三層小塔，裡面有梯子可以爬。葉片是釘死的，只負責好看；想讓它真的轉，"
+     "把葉片拆下來，換上 Create 的風車軸承。"),
     (15, "聚落零件包", ("eg_well.nbt", "eg_lamp_single.nbt", "eg_lamp_double.nbt", "eg_bridge.nbt", "eg_dock.nbt"),
      CH1, "minecraft:lantern",
      "水井、單燈與雙燈路燈、石橋、碼頭，一共五張藍圖。水井的水、橋下和碼頭的水都要自己準備：這些東西蓋在旱地上也行，"
