@@ -102,7 +102,7 @@ hash = "1552fa11c8e78438f38181761e04674deacd6977ee5cc140b54b65d44ed2c363"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "d9cdb89420179ec139176320369547791c66a91c12a0ce1f6056d4c08a9f123a"
+hash = "be5a404640544322e4f568e56f562a4fd9c89a99a33ab1249685217e96ef3034"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
@@ -1454,7 +1454,7 @@ hash = "797b549d63010c1d3ae2749bb82063ddd4696fdec9550c8f5220f27042225ebb"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_starburst.json"
-hash = "69cb7443f7f0af3ec802e07fc6ba71d780c7428677463c416865e6aabb624c35"
+hash = "dacda38a0cd07a91dda5379e6626ed0f1addac45eda75442ea438ebbd74899e3"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_swap.json"
@@ -1539,6 +1539,14 @@ hash = "7c10dff7d83d5c81b601d7bd9fe0d377ed3c0bff4cf57172a87eb677a287b4ca"
 [[files]]
 file = "kubejs/assets/egsf/textures/block/transform_bench_wheel.png.mcmeta"
 hash = "0476a5c396e06e18f6268c70cad7b2dd46d1cafa946d33590da7b5562d0ffda7"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/star_slash_dawn.png"
+hash = "57ad279b89500ab47ae9153eaea2529b97729115bf90c06a578635392558a7d8"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/star_slash_dusk.png"
+hash = "917ca6e1fff9db917b330a170a9b901d189444816b5767bede5b4dd074e3556e"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/form_discs.png"
@@ -2439,6 +2447,14 @@ hash = "3214cf52e8ddd2b78ab106ea534b93affd9f9964dbb962bafd71d327c9b0d832"
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_pose.js"
 hash = "0c6d62baad1781ca1a158205efab9dc5e5dcd696c1d63fc0f17642b34ef2ae4c"
+
+[[files]]
+file = "kubejs/client_scripts/eg_vanguard_forms_slash.js"
+hash = "79519e5e27a508ffee3ec7b0b446348898fa1b57893e9b93b51f5ac5e047ac52"
+
+[[files]]
+file = "kubejs/client_scripts/eg_vanguard_forms_slash_arcs.js"
+hash = "bba9679381d418717bf3545a36d54fe0ed5edba1a2dbd0f431c370e486bc5b6d"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_wheel.js"
@@ -4042,7 +4058,7 @@ hash = "363c59e67f661380742e985e49ba3ff5855cd9a80b28ca910f31eb44b8fb6903"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_skills.js"
-hash = "698108300136a249dbf6edd1ad754c00bb38af1c43c357dd8bd15b34271a9eaa"
+hash = "a07ca036c2e0a5e4a842613fd0b099f41c5c1581fda8399d0c04665376b111c1"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
@@ -4186,11 +4202,15 @@ hash = "3d7acc76958a46a64e599fd035776f8a0f4bbcc1d5bbca093d1d3001dc5ac421"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_model.js"
-hash = "013f5157a2b7bdecd565fd7bb3b3f32513bcf6247ac478476388b2a53a35431b"
+hash = "d7fc07a9ff26e21c369b06b075861fbba9a8974901c8a66b576fa40bc7330006"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_shoot.js"
 hash = "dff2cf60ab2631a1501f5f5173b9daa2e04a82983f734044a624043bffadf356"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_vanguard_forms_star.js"
+hash = "7ffaa885286f9d7b7f147a7801ac13b4ae2600d81e98e22b8987deea661af92a"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_wheel.js"

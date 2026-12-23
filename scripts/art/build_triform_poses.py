@@ -14,10 +14,12 @@ positions in the files are absolute, angles turn x first, then y, then z.
 """
 import json
 import math
+import re
 import sys
 
 import numpy as np
 
+STAR = 'kubejs/startup_scripts/eg_vanguard_forms_star.js'
 OUT = 'kubejs/assets/egsf/player_animation/triform_{}.json'
 MODEL = 'kubejs/assets/egsf/models/item/triform/{}.json'
 REACH = (-6, 14, .25)                                  # along the shaft, from the right hand
@@ -107,45 +109,58 @@ COUNTER = ('greatsword', {
     15: (-25, 3, (-15, 30), (-50, -20), (0.2, 0.2))}, 15, 21)
 
 
+def timeline():
+    """EG_STAR: the ticks the game goes by, written down once."""
+    text = open(STAR).read()
+    hits = [int(n) for n in re.search(r'hits: \[([\d, ]+)\]', text)[1].split(',')]
+    return hits, *(int(re.search(rf'\b{key}: (\d+)', text)[1]) for key in ('end', 'stop'))
+
+
 def starburst():
-    """晨昏's 星爆連斬 (2026-12-21): 16 cuts from tick 10, one every 3 ticks
-    (SK_STAR), right and left blade in turn.
+    """晨昏絕響 (design 11, 2026-12-23): 16 cuts, right and left blade in turn,
+    in four parts with their own rhythm.
 
-    Each blade keeps to its own diagonal, so every pair of cuts is an X through
-    the middle: down from the shoulders, then back up the same lines. The last
-    pair is raised again and comes down wider. (Project Maintainer, 2026-12-23:
-    the flat cuts did not look like cutting.)
+    1. Four slow, steep ones: an X down, an X back up the same lines.
+    2. Six fast, narrower ones on the same X, from a lower stance.
+    3. Four flat ones: out to the sides, and back in.
+    4. Both blades high over the shoulders, then down one after the other.
 
-    The body leads: one slow turn to each side over the whole move. It used to
-    turn back and forth with every cut, which looked as if the blades threw the
-    player about. The feet stay planted: the move is made on the spot."""
-    first, last, end = 10, 55, 61
+    A blade starts each cut where its last one ended, so nothing has to be
+    carried back. The body leads: one slow turn to each side over the whole
+    move, never with each cut, or the blades seem to throw the player about; and
+    the feet stay planted, the move is made on the spot (Project Maintainer,
+    2026-12-23)."""
+    hits, end, stop = timeline()
     # arm, blade, and how far the blade's width leans into the cut; outwards and down positive
-    high, wide = ((42, -28), (58, -58), (40,)), ((52, -42), (72, -70), (40,))
+    high, wide = ((42, -28), (58, -58), (40,)), ((52, -46), (74, -76), (40,))
+    side = ((66, 12), (84, -6), (8,))
     # low, the blades cross: the right hand under the left one, or they touch
-    low_right, low_left = ((20, 47), (-48, 17), (40,)), ((23, 6), (-31, 13), (40,))
+    low = ((20, 47), (-48, 17), (40,)), ((23, 6), (-31, 13), (40,))
 
-    def hand(start, low):
-        track = {1: ((30, 30), (50, -10), (0,)), 7: high, last + 2: low, end: ((30, 40), (40, -20), (0,))}
-        for i, t in enumerate(range(start, last + 1, 6)):
-            a, b = (wide, low) if i == 7 else (high, low) if i % 2 == 0 else (low, high)
-            track |= {t - 1: a, t + 1: b}
-            if i == 6:                                        # low again: out and up, under the other blade
-                track[t + 3] = ((48, 30), (62, 0), (40,))
+    def hand(left):
+        mine, down = hits[left::2], low[left]
+        flat = (*down[:2], (8,))
+        near = tuple(tuple(b + (a - b) * .75 for a, b in zip(*two)) for two in zip(high, down))    # on the same line
+        ways = [(high, down), (down, high), (high, down), (down, near), (near, down), (flat, side), (side, flat), (wide, down)]
+        track = {1: ((30, 30), (50, -10), (0,)), mine[0] - 2: high, hits[-1] + 2: down, end: ((30, 40), (40, -20), (0,))}
+        for tick, (a, b) in zip(mine, ways):
+            track |= {tick - 1: a, tick + 1: b}
+        track[mine[-2] + 3] = ((60, 24), (80, 0), (40,))      # up again for the last one, round the outside
         return {t: np.array([n for part in v for n in part], float) for t, v in track.items()}
 
     def at(track, t):
         a, b = max(q for q in track if q <= t), min(q for q in track if q >= t)
         return track[a] + (track[b] - track[a]) * ((t - a) / (b - a) if b > a else 0)
 
-    right, left, keys = hand(first, low_right), hand(first + 3, low_left), {}
+    right, left, keys = hand(0), hand(1), {}
+    leans = {1: 4, 5: 7, 17: 8, 20: 14, 31: 14, 34: 8, 43: 8, 47: 1, 49: 10, 52: 8, 54: 16, end: 4}
     for t in range(1, end + 1):
-        body = 8 * math.sin(2 * math.pi * max(0, t - 7) / (end - 7))
-        lean = np.interp(t, (1, 7, last + 1, end), (6, 9, 8, 4))
-        step = np.interp(t, (1, 7, last + 2, end), (.1, .3, .3, .1))
+        body = 8 * math.sin(2 * math.pi * max(0, t - 5) / (end - 5))
+        lean = np.interp(t, list(leans), list(leans.values()))
+        step = np.interp(t, (1, 5, 17, 20, hits[-1] + 2, end), (.1, .3, .3, .4, .4, .1))
         r, l = at(right, t), at(left, t) * (-1, 1, -1, 1, 1)
         keys[t] = (body, lean, tuple(r[:2]), tuple(r[2:]), (step, step), tuple(l[:2]), tuple(l[2:]))
-    return ('twin', keys, end, 67)
+    return ('twin', keys, end, stop)
 
 
 STARBURST = starburst()

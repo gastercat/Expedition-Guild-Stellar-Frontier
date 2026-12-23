@@ -60,6 +60,7 @@
 - 要跟著普通攻擊的時機，每 tick 讀 `getUpswingTicks()`，數字變大就是開始揮。**不要把 JS 函式登記給 Better Combat 的 `ATTACK_START`**，會在揮任何武器時直接崩潰。
 - **連續攻擊時，身體不要跟著每一刀左右轉**，否則看起來像被刀拖著晃（2026-12-23 星爆連斬）。身體整招慢慢轉一次，刀自己砍；砍完要花幾 tick 收回，不要一格彈回去。收刀的路線要另外檢查兩件 script 不會報的事：兩把劍的距離，以及劍尖有沒有低於地面（y 24）。
 - **斜斬要給第三個刀刃數字（`blade = (側向, 向下, 刀面傾斜)`）**，否則刀面還是水平的，像拿劍身拍人。`VP_STEPS` 會推玩家時，腳固定不動看起來像在地上滑；連續攻擊直接原地放（2026-12-23 星爆連斬）。
+- **晨昏絕響的 tick 只寫在 `eg_vanguard_forms_star.js` 的 `EG_STAR`**（傷害、動作、刀光共用）。改了時間或動作，依序重跑 `build_triform_poses.py`、`build_star_slash.py`，再跑 `check_slash.js`。刀光的弧面從動作檔算出來，不要手改 `eg_vanguard_forms_slash_arcs.js`。
 - 雙手各拿一把時，每一列多寫兩組：左手臂與左手刀刃。script 用鏡像算左手（`leftItem`）。
 - 衝刺由玩家自己的 client 每 tick 設定速度（`VP_DASH`），server 只負責沿路判定（`SK_DASH`）。
 - 傷害在第 10 tick 生效（`SK_WINDUP`；要更快的招寫進 `SK_QUICK`，晨昏的衝刺是 3），動作的出手也要對在第 10 tick。

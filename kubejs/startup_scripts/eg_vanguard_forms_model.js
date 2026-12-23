@@ -39,7 +39,7 @@ global.EG_FORM_SETS = [
     // 19.8, the weakest form in the multiplayer test. 2026-12-21 (Project
     // Maintainer): 9 / -1.7, 10 x 2.3 x 1.2 x 0.9 = 24.8, a little above the
     // others' 22 for the form that asks the most of the player.
-    { id: 'egsf:triform_twin', name: '晨昏', source: 'Ch4 打完死者之王', twin: true, note: '右鍵往前衝，蹲下右鍵星爆連斬', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.6', damage: 9, speed: -1.7 }
+    { id: 'egsf:triform_twin', name: '晨昏', source: 'Ch4 打完死者之王', twin: true, note: '右鍵往前衝，蹲下右鍵晨昏絕響', click: 'minecraft:item.trident.return player @a[distance=..12] ~ ~ ~ 1 1.6', damage: 9, speed: -1.7 }
   ]
 ]
 

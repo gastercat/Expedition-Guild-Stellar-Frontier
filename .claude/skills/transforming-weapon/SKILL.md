@@ -81,7 +81,7 @@ python3 scripts/art/build_triform.py .claude/art-briefs/vanguard_triform_forms.w
 - 右鍵用 `ItemEvents.rightClicked`，再交給 `skCast(玩家, 物品, 動作名, 冷卻, 打擊)`。它會上冷卻、通知附近的 client 播動作，並在第 10 tick 確認武器沒換才出手。
 - 新技能要在 `SK_BUSY` 填動作長度，這段時間不能切換型態。數值集中在檔案頂端的常數。
 - **要按住右鍵的型態（碎星的格擋）不能把技能冷卻放在自己身上**：原版不讓冷卻中的物品被使用，連格擋一起擋掉。冷卻改掛在替身物品上（startup 的 `EG_FORM_COOLDOWN_ITEM`），輪盤與切換鎖都讀它；KubeJS 的劍用 `useAnimation('block')` 只拿得到姿勢，擋傷害要自己在 `EntityEvents.hurt` 取消（`skGuardHit`）。
-- 同一個型態有第二招時（晨昏的星爆連斬），冷卻記在玩家狀態裡，不要搶物品冷卻。
+- 同一個型態有第二招時（晨昏絕響），冷卻記在玩家狀態裡，不要搶物品冷卻。
 - 假玩家對所有傷害免疫，受傷事件不會觸發；探針直接呼叫判定函式（`zz_guard.js`）。
 - 每一招要在「存充能、花充能、控場」裡有明確的位置，不要跟現有的重複：
 
@@ -93,7 +93,7 @@ python3 scripts/art/build_triform.py .claude/art-briefs/vanguard_triform_forms.w
 | 燎原 | 甩鎖兩圈，點燃再引爆 | 10 秒 | 每圈 +1 |
 | 星焰 | 插旗，15 格內隊友增傷、減傷、回復，8 格內的怪被星焰燒 | 20 秒 | 全部用掉 |
 | 殘月 | 普攻疊印記，收割吃掉印記換傷害與回血 | 9 秒 | 吃到滿印記 +1 |
-| 晨昏 | 往前衝約 7 格，穿過的怪各中一刀；Shift+右鍵星爆連斬 16 刀 | 衝刺 8 秒，有命中變 5 秒；連斬 20 秒（記在玩家身上） | 衝刺有命中 +1；連斬全部用掉 |
+| 晨昏 | 往前衝約 7 格，穿過的怪各中一刀；Shift+右鍵晨昏絕響：原地 16 刀，前 15 刀不擊退 | 衝刺 8 秒，有命中變 5 秒；連斬 20 秒（記在玩家身上） | 衝刺有命中 +1；連斬全部用掉 |
 | 落日 | 沒有技能，右鍵是瞄準。釘箭匣：釘住 1.5 秒後引爆 | 無，靠換彈 | 釘箭命中時全部用掉，換範圍與傷害 |
 
 - 要影響全隊所有傷害（近戰、槍、法術），在 startup script 用 `LivingHurtEvent`，加成放在 `global` 的 `WeakHashMap`，照 `eg_vanguard_forms_banner.js`。
@@ -148,6 +148,7 @@ python3 .claude/skills/transforming-weapon/check_form.py
 ```bash
 node .claude/skills/transforming-weapon/check_client.js kubejs/client_scripts/eg_vanguard_forms_pose.js
 node .claude/skills/transforming-weapon/check_wheel.js
+node .claude/skills/transforming-weapon/check_slash.js   # 晨昏絕響的刀光
 ```
 
 再照 [`/kubejs`](../kubejs/SKILL.md) 第 4 步啟動本機 server，用假玩家的探針確認：
