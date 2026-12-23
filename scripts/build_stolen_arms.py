@@ -418,6 +418,66 @@ def build_forms():
     return blocks
 
 
+# 奧術師的兩件，排在中間：(章節前置, 物品, 標題, 說明, (材料, 數量, 名稱))。
+# 沒有熔岩電池：外觀是奧術驅動的，不用熔岩（docs/design/11 §6）。
+RELICS = [
+    (CH5_DONE, "egsf:soul_lantern", "奧術院：長夜守燈 · 歸魂", [
+        "提洛斯開門的那天晚上，有一整班守夜的人沒有回來。後來發現他們沒走遠，只是找不到路。奧術院做了一盞燈，想帶他們回家，結果他們說不急，先幫你擋一下。帶 4 枚叛焰魂燼過來，裡面還有幾位等著上班。",
+        "",
+        "拿著它施法，會點亮一縷魂，最多六縷。你或 12 格內的隊友挨打時，魂會飛過去擋一下，然後熄滅。想主動出擊就&l蹲下按右鍵&r，把魂全部放出去，不用擔心，過一會兒他們會自己回來打卡。",
+        "",
+        "右鍵可以直接施法。燈收起來，或太久沒施法，魂就會散。這張單可以重複交。"],
+     ("egsf:soulfire_ember", 4, "叛焰魂燼")),
+    (CH6_DONE, "egsf:prowler_turret", "奧術院：獸鳴哨衛 · 齊鳴", [
+        "徘徊者背上那門砲，拆下來之後還會自己找東西瞄準。工程部說那是殘留電流，奧術院說那是殘留脾氣，兩邊吵了一個下午，最後決定幫它裝三隻腳。帶 4 組供彈機過來，它現在吃魔力，不吃鐵了，應該吧。",
+        "",
+        "對著平坦的地面按&l右鍵&r放下，它會守一分鐘，自己射附近的怪。在它 12 格內用法術書施法就是裝彈，八格燈全亮就齊射飛彈，隊上其他奧術師也能幫忙裝。&l蹲下按右鍵&r收回。",
+        "",
+        "一個人一座，走太遠它會自己收工。很適合守城。這張單可以重複交。"],
+     ("egsf:prowler_feeder", 4, "徘徊者供彈機")),
+]
+
+
+def build_relics():
+    blocks = []
+    for i, (done, item, title, text, (cost, count, name)) in enumerate(RELICS):
+        slot = 7 + i
+        deps = f'"{new_id(slot=1)}"' + (f', "{done}"' if done != CH5_DONE else "")
+        desc = ", ".join(json.dumps(line, ensure_ascii=False) for line in text)
+        blocks.append(f'''		can_repeat: true
+		dependencies: [{deps}]
+		description: [{desc}]
+		hide_dependency_lines: true
+		icon: "{item}"
+		id: "{new_id(0, slot)}"
+		rewards: [{{
+			id: "{new_id(0, slot, 1)}"
+			item: "{item}"
+			team_reward: true
+			type: "item"
+		}}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{{
+			id: "{new_id(0, slot, 2)}"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}}, {{
+			consume_items: true
+			count: {count}L
+			id: "{new_id(0, slot, 3)}"
+			item: "{cost}"
+			title: "交出 {count} 個{name}"
+			type: "item"
+		}}]
+		title: "{title}"
+		x: {-0.8 + i * 1.6:.1f}d
+		y: 0.8d
+''')
+    return blocks
+
+
 def build_quests():
     intro = new_id(slot=1)
     desc = ", ".join(json.dumps(line, ensure_ascii=False) for line in INTRO)
@@ -436,7 +496,7 @@ def build_quests():
 		x: 0.0d
 		y: -3.4d
 ''']
-    blocks += build_warrants(intro) + build_forge() + build_forms()
+    blocks += build_warrants(intro) + build_forge() + build_forms() + build_relics()
     for row, (chapter, done) in enumerate(((5, CH5_DONE), (6, CH6_DONE))):
         for col, (cls, name) in enumerate(CLASSES.items()):
             items = CRATES[chapter][cls]

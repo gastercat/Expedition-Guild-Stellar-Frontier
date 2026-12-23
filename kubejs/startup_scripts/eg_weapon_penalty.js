@@ -142,7 +142,9 @@ const WP_STAFF_CHAPTER = {
   'irons_spellbooks:artificer_cane': 3,
   'irons_spellbooks:pyrium_staff': 4, 'irons_spellbooks:ice_staff': 4, 'irons_spellbooks:lightning_rod': 4,
   'egsf:corona_judgment': 5,
+  'egsf:soul_lantern': 5,  // the Arcanist's boss weapon (docs/design/11 §6)
   'egsf:ice_dragonsteel_staff': 6,
+  'egsf:prowler_turret': 6,  // the Arcanist's Ch6 boss weapon (docs/design/11 §6)
   'irons_spellbooks:blood_staff': 6  // stolen arms rare pool
 }
 // Armor set prefix -> chapter, per class. Items are <prefix>_<slot>.
@@ -242,7 +244,8 @@ const WP_SPELL_CHAPTER = {
   'irons_spellbooks:wall_of_fire': 3, 'irons_spellbooks:summon_vex': 3, 'irons_spellbooks:healing_circle': 3,
   'irons_spellbooks:lightning_lance': 4, 'irons_spellbooks:cone_of_cold': 4, 'irons_spellbooks:fortify': 4,
   'irons_spellbooks:thunderstorm': 5,
-  'egsf:burning_city': 6, 'egsf:hell_quake': 6
+  'egsf:burning_city': 6, 'egsf:hell_quake': 6,
+  'egsf:prowler_turret': 6  // no spell, but it deals its damage from a script in the same way
 }
 
 // Damage multiplier for the guild's own spells, which deal damage from a

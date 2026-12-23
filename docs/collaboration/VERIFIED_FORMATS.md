@@ -423,6 +423,9 @@ GUI 材質也一樣可以蓋。2026-12-12 Project Maintainer 遊戲內確認（L
 - KubeJS 的 `event.cancel()`（以及 `exit`、`success` 這類）是靠**丟出 `EventExit` 例外**結束 handler 的。把它放在 `try` 裡面，例外會被自己的 `catch` 接住，事件沒有被取消，log 只會出現 `JavaException: dev.latvian.mods.kubejs.event.EventExit`。`cancel()` 要放在 `try` 外面、handler 的最後一行。2026-12-08 用聊天探針確認。
 - `PlayerEvents.chat` 的 handler 跑在 `Worker-Main` 執行緒，不是 server 主執行緒。要動世界（施法、生成、下指令），用 `server.scheduleInTicks(1, ...)` 排回主執行緒。2026-12-08 從 log 的執行緒名稱確認。
 - Java 的多載方法如果參數型別被 KubeJS 自動轉換弄得模稜兩可（例如 Iron's 的 `SpellRegistry.getSpell(String)` 和 `getSpell(ResourceLocation)`，字串兩邊都對得上），Rhino 會丟 `The choice of Java method ... is ambiguous`。用簽名指定版本：`SpellRegistry['getSpell(java.lang.String)'](id)`。2026-12-08 遊戲內確認（`eg_elemental_surge.js`）。
+- 護甲算完之後再改傷害：startup script 用 `net.minecraftforge.event.entity.living.LivingDamageEvent` 的 `setAmount`。傷害類型用 `String(event.getSource().getType())`，`getMsgId()` 不存在。2026-12-24 遊戲內確認（`eg_soul_lantern.js`）。
+- `player.rayTrace(5)`：`block`（KubeJS 方塊）、`facing`（`'up'` 是頂面）、`hitY`。視線檢查用 `level.clip(new ClipContext(from, to, 'collider', 'none', entity)).getType()`，`MISS` 是沒擋住。2026-12-24 遊戲內確認（`eg_prowler_turret.js`）。
+- client 畫光束與軌跡：`RenderType.lightning()`，頂點只有座標與顏色（0～1 的小數），用 `endBatch(RenderType.lightning())` 收尾。兩層疊在一起時，把上面那層往鏡頭拉近一點，不然會閃爍。2026-12-24 遊戲內確認。
 - 用 `server.runCommandSilent('attribute ... modifier add ...')` 加屬性，遊戲裡沒有任何效果（玩家資料裡沒有 modifier）。改用 KubeJS 的 `player.modifyAttribute(attributeId, id, amount, operation)`／`player.removeAttribute(attributeId, id)`；`operation` 用小寫的 enum 名稱：`addition`、`multiply_base`、`multiply_total`。
 
 - 本機 server 沒有真人在線時，`ServerLevel` 過 300 tick 就停止更新實體（箭停在半空、怪不會移動），除非有強制載入的區塊。用假玩家的探針要先下 `forceload add`。2026-12-19 本機 server 探針確認。
