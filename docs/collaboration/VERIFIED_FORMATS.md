@@ -822,6 +822,17 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 取代 HUD：在 `RenderGuiEvent$Pre` 畫完自己的東西再 `setCanceled(true)`，其他 HUD 就不畫。滑鼠用 `mouseHandler.releaseMouse()` 放開。
 - 點擊：`InputEvent$MouseButton$Pre` 只取消按下（`getAction() === 1`）。放開也取消的話，遊戲會以為那個鍵一直按著。
 
+## 在世界裡畫貼圖面（KubeJS）
+
+2026-12-23 Project Maintainer 單人遊戲內確認（晨昏絕響的刀光：`eg_vanguard_forms_star.js`、`eg_vanguard_forms_slash.js`）。
+
+- startup script 用 `ForgeEvents.onEvent('net.minecraftforge.client.event.RenderLevelStageEvent', ...)`，包在 `Platform.isClientEnvironment()` 裡，透過 `global` 呼叫 client script。這個事件每幀會發很多次，先確認有東西要畫，再用 `Stage.AFTER_PARTICLES.equals(event.getStage())` 挑階段。
+- 圖層用 `RenderType.eyes(貼圖)`：全亮、疊加發光、黑色等於透明、不寫深度。它只畫單面，兩面都要看到就把四個角反過來再畫一次。
+- 從 `Minecraft.getInstance().renderBuffers().bufferSource()` 拿 buffer，畫完呼叫 `endBatch(圖層)`。頂點用 14 個參數的 `vertex(x, y, z, r, g, b, a, u, v, overlay, light, nx, ny, nz)`，一個頂點只呼叫 Java 一次。
+- 座標要自己減掉相機位置，再乘 `event.getPoseStack().last().pose()` 的旋轉。
+- 整段包 `try/catch`，出錯就停止繪製，不要每幀重試。
+- 沒有 shader 時，會變化的效果（碎裂、消失）先畫成一格一格的貼圖，再依時間換 UV。
+
 ## 從 KubeJS 啟用資源包（client script）
 
 2026-12-12 寫在 `kubejs/client_scripts/eg_chinese_bridge_enable.js`，Project Maintainer 用新的實例遊戲內確認（#243）：第一次進世界重新載入一次，ChineseBridge 轉的 Apotheosis 變成中文；退出再進一次不會再重新載入。來源是 kubejs-forge-2001.6.5 `ClientEvents` 的 javap、1.20.1 官方 Mojang mappings，以及 client jar 裡 `Options#updateResourcePacks` 的 bytecode。

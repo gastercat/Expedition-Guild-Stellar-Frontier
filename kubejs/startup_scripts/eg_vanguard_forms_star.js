@@ -11,7 +11,7 @@
 //
 // The drawing hook is here because ForgeEvents exist in startup scripts only,
 // as in eg_repair_bench_scene.js. RenderLevelStageEvent (getStage, getPoseStack,
-// getCamera, getPartialTick): forge 47.4.10, javap. First use: confirm in game.
+// getCamera, getPartialTick): forge 47.4.10, javap. Seen in game, 2026-12-23.
 
 global.EG_STAR = {
   hits: [6, 9, 12, 16, 20, 22, 24, 26, 28, 30, 34, 37, 40, 43, 48, 53],
