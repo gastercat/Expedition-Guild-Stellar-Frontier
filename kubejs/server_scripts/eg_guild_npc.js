@@ -36,6 +36,8 @@
 const NPC_TAG = 'egsf_npc'
 const NPC_RANGE = 6
 const NPC_LOOK = 10          // ticks between looks at the nearest player
+const NPC_TURN = 50          // the head turns this far from the front, or the body follows it
+const NPC_DEGREES = 57.29578 // in a radian; Math.PI is undefined in this Rhino
 const NPC_UPKEEP = 40
 const NPC_PER_PAGE = 3      // in the book
 const NPC_PATIENCE = 3000   // milliseconds
@@ -200,6 +202,13 @@ function npcKeep(server, key, kind) {
   if (spot && npcFar(who, spot.x, spot.y, spot.z) > 0.25) who.setPositionAndRotation(spot.x, spot.y, spot.z, spot.yaw, 0)
 }
 
+// How far to the side of who's front somebody stands, in degrees.
+function npcSide(who, near) {
+  const to = Math.atan2(near.getZ() - who.getZ(), near.getX() - who.getX()) * NPC_DEGREES - 90
+  const side = ((to - who.getYaw()) % 360 + 540) % 360 - 180
+  return Math.max(-NPC_TURN, Math.min(NPC_TURN, side))
+}
+
 function npcLookAt(server, key) {
   const place = npcPlace(server, key)
   if (!place.level || !place.level.hasChunkAt(new NPC_POS(place.x, place.y, place.z))) return
@@ -209,9 +218,8 @@ function npcLookAt(server, key) {
     const d = npcFar(p, place.x + 0.5, place.y, place.z + 0.5)
     if (d < best && !p.isSpectator()) { best = d; near = p }
   })
-  if (!near) return
   const who = npcSeen[key] ? place.level.getEntity(npcSeen[key]) : null
-  if (who) who.setYHeadRot(Math.atan2(near.getZ() - who.getZ(), near.getX() - who.getX()) * 180 / Math.PI - 90)
+  if (who) who.setYHeadRot(who.getYaw() + (near ? npcSide(who, near) : 0))
 }
 
 function npcEach(server, action) {

@@ -898,5 +898,6 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 模型借一個沒人拿得到的物品（`egsf:npc_part`），每個零件一個 `CustomModelData`，`ItemBuilder.modelJson` 寫 `overrides`。用 `ItemRenderer.renderStatic(stack, ItemDisplayContext.NONE, 光, NO_OVERLAY, pose, buffers, level, 0)` 畫，物品方塊的中心在原點。
 - 關節：先移到關節、轉、再移回來。`Axis.YP.rotationDegrees(角度)` 給 `PoseStack.mulPose`。
 - 認出是哪一隻：玩家端看不到 tag，用名字加 `isNoAi()`。
+- 沒有 AI 的生物，身體（`yBodyRot`）在玩家端會慢慢跟著頭轉，頭離正面太遠就整個人轉走。要固定朝向就用 `getYaw()` 畫，並限制 `setYHeadRot` 的角度。給 `setYHeadRot` NaN 時，玩家端會當成 0（朝南），伺服器的 `Rotation` 看起來仍然正常，所以四個方向都要在遊戲裡看過。
 - 模型座標上限 32，人形整個往下移 4 單位才放得下（`scripts/art/npc_figure.py` 的 `DOWN`）。
 - 顏色要比設計圖亮一點，遊戲會把每一面都壓暗。

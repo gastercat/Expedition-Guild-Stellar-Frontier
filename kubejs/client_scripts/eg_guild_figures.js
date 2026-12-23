@@ -84,7 +84,7 @@ function fdDraw(event) {
   const partial = event.getPartialTick()
   const now = Date.now()
   const breath = Math.sin(now / 1100)
-  const body = fdTurned(entity.yBodyRotO, entity.yBodyRot, partial)
+  const body = entity.getYaw()          // not yBodyRot: that one follows the head, and the hands would leave the counter
   const look = fdLook(entity, mc.player, body, partial)
   const at = { pose: event.getPoseStack(), buffers: event.getMultiBufferSource(), light: event.getPackedLight(), level: entity.level, items: mc.getItemRenderer() }
   const arm = [figure.arms[0] + breath * 0.8, figure.arms[1]]
