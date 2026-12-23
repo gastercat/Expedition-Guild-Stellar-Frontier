@@ -16,7 +16,7 @@ np.seterr(divide='ignore', over='ignore', invalid='ignore')     # numpy on macOS
 
 DIRECTIONS = 96
 PIXELS = 9                         # depth buffer pixels per block
-WIDTH = 1024                       # of the texture
+SPILL = (120, 30, 84), (92, 52, 14)     # what light adds to the faces beside it: a lit part, and a lamp
 
 
 def sphere(n):
@@ -110,12 +110,15 @@ def engraving(inset, x, y, size, seed, texel, square):
     return out
 
 
-def paint(faces, groups, colours, lit, density, warm=()):
+def paint(faces, groups, colours, lit, density, warm=(), spill=SPILL, width=1024):
     """faces: (corners in blocks, normal, material). groups: lists of face
     numbers that never move against each other. Returns the texture and, for
     each face, None when it is hidden or its corners' (u, v) from 0 to 1, and how
     much warm light falls on it. lit shine by themselves, warm among them are
-    lamps; the others tint what is near in their own colour."""
+    lamps; spill is what each kind adds to the faces
+    beside it. width: of the texture. Colours called gold and white are treated
+    as brass, which turns brown in corners, and as enamel, which chips and
+    carries a gold inlay."""
     faces = [(np.array(q, float), np.array(n, float), m) for q, n, m in faces]
     plan = [layout(q, density) for q, _, _ in faces]
     spots, owner, inside = [], [], []
@@ -195,7 +198,7 @@ def paint(faces, groups, colours, lit, density, warm=()):
     colour = np.where(inlay[:, None], np.array([226, 168, 86]) * (value + .08 * speck)[:, None], colour)
     dirt = np.clip(1 - shade, 0, 1)[:, None]
     colour = colour * (1 - dirt * np.array([.72, .74, .64]))
-    colour = colour + glow[:, None] * np.array([120, 30, 84]) + lamp[:, None] * np.array([92, 52, 14])
+    colour = colour + glow[:, None] * np.array(spill[0]) + lamp[:, None] * np.array(spill[1])
     hot = np.isin(kind, list(lit))
     colour = np.where(hot[:, None], base * (1 + .06 * speck[:, None]), colour)
     colour = np.clip(colour, 0, 255).astype('uint8')
@@ -207,18 +210,18 @@ def paint(faces, groups, colours, lit, density, warm=()):
     spot = {}
     for i in order:
         a, b = plan[i][4] + 2
-        if x + a > WIDTH:
+        if x + a > width:
             x, y, row = 0, y + row, 0
         spot[i] = (x, y)
         x, row = x + a, max(row, b)
     used = y + row
-    height = next(h for h in (256, 512, 1024, 2048, 4096) if h >= used)
-    picture = np.zeros((height, WIDTH, 3), 'uint8')
+    height = next(h for h in (32, 64, 128, 256, 512, 1024, 2048, 4096) if h >= used)
+    picture = np.zeros((height, width, 3), 'uint8')
     uv = [None] * len(faces)
     for i, (x, y) in spot.items():
         o, u, w, size, (a, b) = plan[i]
         picture[y:y + b + 2, x:x + a + 2] = colour[start[i]:start[i + 1]].reshape(b + 2, a + 2, 3)
         q = faces[i][0] - o
-        uv[i] = np.stack([(x + 1 + q @ u / size[0] * a) / WIDTH, (y + 1 + q @ w / size[1] * b) / height], 1)
-    print(f'texture {WIDTH}x{height}, {used} rows used; faces kept {len(spot)} of {len(faces)}')
+        uv[i] = np.stack([(x + 1 + q @ u / size[0] * a) / width, (y + 1 + q @ w / size[1] * b) / height], 1)
+    print(f'texture {width}x{height}, {used} rows used; faces kept {len(spot)} of {len(faces)}')
     return picture, uv, np.bincount(owner, lamp, len(faces)) / np.bincount(owner, minlength=len(faces))

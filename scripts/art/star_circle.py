@@ -111,15 +111,32 @@ def circle():
     return {'outer': outer, 'inner': inner, 'orbits': orbits}
 
 
-def obj(layers, picture):
-    """OBJ and MTL text. Every face is there twice, once for each side."""
-    lines, n = ['# Written by scripts/art/star_circle.py. Do not edit.', 'mtllib star_circle.mtl', 'vn 0 1 0', 'vn 0 0 1'], 0
+def obj(layers, picture, file='star_circle', plane=PLANE, still=('outer',)):
+    """OBJ and MTL text. Every face is there twice, once for each side. still:
+    layers of an upright circle that never turn, which can be fully bright. For
+    one that lies on the ground: none, there all of them are, turning or not."""
+    lines, n = ['# Written by scripts/art/star_circle.py. Do not edit.', f'mtllib {file}.mtl', 'vn 0 1 0', 'vn 0 0 1'], 0
     for name, layer in layers.items():
         lines += [f'o {name}', 'usemtl glow']
         for p, uv in layer.faces:
             for (x, y, z), (u, v) in zip(p, uv):
-                lines += [f'v {x:.4f} {y:.4f} {z + PLANE:.4f}', f'vt {u:.4f} {v:.4f}']
-            ids = [f'{n + k}/{n + k}/{1 if name == "outer" else 2}' for k in (1, 2, 3, 4)]
+                lines += [f'v {x:.4f} {y:.4f} {z + plane:.4f}', f'vt {u:.4f} {v:.4f}']
+            ids = [f'{n + k}/{n + k}/{1 if name in still else 2}' for k in (1, 2, 3, 4)]
             lines += ['f ' + ' '.join(ids), 'f ' + ' '.join(ids[::-1])]
             n += 4
     return '\n'.join(lines) + '\n', f'newmtl glow\nKa 1 1 1\nKd 1 1 1\nmap_Kd {picture}\n'
+
+
+def look(layers, path, size=900):
+    """The circle from the front, without the game."""
+    from PIL import Image, ImageDraw
+    image, colours = Image.new('RGB', (size, size), (16, 16, 30)), gradient()
+    reach = max(np.abs(p[:, :2]).max() for layer in layers.values() for p, _ in layer.faces)
+    pen, k = ImageDraw.Draw(image, 'RGBA'), size * .48 / reach
+    for layer in layers.values():
+        for p, uv in layer.faces:
+            for i in range(8):                                               # eight strips across the gradient
+                a, b, v = i / 8, (i + 1) / 8, uv[0][1] + (uv[3][1] - uv[0][1]) * (i + .5) / 8
+                q = [p[0] + (p[3] - p[0]) * a, p[1] + (p[2] - p[1]) * a, p[1] + (p[2] - p[1]) * b, p[0] + (p[3] - p[0]) * b]
+                pen.polygon([(size / 2 + x * k, size / 2 - y * k) for x, y, _ in q], fill=tuple(int(c) for c in colours[min(N - 1, int(v * N)), int(uv[0][0] * 2 * N)]))
+    image.save(path)
