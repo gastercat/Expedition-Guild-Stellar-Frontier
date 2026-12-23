@@ -20,7 +20,7 @@ python3 -I scripts/art/build_falling_star.py --preview .claude/art-briefs/fallin
 
 ## 已決定（Project Maintainer）
 
-- **玩法**：終局之前，玩家只有一個呼叫軌道打擊的遙控器，有冷卻。終局之後，直接拿衛星本體當武器。這跟 [`11`](../../../docs/design/11_EGSF_Guild_Arsenal.md) §9 現在寫的「槍是瞄準器」不同，§9 還沒改。
+- **玩法**：寫在 [`11`](../../../docs/design/11_EGSF_Guild_Arsenal.md) §9（2026-12-24 定案）。終局前是遙控器「天穹裁決」，終局後是衛星本體「墜星」，長按持續照射。
 - **拿法**：平常手上是核心，發射時巨砲才在身旁展開，不是一直握著整座砲。
 - **大小**：要很大。全長約 120 格，星形約 43 格高。
 - **顏色**：暗鋼、金、白面板、洋紅能量。
@@ -41,7 +41,6 @@ python3 -I scripts/art/build_falling_star.py --preview .claude/art-briefs/fallin
 
 ## Claude 的提議，還沒定案
 
-- 終局戰衛星過載墜落，公會撿回來改造，所以叫「墜星」。遙控器叫「天穹裁決」，之後退役。
 - 蓄力約 7 秒：魔法陣打開 → 砲從陣裡長出來 → 翼一片接一片張開 → 星盤、斜撐臂、推進器與翼繞砲管軸加速轉 → 能量流跑到砲口，之後持續轉。機身不動。
 - 機腹的四格能量當冷卻顯示。
 - 魔法陣自己畫，不加 Mahou Tsukai。它的裝飾用投影機是方塊，不能跟著砲走；為了一個圖案要帶進約 50 個法術和一套魔力系統；[`05`](../../../docs/design/05_EGSF_Mod_Integration_Scope_Review.md) 已決定暫不加入。它是 All Rights Reserved，圖案也不能拿出來用。
