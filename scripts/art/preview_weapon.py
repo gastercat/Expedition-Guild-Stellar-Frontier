@@ -61,7 +61,10 @@ def render(model, turn, scale, size, centre, paper=PAPER, light=(.3, .7, .65)):
             own = rot(e['rotation']['axis'], e['rotation']['angle'])
             origin = np.array(e['rotation']['origin'], float)
         for side, f in e['faces'].items():
-            q = [turn @ (own @ (np.array(p, float) - origin) + origin - centre) for p in corners(e['from'] + e['to'], side)]
+            q = [own @ (np.array(p, float) - origin) + origin for p in corners(e['from'] + e['to'], side)]
+            if 'pose' in e:         # a part of a figure, moved (build_npc_rei.py)
+                q = [np.array(e['pose'][0]) @ p + np.array(e['pose'][1]) for p in q]
+            q = [turn @ (p - centre) for p in q]
             along, down = q[1] - q[0], q[2] - q[0]
             normal = np.cross(down, along)
             if np.linalg.norm(normal) < 1e-9:
