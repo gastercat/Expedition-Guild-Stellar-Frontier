@@ -82,7 +82,7 @@ hash = "891c2cee7ec2333e3fdeb9f35bdb6fe6b2b7ed1280e4e320956dc30e8c05c3f7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "7609c3fd744dec19bad019c0e75de1106bef4a46570eb5617b9b6b9fe3dd4500"
+hash = "89eb51ed2c00ffb4010ed1421815f7ce2757c810a112fb18a3f7bfe369e23328"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -138,7 +138,7 @@ hash = "310285ef4e0481c816e092b48244c3ae0990f9b301a05c0840db09e00a3f864f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/exchange.snbt"
-hash = "ec329da0402d1dec3f2a64a99c8a4eaa923abc45627a2e6b32fdda2d3b35564f"
+hash = "692d3802156f0e9bc19132706b55ab8851adc02fa216435ff61d3c83899bba63"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/facilities.snbt"
@@ -4821,10 +4821,6 @@ file = "schematics/eg_guild_hall.nbt"
 hash = "f41629d3c3fa29dcb87371e3db01167d3973bb69d20eb9652166ea5176a44b94"
 
 [[files]]
-file = "schematics/eg_guild_hq.nbt"
-hash = "31e9f9c6fe2d519ec4ad6540e562cf15c017f5b25bfcba35a9464ef5a908045b"
-
-[[files]]
 file = "schematics/eg_kitchen.nbt"
 hash = "7d18d791a96139bcc131edfa93610fb2d1189a99a1b292f85a9dda12ed36781e"
 
@@ -4843,6 +4839,10 @@ hash = "37489af6ac87664ae72c742a92c8c86b0544ce65b026d41e16ebf5e672962daf"
 [[files]]
 file = "schematics/uploaded/egsf/eg_forge.nbt"
 hash = "2fa1bfb55cd6b171c0fe16090046d30252fdd3f92e995d909687ba4ac956fce7"
+
+[[files]]
+file = "schematics/uploaded/egsf/eg_guild_hall.nbt"
+hash = "f41629d3c3fa29dcb87371e3db01167d3973bb69d20eb9652166ea5176a44b94"
 
 [[files]]
 file = "schematics/uploaded/egsf/eg_kitchen.nbt"
