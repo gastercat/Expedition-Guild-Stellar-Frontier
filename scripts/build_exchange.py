@@ -107,7 +107,8 @@ HOMES = [
     (13, "農莊", "eg_farmhouse.nbt", CH1, "minecraft:wheat",
      "小農舍加一塊圍好柵欄的田。水溝是空的，加農炮不會倒水，請自己提一桶水來，再把地鋤開播種。"),
     (14, "風車", "eg_windmill.nbt", CH1, "minecraft:white_wool",
-     "三層小塔，裡面有梯子可以爬。葉片是釘死的，只負責好看；想讓它真的轉，"
+     "爬滿葉子的圓石塔，四片大帆布在山頭那邊就看得到。裡面有梯子一路爬到頂，二樓開門就是木走廊。"
+     "葉片是釘死的，只負責好看；想讓它真的轉，"
      "把葉片拆下來，換上 Create 的風車軸承。"),
     (15, "聚落零件包", ("eg_well.nbt", "eg_lamp_single.nbt", "eg_lamp_double.nbt", "eg_bridge.nbt", "eg_dock.nbt"),
      CH1, "minecraft:lantern",

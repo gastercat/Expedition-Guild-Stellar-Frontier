@@ -162,12 +162,6 @@ class House(Build):
             self.beam_end(-1, y, z, "west")
             self.beam_end(self.x1 + 1, y, z, "east")
 
-    def wool_flag(self, x, y, z):
-        """The guild's star on blue wool, 3 wide and 4 high, hanging flat in front of a wall."""
-        for h, row in enumerate(("...", ".*.", "***", ".*.")):
-            for i, c in enumerate(row):
-                self.put(x - 1 + i, y + h, z, "yellow_wool" if c == "*" else "blue_wool")
-
     def ties(self, xs, lantern_z=()):
         """Beams across the room at the plate, with lanterns hanging from them."""
         for x in xs:

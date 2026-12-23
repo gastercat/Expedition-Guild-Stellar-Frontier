@@ -99,6 +99,8 @@ def base_block(x, z):
     return "cracked_stone_bricks" if n == 0 else "andesite" if n == 5 else "stone_bricks"
 
 
+YELLOW, WHITE, BLUE = 4, 0, 11
+GUILD_FLAG = [{"Pattern": p, "Color": c} for p, c in (("mr", YELLOW), ("cr", BLUE), ("mc", YELLOW), ("ms", YELLOW), ("flo", WHITE), ("cbo", BLUE))]
 SIDES = {"north": (0, 0, -1), "south": (0, 0, 1), "west": (-1, 0, 0), "east": (1, 0, 0)}
 THIN = ("_stairs", "_slab", "_button", "_door", "_trapdoor", "_pane", "_sign", "_wall", "_fence", "_fence_gate", "_banner",
         "lantern", "ladder", "chain", "campfire", "flower_pot", "air", "iron_bars", "composter", "cauldron", "_roof", "leaves")
@@ -154,13 +156,13 @@ class Build:
         self.put(x, y, z, "lantern", hanging=str(hanging).lower(), waterlogged="false")
 
     def guild_flag(self, x, y, z, facing):
-        """A wall banner: dark blue with a yellow border and rhombus. Vanilla has no four-pointed star.
+        """The guild's flag on a wall: a white sun with golden points on blue (picture by the Project
+        Maintainer, 2026-12-23). Six patterns, as many as a loom allows.
 
         The schematicannon asks for a plain blue banner as the material, not a patterned one.
         """
         self.put(x, y, z, "blue_wall_banner", facing=facing)
-        self.nbt[(x, y, z)] = {"id": "minecraft:banner", "Patterns": [
-            {"Pattern": "mr", "Color": 4}, {"Pattern": "bo", "Color": 4}]}
+        self.nbt[(x, y, z)] = {"id": "minecraft:banner", "Patterns": [dict(p) for p in GUILD_FLAG]}
 
     def corner_stairs(self, x1, roof):
         """L-shaped stairs, 2 wide, in the back right corner of a flat-roofed building.

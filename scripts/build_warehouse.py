@@ -45,7 +45,8 @@ def build():
             b.window([(x, 3, z - 1), (x, 3, z), (x, 3, z + 1)], side)
 
     # ---- flags, beam ends, lanterns
-    b.wool_flag(MID, 5, FACE + 1)
+    for x in (MID - 1, MID, MID + 1):
+        b.guild_flag(x, 8 if x == MID else 7, FACE + 1, "south")
     b.ends((0, 4, 22, 26), back, sides, lanterns=(4, 22))
     for x in (MID - REACH, MID + REACH):
         b.beam_end(x, 5, FACE + 1, "south")

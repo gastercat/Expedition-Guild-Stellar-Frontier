@@ -20,7 +20,7 @@ Project Maintainer 2026-12-22 決定：新建築都以下面兩張預覽圖為�
 - 雲杉原木一律用剝皮的。牆面加突出一格的立體橫樑，末端放橡木按鈕（Project Maintainer 2026-12-22）。
 - 屋頂顏色分用途：深灰是工作場所，紅橘是生活場所，深藍金邊是總部，紫色是遺物鑑定所（紫色混凝土屋頂 `mcwroofs:purple_concrete_roof`，跟總部的藍屋頂同系列，不用等終界）。
 - 每棟有一個招牌物件，例如工坊的水車、抄寫室的望遠鏡、倉庫的青蛙港。細節集中在它和入口。
-- 公會旗是深藍底、金色四芒星。原版旗幟沒有四芒星圖案，藍圖裡用黃邊加黃色菱形代替；大面的旗用羊毛拼，可以直接拼出四芒星（總部的塔頂、大門上方與大廳後牆）。燈籠掛在屋簷、門邊與路燈柱上。
+- 公會旗是深藍底、白色太陽帶金色尖角（Project Maintainer 2026-12-23 指定的圖），用原版旗幟的六層圖案做，寫在 `schematic_lib.py` 的 `GUILD_FLAG`。不要用 3 格寬的羊毛拼星星，看起來像十字架；夠大的才用羊毛（總部的塔頂、大門上方與大廳後牆，7 格寬）。燈籠掛在屋簷、門邊與路燈柱上。
 - 總部在中軸最高處，一條大道從石橋、水井通到總部階梯。其他建築不必對稱。
 
 ## 2. 建築清單
@@ -81,7 +81,7 @@ Project Maintainer 2026-12-22 決定：新建築都以下面兩張預覽圖為�
 | `schematics/eg_tavern.nbt` | 酒館，兩層樓高的單一大廳。公告板上的告示牌是空白的 | `scripts/build_tavern.py` |
 | `schematics/eg_cottage.nbt`、`eg_townhouse.nbt` | 小屋、兩層住宅，傢俱由玩家擺 | `scripts/build_cottage.py`、`scripts/build_townhouse.py` |
 | `schematics/eg_farmhouse.nbt` | 農莊與圍好的田。加農炮不能放水，水溝是空的，玩家自己倒水、鋤地、播種 | `scripts/build_farmhouse.py` |
-| `schematics/eg_windmill.nbt` | 風車，葉片是固定的方塊；要會轉就拆掉葉片，換上 Create 的風車軸承 | `scripts/build_windmill.py` |
+| `schematics/eg_windmill.nbt` | 風車：圓石塔、X 形大帆布葉片、木走廊與條紋遮陽棚，照 Project Maintainer 2026-12-23 給的圖重做。葉片是固定的方塊；要會轉就拆掉葉片，換上 Create 的風車軸承 | `scripts/build_windmill.py` |
 | `schematics/eg_well.nbt`、`eg_lamp_single.nbt`、`eg_lamp_double.nbt`、`eg_bridge.nbt`、`eg_dock.nbt` | 水井、路燈、石橋、碼頭，併成「聚落零件包」一次換齊 | `scripts/build_town_parts.py` |
 
 2026-12-23 這批都由「建築兌換」發放，照 rena 畫的預覽圖做。木骨架、斜屋頂、窗門這些共用的部分在 `scripts/timber_house.py`，新建築先看它。

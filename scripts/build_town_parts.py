@@ -151,14 +151,12 @@ def dock():
 
     for x, z, side in ((2, 12, 1), (18, 12, -1), (6, 0, 1), (14, 0, -1)):
         light(x, z, side)
-    b.put(0, 1, 0, "stone_bricks")                    # flagpole
-    for y in range(2, 8):
+    b.put(0, 1, 0, "stone_bricks")                    # flagpole, a flag on each side
+    for y in range(2, 7):
         b.log(0, y, 0)
-    for x in (1, 2, 3):
-        b.log(x, 7, 0, "x")
-    for h, row in enumerate(("...", ".*.", "***", ".*.")):
-        for i, cell in enumerate(row):
-            b.put(1 + i, 3 + h, 0, "yellow_wool" if cell == "*" else "blue_wool")
+    b.guild_flag(0, 6, 1, "south")
+    b.guild_flag(0, 6, -1, "north")
+    b.slab(0, 7, 0, "spruce_slab")
     for x, y, z, up in ((3, 1, 1, True), (4, 1, 1, True), (3, 2, 1, False), (17, 1, 1, True), (18, 1, 1, True), (17, 2, 1, True), (18, 1, 2, False)):
         b.put(x, y, z, "barrel", facing="up" if up else "south", open="false")
     return b
