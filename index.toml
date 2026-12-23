@@ -1454,7 +1454,7 @@ hash = "797b549d63010c1d3ae2749bb82063ddd4696fdec9550c8f5220f27042225ebb"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_starburst.json"
-hash = "0818b92d2625924c6b817467b0ae7961fb340b387519f2ee1202208cce3b293f"
+hash = "69cb7443f7f0af3ec802e07fc6ba71d780c7428677463c416865e6aabb624c35"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_swap.json"
@@ -2438,7 +2438,7 @@ hash = "3214cf52e8ddd2b78ab106ea534b93affd9f9964dbb962bafd71d327c9b0d832"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_pose.js"
-hash = "e25f849a1036845935692ddab48ad0e3c155c7d8d89213d21c6104a3300f8957"
+hash = "0c6d62baad1781ca1a158205efab9dc5e5dcd696c1d63fc0f17642b34ef2ae4c"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_wheel.js"

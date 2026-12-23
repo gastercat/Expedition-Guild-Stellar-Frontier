@@ -109,22 +109,43 @@ COUNTER = ('greatsword', {
 
 def starburst():
     """晨昏's 星爆連斬 (2026-12-21): 16 cuts from tick 10, one every 3 ticks
-    (SK_STAR), right and left blade in turn, the body swaying after them."""
-    keys = {1: (0, 6, (30, 30), (50, -10), (0.1, 0.1), (-30, 30), (-50, -10)),
-            7: (0, 10, (66, 14), (116, -8), (0.3, 0.25), (-66, 14), (-116, -8))}
-    for k in range(16):
-        t = 10 + 3 * k
-        side = 1 if k % 2 == 0 else -1
-        def pair(cut_arm, cut_blade, rest_arm, rest_blade):
-            right = (cut_arm, cut_blade) if side == 1 else (rest_arm, rest_blade)
-            left = (rest_arm, rest_blade) if side == 1 else (cut_arm, cut_blade)
-            return right[0], right[1], left[0], left[1]
-        ra, rb, la, lb = pair((70 * side, 10), (120 * side, -6), (-40 * side, 34), (-70 * side, -6))
-        keys[t - 1] = (12 * side, 8, ra, rb, (0.35, 0.3), la, lb)
-        ra, rb, la, lb = pair((-20 * side, 18), (-50 * side, 4), (-40 * side, 34), (-70 * side, -6))
-        keys[t + 1] = (-12 * side, 8, ra, rb, (0.35, 0.3), la, lb)
-    keys[61] = (0, 4, (30, 40), (40, -20), (0.15, 0.15), (-30, 40), (-40, -20))
-    return ('twin', keys, 61, 67)
+    (SK_STAR), right and left blade in turn.
+
+    Each blade keeps to its own diagonal, so every pair of cuts is an X through
+    the middle: down from the shoulders, then back up the same lines. The last
+    pair is raised again and comes down wider. (Project Maintainer, 2026-12-23:
+    the flat cuts did not look like cutting.)
+
+    The body leads: one slow turn to each side over the whole move. It used to
+    turn back and forth with every cut, which looked as if the blades threw the
+    player about. The feet stay planted: the move is made on the spot."""
+    first, last, end = 10, 55, 61
+    # arm, blade, and how far the blade's width leans into the cut; outwards and down positive
+    high, wide = ((42, -28), (58, -58), (40,)), ((52, -42), (72, -70), (40,))
+    # low, the blades cross: the right hand under the left one, or they touch
+    low_right, low_left = ((20, 47), (-48, 17), (40,)), ((23, 6), (-31, 13), (40,))
+
+    def hand(start, low):
+        track = {1: ((30, 30), (50, -10), (0,)), 7: high, last + 2: low, end: ((30, 40), (40, -20), (0,))}
+        for i, t in enumerate(range(start, last + 1, 6)):
+            a, b = (wide, low) if i == 7 else (high, low) if i % 2 == 0 else (low, high)
+            track |= {t - 1: a, t + 1: b}
+            if i == 6:                                        # low again: out and up, under the other blade
+                track[t + 3] = ((48, 30), (62, 0), (40,))
+        return {t: np.array([n for part in v for n in part], float) for t, v in track.items()}
+
+    def at(track, t):
+        a, b = max(q for q in track if q <= t), min(q for q in track if q >= t)
+        return track[a] + (track[b] - track[a]) * ((t - a) / (b - a) if b > a else 0)
+
+    right, left, keys = hand(first, low_right), hand(first + 3, low_left), {}
+    for t in range(1, end + 1):
+        body = 8 * math.sin(2 * math.pi * max(0, t - 7) / (end - 7))
+        lean = np.interp(t, (1, 7, last + 1, end), (6, 9, 8, 4))
+        step = np.interp(t, (1, 7, last + 2, end), (.1, .3, .3, .1))
+        r, l = at(right, t), at(left, t) * (-1, 1, -1, 1, 1)
+        keys[t] = (body, lean, tuple(r[:2]), tuple(r[2:]), (step, step), tuple(l[:2]), tuple(l[2:]))
+    return ('twin', keys, end, 67)
 
 
 STARBURST = starburst()
@@ -191,7 +212,7 @@ def solve(key, weapon, feet=None):
     if len(key) == 7:               # a weapon in each hand; the game holds the left one mirrored
         body, lean, arm, blade, step, left_arm, left_blade = key
         out = solve((body, lean, arm, blade, step), weapon)
-        other = solve((-body, lean, (-left_arm[0], left_arm[1]), (-left_blade[0], left_blade[1]), step), weapon)
+        other = solve((-body, lean, (-left_arm[0], left_arm[1]), (-left_blade[0], *left_blade[1:]), step), weapon)
         return {**out, 'leftArm': mirrored(*other['rightArm']), 'leftItem': mirrored(*other['rightItem'])}
     body, lean, arm, blade, step = key
     yaw, pitch = math.radians(body), math.radians(lean)
@@ -202,8 +223,11 @@ def solve(key, weapon, feet=None):
     r[0] = -math.acos(np.clip(math.sin(math.radians(arm[1])), -1, 1))
     m = turn(*r)
     # the weapon: its length along the blade's direction, its width along the swing
-    length = towards(*blade)
+    length = towards(*blade[:2])
     width = towards(blade[0] + 90, 0)
+    if len(blade) > 2:                                        # a slanting cut: the edge leans with it
+        tilt = math.radians(blade[2])
+        width = width * math.cos(tilt) + towards(blade[0], blade[1] - 90) * math.sin(tilt)
     want = np.stack([width, -length, np.cross(width, -length)], 1) @ np.diag([1, -1, 1])
     want[:, 2] = np.cross(want[:, 0], want[:, 1])
     item = HAND.T @ m.T @ want @ weapon[0].T
@@ -229,10 +253,11 @@ def baked(keys):
     """Every tick between the keys, so angles never take a strange way round."""
     flat = {t: np.array([k[0], k[1], *k[2], *k[3], *k[4], *(k[5] + k[6] if len(k) == 7 else ())], float) for t, k in keys.items()}
     ticks = sorted(flat)
+    ends = np.cumsum([2] + [len(part) for part in next(iter(keys.values()))[2:]])
     for t in range(ticks[0], ticks[-1] + 1):
         a, b = max(q for q in ticks if q <= t), min(q for q in ticks if q >= t)
         v = flat[a] + (flat[b] - flat[a]) * ((t - a) / (b - a) if b > a else 0)
-        yield t, (v[0], v[1], *(v[i:i + 2] for i in range(2, len(v), 2)))
+        yield t, (v[0], v[1], *(v[i:j] for i, j in zip(ends, ends[1:])))
 
 
 def build(name):
