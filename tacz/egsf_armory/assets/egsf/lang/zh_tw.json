@@ -25,5 +25,8 @@
   "egsf.attachment.large_bolt_case_2.name": "擴充箭匣 · 改",
   "egsf.attachment.large_bolt_case_2.desc": "一匣 12 發爆裂箭，工程部把能塞的地方都塞滿了。",
   "egsf.attachment.pierce_bolt_case.name": "破甲箭匣",
-  "egsf.attachment.pierce_bolt_case.desc": "一匣 5 發，不會爆炸。箭頭更重，穿得更深，每中一箭護甲少 5%，最多疊 5 層。有充能時每發用 1 格，傷害再加四成。"
+  "egsf.attachment.pierce_bolt_case.desc": "一匣 5 發，不會爆炸。箭頭更重，穿得更深，每中一箭護甲少 5%，最多疊 5 層。有充能時每發用 1 格，傷害再加四成。",
+  "egsf.gun.falling_star.name": "天穹裁決 · 墜星",
+  "egsf.gun.falling_star.desc": "從軌道上掉下來，被公會扛回來的那一顆。開火前先看看後面有沒有人。",
+  "egsf.ammo.star_core.name": "軌道星核"
 }

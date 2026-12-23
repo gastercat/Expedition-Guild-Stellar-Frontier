@@ -67,7 +67,7 @@ COLOURS = {'steel': (84, 86, 108), 'steel_light': (98, 101, 126), 'dark': (56, 5
            'lamp': (255, 214, 140)}
 STEEL, STEEL2, DARK, SEAM, WHITE, GOLD, PINK, LIGHT, LAMP = COLOURS
 LIT = ('crystal', 'crystal_light', 'lamp')     # these shine by themselves
-DENSITY = 7                        # texels per block
+DENSITY = 2.75                     # texels per block: as fine as fits in 512x1024. Every player loads it: at 1024x1024 the game's atlas doubles
 H3 = 3 ** .5 / 2
 WHEEL = 8                          # how far the star stands behind the hull
 RAIL, SLOT = 8, 2.1                # the rails' hexagon, and half the slot between them
@@ -475,8 +475,37 @@ def probe(path):
         files[f'data/egsf_probe/functions/{n}.mcfunction'] = text
     for n, x in cannon_sounds.sounds().items():
         files[f'assets/egsf_probe/sounds/cannon/{n}.ogg'] = cannon_sounds.ogg(x)
-    files['assets/egsf_probe/sounds.json'] = json.dumps({f'cannon.{n}': {'sounds': [f'egsf_probe:cannon/{n}']} for n in cannon_sounds.TIMES})
+    files['assets/egsf_probe/sounds.json'] = json.dumps({f'cannon.{n}': {'sounds': [f'egsf_probe:cannon/{n}']} for n in (*cannon_sounds.TIMES, *cannon_sounds.HELD)})
     test_pack(path, models, files, 'EGSF probe: falling star. Test only.')
+
+
+SHIPPED = Path('kubejs/assets/egsf')
+SOUNDS = ('open', 'emerge', 'wings', 'spin', 'hum', 'strike', 'burn', 'fade')
+
+
+def ship():
+    """What the game needs of it, into the pack: one model for each part that
+    moves by itself. Their order is FS_PARTS in kubejs/startup_scripts/eg_falling_star.js."""
+    names = ('rails', 'hull', 'joint', 'wheel', 'thrusters', *(f'wing_{i}' for i in range(1, 7)))
+    layers, lights = ('outer', 'inner', 'orbits'), charge_motion.LIGHTS
+    models = {'hull': model('falling_star', show=('rails', 'hull'), every=names), 'turn': model('falling_star', show=('joint', 'wheel', 'thrusters'), every=names),
+              **{f'wing_{i}': model('falling_star', show=(f'wing_{i}',), every=names) for i in range(1, 7)},
+              **{n: model('star_circle', show=(n,), every=layers, glass=True) for n in layers}, 'flow': model('energy_flow', glass=True),
+              **{n: model('light_effects', show=(n,), every=lights, glass=n not in light_effects.SOLID) for n in lights if n != 'pillars'}}
+    here = lambda text: text.replace('egsf_probe:models/item/', 'egsf:models/item/falling_star/').replace('egsf_probe:item/', 'egsf:item/falling_star/')
+    files = {f'models/item/falling_star/{n}.json': here(json.dumps(m, indent=1)) for n, m in models.items()}
+    for n in ('falling_star', 'star_circle', 'energy_flow', 'light_effects'):
+        for path, data in obj_files(OUT, n).items():
+            files[path.replace('assets/egsf_probe/', '').replace('/item/', '/item/falling_star/')] = here(data) if isinstance(data, str) else data
+    made = cannon_sounds.sounds()
+    for n in SOUNDS:
+        files[f'sounds/falling_star/{n}.ogg'] = cannon_sounds.ogg(made[n])
+    files['sounds.json'] = json.dumps({f'falling_star.{n}': {'sounds': [f'egsf:falling_star/{n}']} for n in SOUNDS}, indent=2) + '\n'
+    for path, data in files.items():
+        path = SHIPPED / path
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data.encode() if isinstance(data, str) else data)
+    print('shipped', len(files), 'files,', sum(len(d) for d in files.values()) // 1024, 'KB')
 
 
 SHOTS = ((0, 0, 2000, 640, -90, 0, 10.2, (0, 0, -56), 0), (0, 640, 1000, 640, -38, 14, 7.4, (0, 0, -52), 0), (1000, 640, 1000, 640, -118, 14, 20, (0, 0, -22), 0),
@@ -487,14 +516,17 @@ def main():
     args = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     args.add_argument('--preview', help='also draw the model from five sides, and at night')
     args.add_argument('--probe', help='also write a resource pack that shows the model in the game')
+    args.add_argument('--ship', action='store_true', help='also write the parts and sounds into kubejs/assets/egsf')
     args.add_argument('--effects', action='store_true', help='only the magic circle and the energy; the cannon stays as it is on disk')
     args = args.parse_args()
     if args.effects:
         write_effects()
+        if args.ship:
+            ship()
         return probe(args.probe) if args.probe else None
     parts = build()
     wings = {f'wing_{i}': 'wing_1' for i in range(1, 7)}                      # one wing, painted once
-    picture, shown = painted(parts, [('rails', 'hull'), ('joint', 'wheel', 'thrusters'), ('wing_1',)], COLOURS, LIT, DENSITY, ('lamp',), BLOCK, wings)
+    picture, shown = painted(parts, [('rails', 'hull'), ('joint', 'wheel', 'thrusters'), ('wing_1',)], COLOURS, LIT, DENSITY, ('lamp',), BLOCK, wings, width=512)
     write_obj(OUT, 'falling_star', picture, shown, ('rails', 'hull'), 'build_falling_star.py')
     write_effects()
     points = np.concatenate([f[0] for m in parts.values() for f in m.faces]) * BLOCK
@@ -502,6 +534,8 @@ def main():
     print('blocks', np.ptp(points, 0).round(1))
     if args.preview:
         views(picture, shown, args.preview, [(*a, scale / BLOCK, np.array(at) * BLOCK, night) for *a, scale, at, night in SHOTS], LIT)
+    if args.ship:
+        ship()
     if args.probe:
         probe(args.probe)
 

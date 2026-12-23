@@ -1,0 +1,8 @@
+newmtl light
+Ka 1 1 1
+Kd 1 1 1
+map_Kd egsf:item/falling_star/light_effects
+newmtl flow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd egsf:item/falling_star/energy_flow

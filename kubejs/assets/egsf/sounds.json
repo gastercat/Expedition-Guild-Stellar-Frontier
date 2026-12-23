@@ -1,0 +1,42 @@
+{
+  "falling_star.open": {
+    "sounds": [
+      "egsf:falling_star/open"
+    ]
+  },
+  "falling_star.emerge": {
+    "sounds": [
+      "egsf:falling_star/emerge"
+    ]
+  },
+  "falling_star.wings": {
+    "sounds": [
+      "egsf:falling_star/wings"
+    ]
+  },
+  "falling_star.spin": {
+    "sounds": [
+      "egsf:falling_star/spin"
+    ]
+  },
+  "falling_star.hum": {
+    "sounds": [
+      "egsf:falling_star/hum"
+    ]
+  },
+  "falling_star.strike": {
+    "sounds": [
+      "egsf:falling_star/strike"
+    ]
+  },
+  "falling_star.burn": {
+    "sounds": [
+      "egsf:falling_star/burn"
+    ]
+  },
+  "falling_star.fade": {
+    "sounds": [
+      "egsf:falling_star/fade"
+    ]
+  }
+}

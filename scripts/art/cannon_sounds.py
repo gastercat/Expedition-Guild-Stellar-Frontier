@@ -23,9 +23,11 @@ import numpy as np
 
 RATE = 44100
 TIMES = {'open': 0, 'emerge': 18, 'wings': 42, 'spin': 60, 'hum': 144, 'inhale': 144, 'fire': 156, 'cool': 207}
+BURN = 3                           # seconds until the held beam's sound comes round
+HELD = ('strike', 'burn', 'fade')  # for a beam that lasts as long as it is held: its start, its middle, its end
 SHOT_ONLY = ('inhale', 'fire', 'cool')
-LOUD = {'open': .3, 'emerge': .44, 'wings': .5, 'spin': .4, 'hum': .22, 'inhale': .42, 'fire': .97, 'cool': .5}     # peak: the shot is far above the rest
-DENSE = {'emerge': 1.6, 'wings': 1.8, 'spin': 1.5, 'fire': 4.5}      # how much the quiet parts are pulled up
+LOUD = {'open': .3, 'emerge': .44, 'wings': .5, 'spin': .4, 'hum': .22, 'inhale': .42, 'fire': .97, 'cool': .5, 'strike': .95, 'burn': .6, 'fade': .55}     # peak: the shot is far above the rest
+DENSE = {'emerge': 1.6, 'wings': 1.8, 'spin': 1.5, 'fire': 4.5, 'strike': 4, 'burn': 1.8, 'fade': 3}      # how much the quiet parts are pulled up
 
 
 def clock(seconds):
@@ -187,9 +189,40 @@ def make_cool():
     return hall(x, 2.4, .6, 92, 3000)
 
 
+def beam(seconds, over):
+    """The roar of the beam alone. The end fades while the next one begins."""
+    t = clock(seconds + over)
+    whole = lambda f: round(f * seconds) / seconds
+    tear = band(noise(int(seconds * RATE), 100), 160, 3200)
+    hiss = band(noise(int(seconds * RATE), 101), 2500, 9000) * .3
+    rough = tear * 1.5 + hiss
+    rough = np.concatenate([rough, rough[:len(t) - len(rough)]]) * (.7 + .3 * np.sin(2 * np.pi * whole(27) * t))
+    core = drive(sum(np.sin(2 * np.pi * whole(f) * t + k) / (1 + .4 * k) for k, f in enumerate((49, 73.6, 98.4, 147.5, 294, 441))), 2.4)
+    x = drive((rough + core * .7) * .55, 1.5) * np.sqrt(np.clip(np.minimum(t / over, (t[-1] - t) / over), 0, 1))
+    late = int(.009 * RATE)
+    return np.stack([x, np.roll(x, late) * (t > .009)], 1)
+
+
+def make_strike():
+    t = clock(1.6)
+    crack = band(noise(len(t), 80), 500, 9000) * np.exp(-t * 38) * 1.5
+    blast = drive(sweep(27 + 150 * np.exp(-t * 13)) * np.exp(-t * 1.5) * 1.6, 3) * 1.5
+    punch = drive(band(noise(len(t), 81), 40, 420) * np.exp(-t * 5.5), 2.5) * 1.1
+    return hall(drive((crack + blast + punch) * .55, 1.5) * env(t, (0, 1), (1.3, 1), (1.6, 0)), 3, .7, 84, 2600, .05)
+
+
+def make_burn():
+    return beam(BURN, .4)
+
+
+def make_fade():
+    x = beam(.5, .1).mean(1)
+    return hall(x * np.linspace(1, 0, len(x)), 8, 2.2, 110, 2600, .03)
+
+
 def sounds():
     out = {}
-    for name in TIMES:
+    for name in (*TIMES, *HELD):
         x = globals()[f'make_{name}']()
         x = x / np.abs(x).max()
         x = LOUD[name] * (drive(x, DENSE[name]) if name in DENSE else x)
@@ -212,6 +245,8 @@ def track(seconds, shot=True):
     out = np.zeros((int(seconds * RATE), 2))
     made = sounds()
     for name, x in made.items():
+        if name in HELD:
+            continue
         starts = [TIMES[name] / 20] + ([TIMES[name] / 20 + 6 * k for k in (1, 2)] if name == 'hum' else [])
         for k, at in enumerate(starts):
             if at < seconds and (shot or name not in SHOT_ONLY):

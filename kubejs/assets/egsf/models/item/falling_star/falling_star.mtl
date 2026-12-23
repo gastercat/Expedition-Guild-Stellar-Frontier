@@ -1,0 +1,12 @@
+newmtl body
+Ka 0.2 0.2 0.2
+Kd 1 1 1
+map_Kd egsf:item/falling_star/falling_star
+newmtl near
+Ka 0.55 0.55 0.55
+Kd 1 1 1
+map_Kd egsf:item/falling_star/falling_star
+newmtl glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd egsf:item/falling_star/falling_star

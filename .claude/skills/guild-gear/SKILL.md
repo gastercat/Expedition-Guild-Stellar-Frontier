@@ -1,6 +1,6 @@
 ---
 name: guild-gear
-description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色的武器、自訂法杖或槍）時使用：從概念圖、材質 script，到 KubeJS 物品或 TaCZ 槍包，接上懲罰表、tooltip 框、Item Borders 等掛鉤，用任務換裝並決定軍需處要不要補發，最後在本機 server 確認讀得到，整理遊戲內測試步驟。
+description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色的武器、自訂法杖或槍）時使用：從概念圖、材質 script，到 KubeJS 物品或 TaCZ 槍包，接上懲罰表、tooltip 框、物品格外框等掛鉤，用任務換裝並決定軍需處要不要補發，最後在本機 server 確認讀得到，整理遊戲內測試步驟。
 ---
 
 # /guild-gear
@@ -18,6 +18,7 @@ description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色
 | 日冕軍令 · 貫日（銃士 Ch5 步槍，`egsf:corona_decree`） | EGSF 自己的 TaCZ 槍包，引用 Daffa's Arsenal 的模型，只換材質和子彈 | `tacz/egsf_armory/`、`scripts/art/build_corona_decree.py`、`scripts/art/tacz_geo.py` |
 | 蒼雷天威 · 霆鳴、天罰（銃士 Ch6，`egsf:thunder_assault`、`egsf:thunder_marksman`） | 同一個槍包，自己的模型與狀態機（多開配件槽），特效寫在 KubeJS | `scripts/art/build_thunder_guns.py`、`scripts/art/build_thunder_models.py`、`kubejs/server_scripts/eg_thunder_guns.js` |
 | 燼魂雙誓 · 叛焰、熔獄機樞 · 轟鳴（銃士，失竊軍械打造，`egsf:dual_mac10`、`egsf:mg3`） | 同上，材質從設計圖投影到模型上。不是神裝，沒有特效，用可重複的任務收材料打造 | `scripts/art/build_stolen_arms_guns.py`、`scripts/art/build_thunder_models.py`、`scripts/build_stolen_arms.py` |
+| 天穹裁決 · 墜星（銃士，S 級，`egsf:falling_star`） | 同一個槍包，模型是空的，外觀由 client script 每幀畫。彈藥 `egsf:star_core` 是自己的，一顆等於 120 發，裝填寫在 Lua | `scripts/art/build_falling_star_gun.py`、`kubejs/client_scripts/eg_falling_star.js`、`tacz/egsf_armory/data/egsf/scripts/falling_star_logic.lua` |
 
 新的裝備從最接近的那一件開始改。用 `grep -rn '<那件的 id>' kubejs config` 可以一次看到它接到哪些地方，第 4 步的清單就是這樣整理出來的。
 
@@ -52,8 +53,8 @@ description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色
 一件公會裝備要接到下面這些地方。漏掉任何一個都不會報錯，只會在遊戲裡少一樣東西，所以每一項都要在 PR 說明勾掉或寫出不接的理由。
 
 - [ ] `kubejs/startup_scripts/eg_weapon_penalty.js` 的 `WP_GUN_CHAPTER`／`WP_SWORD_CHAPTER`／`WP_STAFF_CHAPTER`：決定描述欄的「裝備等級」「公會權限要求」，以及拿錯職業的懲罰。
-- [ ] `kubejs/assets/legendarytooltips/frame_definitions.json`：公會神裝加進日冕框（index 3）的 `selectors`。物品寫 id，槍寫 `&GunId=<ns>:<id>`。一般裝備靠「裝備等級」自動套框，不用加。
-- [ ] `config/itemborders-common.toml`：加進那一章的顏色清單，槍一樣寫 `&GunId=`。
+- [ ] `kubejs/assets/legendarytooltips/frame_definitions.json`：公會神裝加進日冕框的 `selectors`：火系用 `tooltip_frames.png` 的 index 3，冰、雷、龍魂用 `tooltip_frames_forged.png` 的 0、1、2。要別的顏色就在 `build_tooltip_frames.py` 的 `VARIANTS` 加一組，不用重畫。物品寫 id，槍寫 `&GunId=<ns>:<id>`。`priority` 是**數字小的先套用**：指名物品的寫 5，靠等級的寫 10。一般裝備靠「裝備等級」自動套框，不用加。
+- [ ] 物品格外框：武器與防具不用做，`kubejs/client_scripts/eg_tier_slots.js` 讀懲罰表的章節自動套用那一級的動態外框。沒有章節的遺物與戰利品加進它的 `TS_RELICS`。
 - [ ] 星紋：決定這件武器能不能刻，規則見 `docs/design/11` §4。能刻的話：
   - `kubejs/startup_scripts/eg_engravings.js` 的 `EN_WEAPONS`，寫上職業。跟「第 6 章公會武器」不同批時，`enFits` 的文字也要改，它同時用在星紋的描述欄和刻錯時的提示。
   - 槍還要加進 `kubejs/server_scripts/eg_engravings.js` 的 `EN_GUN_KINDS`，並在 `EN_FX.hunter.hits` 給追獵的命中數。全自動的槍用「180 ÷ 單發傷害」換算，不要直接抄別把槍的次數，射速快的會一直觸發。漏掉的話，一般星紋在那把槍上不會觸發。
@@ -93,7 +94,7 @@ description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色
 - **先登記職業。** 公會裝備的特效只對對應職業觸發，拿錯職業還會被懲罰表扣傷害。沒登記就測，特效不會出現，看起來像壞掉（2026-12-10 雷龍鋼的槍就是這樣）。
 - 怎麼快速到達：`/gamestage add @s eg.class.<class>`，用 `/ftbquests change_progress` 完成 Boss 任務。
 - 失敗的路：材料不夠、職業不對時，什麼都不收。
-- 成功的路：收走的東西對、拿到的裝備對，名稱、外觀、tooltip 框、Item Borders 都正確；槍要試全自動和半自動，數值的效果（例如著火）有出現。
+- 成功的路：收走的東西對、拿到的裝備對，名稱、外觀、tooltip 框、物品格外框都正確；槍要試全自動和半自動，數值的效果（例如著火）有出現。
 - 可重複的任務再交一次。
 
 Yoi 在遊戲裡確認後，把 `VERIFIED_FORMATS.md` 裡對應的「還沒看過」拿掉，附上日期。

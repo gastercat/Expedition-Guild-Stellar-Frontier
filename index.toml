@@ -198,7 +198,7 @@ hash = "ea926568a30cc4c97dd9d88861997d6cc7fe7d52bae9488024b54c21c8242157"
 
 [[files]]
 file = "config/itemborders-common.toml"
-hash = "2ee8bb8eaf620576c56f8ab23db0051ca3bf604299c71430a7298eb7cfe6785d"
+hash = "dd234c676a1bd07c96da6ac5dbdb500852f006ac927c1b724e3698d89c16849d"
 
 [[files]]
 file = "config/lightmanscurrency-client.txt"
@@ -375,6 +375,118 @@ hash = "ce9497f615ead875ceef49b7caf669f63a4ce5eed04252ff8007a17266c6454f"
 [[files]]
 file = "kubejs/assets/egsf/models/item/dragon_soul_leggings.json"
 hash = "ee3bfbed482af04ae7e164f69bdc8ce9a836a111094c6ac6ff12d92481bd90b5"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/beam.json"
+hash = "58387c9b2c56619b3c983029192f5da3ae084d6b3f2d2831163a0414e42ceb69"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/beam_core.json"
+hash = "7548b72290901ca6ad60cb6a928158e1b8e9ce4f4d1f823e89b3e556b09058cc"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/beam_glow.json"
+hash = "2f9a68551c3bb28179c33be94903cd4d074875f1391b75cfefdeb80ae3e553a0"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/energy_flow.mtl"
+hash = "b44acdee2a8622e128ca41d257c4055690f5f8bd60d248b51a022701a80d7961"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/energy_flow.obj"
+hash = "3654a38947d5a0bf90410fb3a3ad8828c31644c88aba208c7ab36a0dff9d8008"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/falling_star.mtl"
+hash = "b09b312f336c9ea2c4c007b55d38adb1cd56be6cbd45f62c25ec9e6ef8215509"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/falling_star.obj"
+hash = "ccc1460ab65cd082c513496f144edb9b2c1b1a981424cf9d7d561f2b7073a865"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/flow.json"
+hash = "1881edae1fd797bbaa5ed82d4a43cdb606d32b94fb3a712559feb998c09ac4d9"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/gather.json"
+hash = "1736593ae041e3c9167b35e7ebf39a923713a5a8bbd5b6de2498ee399ac07915"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/halo.json"
+hash = "c6abd353ca510a417c083165437e39323b4f17de3c3cd028b4fda82f1ed1da4f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/hull.json"
+hash = "db64c42e7c793d64535532932897b9397edc91bb6172f09eb803ae6036473552"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/inner.json"
+hash = "ec8538d756e7d31193c3fd7bcf42d7086fcebee166b83ee4309013afe9d526cb"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/light_effects.mtl"
+hash = "b0301f3f3af642313107654164c5e11bf2742d8c74f7fb49734472313e150679"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/light_effects.obj"
+hash = "42eceb22049e0ee918954ef58f6fc2b0a1f5cb065efc1ce0036a6ba8169380ae"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/orb.json"
+hash = "6fc92feb66d58967080dab0c23b528203adb060469ef3853ce98a0dd0a013793"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/orbits.json"
+hash = "c54773a9595f11b8a8c9398a1e259e7bb5c9bd205973be30fadbe2b2f5853dde"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/outer.json"
+hash = "ebd68b8686a6742b1b5e382a0511c33df4c68d47e7c80ed482c710c7978f13bb"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/rays.json"
+hash = "bc94049795839aa3ba9be4baca10ad4e8a04f56dcf8d7e53f7fd220d8f96164b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/shock.json"
+hash = "220035ab3d6980749db556c57fbe654d89b853949ee66b0e8687816ed65fad85"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/star_circle.mtl"
+hash = "bd963239517c2dbf9348f77327f6f61379960fac5fecf23dbd40c90109fae96a"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/star_circle.obj"
+hash = "405d99979de24c32cb2b500508b29c6cca7f7cd424a86bfd149fb4f5d9a13820"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/turn.json"
+hash = "cbffab08d7144fdc7ec32fae415ab0d68faaf1a6ca5e26e9fc05719d6c99fcda"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/wing_1.json"
+hash = "a0c62ec022aff715c5e246699cc4c4b10bf3acfcdf79e9fad4566897ebf1e2bb"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/wing_2.json"
+hash = "9a0475f2116bd094877d82dd47a0b7746749da7eee21694245d19b5ab86f2d02"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/wing_3.json"
+hash = "cce7e968e6386dae88f3b983c27a84212aea73fb703bffa6136700af00fb5618"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/wing_4.json"
+hash = "164127695b3805ad150373300a72448494e0cdb7fb2adca4367493fec001aea5"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/wing_5.json"
+hash = "5e9fdaadf58d02eee4a2bb2039ee151445b546b2c9c231c7c32e3899429db106"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/falling_star/wing_6.json"
+hash = "3b1627fcb7edfaad63860a3c8ff4886554abbcffeb0df1e99a8cad98a200836a"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/ice_dragonsteel_staff_model.json"
@@ -1613,6 +1725,42 @@ file = "kubejs/assets/egsf/player_animation/triform_whirl.json"
 hash = "370dbc5d6fee890ca1464c5d9c1c9f4f5edf193c7dc4ad8a230b03d187709886"
 
 [[files]]
+file = "kubejs/assets/egsf/sounds.json"
+hash = "9ca9fd8f2379b2dc81ba3dd36490a1e79d008d5a3edde9490600ec99a4c6905a"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/falling_star/burn.ogg"
+hash = "56176f297d675e70e9f63ad9240751c69ea42141f4edd07b890ecd31c651a87a"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/falling_star/emerge.ogg"
+hash = "971b7a3c05bc3093d87435ed9458f11be9bdc98c943f461900ab119fba20e27c"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/falling_star/fade.ogg"
+hash = "4683893f732ea2b0fe851e56f29e5f92c88795a06942d47853ffc5b234d7199d"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/falling_star/hum.ogg"
+hash = "f338f170abab29d0bf6eb9ad87af89d590316f10f8b0bc664e2d1d5c92b4a684"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/falling_star/open.ogg"
+hash = "03bed7111b9c71ad525e30e70e4abb4c0d5ead75a3fa9ab913cb8356a27fe9b3"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/falling_star/spin.ogg"
+hash = "6eebbb2a5e8b51e55bcff2d848c0d318f59604d4416f908919e66d2c4adda231"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/falling_star/strike.ogg"
+hash = "b9948dfb7e0df749e435a4c18069e803a8e74fac44d8e0a8039e1593849656d5"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/falling_star/wings.ogg"
+hash = "d64c65803d097f6d632fbd5449b17ff701e41d2de9c93dc2b8afc0cb6d40dd8d"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/block/guild_repair_bench.png"
 hash = "765279af898b27f0e9b5c0fd888c08552e0403454b4cfbda2277c51e07b5759f"
 
@@ -1685,8 +1833,40 @@ file = "kubejs/assets/egsf/textures/gui/spell_icons/hell_quake.png"
 hash = "50c4c3a3eeb6035858f42c5a7f4d7dc99fe199f14e590053e02d60d882ccedd7"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/gui/tier_slot_a.png"
+hash = "a6fa182ab39615e3b632452fb6fdf74ba3feedd06f5136e11832547a75ef7529"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/gui/tier_slot_b.png"
+hash = "2b86fbcaffd3246e22eeef34e692fb2cfc4b5919330fd47fe8c37e19386f8cc1"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/gui/tier_slot_c.png"
+hash = "03fd22364b6f1cf1394508e799a5ba50eec79cd3ceb8043ec61c769578d7e23c"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/gui/tier_slot_d.png"
+hash = "a0d39db39a5450166f000cdd7bfc74fcef16e7ccab70e957c853a9cf75103dde"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/gui/tier_slot_e.png"
+hash = "837d5154d4aabbf69cc08bb9e6cee270b1697d90d1e2a0f0f44152bd9e74cd9e"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/gui/tier_slot_f.png"
+hash = "80dcd0ab665cdffdef08b306f4bb8ba9abc9aab9f1e9e6367eb3ab425cea0edb"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/gui/tier_slot_s.png"
+hash = "9277e9b84caf48d533751e3fbcde37fd1fa66c95db09478ce3eca7a76836e3e4"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/gui/tooltip_frames.png"
-hash = "29439704261e839a26c9fc2a82f1be495cfcc923812d481085eac7cad0b05ec2"
+hash = "f22084c7a9e52a054077f3894bb30610dba8345372a35bdd4db991df50014a5a"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/gui/tooltip_frames_forged.png"
+hash = "64cef89a3d8a166f87e800026757f0098be6cd4a23b048dcf495059cf8aa20a7"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/triform_wheel_2.png"
@@ -1819,6 +1999,26 @@ hash = "4e0ec34932d7a81ec0c4d855657e0ae7f15cac90632df351ca3dd5c6254fb662"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/engraving_volley.png"
 hash = "9ce66f8733fab208c6e63d6687932c32aae65acb17ff9ea73e391ee79b7a0b71"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/falling_star/energy_flow.png"
+hash = "dc7d4ed0a7288fb0272b0523c104d4851e309438282cc9cc46f2a8977c02b0ab"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/falling_star/energy_flow.png.mcmeta"
+hash = "d36003d89ff4fefc11f74979dd698db2cff08a5b08e1ff83e17a9cce5d6ca6e2"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/falling_star/falling_star.png"
+hash = "1123459beeedbcb7810517e166bf7e8c5be1ae33980ef239043a1def555a41a1"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/falling_star/light_effects.png"
+hash = "538806acca9fc44b555f04fae7ea97f0da99cc8358a8f6a301fc2f8756ba98ca"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/falling_star/star_circle.png"
+hash = "abf6f653f1716e01f3ec96ed2cd80e4132462457811a30b09ccb6d3655bd71cb"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/ice_dragonsteel_staff.png"
@@ -2242,7 +2442,7 @@ hash = "eaa17f1e8bebd4a1a3fd91a841ddbfdc1fd88ecfed1d42892cf8348970ee6dca"
 
 [[files]]
 file = "kubejs/assets/legendarytooltips/frame_definitions.json"
-hash = "1f80e5b185aea5f2bd9e4706db847dd7eb3574b9e8d1175dabe55493b9b3b1c9"
+hash = "4a7522bbbf83fa9d448dda9cc24175c59a756208a189b184c02509a230e2f852"
 
 [[files]]
 file = "kubejs/assets/lightmanscurrency/lang/zh_tw.json"
@@ -2453,6 +2653,14 @@ file = "kubejs/assets/lrarmor/geo/item/armor/dragon_soul.geo.json"
 hash = "7945a36a1958e7ec46644da54f0546408e9db0376119e9cda09fafe759668edc"
 
 [[files]]
+file = "kubejs/assets/lrarmor/lang/en_us.json"
+hash = "976f24b1a04449be9e39dd6ce066247269c447afaae6c023ee69747679646c75"
+
+[[files]]
+file = "kubejs/assets/lrarmor/lang/zh_tw.json"
+hash = "3557463ca8c00b78ae2e8755f694c55534f9bb3199375de7a516c3ded483d334"
+
+[[files]]
 file = "kubejs/assets/lrarmor/textures/item/armor/dragon_soul.png"
 hash = "dd563a2d887f433057fd7b51b672253017cbef5a384974d6a5beae5167de20a1"
 
@@ -2569,8 +2777,12 @@ file = "kubejs/client_scripts/eg_engraving_tooltip.js"
 hash = "11ba45ce068439ecc0ad1f40d1bb04e40632e658b57a914337b65008b200c888"
 
 [[files]]
+file = "kubejs/client_scripts/eg_falling_star.js"
+hash = "d04c2730f2f0c109e1b6b3edfaa058d5096a5dc3ab7e17dfa2b8e6f504fcdd89"
+
+[[files]]
 file = "kubejs/client_scripts/eg_gear_tier_tooltip.js"
-hash = "e3313bdeb90c05fcf9d7098e69cdc65979088c15d7a3dba658cbd0b4f53a0522"
+hash = "8dd25fe5b6249ed4562aad3012a97144ed975bb815698fb1c51faf925f624fc2"
 
 [[files]]
 file = "kubejs/client_scripts/eg_guild_figures.js"
@@ -2611,6 +2823,10 @@ hash = "48e6ed8be79df71f99d72ca1e943673fc0e3ef932a45a64e3d3beb70b656b66c"
 [[files]]
 file = "kubejs/client_scripts/eg_thunder_bow_aim.js"
 hash = "db7dbfcd5a86a50b48b77cd03c1d120c7956c7152836e2b9b2152e1cbc7f82c7"
+
+[[files]]
+file = "kubejs/client_scripts/eg_tier_slots.js"
+hash = "9494b6fc1908229004790e2e4582a670f04c49ae1d2416bc86a224cb0c6fded8"
 
 [[files]]
 file = "kubejs/client_scripts/eg_toms_storage_jei.js"
@@ -3231,6 +3447,14 @@ hash = "abc09c303404836216515813f9fe1d6c9277d7ba730518a26ec0239edc90858d"
 [[files]]
 file = "kubejs/data/egsf/functions/class/switch/vanguard.mcfunction"
 hash = "c96fa82cc878c87597749e424608af8527b03ffa689422cb8b2f90b555efea38"
+
+[[files]]
+file = "kubejs/data/egsf/functions/creative/falling_star.mcfunction"
+hash = "fa211ac26bde885a8466a2ea9d5136741f77f3a7f7cbb4ded1c7bdd15e08c1a0"
+
+[[files]]
+file = "kubejs/data/egsf/functions/creative/falling_star_true.mcfunction"
+hash = "2eb7645c40975304a390c624b166af62a008cb2f76b4ba645e6783b92f3a2677"
 
 [[files]]
 file = "kubejs/data/egsf/functions/death/keep_off.mcfunction"
@@ -4309,6 +4533,10 @@ file = "kubejs/startup_scripts/eg_engravings.js"
 hash = "022034bdde2d2f81f04181beada913b74bc93ccbfe282b1ba645737d8476d888"
 
 [[files]]
+file = "kubejs/startup_scripts/eg_falling_star.js"
+hash = "66f72ed688432937dd74946e5d821ff2f696502934dc850cd687d81eb375965d"
+
+[[files]]
 file = "kubejs/startup_scripts/eg_frost_staff.js"
 hash = "49241a5ad1c61da1c6f427b01b41801281ab396a144c064144cda9bf3e69fab2"
 
@@ -4430,7 +4658,7 @@ hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "3523dcab3e553128520b13a12880dd1353f5da3c03ccbf9c85d334e37e13a17b"
+hash = "799a12423b488dec81a36df199b8c5a5aea223e993646dd63e7ea439321faa1a"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"
@@ -5189,6 +5417,14 @@ file = "schematics/uploaded/egsf/eg_workshop.nbt"
 hash = "b3a0ba3318c527c8fb27ca1c6c7260054686a00b64cc0059cfcc545e9c4bcd25"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/animations/falling_star.animation.json"
+hash = "a9ad0017a0b0c6f157abecc400e8cf2cff97d5728666cee011bf10d0be3a5cc7"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/display/ammo/star_core_display.json"
+hash = "8a0a2b48d44972022d0a058cc603e89302014a667ed3ac585d20a3af150375a5"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/display/attachments/large_bolt_case_2_display.json"
 hash = "a63c668d4f232fa9b94f713c1f60eb3ff622d8adae58ecdf042484e730f5243b"
 
@@ -5221,6 +5457,10 @@ file = "tacz/egsf_armory/assets/egsf/display/guns/dual_mac10_display.json"
 hash = "dd4b590d16e699b2acdfd2572efde41279b7f1075f1dad415e1e67615a615401"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/display/guns/falling_star_display.json"
+hash = "b69aa396cdb73bd648b7392a52609a4bf8eb33e47ae8ff7b809d4dda0e6c8f73"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/mg3_display.json"
 hash = "ad0be9f4e79dd18fc0b8a350bdb42e853adb7a0c22cbfd3959eee7372c5e2cf9"
 
@@ -5237,12 +5477,20 @@ file = "tacz/egsf_armory/assets/egsf/display/guns/thunder_marksman_display.json"
 hash = "816bb568b2bb7b4b26e674dfc0dad6a45e95a3a6d5007d204cfdf518adb7a1bf"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/geo_models/ammo/star_core.json"
+hash = "e3f3fb045bfe2c58f86bf64fd153179694c26f04785c3ec542d62b767d9aa547"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/gun/corona_decree_geo.json"
 hash = "9ab25ffd133575280025be5c91476804a08846311b1283fd30118bff85a8ffe4"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/gun/dual_mac10_geo.json"
 hash = "7b135904c268052b4e3cbfc7b4157961749e431caa87c116ec50e398cfe097db"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/geo_models/gun/falling_star_geo.json"
+hash = "bd4800d0035938832c4528b9077b808227d1b8e9dd9ebf950f406f13f9e75965"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/gun/mg3_geo.json"
@@ -5262,11 +5510,15 @@ hash = "435b4a07be1e45f06f954c23cd7387c775dfc3b4e82d7a485ba10d48fcfffc31"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/en_us.json"
-hash = "9a8237bdc296e9290a6903452a16a593b2914c719174fbe6d541924bd4ad8685"
+hash = "e95a520e7483ba73906b738d77b22300f0fa917daad7449b4fe9d0ceba0ad3ab"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/zh_tw.json"
-hash = "6158dc504920a4e9eba53ee7f2c85f22c9902057e63e4727500c31dc6accfd17"
+hash = "fc14c84a98a8dcdc33e4390775972292fe95d6685f158380f975fed82145c6b2"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/player_animator/falling_star.player_animation.json"
+hash = "f87f050bf4f10a938d588916e6ddc884e30c0e8ca8c7340ab87e3c4c8e3e207e"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/corona_decree_state_machine.lua"
@@ -5283,6 +5535,14 @@ hash = "626ae106b5c9fa92481eab7bed1c15c31c6f57c3f72af90da4bff3ab5c6efa3a"
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/thunder_marksman_state_machine.lua"
 hash = "df80384a082caf5dd88eccce8818664cd7e7cd3e000cb082ed3c33cbde647fa1"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/ammo/slot/star_core.png"
+hash = "c0804b6b26cb07befecbfbc9095777762f7bfa375d9d1f33b0eeff96aff7a04a"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/ammo/uv/star_core.png"
+hash = "9a5d564c0e5352aebdbeb6259ae0f21d6cf515369fae78049b09d2a450b89673"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/attachment/slot/large_bolt_case.png"
@@ -5305,6 +5565,10 @@ file = "tacz/egsf_armory/assets/egsf/textures/attachment/slot/pin_bolt_case_2.pn
 hash = "526589b97f79b305870370607c97f8ffc1bfa229ded1ce7e0260c1f496934941"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/hud/falling_star.png"
+hash = "83d2f19b4f01f2a305b0195947d5f4fe4fb0ba9f5c2492120417f49f12d40795"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/hud/setting_sun.png"
 hash = "1645fba944281d2341c5176210782f75107956b9a9c9d5d88aefc5ab8b541a88"
 
@@ -5319,6 +5583,10 @@ hash = "075463db41538360ef8ad10dd1eb1b6bf04ba23e8702c0f84b4b8f46a326e20c"
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/dual_mac10.png"
 hash = "4b518df98cef3c60ff4010db7c8ea1377d69945f22460e7f9480cb04b4717a23"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/falling_star.png"
+hash = "bf358a91accc59877590ca6a6934597cca9837fe6967994b0b40d6345350cedc"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/mg3.png"
@@ -5349,6 +5617,10 @@ file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/dual_mac10.png"
 hash = "471ebde69a7e09368427ec989ea82d9a5ad01f273ae8a85f9204cec1340b79bf"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/falling_star.png"
+hash = "a901afae7bdb66678f08a39b32f8a46da9864c8a64fabc0e77a7f12b93df12ba"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/mg3.png"
 hash = "a210f63cf273d87e73820ccee8a53384334f3ee1c589738329aaf63097045378"
 
@@ -5366,7 +5638,7 @@ hash = "ffdb7b516583ff1f7f4a35cf0ac958b85a8faca4ac3d92c6694cffa4f9043a47"
 
 [[files]]
 file = "tacz/egsf_armory/credits.txt"
-hash = "7316d9298e2dfc2c5281496502928c35a1f982d27fdba2d846ab47216fabeb09"
+hash = "ce733e936012514561d5b887a2d21845694697ec7e55cda2df48ad7b76bb19fe"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/attachments/large_bolt_case_2_data.json"
@@ -5397,6 +5669,10 @@ file = "tacz/egsf_armory/data/egsf/data/guns/dual_mac10_data.json"
 hash = "069a3a146d9b46107f192a43c00c5b0e2b42906106009f5fa95c199a4d0abe3c"
 
 [[files]]
+file = "tacz/egsf_armory/data/egsf/data/guns/falling_star_data.json"
+hash = "897712d69638d8c8ee5cd4edd0a421185ddbfd42f4688a7836c43a69474f1c65"
+
+[[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/mg3_data.json"
 hash = "44a5471a6b8bad72419b65e4bd00dc9d0d58e264546e8e131b781d45392dea5f"
 
@@ -5411,6 +5687,10 @@ hash = "64e53ec2a0a9dda794bdc04a3448a27f54efaf3c0f35ef17b8718272a9444f1a"
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/thunder_marksman_data.json"
 hash = "5346f8e7c35d73d0cf41d7c4f0074c9f841890a4a08bb8e9a8c7859039863a13"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/index/ammo/star_core.json"
+hash = "3f1b86889404a52ea01910e8329167fd06f12233992f8394bb89251eb1725b5f"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/index/attachments/large_bolt_case.json"
@@ -5445,6 +5725,10 @@ file = "tacz/egsf_armory/data/egsf/index/guns/dual_mac10.json"
 hash = "d62710f1ac9d352a8689be8614197cb3c5184155ce422f5795352c1636d15690"
 
 [[files]]
+file = "tacz/egsf_armory/data/egsf/index/guns/falling_star.json"
+hash = "4d740794f73792e9dbcf58edb9f03a16d2467dd8d4435fe0c40474babac7291a"
+
+[[files]]
 file = "tacz/egsf_armory/data/egsf/index/guns/mg3.json"
 hash = "95b552a51b933117e128ce45e2457c947f6b64bbe0f29bfe78685374c9cfd982"
 
@@ -5459,6 +5743,10 @@ hash = "135506e1e34309ac792b649b5c37bc15f2ba1725e692b492a2ff50a6ed181d2d"
 [[files]]
 file = "tacz/egsf_armory/data/egsf/index/guns/thunder_marksman.json"
 hash = "08a7cc8d2dcacdfd9bd2bce963a474db7282dec728ad4534685e3d642b4891d6"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/scripts/falling_star_logic.lua"
+hash = "f37f6ced8f7a61c97779dbcac795828a138e6bdddec25e62e0c87b95a3d351b3"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/corona_decree.json"
