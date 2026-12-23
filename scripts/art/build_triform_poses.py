@@ -118,8 +118,7 @@ def starburst():
 
     The body leads: one slow turn to each side over the whole move. It used to
     turn back and forth with every cut, which looked as if the blades threw the
-    player about. The feet change places when the client pushes the player on
-    (VP_STEPS); with the feet still, the player slid over the ground."""
+    player about. The feet stay planted: the move is made on the spot."""
     first, last, end = 10, 55, 61
     # arm, blade, and how far the blade's width leans into the cut; outwards and down positive
     high, wide = ((42, -28), (58, -58), (40,)), ((52, -42), (72, -70), (40,))
@@ -140,11 +139,10 @@ def starburst():
         return track[a] + (track[b] - track[a]) * ((t - a) / (b - a) if b > a else 0)
 
     right, left, keys = hand(first, low_right), hand(first + 3, low_left), {}
-    stance = {1: .1, 6: .1, 10: .3, 24: .25, 29: -.25, 42: -.25, 47: .25, last + 1: .25, end: .1}   # left foot ahead positive
     for t in range(1, end + 1):
         body = 8 * math.sin(2 * math.pi * max(0, t - 7) / (end - 7))
         lean = np.interp(t, (1, 7, last + 1, end), (6, 9, 8, 4))
-        step = np.interp(t, list(stance), list(stance.values()))
+        step = np.interp(t, (1, 7, last + 2, end), (.1, .3, .3, .1))
         r, l = at(right, t), at(left, t) * (-1, 1, -1, 1, 1)
         keys[t] = (body, lean, tuple(r[:2]), tuple(r[2:]), (step, step), tuple(l[:2]), tuple(l[2:]))
     return ('twin', keys, end, 67)

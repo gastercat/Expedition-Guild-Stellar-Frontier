@@ -96,7 +96,7 @@ const VP_STEPS = {
   reap: [[8, 0.4]],
   dash: [],
   counter: [[2, 0.3]],
-  starburst: [[8, 0.2], [26, 0.12], [44, 0.12]],
+  starburst: [],                      // on the spot (Project Maintainer, 2026-12-23)
   bash: [[3, 0.25]]
 }
 // The dash, in ticks after the click: straight ahead at this speed, also in the
