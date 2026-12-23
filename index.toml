@@ -373,6 +373,30 @@ file = "kubejs/assets/egsf/models/item/ice_dragonsteel_staff_model.json"
 hash = "dce6069b182544ca0b0cf062d8e65e28786b7bbceeb1346c597c1add9ab20eac"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/npc/engineer_arm_left.json"
+hash = "ff62c2f84ca17b55507a621f75ee864342226bef96deb2cad0b4c4a4720c9233"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/engineer_arm_right.json"
+hash = "c8993626e5305b854a02b9d1feb21da308535222653453ee2a944af6eeca46b3"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/engineer_body.json"
+hash = "e5f7350c2f90f7f8ebef7a27357793b4eb1f6bf5b47c72f7698bd3f39d0e5f4e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/engineer_head.json"
+hash = "06b4f0433093515195bcb16e97acf05a8abaef00f5dd07dada729b0c9f5289e7"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/engineer_head_blink.json"
+hash = "a16a41857ceacb3a142c618796e31fc3b4089e6901ad3ae78665cf8a0d425876"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/engineer_head_serious.json"
+hash = "12ff909185e4d163f5555e5ce27e516e6bb53068a8d753058f57d807f58ec409"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/npc/rei_arm_left.json"
 hash = "a3f93e437218dacd09cdf49f46b04b85e576d6b700002a1187065c770f0de76e"
 
@@ -1769,6 +1793,18 @@ file = "kubejs/assets/egsf/textures/item/iron_shard.png"
 hash = "d200813001939d66a19d2953698b66c7d7b461fdcb1331d7b4ceff48f882b1b1"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/npc/engineer.png"
+hash = "e7654b9f282bc11992e157663ce6288cd83eca5b52201ba45c0fc2cc498e825a"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/npc/engineer_blink.png"
+hash = "f3d99f0211238d515eb6fd445cecfaafa552027b30ed43b24728eb98557e44b5"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/npc/engineer_serious.png"
+hash = "3b91dabc1ae62a43cb315fd735c517696e1534cfc5fffc6db084395e76f6a8e6"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/npc/rei.png"
 hash = "0aa9d248fdf91705999e43f838df5a1bd3c4cd8fbce459f52b426c1ba88648c3"
 
@@ -2454,11 +2490,11 @@ hash = "e3313bdeb90c05fcf9d7098e69cdc65979088c15d7a3dba658cbd0b4f53a0522"
 
 [[files]]
 file = "kubejs/client_scripts/eg_guild_figures.js"
-hash = "583338ca58eea2be4b7f558c7d994e061d3be6337045635f619e992178634522"
+hash = "21163e78e09ed588848662fc37654fc878ec887490c3be7f315cad2e13241708"
 
 [[files]]
 file = "kubejs/client_scripts/eg_guild_talk_scene.js"
-hash = "6926983f2573b9de38bec29d4b897adc3ba71b172c9582b331b506d528e73d34"
+hash = "3ab6b962798734027c3b8140e8a0d454fcff210f10e48a54b0c82b272a00c634"
 
 [[files]]
 file = "kubejs/client_scripts/eg_lc_simplify.js"
@@ -4002,7 +4038,7 @@ hash = "bc066414c00573e716bf3ff348e26bea40b321a389ec9becad8d04adefcaafb4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_npc.js"
-hash = "6ed6af887a4a706d1d97933db046abb198c857b7fc6f6bb96bca6e58fe360ee5"
+hash = "77cb87d071ce2ca55ec34348dbc4d17f8f808d3389f08fb167ae2c5e42655ab2"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_rei_hello.js"
@@ -4202,7 +4238,7 @@ hash = "851dc908f90660ea4fdc025b52bb639bbac537d92c723dffced0dfbac29dbe32"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_figures.js"
-hash = "1956ad13a33a1d1ab4060d135c27e1d074a0178a5f1b6bd4a4ae01e18f0d71af"
+hash = "2070dfefe97f92b9257c295344a735f89d4a9187c701c2afff290743e3ce3e25"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_gear_anvil.js"

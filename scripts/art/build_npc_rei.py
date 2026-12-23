@@ -15,7 +15,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, 'scripts/art')
-from npc_figure import D, DOWN, TEXTURES, Figure, rgb  # noqa: E402
+from npc_figure import D, Figure, rgb  # noqa: E402
 
 # A little lighter than the drawing: the game darkens the sides of everything.
 M = {
@@ -186,36 +186,6 @@ for part, flip in (('arm_right', False), ('arm_left', True)):
     arm('skin', [1.4, 12.6, 6.5], [4, 13.8, 9.5])
 
 # ---- the other faces: the same sheet with another face on it
-print('face at', at)
-f.write([('head', 'rei_head_blink', 'rei_blink'), ('head', 'rei_head_pale', 'rei_pale')])
-from PIL import Image  # noqa: E402
-for name, art in (('rei_blink', face('closed')), ('rei_pale', face(pale=True))):
-    sheet = f.sheet.copy()
-    assert (sheet[at[1]:at[1] + 32, at[0]:at[0] + 32] == face()).all()
-    sheet[at[1]:at[1] + 32, at[0]:at[0] + 32] = art
-    Image.fromarray(sheet).save(TEXTURES / f'{name}.png')
-
+f.other_faces(at, face(), {'blink': face('closed'), 'pale': face(pale=True)})
 if len(sys.argv) > 1:
-    from preview_weapon import render, rot
-
-    def posed(part, turn=np.eye(3), pivot=(8, 20, 8), move=(0, 0, 0), texture=None):
-        pivot = np.array(pivot, float)
-        out = []
-        for e in f.model(part)['elements']:
-            out.append(dict(e, pose=(turn.tolist(), (pivot - turn @ pivot + np.array(move, float)).tolist())))
-        return out
-    hold = {'arm_right': rot('y', 16) @ rot('x', -40), 'arm_left': rot('y', -16) @ rot('x', -40)}     # as in eg_guild_figures.js
-    figure = posed('head') + posed('hair') + posed('body')
-    figure += posed('arm_right', hold['arm_right'], (3.2, 23 - DOWN, 8)) + posed('arm_left', hold['arm_left'], (12.8, 23 - DOWN, 8))
-    plain = posed('head') + posed('hair') + posed('body') + posed('arm_right') + posed('arm_left')
-    tex = f.model('head')['textures']
-    paper = (225, 225, 228)
-    whole, bust = np.array([8, 12.3, 8]), np.array([8, 21, 8])
-    views = [render({'textures': tex, 'elements': plain}, np.eye(3), 26, (420, 900), whole, paper), render({'textures': tex, 'elements': plain}, rot('y', 180), 26, (420, 900), whole, paper),
-             render({'textures': tex, 'elements': plain}, rot('y', 90), 26, (330, 900), whole, paper), render({'textures': tex, 'elements': figure}, rot('x', 6) @ rot('y', -28), 44, (760, 900), bust, paper)]
-    sheet = Image.new('RGB', (sum(v.width for v in views), 900))
-    x = 0
-    for v in views:
-        sheet.paste(v, (x, 0))
-        x += v.width
-    sheet.save(sys.argv[1])
+    f.preview(sys.argv[1], (3.2, 23, 8), (-40, 16), (-40, 16))     # as in eg_guild_figures.js

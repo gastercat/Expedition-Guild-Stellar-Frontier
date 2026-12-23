@@ -47,7 +47,7 @@ function gtReceive(player, data) {
   const said = gtState.talk ? gtState.talk.line : null
   gtState.talk = JSON.parse(String(data.getString('talk')))
   gtState.got = Date.now()
-  if (global.EG_FIGURE_FACE) global.EG_FIGURE_FACE[gtState.talk.who.toLowerCase()] = gtState.talk.face
+  if (global.EG_FIGURE_FACE) global.EG_FIGURE_FACE[gtState.talk.who] = gtState.talk.face
   if (gtState.talk.line === said) return
   gtState.lines = null
   gtState.since = Date.now()
@@ -71,7 +71,7 @@ function gtClose() {
   const mc = VW_MINECRAFT.getInstance()
   global.EG_TALK_OPEN = false
   global.EG_TALK_HUD(true)
-  if (global.EG_FIGURE_FACE && gtState.talk) global.EG_FIGURE_FACE[gtState.talk.who.toLowerCase()] = ''
+  if (global.EG_FIGURE_FACE && gtState.talk) global.EG_FIGURE_FACE[gtState.talk.who] = ''
   if (!mc.screen) mc.mouseHandler.grabMouse()
 }
 

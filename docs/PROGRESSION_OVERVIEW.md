@@ -109,7 +109,7 @@
 - 合約、價錢、前置與 20 分鐘冷卻都直接讀任務書，改 `scripts/build_contracts.py` 就好。任務書照樣可以交。
 - 部長是沒有 AI、不會受傷的村民。櫃台才是準的：人不見會補回來，拆掉櫃台他就離開。
 - **公會總部櫃台・Rei**（2026-12-23）：Ch1「公告：建立本部」整隊送一張櫃台（也可以合成）。她不收貨，窗口列出主線現在能做的任務（最多 4 題），點一下就翻到任務書那一題；沒事做時會叫你去坐一下。每章的終點寫在 `NPC_CHAPTERS`，開放新章節要加一筆。
-- 專屬造型：玩家端不畫村民，改畫我們自己的 3D 模型（`eg_guild_figures.js`，client 與 startup 各一份；模型由 `scripts/art/build_npc_rei.py` 產生）。頭會轉、會眨眼、會呼吸，台詞可以指定表情。畫不出來時會變回村民。
+- 專屬造型：玩家端不畫村民，改畫我們自己的 3D 模型（`eg_guild_figures.js`，client 與 startup 各一份；模型由 `scripts/art/build_npc_<名字>.py` 產生，Rei 與工程部長都有）。頭會轉、會眨眼、會呼吸，台詞可以指定表情。畫不出來時會變回村民。
 - 程式：`kubejs/startup_scripts/eg_guild_counter.js`、`kubejs/server_scripts/eg_guild_npc.js`（`NPC_STAFF` 加一筆就是新部門），窗口在 `eg_guild_talk_scene.js`（client 與 startup 各一份）。
 
 ## 建築兌換（「公會設施」群組）
