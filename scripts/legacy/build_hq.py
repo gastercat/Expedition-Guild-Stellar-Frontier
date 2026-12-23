@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Generate the Expedition Guild headquarters castle as a Create schematic.
 
-Archived 2026-12-22: new buildings follow docs/design/BUILD_STYLE.md. Chapter 1
-still hands out this schematic, so it stays until a new headquarters replaces it.
+Archived 2026-12-22: new buildings follow docs/design/BUILD_STYLE.md. Nothing
+hands out this castle since 2026-12-23 (build_guild_hall.py replaced it) and its
+schematic is gone; the script stays because build_defense_post.py uses its tools.
 
 Output: schematics/eg_guild_hq.nbt, a gzipped vanilla structure NBT, which is
 what Create's Schematic Table and Schematicannon read. The design follows

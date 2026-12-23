@@ -27,7 +27,7 @@ Project Maintainer 2026-12-22 決定：新建築都以下面兩張預覽圖為�
 
 | 建築 | 屋頂 | 招牌物件 | 對應內容 |
 | --- | --- | --- | --- |
-| 公會總部 | 深藍、金邊 | 中央山牆的大旗、左右兩座塔 | Ch1 總部藍圖 |
+| 公會總部 | 深藍、金邊 | 中央山牆的大旗、左右兩座塔 | 「建築兌換」（Ch1 送一張券） |
 | 工程部工坊 | 深灰 | 水車 | 後勤設施「工坊」 |
 | 鍛造部與維修間 | 深灰 | 半開放棚子裡的鍛爐 | 後勤設施「維修間」 |
 | 公會倉庫 | 深灰 | 青蛙港 | Ch4 公會倉管 |
@@ -72,13 +72,12 @@ Project Maintainer 2026-12-22 決定：新建築都以下面兩張預覽圖為�
 | `schematics/eg_scriptorium.nbt` | 奧術院抄寫室，由「建築兌換」發放。後牆中央留空，因為抄寫室任務要玩家自己放法術抄寫台；屋頂可以走上去，樓梯口是露天的，下雨會淋進來 | `scripts/build_scriptorium.py` |
 | `schematics/eg_armory.nbt` | 軍械庫與露天靶場，由「建築兌換」發放。後牆的木板牆留空，因為軍械庫任務要玩家自己釘穿孔板；靶是原版的標靶方塊 | `scripts/build_armory.py` |
 | `schematics/eg_forge.nbt` | 鍛造部與維修間，由「建築兌換」發放。維修間後牆中央留空，因為維修間任務要玩家自己放公會維修台；鍛造棚中央留空給鐵砧與熔爐。爐火是點著的營火 | `scripts/build_forge.py` |
-| `schematics/eg_guild_hall.nbt` | 公會總部，還沒有任務發它，Ch1 目前仍發舊的 `eg_guild_hq`。寬約是舊總部的 3/4（Project Maintainer 2026-12-22）；大廳中央 5×5 的石磚地留給 Waystone，兩翼留空；兩座塔是圓塔（Project Maintainer 2026-12-22）；入口是沒有門的拱門；老虎窗只是裝飾 | `scripts/build_guild_hall.py` |
+| `schematics/eg_guild_hall.nbt` | 公會總部，由「建築兌換」發放，固定收 1 張券，Ch1 會送那一張（2026-12-23 取代 `eg_guild_hq`）。寬約是舊總部的 3/4（Project Maintainer 2026-12-22）；大廳中央 5×5 的石磚地留給 Waystone，兩翼留空；兩座塔是圓塔（Project Maintainer 2026-12-22）；入口是沒有門的拱門；老虎窗只是裝飾 | `scripts/build_guild_hall.py` |
 
 ## 6. 使用中的舊藍圖
 
 | 藍圖 | 還在用它的任務 | 產生 script |
 | --- | --- | --- |
-| `schematics/eg_guild_hq.nbt` | Ch1「工程部：總部藍圖」 | `scripts/legacy/build_hq.py` |
 | `schematics/eg_defense_post.nbt` | Ch4 守城工事 | `scripts/legacy/build_defense_post.py` |
 
-這兩張不再當範例，但任務還會發，所以檔案留在原處。換成新建築時要連任務的說明與建材數量一起改。
+這張不再當範例，但任務還會發，所以檔案留在原處。`scripts/legacy/build_hq.py` 的舊總部已經沒有任務會發，藍圖檔也刪了；script 留著，因為守城工事會用到它的工具。換成新建築時要連任務的說明與建材數量一起改。
