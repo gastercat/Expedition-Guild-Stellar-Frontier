@@ -2409,6 +2409,10 @@ file = "kubejs/client_scripts/eg_gear_tier_tooltip.js"
 hash = "e3313bdeb90c05fcf9d7098e69cdc65979088c15d7a3dba658cbd0b4f53a0522"
 
 [[files]]
+file = "kubejs/client_scripts/eg_guild_talk_scene.js"
+hash = "b1009eeca3c23ae3a68ef6440582ef3f7b940395addab3a84ac93fd004559871"
+
+[[files]]
 file = "kubejs/client_scripts/eg_lc_simplify.js"
 hash = "0d0e4a81f791beb3d80216f3ac0608c52adfd17d9881a99492664f80f753531d"
 
@@ -3950,7 +3954,7 @@ hash = "bc066414c00573e716bf3ff348e26bea40b321a389ec9becad8d04adefcaafb4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_npc.js"
-hash = "1c53db8f627fec3522849965a3d33cb3ab4e483c159301275acacea65ded42ac"
+hash = "24b8a9cc71ab7dd42436d48ba572f72b9d8375e19f018f95f11e9f3c2e0b1fde"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_repair.js"
@@ -4155,6 +4159,10 @@ hash = "40c59cc68b13b3db4108b12b02a305e92f11cf5597b1df73351bf1431699dabf"
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_repair_items.js"
 hash = "ca2ba74a4f551ad7ed3bb59d16436dc987add130c4bcdb4eb0b4784e128a54c3"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_guild_talk_scene.js"
+hash = "a66377d4c813553c8ed87bd68dabaedc7d0303148ae3bfe50fc3bf548e22e4c0"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_gunner_stealth.js"

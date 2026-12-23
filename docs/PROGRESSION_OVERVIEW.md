@@ -105,10 +105,10 @@
 
 原則（Project Maintainer）：常常重複做的事找人，需要看說明的事看任務書。先做工程部一個，看反應再加。
 
-- 「工坊：工程部進駐」整隊送一張工程部櫃台（`egsf:guild_counter_engineering`，也可以合成）。放下去，工程部長會站到櫃台後面；點他或點櫃台都能交工程部的合約，或聽他說話，台詞隨章節變多。
+- 「工坊：工程部進駐」整隊送一張工程部櫃台（`egsf:guild_counter_engineering`，也可以合成）。放下去，工程部長會站到櫃台後面；點他或點櫃台，鏡頭會靠近，台詞和合約浮在旁邊的窗口，點一下就交貨，也能聊天，台詞隨章節變多。窗口 3 秒內沒開成功，會自動改用書本。
 - 合約、價錢、前置與 20 分鐘冷卻都直接讀任務書，改 `scripts/build_contracts.py` 就好。任務書照樣可以交。
 - 部長是沒有 AI、不會受傷的村民。櫃台才是準的：人不見會補回來，拆掉櫃台他就離開。
-- 程式：`kubejs/startup_scripts/eg_guild_counter.js`、`kubejs/server_scripts/eg_guild_npc.js`（`NPC_STAFF` 加一筆就是新部門）。
+- 程式：`kubejs/startup_scripts/eg_guild_counter.js`、`kubejs/server_scripts/eg_guild_npc.js`（`NPC_STAFF` 加一筆就是新部門），窗口在 `eg_guild_talk_scene.js`（client 與 startup 各一份）。
 
 ## 建築兌換（「公會設施」群組）
 

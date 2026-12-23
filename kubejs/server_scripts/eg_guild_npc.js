@@ -14,10 +14,12 @@
 //   quest starts over once it is paid, and a second call would pay again. So
 //   nothing is claimed here before isCompleted, as in FTB Quests' own
 //   ClaimRewardMessage.
-// - The talk is a written book shown to that player only: the client is told
-//   its hand holds the book, to open it, and what it really holds. Lines in it
-//   run /egsf_npc, which everybody may use but only next to the counter whose
-//   talk is open.
+// - The talk is a window beside the head (client_scripts/eg_guild_talk_scene.js).
+//   The client answers egsf_npc_seen when it opens; without that answer within
+//   NPC_PATIENCE the talk comes as a written book instead. The book is
+//   shown to that player only: the client is told its hand holds the book, to
+//   open it, and what it really holds. Lines in it run /egsf_npc, which
+//   everybody may use but only next to the counter whose talk is open.
 // - The head is a villager without AI that cannot be hurt. The counters are the
 //   truth, not the villagers: NPC_UPKEEP puts a missing one back, pulls back one
 //   that was carried off and drops doubles. Only where the entities are loaded,
@@ -35,7 +37,8 @@ const NPC_TAG = 'egsf_npc'
 const NPC_RANGE = 6
 const NPC_LOOK = 10          // ticks between looks at the nearest player
 const NPC_UPKEEP = 40
-const NPC_PER_PAGE = 3
+const NPC_PER_PAGE = 3      // in the book
+const NPC_PATIENCE = 3000   // milliseconds
 const NPC_STORE = 'egsfGuildCounters'
 const NPC_TEAMS = Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile')
 const NPC_LONG = Java.loadClass('java.lang.Long')
@@ -67,7 +70,7 @@ const NPC_STAFF = {
 }
 
 const npcSeen = {}           // counter key -> the villager's uuid
-const npcTalks = {}          // player uuid -> { key, kind, turn }
+const npcTalks = {}          // player uuid -> { key, kind, turn, book, seen }
 let npcLogged = {}
 
 function npcGuard(label, action) {
@@ -330,10 +333,57 @@ function npcTalkLine(player, staff, turn) {
   return lines[turn % lines.length]
 }
 
+// ---- the window
+function npcRow(player, data, quest, index) {
+  const task = quest.getTasks().toArray()[0]
+  const need = Number(task.getMaxProgress())
+  return {
+    index: index, name: String(quest.getRawTitle()).replace('訂單：', ''), icon: String(task.getItemStack().getId()),
+    need: need, have: Math.min(need, Number(data.getProgress(task)) + npcCarried(player, task)),
+    done: !!data.isCompleted(quest), wait: Number(data.getMilliSecondsUntilRepeatable(quest)),
+    pay: quest.getRewards().toArray().filter(reward => reward.getItem && reward.getCount).map(reward => [String(reward.getItem().getId()), Number(reward.getCount())])
+  }
+}
+
+function npcWindow(player, talk, line, open) {
+  const staff = NPC_STAFF[talk.kind]
+  const data = npcData(player)
+  const closed = npcClosed(staff, data)
+  const rows = closed ? [] : npcContracts(staff, data).map((quest, index) => npcRow(player, data, quest, index))
+  const place = npcPlace(player.getServer(), talk.key)
+  const front = NPC_SIDES[String(place.level.getBlock(place.x, place.y, place.z).properties.facing)] || NPC_SIDES.north
+  const spot = npcSpot(place) || { x: place.x + 0.5 - front[0], z: place.z + 0.5 - front[1] }
+  const away = [spot.x - place.x - 0.5, spot.z - place.z - 0.5]
+  player.sendData('egsf_npc_talk', {
+    open: open ? 1 : 0, x: place.x, y: place.y, z: place.z, dx: front[0], dz: front[1],
+    back: -(away[0] * front[0] + away[1] * front[1]), right: away[0] * front[1] - away[1] * front[0],
+    talk: JSON.stringify({ name: staff.name, line: closed || line, rows: rows })
+  })
+}
+
+function npcSay(player, talk, line, open) {
+  if (talk.book) npcShow(player, open || !talk.chat ? npcPages(player, NPC_STAFF[talk.kind], line) : npcTalkPage(NPC_STAFF[talk.kind], line))
+  else npcWindow(player, talk, line, open)
+}
+
 function npcOpen(player, key, kind) {
   const staff = NPC_STAFF[kind]
-  npcTalks[String(player.getStringUuid())] = { key: key, kind: kind, turn: 0 }
-  npcShow(player, npcPages(player, staff, staff.hello[Math.floor(Math.random() * staff.hello.length)]))
+  const line = staff.hello[Math.floor(Math.random() * staff.hello.length)]
+  const talk = { key: key, kind: kind, turn: 0, book: false, seen: false, chat: false }
+  npcTalks[String(player.getStringUuid())] = talk
+  npcSay(player, talk, line, true)
+  npcWaitForWindow(player, talk, line, Date.now())
+}
+
+// By the clock, not in ticks: a server that catches up runs many at once, before
+// it has read the answer (seen 2026-12-23, right after a start).
+function npcWaitForWindow(player, talk, line, since) {
+  player.getServer().scheduleInTicks(20, () => npcGuard('book', () => {
+    if (talk.seen || npcTalkOf(player) !== talk) return
+    if (Date.now() - since < NPC_PATIENCE) return npcWaitForWindow(player, talk, line, since)
+    talk.book = true
+    npcSay(player, talk, line, true)
+  }))
 }
 
 // The open talk, if the player is still at that counter.
@@ -352,14 +402,21 @@ function npcAnswer(player, action, index) {
     return 0
   }
   const staff = NPC_STAFF[talk.kind]
-  if (action === 'talk') {
-    npcShow(player, npcTalkPage(staff, npcTalkLine(player, staff, talk.turn++)))
-    return 1
-  }
-  const line = action === 'give' ? npcHandIn(player, staff, index) : null
-  npcShow(player, npcPages(player, staff, line || staff.hello[0]))
+  talk.chat = action === 'talk'
+  const line = talk.chat ? npcTalkLine(player, staff, talk.turn++) : action === 'give' ? npcHandIn(player, staff, index) : null
+  npcSay(player, talk, line || staff.hello[0], false)
   return 1
 }
+
+NetworkEvents.dataReceived('egsf_npc_seen', event => {
+  const talk = npcTalks[String(event.player.getStringUuid())]
+  if (talk) talk.seen = true
+})
+
+NetworkEvents.dataReceived('egsf_npc_do', event => npcGuard('window', () => {
+  const action = String(event.data.getString('action'))
+  if (action === 'talk' || action === 'give') npcAnswer(event.player, action, Number(event.data.getInt('index')))
+}))
 
 ServerEvents.commandRegistry(event => {
   const { commands: Commands, arguments: Arguments } = event

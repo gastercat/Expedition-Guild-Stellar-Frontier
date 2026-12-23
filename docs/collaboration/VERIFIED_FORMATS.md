@@ -820,6 +820,9 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 移動鏡頭：`ViewportEvent$ComputeCameraAngles` 裡用 `event.setYaw`／`setPitch`，位置用 `event.getCamera().move(前, 上, 左)`。`Camera#move` 在原版不公開，是 Ice and Fire CE 與 Cataclysm 的 access transformer 打開的；世界座標的位移要投影到 `getLookVector`、`getUpVector`、`getLeftVector`。
 - 只在畫面上換掉手上的物品：`RenderPlayerEvent$Pre` 把鎚子放進選取的格子，`$Post` 馬上還原，每 tick 再補還原一次。第一人稱的手用 `RenderHandEvent` 取消。
 - 取代 HUD：在 `RenderGuiEvent$Pre` 畫完自己的東西再 `setCanceled(true)`，其他 HUD 就不畫。滑鼠用 `mouseHandler.releaseMouse()` 放開。
+- Gnetum 會快取 HUD，取消 `RenderGuiEvent$Pre` 之後舊的快捷列和小地圖還留在畫面上。窗口開著時把 `Gnetum.config.enabled` 換成 `new TwoStateBoolean(AnyBooleanValue.OFF)`，關掉再換回來，不會寫進設定檔（2026-12-23，`eg_guild_talk_scene.js`）。
+- 藏名牌：`RenderNameTagEvent` 設 `setResult(DENY)`。
+- 等玩家端回報時看真實時間，不要用 tick 數：伺服器補趕進度時幾十個 tick 會一口氣跑完。
 - 點擊：`InputEvent$MouseButton$Pre` 只取消按下（`getAction() === 1`）。放開也取消的話，遊戲會以為那個鍵一直按著。
 
 ## 在世界裡畫貼圖面（KubeJS）
