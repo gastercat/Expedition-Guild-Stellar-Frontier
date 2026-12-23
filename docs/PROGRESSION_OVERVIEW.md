@@ -36,7 +36,7 @@
 
 ## 遺物鑑定所（「公會設施」群組）
 
-放在主線章節下面的「公會設施」群組（`chapters/relic_appraisal.snbt`、`chapter_groups.snbt`），開新世界就看得到。收 Boss 討伐獎章（2026-12-12 起，Project Maintainer 決定）：Boss 倒下時，48 格內的每位玩家各拿一枚（`kubejs/server_scripts/eg_boss_medals.js`）：暮色森林 8 隻 Boss 照原本頭像的池，加上 Warden（金）與 Terramity 的 Gob、Super Sniffer（銀）、暗影巫師、Ultra Sniffer（金）。Lich 的影分身不算；Knight Phantom 和暗影巫師要整組最後一隻倒下才發。一枚換一次 Artifacts 飾品抽獎，任務可以重複完成，交出的獎章會被收走。銅、銀、金三種獎章（`kubejs/startup_scripts/eg_boss_medals.js`）各對應一個池。以前收的戰利品頭像和 Terramity 靈魂（Lost Soul、Chthonic Crystal、Accursed Soul、Spectral Soul、Warden Soul）不再收：頭像留給戰利品殿堂；Accursed Soul 挖生怪磚就掉 3–5 個（Terramity 覆寫了 `minecraft:blocks/spawner`），太好刷。
+放在主線章節下面的「公會設施」群組（`chapters/relic_appraisal.snbt`、`chapter_groups.snbt`），開新世界就看得到。收 Boss 討伐獎章（2026-12-12 起，Project Maintainer 決定）：Boss 倒下時，48 格內的每位玩家各拿一枚（`kubejs/server_scripts/eg_boss_medals.js`）：暮色森林 8 隻 Boss 照原本頭像的池，加上 Warden（金）與 Terramity 的 Gob、Super Sniffer（銀）、暗影巫師、Ultra Sniffer（金）。Lich 的影分身不算；Knight Phantom 和暗影巫師要整組最後一隻倒下才發。一枚換一次 Artifacts 飾品抽獎，任務可以重複完成，交出的獎章會被收走。銀章要完成 Ch3「討伐：Naga」才能換（2026-12-23）：Gob 在主世界可以反覆召喚，Ch0 就刷得到。銅、銀、金三種獎章（`kubejs/startup_scripts/eg_boss_medals.js`）各對應一個池。以前收的戰利品頭像和 Terramity 靈魂（Lost Soul、Chthonic Crystal、Accursed Soul、Spectral Soul、Warden Soul）不再收：頭像留給戰利品殿堂；Accursed Soul 挖生怪磚就掉 3–5 個（Terramity 覆寫了 `minecraft:blocks/spawner`），太好刷。
 
 | 獎池 | 獎章（Boss） | 內容 |
 | --- | --- | --- |
@@ -141,7 +141,7 @@ Ch1 從三個職業中登記一個。登記會移除另外兩個職業的 stage�
 
 - 登記任務的獎勵是 `function egsf:class/register/<職業>`。起始裝備只在**每個人第一次登記**時發（entity tag `eg.class.registered`），所以隊友完成登記任務後，其他人不能再領走另外兩份裝備。前鋒的武器在「鍛造部：變形神兵」領，每個前鋒一次，轉職過來的也有。
 - 之後要換職業，接 Ch1 可重複的「轉職申請」，在選擇獎勵挑新職業（`function egsf:class/switch/<職業>`）。只換 stage，不發裝備。
-- 手續費從領獎的人自己的背包扣（`class/switch/pay.mcfunction`）：新人試用期（領 Ch3「討伐：Naga」獎勵之前，tag `eg.class.trial_over`）可以免費轉一次；之後每次 8 個裂隙通量。
+- 手續費從領獎的人自己的背包扣（`class/switch/pay.mcfunction`）：新人試用期（完成 Ch3「討伐：Naga」之前，tag `eg.class.trial_over`，2026-12-23 起自動加上）可以免費轉一次；之後每次 8 個裂隙通量。
 
 | 職業 | 登記要交 | 登記獎勵 | 被動加成 | 後續 |
 | --- | --- | --- | --- | --- |
@@ -151,7 +151,7 @@ Ch1 從三個職業中登記一個。登記會移除另外兩個職業的 stage�
 
 ### 防具線
 
-每章由職業任務發一整套（套裝效果要穿滿 4 件才會觸發）。穿別職業的套裝，或在完成前一章之前就穿上，每件扣 1/4 的懲罰，四件都不對時護甲、韌性和法術強度只剩 25%（`eg_weapon_penalty.js`，套裝效果不受影響）；描述欄會寫出「裝備等級」和「公會權限要求」（`eg_gear_tier_tooltip.js`）。這些套裝的配方由 `kubejs/server_scripts/eg_armor_gates.js` 移除，只從任務拿得到；Iron's Spells 的法袍維持原本的合成方式。
+每章由職業任務發一整套（套裝效果要穿滿 4 件才會觸發）。穿別職業的套裝，或在完成前一章之前就穿上，每件扣 1/4 的懲罰，四件都不對時護甲、韌性和法術強度只剩 25%（`eg_weapon_penalty.js`，套裝效果不受影響）；描述欄會寫出「裝備等級」和「公會權限要求」（`eg_gear_tier_tooltip.js`）。這些套裝的配方由 `kubejs/server_scripts/eg_armor_gates.js` 移除，只從任務拿得到；Iron's Spells 的法袍維持原本的合成方式。Terramity 的銥甲（護甲 24、韌性 16，主世界 Ch0 就挖得到）不是公會裝備，配方保留，但完成 Ch4 前穿會照同一套規則打折（`WP_LIMITED_ARMOR_SETS`，2026-12-23 Project Maintainer）。
 
 | 章節 | 前鋒（Immersive Armors） | 銃士（LesRaisins Armor） | 奧術師（Iron's Spells） |
 | --- | --- | --- | --- |

@@ -93,6 +93,11 @@ ItemEvents.tooltip(event => {
       gtTooltipLines(g.cls, g.chapter).forEach(line => text.add(line))
     })
   })
+  // Not guild gear, only held back until a chapter: no gear level, just the rank.
+  const limited = gear.limited || {}
+  Object.keys(limited).forEach(id => {
+    event.addAdvanced(id, (stack, advanced, text) => text.add(gtTooltipLines(limited[id].cls, limited[id].chapter)[1]))
+  })
   event.addAdvanced('tacz:modern_kinetic_gun', (stack, advanced, text) => {
     const gun = gear.gunOf(stack)
     if (!gun || gun.chapter === undefined) return

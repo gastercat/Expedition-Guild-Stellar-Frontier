@@ -161,6 +161,13 @@ const WP_ARMOR_SETS = {
   all: { 'egsf:dragon_soul': 6 }
 }
 const WP_ARMOR_SLOTS = ['helmet', 'chestplate', 'leggings', 'boots']
+// Craftable armor that beats the guild's sets long before their chapter: same
+// chapter rule and penalty, for every class (Project Maintainer, 2026-12-23).
+// Terramity's iridium is 24 armor / 16 toughness from overworld ore, so Ch0;
+// the Ch4 set has 20 / 0. Full strength once Ch4 is finished.
+// Not in WP_GEAR on purpose: everything there counts as guild gear (no
+// mending, anvil and socket rules, guild repair), and these are not.
+const WP_LIMITED_ARMOR_SETS = { 'terramity:iridium_armor': 5 }
 
 // Item id -> { cls: 'vanguard' | 'gunner' | 'arcanist' | 'all', chapter }.
 // Guns are one item (tacz:modern_kinetic_gun) told apart by the GunId tag,
@@ -181,6 +188,15 @@ function wpBuildGear() {
   return items
 }
 const WP_GEAR = wpBuildGear()
+
+function wpBuildLimited() {
+  const items = {}
+  Object.keys(WP_LIMITED_ARMOR_SETS).forEach(set => {
+    WP_ARMOR_SLOTS.forEach(slot => { items[set + '_' + slot] = { cls: 'all', chapter: WP_LIMITED_ARMOR_SETS[set], armor: true } })
+  })
+  return items
+}
+const WP_LIMITED = wpBuildLimited()
 
 // EgGear NBT value -> { cls, chapter }. Checked before the item id.
 const WP_NBT_GEAR = {
@@ -218,7 +234,7 @@ function wpGearOf(stack) {
   return gear && gear.form ? { cls: gear.cls, chapter: wpFormChapter(nbt) } : gear
 }
 
-global.EG_GEAR = { items: WP_GEAR, nbtItems: WP_NBT_GEAR, gearOf: wpGearOf, gunOf: wpGunOf, guns: WP_GUN_CHAPTER, gunScale: WP_GUN_DAMAGE_SCALE, penalty: WP_PENALTY, finishedChapter: player => wpFinishedChapter(player) }
+global.EG_GEAR = { items: WP_GEAR, limited: WP_LIMITED, nbtItems: WP_NBT_GEAR, gearOf: wpGearOf, gunOf: wpGunOf, guns: WP_GUN_CHAPTER, gunScale: WP_GUN_DAMAGE_SCALE, penalty: WP_PENALTY, finishedChapter: player => wpFinishedChapter(player) }
 
 const WP_SPELL_CHAPTER = {
   'irons_spellbooks:magic_missile': 1, 'irons_spellbooks:slow': 1, 'irons_spellbooks:heal': 1,
@@ -360,7 +376,7 @@ function wpOnArmor(player) {
   let bad = 0
   let wrongClass = false
   worn.forEach(stack => {
-    const gear = wpGearOf(stack)
+    const gear = wpGearOf(stack) || WP_LIMITED[String(stack.getId())]
     if (!gear || !gear.armor) return
     const result = wpCheck(player, { cls: 'eg.class.' + gear.cls, chapter: gear.chapter })
     if (result.multiplier >= 1) return

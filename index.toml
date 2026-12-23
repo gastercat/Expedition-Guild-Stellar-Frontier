@@ -98,7 +98,7 @@ hash = "b7d31309bfc18c518e33d2a9c3599489e54db0e150405bba2e4ca3eb73223cba"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "1552fa11c8e78438f38181761e04674deacd6977ee5cc140b54b65d44ed2c363"
+hash = "e062908f573bd2d8a2712cc8df486d4d13dc033b81c741eea269e761e8a95823"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
@@ -154,7 +154,7 @@ hash = "47c848288aae157696228c9564eb40b85de22e278eda8771fc76a82f3b6f3e96"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
-hash = "ec35a097004fc6719697ea2f94b370d6857f383517a5147a625030c31abad40b"
+hash = "07caf93b71e246ddf24a87a9ae0bd3c20a2039fbdb80abb8f5b396928dfedd87"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/stolen_arms.snbt"
@@ -2398,7 +2398,7 @@ hash = "11ba45ce068439ecc0ad1f40d1bb04e40632e658b57a914337b65008b200c888"
 
 [[files]]
 file = "kubejs/client_scripts/eg_gear_tier_tooltip.js"
-hash = "4e052458e8f42d97ba28adb0229db2b9a5adc6a1b624605fb1e04e10e7feb8fb"
+hash = "e3313bdeb90c05fcf9d7098e69cdc65979088c15d7a3dba658cbd0b4f53a0522"
 
 [[files]]
 file = "kubejs/client_scripts/eg_lc_simplify.js"
@@ -3042,7 +3042,7 @@ hash = "b59e325757a10e0e23eb74d89e4178481c9721da5acbc93a0417508ba04acdd6"
 
 [[files]]
 file = "kubejs/data/egsf/functions/class/switch/pay.mcfunction"
-hash = "fcfde35bc0eb6e15438d2941f374a57c74c33252dc46c15d5c83e14fef74fc05"
+hash = "abc09c303404836216515813f9fe1d6c9277d7ba730518a26ec0239edc90858d"
 
 [[files]]
 file = "kubejs/data/egsf/functions/class/switch/vanguard.mcfunction"
@@ -4222,7 +4222,7 @@ hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "c34deacf6ee7ca15317a0523a868922041daf6fb6b4400df3de9b91d04632d0f"
+hash = "3523dcab3e553128520b13a12880dd1353f5da3c03ccbf9c85d334e37e13a17b"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"

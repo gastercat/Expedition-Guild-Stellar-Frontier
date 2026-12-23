@@ -578,7 +578,7 @@
 			title: "公會階級升到 D · 弦月"
 			type: "command"
 		}, {
-			auto: "disabled"
+			auto: "enabled"
 			command: "tag @s add eg.class.trial_over"
 			elevate_perms: true
 			icon: "twilightforest:naga_trophy"
