@@ -505,7 +505,7 @@ function npcWindow(player, talk, line, open) {
   player.sendData('egsf_npc_talk', {
     open: open ? 1 : 0, x: place.x, y: place.y, z: place.z, dx: front[0], dz: front[1],
     back: -(away[0] * front[0] + away[1] * front[1]), right: away[0] * front[1] - away[1] * front[0],
-    talk: JSON.stringify({ name: staff.title || staff.name, who: staff.name, face: talk.face || '', line: closed || line, rows: rows })
+    talk: JSON.stringify({ name: staff.title || staff.name, who: staff.name, face: closed ? '' : talk.face || '', line: closed || line, rows: rows })
   })
 }
 

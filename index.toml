@@ -1854,15 +1854,15 @@ hash = "d200813001939d66a19d2953698b66c7d7b461fdcb1331d7b4ceff48f882b1b1"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/npc/cook.png"
-hash = "5452ad798f7d3e2a044cf7de2f0e0b4298cfa28e2b0ca37e63e606b681866087"
+hash = "017936360b82f6b59595f09e069802d582a609b125cc4b7a0dd3f2f85222ef3a"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/npc/cook_blink.png"
-hash = "23a377eb0743a9b0b5368a85d5098dc161624e3624df57c460a78061c74e5523"
+hash = "67d6041610a31212fffcd629d202b43cf3baedaac0fa7fc7eafc590edb1c094a"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/npc/cook_puff.png"
-hash = "17940c07d9b8b431c0d4c5639003752f57ce6f71fce43bd2ad33fe4529a2d324"
+hash = "195463b31d6ed4b67a8e9481b5339b3a32a45b772de20da4c15b635386c4d372"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/npc/engineer.png"
@@ -4122,7 +4122,7 @@ hash = "bc066414c00573e716bf3ff348e26bea40b321a389ec9becad8d04adefcaafb4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_npc.js"
-hash = "4ffe1a879ebce9e52f50635d61f81b8242f085ddf34416361a7b04a3900ab952"
+hash = "feac8b01c34ebfd126892b319fe47f198098394cf3502665370fe7a857bf354c"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_rei_hello.js"
