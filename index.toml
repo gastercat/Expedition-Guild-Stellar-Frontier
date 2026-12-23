@@ -2450,7 +2450,7 @@ hash = "0c6d62baad1781ca1a158205efab9dc5e5dcd696c1d63fc0f17642b34ef2ae4c"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_slash.js"
-hash = "79519e5e27a508ffee3ec7b0b446348898fa1b57893e9b93b51f5ac5e047ac52"
+hash = "9949c45cb928e2120179188858ac9cceb5cbfe5d7d27091d6ebcddb4fea6101a"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_slash_arcs.js"
@@ -4210,7 +4210,7 @@ hash = "dff2cf60ab2631a1501f5f5173b9daa2e04a82983f734044a624043bffadf356"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_star.js"
-hash = "7ffaa885286f9d7b7f147a7801ac13b4ae2600d81e98e22b8987deea661af92a"
+hash = "c9e70d38d7d60f3f499acb7dd4b8b544548766bfa108a8632c3dba6e844d966b"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_wheel.js"
