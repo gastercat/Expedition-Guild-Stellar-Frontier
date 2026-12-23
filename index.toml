@@ -617,6 +617,18 @@ file = "kubejs/assets/egsf/models/item/repair_hammer.json"
 hash = "232f80df271606d83289334b41ebc05698dd8483ff49d577b22a209b6e9e611b"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/soul_lantern_cat_half_model.json"
+hash = "6e413a573cf88fe907df84791dc527e73f7786c510adaa109130cee3939155e8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/soul_lantern_cat_model.json"
+hash = "704c73066666cc58fb10629385d97dd1ade6a56b16437bb5caa61cbdd740a91f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/soul_lantern_cat_up_model.json"
+hash = "09d7b756cd06109f2e8ab7c5354daad236ea08d268f08719b59a03994f0a8e24"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/soul_lantern_model.json"
 hash = "f5d2cb1c3d143f47897daf4155476b54d3cb3ff66e0fd7c1e0a46496e6518b64"
 
@@ -1829,6 +1841,18 @@ file = "kubejs/assets/egsf/textures/block/transform_bench_wheel.png.mcmeta"
 hash = "0476a5c396e06e18f6268c70cad7b2dd46d1cafa946d33590da7b5562d0ffda7"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/effect/cat_big.png"
+hash = "cd0a551a4f0769f9682ad3ef0f957e0af39054c58ab5cd1a2d3a09bd90351f47"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/cat_burst.png"
+hash = "f2b0a4fc3e78c752634e23bfbf3c2c3336695795697c3b8d0bc3a39ce81ce594"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/cat_wisp.png"
+hash = "2bf3405a28bbd0b8f98a13568cd8b69e3bcd75022b3178c47d5c39cfee7d472e"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/effect/soul_burst.png"
 hash = "0be56489cca285d64c1bb74b996db216176702666784c8659a84a07e511fdc7f"
 
@@ -2175,6 +2199,10 @@ hash = "66997dc593876fd89e690d9b1de8bbb63ab664b03868a6578f2f33f6ed81b965"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/soul_lantern.png"
 hash = "a3d8b5f2bee30ec31b969c76e49c947dd69c1e51310baaa68eccff604aaa6e8a"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/soul_lantern_cat.png"
+hash = "1073144dc163abda7debc80e350d63aa1a36d39156d01f9ddcaf0af1f768262c"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/soul_lantern_core.png"
@@ -2858,7 +2886,7 @@ hash = "53020bfeff978fc16202845e6e8ebd54c37b26d535c362557d26dd3c9a8fbeb2"
 
 [[files]]
 file = "kubejs/client_scripts/eg_soul_lantern.js"
-hash = "0e2914028f808fc594b06b2c1e3a764e96e81dc1e44c23f98fd7d0093f4596ec"
+hash = "27a5f260523bd378eb1eafe6e21b93a46cb069cc972f96cbd8fcb3ad47f51d39"
 
 [[files]]
 file = "kubejs/client_scripts/eg_spyglass_tooltip.js"
@@ -2866,7 +2894,7 @@ hash = "725b37852c530f9089637daa82f6193f51a46189790c338eaa793ac0cccfe3a0"
 
 [[files]]
 file = "kubejs/client_scripts/eg_staff_names.js"
-hash = "835b919bccd8acff122a8c127886769131a12114d556b9752ebc1139b0fa7151"
+hash = "4f44c0ad3a7e9cf1543767a62964bcae97a1616e0b549bc33a36fe9bec82cfd6"
 
 [[files]]
 file = "kubejs/client_scripts/eg_story_tooltip.js"
@@ -4398,7 +4426,7 @@ hash = "bc066414c00573e716bf3ff348e26bea40b321a389ec9becad8d04adefcaafb4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_npc.js"
-hash = "feac8b01c34ebfd126892b319fe47f198098394cf3502665370fe7a857bf354c"
+hash = "f759993994ab3feb43e688f87338ed1c0aad4a2e7ecb88d4d94ff1e12ccbb749"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_rei_hello.js"
@@ -4478,7 +4506,7 @@ hash = "24e15a36f74d0bf9a2357d62ff43964ec610b141c0ee5ebe9ffcccfa5ac0b51c"
 
 [[files]]
 file = "kubejs/server_scripts/eg_soul_lantern.js"
-hash = "b442553c9529b44bf7a14b4f92586752baab3c949441190b1f266c3fd606cb72"
+hash = "ba1c147221d8e1fbea561cc9954030226ec718f07f3c9aa0ceec4f1e13621f51"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stages.js"
@@ -4666,7 +4694,7 @@ hash = "6132109610f8e1b8a261b1d9f07ae9278e4749dfe47df23cd102792215449f96"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_soul_lantern.js"
-hash = "33fd5cb36b0031a743cd309983e50cd6323ccb98d61819bbd0f782874ab88cf2"
+hash = "19844282940cd33730587550d3d328b793500e44891b8e504351ecd690cb8b82"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_star_coin.js"

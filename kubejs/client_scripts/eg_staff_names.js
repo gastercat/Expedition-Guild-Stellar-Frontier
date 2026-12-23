@@ -13,8 +13,13 @@ function snTitle(stack, text, name) {
   text.set(0, name)
 }
 
+// A name, or a function that has one for each stack (eg_soul_lantern.js).
+function snName(stack, name) {
+  return typeof name === 'function' ? name(stack) : name
+}
+
 ItemEvents.tooltip(event => {
   Object.keys(global.EG_STAFF_NAMES || {}).forEach(id => {
-    event.addAdvanced(id, (stack, advanced, text) => snTitle(stack, text, global.EG_STAFF_NAMES[id]))
+    event.addAdvanced(id, (stack, advanced, text) => snTitle(stack, text, snName(stack, global.EG_STAFF_NAMES[id])))
   })
 })
