@@ -555,6 +555,9 @@ item: {
   - `data/<ns>/data/guns/<data id 的 path>.json`：數值。可以寫 `//` 註解。
   - `assets/<ns>/display/guns/<display id 的 path>.json`：模型、材質、動畫、音效。
   - `data/<ns>/tacz_tags/attachments/allow_attachments/<id>.json`：可裝的配件。
+- 自訂彈藥（2026-12-24 遊戲內確認，`egsf:star_core`）：`data/<ns>/index/ammo/<id>.json`（`name`、`display`、`stack_size`、`sort`）加 `assets/<ns>/display/ammo/<display>.json`（`model`、`texture`、`slot`、`tracer_color`、`transform`）。物品是 `tacz:ammo{AmmoId:"<ns>:<id>"}`。
+- 槍的 Lua（同日確認）：data 檔寫 `"script": "<ns>:<檔名>"`，檔案放 `data/<ns>/scripts/<檔名>.lua`。`start_reload`／`tick_reload` 可以讓一顆彈藥等於很多發（`consumeAmmoFromPlayer` 收物品、`putAmmoInMagazine` 補發數），`tick_heat` 取代內建散熱，只在拿在手上時執行；背包裡由 `heat.inventory_cooling_per_tick` 散熱。`rpm` 1200 會漏發，要每 tick 一發就寫 1500。
+- 槍的 NBT `HideFlags` 可以藏說明欄的段落，位元依序是說明、彈藥、基本數值、額外傷害、改裝提示、槍包名（28 藏掉中間三段）。
 - 能裝配件要兩個地方都開：data 檔的 `allow_attachment_types` 決定改裝畫面出現哪幾格（`scope`、`muzzle`、`stock`、`grip`、`laser`、`extended_mag`），`allow_attachments` 只決定格子裡能放哪些配件。特殊彈藥（`ammo_mod_*`）的類型是 `extended_mag`，跟擴充彈匣共用一格。只改 `allow_attachments` 時，多開的格子不會出現（2026-12-09 Yoi 遊戲內發現，日冕軍令）。
 - 格子開了，模型也要配合（TaCZ 1.2.0 `BedrockGunModel`，2026-12-09 Yoi 遊戲內發現，日冕軍令）：
   - 配件掛在 `<類型>_pos` 骨骼上（`grip_pos`、`stock_pos` 等），改裝畫面的鏡頭是 `refit_<類型>_view`。

@@ -1,0 +1,8 @@
+{
+  "name": "egsf.gun.falling_star.name",
+  "display": "egsf:falling_star_display",
+  "data": "egsf:falling_star_data",
+  "tooltip": "egsf.gun.falling_star.desc",
+  "type": "mg",
+  "sort": 900
+}

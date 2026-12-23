@@ -51,7 +51,7 @@ python3 .claude/skills/obj-model/example_beacon.py <scratchpad>/beacon
 `painted(parts, groups, colours, lit, density, warm, scale, same, spill, width)`：
 
 - `groups`：彼此不會相對移動的零件放同一組，陰影只在組內算。把會轉的翼跟機身放同一組，轉動時陰影會留在錯的地方。
-- `density`：每格幾個 texel。墜星 7，小模型用 12 左右。
+- `density`：每格幾個 texel。墜星 2.75（貼圖集放得下的上限），小模型用 12 左右。
 - `width`：貼圖寬度。小模型用 128 或 256，預設 1024 只適合巨大的東西。
 - `spill`：發光零件和燈染在旁邊的顏色。**預設是洋紅，換了能量顏色就要一起改**，例如藍水晶用 `((20, 70, 120), (92, 52, 14))`。
 - 顏色名稱 `gold` 會當成黃銅，凹處變舊銅色；`white` 會當成搪瓷，邊緣掉漆，大面板自動加金色刻紋。不要這些效果就換名字。
@@ -107,7 +107,7 @@ python3 .claude/skills/obj-model/example_beacon.py <scratchpad>/beacon
 
 ## 9. 放進 pack 之前
 
-- **貼圖集**：從 `latest.log` 找 `Created: ...blocks.png-atlas`，比較加入前後的大小。墜星的 1024×2048 會把它從 4096×4096 撐成 8192×4096，要先縮小。
+- **貼圖集**：從 `latest.log` 找 `Created: ...blocks.png-atlas`，比較加入前後的大小。墜星的 1024×1024 會把它從 4096×4096 撐成 8192×4096，512×1024 不會。直接調低 `density` 重新烘，比把大圖縮小清楚。
 - **面數與幀數**：同一個位置比較「有」和「沒有」，量的時候不要同時跑別的工作。
 - 還沒測的照實說，通常是光影和多人。
 - 決定、量測和還沒解決的事寫進 `.claude/art-briefs/<名稱>/` 的 brief。測試 zip 不要 commit。

@@ -1,0 +1,25 @@
+{
+  "model": "egsf:ammo/star_core",
+  "texture": "egsf:ammo/uv/star_core",
+  "slot": "egsf:ammo/slot/star_core",
+  "tracer_color": "#FF69C8",
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "ground": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "fixed": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

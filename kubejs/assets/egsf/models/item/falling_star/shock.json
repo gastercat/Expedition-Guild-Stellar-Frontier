@@ -1,0 +1,42 @@
+{
+ "loader": "forge:obj",
+ "model": "egsf:models/item/falling_star/light_effects.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:translucent",
+ "transform": {
+  "translation": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "textures": {
+  "particle": "egsf:item/falling_star/light_effects"
+ },
+ "display": {
+  "gui": {
+   "rotation": [
+    15,
+    -60,
+    0
+   ],
+   "scale": [
+    0.008,
+    0.008,
+    0.008
+   ]
+  }
+ },
+ "visibility": {
+  "orb": false,
+  "beam_core": false,
+  "gather": false,
+  "halo": false,
+  "beam": false,
+  "beam_glow": false,
+  "shock": true,
+  "pillars": false,
+  "rays": false
+ }
+}

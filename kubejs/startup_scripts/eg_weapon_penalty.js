@@ -94,6 +94,7 @@ const WP_GUN_CHAPTER = {
   'egsf:corona_decree_tempered': 5,  // the 5% easter egg of the same forge trade
   // Ch6 lines (Project Maintainer, 2026-12-10): assault and marksman
   'egsf:thunder_assault': 6, 'egsf:thunder_marksman': 6,
+  'egsf:falling_star': 11,  // S (docs/design/11 §9): after the last battle of Ch10
   // Stolen arms crate (docs/design/04 13.13; Project Maintainer, 2026-12-14)
   'tacz:ump45': 5, 'tacz:p90': 5, 'tacz:vector45': 5, 'tacz:ak12': 5, 'tacz:g36k': 5,
   'tacz:hk416d': 5, 'tacz:spr15hb': 5, 'egsf:dual_mac10': 5,
@@ -320,6 +321,8 @@ function wpOnGunHurt(event) {
   const player = event.getAttacker()
   if (!player || !player.isPlayer()) return
   const gunId = String(event.getGunId())
+  // the creative-only 墜星 keeps its full damage (eg_falling_star.js)
+  if (global.EG_FALLING_STAR && global.EG_FALLING_STAR.trueForce(player, gunId)) return
   const result = wpCheckGun(player, gunId)
   const scale = result.multiplier * (WP_GUN_DAMAGE_SCALE[gunId] || 1)
   if (scale >= 1) return

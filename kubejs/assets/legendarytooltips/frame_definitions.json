@@ -2,29 +2,38 @@
 	"definitions": [
 		{
 			"image": "egsf:textures/gui/tooltip_frames.png",
-			"index": 3,
+			"index": 4,
+			"startColor": "4_#9D4EDD_#00F5D4",
+			"endColor": "4_#FFE66D_#9D4EDD",
+			"bgColor": "#F0090516",
+			"priority": 5,
+			"selectors": [ "^裝備等級：S" ]
+		},
+		{
+			"image": "egsf:textures/gui/tooltip_frames_forged.png",
+			"index": 2,
 			"startColor": "4_#5FC4FF_#B084FF",
 			"endColor": "4_#FF9A48_#B084FF",
 			"bgColor": "#F00E0A1E",
-			"priority": 30,
+			"priority": 5,
 			"selectors": [ "egsf:dragon_soul_helmet", "egsf:dragon_soul_chestplate", "egsf:dragon_soul_leggings", "egsf:dragon_soul_boots" ]
 		},
 		{
-			"image": "egsf:textures/gui/tooltip_frames.png",
-			"index": 3,
+			"image": "egsf:textures/gui/tooltip_frames_forged.png",
+			"index": 1,
 			"startColor": "4_#7A4DFF_#F2FBFF",
 			"endColor": "4_#5CE1FF_#7A4DFF",
 			"bgColor": "#F00A0C1E",
-			"priority": 30,
+			"priority": 5,
 			"selectors": ["&GunId=egsf:thunder_assault", "&GunId=egsf:thunder_marksman", "&EgGear=thunder_bow"]
 		},
 		{
-			"image": "egsf:textures/gui/tooltip_frames.png",
-			"index": 3,
+			"image": "egsf:textures/gui/tooltip_frames_forged.png",
+			"index": 0,
 			"startColor": "4_#5FD3FF_#F2FBFF",
 			"endColor": "4_#F2FBFF_#2F7DD1",
 			"bgColor": "#F0061220",
-			"priority": 30,
+			"priority": 5,
 			"selectors": [ "egsf:ice_dragonsteel_staff" ]
 		},
 		{
@@ -33,7 +42,7 @@
 			"startColor": "4_#FFD54A_#E83A1E",
 			"endColor": "4_#E83A1E_#FFD54A",
 			"bgColor": "#F01C0A06",
-			"priority": 20,
+			"priority": 5,
 			"selectors": [ "egsf:corona_judgment", "&GunId=egsf:corona_decree", "&GunId=egsf:corona_decree_tempered" ]
 		},
 		{
@@ -62,6 +71,33 @@
 			"bgColor": "#F01A0D08",
 			"priority": 10,
 			"selectors": [ "^裝備等級：E" ]
+		},
+		{
+			"image": "egsf:textures/gui/tooltip_frames.png",
+			"index": 5,
+			"startColor": "#FF8FA3",
+			"endColor": "#8C1C33",
+			"bgColor": "#F01A070C",
+			"priority": 10,
+			"selectors": [ "^裝備等級：B" ]
+		},
+		{
+			"image": "egsf:textures/gui/tooltip_frames.png",
+			"index": 6,
+			"startColor": "2_#C77DFF_#FF70A6",
+			"endColor": "2_#FF70A6_#C77DFF",
+			"bgColor": "#F0130818",
+			"priority": 10,
+			"selectors": [ "^裝備等級：A" ]
+		},
+		{
+			"image": "egsf:textures/gui/tooltip_frames.png",
+			"index": 7,
+			"startColor": "#C4C8D0",
+			"endColor": "#555A66",
+			"bgColor": "#F0101114",
+			"priority": 10,
+			"selectors": [ "^裝備等級：F" ]
 		}
 	]
 }

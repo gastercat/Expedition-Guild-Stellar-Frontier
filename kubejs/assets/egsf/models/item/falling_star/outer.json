@@ -1,0 +1,36 @@
+{
+ "loader": "forge:obj",
+ "model": "egsf:models/item/falling_star/star_circle.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:translucent",
+ "transform": {
+  "translation": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "textures": {
+  "particle": "egsf:item/falling_star/star_circle"
+ },
+ "display": {
+  "gui": {
+   "rotation": [
+    15,
+    -60,
+    0
+   ],
+   "scale": [
+    0.008,
+    0.008,
+    0.008
+   ]
+  }
+ },
+ "visibility": {
+  "outer": true,
+  "inner": false,
+  "orbits": false
+ }
+}

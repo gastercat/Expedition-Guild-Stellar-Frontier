@@ -1,0 +1,19 @@
+{
+  "model": "egsf:gun/falling_star_geo",
+  "texture": "egsf:gun/uv/falling_star",
+  "hud": "egsf:gun/hud/falling_star",
+  "slot": "egsf:gun/slot/falling_star",
+  "animation": "egsf:falling_star",
+  "use_default_animation": "rifle",
+  "third_person_animation": "default",
+  "player_animator_3rd": "egsf:falling_star.player_animation",
+  "state_machine": "tacz:default_state_machine",
+  "ammo_count_style": "percent",
+  "iron_zoom": 1.4,
+  "zoom_model_fov": 60,
+  "muzzle_flash": {
+    "texture": "tacz:flash/common_muzzle_flash",
+    "scale": 0.0001
+  },
+  "sounds": {}
+}
