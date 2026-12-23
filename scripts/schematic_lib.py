@@ -99,6 +99,16 @@ def base_block(x, z):
     return "cracked_stone_bricks" if n == 0 else "andesite" if n == 5 else "stone_bricks"
 
 
+SIDES = {"north": (0, 0, -1), "south": (0, 0, 1), "west": (-1, 0, 0), "east": (1, 0, 0)}
+THIN = ("_stairs", "_slab", "_button", "_door", "_trapdoor", "_pane", "_sign", "_wall", "_fence", "_fence_gate", "_banner",
+        "lantern", "ladder", "chain", "campfire", "flower_pot", "air", "iron_bars", "composter", "cauldron", "_roof", "leaves")
+
+
+def is_full(name):
+    """A whole block, that things can hang on. Close enough for the blocks used here."""
+    return name is not None and not name.endswith(THIN)
+
+
 class Build:
     def __init__(self):
         self.blocks = {}  # {(x, y, z): (name, props)}
@@ -190,7 +200,42 @@ class Build:
         self.put(x, y, z, name, waterlogged="false",
                  **{s: str(s in sides).lower() for s in ("north", "east", "south", "west")})
 
+    def name_at(self, x, y, z):
+        return self.blocks.get((x, y, z), (None,))[0]
+
+    def join(self):
+        """Fences, walls and panes as the game joins them: to each other and to every whole block."""
+        for (x, y, z), (name, props) in self.blocks.items():
+            if name.endswith(("_fence", "_wall", "_pane")):
+                for side, (dx, dy, dz) in SIDES.items():
+                    other = self.name_at(x + dx, y + dy, z + dz)
+                    joins = is_full(other) or (other is not None and other.endswith((name[-5:],) + (("_fence_gate",) if name.endswith("_fence") else ())))
+                    props[side] = ("low" if joins else "none") if name.endswith("_wall") else str(joins).lower()
+
+    def loose(self):
+        """Blocks with nothing to hold them: the game drops them as soon as it places them."""
+        out = []
+        for (x, y, z), (name, props) in self.blocks.items():
+            above, below = self.name_at(x, y + 1, z), self.name_at(x, y - 1, z)
+            if name.endswith(("_button", "ladder", "_wall_banner", "_wall_sign")) and props.get("face", "wall") == "wall":
+                dx, dy, dz = SIDES[props["facing"]]
+                held = is_full(self.name_at(x - dx, y - dy, z - dz))
+            elif name.endswith("lantern"):
+                hang = props["hanging"] == "true"
+                other = above if hang else below
+                held = is_full(other) or (other is not None and other.endswith(("_fence", "_wall", "chain") if hang else ("_fence", "_wall", "_slab"))) \
+                    or (hang and other is not None and other.endswith(("_slab", "_stairs")))
+            elif name.endswith("_door"):
+                held = props["half"] == "upper" or is_full(below)
+            else:
+                continue
+            if not held:
+                out.append(f"{name} at {x}, {y}, {z}")
+        return out
+
     def save(self, path):
+        loose = self.loose()
+        assert not loose, f"{path}: nothing holds " + "; ".join(loose)
         low = [min(p[i] for p in self.blocks) for i in range(3)]
         moved = {tuple(p[i] - low[i] for i in range(3)): v for p, v in self.blocks.items()}
         moved_nbt = {tuple(p[i] - low[i] for i in range(3)): v for p, v in self.nbt.items()}

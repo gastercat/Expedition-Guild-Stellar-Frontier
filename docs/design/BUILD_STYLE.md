@@ -18,7 +18,7 @@ Project Maintainer 2026-12-22 決定：新建築都以下面兩張預覽圖為�
 - 深藍屋頂用 Macaw's Roofs 的藍色混凝土屋頂（`mcwroofs:blue_concrete_roof`，切石機切藍色混凝土），金邊用竹材階梯與竹材木板（2026-12-22，`eg_guild_hall`）。它的方塊狀態和原版樓梯一樣。
 - 淺色牆面用方解石（`minecraft:calcite`），深灰屋頂用深板岩瓦（`minecraft:deepslate_tiles` 系列）（Project Maintainer 2026-12-22 看過工坊的渲染圖後決定）。
 - 雲杉原木一律用剝皮的。牆面加突出一格的立體橫樑，末端放橡木按鈕（Project Maintainer 2026-12-22）。
-- 屋頂顏色分用途：深灰是工作場所，紅橘是生活場所，深藍金邊是總部，紫色是遺物鑑定所。
+- 屋頂顏色分用途：深灰是工作場所，紅橘是生活場所，深藍金邊是總部，紫色是遺物鑑定所（紫色混凝土屋頂 `mcwroofs:purple_concrete_roof`，跟總部的藍屋頂同系列，不用等終界）。
 - 每棟有一個招牌物件，例如工坊的水車、抄寫室的望遠鏡、倉庫的青蛙港。細節集中在它和入口。
 - 公會旗是深藍底、金色四芒星。原版旗幟沒有四芒星圖案，藍圖裡用黃邊加黃色菱形代替；大面的旗用羊毛拼，可以直接拼出四芒星（總部的塔頂、大門上方與大廳後牆）。燈籠掛在屋簷、門邊與路燈柱上。
 - 總部在中軸最高處，一條大道從石橋、水井通到總部階梯。其他建築不必對稱。
@@ -57,11 +57,12 @@ Project Maintainer 2026-12-22 決定：新建築都以下面兩張預覽圖為�
 - 可以用倒放的樓梯（`half=top`）做屋簷、托架與窗台（Project Maintainer 2026-12-22 解禁，舊版規定完全不用）。
 - 種好花的盆栽不要放進藍圖，藍圖加農炮會略過它，只放空花盆。帶圖案的旗幟與點著的營火可以放（2026-12-22 在本機 dedicated server 蓋過）；旗幟的材料要給素色的。
 - 樓梯要接得到上層地板，屋頂不能有開口，門口與塔樓出入口不能被欄杆擋住。
+- 燈籠、按鈕、梯子、告示牌後面要有整塊的方塊，不然一放就掉。`schematic_lib.py` 存檔時會檢查，掛空就不產生檔案。
 - 產生後看圖：`node scripts/render_schematic/render.mjs <藍圖.nbt> <輸出資料夾>` 會用遊戲材質畫出正面、斜角、俯視、玩家視角與剖面（安裝方式寫在 script 開頭）。圖裡沒有光影，走起來的感覺還是要在遊戲內確認。
 
-## 4. 還沒決定
+## 4. 還沒做
 
-- **紫色屋頂用什麼方塊**：紫珀要到終界才拿得到。
+- **火箭發射場與火車站**：格局要等 Ch7 的子系統定案（[`12`](12_EGSF_Chapter_Content.md) §3）。
 
 ## 5. 新藍圖
 
@@ -73,6 +74,17 @@ Project Maintainer 2026-12-22 決定：新建築都以下面兩張預覽圖為�
 | `schematics/eg_armory.nbt` | 軍械庫與露天靶場，由「建築兌換」發放。後牆的木板牆留空，因為軍械庫任務要玩家自己釘穿孔板；靶是原版的標靶方塊 | `scripts/build_armory.py` |
 | `schematics/eg_forge.nbt` | 鍛造部與維修間，由「建築兌換」發放。維修間後牆中央留空，因為維修間任務要玩家自己放公會維修台；鍛造棚中央留空給鐵砧與熔爐。爐火是點著的營火 | `scripts/build_forge.py` |
 | `schematics/eg_guild_hall.nbt` | 公會總部，由「建築兌換」發放，固定收 1 張券，Ch1 會送那一張（2026-12-23 取代 `eg_guild_hq`）。寬約是舊總部的 3/4（Project Maintainer 2026-12-22）；大廳中央 5×5 的石磚地留給 Waystone，兩翼留空；兩座塔是圓塔（Project Maintainer 2026-12-22）；入口是沒有門的拱門；老虎窗只是裝飾 | `scripts/build_guild_hall.py` |
+
+| `schematics/eg_warehouse.nbt` | 公會倉庫。整間全空，門口右邊的木平台留給青蛙港 | `scripts/build_warehouse.py` |
+| `schematics/eg_trophy_hall.nbt` | 戰利品殿堂。後牆整面不開窗、不立柱，留給玩家掛頭；屋頂三顆羊毛龍頭 | `scripts/build_trophy_hall.py` |
+| `schematics/eg_relic_house.nbt` | 遺物鑑定所。屋脊上的紫水晶塊 | `scripts/build_relic_house.py` |
+| `schematics/eg_tavern.nbt` | 酒館，兩層樓高的單一大廳。公告板上的告示牌是空白的 | `scripts/build_tavern.py` |
+| `schematics/eg_cottage.nbt`、`eg_townhouse.nbt` | 小屋、兩層住宅，傢俱由玩家擺 | `scripts/build_cottage.py`、`scripts/build_townhouse.py` |
+| `schematics/eg_farmhouse.nbt` | 農莊與圍好的田。加農炮不能放水，水溝是空的，玩家自己倒水、鋤地、播種 | `scripts/build_farmhouse.py` |
+| `schematics/eg_windmill.nbt` | 風車，葉片是固定的方塊；要會轉就拆掉葉片，換上 Create 的風車軸承 | `scripts/build_windmill.py` |
+| `schematics/eg_well.nbt`、`eg_lamp_single.nbt`、`eg_lamp_double.nbt`、`eg_bridge.nbt`、`eg_dock.nbt` | 水井、路燈、石橋、碼頭，併成「聚落零件包」一次換齊 | `scripts/build_town_parts.py` |
+
+2026-12-23 這批都由「建築兌換」發放，照 rena 畫的預覽圖做。木骨架、斜屋頂、窗門這些共用的部分在 `scripts/timber_house.py`，新建築先看它。
 
 ## 6. 使用中的舊藍圖
 

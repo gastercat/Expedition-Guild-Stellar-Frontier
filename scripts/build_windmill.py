@@ -43,10 +43,10 @@ def build():
                     else:
                         b.put(x, y, z, base_block(x, z) if y == 1 else CREAM)
                 b.log(x, top, z, "x" if z in (a, e) else "z")
-        for x in (a, e):
-            b.beam_end(x, top, e + 1, "south") if top != 15 else None
+        for x in (a, e) if top != 15 else ():         # the roof covers the last ones
+            b.beam_end(x, top, e + 1, "south")
             b.beam_end(x, top, a - 1, "north")
-        for z in (a, e):
+        for z in (a, e) if top != 15 else ():
             b.beam_end(a - 1, top, z, "west")
             b.beam_end(e + 1, top, z, "east")
 
@@ -71,6 +71,7 @@ def build():
     for x in (C - 1, C + 1):
         for y in (1, 2, 3, 4):
             b.log(x, y, front)
+        b.beam_end(x, 5, front + 1, "south")
         b.lantern(x, 4, front + 1, True)
     for x in range(C - 1, C + 2):
         b.stairs(x, 0, front + 1, "stone_brick_stairs", "north")
@@ -85,9 +86,8 @@ def build():
 
     # ---- ladders: each stands against a post, as the walls step inwards
     for x, z, low, top in ((C, 1, 1, 5), (C + 1, 2, 6, 10)):
-        for y in range(low, top):
-            b.log(x, y, z)
         for y in range(low, top + 1):
+            b.log(x, y, z)
             b.put(x, y, z + 1, "ladder", facing="south", waterlogged="false")
     b.lantern(C, 4, C, True)
     b.lantern(C, 9, C + 1, True)
@@ -106,6 +106,7 @@ def build():
 
     for inset, low, top in STEPS:
         b.air_inside(inset + 1, low, inset + 1, SIZE - 2 - inset, top - 1, SIZE - 2 - inset)
+    b.join()
     return b
 
 

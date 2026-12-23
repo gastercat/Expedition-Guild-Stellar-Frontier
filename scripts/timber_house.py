@@ -120,7 +120,10 @@ class House(Build):
             self.put(x, mine, z, full)
             self.put(x, mine - 1, z, "spruce_planks")
             return
-        self.stairs(x, mine, z, steps, inward)
+        if steps.startswith("mcwroofs:"):             # shaped like stairs, but never waterlogged
+            self.put(x, mine, z, steps, facing=inward, half="bottom", shape="straight")
+        else:
+            self.stairs(x, mine, z, steps, inward)
         if d < reach:
             if wall:                                  # a stair here would leave a hole in the wall
                 self.put(x, mine - 1, z, "spruce_planks")
@@ -194,3 +197,7 @@ class House(Build):
             for x in range(middle - reach + 1, middle + reach):
                 for z in range(self.z1, face):
                     self.air_inside(x, 1, z, x, self.height(x, z) - 2, z)
+
+    def save(self, path):
+        self.join()
+        super().save(path)

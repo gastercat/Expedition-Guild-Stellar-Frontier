@@ -122,9 +122,9 @@ ROW_HEIGHT = 3.2
 MAX_BOXES = 5          # 加農炮六個面，留一面給玩家操作
 SLOTS = 27
 SHOTS_PER_GUNPOWDER = 400
-STACK_16 = {"minecraft:blue_banner"}
+STACK_16 = {"minecraft:blue_banner", "minecraft:birch_sign"}
 # 方塊名稱跟物品名稱不同的。
-ITEM_OF = {"minecraft:blue_wall_banner": "minecraft:blue_banner"}
+ITEM_OF = {"minecraft:blue_wall_banner": "minecraft:blue_banner", "minecraft:birch_wall_sign": "minecraft:birch_sign"}
 
 
 # ------------------------------------------------------------------ 讀藍圖

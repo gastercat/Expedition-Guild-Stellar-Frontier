@@ -168,4 +168,6 @@ PARTS = {"well": well, "lamp_single": lambda: lamp(False), "lamp_double": lambda
 
 if __name__ == "__main__":
     for name, make in PARTS.items():
-        make().save(os.path.normpath(os.path.join(HERE, "..", "schematics", f"eg_{name}.nbt")))
+        b = make()
+        b.join()
+        b.save(os.path.normpath(os.path.join(HERE, "..", "schematics", f"eg_{name}.nbt")))
