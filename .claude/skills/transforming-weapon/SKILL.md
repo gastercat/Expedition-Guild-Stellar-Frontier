@@ -81,6 +81,7 @@ python3 scripts/art/build_triform.py .claude/art-briefs/vanguard_triform_forms.w
 - 右鍵用 `ItemEvents.rightClicked`，再交給 `skCast(玩家, 物品, 動作名, 冷卻, 打擊)`。它會上冷卻、通知附近的 client 播動作，並在第 10 tick 確認武器沒換才出手。
 - 新技能要在 `SK_BUSY` 填動作長度，這段時間不能切換型態。數值集中在檔案頂端的常數。
 - **要按住右鍵的型態（碎星的格擋）不能把技能冷卻放在自己身上**：原版不讓冷卻中的物品被使用，連格擋一起擋掉。冷卻改掛在替身物品上（startup 的 `EG_FORM_COOLDOWN_ITEM`），輪盤與切換鎖都讀它；KubeJS 的劍用 `useAnimation('block')` 只拿得到姿勢，擋傷害要自己在 `EntityEvents.hurt` 取消（`skGuardHit`）。
+- 要幫技能加刀光，動作定案後照 [`/slash-effect`](../slash-effect/SKILL.md)。
 - 同一個型態有第二招時（晨昏絕響），冷卻記在玩家狀態裡，不要搶物品冷卻。
 - 假玩家對所有傷害免疫，受傷事件不會觸發；探針直接呼叫判定函式（`zz_guard.js`）。
 - 每一招要在「存充能、花充能、控場」裡有明確的位置，不要跟現有的重複：
