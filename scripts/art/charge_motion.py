@@ -20,6 +20,8 @@ from math import cos, pi, sin
 
 import numpy as np
 
+from cannon_sounds import SHOT_ONLY, TIMES
+
 STEP = 3
 READY = 141                        # ticks until all of it is up, a multiple of STEP
 ROUND = 120                        # ticks after which every turn is back where it was
@@ -38,8 +40,7 @@ LIGHTS = {'orb': 20, 'beam_core': 21, 'gather': 22, 'halo': 23, 'beam': 24, 'bea
 PARTS = {'hull': 10, 'turn': 11, **{f'wing_{i}': 11 + i for i in range(1, 7)}, 'orb': 20, 'beam_core': 21, 'outer': 2, 'inner': 3, 'orbits': 4, 'flow': 5,
          **{n: k for n, k in LIGHTS.items() if k > 21}}
 GONE = .001
-SOUNDS = {0: ('block.beacon.activate', .6), 18: ('block.end_portal.spawn', 1.4), 42: ('block.piston.extend', .5), 57: ('block.piston.extend', .6),
-          66: ('block.beacon.ambient', .8), 96: ('block.beacon.power_select', .7), 126: ('block.respawn_anchor.charge', .6)}
+NEAR, FAR = 70, 190                # blocks: full loudness up to here, softer up to there
 
 
 def smooth(t, start, length):
@@ -136,7 +137,7 @@ def nbt(p):
 def functions(wheel):
     """Name to text. wheel: how far behind the origin the wings stand, in blocks."""
     last = READY + ROUND
-    out = {'clear': 'kill @e[type=item_display,tag=egsf_fs]\n' + ''.join(f'schedule clear egsf_probe:{way}/{t}\n' for way in ('step', 'shot') for t in range(STEP, last + STEP, STEP))}
+    out = {'clear': 'kill @e[type=item_display,tag=egsf_fs]\n' + ''.join(f'stopsound @a master egsf_probe:cannon.{n}\n' for n in TIMES) + ''.join(f'schedule clear egsf_probe:{way}/{t}\n' for way in ('step', 'shot') for t in range(STEP, last + STEP, STEP))}
     summon = [f'summon item_display ~ ~ ~ {{Tags:["egsf_fs","egsf_fs_{part}"],view_range:8f,item:{{id:"{ITEM}",Count:1b,tag:{{CustomModelData:{model}}}}},{nbt(pose(part, 0, wheel))}}}'
               for part, model in PARTS.items()]
     for name, way in (('charge', 'step'), ('fire', 'shot')):
@@ -158,11 +159,13 @@ def functions(wheel):
 def sounds(t, shot):
     """What is heard at tick t, and the flash at the muzzle."""
     at = 'execute as @e[type=item_display,tag=egsf_fs_hull,limit=1] at @s'
-    play = lambda name, pitch: f'{at} run playsound minecraft:{name} master @a[distance=..160] ~ ~ ~ 10 {pitch}'
-    out = [play(*SOUNDS[t])] if t in SOUNDS else []
-    if shot and t == SHOT - 9:
-        out.append(play('block.respawn_anchor.deplete', .5))
+    out = []
+    if shot and t == SHOT - 3:                                               # nothing at all, for a moment
+        out.append(f'{at} run stopsound @a[distance=..{FAR}] master egsf_probe:cannon.hum')
+    for name, start in TIMES.items():
+        if t == start and (shot or name not in SHOT_ONLY):
+            out += [f'{at} run playsound egsf_probe:cannon.{name} master @a[distance={who}] ~ ~ ~ {loud} 1 {loud}'
+                    for who, loud in ((f'..{NEAR}', 1), (f'{NEAR}.01..{FAR}', .5))]
     if shot and t == SHOT:
-        out += [play(*k) for k in (('entity.warden.sonic_boom', .6), ('entity.lightning_bolt.thunder', .7), ('entity.generic.explode', .5))]
         out += [f'{at} positioned ^ ^ ^{FOCUS} run particle minecraft:{p} force' for p in ('flash ~ ~ ~ 1 1 1 0 6', 'end_rod ~ ~ ~ 3 3 3 .9 160')]
     return out

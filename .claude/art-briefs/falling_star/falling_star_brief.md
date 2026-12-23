@@ -36,6 +36,7 @@ python3 -I scripts/art/build_falling_star.py --preview .claude/art-briefs/fallin
 - **蓄力、刻紋、夜燈**（2026-12-24）：都要做，先做蓄力。
 - **蓄力節奏**（2026-12-24）：約 7 秒，Project Maintainer 在遊戲裡看過，確認可以。
 - **光線**（2026-12-24）：做特效時多加光線。
+- **音效**（2026-12-24）：變形與開火不用原版音效，要有龐大武器的感覺。
 - **質感**（2026-12-24）：純色看起來像塑膠，要有層次。
 
 ## Claude 的提議，還沒定案
@@ -77,6 +78,7 @@ python3 -I scripts/art/build_falling_star.py --probe falling_star_probe.zip
 
 - **動作**：測試包同時是資料包，也放進世界的 `datapacks`，再用 `/function egsf_probe:charge` 播放、`/function egsf_probe:clear` 清掉。砲拆成機身、轉盤與六片翼，每 3 tick 給一次姿勢，中間由玩家端補。算過翼的鉸鏈最多偏 0.13 格。一次只能有一座。
 - **發射（每個姿勢在遊戲裡看過，還沒看過連續播放）**：`/function egsf_probe:fire` 播整段蓄力再發射一次。光球縮小 → 光束射出，長 170 格 → 砲身後退 5 格再歸位 → 衝擊環往前擴大 → 光球慢慢長回來，回到持續轉動。蓄力時另有魔法陣的光芒、後方直立光柱，以及吸進砲口的光絲。整套共 21 個 `item_display`。
+- **音效**：[`cannon_sounds.py`](../../../scripts/art/cannon_sounds.py) 合成八段，沒有用別人的素材。只在產生測試包時輸出，需要 `ffmpeg`。立體聲在遊戲裡不分遠近，所以 70 格內全音量、到 190 格一半，由指令決定。用遊戲同版的 `stb_vorbis` 解碼過；Project Maintainer 還沒試聽。
 - **夜燈**：機身的 `Ka` 是 0.2，夜裡不會全黑；燈旁邊的面是 0.55，燈與能量是 1。
 - **整套的幀數**（21 個實體，Apple M4，平坦世界）：蓄滿與發射時約 250～265，沒有砲時約 625。拆件沒有比較慢；進世界後的前一分鐘左右數字都偏低，要等穩定再量。
 

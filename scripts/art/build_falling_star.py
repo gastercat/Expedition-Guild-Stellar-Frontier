@@ -5,7 +5,8 @@
 Writes falling_star.obj, .mtl and .png to .claude/art-briefs/falling_star/, outside
 the pack: the shape is settled, but nothing in the game loads it yet. What was
 decided and what is left is in falling_star_brief.md in that folder. Needs
-numpy, and Pillow for the preview and the probe.
+numpy, Pillow for the preview and the probe, and ffmpeg for the probe's sounds
+(cannon_sounds.py).
 
 --probe writes a resource pack that shows the model in the game, on a vanilla
 item (PROBE_ITEM with CustomModelData 1), so that a test needs no change to the
@@ -55,6 +56,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mesh_paint import paint  # noqa: E402
+import cannon_sounds  # noqa: E402
 import charge_motion  # noqa: E402
 import energy_flow  # noqa: E402
 import light_effects  # noqa: E402
@@ -646,6 +648,9 @@ def probe(path):
     files[f'{root}/models/item/energy_flow.mtl'] = (OUT / 'energy_flow.mtl').read_text().replace('energy_flow.png', 'egsf_probe:item/energy_flow')
     files[f'{root}/textures/item/energy_flow.png'] = (OUT / 'energy_flow.png').read_bytes()
     files[f'{root}/textures/item/energy_flow.png.mcmeta'] = energy_flow.mcmeta()
+    for n, x in cannon_sounds.sounds().items():
+        files[f'{root}/sounds/cannon/{n}.ogg'] = cannon_sounds.ogg(x)
+    files[f'{root}/sounds.json'] = json.dumps({f'cannon.{n}': {'sounds': [f'egsf_probe:cannon/{n}']} for n in cannon_sounds.TIMES})
     for part, number in charge_motion.LIGHTS.items():
         files[f'{root}/models/item/light_{part}.json'] = json.dumps({
             **(flat if part in light_effects.SOLID else glass), 'model': 'egsf_probe:models/item/light_effects.obj',
