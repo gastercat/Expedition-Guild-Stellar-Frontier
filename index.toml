@@ -158,7 +158,7 @@ hash = "07caf93b71e246ddf24a87a9ae0bd3c20a2039fbdb80abb8f5b396928dfedd87"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/stolen_arms.snbt"
-hash = "ac7a210c54e587ae87e440a7f7e33fd755815ba0adfbad1f76134fbb8e5c1d05"
+hash = "87001d2589c757f1cd7d3feda0d57bdf30d8f374d1b8417d55f47b9e0a653c32"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -322,11 +322,11 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "cc204a7f9102ee7c1ac9d16d9bfb773167f55f5977789f39b2594da9f794c35f"
+hash = "04b41685dea12d625951d4dc41f844bab0ee465bdd0045d6753bd94764ffa0c1"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "dded75b88b144ace3d965c161795a1e7fd83b15b926e4d86f4d0ad9765fa7420"
+hash = "3b4d2f7ab34ceff4e02ebce96b66c18f3165d0a34306e34933133068ac628978"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_counter_engineering_model.json"
@@ -593,8 +593,32 @@ file = "kubejs/assets/egsf/models/item/npc/smith_head_listen.json"
 hash = "3284d833adf1a7a82166ccdf908d2c807a6bb5ddf37b94d72d5f084f0843c52d"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/prowler_turret_base_model.json"
+hash = "1652cde67d942edca47c50419cce132310d66346357f71ecff5488725f34e5c7"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/prowler_turret_head_model.json"
+hash = "fe9f2ba6e83b6e72ca8666e73caaa51e9bf4410de0df7223b3b10ed78f9d2545"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/prowler_turret_lamp_model.json"
+hash = "2aee81325905ea9a155344ceb93a402f4b4201fce8080ce4cd31c11b949e7c1c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/prowler_turret_missile_model.json"
+hash = "b7c8536ec9f374e2ec46babcb82c299ba8d9e998fa1f8e522901afd0292b5286"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/prowler_turret_model.json"
+hash = "79ec1e6bdd7e5d7b57198130c9ecb7a93be8b94f62754b57b623efbce7a443bb"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/repair_hammer.json"
 hash = "232f80df271606d83289334b41ebc05698dd8483ff49d577b22a209b6e9e611b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/soul_lantern_model.json"
+hash = "f5d2cb1c3d143f47897daf4155476b54d3cb3ff66e0fd7c1e0a46496e6518b64"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/thunder_bow.json"
@@ -1805,6 +1829,14 @@ file = "kubejs/assets/egsf/textures/block/transform_bench_wheel.png.mcmeta"
 hash = "0476a5c396e06e18f6268c70cad7b2dd46d1cafa946d33590da7b5562d0ffda7"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/effect/soul_burst.png"
+hash = "0be56489cca285d64c1bb74b996db216176702666784c8659a84a07e511fdc7f"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/soul_wisp.png"
+hash = "907f91edaee3caf99dd5a72bbf23d0683199496f506a920797ab04587c94bd34"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/effect/star_slash_dawn.png"
 hash = "57ad279b89500ab47ae9153eaea2529b97729115bf90c06a578635392558a7d8"
 
@@ -2101,6 +2133,10 @@ file = "kubejs/assets/egsf/textures/item/prowler_feeder.png"
 hash = "aa51051c9ee89a5f9ce241737f0163fbf3879a5f1b9d36688f1c1e31362c86b8"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/prowler_turret.png"
+hash = "b510f81abdf117ff9ae1478953b54f300f39bef55e31e0170dd9eb594393aeab"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/rare_arms_shard.png"
 hash = "fad700e31fa93a266f6eb9977e20ae8a0ed7a71ff578f2982bea5686b69eb35f"
 
@@ -2135,6 +2171,18 @@ hash = "8600ddaea6bafaa043f9500bbe152184a7c342fdb9a050caba2a34ed27293dbb"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/shelf_seal_tidefire.png"
 hash = "66997dc593876fd89e690d9b1de8bbb63ab664b03868a6578f2f33f6ed81b965"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/soul_lantern.png"
+hash = "a3d8b5f2bee30ec31b969c76e49c947dd69c1e51310baaa68eccff604aaa6e8a"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/soul_lantern_core.png"
+hash = "9faac087456d5c79a25e03f367e0dd3dd3bd3cdde6025495b7188aa945202231"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/soul_lantern_core.png.mcmeta"
+hash = "a13695c99e26d22baef4caa3fa7283578b579f861f346c153499ca66a99aa0f1"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/soulfire_ember.png"
@@ -2797,12 +2845,20 @@ file = "kubejs/client_scripts/eg_loot_beam_tiers.js"
 hash = "16aa9248a67e3c6e410b6f7302a38866090469fabd8e53ebdfa4af3f3b70332b"
 
 [[files]]
+file = "kubejs/client_scripts/eg_prowler_turret.js"
+hash = "4f86fbd20401f4fa221c4e007982170fec005f1d7e57b080d7e4c81ac1b6a6b8"
+
+[[files]]
 file = "kubejs/client_scripts/eg_repair_bench_scene.js"
 hash = "ac0e48f34fd2c376fcb69148ef754112796e4ce7ce2da82f44388a830888d092"
 
 [[files]]
 file = "kubejs/client_scripts/eg_repair_bench_sparkle.js"
 hash = "53020bfeff978fc16202845e6e8ebd54c37b26d535c362557d26dd3c9a8fbeb2"
+
+[[files]]
+file = "kubejs/client_scripts/eg_soul_lantern.js"
+hash = "0e2914028f808fc594b06b2c1e3a764e96e81dc1e44c23f98fd7d0093f4596ec"
 
 [[files]]
 file = "kubejs/client_scripts/eg_spyglass_tooltip.js"
@@ -4389,6 +4445,10 @@ file = "kubejs/server_scripts/eg_maid_combat.js"
 hash = "f3b532add66e2813c25f3c8bdc8410bdfe1f77dc3a0395524daacc6068f29097"
 
 [[files]]
+file = "kubejs/server_scripts/eg_prowler_turret.js"
+hash = "3a6a4f160c14c22362d74e8c850fe751400f0f39e7cc3d6032799504ddaaed88"
+
+[[files]]
 file = "kubejs/server_scripts/eg_pvp_toggle.js"
 hash = "4f441b37c1c7069661deb55fd350b361f63a5908bae3bbc9468c116305ed69ba"
 
@@ -4415,6 +4475,10 @@ hash = "4ddc59ef48a23dd1892f95a8c9f1c98b1c4d638bfc89f2cb9bee956443de6f4a"
 [[files]]
 file = "kubejs/server_scripts/eg_simplyswords_gates.js"
 hash = "24e15a36f74d0bf9a2357d62ff43964ec610b141c0ee5ebe9ffcccfa5ac0b51c"
+
+[[files]]
+file = "kubejs/server_scripts/eg_soul_lantern.js"
+hash = "b442553c9529b44bf7a14b4f92586752baab3c949441190b1f266c3fd606cb72"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stages.js"
@@ -4577,6 +4641,10 @@ file = "kubejs/startup_scripts/eg_lc_simplify.js"
 hash = "c0f08c120a2c1377914cceb91f3baeb3c62e73a5d13532d2ca9d6c96bf99a637"
 
 [[files]]
+file = "kubejs/startup_scripts/eg_prowler_turret.js"
+hash = "4bf1a1a46cef25f022e3f6994a32037132116019c536599892af33fd0df1e9c8"
+
+[[files]]
 file = "kubejs/startup_scripts/eg_reforge_rules.js"
 hash = "e829a3118013bbb0207e4c5e417c9c37dd24352fa06d2dcf37b779f62074c4b1"
 
@@ -4595,6 +4663,10 @@ hash = "0125db1809d1944e6fe622e07a527be7d3387b37b88385b871a307a6e88fb660"
 [[files]]
 file = "kubejs/startup_scripts/eg_sniffer_lightning.js"
 hash = "6132109610f8e1b8a261b1d9f07ae9278e4749dfe47df23cd102792215449f96"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_soul_lantern.js"
+hash = "33fd5cb36b0031a743cd309983e50cd6323ccb98d61819bbd0f782874ab88cf2"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_star_coin.js"
@@ -4654,7 +4726,7 @@ hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "799a12423b488dec81a36df199b8c5a5aea223e993646dd63e7ea439321faa1a"
+hash = "5e99a32c274221fcd9ee8b1896cc954abcfcabe1f392b50f5cd1bb65a648561f"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"

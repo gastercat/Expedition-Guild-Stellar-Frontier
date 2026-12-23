@@ -144,7 +144,7 @@
 
 ## 失竊軍械（「公會設施」群組）
 
-`chapters/stolen_arms.snbt` 與 `kubejs/data/egsf/loot_tables/stolen_arms/`，由 `scripts/build_stolen_arms.py` 產生（2026-12-14，只改 script）。打完 Ch5 終章開放。公會戰備箱（Ch5、Ch6）右鍵開箱，先抽職業再抽裝備；公會特許券 10 張換自己職業自選一件，Ch6 的要打完 Ch6 終章；稀有軍械碎片 3 枚右鍵抽稀有混池，由 Ch6 版的失竊軍械、焰魔、獄髓巨獸的討伐令掉（25%）。戰備箱與特許券來自兩張可重複的討伐令：Ch5（10 枚星輝幣，頭目提洛斯）與 Ch6（15 枚，頭目徘徊者，要打完 Ch6 終章）。頭目材料可以打造雙持 MAC10 與 MG3。設計見 [`11`](design/11_EGSF_Guild_Arsenal.md) §5。
+`chapters/stolen_arms.snbt` 與 `kubejs/data/egsf/loot_tables/stolen_arms/`，由 `scripts/build_stolen_arms.py` 產生（2026-12-14，只改 script）。打完 Ch5 終章開放。公會戰備箱（Ch5、Ch6）右鍵開箱，先抽職業再抽裝備；公會特許券 10 張換自己職業自選一件，Ch6 的要打完 Ch6 終章；稀有軍械碎片 3 枚右鍵抽稀有混池，由 Ch6 版的失竊軍械、焰魔、獄髓巨獸的討伐令掉（25%）。戰備箱與特許券來自兩張可重複的討伐令：Ch5（10 枚星輝幣，頭目提洛斯）與 Ch6（15 枚，頭目徘徊者，要打完 Ch6 終章）。頭目材料（各 4 份，任務可重複）：銃士打造雙持 MAC10 與 MG3，前鋒學殘月與落日，奧術師打造長夜守燈（`egsf:soul_lantern`）與獸鳴哨衛（`egsf:prowler_turret`，2026-12-24）。設計見 [`11`](design/11_EGSF_Guild_Arsenal.md) §5。
 
 ## 三職業
 

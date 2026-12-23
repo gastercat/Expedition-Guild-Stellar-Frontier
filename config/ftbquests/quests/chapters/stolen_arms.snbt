@@ -224,6 +224,68 @@
 	}, {
 		can_repeat: true
 		dependencies: ["5B00000000000001"]
+		description: ["提洛斯開門的那天晚上，有一整班守夜的人沒有回來。後來發現他們沒走遠，只是找不到路。奧術院做了一盞燈，想帶他們回家，結果他們說不急，先幫你擋一下。帶 4 枚叛焰魂燼過來，裡面還有幾位等著上班。", "", "拿著它施法，會點亮一縷魂，最多六縷。你或 12 格內的隊友挨打時，魂會飛過去擋一下，然後熄滅。想主動出擊就&l蹲下按右鍵&r，把魂全部放出去，不用擔心，過一會兒他們會自己回來打卡。", "", "右鍵可以直接施法。燈收起來，或太久沒施法，魂就會散。這張單可以重複交。"]
+		hide_dependency_lines: true
+		icon: "egsf:soul_lantern"
+		id: "5B00000000070000"
+		rewards: [{
+			id: "5B00000000070001"
+			item: "egsf:soul_lantern"
+			team_reward: true
+			type: "item"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "5B00000000070002"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			count: 4L
+			id: "5B00000000070003"
+			item: "egsf:soulfire_ember"
+			title: "交出 4 個叛焰魂燼"
+			type: "item"
+		}]
+		title: "奧術院：長夜守燈 · 歸魂"
+		x: -0.8d
+		y: 0.8d
+	}, {
+		can_repeat: true
+		dependencies: ["5B00000000000001", "6D10000000000015"]
+		description: ["徘徊者背上那門砲，拆下來之後還會自己找東西瞄準。工程部說那是殘留電流，奧術院說那是殘留脾氣，兩邊吵了一個下午，最後決定幫它裝三隻腳。帶 4 組供彈機過來，它現在吃魔力，不吃鐵了，應該吧。", "", "對著平坦的地面按&l右鍵&r放下，它會守一分鐘，自己射附近的怪。在它 12 格內用法術書施法就是裝彈，八格燈全亮就齊射飛彈，隊上其他奧術師也能幫忙裝。&l蹲下按右鍵&r收回。", "", "一個人一座，走太遠它會自己收工。很適合守城。這張單可以重複交。"]
+		hide_dependency_lines: true
+		icon: "egsf:prowler_turret"
+		id: "5B00000000080000"
+		rewards: [{
+			id: "5B00000000080001"
+			item: "egsf:prowler_turret"
+			team_reward: true
+			type: "item"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "5B00000000080002"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			count: 4L
+			id: "5B00000000080003"
+			item: "egsf:prowler_feeder"
+			title: "交出 4 個徘徊者供彈機"
+			type: "item"
+		}]
+		title: "奧術院：獸鳴哨衛 · 齊鳴"
+		x: 0.8d
+		y: 0.8d
+	}, {
+		can_repeat: true
+		dependencies: ["5B00000000000001"]
 		description: ["不想賭運氣的，10 張公會特許券換一件第 5 章的前鋒武器，款式自己挑。數值跟箱子開出來的一樣。這張單可以一直交。", "", "券是從隊伍裡按交出的那個人身上收的，所以請要領的人自己交、自己領。"]
 		hide_dependency_lines: true
 		icon: {Count:1,id:"simplyswords:stormbringer",tag:{AttributeModifiers:[{Amount:18.00d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_stolen_arms_0",Operation:0,Slot:"mainhand",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.40d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_stolen_arms_1",Operation:0,Slot:"mainhand",UUID:[I;770002,88124,-99121,55311]}]}}
