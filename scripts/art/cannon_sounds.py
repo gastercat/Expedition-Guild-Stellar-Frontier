@@ -24,7 +24,7 @@ import numpy as np
 RATE = 44100
 TIMES = {'open': 0, 'emerge': 18, 'wings': 42, 'spin': 60, 'hum': 144, 'inhale': 144, 'fire': 156, 'cool': 207}
 SHOT_ONLY = ('inhale', 'fire', 'cool')
-LOUD = {'open': .3, 'emerge': .44, 'wings': .5, 'spin': .4, 'hum': .22, 'inhale': .42, 'fire': .97, 'cool': .3}     # peak: the shot is far above the rest
+LOUD = {'open': .3, 'emerge': .44, 'wings': .5, 'spin': .4, 'hum': .22, 'inhale': .42, 'fire': .97, 'cool': .5}     # peak: the shot is far above the rest
 DENSE = {'emerge': 1.6, 'wings': 1.8, 'spin': 1.5, 'fire': 4.5}      # how much the quiet parts are pulled up
 
 
@@ -164,18 +164,18 @@ def make_inhale():
 
 
 def make_fire():
-    t = clock(4.2)
+    t = clock(6)
     crack = band(noise(len(t), 80), 500, 9000) * np.exp(-t * 38) * 1.5
     blast = drive(sweep(27 + 150 * np.exp(-t * 13)) * np.exp(-t * 1.5) * 1.6, 3) * 1.5
     punch = drive(band(noise(len(t), 81), 40, 420) * np.exp(-t * 5.5), 2.5) * 1.1
-    on = env(t, (0, 0), (.04, 1), (1.7, .9), (2.4, 0), (4.2, 0))             # the beam is there for 48 ticks
+    on = env(t, (0, 0), (.04, 1), (1.7, .9), (2.4, 0), (6, 0))               # the beam is there for 48 ticks
     tear = band(noise(len(t), 82), 160, 3200) * (.7 + .3 * sweep(27 + 6 * np.sin(5 * t)))
     core = drive(sum(sweep(f * (1 - .1 * t / 2.4) + 1.5 * np.sin(2 * np.pi * 9 * t)) / (1 + .4 * k) for k, f in enumerate((49, 73.6, 98.4, 147.5, 294, 441))), 2.4)
     hiss = band(noise(len(t), 83), 2500, 9000) * .3
     x = crack + blast + punch + (tear * 1.5 + core * .7 + hiss) * on
-    for at, level in ((.42, .5), (.93, .33), (1.7, .2)):                     # it comes back from the hills
+    for at, level in ((.42, .5), (.93, .33), (1.7, .24), (2.75, .19), (4.1, .13)):      # it comes back from the hills
         put(x, band(blast + punch, 25, 380)[:int(1.6 * RATE)] * level, at)
-    return hall(drive(x * .55, 1.5), 4.6, 1.1, 84, 2600, .05)
+    return hall(drive(x * .55, 1.5), 8.5, 1.35, 84, 2600, .05)
 
 
 def make_cool():
