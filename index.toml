@@ -197,10 +197,6 @@ file = "config/immersive_armors.json"
 hash = "ea926568a30cc4c97dd9d88861997d6cc7fe7d52bae9488024b54c21c8242157"
 
 [[files]]
-file = "config/itemborders-common.toml"
-hash = "dd234c676a1bd07c96da6ac5dbdb500852f006ac927c1b724e3698d89c16849d"
-
-[[files]]
 file = "config/lightmanscurrency-client.txt"
 hash = "216601f990ace6b2cedbe8cf1777caf7820f3f357c046c61a69ca414fa8afd4a"
 
@@ -2826,7 +2822,7 @@ hash = "db7dbfcd5a86a50b48b77cd03c1d120c7956c7152836e2b9b2152e1cbc7f82c7"
 
 [[files]]
 file = "kubejs/client_scripts/eg_tier_slots.js"
-hash = "9494b6fc1908229004790e2e4582a670f04c49ae1d2416bc86a224cb0c6fded8"
+hash = "9c2d2063b5982ea6b1762c165b686795da39eee0329b7678a63300da5eac77e3"
 
 [[files]]
 file = "kubejs/client_scripts/eg_toms_storage_jei.js"
@@ -4983,11 +4979,6 @@ metafile = true
 [[files]]
 file = "mods/isskjs.pw.toml"
 hash = "1e8e691915b013a46a67081f28014cbcbd6c54e8829f7f1b62360ce30e0b46a7"
-metafile = true
-
-[[files]]
-file = "mods/item-borders.pw.toml"
-hash = "5a10f11c440c870239753bae8f488ca6c251bfaf6967b55cf8666c778c333da4"
 metafile = true
 
 [[files]]

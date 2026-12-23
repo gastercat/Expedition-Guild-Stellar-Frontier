@@ -1,8 +1,8 @@
 // Expedition Guild: a drawn, moving frame round the slot of guild gear
 //
 // One picture for each rank letter (Project Maintainer, 2026-12-24), over every
-// inventory screen and the hotbar. Before this Item Borders drew lines of one
-// colour from a list in config/itemborders-common.toml.
+// inventory screen and the hotbar. They took the place of the mod Item Borders,
+// which drew lines of one colour.
 //
 // Weapons and armor: their chapter in global.EG_GEAR (eg_weapon_penalty.js),
 // the same the 裝備等級 on the tooltip comes from, so the two cannot drift.
