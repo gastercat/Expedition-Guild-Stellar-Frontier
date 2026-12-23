@@ -138,7 +138,7 @@ hash = "310285ef4e0481c816e092b48244c3ae0990f9b301a05c0840db09e00a3f864f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/exchange.snbt"
-hash = "a8ed3fd82a289e21673cd633a6da7588c3012444b259f2281c6544916db0f184"
+hash = "38b448f3c784e2ed481adf8cace9e9c263a8008b5ccb469b48b4c6aa3ecad5cc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/facilities.snbt"
@@ -4834,7 +4834,7 @@ hash = "d65c52393881ae75dc9e8aa0bbffd54883ffb766d8645cd9b3c359d90e4f1ca6"
 
 [[files]]
 file = "schematics/eg_cottage.nbt"
-hash = "d4cd68993615c74edecff71ec07b7825c91b16d79548a3fb3947e1d203452098"
+hash = "8183c6be01d0663403000499bfbead7bde2996f0b0c3b7451662fd95ad9afe5a"
 
 [[files]]
 file = "schematics/eg_defense_post.nbt"
@@ -4846,7 +4846,7 @@ hash = "872c7f6f6c5077e3acd8924bfe5c04957409d2924de0c2415eac0e39ddee550d"
 
 [[files]]
 file = "schematics/eg_farmhouse.nbt"
-hash = "c0e12a98cb662eb0862e7c66a8b59f7e5023febfaf57ced59992c0c766f816a2"
+hash = "8f58ecafb484f593f036234b59fd83127c4ede66dd3be114a7761f5895c9bc12"
 
 [[files]]
 file = "schematics/eg_forge.nbt"
@@ -4882,7 +4882,7 @@ hash = "edd86c19153c3c33811b8f502053f5bd0261f75b7b82643f964356bed56f5365"
 
 [[files]]
 file = "schematics/eg_townhouse.nbt"
-hash = "f080b8c66b281527122916dc80253684d6d632191f8100d5a63481a357dfe4f1"
+hash = "6eabe67008e5baee6756e0ffe7991572823aaf991a3fd76290e9a368393c9b16"
 
 [[files]]
 file = "schematics/eg_trophy_hall.nbt"
@@ -4890,7 +4890,7 @@ hash = "730d28968297e802c6903f25864980680b25c7f82c18a8d95b523267c0cc414a"
 
 [[files]]
 file = "schematics/eg_warehouse.nbt"
-hash = "87018aad45d9401fe348486455f302fbada4fdfd5ab1cf3f7b4d426833469b4f"
+hash = "6a75844943ff2fec7a8048e06b18bd530d29a05247c39c48c9c1e307f8e22caa"
 
 [[files]]
 file = "schematics/eg_well.nbt"
@@ -4914,7 +4914,7 @@ hash = "d65c52393881ae75dc9e8aa0bbffd54883ffb766d8645cd9b3c359d90e4f1ca6"
 
 [[files]]
 file = "schematics/uploaded/egsf/eg_cottage.nbt"
-hash = "d4cd68993615c74edecff71ec07b7825c91b16d79548a3fb3947e1d203452098"
+hash = "8183c6be01d0663403000499bfbead7bde2996f0b0c3b7451662fd95ad9afe5a"
 
 [[files]]
 file = "schematics/uploaded/egsf/eg_dock.nbt"
@@ -4922,7 +4922,7 @@ hash = "872c7f6f6c5077e3acd8924bfe5c04957409d2924de0c2415eac0e39ddee550d"
 
 [[files]]
 file = "schematics/uploaded/egsf/eg_farmhouse.nbt"
-hash = "c0e12a98cb662eb0862e7c66a8b59f7e5023febfaf57ced59992c0c766f816a2"
+hash = "8f58ecafb484f593f036234b59fd83127c4ede66dd3be114a7761f5895c9bc12"
 
 [[files]]
 file = "schematics/uploaded/egsf/eg_forge.nbt"
@@ -4958,7 +4958,7 @@ hash = "edd86c19153c3c33811b8f502053f5bd0261f75b7b82643f964356bed56f5365"
 
 [[files]]
 file = "schematics/uploaded/egsf/eg_townhouse.nbt"
-hash = "f080b8c66b281527122916dc80253684d6d632191f8100d5a63481a357dfe4f1"
+hash = "6eabe67008e5baee6756e0ffe7991572823aaf991a3fd76290e9a368393c9b16"
 
 [[files]]
 file = "schematics/uploaded/egsf/eg_trophy_hall.nbt"
@@ -4966,7 +4966,7 @@ hash = "730d28968297e802c6903f25864980680b25c7f82c18a8d95b523267c0cc414a"
 
 [[files]]
 file = "schematics/uploaded/egsf/eg_warehouse.nbt"
-hash = "87018aad45d9401fe348486455f302fbada4fdfd5ab1cf3f7b4d426833469b4f"
+hash = "6a75844943ff2fec7a8048e06b18bd530d29a05247c39c48c9c1e307f8e22caa"
 
 [[files]]
 file = "schematics/uploaded/egsf/eg_well.nbt"

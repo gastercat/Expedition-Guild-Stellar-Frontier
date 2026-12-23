@@ -28,6 +28,8 @@ def build():
         b.put(x, 0, FACE, "stone_bricks")
     b.fill(MID - 4, 0, Z1, MID + 4, 0, FACE, "polished_andesite")
     b.fill(MID - 4, 1, Z1, MID + 4, 4, FACE, "air")
+    for x in range(MID - 4, MID + 5):
+        b.stairs(x, 0, FACE + 1, "stone_brick_stairs", "north")
     for x in (MID - REACH, MID + REACH):
         b.put(x, 1, FACE, "cobblestone")
         for y in range(2, 5):
@@ -45,8 +47,8 @@ def build():
             b.window([(x, 3, z - 1), (x, 3, z), (x, 3, z + 1)], side)
 
     # ---- flags, beam ends, lanterns
-    for x in (MID - 1, MID, MID + 1):
-        b.guild_flag(x, 8 if x == MID else 7, FACE + 1, "south")
+    for x in (MID - 1, MID, MID + 1):                 # one higher and the eaves cut a corner off
+        b.guild_flag(x, 7, FACE + 1, "south")
     b.ends((0, 4, 22, 26), back, sides, lanterns=(4, 22))
     for x in (MID - REACH, MID + REACH):
         b.beam_end(x, 5, FACE + 1, "south")
@@ -54,7 +56,7 @@ def build():
     b.ties((5, 9, 17, 21), lantern_z=(4, 10))
 
     # ---- loading platform and a little stock
-    for x in range(19, 22):
+    for x in range(20, 23):
         for z in range(Z1 + 1, Z1 + 4):
             b.slab(x, 0, z, "spruce_slab", "top")
     for x, z, high in ((9, 12, 2), (9, 11, 1), (17, 12, 1)):

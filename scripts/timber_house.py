@@ -176,6 +176,8 @@ class House(Build):
         for i in range(x - half, x + half + 1):
             for k in range(z - half, z + half + 1):
                 for y in range(bottom, top + 1):
+                    if bottom and y < self.height(i, k) and 0 < i < self.x1 and 0 < k < self.z1:
+                        continue                      # a stack on the roof must not show in the room
                     stone = "cobblestone" if (i * 5 + y * 3 + k * 7 + i * y) % 6 == 0 else "stone_bricks"
                     self.put(i, y, k, "bricks" if y >= top - 1 else stone)
         if fire:

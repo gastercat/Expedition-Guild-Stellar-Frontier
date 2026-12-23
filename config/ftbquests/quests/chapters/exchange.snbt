@@ -429,7 +429,7 @@
 			type: "item"
 		}, {
 			id: "0700000000007002"
-			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:51b,Slot:0b,id:"minecraft:calcite"},{Count:64b,Slot:1b,id:"minecraft:stone_bricks"},{Count:51b,Slot:2b,id:"minecraft:stone_bricks"},{Count:64b,Slot:3b,id:"minecraft:spruce_planks"},{Count:16b,Slot:4b,id:"minecraft:spruce_planks"},{Count:46b,Slot:5b,id:"minecraft:deepslate_tiles"},{Count:34b,Slot:6b,id:"minecraft:glass_pane"},{Count:20b,Slot:7b,id:"minecraft:oak_button"},{Count:18b,Slot:8b,id:"minecraft:cobblestone"},{Count:12b,Slot:9b,id:"minecraft:lantern"},{Count:9b,Slot:10b,id:"minecraft:spruce_slab"},{Count:8b,Slot:11b,id:"minecraft:andesite"},{Count:5b,Slot:12b,id:"minecraft:cracked_stone_bricks"},{Count:4b,Slot:13b,id:"minecraft:barrel"},{Count:3b,Slot:14b,id:"minecraft:blue_banner"},{Count:6b,Slot:15b,id:"minecraft:gunpowder"}]},display:{Name:"{\"text\":\"建材箱：公會倉庫（2／2）\",\"color\":\"gold\",\"italic\":false}"}}}
+			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:51b,Slot:0b,id:"minecraft:calcite"},{Count:64b,Slot:1b,id:"minecraft:stone_bricks"},{Count:51b,Slot:2b,id:"minecraft:stone_bricks"},{Count:64b,Slot:3b,id:"minecraft:spruce_planks"},{Count:16b,Slot:4b,id:"minecraft:spruce_planks"},{Count:46b,Slot:5b,id:"minecraft:deepslate_tiles"},{Count:34b,Slot:6b,id:"minecraft:glass_pane"},{Count:20b,Slot:7b,id:"minecraft:oak_button"},{Count:18b,Slot:8b,id:"minecraft:cobblestone"},{Count:12b,Slot:9b,id:"minecraft:lantern"},{Count:9b,Slot:10b,id:"minecraft:spruce_slab"},{Count:9b,Slot:11b,id:"minecraft:stone_brick_stairs"},{Count:8b,Slot:12b,id:"minecraft:andesite"},{Count:5b,Slot:13b,id:"minecraft:cracked_stone_bricks"},{Count:4b,Slot:14b,id:"minecraft:barrel"},{Count:3b,Slot:15b,id:"minecraft:blue_banner"},{Count:6b,Slot:16b,id:"minecraft:gunpowder"}]},display:{Name:"{\"text\":\"建材箱：公會倉庫（2／2）\",\"color\":\"gold\",\"italic\":false}"}}}
 			team_reward: true
 			type: "item"
 		}]
@@ -648,7 +648,7 @@
 			type: "item"
 		}, {
 			id: "070000000000B001"
-			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:64b,Slot:0b,id:"minecraft:brick_stairs"},{Count:45b,Slot:1b,id:"minecraft:brick_stairs"},{Count:64b,Slot:2b,id:"minecraft:spruce_stairs"},{Count:39b,Slot:3b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:4b,id:"minecraft:spruce_planks"},{Count:26b,Slot:5b,id:"minecraft:spruce_planks"},{Count:64b,Slot:6b,id:"minecraft:stripped_spruce_log"},{Count:16b,Slot:7b,id:"minecraft:stripped_spruce_log"},{Count:58b,Slot:8b,id:"minecraft:stone_bricks"},{Count:45b,Slot:9b,id:"minecraft:calcite"},{Count:20b,Slot:10b,id:"minecraft:glass_pane"},{Count:13b,Slot:11b,id:"minecraft:bricks"},{Count:13b,Slot:12b,id:"minecraft:oak_button"},{Count:10b,Slot:13b,id:"minecraft:cobblestone"},{Count:5b,Slot:14b,id:"minecraft:andesite"},{Count:4b,Slot:15b,id:"minecraft:dirt"},{Count:4b,Slot:16b,id:"minecraft:spruce_trapdoor"},{Count:3b,Slot:17b,id:"minecraft:cracked_stone_bricks"},{Count:3b,Slot:18b,id:"minecraft:lantern"},{Count:1b,Slot:19b,id:"minecraft:spruce_door"},{Count:1b,Slot:20b,id:"minecraft:stone_brick_stairs"},{Count:3b,Slot:21b,id:"minecraft:gunpowder"}]},display:{Name:"{\"text\":\"建材箱：小屋（1／1）\",\"color\":\"gold\",\"italic\":false}"}}}
+			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:64b,Slot:0b,id:"minecraft:brick_stairs"},{Count:45b,Slot:1b,id:"minecraft:brick_stairs"},{Count:64b,Slot:2b,id:"minecraft:spruce_stairs"},{Count:40b,Slot:3b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:4b,id:"minecraft:spruce_planks"},{Count:26b,Slot:5b,id:"minecraft:spruce_planks"},{Count:64b,Slot:6b,id:"minecraft:stripped_spruce_log"},{Count:16b,Slot:7b,id:"minecraft:stripped_spruce_log"},{Count:58b,Slot:8b,id:"minecraft:stone_bricks"},{Count:45b,Slot:9b,id:"minecraft:calcite"},{Count:20b,Slot:10b,id:"minecraft:glass_pane"},{Count:13b,Slot:11b,id:"minecraft:bricks"},{Count:13b,Slot:12b,id:"minecraft:oak_button"},{Count:9b,Slot:13b,id:"minecraft:cobblestone"},{Count:5b,Slot:14b,id:"minecraft:andesite"},{Count:4b,Slot:15b,id:"minecraft:dirt"},{Count:4b,Slot:16b,id:"minecraft:spruce_trapdoor"},{Count:3b,Slot:17b,id:"minecraft:cracked_stone_bricks"},{Count:3b,Slot:18b,id:"minecraft:lantern"},{Count:1b,Slot:19b,id:"minecraft:spruce_door"},{Count:1b,Slot:20b,id:"minecraft:stone_brick_stairs"},{Count:3b,Slot:21b,id:"minecraft:gunpowder"}]},display:{Name:"{\"text\":\"建材箱：小屋（1／1）\",\"color\":\"gold\",\"italic\":false}"}}}
 			team_reward: true
 			type: "item"
 		}]
@@ -699,7 +699,7 @@
 			type: "item"
 		}, {
 			id: "070000000000C001"
-			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:64b,Slot:0b,id:"minecraft:spruce_planks"},{Count:64b,Slot:1b,id:"minecraft:spruce_planks"},{Count:64b,Slot:2b,id:"minecraft:spruce_planks"},{Count:64b,Slot:3b,id:"minecraft:spruce_planks"},{Count:9b,Slot:4b,id:"minecraft:spruce_planks"},{Count:64b,Slot:5b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:6b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:7b,id:"minecraft:stripped_spruce_log"},{Count:16b,Slot:8b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:9b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:10b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:11b,id:"minecraft:spruce_stairs"},{Count:6b,Slot:12b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:13b,id:"minecraft:calcite"},{Count:64b,Slot:14b,id:"minecraft:calcite"},{Count:51b,Slot:15b,id:"minecraft:calcite"},{Count:64b,Slot:16b,id:"minecraft:brick_stairs"},{Count:64b,Slot:17b,id:"minecraft:brick_stairs"},{Count:32b,Slot:18b,id:"minecraft:brick_stairs"},{Count:64b,Slot:19b,id:"minecraft:stone_bricks"},{Count:16b,Slot:20b,id:"minecraft:stone_bricks"},{Count:58b,Slot:21b,id:"minecraft:glass_pane"},{Count:29b,Slot:22b,id:"minecraft:bricks"},{Count:16b,Slot:23b,id:"minecraft:oak_button"},{Count:12b,Slot:24b,id:"minecraft:spruce_fence"},{Count:10b,Slot:25b,id:"minecraft:cobblestone"},{Count:10b,Slot:26b,id:"minecraft:spruce_slab"}]},display:{Name:"{\"text\":\"建材箱：兩層住宅（1／2）\",\"color\":\"gold\",\"italic\":false}"}}}
+			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:64b,Slot:0b,id:"minecraft:spruce_planks"},{Count:64b,Slot:1b,id:"minecraft:spruce_planks"},{Count:64b,Slot:2b,id:"minecraft:spruce_planks"},{Count:64b,Slot:3b,id:"minecraft:spruce_planks"},{Count:9b,Slot:4b,id:"minecraft:spruce_planks"},{Count:64b,Slot:5b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:6b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:7b,id:"minecraft:stripped_spruce_log"},{Count:16b,Slot:8b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:9b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:10b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:11b,id:"minecraft:spruce_stairs"},{Count:7b,Slot:12b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:13b,id:"minecraft:calcite"},{Count:64b,Slot:14b,id:"minecraft:calcite"},{Count:51b,Slot:15b,id:"minecraft:calcite"},{Count:64b,Slot:16b,id:"minecraft:brick_stairs"},{Count:64b,Slot:17b,id:"minecraft:brick_stairs"},{Count:32b,Slot:18b,id:"minecraft:brick_stairs"},{Count:64b,Slot:19b,id:"minecraft:stone_bricks"},{Count:15b,Slot:20b,id:"minecraft:stone_bricks"},{Count:58b,Slot:21b,id:"minecraft:glass_pane"},{Count:29b,Slot:22b,id:"minecraft:bricks"},{Count:16b,Slot:23b,id:"minecraft:oak_button"},{Count:12b,Slot:24b,id:"minecraft:spruce_fence"},{Count:10b,Slot:25b,id:"minecraft:cobblestone"},{Count:10b,Slot:26b,id:"minecraft:spruce_slab"}]},display:{Name:"{\"text\":\"建材箱：兩層住宅（1／2）\",\"color\":\"gold\",\"italic\":false}"}}}
 			team_reward: true
 			type: "item"
 		}, {
@@ -745,22 +745,22 @@
 		y: 7.8d
 	}, {
 		dependencies: ["1A0000000000001B"]
-		description: ["小農舍加一塊圍好柵欄的田。水溝是空的，加農炮不會倒水，請自己提一桶水來，再把地鋤開播種。占地 15×24、高 14 格，建材裝成 2 盒。"]
+		description: ["小農舍加一塊圍好柵欄的田。兩條水溝是空的，加農炮不會倒水，請自己提水來，再把地鋤開播種。占地 15×25、高 14 格，建材裝成 2 盒。"]
 		icon: "minecraft:wheat"
 		id: "020000000000D000"
 		rewards: [{
 			id: "070000000000D000"
-			item: {Count:1,id:"create:schematic",tag:{Anchor:{X:0,Y:0,Z:0},Bounds:[15,14,24],Deployed:0b,File:"eg_farmhouse.nbt",Mirror:"NONE",Owner:"egsf",Rotation:"NONE",display:{Name:"{\"text\":\"藍圖：農莊\",\"color\":\"aqua\",\"italic\":false}"}}}
+			item: {Count:1,id:"create:schematic",tag:{Anchor:{X:0,Y:0,Z:0},Bounds:[15,14,25],Deployed:0b,File:"eg_farmhouse.nbt",Mirror:"NONE",Owner:"egsf",Rotation:"NONE",display:{Name:"{\"text\":\"藍圖：農莊\",\"color\":\"aqua\",\"italic\":false}"}}}
 			team_reward: true
 			type: "item"
 		}, {
 			id: "070000000000D001"
-			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:64b,Slot:0b,id:"minecraft:dirt"},{Count:64b,Slot:1b,id:"minecraft:dirt"},{Count:64b,Slot:2b,id:"minecraft:dirt"},{Count:64b,Slot:3b,id:"minecraft:dirt"},{Count:8b,Slot:4b,id:"minecraft:dirt"},{Count:64b,Slot:5b,id:"minecraft:stone_bricks"},{Count:44b,Slot:6b,id:"minecraft:stone_bricks"},{Count:64b,Slot:7b,id:"minecraft:spruce_stairs"},{Count:40b,Slot:8b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:9b,id:"minecraft:spruce_planks"},{Count:32b,Slot:10b,id:"minecraft:spruce_planks"},{Count:64b,Slot:11b,id:"minecraft:brick_stairs"},{Count:23b,Slot:12b,id:"minecraft:brick_stairs"},{Count:64b,Slot:13b,id:"minecraft:stripped_spruce_log"},{Count:17b,Slot:14b,id:"minecraft:stripped_spruce_log"},{Count:64b,Slot:15b,id:"minecraft:cobblestone"},{Count:4b,Slot:16b,id:"minecraft:cobblestone"},{Count:50b,Slot:17b,id:"minecraft:spruce_fence"},{Count:38b,Slot:18b,id:"minecraft:calcite"},{Count:36b,Slot:19b,id:"minecraft:bricks"},{Count:24b,Slot:20b,id:"minecraft:glass_pane"},{Count:13b,Slot:21b,id:"minecraft:oak_button"},{Count:7b,Slot:22b,id:"minecraft:lantern"},{Count:5b,Slot:23b,id:"minecraft:andesite"},{Count:3b,Slot:24b,id:"minecraft:cracked_stone_bricks"},{Count:2b,Slot:25b,id:"minecraft:spruce_fence_gate"},{Count:1b,Slot:26b,id:"minecraft:barrel"}]},display:{Name:"{\"text\":\"建材箱：農莊（1／2）\",\"color\":\"gold\",\"italic\":false}"}}}
+			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:64b,Slot:0b,id:"minecraft:dirt"},{Count:64b,Slot:1b,id:"minecraft:dirt"},{Count:64b,Slot:2b,id:"minecraft:dirt"},{Count:45b,Slot:3b,id:"minecraft:dirt"},{Count:64b,Slot:4b,id:"minecraft:spruce_stairs"},{Count:46b,Slot:5b,id:"minecraft:spruce_stairs"},{Count:64b,Slot:6b,id:"minecraft:stone_bricks"},{Count:39b,Slot:7b,id:"minecraft:stone_bricks"},{Count:64b,Slot:8b,id:"minecraft:spruce_planks"},{Count:32b,Slot:9b,id:"minecraft:spruce_planks"},{Count:64b,Slot:10b,id:"minecraft:brick_stairs"},{Count:23b,Slot:11b,id:"minecraft:brick_stairs"},{Count:64b,Slot:12b,id:"minecraft:cobblestone"},{Count:18b,Slot:13b,id:"minecraft:cobblestone"},{Count:64b,Slot:14b,id:"minecraft:stripped_spruce_log"},{Count:17b,Slot:15b,id:"minecraft:stripped_spruce_log"},{Count:50b,Slot:16b,id:"minecraft:spruce_fence"},{Count:38b,Slot:17b,id:"minecraft:calcite"},{Count:36b,Slot:18b,id:"minecraft:bricks"},{Count:24b,Slot:19b,id:"minecraft:glass_pane"},{Count:13b,Slot:20b,id:"minecraft:oak_button"},{Count:7b,Slot:21b,id:"minecraft:lantern"},{Count:5b,Slot:22b,id:"minecraft:andesite"},{Count:4b,Slot:23b,id:"minecraft:stone_brick_stairs"},{Count:3b,Slot:24b,id:"minecraft:cracked_stone_bricks"},{Count:2b,Slot:25b,id:"minecraft:spruce_fence_gate"},{Count:1b,Slot:26b,id:"minecraft:barrel"}]},display:{Name:"{\"text\":\"建材箱：農莊（1／2）\",\"color\":\"gold\",\"italic\":false}"}}}
 			team_reward: true
 			type: "item"
 		}, {
 			id: "070000000000D002"
-			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:1b,Slot:0b,id:"minecraft:campfire"},{Count:1b,Slot:1b,id:"minecraft:composter"},{Count:1b,Slot:2b,id:"minecraft:spruce_door"},{Count:1b,Slot:3b,id:"minecraft:spruce_slab"},{Count:1b,Slot:4b,id:"minecraft:stone_brick_stairs"},{Count:4b,Slot:5b,id:"minecraft:gunpowder"}]},display:{Name:"{\"text\":\"建材箱：農莊（2／2）\",\"color\":\"gold\",\"italic\":false}"}}}
+			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:1b,Slot:0b,id:"minecraft:campfire"},{Count:1b,Slot:1b,id:"minecraft:composter"},{Count:1b,Slot:2b,id:"minecraft:spruce_door"},{Count:4b,Slot:3b,id:"minecraft:gunpowder"}]},display:{Name:"{\"text\":\"建材箱：農莊（2／2）\",\"color\":\"gold\",\"italic\":false}"}}}
 			team_reward: true
 			type: "item"
 		}]
@@ -785,7 +785,7 @@
 		id: "020000000000D100"
 		rewards: [{
 			id: "070000000000D100"
-			item: {Count:1,id:"create:schematic",tag:{Anchor:{X:0,Y:0,Z:0},Bounds:[15,14,24],Deployed:0b,File:"eg_farmhouse.nbt",Mirror:"NONE",Owner:"egsf",Rotation:"NONE",display:{Name:"{\"text\":\"藍圖：農莊\",\"color\":\"aqua\",\"italic\":false}"}}}
+			item: {Count:1,id:"create:schematic",tag:{Anchor:{X:0,Y:0,Z:0},Bounds:[15,14,25],Deployed:0b,File:"eg_farmhouse.nbt",Mirror:"NONE",Owner:"egsf",Rotation:"NONE",display:{Name:"{\"text\":\"藍圖：農莊\",\"color\":\"aqua\",\"italic\":false}"}}}
 			team_reward: true
 			type: "item"
 		}]
@@ -857,7 +857,7 @@
 		y: 7.8d
 	}, {
 		dependencies: ["1A0000000000001B"]
-		description: ["水井、單燈與雙燈路燈、石橋、碼頭，一共五張藍圖。水井的水、橋下和碼頭的水都要自己準備：這些東西蓋在旱地上也行，只是看起來會有點寂寞。建材裝成 2 盒。"]
+		description: ["水井、單燈與雙燈路燈、石橋、碼頭，一共五張藍圖。石橋和碼頭要跟岸邊接好，擺的時候先對一下高度。水井的水、橋下和碼頭的水都要自己準備：這些東西蓋在旱地上也行，只是看起來會有點寂寞。建材裝成 2 盒。"]
 		icon: "minecraft:lantern"
 		id: "020000000000F000"
 		rewards: [{

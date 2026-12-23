@@ -3,8 +3,8 @@
 
     python3 scripts/build_farmhouse.py [output.nbt]
 
-Style: docs/design/BUILD_STYLE.md. The field is plain dirt around an empty
-ditch: the player pours the water, tills and plants (a schematicannon cannot
+Style: docs/design/BUILD_STYLE.md. The field is plain dirt with two empty
+ditches and a path between the gates: the player pours the water, tills and plants (a schematicannon cannot
 place water).
 """
 import argparse
@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 X1, Z1 = 10, 8
 DOOR = 5
 WEST, EAST, NEAR, FAR = -2, 12, Z1 + 3, Z1 + 13      # the fence around the field
-DITCH = 5
+DITCHES = (1, 9)                      # water reaches 4 blocks, so two cover the field
 
 
 def build():
@@ -42,11 +42,12 @@ def build():
     for x in range(WEST, EAST + 1):
         for z in range(NEAR, FAR + 1):
             edge = x in (WEST, EAST) or z in (NEAR, FAR)
-            b.put(x, -1, z, "cobblestone" if x == DITCH and not edge else "dirt")
-            if x == DITCH and not edge:                 # one plank to cross by, in the middle
-                b.slab(x, 0, z, "spruce_slab", "top") if z == (NEAR + FAR) // 2 else b.put(x, 0, z, "air")
-            else:
-                b.put(x, 0, z, base(x, z) if edge else "dirt")
+            ditch = x in DITCHES and not edge
+            b.put(x, -1, z, "cobblestone" if ditch else "dirt")
+            if ditch:
+                b.put(x, 0, z, "air")
+            else:                                     # a path from gate to gate, level with the house's step
+                b.put(x, 0, z, base(x, z) if edge or x == DOOR else "dirt")
             if edge and x != DOOR:
                 sides = [s for s, (i, k) in (("west", (x - 1, z)), ("east", (x + 1, z)), ("north", (x, z - 1)), ("south", (x, z + 1)))
                          if (i in (WEST, EAST) and NEAR <= k <= FAR) or (k in (NEAR, FAR) and WEST <= i <= EAST)]
@@ -56,6 +57,9 @@ def build():
     for x, z in ((WEST, NEAR), (EAST, NEAR), (WEST, FAR), (EAST, FAR)):
         b.connected(x, 2, z, "spruce_fence")
         b.lantern(x, 3, z, False)
+    for x in (DOOR - 1, DOOR, DOOR + 1):              # up from the grass, and on to the door
+        b.stairs(x, 0, FAR + 1, "stone_brick_stairs", "north")
+        b.put(x, 0, Z1 + 2, base(x, Z1 + 2))
     b.put(0, 1, Z1 + 1, "barrel", facing="up", open="false")
     b.put(-1, 1, Z1 + 1, "composter", level="0")
     b.fill(-1, 0, Z1 + 1, 0, 0, Z1 + 1, "cobblestone")
