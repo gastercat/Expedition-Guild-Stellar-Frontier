@@ -102,7 +102,7 @@ hash = "e062908f573bd2d8a2712cc8df486d4d13dc033b81c741eea269e761e8a95823"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "be5a404640544322e4f568e56f562a4fd9c89a99a33ab1249685217e96ef3034"
+hash = "71ea001134c3d487e499f39d6d2b0efb28761ac120c20268f154c075646ae59f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
@@ -138,7 +138,7 @@ hash = "310285ef4e0481c816e092b48244c3ae0990f9b301a05c0840db09e00a3f864f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/exchange.snbt"
-hash = "38b448f3c784e2ed481adf8cace9e9c263a8008b5ccb469b48b4c6aa3ecad5cc"
+hash = "8937117c350d71d98ece38c26477150af9a71afa694064f0653f246f0dbe10d0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/facilities.snbt"

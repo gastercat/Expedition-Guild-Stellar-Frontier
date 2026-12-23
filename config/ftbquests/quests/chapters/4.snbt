@@ -1041,6 +1041,114 @@
 		x: -1.5d
 		y: 1.2d
 
+	}, {
+		dependencies: ["4A00000000000001"]
+		description: ["守城的東西越堆越多，每個人都在問「鐵放哪」。後勤部決定請一位倉管：你們開口，他打包，青蛙送貨。這是支線，不做也不影響守城。", "先準備包裝材料。把竹子、甘蔗或樹苗湊 4 個丟進工作盆，加水用攪拌器打成紙漿，再用機械衝壓機壓成紙板。"]
+		icon: "create:cardboard"
+		id: "4A00000000000067"
+		rewards: [{
+			count: 8
+			id: "4F00000000000180"
+			item: "minecraft:iron_ingot"
+			type: "item"
+		}]
+		shape: "diamond"
+		size: 0.95d
+		tasks: [{
+			count: 8
+			id: "4F00000000000177"
+			item: "create:cardboard"
+			title: "壓出 8 張紙板"
+			type: "item"
+		}]
+		title: "後勤部：倉管徵才"
+		x: -1.5d
+		y: 4.8d
+	}, {
+		dependencies: ["4A00000000000067"]
+		description: ["包裹裝卸站會把箱子裡的東西裝進紙箱。把它貼著倉庫的箱子放，再給一個紅石訊號，它就會打包一次。東西多的話，貼在 Sophisticated Storage 的控制器，或 Tom 的物品連接器上，整座倉庫都算它的。", "右鍵裝卸站拿走包裹，拿在手上蹲下按右鍵就能拆開。這一題算在放裝卸站的人頭上，打包的時候他要在線上。"]
+		icon: "create:packager"
+		id: "4A00000000000068"
+		rewards: [{
+			id: "4F00000000000181"
+			item: "create:white_seat"
+			type: "item"
+		}, {
+			id: "4F00000000000182"
+			item: "minecraft:lead"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			advancement: "create:packager"
+			criterion: ""
+			icon: "create:packager"
+			id: "4F00000000000178"
+			title: "讓裝卸站打包一次"
+			type: "advancement"
+		}]
+		title: "後勤部：打包"
+		x: 0.0d
+		y: 4.8d
+	}, {
+		dependencies: ["4A00000000000068"]
+		description: ["做一個庫存鏈路，貼在裝卸站上；再做一個庫存終端，拿著它右鍵那個鏈路，連上同一個網路之後才放下來。順序反了就是兩個網路，倉管會說倉庫是空的。", "終端旁邊放一張坐墊，請一位村民走上去，他會自己坐下，從此就是倉管。請不到村民也沒關係，牽一隻雞來右鍵坐墊，牠也肯上班。", "右鍵倉管就能挑東西、按發送，包好的包裹會出現在裝卸站上。終端裡的鎖頭先別按：鎖上之後，只有放第一個鏈路的人能直接下單，連隊友都不行。"]
+		icon: "create:stock_ticker"
+		id: "4A00000000000069"
+		rewards: [{
+			count: 2
+			id: "4F00000000000183"
+			item: "minecraft:slime_ball"
+			type: "item"
+		}, {
+			count: 3
+			id: "4F00000000000184"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			advancement: "create:stock_ticker"
+			criterion: ""
+			icon: "create:stock_ticker"
+			id: "4F00000000000179"
+			title: "跟倉管下第一張單"
+			type: "advancement"
+		}]
+		title: "後勤部：倉管上工"
+		x: 1.5d
+		y: 4.8d
+	}, {
+		dependencies: ["4A00000000000069"]
+		description: ["不想自己搬，就養兩隻蛙郵港。先架兩座鎖鏈傳動器，拿鎖鏈把它們連起來，接上動力。拿著蛙郵港右鍵鎖鏈傳動器，再放到附近。", "一隻放在倉庫的裝卸站上面，另一隻放在工坊：下面是裝卸站，再下面是箱子，包裹到了會自動拆開放進去。打開工坊那隻的介面，取個名字，例如「工坊」。", "下單時把包裹地址寫成一模一樣的名字，倉庫的青蛙就會把包裹掛上鎖鏈。地址寫錯的包裹不會弄丟，只會在鎖鏈上一直轉，直到有人來認領。這一題算在放蛙郵港的人頭上。"]
+		icon: "create:package_frogport"
+		id: "4A0000000000006A"
+		rewards: [{
+			count: 16
+			id: "4F00000000000185"
+			item: "minecraft:chain"
+			type: "item"
+		}, {
+			count: 5
+			id: "4F00000000000186"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		shape: "diamond"
+		size: 0.95d
+		tasks: [{
+			advancement: "create:frogport"
+			criterion: ""
+			icon: "create:package_frogport"
+			id: "4F0000000000017A"
+			title: "讓蛙郵港收到一個包裹"
+			type: "advancement"
+		}]
+		title: "後勤部：青蛙送貨"
+		x: 3.0d
+		y: 4.8d
 	}]
 	title: "第 4 章：守城演習"
 }
