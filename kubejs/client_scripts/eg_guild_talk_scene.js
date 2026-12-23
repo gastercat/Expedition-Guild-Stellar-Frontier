@@ -47,6 +47,7 @@ function gtReceive(player, data) {
   const said = gtState.talk ? gtState.talk.line : null
   gtState.talk = JSON.parse(String(data.getString('talk')))
   gtState.got = Date.now()
+  if (global.EG_FIGURE_FACE) global.EG_FIGURE_FACE[gtState.talk.who.toLowerCase()] = gtState.talk.face
   if (gtState.talk.line === said) return
   gtState.lines = null
   gtState.since = Date.now()
@@ -70,6 +71,7 @@ function gtClose() {
   const mc = VW_MINECRAFT.getInstance()
   global.EG_TALK_OPEN = false
   global.EG_TALK_HUD(true)
+  if (global.EG_FIGURE_FACE && gtState.talk) global.EG_FIGURE_FACE[gtState.talk.who.toLowerCase()] = ''
   if (!mc.screen) mc.mouseHandler.grabMouse()
 }
 
@@ -91,13 +93,16 @@ function gtWidth(graphics, mc, text) {
   }, 0)
 }
 
-// No line starts with a closing mark.
+// What stays together: an English word, or one character, with the marks that
+// open before it and close after it.
+const GT_PIECE = /[「『（]*(?:[!-~]+|[\s\S])[，。、！？」』；：… ]*/g
+
 function gtWrap(graphics, mc, text) {
   const lines = ['']
-  text.split('').forEach(ch => {
+  text.match(GT_PIECE).forEach(piece => {
     const last = lines[lines.length - 1]
-    if (gtWidth(graphics, mc, last + ch) > GT_LINE && '，。、！？」』；：'.indexOf(ch) < 0) lines.push(ch)
-    else lines[lines.length - 1] = last + ch
+    if (last && gtWidth(graphics, mc, last + piece) > GT_LINE) lines.push(piece)
+    else lines[lines.length - 1] = last + piece
   })
   return lines
 }
@@ -252,6 +257,7 @@ function gtDrawRow(graphics, mc, row, i, mouse, grown) {
 }
 
 function gtRowNote(row, wait, here) {
+  if (row.note) return row.note
   if (wait > 60) return `${Math.ceil(wait / 60)} 分鐘後再收`
   if (wait > 0) return `${wait} 秒後再收`
   if (row.done) return '點一下領錢'

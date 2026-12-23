@@ -36,6 +36,8 @@
 const NPC_TAG = 'egsf_npc'
 const NPC_RANGE = 6
 const NPC_LOOK = 10          // ticks between looks at the nearest player
+const NPC_TURN = 50          // the head turns this far from the front, or the body follows it
+const NPC_DEGREES = 57.29578 // in a radian; Math.PI is undefined in this Rhino
 const NPC_UPKEEP = 40
 const NPC_PER_PAGE = 3      // in the book
 const NPC_PATIENCE = 3000   // milliseconds
@@ -49,8 +51,35 @@ const NPC_BOOK_PACKET = Java.loadClass('net.minecraft.network.protocol.game.Clie
 const NPC_HAND = Java.loadClass('net.minecraft.world.InteractionHand')
 const NPC_SIDES = { north: [0, -1, 180], south: [0, 1, 0], west: [-1, 0, 90], east: [1, 0, -90] }
 
+// The last quest of each open chapter: the way there is what the reception shows.
+const NPC_CHAPTERS = [
+  ['第 0 章', '32D617E88A77E20B'], ['第 1 章', '1A0000000000001B'], ['第 2 章', '2A0000000000001D'], ['第 3 章', '3C00000000000001'],
+  ['第 4 章', '4D00000000000001'], ['第 5 章', '5D00000000000001'], ['第 6 章', '6D10000000000015']
+]
+const NPC_STEPS = 4          // at most so many next steps
+
 // notice: the department's notice on the contract board; facility: moving in.
+// guide: takes nothing, shows the next steps instead. A line of talk may be
+// { text, face }: the face is for the figure (client_scripts/eg_guild_figures.js).
 const NPC_STAFF = {
+  // docs/design/13_EGSF_Story.md §3. The pencil line belongs to Ch0 and is not
+  // said again here. The villager's name picks the figure.
+  'egsf:guild_counter_reception': {
+    name: 'Rei', title: '櫃台・Rei', profession: 'minecraft:librarian', color: '#6C4FA0', guide: true,
+    hello: ['「歡迎回來，今天也辛苦了。」', '「等我一下，先把這行寫完……好了，請說。」', '「接下來是這個。慢慢來，不趕。」'],
+    done: '「目前沒有急著要辦的事。難得，去坐一下吧。」',
+    talk: [
+      { lines: ['「時間到我就下班，絕對不加班。……好吧，今天例外。」',
+        '「天黑前要回來喔。以前有個人，每次都說『再一下就好』。」',
+        '「這支鉛筆？用很久了。換新的反而寫不順。」'] },
+      { stage: 'eg.chapter.3.first_hunt', lines: ['「Naga 的報告我看完了。你們在那邊，有沒有聽到什麼……沒有？沒有就好。」'] },
+      { stage: 'eg.chapter.4.first_defense', lines: [{ text: '「那塊鐵片你還帶著？……收好它。別壓在枕頭底下睡。」', face: 'pale' },
+        '「那天的茶涼了，我又泡了一杯。結果也忘了喝。」'] },
+      { stage: 'eg.chapter.5.calamity_foreshadowing', lines: ['「最近不太好睡。不是因為龍，是太安靜的時候，我會不小心開始數拍子。」'] },
+      { stage: 'eg.chapter.6.mid_gear', lines: ['「那扇門我現在都開著。鑰匙不用收了，反正也沒什麼好鎖的。」',
+        '「下次回來，先來櫃台報到，好嗎？再晚都可以。」'] }
+    ]
+  },
   'egsf:guild_counter_engineering': {
     name: '工程部長', profession: 'minecraft:toolsmith', color: '#B5622B',
     notice: '4100000000000007', facility: '4500000000000003',
@@ -173,6 +202,13 @@ function npcKeep(server, key, kind) {
   if (spot && npcFar(who, spot.x, spot.y, spot.z) > 0.25) who.setPositionAndRotation(spot.x, spot.y, spot.z, spot.yaw, 0)
 }
 
+// How far to the side of who's front somebody stands, in degrees.
+function npcSide(who, near) {
+  const to = Math.atan2(near.getZ() - who.getZ(), near.getX() - who.getX()) * NPC_DEGREES - 90
+  const side = ((to - who.getYaw()) % 360 + 540) % 360 - 180
+  return Math.max(-NPC_TURN, Math.min(NPC_TURN, side))
+}
+
 function npcLookAt(server, key) {
   const place = npcPlace(server, key)
   if (!place.level || !place.level.hasChunkAt(new NPC_POS(place.x, place.y, place.z))) return
@@ -182,9 +218,8 @@ function npcLookAt(server, key) {
     const d = npcFar(p, place.x + 0.5, place.y, place.z + 0.5)
     if (d < best && !p.isSpectator()) { best = d; near = p }
   })
-  if (!near) return
   const who = npcSeen[key] ? place.level.getEntity(npcSeen[key]) : null
-  if (who) who.setYHeadRot(Math.atan2(near.getZ() - who.getZ(), near.getX() - who.getX()) * 180 / Math.PI - 90)
+  if (who) who.setYHeadRot(who.getYaw() + (near ? npcSide(who, near) : 0))
 }
 
 function npcEach(server, action) {
@@ -224,6 +259,7 @@ function npcCarried(player, task) {
 // Why the department takes nothing yet, or null. Reading the notice is what the
 // player does by coming here, so it is ticked for them.
 function npcClosed(staff, data) {
+  if (staff.guide) return null
   const notice = npcQuest(staff.notice)
   if (data.isCompleted(notice)) return null
   if (!data.isCompleted(npcQuest(staff.facility))) return '「工坊還沒驗收，我這裡不能收貨。先到任務書的「後勤設施」把進駐辦好。」'
@@ -249,7 +285,7 @@ function npcTakeGoods(player, quest, data) {
 
 function npcHandIn(player, staff, index) {
   const data = npcData(player)
-  if (npcClosed(staff, data)) return null
+  if (staff.guide || npcClosed(staff, data)) return null
   const quest = npcContracts(staff, data)[index]
   if (!quest) return null
   const wrong = data.isCompleted(quest) ? null : npcTakeGoods(player, quest, data)
@@ -257,6 +293,37 @@ function npcHandIn(player, staff, index) {
   npcPay(player, quest, data)
   player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run playsound minecraft:block.smithing_table.use player @s ~ ~ ~ 0.7 1.1`)
   return staff.thanks
+}
+
+// ---- the next steps, for the reception
+// What can be done now on the way to this quest: itself, or what it still waits
+// for. A quest that needs only one of several is itself ready once one is done.
+function npcReady(quest, data, found, seen) {
+  const id = String(quest.getCodeString())
+  if (found.length >= NPC_STEPS || seen[id] || data.isCompleted(quest)) return found
+  seen[id] = true
+  if (data.areDependenciesComplete(quest)) found.push(quest)
+  else quest.getChapter().getQuests().toArray().forEach(before => { if (quest.hasDependency(before)) npcReady(before, data, found, seen) })
+  return found
+}
+
+// [{ quest, chapter }]: the first chapter that is not finished.
+function npcNext(data) {
+  const open = NPC_CHAPTERS.filter(chapter => !data.isCompleted(npcQuest(chapter[1])))[0]
+  return open ? npcReady(npcQuest(open[1]), data, [], {}).map(quest => ({ quest: quest, chapter: open[0] })) : []
+}
+
+function npcStepRow(step, index) {
+  const task = step.quest.getTasks().toArray()[0]
+  const icon = task && task.getItemStack ? String(task.getItemStack().getId()) : 'minecraft:writable_book'
+  return { index: index, name: String(step.quest.getRawTitle()), icon: icon === 'minecraft:air' ? 'minecraft:writable_book' : icon, note: `${step.chapter}　點一下翻到這一題`, need: 1, have: 0, done: false, wait: 0, pay: [] }
+}
+
+// Opens the quest book there. FTB Quests' own command, as the player.
+function npcShowStep(player, index) {
+  const step = npcNext(npcData(player))[index]
+  if (step) player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} run ftbquests open_book ${step.quest.getCodeString()}`)
+  return !!step
 }
 
 // ---- the talk
@@ -301,8 +368,11 @@ function npcContractPage(player, data, quests, from) {
 function npcPages(player, staff, line) {
   const data = npcData(player)
   const closed = npcClosed(staff, data)
-  const head = [npcText(staff.name, { bold: true, color: staff.color }), npcText(`\n${closed || line}\n`), npcLink('▶ 聊聊', 'talk', '聽他說兩句')]
+  const head = [npcText(staff.title || staff.name, { bold: true, color: staff.color }), npcText(`\n${closed || line}\n`), npcLink('▶ 聊聊', 'talk', '聽他說兩句')]
   if (closed) return [[''].concat(head)]
+  if (staff.guide) {
+    return [[''].concat(head, npcNext(data).reduce((all, step, i) => all.concat([npcText('\n\n'), npcLink(`▶ ${step.quest.getRawTitle()}`, `give ${i}`, '翻到這一題')]), []))]
+  }
   const quests = npcContracts(staff, data)
   const pages = [[''].concat(head, npcContractPage(player, data, quests, 0))]
   for (let i = NPC_PER_PAGE; i < quests.length; i += NPC_PER_PAGE) {
@@ -313,7 +383,7 @@ function npcPages(player, staff, line) {
 
 // A page of its own: with the contracts under it, a long line runs off the page.
 function npcTalkPage(staff, line) {
-  return [['', npcText(staff.name, { bold: true, color: staff.color }), npcText(`\n${line}\n\n`),
+  return [['', npcText(staff.title || staff.name, { bold: true, color: staff.color }), npcText(`\n${line}\n\n`),
     npcLink('▶ 再聊', 'talk', '聽他再說兩句'), npcText('\n'), npcLink('▶ 看合約', 'home', '回到交貨那一頁')]]
 }
 
@@ -330,7 +400,8 @@ function npcTalkLine(player, staff, turn) {
   const known = staff.talk.filter(part => !part.stage || player.stages.has(part.stage))
   // the newest first, then the older ones
   const lines = known.reverse().reduce((all, part) => all.concat(part.lines), [])
-  return lines[turn % lines.length]
+  const line = lines[turn % lines.length]
+  return line.text ? line : { text: line, face: '' }
 }
 
 // ---- the window
@@ -349,7 +420,7 @@ function npcWindow(player, talk, line, open) {
   const staff = NPC_STAFF[talk.kind]
   const data = npcData(player)
   const closed = npcClosed(staff, data)
-  const rows = closed ? [] : npcContracts(staff, data).map((quest, index) => npcRow(player, data, quest, index))
+  const rows = closed ? [] : staff.guide ? npcNext(data).map((step, index) => npcStepRow(step, index)) : npcContracts(staff, data).map((quest, index) => npcRow(player, data, quest, index))
   const place = npcPlace(player.getServer(), talk.key)
   const front = NPC_SIDES[String(place.level.getBlock(place.x, place.y, place.z).properties.facing)] || NPC_SIDES.north
   const spot = npcSpot(place) || { x: place.x + 0.5 - front[0], z: place.z + 0.5 - front[1] }
@@ -357,7 +428,7 @@ function npcWindow(player, talk, line, open) {
   player.sendData('egsf_npc_talk', {
     open: open ? 1 : 0, x: place.x, y: place.y, z: place.z, dx: front[0], dz: front[1],
     back: -(away[0] * front[0] + away[1] * front[1]), right: away[0] * front[1] - away[1] * front[0],
-    talk: JSON.stringify({ name: staff.name, line: closed || line, rows: rows })
+    talk: JSON.stringify({ name: staff.title || staff.name, who: staff.name, face: talk.face || '', line: closed || line, rows: rows })
   })
 }
 
@@ -368,8 +439,10 @@ function npcSay(player, talk, line, open) {
 
 function npcOpen(player, key, kind) {
   const staff = NPC_STAFF[kind]
-  const line = staff.hello[Math.floor(Math.random() * staff.hello.length)]
-  const talk = { key: key, kind: kind, turn: 0, book: false, seen: false, chat: false }
+  const idle = staff.guide && npcNext(npcData(player)).length === 0
+  const own = staff.guide ? npcGuard('hello', () => rhHello(player, Date.now())) : null   // eg_guild_rei_hello.js
+  const line = own ? own.text : idle ? staff.done : staff.hello[Math.floor(Math.random() * staff.hello.length)]
+  const talk = { key: key, kind: kind, turn: 0, book: false, seen: false, chat: false, face: own ? own.face : '' }
   npcTalks[String(player.getStringUuid())] = talk
   npcSay(player, talk, line, true)
   npcWaitForWindow(player, talk, line, Date.now())
@@ -402,8 +475,11 @@ function npcAnswer(player, action, index) {
     return 0
   }
   const staff = NPC_STAFF[talk.kind]
+  if (staff.guide && action === 'give' && npcShowStep(player, index)) return 1
   talk.chat = action === 'talk'
-  const line = talk.chat ? npcTalkLine(player, staff, talk.turn++) : action === 'give' ? npcHandIn(player, staff, index) : null
+  const said = talk.chat ? npcTalkLine(player, staff, talk.turn++) : null
+  talk.face = said ? said.face : ''
+  const line = said ? said.text : action === 'give' ? npcHandIn(player, staff, index) : null
   npcSay(player, talk, line || staff.hello[0], false)
   return 1
 }
@@ -461,6 +537,9 @@ ItemEvents.entityInteracted(event => {
 })
 
 ServerEvents.recipes(event => {
+  event.shaped('egsf:guild_counter_reception', ['PPP', 'WBW', 'WGW'], {
+    P: 'minecraft:dark_oak_planks', W: 'minecraft:blue_wool', B: 'minecraft:book', G: 'minecraft:gold_ingot'
+  }).id('egsf:guild_counter_reception')
   event.shaped('egsf:guild_counter_engineering', ['PPP', 'WAW', 'WCW'], {
     P: 'minecraft:dark_oak_planks', W: 'minecraft:spruce_planks', A: 'create:andesite_alloy', C: 'create:cogwheel'
   }).id('egsf:guild_counter_engineering')

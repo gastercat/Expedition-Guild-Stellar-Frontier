@@ -1,0 +1,29 @@
+// Expedition Guild: the guild's people as figures of their own
+//
+// A counter's person is a villager without AI (server_scripts/eg_guild_npc.js).
+// On the client the villager is not drawn; client_scripts/eg_guild_figures.js
+// draws our own models where it stands. egsf:npc_part only carries those models,
+// one for each CustomModelData; nobody gets one.
+//
+// Models and textures: scripts/art/build_npc_<name>.py.
+//
+// Sources: RenderLivingEvent$Pre (cancelable; getPoseStack, getMultiBufferSource,
+// getPackedLight, getPartialTick): forge 47.4.10, javap. ItemBuilder#modelJson:
+// kubejs-forge-2001.6.5. custom_model_data overrides: VERIFIED_FORMATS.md.
+
+const FG_PARTS = ['rei_head', 'rei_head_blink', 'rei_head_pale', 'rei_hair', 'rei_body', 'rei_arm_right', 'rei_arm_left']
+global.EG_FIGURE_PARTS = FG_PARTS
+
+StartupEvents.registry('item', event => {
+  event.create('egsf:npc_part').unstackable().modelJson({
+    parent: 'minecraft:item/generated',
+    textures: { layer0: 'egsf:item/iron_shard' },
+    overrides: FG_PARTS.map((part, i) => ({ predicate: { custom_model_data: i + 1 }, model: 'egsf:item/npc/' + part }))
+  })
+})
+
+if (Platform.isClientEnvironment()) {
+  ForgeEvents.onEvent('net.minecraftforge.client.event.RenderLivingEvent$Pre', event => {
+    if (global.EG_FIGURE_DRAW && global.EG_FIGURE_DRAW(event)) event.setCanceled(true)
+  })
+}

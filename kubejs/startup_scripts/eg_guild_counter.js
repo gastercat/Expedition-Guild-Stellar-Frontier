@@ -1,11 +1,11 @@
 // Expedition Guild: the counters guild staff stand behind
 //
 // Put a counter down and the head of that department takes the place behind it
-// (server_scripts/eg_guild_npc.js). One department so far, to try it out
-// (Project Maintainer, 2026-12-23).
+// (server_scripts/eg_guild_npc.js). Engineering came first, then the reception of
+// the guild hall (Project Maintainer, 2026-12-23).
 //
-// Model: kubejs/assets/egsf/models/block/guild_counter_engineering_model.json,
-// vanilla textures only. Its front is north: 'cardinal' turns it to the player.
+// Models: kubejs/assets/egsf/models/block/guild_counter_<name>_model.json, vanilla
+// textures only. Their front is north: 'cardinal' turns it to the player.
 //
 // Sources: event.create(id, 'cardinal') = HorizontalDirectionalBlockBuilder
 // (kubejs-forge-2001.6.5-build.26, BuiltinKubeJSPlugin and javap); the rest as
@@ -13,14 +13,17 @@
 // game that it turns.
 
 StartupEvents.registry('block', event => {
-  event.create('egsf:guild_counter_engineering', 'cardinal')
+  const counter = (name, light) => event.create('egsf:guild_counter_' + name, 'cardinal')
     .soundType('wood')
     .hardness(2.5)
     .resistance(6)
     .tagBlock('minecraft:mineable/axe')
-    // Not called guild_counter_engineering: KubeJS generates that one.
-    .model('egsf:block/guild_counter_engineering_model')
+    // Not called guild_counter_<name>: KubeJS generates that one.
+    .model('egsf:block/guild_counter_' + name + '_model')
     .renderType('cutout')
     .box(0, 0, 0, 16, 15, 16)
     .notSolid()
+    .lightLevel(light)
+  counter('engineering', 0)
+  counter('reception', 0.7)
 })
