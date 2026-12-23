@@ -886,6 +886,8 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 物品名稱用 `{translate: stack.getDescriptionId()}` 交給玩家端翻譯。dedicated server 沒有 `kubejs/assets` 的語言檔，`getString()` 只會得到 `item.egsf.…`。
 - **交貨**：`task.submitTask(data, player)`，付款 `data.claimReward(player, reward, true)`。`claimReward` 不檢查有沒有完成，可重複任務付完就重置，再叫一次會再付一次，所以前面一定要先問 `data.isCompleted(quest)`。
 - `getOrCreateTeamData(player)` 對 Rhino 有歧義，改傳隊伍 ID。
+- **可重複的任務有沒有做過**：付款後任務會重置，`data.isCompleted(quest)` 又變回 false，要問 `data.getCompletionCount(quest) > 0`。次數是整隊的（2026-12-23 本機 server 探針）。
+- **任務的圖示**：`rawIcon` 是 private，先 `quest.writeData(new CompoundTag())`，再讀裡面的 `icon`（字串，或帶 `id`、`tag` 的 compound）。變形神兵、TaCZ 槍的 NBT 都在，client 用 `Item.of(id, tag)` 畫得出來（2026-12-23，變形神兵在遊戲裡看過，槍還沒）。
 - **不要叫 `quest.getTitle()`**：會丟 `AbstractMethodError`，`try/catch` 接不住，`tick` 會整個中斷。用 `getRawTitle()`。
 - 實體的 `moveTo(x, y, z, yaw, pitch)` 與 `distanceToSqr(x, y, z)` 找不到方法，用 `setPositionAndRotation` 與自己算的距離。
 - 會轉向的方塊：`event.create(id, 'cardinal')`，模型正面朝北，放下時正面朝玩家。

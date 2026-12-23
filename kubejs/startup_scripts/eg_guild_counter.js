@@ -2,7 +2,7 @@
 //
 // Put a counter down and the head of that department takes the place behind it
 // (server_scripts/eg_guild_npc.js). Engineering came first, then the reception of
-// the guild hall (Project Maintainer, 2026-12-23).
+// the guild hall, the kitchen and the forge (Project Maintainer, 2026-12-23).
 //
 // Models: kubejs/assets/egsf/models/block/guild_counter_<name>_model.json, vanilla
 // textures only. Their front is north: 'cardinal' turns it to the player.
@@ -26,4 +26,6 @@ StartupEvents.registry('block', event => {
     .lightLevel(light)
   counter('engineering', 0)
   counter('reception', 0.7)
+  counter('kitchen', 0)
+  counter('forge', 0.3)
 })

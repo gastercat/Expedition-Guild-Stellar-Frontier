@@ -25,11 +25,13 @@ const FD_BLINK = [4300, 140]            // every, for so long, in milliseconds
 // inward. hair: has long hair of its own part.
 const FD_FIGURES = {
   'Rei': { id: 'rei', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-40, 16], left: [-40, 16], hair: true },
-  '工程部長': { id: 'engineer', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-42, 0], left: [-40, 16] }
+  '工程部長': { id: 'engineer', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-42, 0], left: [-40, 16] },
+  '深雪': { id: 'cook', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-42, 0], left: [-45, 14], hair: true },   // 45: the bowl is level
+  '老師傅': { id: 'smith', neck: [8, 24, 8], shoulders: [3, 23, 8], right: [-46, 0], left: [-40, 12] }
 }
 const fdStacks = {}
 let fdBroken = false
-global.EG_FIGURE_FACE = {}              // name -> the face for the line being said ('pale', 'serious'), or ''
+global.EG_FIGURE_FACE = {}              // name -> the face for the line being said ('pale', 'serious', 'puff', 'listen'), or ''
 
 function fdStack(part) {
   if (!fdStacks[part]) {

@@ -6,7 +6,7 @@
 定案（設計見 `docs/design/backlog/EGSF_Hypixel_Style_Life_RPG_Backlog.md` §2.2）：
 
 - 每個有合約的部門一題「進駐」任務：在本部擺好設施的代表方塊，看著它就算完成。
-- 進駐的獎勵是部門開始接單。工坊另外送一張工程部櫃台（2026-12-23，`COUNTERS`）。
+- 進駐的獎勵是部門開始接單。廚房與工坊另外送一張部門櫃台（2026-12-23，`COUNTERS`）。
 - 合約板各部門公告的前置，是這裡的進駐任務（`scripts/build_contracts.py` 的
   `DEPARTMENTS`）。這裡的 ID 改了，那邊要一起改。
 
@@ -52,7 +52,8 @@ CH4 = "4D00000000000001"  # 討伐完成：死者之王
 FACILITIES = [
     ("廚房：炊事部進駐", CH1, "farmersdelight:cooking_pot", "烹飪鍋",
      "炊事部一直在走廊上煮飯，味道飄得全公會都是。幫他們在本部隔一間廚房，擺上一個烹飪鍋，"
-     "炊事部就會搬進來，合約板也開始收他們的熟食訂單。"),
+     "炊事部就會搬進來，合約板也開始收他們的熟食訂單。"
+     "獎勵有一張炊事部櫃台：擺在廚房，炊事長就會站到後面，以後交貨直接找深雪就好。"),
     ("工坊：工程部進駐", CH2, "create:mechanical_press", "機械衝壓機",
      "工程部的零件堆滿了倉庫門口。在本部留一間工坊，擺上一台機械衝壓機，"
      "工程部就會搬進來，開始收安山合金、齒輪和傳送帶。"
@@ -94,7 +95,10 @@ SHAPES = {"entry": ("octagon", 1.6), "head": ("hexagon", 1.2)}
 
 
 # 進駐送的櫃台：標題 -> (reward ID, 方塊)。整隊一張，弄丟了可以合成。
-COUNTERS = {"工坊：工程部進駐": ("4F00000000000301", "egsf:guild_counter_engineering")}
+COUNTERS = {
+    "廚房：炊事部進駐": ("4F00000000000303", "egsf:guild_counter_kitchen"),
+    "工坊：工程部進駐": ("4F00000000000301", "egsf:guild_counter_engineering"),
+}
 
 
 def counter_reward(title) -> str | None:
