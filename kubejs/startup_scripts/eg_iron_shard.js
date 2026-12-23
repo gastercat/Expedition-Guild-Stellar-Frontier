@@ -5,8 +5,8 @@
 // spoilers). An item of its own, not a renamed vanilla one, so it cannot be
 // crafted away by accident and a quest can ask for it.
 //
-// Names from kubejs/assets/egsf/lang; texture drawn by
-// scripts/art/build_iron_shard.py.
+// Names from kubejs/assets/egsf/lang; texture drawn by hand (32x32), picked by
+// the Project Maintainer from three versions on 2026-12-23.
 //
 // Source: StartupEvents.registry('item') and event.create, as in
 // eg_building_voucher.js; unstackable as in eg_corona_staff.js.

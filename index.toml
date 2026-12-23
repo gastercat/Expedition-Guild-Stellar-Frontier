@@ -1730,7 +1730,7 @@ hash = "d79e2e50ab520347a5233dcf84703d1def91fe2ef38d09d4020acf59067cdea3"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/iron_shard.png"
-hash = "5cb3c4334686804d975245e4058708249fb054421150d1f420179510cc85afc9"
+hash = "d200813001939d66a19d2953698b66c7d7b461fdcb1331d7b4ceff48f882b1b1"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/prowler_feeder.png"
@@ -4150,7 +4150,7 @@ hash = "7841aeca929ee1adc473f5c04c5f509bade039f0eac2a21083ab6814b4e46bf7"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_iron_shard.js"
-hash = "90e442ad7beeab344e3e9192cadb310a985e0c5c740c34258f9cd3de702d60dc"
+hash = "1e22a94c2629f82b3cf8d0c41eb3d324c6906f25edb5b528edc076bce023c2d3"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_lc_simplify.js"
