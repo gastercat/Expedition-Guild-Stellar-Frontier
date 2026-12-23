@@ -115,17 +115,18 @@ function gtText(graphics, mc, text, x, y, colour) {
   pose.popPose()
 }
 
-function gtIcon(id) {
-  if (!gtState.icons[id]) gtState.icons[id] = Item.of(id)
-  return gtState.icons[id]
+function gtIcon(id, tag) {
+  const key = id + (tag || '')
+  if (!gtState.icons[key]) gtState.icons[key] = tag ? Item.of(id, tag) : Item.of(id)
+  return gtState.icons[key]
 }
 
-function gtItem(graphics, id, x, y, scale) {
+function gtItem(graphics, id, x, y, scale, tag) {
   const pose = graphics.pose()
   pose.pushPose()
   pose.translate(x, y, 0)
   pose.scale(scale, scale, 1)
-  graphics.renderItem(gtIcon(id), 0, 0)
+  graphics.renderItem(gtIcon(id, tag), 0, 0)
   pose.popPose()
 }
 
@@ -249,7 +250,7 @@ function gtDrawRow(graphics, mc, row, i, mouse, grown) {
   const ready = row.done || row.have >= row.need
   gtMoved(graphics, i + 1, grown, () => {
     gtPlate(graphics, GT_LEFT, y, GT_WIDE, GT_ROW.high, here ? GT_PLATE_HOVER : GT_PLATE, here ? GT_EDGE_HOVER : wait > 0 ? GT_EDGE_DIM : GT_EDGE)
-    gtItem(graphics, row.icon, GT_LEFT + 6, y + 5, 1)
+    gtItem(graphics, row.icon, GT_LEFT + 6, y + 5, 1, row.tag)
     gtText(graphics, mc, row.name, GT_LEFT + 28, y + 5, wait > 0 ? GT_GRAY : GT_WHITE)
     gtText(graphics, mc, gtRowNote(row, wait, here), GT_LEFT + 28, y + 15, wait > 0 ? GT_GRAY : ready ? GT_GREEN : GT_GRAY)
     row.pay.forEach((pay, k) => gtDrawPay(graphics, mc, pay, GT_LEFT + GT_WIDE - 40 - k * 36, y + 5))

@@ -228,13 +228,18 @@
 		y: 0.0d
 	}, {
 		dependencies: ["2A00000000000062"]
-		description: ["上戰場之前，至少要有一面盾牌和一袋箭。鍛造部不保證你活著回來，只保證你不是空手去。"]
+		description: ["上戰場之前，至少要有一面盾牌和一袋箭。鍛造部不保證你活著回來，只保證你不是空手去。", "獎勵有一張鍛造部櫃台，整隊一張：擺在本部，老師傅就會站到後面。你的職業現在能打什麼、能強化什麼，問他就好。"]
 		hide_dependency_lines: true
 		icon: "minecraft:shield"
 		id: "2A0000000000000C"
 		rewards: [{
 			id: "2E00000000000001"
 			item: "minecraft:anvil"
+			type: "item"
+		}, {
+			id: "4F00000000000304"
+			item: "egsf:guild_counter_forge"
+			team_reward: true
 			type: "item"
 		}]
 		shape: "circle"

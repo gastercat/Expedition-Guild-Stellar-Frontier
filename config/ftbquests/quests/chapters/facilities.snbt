@@ -24,9 +24,15 @@
 		y: -2.4d
 	}, {
 		dependencies: ["4500000000000001", "1A0000000000001B"]
-		description: ["炊事部一直在走廊上煮飯，味道飄得全公會都是。幫他們在本部隔一間廚房，擺上一個烹飪鍋，炊事部就會搬進來，合約板也開始收他們的熟食訂單。"]
+		description: ["炊事部一直在走廊上煮飯，味道飄得全公會都是。幫他們在本部隔一間廚房，擺上一個烹飪鍋，炊事部就會搬進來，合約板也開始收他們的熟食訂單。獎勵有一張炊事部櫃台：擺在廚房，炊事長就會站到後面，以後交貨直接找深雪就好。"]
 		icon: "farmersdelight:cooking_pot"
 		id: "4500000000000002"
+		rewards: [{
+			id: "4F00000000000303"
+			item: "egsf:guild_counter_kitchen"
+			team_reward: true
+			type: "item"
+		}]
 		shape: "hexagon"
 		size: 1.2d
 		tasks: [{
