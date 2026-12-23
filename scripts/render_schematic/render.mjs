@@ -3,6 +3,8 @@
 // Setup, once (Playwright with Chromium must be installed as well; the cloud
 // environment already has it, elsewhere: npm i --no-save playwright):
 //     npm ci --prefix scripts/render_schematic
+// With Google Chrome installed no second browser is needed: npm i --no-save
+// --ignore-scripts playwright, and set EGSF_CHROME=1.
 //
 // Usage (from the repo root):
 //     node scripts/render_schematic/render.mjs schematics/eg_guild_hq.nbt out_dir
@@ -179,7 +181,7 @@ try {
   ({ chromium } = createRequire(import.meta.url)('playwright'))
 } catch { fail('Playwright is missing: npm i --no-save playwright && npx playwright install chromium') }
 const bundle = buildSync({ entryPoints: [path.join(HERE, 'page.js')], bundle: true, write: false, absWorkingDir: HERE })
-const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
+const browser = await chromium.launch({ channel: process.env.EGSF_CHROME ? 'chrome' : undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
 try {
   const page = await browser.newPage()
   page.on('pageerror', e => console.log('page error:', e.message))
