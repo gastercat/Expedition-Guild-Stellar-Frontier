@@ -285,11 +285,25 @@
 		y: 3.0d
 	}, {
 		dependencies: ["2A00000000000001"]
-		description: ["探險部要的是路線圖和紀錄紙。路走過一次要記下來，下一個人才不會掉進同一個洞。"]
+		description: ["探險部要的是路線圖和紀錄紙。路走過一次要記下來，下一個人才不會掉進同一個洞。", "探險部順手翻了翻以前的紀錄，掉出半頁沒有署名的紙，看字跡跟那本日誌是同一個人。你要就拿去。"]
 		hide_dependency_lines: true
 		icon: "minecraft:paper"
 		id: "2A00000000000018"
 		rewards: [{
+			id: "4F00000000000201"
+			item: {
+				Count: 1
+				id: "minecraft:paper"
+				tag: {
+					display: {
+						Lore: ["{\"text\": \"第 16 天\", \"color\": \"gray\", \"italic\": false}", "{\"text\": \"走散了一天，藥水只剩一瓶。\", \"color\": \"gray\", \"italic\": false}", "{\"text\": \"隊長塞給我，叫我喝掉。他自己手還在流血。\", \"color\": \"gray\", \"italic\": false}", "{\"text\": \"「我是隊長，」他說，「我血厚。」\", \"color\": \"gray\", \"italic\": false}"]
+						Name: "{\"text\": \"日誌的殘頁\", \"color\": \"gold\", \"italic\": false}"
+					}
+				}
+			}
+			title: "日誌的殘頁"
+			type: "item"
+		}, {
 			id: "2E00000000000003"
 			item: "sophisticatedbackpacks:stack_upgrade_tier_1"
 			type: "item"

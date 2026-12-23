@@ -106,7 +106,7 @@ def attachment_icon(attachment_id: str) -> str:
 # 商品：(標題, 圖示, 價格, 開放的前置, 前置的說明, 獎勵, 冷卻秒數, 描述)
 SHOP = [
     ("補給課", "waystones:return_scroll",
-     "軍需處的日常補給。金蘋果和遺物鑑定有限購，其他的錢夠就能買。", [
+     "軍需處的日常補給。金蘋果和遺物鑑定有限購，其他的錢夠就能買。帳本上有六份補給一直沒有結案，每個月照樣多備六份，誰問都說是盤點誤差。", [
          ("回城卷軸 ×2", "waystones:return_scroll", 2, CH1, "Ch1",
           ("item", "waystones:return_scroll", 2), 0,
           "遠征被圍住的時候，撕一張就回本部。"),
