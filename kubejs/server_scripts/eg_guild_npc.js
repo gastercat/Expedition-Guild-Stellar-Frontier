@@ -432,8 +432,9 @@ function npcSay(player, talk, line, open) {
 function npcOpen(player, key, kind) {
   const staff = NPC_STAFF[kind]
   const idle = staff.guide && npcNext(npcData(player)).length === 0
-  const line = idle ? staff.done : staff.hello[Math.floor(Math.random() * staff.hello.length)]
-  const talk = { key: key, kind: kind, turn: 0, book: false, seen: false, chat: false }
+  const own = staff.guide ? npcGuard('hello', () => rhHello(player, Date.now())) : null   // eg_guild_rei_hello.js
+  const line = own ? own.text : idle ? staff.done : staff.hello[Math.floor(Math.random() * staff.hello.length)]
+  const talk = { key: key, kind: kind, turn: 0, book: false, seen: false, chat: false, face: own ? own.face : '' }
   npcTalks[String(player.getStringUuid())] = talk
   npcSay(player, talk, line, true)
   npcWaitForWindow(player, talk, line, Date.now())

@@ -2458,7 +2458,7 @@ hash = "826dc23ae0ecedfb60fa0040e1a44cf7b878309ba44f4ff7702f8dd717f8217e"
 
 [[files]]
 file = "kubejs/client_scripts/eg_guild_talk_scene.js"
-hash = "793e016fb91615f6f572e8ff3193af6845d6cd2b37b50ee02a112c294ab04b0f"
+hash = "6926983f2573b9de38bec29d4b897adc3ba71b172c9582b331b506d528e73d34"
 
 [[files]]
 file = "kubejs/client_scripts/eg_lc_simplify.js"
@@ -4002,7 +4002,11 @@ hash = "bc066414c00573e716bf3ff348e26bea40b321a389ec9becad8d04adefcaafb4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_npc.js"
-hash = "f123e5775aece5d84108260032f31dae96d17f33a3596e7b37072a90345c3acc"
+hash = "736ff32cf1e3a30e38e5c5b4b588dfa6baa7c8e6d3553f76dc84e8be4e0799da"
+
+[[files]]
+file = "kubejs/server_scripts/eg_guild_rei_hello.js"
+hash = "eeb2292476c7451440db40ece552858cfa30bafc608baee7f1802f4920da88f4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_repair.js"

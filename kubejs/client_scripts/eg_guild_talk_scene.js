@@ -93,13 +93,16 @@ function gtWidth(graphics, mc, text) {
   }, 0)
 }
 
-// No line starts with a closing mark.
+// What stays together: an English word, or one character, with the marks that
+// open before it and close after it.
+const GT_PIECE = /[「『（]*(?:[!-~]+|[\s\S])[，。、！？」』；：… ]*/g
+
 function gtWrap(graphics, mc, text) {
   const lines = ['']
-  text.split('').forEach(ch => {
+  text.match(GT_PIECE).forEach(piece => {
     const last = lines[lines.length - 1]
-    if (gtWidth(graphics, mc, last + ch) > GT_LINE && '，。、！？」』；：'.indexOf(ch) < 0) lines.push(ch)
-    else lines[lines.length - 1] = last + ch
+    if (last && gtWidth(graphics, mc, last + piece) > GT_LINE) lines.push(piece)
+    else lines[lines.length - 1] = last + piece
   })
   return lines
 }
