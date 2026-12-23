@@ -43,6 +43,11 @@ callback 的情況：把邏輯抽到具名的一般 function，callback 只負�
 和 `function skRally` 都跟別的檔案撞過。修法：名稱加上該檔案自己的前綴。
 只給單一檔案當參數時，只會跟同時給的檔案比對。
 
+第五條規則（2026-12-23 加）：這個 Rhino 沒有 `Math.PI`（是 undefined），算出來的 NaN 不會報錯。
+Ch5 火龍的召喚位置因此變成 NaN 而沒有飛來，公會櫃台的 NPC 也因此一律面向南方。
+程式碼裡用到就報錯（樣板字串的 `${ }` 裡也算，註解與字串裡的不算）。修法：寫常數。
+`Math.E`、`Math.SQRT2` 等其他常數還沒驗證是否存在，先不擋；確認後加進 UNDEFINED_MATH_CONSTANTS。
+
 用法：python3 scripts/check_kubejs_rhino.py [檔案或資料夾 ...]
 （不給參數時掃 kubejs/startup_scripts、server_scripts、client_scripts）
 """
@@ -92,6 +97,11 @@ UNMAPPED_METHODS = {
         "改用 `level.getPlayers()`",
         "2026-12-20 #321，TypeError: Cannot call property players",
     ),
+}
+
+# 這個 Rhino 的 Math 沒有的常數：名稱 → 建議寫的常數。只放在 server 上印出來確認過的。
+UNDEFINED_MATH_CONSTANTS = {
+    "PI": "57.29578 或 6.283185",
 }
 
 # KubeJS 2001 的 EventJS 裡靠丟 EventExit 結束 handler 的方法（帶不帶值都一樣），
@@ -357,6 +367,19 @@ def check_unmapped_methods(src):
     return hits
 
 
+def check_undefined_math(src):
+    """回傳 (行號, 常數名) 清單：程式碼裡用了 `Math.常數名`，而這個 Rhino 沒有那個常數。"""
+    tokens = tokenize(src)
+    hits = []
+    for idx in range(2, len(tokens)):
+        tok = tokens[idx]
+        if tok.kind != "ident" or tok.value not in UNDEFINED_MATH_CONSTANTS:
+            continue
+        if tokens[idx - 1].value in (".", "?.") and tokens[idx - 2].value == "Math":
+            hits.append((tok.line, tok.value))
+    return hits
+
+
 def _classify_brace(tokens, idx, last_paren_opener):
     """`{` 是函式本體（'func'）、控制區塊（'block'）、catch 本體（'catch'）還是物件字面量（'object'）。
 
@@ -597,6 +620,7 @@ def main(argv):
     failures = 0
     method_failures = 0
     exit_failures = 0
+    math_failures = 0
     sources = []
     for path in iter_files(argv[1:]):
         src = path.read_text(encoding="utf-8")
@@ -636,6 +660,12 @@ def main(argv):
                 f"（例如 handler 最後一行 `if (handled) event.{method}()`）。"
                 f"見 docs/collaboration/VERIFIED_FORMATS.md 提到 EventExit 的那一條。"
             )
+        for line, name in check_undefined_math(src):
+            math_failures += 1
+            print(
+                f"{rel}:{line}: 這個 Rhino 沒有 Math.{name}，會算出 NaN，"
+                f"請寫常數，例如 {UNDEFINED_MATH_CONSTANTS[name]}。"
+            )
     shared = check_shared_names(sources)
     for path, line, name, first_path, first_line in shared:
         print(
@@ -646,13 +676,15 @@ def main(argv):
         print(f"\n共 {len(shared)} 個跨檔案同名的最上層宣告。")
     if exit_failures:
         print(f"\n共 {exit_failures} 個在 try 裡結束事件的呼叫（cancel／success／exit 會丟 EventExit）。")
+    if math_failures:
+        print(f"\n共 {math_failures} 個 Rhino 沒有的 Math 常數（清單見本 script 的 UNDEFINED_MATH_CONSTANTS）。")
     if method_failures:
         print(f"\n共 {method_failures} 個 KubeJS 叫不到的原版方法呼叫（清單見本 script 的 UNMAPPED_METHODS）。")
     if failures:
         print(f"\n共 {failures} 個 Rhino 區塊宣告問題（規則見 docs/collaboration/VERIFIED_FORMATS.md 的 Rhino 段落）。")
-    if failures or method_failures or exit_failures or shared:
+    if failures or method_failures or exit_failures or math_failures or shared:
         return 1
-    print("KubeJS Rhino 區塊宣告、原版方法、EventExit 與跨檔案同名檢查通過。")
+    print("KubeJS Rhino 區塊宣告、原版方法、EventExit、Math 常數與跨檔案同名檢查通過。")
     return 0
 
 
