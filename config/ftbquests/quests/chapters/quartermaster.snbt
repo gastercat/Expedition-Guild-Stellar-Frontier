@@ -24,7 +24,7 @@
 		y: -4.4d
 	}, {
 		dependencies: ["4100000000000017"]
-		description: ["軍需處的日常補給。金蘋果和遺物鑑定有限購，其他的錢夠就能買。"]
+		description: ["軍需處的日常補給。金蘋果和遺物鑑定有限購，其他的錢夠就能買。帳本上有六份補給一直沒有結案，每個月照樣多備六份，誰問都說是盤點誤差。"]
 		hide_dependency_lines: true
 		icon: "waystones:return_scroll"
 		id: "4100000000000018"
