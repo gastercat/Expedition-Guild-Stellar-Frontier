@@ -3,7 +3,7 @@
 #
 # 1. 新人試用期：討伐 Naga 之前，每人可以免費轉一次。
 #    eg.class.trial_used：已經用掉免費的那一次。
-#    eg.class.trial_over：領過 Ch3「討伐：Naga」的獎勵（command reward 加上的）。
+#    eg.class.trial_over：完成 Ch3「討伐：Naga」（command reward 自動加上，不用領）。
 # 2. 過了試用期：每次收 8 個裂隙通量（invmod:rift_flux）。付不起就什麼都不扣。
 
 execute unless entity @s[tag=eg.class.trial_used] unless entity @s[tag=eg.class.trial_over] run tellraw @s {"text":"[公會] 新人試用期，這次轉職免費。下一次就要收手續費了。","color":"green"}
