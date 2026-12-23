@@ -21,13 +21,15 @@ const FD_OVERLAY = Java.loadClass('net.minecraft.client.renderer.texture.Overlay
 const FD_SCALE = 0.9375                 // as players are drawn
 const FD_NEAR = 64                      // squared blocks: looks up or down at somebody this close
 const FD_BLINK = [4300, 140]            // every, for so long, in milliseconds
-// neck, shoulders; arms: resting angle forward and inward
+// Joints: neck, right shoulder. right, left: how the arms rest, forward and
+// inward. hair: has long hair of its own part.
 const FD_FIGURES = {
-  'Rei': { id: 'rei', neck: [8, 24, 8], shoulders: [3.2, 23, 8], arms: [-40, 16] }
+  'Rei': { id: 'rei', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-40, 16], left: [-40, 16], hair: true },
+  '工程部長': { id: 'engineer', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-42, 0], left: [-40, 16] }
 }
 const fdStacks = {}
 let fdBroken = false
-global.EG_FIGURE_FACE = {}              // figure id -> 'pale' while something is wrong
+global.EG_FIGURE_FACE = {}              // name -> the face for the line being said ('pale', 'serious'), or ''
 
 function fdStack(part) {
   if (!fdStacks[part]) {
@@ -71,9 +73,10 @@ function fdLook(entity, player, body, partial) {
   return [side, Math.max(-20, Math.min(25, pitch))]
 }
 
-function fdFace(figure, now) {
+function fdFace(figure, name, now) {
   if (now % FD_BLINK[0] < FD_BLINK[1]) return figure.id + '_head_blink'
-  return figure.id + (global.EG_FIGURE_FACE[figure.id] === 'pale' ? '_head_pale' : '_head')
+  const face = global.EG_FIGURE_FACE[name]
+  return figure.id + (face ? '_head_' + face : '_head')
 }
 
 function fdDraw(event) {
@@ -87,16 +90,15 @@ function fdDraw(event) {
   const body = entity.getYaw()          // not yBodyRot: that one follows the head, and the hands would leave the counter
   const look = fdLook(entity, mc.player, body, partial)
   const at = { pose: event.getPoseStack(), buffers: event.getMultiBufferSource(), light: event.getPackedLight(), level: entity.level, items: mc.getItemRenderer() }
-  const arm = [figure.arms[0] + breath * 0.8, figure.arms[1]]
   const left = [16 - figure.shoulders[0], figure.shoulders[1], figure.shoulders[2]]
   at.pose.pushPose()
   at.pose.mulPose(FD_AXIS.YP.rotationDegrees(-body))
   at.pose.scale(FD_SCALE, FD_SCALE, FD_SCALE)
   fdPart(at, figure.id + '_body', figure.neck, [])
-  fdPart(at, figure.id + '_hair', figure.neck, [['YP', -look[0] * 0.35], ['XP', breath * 0.5]])
-  fdPart(at, fdFace(figure, now), figure.neck, [['YP', -look[0]], ['XP', look[1] + breath * 0.4]])
-  fdPart(at, figure.id + '_arm_right', figure.shoulders, [['YP', arm[1]], ['XP', arm[0]]])
-  fdPart(at, figure.id + '_arm_left', left, [['YP', -arm[1]], ['XP', arm[0]]])
+  if (figure.hair) fdPart(at, figure.id + '_hair', figure.neck, [['YP', -look[0] * 0.35], ['XP', breath * 0.5]])
+  fdPart(at, fdFace(figure, String(entity.getCustomName().getString()), now), figure.neck, [['YP', -look[0]], ['XP', look[1] + breath * 0.4]])
+  fdPart(at, figure.id + '_arm_right', figure.shoulders, [['YP', figure.right[1]], ['XP', figure.right[0] + breath * 0.8]])
+  fdPart(at, figure.id + '_arm_left', left, [['YP', -figure.left[1]], ['XP', figure.left[0] + breath * 0.8]])
   at.pose.popPose()
   return true
 }

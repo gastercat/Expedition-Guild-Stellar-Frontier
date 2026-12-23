@@ -107,3 +107,36 @@ class Figure:
         for part, name, texture in [(p, f'{self.name}_{p}', None) for p in self.parts] + list(extra):
             (MODELS / f'{name}.json').write_text(json.dumps(self.model(part, texture), separators=(',', ':')) + '\n')
         print(self.name, {p: len(b) for p, b in self.parts.items()}, 'sheet used to row', self.y + self.row)
+
+    def other_faces(self, at, plain, faces):
+        """The head again with another face: {'blink': art}. at: where plain, the usual one, was put."""
+        self.write([('head', f'{self.name}_head_{key}', f'{self.name}_{key}') for key in faces])
+        h, w = plain.shape[:2]
+        for key, art in faces.items():
+            sheet = self.sheet.copy()
+            assert (sheet[at[1]:at[1] + h, at[0]:at[0] + w] == plain).all()
+            sheet[at[1]:at[1] + h, at[0]:at[0] + w] = art
+            Image.fromarray(sheet).save(TEXTURES / f'{self.name}_{key}.png')
+
+    def preview(self, path, shoulder, right, left):
+        """Front, back, side with hanging arms, and a bust with the arms as in
+        game: right and left are (forward, inward) in degrees."""
+        from preview_weapon import render, rot
+
+        def posed(part, turn=np.eye(3), pivot=(8, 20, 8)):
+            pivot = np.array(pivot, float)
+            return [dict(e, pose=(turn.tolist(), (pivot - turn @ pivot).tolist())) for e in self.model(part)['elements']]
+        still = sum([posed(p) for p in self.parts if not p.startswith('arm')], [])
+        x, y, z = shoulder
+        busy = still + posed('arm_right', rot('y', right[1]) @ rot('x', right[0]), (x, y - DOWN, z)) + posed('arm_left', rot('y', -left[1]) @ rot('x', left[0]), (16 - x, y - DOWN, z))
+        plain = still + posed('arm_right') + posed('arm_left')
+        look = lambda elements, *a: render({'textures': self.model('head')['textures'], 'elements': elements}, *a, (225, 225, 228))
+        whole, bust = np.array([8, 12.3, 8]), np.array([8, 21, 8])
+        views = [look(plain, np.eye(3), 26, (420, 900), whole), look(plain, rot('y', 180), 26, (420, 900), whole),
+                 look(plain, rot('y', 90), 26, (330, 900), whole), look(busy, rot('x', 6) @ rot('y', -28), 44, (760, 900), bust)]
+        sheet = Image.new('RGB', (sum(v.width for v in views), 900))
+        x = 0
+        for v in views:
+            sheet.paste(v, (x, 0))
+            x += v.width
+        sheet.save(path)

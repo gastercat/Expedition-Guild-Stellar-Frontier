@@ -11,7 +11,11 @@
 // getPackedLight, getPartialTick): forge 47.4.10, javap. ItemBuilder#modelJson:
 // kubejs-forge-2001.6.5. custom_model_data overrides: VERIFIED_FORMATS.md.
 
-const FG_PARTS = ['rei_head', 'rei_head_blink', 'rei_head_pale', 'rei_hair', 'rei_body', 'rei_arm_right', 'rei_arm_left']
+// In this order they are the CustomModelData: add new ones at the end.
+const FG_PARTS = [
+  'rei_head', 'rei_head_blink', 'rei_head_pale', 'rei_hair', 'rei_body', 'rei_arm_right', 'rei_arm_left',
+  'engineer_head', 'engineer_head_blink', 'engineer_head_serious', 'engineer_body', 'engineer_arm_right', 'engineer_arm_left'
+]
 global.EG_FIGURE_PARTS = FG_PARTS
 
 StartupEvents.registry('item', event => {

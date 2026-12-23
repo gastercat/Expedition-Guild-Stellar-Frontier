@@ -90,10 +90,10 @@ const NPC_STAFF = {
       { lines: ['「有人問我為什麼不用魔法。魔法壞了要找院長，齒輪壞了找我就好。」',
         '「舊倉庫那扇門我看過，鎖不難開。櫃台叫我別碰，語氣不太像在開玩笑。」',
         '「水車先求會轉，再求好看。人也差不多。」'] },
-      { stage: 'eg.chapter.4.first_defense', lines: ['「燃燒室底下那張算式，我帶回家看了三個晚上。寫的人不是工程師，是硬學的。看得出來很急。」'] },
-      { stage: 'eg.chapter.5.calamity_foreshadowing', lines: ['「第二張算式也接得上。這個人想把很重的東西，推到很高的地方。」',
+      { stage: 'eg.chapter.4.first_defense', lines: [{ text: '「燃燒室底下那張算式，我帶回家看了三個晚上。寫的人不是工程師，是硬學的。看得出來很急。」', face: 'serious' }] },
+      { stage: 'eg.chapter.5.calamity_foreshadowing', lines: [{ text: '「第二張算式也接得上。這個人想把很重的東西，推到很高的地方。」', face: 'serious' },
         '「我問櫃台那是誰寫的，櫃台說要關門了。才下午兩點。」'] },
-      { stage: 'eg.chapter.6.mid_gear', lines: ['「那間房間我進去過了。桌上那具東西我不敢拆，先讓我把算式看完。」'] }
+      { stage: 'eg.chapter.6.mid_gear', lines: [{ text: '「那間房間我進去過了。桌上那具東西我不敢拆，先讓我把算式看完。」', face: 'serious' }] }
     ]
   }
 }
