@@ -63,8 +63,9 @@ DONATION = [("minecraft:cobblestone", "圓石", 32), ("minecraft:spruce_log", "�
 # 不照盒數收券的建築：編號 → 券數。
 PRICE = {6: 1}
 
-# (編號, 名稱, 藍圖, 前置, 圖示, 描述)。照這個順序由左到右排。
-BUILDINGS = [
+# (編號, 名稱, 藍圖, 前置, 圖示, 描述)。照這個順序由左到右排，一列一個分組。
+# 藍圖可以是好幾張：小零件併成一包，一次給齊。
+DEPARTMENTS = [
     (6, "公會總部", "eg_guild_hall.nbt", HQ_GIFT, "minecraft:bell",
      "深藍屋頂鑲金邊，左邊瞭望塔、右邊鐘塔。大廳中央那塊石磚地留給本部的 Waystone，"
      "兩翼的房間都是空的，會議室還是儲藏室由你們決定。先清一塊平地，別蓋在懸崖邊。"
@@ -85,13 +86,46 @@ BUILDINGS = [
      "軍械部的石堡，右邊附一座露天靶場。後牆那面木板牆是留來釘穿孔板掛槍的。"
      "開槍前先看一眼場地裡有沒有人在撿子彈。"),
 ]
+HALLS = [
+    (7, "公會倉庫", "eg_warehouse.nbt", CH2, "minecraft:barrel",
+     "正門寬到能把整車貨推進去，裡面全空，箱子和終端照你們的習慣擺。"
+     "門口右邊的木平台留給青蛙港，要不要養青蛙你們決定。"),
+    (8, "戰利品殿堂", "eg_trophy_hall.nbt", CH2, "minecraft:dragon_head",
+     "屋簷上三顆龍頭都是羊毛做的，放心，不會噴火。後牆整面留空，"
+     "照「戰利品殿堂」那一章把打下來的頭掛上去，客人一進門就看得到。"),
+    (9, "遺物鑑定所", "eg_relic_house.nbt", CH2, "minecraft:amethyst_block",
+     "鑑定師堅持屋頂要長水晶，說這樣看東西比較準。裡面是空的，桌子和展示櫃請自備。"),
+    (10, "酒館", "eg_tavern.nbt", CH1, "minecraft:honey_bottle",
+     "兩層樓高的大廳，招牌是兩杯冒泡的啤酒。門口的公告板是空白的，想寫什麼自己寫，"
+     "菜單、懸賞、誰欠誰錢都可以。桌椅和花也請自備。"),
+]
+HOMES = [
+    (11, "小屋", "eg_cottage.nbt", CH1, "minecraft:red_bed",
+     "一個人住剛好，兩個人住要先講好誰睡靠窗。傢俱自備，窗下的花圃只填了土，花也請自己種。"),
+    (12, "兩層住宅", "eg_townhouse.nbt", CH1, "minecraft:spruce_door",
+     "樓上往外多一格，還有小陽台，適合看隊友在樓下被苦力怕追。兩層都是空的，傢俱自備。"),
+    (13, "農莊", "eg_farmhouse.nbt", CH1, "minecraft:wheat",
+     "小農舍加一塊圍好柵欄的田。兩條水溝是空的，加農炮不會倒水，請自己提水來，再把地鋤開播種。"),
+    (14, "風車", "eg_windmill.nbt", CH1, "minecraft:white_wool",
+     "爬滿葉子的圓石塔，四片大帆布在山頭那邊就看得到。裡面有梯子一路爬到頂，二樓開門就是木走廊。"
+     "葉片是釘死的，只負責好看；想讓它真的轉，"
+     "把葉片拆下來，換上 Create 的風車軸承。"),
+    (15, "聚落零件包", ("eg_well.nbt", "eg_lamp_single.nbt", "eg_lamp_double.nbt", "eg_bridge.nbt", "eg_dock.nbt"),
+     CH1, "minecraft:lantern",
+     "水井、單燈與雙燈路燈、石橋、碼頭，一共五張藍圖。石橋和碼頭要跟岸邊接好，擺的時候先對一下高度。水井的水、橋下和碼頭的水都要自己準備：這些東西蓋在旱地上也行，"
+     "只是看起來會有點寂寞。"),
+]
+PART_NAMES = {"eg_well.nbt": "水井", "eg_lamp_single.nbt": "路燈（單燈）", "eg_lamp_double.nbt": "路燈（雙燈）",
+              "eg_bridge.nbt": "石橋", "eg_dock.nbt": "碼頭"}
+ROWS = [DEPARTMENTS, HALLS, HOMES]
+ROW_HEIGHT = 3.2
 
 MAX_BOXES = 5          # 加農炮六個面，留一面給玩家操作
 SLOTS = 27
 SHOTS_PER_GUNPOWDER = 400
-STACK_16 = {"minecraft:blue_banner"}
+STACK_16 = {"minecraft:blue_banner", "minecraft:birch_sign"}
 # 方塊名稱跟物品名稱不同的。
-ITEM_OF = {"minecraft:blue_wall_banner": "minecraft:blue_banner"}
+ITEM_OF = {"minecraft:blue_wall_banner": "minecraft:blue_banner", "minecraft:birch_wall_sign": "minecraft:birch_sign"}
 
 
 # ------------------------------------------------------------------ 讀藍圖
@@ -139,8 +173,10 @@ def materials(structure: dict) -> Counter:
     for block in structure["blocks"]:
         state = structure["palette"][block["state"]]
         name = state["Name"]
-        if name != "minecraft:air":
-            need[ITEM_OF.get(name, name)] += 2 if state.get("Properties", {}).get("type") == "double" else 1
+        props = state.get("Properties", {})
+        if name == "minecraft:air" or (name.endswith("_door") and props["half"] == "upper"):
+            continue                                  # 門的上半部跟著下半部，不另外收
+        need[ITEM_OF.get(name, name)] += 2 if props.get("type") == "double" else 1
     return need
 
 
@@ -240,6 +276,45 @@ INTRO, DONATE = 0, 1           # 編號 0 底下的兩個任務
 EXCHANGE, REISSUE = 0, 1       # 每棟底下的兩個任務
 
 
+def building_quests(out, building, deps, x, y) -> list[str]:
+    """兌換與補領兩個任務；藍圖順便放進 out。"""
+    number, name, files, gate, icon, desc = building
+    files = (files,) if isinstance(files, str) else files
+    need, blueprints = Counter(), []
+    for file in files:
+        source = SCHEMATICS / file
+        structure = read_structure(source)
+        need += materials(structure)
+        out[UPLOADED / file] = source.read_bytes()
+        label = PART_NAMES.get(file, name)
+        blueprints.append(schematic_stack(label, file, structure["size"]))
+    boxes = pack_boxes(need)
+    if len(boxes) > MAX_BOXES:
+        raise SystemExit(f"{name}要 {len(boxes)} 盒，超過加農炮一次放得下的 {MAX_BOXES} 盒")
+    width, height, depth = structure["size"]
+    size = f"占地 {width}×{depth}、高 {height} 格，" if len(files) == 1 else ""
+    exchange = make_id("02", number, EXCHANGE)
+    price = PRICE.get(number, len(boxes))
+    rewards = [item_reward(make_id("07", number, EXCHANGE), blueprints[0])]
+    rewards += [item_reward(make_id("07", number, EXCHANGE, i + 1),
+                            box_stack(f"建材箱：{name}（{i + 1}／{len(boxes)}）", stacks))
+                for i, stacks in enumerate(boxes)]
+    rewards += [item_reward(make_id("07", number, EXCHANGE, 0x40 + i), b) for i, b in enumerate(blueprints[1:], 1)]
+    again = [item_reward(make_id("07", number, REISSUE, 0x40 + i if i else 0), b) for i, b in enumerate(blueprints)]
+    return [quest(
+        qid=exchange, title=f"兌換：{name}", icon=icon, kind="head", x=x, y=y, deps=deps + [gate],
+        desc=desc + f"{size}建材裝成 {len(boxes)} 盒。",
+        tasks=[item_task(make_id("06", number, EXCHANGE), f"交 {price} 張建築兌換券", VOUCHER, price)],
+        rewards=rewards,
+    ), quest(
+        qid=make_id("02", number, REISSUE), title=f"補領藍圖：{name}", icon="create:schematic", kind="item",
+        x=x, y=y + 1.4, deps=[exchange], repeat=True,
+        desc="藍圖蓋完就變回白紙了。房子被苦力怕咬了一口想補，想多蓋一棟，或是藍圖弄丟了，再來領一張。不收錢，建材自備。",
+        tasks=[checkmark_task(make_id("06", number, REISSUE), "再領一張藍圖")],
+        rewards=again,
+    )]
+
+
 def build() -> dict[Path, bytes]:
     out = {}
     intro = make_id("02", 0, INTRO)
@@ -259,35 +334,11 @@ def build() -> dict[Path, bytes]:
         rewards=[item_reward(make_id("07", 0, DONATE), q(VOUCHER))],
     )]
 
-    for col, (number, name, file, gate, icon, desc) in enumerate(BUILDINGS):
-        source = SCHEMATICS / file
-        structure = read_structure(source)
-        boxes = pack_boxes(materials(structure))
-        if len(boxes) > MAX_BOXES:
-            raise SystemExit(f"{file} 要 {len(boxes)} 盒，超過加農炮一次放得下的 {MAX_BOXES} 盒")
-        out[UPLOADED / file] = source.read_bytes()
-        width, height, depth = structure["size"]
-        blueprint = schematic_stack(name, file, structure["size"])
-        x = (col - (len(BUILDINGS) - 1) / 2) * 2.4
-        exchange = make_id("02", number, EXCHANGE)
-        price = PRICE.get(number, len(boxes))
-        rewards = [item_reward(make_id("07", number, EXCHANGE), blueprint)]
-        rewards += [item_reward(make_id("07", number, EXCHANGE, i + 1),
-                                box_stack(f"建材箱：{name}（{i + 1}／{len(boxes)}）", stacks))
-                    for i, stacks in enumerate(boxes)]
-        quests.append(quest(
-            qid=exchange, title=f"兌換：{name}", icon=icon, kind="head", x=x, y=0.0, deps=[intro, gate],
-            desc=desc + f"占地 {width}×{depth}、高 {height} 格，建材裝成 {len(boxes)} 盒。",
-            tasks=[item_task(make_id("06", number, EXCHANGE), f"交 {price} 張建築兌換券", VOUCHER, price)],
-            rewards=rewards,
-        ))
-        quests.append(quest(
-            qid=make_id("02", number, REISSUE), title=f"補領藍圖：{name}", icon="create:schematic", kind="item",
-            x=x, y=1.4, deps=[exchange], repeat=True,
-            desc="藍圖蓋完就變回白紙了。房子被苦力怕咬了一口想補，或是藍圖弄丟了，再來領一張。不收錢，建材自備。",
-            tasks=[checkmark_task(make_id("06", number, REISSUE), "再領一張藍圖")],
-            rewards=[item_reward(make_id("07", number, REISSUE), blueprint)],
-        ))
+    for row, buildings in enumerate(ROWS):
+        for col, building in enumerate(buildings):
+            x = (col - (len(buildings) - 1) / 2) * 2.4
+            # 只有第一列連到入口，下面幾列的線會穿過上面的節點
+            quests += building_quests(out, building, [] if row else [intro], x, row * ROW_HEIGHT)
 
     out[OUT] = ("{\n"
                 "\tdefault_hide_dependency_lines: false\n"

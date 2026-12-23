@@ -138,7 +138,7 @@ hash = "310285ef4e0481c816e092b48244c3ae0990f9b301a05c0840db09e00a3f864f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/exchange.snbt"
-hash = "692d3802156f0e9bc19132706b55ab8851adc02fa216435ff61d3c83899bba63"
+hash = "38b448f3c784e2ed481adf8cace9e9c263a8008b5ccb469b48b4c6aa3ecad5cc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/facilities.snbt"
@@ -4826,15 +4826,31 @@ metafile = true
 
 [[files]]
 file = "schematics/eg_armory.nbt"
-hash = "37489af6ac87664ae72c742a92c8c86b0544ce65b026d41e16ebf5e672962daf"
+hash = "75f7e8803bca7e160c8f17ed2fafea4ba3ffc893d9b8920bab090d22c7af57f0"
+
+[[files]]
+file = "schematics/eg_bridge.nbt"
+hash = "d65c52393881ae75dc9e8aa0bbffd54883ffb766d8645cd9b3c359d90e4f1ca6"
+
+[[files]]
+file = "schematics/eg_cottage.nbt"
+hash = "8183c6be01d0663403000499bfbead7bde2996f0b0c3b7451662fd95ad9afe5a"
 
 [[files]]
 file = "schematics/eg_defense_post.nbt"
 hash = "8bc7234c98f16cd59860b422e76f5e16e1deba776b98f6a9324bf42db0cf9245"
 
 [[files]]
+file = "schematics/eg_dock.nbt"
+hash = "872c7f6f6c5077e3acd8924bfe5c04957409d2924de0c2415eac0e39ddee550d"
+
+[[files]]
+file = "schematics/eg_farmhouse.nbt"
+hash = "8f58ecafb484f593f036234b59fd83127c4ede66dd3be114a7761f5895c9bc12"
+
+[[files]]
 file = "schematics/eg_forge.nbt"
-hash = "2fa1bfb55cd6b171c0fe16090046d30252fdd3f92e995d909687ba4ac956fce7"
+hash = "82a05efb56f9d038d540267da4033075acb3d84695332c54150139f793a22793"
 
 [[files]]
 file = "schematics/eg_guild_hall.nbt"
@@ -4845,8 +4861,44 @@ file = "schematics/eg_kitchen.nbt"
 hash = "7d18d791a96139bcc131edfa93610fb2d1189a99a1b292f85a9dda12ed36781e"
 
 [[files]]
+file = "schematics/eg_lamp_double.nbt"
+hash = "21d08f59a07d113722e8a23f0bc261f7f09b424ca725ed014109cd1c150f6e4b"
+
+[[files]]
+file = "schematics/eg_lamp_single.nbt"
+hash = "3501cd4102b33299fb1ceecf2f5a7985290d2e7bb76fbee14daa3c0c5f934784"
+
+[[files]]
+file = "schematics/eg_relic_house.nbt"
+hash = "123b0305e2fa550d39fa4f07ba9afe6bede6359e2493f7db37b0faaa59368659"
+
+[[files]]
 file = "schematics/eg_scriptorium.nbt"
-hash = "b64bccb8e56128b7ad8acd58b83915e9aba483a63c6db9801bfee19ca1fd36fa"
+hash = "f6cbddb40556db91ded633bb1b62250bf05b932ddebb3e2e5ed92664f9a592a2"
+
+[[files]]
+file = "schematics/eg_tavern.nbt"
+hash = "edd86c19153c3c33811b8f502053f5bd0261f75b7b82643f964356bed56f5365"
+
+[[files]]
+file = "schematics/eg_townhouse.nbt"
+hash = "6eabe67008e5baee6756e0ffe7991572823aaf991a3fd76290e9a368393c9b16"
+
+[[files]]
+file = "schematics/eg_trophy_hall.nbt"
+hash = "730d28968297e802c6903f25864980680b25c7f82c18a8d95b523267c0cc414a"
+
+[[files]]
+file = "schematics/eg_warehouse.nbt"
+hash = "6a75844943ff2fec7a8048e06b18bd530d29a05247c39c48c9c1e307f8e22caa"
+
+[[files]]
+file = "schematics/eg_well.nbt"
+hash = "4448a2c7d40d07befe0620ebb50dd54f971fcdd44689da5081e067fa797edfcf"
+
+[[files]]
+file = "schematics/eg_windmill.nbt"
+hash = "66ade039b543756e4d67260d3fab701af5eb7868aefce05c5934d8d40d30da83"
 
 [[files]]
 file = "schematics/eg_workshop.nbt"
@@ -4854,11 +4906,27 @@ hash = "b3a0ba3318c527c8fb27ca1c6c7260054686a00b64cc0059cfcc545e9c4bcd25"
 
 [[files]]
 file = "schematics/uploaded/egsf/eg_armory.nbt"
-hash = "37489af6ac87664ae72c742a92c8c86b0544ce65b026d41e16ebf5e672962daf"
+hash = "75f7e8803bca7e160c8f17ed2fafea4ba3ffc893d9b8920bab090d22c7af57f0"
+
+[[files]]
+file = "schematics/uploaded/egsf/eg_bridge.nbt"
+hash = "d65c52393881ae75dc9e8aa0bbffd54883ffb766d8645cd9b3c359d90e4f1ca6"
+
+[[files]]
+file = "schematics/uploaded/egsf/eg_cottage.nbt"
+hash = "8183c6be01d0663403000499bfbead7bde2996f0b0c3b7451662fd95ad9afe5a"
+
+[[files]]
+file = "schematics/uploaded/egsf/eg_dock.nbt"
+hash = "872c7f6f6c5077e3acd8924bfe5c04957409d2924de0c2415eac0e39ddee550d"
+
+[[files]]
+file = "schematics/uploaded/egsf/eg_farmhouse.nbt"
+hash = "8f58ecafb484f593f036234b59fd83127c4ede66dd3be114a7761f5895c9bc12"
 
 [[files]]
 file = "schematics/uploaded/egsf/eg_forge.nbt"
-hash = "2fa1bfb55cd6b171c0fe16090046d30252fdd3f92e995d909687ba4ac956fce7"
+hash = "82a05efb56f9d038d540267da4033075acb3d84695332c54150139f793a22793"
 
 [[files]]
 file = "schematics/uploaded/egsf/eg_guild_hall.nbt"
@@ -4869,8 +4937,44 @@ file = "schematics/uploaded/egsf/eg_kitchen.nbt"
 hash = "7d18d791a96139bcc131edfa93610fb2d1189a99a1b292f85a9dda12ed36781e"
 
 [[files]]
+file = "schematics/uploaded/egsf/eg_lamp_double.nbt"
+hash = "21d08f59a07d113722e8a23f0bc261f7f09b424ca725ed014109cd1c150f6e4b"
+
+[[files]]
+file = "schematics/uploaded/egsf/eg_lamp_single.nbt"
+hash = "3501cd4102b33299fb1ceecf2f5a7985290d2e7bb76fbee14daa3c0c5f934784"
+
+[[files]]
+file = "schematics/uploaded/egsf/eg_relic_house.nbt"
+hash = "123b0305e2fa550d39fa4f07ba9afe6bede6359e2493f7db37b0faaa59368659"
+
+[[files]]
 file = "schematics/uploaded/egsf/eg_scriptorium.nbt"
-hash = "b64bccb8e56128b7ad8acd58b83915e9aba483a63c6db9801bfee19ca1fd36fa"
+hash = "f6cbddb40556db91ded633bb1b62250bf05b932ddebb3e2e5ed92664f9a592a2"
+
+[[files]]
+file = "schematics/uploaded/egsf/eg_tavern.nbt"
+hash = "edd86c19153c3c33811b8f502053f5bd0261f75b7b82643f964356bed56f5365"
+
+[[files]]
+file = "schematics/uploaded/egsf/eg_townhouse.nbt"
+hash = "6eabe67008e5baee6756e0ffe7991572823aaf991a3fd76290e9a368393c9b16"
+
+[[files]]
+file = "schematics/uploaded/egsf/eg_trophy_hall.nbt"
+hash = "730d28968297e802c6903f25864980680b25c7f82c18a8d95b523267c0cc414a"
+
+[[files]]
+file = "schematics/uploaded/egsf/eg_warehouse.nbt"
+hash = "6a75844943ff2fec7a8048e06b18bd530d29a05247c39c48c9c1e307f8e22caa"
+
+[[files]]
+file = "schematics/uploaded/egsf/eg_well.nbt"
+hash = "4448a2c7d40d07befe0620ebb50dd54f971fcdd44689da5081e067fa797edfcf"
+
+[[files]]
+file = "schematics/uploaded/egsf/eg_windmill.nbt"
+hash = "66ade039b543756e4d67260d3fab701af5eb7868aefce05c5934d8d40d30da83"
 
 [[files]]
 file = "schematics/uploaded/egsf/eg_workshop.nbt"
