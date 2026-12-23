@@ -7,7 +7,8 @@
 界伏盒。設計見 `docs/design/backlog/EGSF_Hypixel_Style_Life_RPG_Backlog.md` §3
 「建築兌換」（Project Maintainer 2026-12-22）。
 
-- 券數等於盒數。每棟每隊只換一次，獎勵整隊一份（`team_reward`）。
+- 券數等於盒數，只有公會總部固定收 1 張（第 1 章會送那一張，當作兌換的教學）。
+  每棟每隊只換一次，獎勵整隊一份（`team_reward`）。
 - 換過的建築可以免費再領藍圖，不附建材。
 - 盒子裡的東西從 `schematics/<檔名>` 數出來，藍圖改了就重跑這個 script。
 
@@ -50,6 +51,7 @@ VOUCHER = "egsf:building_voucher"
 BOX = "minecraft:blue_shulker_box"
 
 # 前一章的完成任務（跟 build_facilities.py 相同）。
+HQ_GIFT = "1A00000000000050"  # 第 1 章「工程部：總部兌換券」：送加農炮與一張券
 CH1 = "1A0000000000001B"  # 本部驗收：E 級
 CH2 = "2A0000000000001D"  # 四個部門都點頭了
 CH4 = "4D00000000000001"  # 討伐完成：死者之王
@@ -58,8 +60,15 @@ CH4 = "4D00000000000001"  # 討伐完成：死者之王
 DONATION = [("minecraft:cobblestone", "圓石", 32), ("minecraft:spruce_log", "雲杉原木", 32),
             ("minecraft:andesite", "安山岩", 32)]
 
-# (編號, 名稱, 藍圖, 前置, 圖示, 描述)
+# 不照盒數收券的建築：編號 → 券數。
+PRICE = {6: 1}
+
+# (編號, 名稱, 藍圖, 前置, 圖示, 描述)。照這個順序由左到右排。
 BUILDINGS = [
+    (6, "公會總部", "eg_guild_hall.nbt", HQ_GIFT, "minecraft:bell",
+     "深藍屋頂鑲金邊，左邊瞭望塔、右邊鐘塔。大廳中央那塊石磚地留給本部的 Waystone，"
+     "兩翼的房間都是空的，會議室還是儲藏室由你們決定。先清一塊平地，別蓋在懸崖邊。"
+     "這一棟只收一張券，就是第 1 章送的那張。"),
     (1, "廚房與食堂", "eg_kitchen.nbt", CH1, "farmersdelight:cooking_pot",
      "炊事部的紅磚屋頂大食堂。灶台中間留了位置放烹飪鍋，食堂的桌椅也請你們自己挑，"
      "免得大家嫌公會的眼光。"),
@@ -235,9 +244,9 @@ def build() -> dict[Path, bytes]:
     out = {}
     intro = make_id("02", 0, INTRO)
     quests = [quest(
-        qid=intro, title="建築兌換", icon="create:schematicannon", kind="entry", x=0.0, y=-2.4, deps=[CH1],
+        qid=intro, title="建築兌換", icon="create:schematicannon", kind="entry", x=0.0, y=-2.4, deps=[HQ_GIFT],
         desc=("想蓋房子又不想燒幾千塊石磚？捐一點建材換兌換券，再用券換一整棟的藍圖，外加裝滿建材和火藥的界伏盒。"
-              "拿藍圖對地面按右鍵擺好位置，放進藍圖加農炮（第 1 章「工程部：總部藍圖」會發），界伏盒貼著它放，"
+              "拿藍圖對地面按右鍵擺好位置，放進藍圖加農炮（第 1 章「工程部：總部兌換券」會發），界伏盒貼著它放，"
               "按下開始就會自己蓋，伺服器重開過要再按一次。每棟整個公會只換一次，建材只給一份，拿到先收好。"),
         tasks=[checkmark_task(make_id("06", 0, INTRO), "知道怎麼換了")],
     ), quest(
@@ -261,6 +270,7 @@ def build() -> dict[Path, bytes]:
         blueprint = schematic_stack(name, file, structure["size"])
         x = (col - (len(BUILDINGS) - 1) / 2) * 2.4
         exchange = make_id("02", number, EXCHANGE)
+        price = PRICE.get(number, len(boxes))
         rewards = [item_reward(make_id("07", number, EXCHANGE), blueprint)]
         rewards += [item_reward(make_id("07", number, EXCHANGE, i + 1),
                                 box_stack(f"建材箱：{name}（{i + 1}／{len(boxes)}）", stacks))
@@ -268,7 +278,7 @@ def build() -> dict[Path, bytes]:
         quests.append(quest(
             qid=exchange, title=f"兌換：{name}", icon=icon, kind="head", x=x, y=0.0, deps=[intro, gate],
             desc=desc + f"占地 {width}×{depth}、高 {height} 格，建材裝成 {len(boxes)} 盒。",
-            tasks=[item_task(make_id("06", number, EXCHANGE), f"交 {len(boxes)} 張建築兌換券", VOUCHER, len(boxes))],
+            tasks=[item_task(make_id("06", number, EXCHANGE), f"交 {price} 張建築兌換券", VOUCHER, price)],
             rewards=rewards,
         ))
         quests.append(quest(
