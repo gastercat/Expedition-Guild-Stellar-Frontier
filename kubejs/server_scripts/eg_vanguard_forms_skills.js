@@ -37,8 +37,8 @@
 // - Twin swords, right click: a dash ahead, through everything. Each mob on the
 //   way is cut once. If one was, the dash is ready again sooner and gives 1
 //   charge. The only form that moves the player (Project Maintainer, 2026-12-20).
-//   Sneak + right click: 星爆連斬 (Project Maintainer, 2026-12-21), SK_STAR.cuts
-//   cuts at whatever is in front, left and right in turn, that spend the
+//   Sneak + right click: 晨昏絕響 (Project Maintainer, 2026-12-23), 16 cuts on
+//   the spot at whatever is in front, left and right in turn, that spend the
 //   charge for more damage. Its cooldown is its own (state.starEnd), not the
 //   item's, so the dash keeps its own.
 // - Heavy crossbow: see eg_vanguard_forms_shoot.js.
@@ -83,20 +83,31 @@ const SK_PERFECT = 12               // vanilla blocks from tick 5 on
 const SK_BLOCK_GAP = 10
 const SK_MAX_WEAR = 5               // weapon durability per blocked hit
 const SK_WINDUP = 10                // from the click to the blow
-const SK_BUSY = { sweep: 13, spin: 16, thrust: 18, whirl: 22, plant: 17, reap: 15, dash: 12, starburst: 58 }   // no switching until the move is over
+const SK_BUSY = { sweep: 13, spin: 16, thrust: 18, whirl: 22, plant: 17, reap: 15, dash: 12, starburst: global.EG_STAR.free }   // no switching until the move is over
 const SK_QUICK = { dash: 3, counter: 3 }   // skills with a shorter wind-up
 // 碎星's guard: blocks from this many ticks after raising it (a shield's 5), and
 // a counter-cut at most this often, so a crowd cannot chain them.
 const SK_GUARD = { delay: 5, again: 30 }
 const SK_BYPASS = Java.loadClass('net.minecraft.tags.DamageTypeTags').BYPASSES_SHIELD
-// 星爆連斬: 16 cuts, one every 3 ticks from the wind-up, each a share of the
-// attack damage, plus perCharge of that for every charge spent. 16 x 0.35 =
-// 5.6 attacks without charge, 8.4 with all five.
 // 永晝's tower: the shockwave's reach and share of the attack damage, the
 // small war cry (eg_vanguard_war_cry.js's taunt, shorter, and a short
 // Regeneration for allies close by), and the bash's knockback.
 const SK_TOWER = { cooldown: 8 * 20, range: 3.5, damage: 0.6, taunt: 4, rally: 6, regen: 3, bash: 0.7 }
-const SK_STAR = { cooldown: 20 * 20, cuts: 16, every: 3, range: 3.5, damage: 0.35, perCharge: 0.1 }
+// 晨昏絕響: 16 cuts at the ticks of global.EG_STAR (startup_scripts/
+// eg_vanguard_forms_star.js), each a share of the attack damage, plus perCharge
+// of that for every charge spent. 16 x 0.35 = 5.6 attacks without charge, 8.4
+// with all five. lines: the impact lines shown for a cut, at most.
+const SK_STAR = { cooldown: 20 * 20, range: 3.5, damage: 0.35, perCharge: 0.1, lines: 4 }
+// By part of the move: slow, fast, flat, last. Some cuts have a second sound.
+const SK_STAR_SOUNDS = [
+  { cuts: [0, 1, 2], id: 'bettercombat:sword_slash', loud: 0.9, pitch: 1 },
+  { cuts: [3], id: 'bettercombat:claymore_swing', loud: 0.8, pitch: 1.25 },
+  { cuts: [4, 5, 6, 7, 8, 9], id: 'bettercombat:rapier_slash', loud: 0.8, pitch: 1.3 },
+  { cuts: [10, 11, 12, 13], id: 'bettercombat:katana_slash', loud: 0.9, pitch: 1.05 },
+  { cuts: [14, 15], id: 'bettercombat:claymore_swing', loud: 1, pitch: 1 },
+  { cuts: [15], id: 'minecraft:entity.player.attack.crit', loud: 0.9, pitch: 0.7 },
+  { cuts: [15], id: 'minecraft:block.amethyst_block.chime', loud: 1.2, pitch: 0.8 }
+]
 // The caster's own client moves them: VP_DASH in eg_vanguard_forms_pose.js.
 // ticks: how long the blades cut, a little longer than that for a slow line.
 // again: the cooldown instead of the full one, after a hit.
@@ -1039,44 +1050,72 @@ function skDashEnd(player, count) {
   vfShowCharge(player, count > 0 ? `穿過 ${count} 隻，很快就能再衝` : '衝刺')
 }
 
-// 星爆連斬: no item cooldown, the dash keeps its own. The 3-second lock on the
-// other forms comes from state.cast, as an item cooldown would give it.
+// 晨昏絕響 (once 星爆連斬; the key stays starburst): no item cooldown, the dash
+// keeps its own. The 3-second lock on the other forms comes from state.cast, as
+// an item cooldown would give it.
 function skStarburst(player) {
   const state = vfStateOf(player)
   const now = player.getServer().getTickCount()
   if (state.busy > now || player.isPassenger()) return
   if ((state.starEnd || 0) > now) {
-    vfShowCharge(player, `星爆連斬還要 ${Math.ceil((state.starEnd - now) / 20)} 秒`)
+    vfShowCharge(player, `晨昏絕響還要 ${Math.ceil((state.starEnd - now) / 20)} 秒`)
     return
   }
   const charge = skCharge(player)
+  const world = String(player.level.dimension)
   skSetCharge(player, 0)
   state.starEnd = now + SK_STAR.cooldown
   state.cast = Math.max(state.cast, now)
   state.busy = now + SK_BUSY.starburst
   skTell(player, 'starburst')
   bospCommand(player.level, player.getX(), player.getY(), player.getZ(), 'playsound minecraft:item.trident.riptide_2 player @a[distance=..24] ~ ~ ~ 0.6 1.7')
-  for (let k = 0; k < SK_STAR.cuts; k++) skStarLater(player, k, charge)
+  for (let k = 0; k < global.EG_STAR.hits.length; k++) skStarLater(player, k, charge, world)
 }
 
 // A function of its own, so each cut keeps its own k: a let in a Rhino loop is one variable for all.
-function skStarLater(player, k, charge) {
-  bospLater(player, SK_WINDUP + k * SK_STAR.every, () => skStarCut(player, k, charge))
+function skStarLater(player, k, charge, world) {
+  bospLater(player, global.EG_STAR.hits[k], () => skStarCut(player, k, charge, world))
 }
 
-function skStarCut(player, k, charge) {
-  if (!player.isAlive() || String(player.getMainHandItem().getId()) !== 'egsf:triform_twin') return
-  const last = k === SK_STAR.cuts - 1
-  const light = k % 2 === 0 ? SK_DAWN_LIGHT : SK_DUSK_LIGHT
+function skStarCut(player, k, charge, world) {
+  if (!player.isAlive() || player.isRemoved() || String(player.level.dimension) !== world) return
+  if (String(player.getMainHandItem().getId()) !== 'egsf:triform_twin') return
+  const last = k === global.EG_STAR.hits.length - 1
   const hit = skTargets(player, SK_STAR.range).filter(mob => skInFront(player, mob, 0))
-  hit.forEach(mob => {
-    skHit(player, mob, SK_STAR.damage * (1 + SK_STAR.perCharge * charge))
-    let y = mob.getY() + mob.getBbHeight() / 2
-    bospCommand(player.level, mob.getX(), y, mob.getZ(), `particle minecraft:dust ${light} 1.4 ~ ~ ~ 0.3 0.4 0.3 0 ${last ? 30 : 8} force`)
-    bospCommand(player.level, mob.getX(), y, mob.getZ(), 'particle minecraft:sweep_attack ~ ~ ~ 0.1 0.1 0.1 0 1 force')
+  hit.forEach(mob => skStarHit(player, mob, charge, last))
+  skStarShow(player, k, hit)
+  SK_STAR_SOUNDS.filter(sound => sound.cuts.indexOf(k) >= 0).forEach(sound => {
+    bospCommand(player.level, player.getX(), player.getY() + 1, player.getZ(), `playsound ${sound.id} player @a[distance=..24] ~ ~ ~ ${sound.loud} ${(sound.pitch + (k % 2) * 0.08).toFixed(2)}`)
   })
-  bospCommand(player.level, player.getX(), player.getY() + 1, player.getZ(), `playsound bettercombat:sword_slash player @a[distance=..24] ~ ~ ~ 0.9 ${(1.1 + k * 0.03).toFixed(2)}`)
-  if (last) vfShowCharge(player, `星爆連斬：${SK_STAR.cuts} 連斬${charge > 0 ? `，用掉 ${charge} 格充能` : ''}`)
+  if (last) vfShowCharge(player, `晨昏絕響：${k + 1} 連斬${charge > 0 ? `，用掉 ${charge} 格充能` : ''}`)
+}
+
+// Only the last cut pushes: the player stands still for the move, and the push
+// of the first ones would carry the enemy out of reach of the rest.
+function skStarHit(player, mob, charge, last) {
+  const before = mob.getDeltaMovement()
+  skHit(player, mob, SK_STAR.damage * (1 + SK_STAR.perCharge * charge))
+  if (last) return
+  mob.setDeltaMovement(before)
+  mob.hurtMarked = true
+}
+
+// The slashes are the clients' own (eg_vanguard_forms_slash.js); they only have
+// to hear which mobs were hit.
+function skStarShow(player, k, hit) {
+  if (hit.length === 0) return
+  const light = k % 2 === 0 ? SK_DAWN_LIGHT : SK_DUSK_LIGHT
+  const count = k === global.EG_STAR.hits.length - 1 ? 24 : 5
+  const at = []
+  hit.slice(0, SK_STAR.lines).forEach(mob => {
+    let y = mob.getY() + mob.getBbHeight() * 0.6
+    at.push(mob.getX().toFixed(2), y.toFixed(2), mob.getZ().toFixed(2))
+    bospCommand(player.level, mob.getX(), y, mob.getZ(), `particle minecraft:dust ${light} 1.1 ~ ~ ~ 0.3 0.4 0.3 0 ${count} force`)
+  })
+  const data = { cut: k, at: at.join(',') }
+  player.getServer().getPlayerList().getPlayers().forEach(other => {
+    if (String(other.level.dimension) === String(player.level.dimension) && other.distanceToSqr(player) < 4096) other.sendData('egsf_star_hit', data)
+  })
 }
 
 // ---- fire
