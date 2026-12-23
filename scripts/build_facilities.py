@@ -6,7 +6,7 @@
 定案（設計見 `docs/design/backlog/EGSF_Hypixel_Style_Life_RPG_Backlog.md` §2.2）：
 
 - 每個有合約的部門一題「進駐」任務：在本部擺好設施的代表方塊，看著它就算完成。
-- 進駐不另發獎勵，部門開始接單就是獎勵。
+- 進駐的獎勵是部門開始接單。工坊另外送一張工程部櫃台（2026-12-23，`COUNTERS`）。
 - 合約板各部門公告的前置，是這裡的進駐任務（`scripts/build_contracts.py` 的
   `DEPARTMENTS`）。這裡的 ID 改了，那邊要一起改。
 
@@ -55,7 +55,8 @@ FACILITIES = [
      "炊事部就會搬進來，合約板也開始收他們的熟食訂單。"),
     ("工坊：工程部進駐", CH2, "create:mechanical_press", "機械衝壓機",
      "工程部的零件堆滿了倉庫門口。在本部留一間工坊，擺上一台機械衝壓機，"
-     "工程部就會搬進來，開始收安山合金、齒輪和傳送帶。"),
+     "工程部就會搬進來，開始收安山合金、齒輪和傳送帶。"
+     "獎勵有一張工程部櫃台：擺在本部，工程部長就會站到後面，以後交貨直接找他就好。"),
     ("抄寫室：奧術院進駐", CH2, "irons_spellbooks:inscription_table", "法術抄寫台",
      "奧術院的學徒抄捲軸抄到地板上了。在本部整理一間抄寫室，擺上一張法術抄寫台，"
      "奧術院就會搬進來，開始收青金石、墨水和奧術精華。"),
@@ -92,13 +93,31 @@ def num(value: float) -> str:
 SHAPES = {"entry": ("octagon", 1.6), "head": ("hexagon", 1.2)}
 
 
-def quest_block(*, qid, title, icon, desc, x, y, deps=None, kind=None, tasks) -> str:
+# 進駐送的櫃台：標題 -> (reward ID, 方塊)。整隊一張，弄丟了可以合成。
+COUNTERS = {"工坊：工程部進駐": ("4F00000000000301", "egsf:guild_counter_engineering")}
+
+
+def counter_reward(title) -> str | None:
+    if title not in COUNTERS:
+        return None
+    rid, item = COUNTERS[title]
+    return ("{\n"
+            f"\t\t\tid: {q(rid)}\n"
+            f"\t\t\titem: {q(item)}\n"
+            "\t\t\tteam_reward: true\n"
+            "\t\t\ttype: \"item\"\n"
+            "\t\t}")
+
+
+def quest_block(*, qid, title, icon, desc, x, y, deps=None, kind=None, tasks, reward=None) -> str:
     lines = ["\t{"]
     if deps:
         lines.append("\t\tdependencies: [" + ", ".join(q(d) for d in deps) + "]")
     lines.append(f"\t\tdescription: [{q(desc)}]")
     lines.append(f"\t\ticon: {q(icon)}")
     lines.append(f"\t\tid: {q(qid)}")
+    if reward:
+        lines.append(f"\t\trewards: [{reward}]")
     if kind in SHAPES:
         shape, size = SHAPES[kind]
         lines.append(f"\t\tshape: {q(shape)}")
@@ -174,6 +193,7 @@ def build() -> dict[Path, str]:
             qid=fq, title=title, icon=block, desc=desc,
             x=(col_i - (cols - 1) / 2) * 3.0, y=0.0, deps=[intro_q, gate], kind="head",
             tasks=[observation_task(ft, block, f"看著本部的{block_name}")],
+            reward=counter_reward(title),
         ))
 
     for title, parent, block, block_name, desc in FOLLOW_UPS:

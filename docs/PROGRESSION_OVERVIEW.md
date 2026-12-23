@@ -101,6 +101,15 @@
 | 抄寫室 | `irons_spellbooks:inscription_table`（法術抄寫台） | Ch2「四個部門都點頭了」 | 奧術院合約 |
 | 軍械庫 | `tacz:gun_pegboard`（穿孔板） | Ch4「討伐完成：死者之王」 | 軍械部合約 |
 
+### 部門櫃台（試做，2026-12-23）
+
+原則（Project Maintainer）：常常重複做的事找人，需要看說明的事看任務書。先做工程部一個，看反應再加。
+
+- 「工坊：工程部進駐」整隊送一張工程部櫃台（`egsf:guild_counter_engineering`，也可以合成）。放下去，工程部長會站到櫃台後面；點他或點櫃台都能交工程部的合約，或聽他說話，台詞隨章節變多。
+- 合約、價錢、前置與 20 分鐘冷卻都直接讀任務書，改 `scripts/build_contracts.py` 就好。任務書照樣可以交。
+- 部長是沒有 AI、不會受傷的村民。櫃台才是準的：人不見會補回來，拆掉櫃台他就離開。
+- 程式：`kubejs/startup_scripts/eg_guild_counter.js`、`kubejs/server_scripts/eg_guild_npc.js`（`NPC_STAFF` 加一筆就是新部門）。
+
 ## 建築兌換（「公會設施」群組）
 
 `chapters/exchange.snbt` 與 `schematics/uploaded/egsf/*.nbt`，由 `scripts/build_exchange.py` 產生（2026-12-22，只改 script）。玩家交圓石、雲杉原木、安山岩各 32 個換 1 張建築兌換券（`egsf:building_voucher`，可重複），再用券換一棟建築的藍圖，加上裝好全部建材與火藥的界伏盒。每棟每隊換一次，獎勵整隊一份；換過之後可以免費再領藍圖，不附建材。

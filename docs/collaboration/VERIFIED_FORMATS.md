@@ -873,3 +873,16 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 發光的面要兩個設定：`forge_data` 的 `block_light`／`sky_light` 15 只管光照，直立的面仍會依朝向壓暗，白色看起來是灰的；再加 `"shade": false` 才會全亮（後者待遊戲內確認）。
 - 動態貼圖直向排列影格，旁邊放 `.png.mcmeta`。單格邊長用 16 的倍數，否則整個方塊圖集的 mipmap 等級會被拉低。
 - client 粒子：`level.spawnParticles(options, false, x, y, z, vx, vy, vz, 0, 1)`，數量寫 0 會放一顆帶速度的粒子。自訂顏色用 `DustParticleOptions`、`DustColorTransitionOptions` 加 `org.joml.Vector3f`。`end_rod` 近看是很大的白色方塊，不適合放在小模型旁邊。
+
+## KubeJS 用書本當對話畫面、代收 FTB Quests 的任務
+
+2026-12-23 本機 server 探針與遊戲畫面確認（`kubejs/server_scripts/eg_guild_npc.js`）：
+
+- **開畫面**：連續送三個封包：把手上那格換成 `minecraft:written_book`（`ClientboundContainerSetSlotPacket(-2, 0, slot, book)`）、`ClientboundOpenBookPacket`、再換回真正的物品。只有那位玩家看得到，物品沒有真的被動到。文字的 `clickEvent` 用 `run_command` 跑自己註冊的指令。
+- 一頁 14 行，中文一行約 12 字，超過的會直接被切掉，沒有提示。
+- 物品名稱用 `{translate: stack.getDescriptionId()}` 交給玩家端翻譯。dedicated server 沒有 `kubejs/assets` 的語言檔，`getString()` 只會得到 `item.egsf.…`。
+- **交貨**：`task.submitTask(data, player)`，付款 `data.claimReward(player, reward, true)`。`claimReward` 不檢查有沒有完成，可重複任務付完就重置，再叫一次會再付一次，所以前面一定要先問 `data.isCompleted(quest)`。
+- `getOrCreateTeamData(player)` 對 Rhino 有歧義，改傳隊伍 ID。
+- **不要叫 `quest.getTitle()`**：會丟 `AbstractMethodError`，`try/catch` 接不住，`tick` 會整個中斷。用 `getRawTitle()`。
+- 實體的 `moveTo(x, y, z, yaw, pitch)` 與 `distanceToSqr(x, y, z)` 找不到方法，用 `setPositionAndRotation` 與自己算的距離。
+- 會轉向的方塊：`event.create(id, 'cardinal')`，模型正面朝北，放下時正面朝玩家。
