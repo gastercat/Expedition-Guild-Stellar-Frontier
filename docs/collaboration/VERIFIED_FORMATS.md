@@ -889,3 +889,14 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - **不要叫 `quest.getTitle()`**：會丟 `AbstractMethodError`，`try/catch` 接不住，`tick` 會整個中斷。用 `getRawTitle()`。
 - 實體的 `moveTo(x, y, z, yaw, pitch)` 與 `distanceToSqr(x, y, z)` 找不到方法，用 `setPositionAndRotation` 與自己算的距離。
 - 會轉向的方塊：`event.create(id, 'cardinal')`，模型正面朝北，放下時正面朝玩家。
+
+## 把一隻生物換成自己的 3D 模型（KubeJS）
+
+2026-12-23 遊戲畫面確認（`eg_guild_figures.js`，client 與 startup 各一份）：
+
+- `RenderLivingEvent$Pre` 裡自己畫，再 `setCanceled(true)`，原本的生物就不畫；影子還在，名牌不會出現。畫的時候原點在腳底、還沒轉向，要自己照 `yBodyRot` 轉。
+- 模型借一個沒人拿得到的物品（`egsf:npc_part`），每個零件一個 `CustomModelData`，`ItemBuilder.modelJson` 寫 `overrides`。用 `ItemRenderer.renderStatic(stack, ItemDisplayContext.NONE, 光, NO_OVERLAY, pose, buffers, level, 0)` 畫，物品方塊的中心在原點。
+- 關節：先移到關節、轉、再移回來。`Axis.YP.rotationDegrees(角度)` 給 `PoseStack.mulPose`。
+- 認出是哪一隻：玩家端看不到 tag，用名字加 `isNoAi()`。
+- 模型座標上限 32，人形整個往下移 4 單位才放得下（`scripts/art/npc_figure.py` 的 `DOWN`）。
+- 顏色要比設計圖亮一點，遊戲會把每一面都壓暗。

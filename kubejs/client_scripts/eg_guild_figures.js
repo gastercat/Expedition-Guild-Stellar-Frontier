@@ -1,0 +1,115 @@
+// Expedition Guild: draws the guild's people
+//
+// startup_scripts/eg_guild_figures.js calls this for every living thing about to
+// be drawn. True means it was one of ours and is drawn already. A figure is a
+// few item models (egsf:npc_part), each turned round its own joint: the head
+// follows the villager's head and looks at whoever is close, the long hair half
+// as far, the arms rest and breathe, the eyes blink.
+//
+// Which villager is whom: its name, and no AI, so a player's villager with the
+// same name stays a villager.
+//
+// Joints are in model units from the feet, before DOWN in scripts/art/
+// npc_figure.py moves everything down by 4.
+//
+// Sources: ItemRenderer#renderStatic, PoseStack#mulPose, Axis#rotationDegrees:
+// Minecraft 1.20.1. First use of all three here: confirm in game.
+
+const FD_AXIS = Java.loadClass('com.mojang.math.Axis')
+const FD_CONTEXT = Java.loadClass('net.minecraft.world.item.ItemDisplayContext')
+const FD_OVERLAY = Java.loadClass('net.minecraft.client.renderer.texture.OverlayTexture')
+const FD_SCALE = 0.9375                 // as players are drawn
+const FD_NEAR = 64                      // squared blocks: looks up or down at somebody this close
+const FD_BLINK = [4300, 140]            // every, for so long, in milliseconds
+// neck, shoulders; arms: resting angle forward and inward
+const FD_FIGURES = {
+  'Rei': { id: 'rei', neck: [8, 24, 8], shoulders: [3.2, 23, 8], arms: [-40, 16] }
+}
+const fdStacks = {}
+let fdBroken = false
+global.EG_FIGURE_FACE = {}              // figure id -> 'pale' while something is wrong
+
+function fdStack(part) {
+  if (!fdStacks[part]) {
+    fdStacks[part] = Item.of('egsf:npc_part')
+    fdStacks[part].getOrCreateTag().putInt('CustomModelData', global.EG_FIGURE_PARTS.indexOf(part) + 1)
+  }
+  return fdStacks[part]
+}
+
+function fdFigureOf(entity) {
+  if (String(entity.type) !== 'minecraft:villager' || !entity.isNoAi() || !entity.hasCustomName()) return null
+  return FD_FIGURES[String(entity.getCustomName().getString())] || null
+}
+
+// One part, turned round a joint: turns are [axis, degrees], the first one last.
+function fdPart(at, part, joint, turns) {
+  const pose = at.pose
+  pose.pushPose()
+  pose.translate((joint[0] - 8) / 16, joint[1] / 16, (joint[2] - 8) / 16)
+  turns.forEach(turn => pose.mulPose(FD_AXIS[turn[0]].rotationDegrees(turn[1])))
+  // the item is drawn with the middle of its block at the origin
+  pose.translate(-(joint[0] - 8) / 16, (12 - joint[1]) / 16, -(joint[2] - 8) / 16)
+  at.items.renderStatic(fdStack(part), FD_CONTEXT.NONE, at.light, FD_OVERLAY.NO_OVERLAY, pose, at.buffers, at.level, 0)
+  pose.popPose()
+}
+
+function fdTurned(from, to, k) {
+  return from + (((to - from) % 360 + 540) % 360 - 180) * k
+}
+
+// How far the head is turned from the body, and up or down.
+function fdLook(entity, player, body, partial) {
+  const yaw = fdTurned(entity.yHeadRotO, entity.yHeadRot, partial)
+  const side = Math.max(-50, Math.min(50, ((yaw - body) % 360 + 540) % 360 - 180))
+  if (!player) return [side, 0]
+  const x = player.getX() - entity.getX()
+  const z = player.getZ() - entity.getZ()
+  const away = x * x + z * z
+  if (away > FD_NEAR) return [side, 0]
+  const pitch = -Math.atan2(player.getEyeY() - entity.getY() - 1.62, Math.sqrt(away)) * 57.29578
+  return [side, Math.max(-20, Math.min(25, pitch))]
+}
+
+function fdFace(figure, now) {
+  if (now % FD_BLINK[0] < FD_BLINK[1]) return figure.id + '_head_blink'
+  return figure.id + (global.EG_FIGURE_FACE[figure.id] === 'pale' ? '_head_pale' : '_head')
+}
+
+function fdDraw(event) {
+  const entity = event.getEntity()
+  const figure = fdFigureOf(entity)
+  if (!figure) return false
+  const mc = VW_MINECRAFT.getInstance()
+  const partial = event.getPartialTick()
+  const now = Date.now()
+  const breath = Math.sin(now / 1100)
+  const body = fdTurned(entity.yBodyRotO, entity.yBodyRot, partial)
+  const look = fdLook(entity, mc.player, body, partial)
+  const at = { pose: event.getPoseStack(), buffers: event.getMultiBufferSource(), light: event.getPackedLight(), level: entity.level, items: mc.getItemRenderer() }
+  const arm = [figure.arms[0] + breath * 0.8, figure.arms[1]]
+  const left = [16 - figure.shoulders[0], figure.shoulders[1], figure.shoulders[2]]
+  at.pose.pushPose()
+  at.pose.mulPose(FD_AXIS.YP.rotationDegrees(-body))
+  at.pose.scale(FD_SCALE, FD_SCALE, FD_SCALE)
+  fdPart(at, figure.id + '_body', figure.neck, [])
+  fdPart(at, figure.id + '_hair', figure.neck, [['YP', -look[0] * 0.35], ['XP', breath * 0.5]])
+  fdPart(at, fdFace(figure, now), figure.neck, [['YP', -look[0]], ['XP', look[1] + breath * 0.4]])
+  fdPart(at, figure.id + '_arm_right', figure.shoulders, [['YP', arm[1]], ['XP', arm[0]]])
+  fdPart(at, figure.id + '_arm_left', left, [['YP', -arm[1]], ['XP', arm[0]]])
+  at.pose.popPose()
+  return true
+}
+
+global.EG_FIGURE_DRAW = event => {
+  if (fdBroken) return false
+  try {
+    return fdDraw(event)
+  } catch (e) {
+    fdBroken = true                     // the villager is drawn again
+    console.error('[eg_guild_figures] ' + e)
+    return false
+  }
+}
+
+JEIEvents.hideItems(event => event.hide('egsf:npc_part'))
