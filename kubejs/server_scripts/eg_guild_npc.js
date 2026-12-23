@@ -1,0 +1,467 @@
+// Expedition Guild: department heads who take contracts at their counter
+//
+// Design (Project Maintainer, 2026-12-23): what is done over and over belongs
+// to a person, what has to be read stays in the quest book. A head stands
+// behind the counter of the department (startup_scripts/eg_guild_counter.js).
+// Clicking them or the counter opens a short talk with the department's open
+// contracts; handing in there is the same as in the book.
+//
+// - No second set of books. The contracts are read from the quest file (every
+//   quest that depends on the department's notice), goods go in through
+//   Task#submitTask and pay comes out through TeamData#claimReward, so prices,
+//   locks and the 20 minutes between orders stay in scripts/build_contracts.py.
+//   claimReward itself does not ask whether the quest is done: a repeatable
+//   quest starts over once it is paid, and a second call would pay again. So
+//   nothing is claimed here before isCompleted, as in FTB Quests' own
+//   ClaimRewardMessage.
+// - The talk is a window beside the head (client_scripts/eg_guild_talk_scene.js).
+//   The client answers egsf_npc_seen when it opens; without that answer within
+//   NPC_PATIENCE the talk comes as a written book instead. The book is
+//   shown to that player only: the client is told its hand holds the book, to
+//   open it, and what it really holds. Lines in it run /egsf_npc, which
+//   everybody may use but only next to the counter whose talk is open.
+// - The head is a villager without AI that cannot be hurt. The counters are the
+//   truth, not the villagers: NPC_UPKEEP puts a missing one back, pulls back one
+//   that was carried off and drops doubles. Only where the entities are loaded,
+//   or every chunk load would add one.
+//
+// Sources: FTB Quests 2001.4.22 (javap): ServerQuestFile.INSTANCE,
+// getOrCreateTeamData, Quest#getDependants, TeamData#canStartTasks /
+// getMilliSecondsUntilRepeatable. ItemEvents.entityInteracted, BlockEvents:
+// kubejs-forge-2001.6.5. ServerEvents.commandRegistry as in eg_gateways.js.
+// Packets: container id -2 sets a slot of the inventory without a menu
+// (ClientPacketListener#handleContainerSetSlot). Probed on a local server
+// 2026-12-23. First use of a book as a screen: confirm in game.
+
+const NPC_TAG = 'egsf_npc'
+const NPC_RANGE = 6
+const NPC_LOOK = 10          // ticks between looks at the nearest player
+const NPC_UPKEEP = 40
+const NPC_PER_PAGE = 3      // in the book
+const NPC_PATIENCE = 3000   // milliseconds
+const NPC_STORE = 'egsfGuildCounters'
+const NPC_TEAMS = Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile')
+const NPC_LONG = Java.loadClass('java.lang.Long')
+const NPC_POS = Java.loadClass('net.minecraft.core.BlockPos')
+const NPC_CHUNK = Java.loadClass('net.minecraft.world.level.ChunkPos')
+const NPC_SLOT_PACKET = Java.loadClass('net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket')
+const NPC_BOOK_PACKET = Java.loadClass('net.minecraft.network.protocol.game.ClientboundOpenBookPacket')
+const NPC_HAND = Java.loadClass('net.minecraft.world.InteractionHand')
+const NPC_SIDES = { north: [0, -1, 180], south: [0, 1, 0], west: [-1, 0, 90], east: [1, 0, -90] }
+
+// notice: the department's notice on the contract board; facility: moving in.
+const NPC_STAFF = {
+  'egsf:guild_counter_engineering': {
+    name: '工程部長', profession: 'minecraft:toolsmith', color: '#B5622B',
+    notice: '4100000000000007', facility: '4500000000000003',
+    hello: ['「小心扳手，剛上油。」', '「有零件？放桌上就好。」', '「機器在轉，你先說，我聽得到。」'],
+    thanks: '「尺寸都對。你比我們的學徒可靠。」',
+    // the last stage somebody has decides how far the talk goes
+    talk: [
+      { lines: ['「有人問我為什麼不用魔法。魔法壞了要找院長，齒輪壞了找我就好。」',
+        '「舊倉庫那扇門我看過，鎖不難開。櫃台叫我別碰，語氣不太像在開玩笑。」',
+        '「水車先求會轉，再求好看。人也差不多。」'] },
+      { stage: 'eg.chapter.4.first_defense', lines: ['「燃燒室底下那張算式，我帶回家看了三個晚上。寫的人不是工程師，是硬學的。看得出來很急。」'] },
+      { stage: 'eg.chapter.5.calamity_foreshadowing', lines: ['「第二張算式也接得上。這個人想把很重的東西，推到很高的地方。」',
+        '「我問櫃台那是誰寫的，櫃台說要關門了。才下午兩點。」'] },
+      { stage: 'eg.chapter.6.mid_gear', lines: ['「那間房間我進去過了。桌上那具東西我不敢拆，先讓我把算式看完。」'] }
+    ]
+  }
+}
+
+const npcSeen = {}           // counter key -> the villager's uuid
+const npcTalks = {}          // player uuid -> { key, kind, turn, book, seen }
+let npcLogged = {}
+
+function npcGuard(label, action) {
+  try {
+    return action()
+  } catch (e) {
+    if (!npcLogged[label]) console.error(`[eg_guild_npc] ${label}: ${e}`)
+    npcLogged[label] = true
+    return null
+  }
+}
+
+// Squared distance. The three-number distanceToSqr and moveTo do not resolve
+// from a script.
+function npcFar(entity, x, y, z) {
+  return Math.pow(entity.getX() - x, 2) + Math.pow(entity.getY() - y, 2) + Math.pow(entity.getZ() - z, 2)
+}
+
+// The quest progress of the player's team. By id: getOrCreateTeamData(player)
+// is ambiguous to Rhino. FTBTeamsAPI is declared in eg_gateways.js.
+function npcData(player) {
+  const team = FTBTeamsAPI.api().getManager().getTeamForPlayer(player)
+  return NPC_TEAMS.INSTANCE.getOrCreateTeamData(team.isPresent() ? team.get().getId() : player.getUuid())
+}
+
+// ---- the counters: "dimension|x|y|z" -> block id, saved with the world
+function npcStore(server) {
+  const data = server.persistentData
+  if (!data.contains(NPC_STORE)) data.put(NPC_STORE, {})
+  return data.getCompound(NPC_STORE)
+}
+
+function npcKey(level, x, y, z) {
+  return `${level.dimension}|${x}|${y}|${z}`
+}
+
+function npcPlace(server, key) {
+  const parts = key.split('|')
+  return { level: server.getLevel(parts[0]), x: Number(parts[1]), y: Number(parts[2]), z: Number(parts[3]) }
+}
+
+// ---- the person
+function npcFree(level, x, y, z) {
+  return [0, 1].every(up => {
+    const pos = new NPC_POS(x, y + up, z)
+    return level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()
+  })
+}
+
+// Behind the counter, else beside it; null when it is walled in.
+function npcSpot(place) {
+  const front = String(place.level.getBlock(place.x, place.y, place.z).properties.facing)
+  const f = NPC_SIDES[front] || NPC_SIDES.north
+  const spots = [[-f[0], -f[1]], [f[1], -f[0]], [-f[1], f[0]]].filter(d => npcFree(place.level, place.x + d[0], place.y, place.z + d[1]))
+  return spots.length ? { x: place.x + spots[0][0] + 0.5, y: place.y, z: place.z + spots[0][1] + 0.5, yaw: f[2] } : null
+}
+
+function npcHomeTag(key) {
+  return `${NPC_TAG}_${key.replace(/[^a-z0-9-]/g, '_')}`
+}
+
+function npcFind(place, key) {
+  const tag = npcHomeTag(key)
+  const found = []
+  place.level.getEntities().forEach(e => { if (e.getTags().contains(tag)) found.push(e) })
+  return found
+}
+
+function npcSpawn(place, key, staff, spot) {
+  const nbt = `{Tags:["${NPC_TAG}","${npcHomeTag(key)}"],NoAI:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,Rotation:[${spot.yaw}f,0f],CustomName:'{"text":"${staff.name}"}',VillagerData:{profession:"${staff.profession}",level:5,type:"minecraft:plains"}}`
+  const who = place.level.createEntity('minecraft:villager')
+  who.mergeNbt(nbt)
+  who.setPositionAndRotation(spot.x, spot.y, spot.z, spot.yaw, 0)
+  who.setYHeadRot(spot.yaw)
+  who.setYBodyRot(spot.yaw)
+  who.spawn()
+  npcSeen[key] = who.getUuid()
+}
+
+function npcKeep(server, key, kind) {
+  const place = npcPlace(server, key)
+  const level = place.level
+  if (!level || !level.hasChunkAt(new NPC_POS(place.x, place.y, place.z))) return
+  if (!level.areEntitiesLoaded(NPC_CHUNK.asLong(place.x >> 4, place.z >> 4))) return
+  const here = npcFind(place, key)
+  if (String(level.getBlock(place.x, place.y, place.z).id) !== kind) {
+    here.forEach(e => e.discard())
+    npcStore(server).remove(key)
+    return
+  }
+  here.slice(1).forEach(e => e.discard())
+  const spot = npcSpot(place)
+  if (here.length === 0) {
+    if (spot) npcSpawn(place, key, NPC_STAFF[kind], spot)
+    return
+  }
+  const who = here[0]
+  npcSeen[key] = who.getUuid()
+  if (who.isPassenger()) who.stopRiding()
+  if (spot && npcFar(who, spot.x, spot.y, spot.z) > 0.25) who.setPositionAndRotation(spot.x, spot.y, spot.z, spot.yaw, 0)
+}
+
+function npcLookAt(server, key) {
+  const place = npcPlace(server, key)
+  if (!place.level || !place.level.hasChunkAt(new NPC_POS(place.x, place.y, place.z))) return
+  let near = null
+  let best = NPC_RANGE * NPC_RANGE
+  place.level.getPlayers().forEach(p => {
+    const d = npcFar(p, place.x + 0.5, place.y, place.z + 0.5)
+    if (d < best && !p.isSpectator()) { best = d; near = p }
+  })
+  if (!near) return
+  const who = npcSeen[key] ? place.level.getEntity(npcSeen[key]) : null
+  if (who) who.setYHeadRot(Math.atan2(near.getZ() - who.getZ(), near.getX() - who.getX()) * 180 / Math.PI - 90)
+}
+
+function npcEach(server, action) {
+  const store = npcStore(server)
+  const keys = []
+  store.getAllKeys().forEach(k => keys.push(String(k)))
+  keys.forEach(key => npcGuard('upkeep', () => action(server, key, String(store.getString(key)))))
+}
+
+ServerEvents.tick(event => {
+  const server = event.server
+  const now = server.getTickCount()
+  if (now % NPC_LOOK === 0) npcEach(server, npcLookAt)
+  if (now % NPC_UPKEEP === 0) npcEach(server, npcKeep)
+})
+
+// ---- the contracts, straight from the quest file
+function npcQuest(id) {
+  return NPC_TEAMS.INSTANCE.getQuest(NPC_LONG.parseLong(id, 16))
+}
+
+function npcContracts(staff, data) {
+  const list = []
+  npcQuest(staff.notice).getDependants().toArray().forEach(quest => {
+    if (quest.canBeRepeated && quest.canBeRepeated() && data.areDependenciesComplete(quest)) list.push(quest)
+  })
+  return list.sort((a, b) => a.getCodeString() < b.getCodeString() ? -1 : 1)
+}
+
+function npcCarried(player, task) {
+  const inventory = player.getInventory()
+  let count = 0
+  for (let i = 0; i < 36; i++) if (task.test(inventory.getItem(i))) count += inventory.getItem(i).getCount()
+  return count
+}
+
+// Why the department takes nothing yet, or null. Reading the notice is what the
+// player does by coming here, so it is ticked for them.
+function npcClosed(staff, data) {
+  const notice = npcQuest(staff.notice)
+  if (data.isCompleted(notice)) return null
+  if (!data.isCompleted(npcQuest(staff.facility))) return '「工坊還沒驗收，我這裡不能收貨。先到任務書的「後勤設施」把進駐辦好。」'
+  if (!data.canStartTasks(notice)) return '「先去任務書看一眼「公會合約板」，不然我沒辦法付錢給你。」'
+  notice.getTasks().toArray().forEach(task => data.setProgress(task, task.getMaxProgress()))
+  return null
+}
+
+function npcPay(player, quest, data) {
+  quest.getRewards().toArray().forEach(reward => {
+    if (data.isCompleted(quest)) data.claimReward(player, reward, true)
+  })
+}
+
+// Takes what the player carries; what is still wrong, or null when it is all in.
+function npcTakeGoods(player, quest, data) {
+  if (!data.canStartTasks(quest)) return '「這張剛收過，晚點再來。」'
+  const tasks = quest.getTasks().toArray()
+  if (tasks.every(task => npcCarried(player, task) === 0)) return '「你手上沒有我要的東西啊。」'
+  tasks.forEach(task => task.submitTask(data, player))
+  return data.isCompleted(quest) ? null : `「先收下了，還差 ${tasks[0].getMaxProgress() - data.getProgress(tasks[0])} 個。」`
+}
+
+function npcHandIn(player, staff, index) {
+  const data = npcData(player)
+  if (npcClosed(staff, data)) return null
+  const quest = npcContracts(staff, data)[index]
+  if (!quest) return null
+  const wrong = data.isCompleted(quest) ? null : npcTakeGoods(player, quest, data)
+  if (wrong) return wrong
+  npcPay(player, quest, data)
+  player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run playsound minecraft:block.smithing_table.use player @s ~ ~ ~ 0.7 1.1`)
+  return staff.thanks
+}
+
+// ---- the talk
+function npcText(text, extra) {
+  return Object.assign({ text: text }, extra || {})
+}
+
+function npcLink(text, action, hint) {
+  return npcText(text, { color: '#1F5FA8', clickEvent: { action: 'run_command', value: `/egsf_npc ${action}` }, hoverEvent: { action: 'show_text', contents: hint } })
+}
+
+function npcWait(ms) {
+  return ms >= 60000 ? `${Math.ceil(ms / 60000)} 分鐘後` : `${Math.ceil(ms / 1000)} 秒後`
+}
+
+// What the contract pays: item rewards only, which is all the board gives. The
+// names are for the client to translate, a dedicated server has none.
+function npcPayLine(quest) {
+  const style = { color: '#8A6A1F' }
+  return quest.getRewards().toArray().filter(reward => reward.getItem && reward.getCount)
+    .reduce((all, reward) => all.concat([Object.assign({ translate: String(reward.getItem().getDescriptionId()) }, style), npcText(` ×${reward.getCount()}`, style)]), [npcText('\n　', style)])
+}
+
+function npcContractLines(player, data, quest, index) {
+  const task = quest.getTasks().toArray()[0]
+  const need = Number(task.getMaxProgress())
+  // not getTitle(): it throws an AbstractMethodError from a script, which no
+  // try/catch here stops (local server, 2026-12-23)
+  const name = String(quest.getRawTitle()).replace('訂單：', '')
+  const wait = Number(data.getMilliSecondsUntilRepeatable(quest))
+  const pay = npcPayLine(quest)
+  if (data.isCompleted(quest)) return [npcLink(`▶ ${name}：領錢`, `give ${index}`, '東西交齊了，按一下領報酬')].concat(pay)
+  if (wait > 0) return [npcText(`　${name}`, { color: 'gray' }), npcText(`\n　${npcWait(wait)}再收`, { color: 'gray' })]
+  const have = Math.min(need, Number(data.getProgress(task)) + npcCarried(player, task))
+  return [npcLink(`▶ ${name}`, `give ${index}`, '按一下，從背包交貨'), npcText(` ${have}/${need}`, { color: have >= need ? 'dark_green' : 'dark_gray' })].concat(pay)
+}
+
+function npcContractPage(player, data, quests, from) {
+  return quests.slice(from, from + NPC_PER_PAGE).reduce((all, quest, k) => all.concat([npcText('\n\n')], npcContractLines(player, data, quest, from + k)), [])
+}
+
+function npcPages(player, staff, line) {
+  const data = npcData(player)
+  const closed = npcClosed(staff, data)
+  const head = [npcText(staff.name, { bold: true, color: staff.color }), npcText(`\n${closed || line}\n`), npcLink('▶ 聊聊', 'talk', '聽他說兩句')]
+  if (closed) return [[''].concat(head)]
+  const quests = npcContracts(staff, data)
+  const pages = [[''].concat(head, npcContractPage(player, data, quests, 0))]
+  for (let i = NPC_PER_PAGE; i < quests.length; i += NPC_PER_PAGE) {
+    pages.push(['', npcText('其他合約', { bold: true, color: staff.color })].concat(npcContractPage(player, data, quests, i)))
+  }
+  return pages
+}
+
+// A page of its own: with the contracts under it, a long line runs off the page.
+function npcTalkPage(staff, line) {
+  return [['', npcText(staff.name, { bold: true, color: staff.color }), npcText(`\n${line}\n\n`),
+    npcLink('▶ 再聊', 'talk', '聽他再說兩句'), npcText('\n'), npcLink('▶ 看合約', 'home', '回到交貨那一頁')]]
+}
+
+function npcShow(player, pages) {
+  const list = pages.map(page => `'${JSON.stringify(page).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`).join(',')
+  const book = Item.of('minecraft:written_book', `{title:"egsf",author:"egsf",resolved:1b,pages:[${list}]}`)
+  const slot = player.getInventory().selected
+  player.connection.send(new NPC_SLOT_PACKET(-2, 0, slot, book))
+  player.connection.send(new NPC_BOOK_PACKET(NPC_HAND.MAIN_HAND))
+  player.connection.send(new NPC_SLOT_PACKET(-2, 0, slot, player.getInventory().getItem(slot)))
+}
+
+function npcTalkLine(player, staff, turn) {
+  const known = staff.talk.filter(part => !part.stage || player.stages.has(part.stage))
+  // the newest first, then the older ones
+  const lines = known.reverse().reduce((all, part) => all.concat(part.lines), [])
+  return lines[turn % lines.length]
+}
+
+// ---- the window
+function npcRow(player, data, quest, index) {
+  const task = quest.getTasks().toArray()[0]
+  const need = Number(task.getMaxProgress())
+  return {
+    index: index, name: String(quest.getRawTitle()).replace('訂單：', ''), icon: String(task.getItemStack().getId()),
+    need: need, have: Math.min(need, Number(data.getProgress(task)) + npcCarried(player, task)),
+    done: !!data.isCompleted(quest), wait: Number(data.getMilliSecondsUntilRepeatable(quest)),
+    pay: quest.getRewards().toArray().filter(reward => reward.getItem && reward.getCount).map(reward => [String(reward.getItem().getId()), Number(reward.getCount())])
+  }
+}
+
+function npcWindow(player, talk, line, open) {
+  const staff = NPC_STAFF[talk.kind]
+  const data = npcData(player)
+  const closed = npcClosed(staff, data)
+  const rows = closed ? [] : npcContracts(staff, data).map((quest, index) => npcRow(player, data, quest, index))
+  const place = npcPlace(player.getServer(), talk.key)
+  const front = NPC_SIDES[String(place.level.getBlock(place.x, place.y, place.z).properties.facing)] || NPC_SIDES.north
+  const spot = npcSpot(place) || { x: place.x + 0.5 - front[0], z: place.z + 0.5 - front[1] }
+  const away = [spot.x - place.x - 0.5, spot.z - place.z - 0.5]
+  player.sendData('egsf_npc_talk', {
+    open: open ? 1 : 0, x: place.x, y: place.y, z: place.z, dx: front[0], dz: front[1],
+    back: -(away[0] * front[0] + away[1] * front[1]), right: away[0] * front[1] - away[1] * front[0],
+    talk: JSON.stringify({ name: staff.name, line: closed || line, rows: rows })
+  })
+}
+
+function npcSay(player, talk, line, open) {
+  if (talk.book) npcShow(player, open || !talk.chat ? npcPages(player, NPC_STAFF[talk.kind], line) : npcTalkPage(NPC_STAFF[talk.kind], line))
+  else npcWindow(player, talk, line, open)
+}
+
+function npcOpen(player, key, kind) {
+  const staff = NPC_STAFF[kind]
+  const line = staff.hello[Math.floor(Math.random() * staff.hello.length)]
+  const talk = { key: key, kind: kind, turn: 0, book: false, seen: false, chat: false }
+  npcTalks[String(player.getStringUuid())] = talk
+  npcSay(player, talk, line, true)
+  npcWaitForWindow(player, talk, line, Date.now())
+}
+
+// By the clock, not in ticks: a server that catches up runs many at once, before
+// it has read the answer (seen 2026-12-23, right after a start).
+function npcWaitForWindow(player, talk, line, since) {
+  player.getServer().scheduleInTicks(20, () => npcGuard('book', () => {
+    if (talk.seen || npcTalkOf(player) !== talk) return
+    if (Date.now() - since < NPC_PATIENCE) return npcWaitForWindow(player, talk, line, since)
+    talk.book = true
+    npcSay(player, talk, line, true)
+  }))
+}
+
+// The open talk, if the player is still at that counter.
+function npcTalkOf(player) {
+  const talk = npcTalks[String(player.getStringUuid())]
+  if (!talk) return null
+  const place = npcPlace(player.getServer(), talk.key)
+  if (place.level !== player.level || npcFar(player, place.x + 0.5, place.y, place.z + 0.5) > NPC_RANGE * NPC_RANGE) return null
+  return String(place.level.getBlock(place.x, place.y, place.z).id) === talk.kind ? talk : null
+}
+
+function npcAnswer(player, action, index) {
+  const talk = npcTalkOf(player)
+  if (!talk) {
+    player.setStatusMessage(Text.red('要站在櫃台前面才聊得到。'))
+    return 0
+  }
+  const staff = NPC_STAFF[talk.kind]
+  talk.chat = action === 'talk'
+  const line = talk.chat ? npcTalkLine(player, staff, talk.turn++) : action === 'give' ? npcHandIn(player, staff, index) : null
+  npcSay(player, talk, line || staff.hello[0], false)
+  return 1
+}
+
+NetworkEvents.dataReceived('egsf_npc_seen', event => {
+  const talk = npcTalks[String(event.player.getStringUuid())]
+  if (talk) talk.seen = true
+})
+
+NetworkEvents.dataReceived('egsf_npc_do', event => npcGuard('window', () => {
+  const action = String(event.data.getString('action'))
+  if (action === 'talk' || action === 'give') npcAnswer(event.player, action, Number(event.data.getInt('index')))
+}))
+
+ServerEvents.commandRegistry(event => {
+  const { commands: Commands, arguments: Arguments } = event
+  event.register(Commands.literal('egsf_npc')
+    .then(Commands.literal('talk').executes(ctx => npcGuard('talk', () => npcAnswer(ctx.source.getPlayerOrException(), 'talk', 0)) || 0))
+    .then(Commands.literal('home').executes(ctx => npcGuard('home', () => npcAnswer(ctx.source.getPlayerOrException(), 'home', 0)) || 0))
+    .then(Commands.literal('give').then(Commands.argument('index', Arguments.INTEGER.create(event))
+      .executes(ctx => npcGuard('give', () => npcAnswer(ctx.source.getPlayerOrException(), 'give', Arguments.INTEGER.getResult(ctx, 'index'))) || 0))))
+})
+
+// ---- the clicks
+Object.keys(NPC_STAFF).forEach(kind => {
+  BlockEvents.placed(kind, event => npcGuard('placed', () => {
+    const block = event.block
+    const server = event.level.getServer()
+    const key = npcKey(event.level, block.x, block.y, block.z)
+    npcStore(server).putString(key, kind)
+    server.scheduleInTicks(1, () => npcGuard('move in', () => {
+      npcKeep(server, key, kind)
+      if (event.entity && event.entity.isPlayer() && !npcSpot(npcPlace(server, key))) event.entity.tell(Text.gold(`[公會] ${NPC_STAFF[kind].name}擠不進去。櫃台後面要留一格站人的地方，不過點櫃台一樣可以交貨。`))
+    }))
+  }))
+  BlockEvents.rightClicked(kind, event => {
+    if (event.hand !== 'MAIN_HAND' || event.player.isShiftKeyDown()) return
+    npcGuard('counter', () => {
+      const key = npcKey(event.level, event.block.x, event.block.y, event.block.z)
+      npcStore(event.server).putString(key, kind)   // a counter from a blueprint was never placed by hand
+      npcOpen(event.player, key, kind)
+    })
+    event.cancel()
+  })
+})
+
+ItemEvents.entityInteracted(event => {
+  if (!event.target.getTags().contains(NPC_TAG)) return
+  if (String(event.hand) === 'MAIN_HAND') {
+    npcGuard('person', () => npcEach(event.server, (server, key, kind) => {
+      if (event.target.getTags().contains(npcHomeTag(key))) npcOpen(event.player, key, kind)
+    }))
+  }
+  event.cancel()
+})
+
+ServerEvents.recipes(event => {
+  event.shaped('egsf:guild_counter_engineering', ['PPP', 'WAW', 'WCW'], {
+    P: 'minecraft:dark_oak_planks', W: 'minecraft:spruce_planks', A: 'create:andesite_alloy', C: 'create:cogwheel'
+  }).id('egsf:guild_counter_engineering')
+})
