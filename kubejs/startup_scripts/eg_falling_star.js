@@ -12,6 +12,11 @@
 //   in creative mode: anyone else fires it as a normal one.
 //     /function egsf:creative/falling_star
 //     /function egsf:creative/falling_star_true
+// - Its two attachments (Project Maintainer, 2026-12-24): what they do is in
+//   server_scripts/eg_falling_star_mods.js. TaCZ keeps what is mounted in the
+//   gun's NBT, AttachmentMUZZLE and AttachmentSTOCK (IGun#getAttachmentId reads
+//   the same); fsMods looks there, on both sides.
+//     /function egsf:creative/falling_star_mods
 // - egsf:falling_star_part only carries the models of the cannon, one for each
 //   CustomModelData; nobody gets one.
 //
@@ -30,7 +35,8 @@ const FS_PARTS = ['hull', 'turn', 'wing_1', 'wing_2', 'wing_3', 'wing_4', 'wing_
   'outer', 'inner', 'orbits', 'flow', 'gather', 'halo', 'beam', 'beam_glow', 'shock', 'rays',
   'barrel_1', 'barrel_2', 'gears', 'scope', 'keel', 'piston_1', 'piston_2', 'ring_1', 'ring_2',
   'rail_1', 'tube_1_1', 'tube_1_2', 'tube_1_3', 'tube_1_4', 'tube_1_5', 'muzzle_1',
-  'rail_2', 'tube_2_1', 'tube_2_2', 'tube_2_3', 'tube_2_4', 'tube_2_5', 'muzzle_2']
+  'rail_2', 'tube_2_1', 'tube_2_2', 'tube_2_3', 'tube_2_4', 'tube_2_5', 'muzzle_2',
+  'prism', 'kit_1', 'kit_2', 'kit_3', 'kit_4', 'kit_5', 'kit_6']
 let fsHookBroken = false
 
 StartupEvents.registry('item', event => {
@@ -58,14 +64,22 @@ function fsTrueForce(attacker, gunId) {
   return String(gunId) === FS_GUN && !!attacker && attacker.isPlayer() && attacker.isCreative() && fsIsTrue(attacker.getMainHandItem())
 }
 
+// Which of the two attachments are on the gun in this one's hand.
+function fsMods(holder) {
+  const nbt = holder ? holder.getMainHandItem().nbt : null
+  const mounted = slot => String(nbt.getCompound(slot).getCompound('tag').getString('AttachmentId'))
+  if (!nbt || String(nbt.getString('GunId')) !== FS_GUN) return { prism: false, thrust: false }
+  return { prism: mounted('AttachmentMUZZLE') === 'egsf:supernova_prism', thrust: mounted('AttachmentSTOCK') === 'egsf:recoil_wings' }
+}
+
 function fsHurt(event) {
   if (String(event.getGunId()) !== FS_GUN) return
   const target = event.getHurtEntity()
-  if (target && fsSpared(target)) event.setCanceled(true)
+  if (target && (fsSpared(target) || fsMods(event.getAttacker()).prism)) event.setCanceled(true)          // the prism deals its own damage
   else if (fsTrueForce(event.getAttacker(), FS_GUN)) event.setBaseAmount(FS_TRUE_DAMAGE)
 }
 
-global.EG_FALLING_STAR = { gun: FS_GUN, parts: FS_PARTS, isTrue: fsIsTrue, trueForce: fsTrueForce }
+global.EG_FALLING_STAR = { gun: FS_GUN, parts: FS_PARTS, isTrue: fsIsTrue, mods: fsMods, spared: fsSpared, trueForce: fsTrueForce }
 
 // Never let one through: an uncaught error in a Forge event crashes the game.
 function fsGuard(run, event) {
@@ -79,6 +93,7 @@ function fsGuard(run, event) {
 }
 
 function fsShot(event) {
+  if (!event.getLogicalSide().isClient() && global.EG_FSM_SHOT) global.EG_FSM_SHOT(event.getShooter(), fsMods(event.getShooter()))
   if (!event.getLogicalSide().isClient() || !global.EG_FS_SHOT) return
   if (String(event.getGunItemStack().nbt).indexOf(FS_GUN) >= 0) global.EG_FS_SHOT(event.getShooter())
 }
@@ -88,9 +103,9 @@ function fsNumber(event, target) {
 }
 
 ForgeEvents.onEvent('com.tacz.guns.api.event.common.EntityHurtByGunEvent$Pre', event => fsGuard(fsHurt, event))
+ForgeEvents.onEvent('com.tacz.guns.api.event.common.GunFireEvent', event => fsGuard(fsShot, event))
 
 if (Platform.isClientEnvironment()) {
-  ForgeEvents.onEvent('com.tacz.guns.api.event.common.GunFireEvent', event => fsGuard(fsShot, event))
   ForgeEvents.onEvent('com.tacz.guns.api.event.common.EntityHurtByGunEvent$Post', event => fsGuard(e => fsNumber(e, e.getHurtEntity()), event))
   ForgeEvents.onEvent('com.tacz.guns.api.event.common.EntityKillByGunEvent', event => fsGuard(e => fsNumber(e, e.getKilledEntity()), event))
   ForgeEvents.onEvent('net.minecraftforge.client.event.RenderLevelStageEvent', event => {

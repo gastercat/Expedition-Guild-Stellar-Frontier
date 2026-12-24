@@ -62,6 +62,13 @@ const FL_FEEL = {
   own: { orb: 1.9, beam: 1.5, hit: 4.5 },   // how much larger the light is for the one who fires: he sees it end on, past his own barrel
   panel: [0.05, -0.37, 1.15]         // right, up, ahead
 }
+// The two attachments, see server_scripts/eg_falling_star_mods.js: how far and
+// wide the light of the prism goes, as FM there; and the wings: blocks per tick
+// away from where one aims, that much more in the first shots, and how far down
+// one has to look.
+const FL_FAN = { range: 50, half: 32, rays: 9 }
+const FL_NOZZLE = [14.1, -16.6]     // of a nozzle's mouth: blocks from the axis, and along it
+const FL_PUSH = { speed: 0.54, blast: 0.9, down: -0.2, pitch: 11.5 }     // pitch: down again, in degrees
 const FL_READY = 141               // ticks to unfold, as in charge_motion.py; draw_time in the gun's data
 const FL_AWAY = { from: 106, pace: 3.4 }     // put away: from where in the unfolding it runs backwards, and how many times as fast
 // The shot in the barrel: how much of a tube is knocked in, ticks from one tube
@@ -99,6 +106,7 @@ function flNew(entity, own) {
     burn: 0,                       // ticks the beam has been on
     end: 0,                        // ticks since it went out
     knock: 999,                    // ticks since the shot began
+    mods: {},                      // { prism, thrust }: what is mounted
     leaving: false,                // put away: it folds up again
     spin: 0, clock: 0,
     gear: 0, ring: 0,              // degrees they have turned
@@ -167,6 +175,7 @@ function flAsk(now) {
   const heat = gun.getHeatAmount(stack) / FL_HEAT
   const ammo = gun.getCurrentAmmoCount(stack)
   const locked = gun.isOverheatLocked(stack)
+  fl.mods = global.EG_FALLING_STAR.mods(fl.entity)
   if (fl.state && (heat > fl.state.heat + 0.0001 || ammo < fl.state.ammo)) fl.shot = now             // hotter: a shot
   fl.state = {
     heat: heat, locked: locked, ammo: ammo,
@@ -328,11 +337,16 @@ function flWing(pose, i, t, size, back) {
   pose.mulPose(FL_AXIS.ZP.rotationDegrees(-a))
 }
 
+// How far the whole cannon is pushed back while it fires.
+function flBack() {
+  return -5 * flSmooth(fl.burn, 0, 6) * (1 - flSmooth(fl.end, 0, 12)) + (fl.burn > 0 ? Math.sin(fl.clock * 1.9) * 0.12 : 0)
+}
+
 function flSolid(at, light) {
   const t = fl.time
   const size = flSpring(t, FL_FOLD.out[0], FL_FOLD.out[1])
   if (size < 0.02) return
-  const back = -5 * flSmooth(fl.burn, 0, 6) * (1 - flSmooth(fl.end, 0, 12)) + (fl.burn > 0 ? Math.sin(fl.clock * 1.9) * 0.12 : 0)
+  const back = flBack()
   const behind = back + FL_FOLD.inside * (1 - flStage('back'))
   const body = (part, how) => flPart(at, part, light, pose => { pose.translate(0, 0, back); pose.scale(size, size, size); if (how) how(pose) })
   body('hull')
@@ -349,6 +363,7 @@ function flSolid(at, light) {
   }
   flPart(at, 'turn', light, pose => { pose.translate(0, 0, behind); pose.scale(size, size, size); pose.mulPose(FL_AXIS.ZP.rotationDegrees(fl.spin)) })
   for (let i = 1; i <= 6; i++) flOneWing(at, light, i, t, size, behind)
+  flPrism(at, light)
   const orb = flOrb()
   if (orb > 0.02) flPart(at, 'orb', FL_BRIGHT, pose => flAbout(pose, FL_FOCUS, orb, orb, orb))
   const wide = flWide()
@@ -357,10 +372,39 @@ function flSolid(at, light) {
 
 function flOneWing(at, light, i, t, size, back) {
   flPart(at, 'wing_' + i, light, pose => flWing(pose, i, t, size, back))
+  if (fl.mods.thrust) flPart(at, 'kit_' + i, light, pose => flWing(pose, i, t, size, back))
+}
+
+// The prism floats round the ball at the muzzle.
+function flPrism(at, light) {
+  const out = flSpring(fl.time, FL_FOLD.rings[0], FL_FOLD.rings[1])
+  if (!fl.mods.prism || out < 0.02) return
+  const size = out * (1 + (fl.burn > 0 ? 0.05 * Math.sin(fl.clock * 1.3) : 0) - 0.12 * fl.charge)
+  flPart(at, 'prism', light, pose => {
+    flAbout(pose, FL_FOCUS, size, size, size)
+    pose.translate(0, 0, FL_FOCUS)
+    pose.mulPose(FL_AXIS.ZP.rotationDegrees(-fl.ring * 0.35))
+  })
+}
+
+// Fire out of the nozzles while the wings push. Where they are: NOZZLE in
+// build_falling_star.py.
+function flFlame(at, i, back) {
+  const turn = 60 * i - 30
+  const a = turn * 0.0174533
+  const wide = 0.3 + 0.08 * Math.sin(fl.clock * 2.1 + i)
+  flPart(at, 'beam_glow', FL_BRIGHT, pose => {
+    flWing(pose, i, fl.time, 1, back)
+    pose.translate(FL_NOZZLE[0] * Math.cos(a), FL_NOZZLE[0] * Math.sin(a), FL_NOZZLE[1])
+    pose.mulPose(FL_AXIS.ZP.rotationDegrees(turn))
+    pose.mulPose(FL_AXIS.YP.rotationDegrees(180 + 18))              // back, and with the lean of the wing
+    pose.translate(0, 0, -FL_FOCUS)
+    flAbout(pose, FL_FOCUS, wide, wide, 0.09 + 0.02 * Math.sin(fl.clock * 1.6 + i * 2))
+  })
 }
 
 function flWide() {
-  if (fl.burn <= 0) return 0
+  if (fl.burn <= 0 || fl.mods.prism) return 0
   return (fl.own ? FL_FEEL.own.beam : 1) * (1.35 - 0.35 * flSmooth(fl.burn, 0, 6) + 0.05 * Math.sin(fl.clock * 1.05)) * (1 - flSmooth(fl.end, 0, 12)) * flSmooth(fl.burn, 0, 1.5)
 }
 
@@ -385,6 +429,7 @@ function flGlass(at) {
   const gather = fl.burn > 0 ? 0 : fl.charge
   if (gather > 0.02) flPart(at, 'gather', b, pose => flAbout(pose, FL_FOCUS, gather, gather, gather))
   if (orb > 0.02) flPart(at, 'halo', b, pose => flAbout(pose, FL_FOCUS, orb, orb, orb))
+  if (fl.mods.thrust && fl.burn > 0 && fl.end === 0 && fl.sway && fl.sway.pitch > FL_PUSH.pitch) for (let i = 1; i <= 6; i++) flFlame(at, i, flBack())
   const wide = flWide()
   const long = fl.reach / FL_BEAM
   const end = (fl.own ? FL_FEEL.own.hit : 1) * (1.5 + 0.2 * Math.sin(fl.clock * 1.3))
@@ -522,7 +567,7 @@ function flDraw(mc, event, at, solid) {
   const camera = event.getCamera().getPosition()
   const eye = fl.entity.getEyePosition(event.getPartialTick())
   const pose = at.pose
-  const far = Math.max(fl.own ? 0 : 150, Math.exp(fl.far))         // seen from outside it must not swing across the one who carries it
+  const far = Math.max(fl.own ? 0 : 150, Math.min(fl.mods.prism ? FL_FAN.range : 999, Math.exp(fl.far)))         // seen from outside it must not swing across the one who carries it
   const size = fl.own ? Math.max(0.02, Math.min(1, FL_FEEL.near * far / FL_FOCUS)) : 1
   const tall = fl.entity.getBbHeight()
   const show = fl.own && !fl.leaving ? 1 - flSmooth(fl.time, FL_FEEL.show.from, FL_FEEL.show.length) : 0
@@ -548,6 +593,52 @@ function flDraw(mc, event, at, solid) {
   pose.popPose()
 }
 
+// The prism: a fan of light from where the shooter stands, and waves that run
+// out through it.
+function flFan(event, at) {
+  if (!fl.mods.prism || fl.burn <= 0) return
+  const camera = event.getCamera().getPosition()
+  const eye = fl.entity.getEyePosition(event.getPartialTick())
+  const on = flSmooth(fl.burn, 0, 3) * (1 - flSmooth(fl.end, 0, 12))
+  at.pose.pushPose()
+  at.pose.translate(eye.x() - camera.x(), eye.y() - camera.y() - 0.9, eye.z() - camera.z())
+  at.pose.mulPose(FL_AXIS.YP.rotationDegrees(-fl.sway.yaw))
+  at.pose.mulPose(FL_AXIS.XP.rotationDegrees(fl.sway.pitch))
+  for (let i = 0; i < FL_FAN.rays; i++) flRay(at, i, on)
+  for (let i = 0; i < 3; i++) flWave(at, (fl.burn / 9 + i / 3) % 1, on)
+  at.buffers.endBatch()
+  at.pose.popPose()
+}
+
+function flRay(at, i, on) {
+  const side = (i / (FL_FAN.rays - 1) * 2 - 1) * FL_FAN.half
+  const wide = on * (0.085 + 0.03 * Math.sin(fl.clock * 1.7 + i * 2.3))
+  at.pose.pushPose()
+  at.pose.mulPose(FL_AXIS.YP.rotationDegrees(side + 2 * Math.sin(fl.clock * 0.5 + i)))
+  at.pose.translate(0, 0, 6 - FL_FOCUS)                            // nearer they would fill the view
+  flPart(at, 'beam', FL_BRIGHT, pose => flAbout(pose, FL_FOCUS, wide, wide, (FL_FAN.range - 4) / FL_BEAM))
+  flPart(at, 'beam_glow', FL_BRIGHT, pose => flAbout(pose, FL_FOCUS, wide * 1.8, wide * 1.8, (FL_FAN.range - 4) / FL_BEAM))
+  at.pose.popPose()
+}
+
+function flWave(at, u, on) {
+  const size = on * (0.15 + 1.5 * u) * (1 - flSmooth(u, 0.8, 0.2))
+  if (size > 0.02) flPart(at, 'shock', FL_BRIGHT, pose => { pose.translate(0, 0, 3 + FL_FAN.range * u - FL_FOCUS); flAbout(pose, FL_FOCUS, size, size * 0.45, size) })
+}
+
+// The thrust wings: pushed away from where one aims. Only for oneself: a client
+// moves its own player.
+let flPushed = { last: 0, shots: 0 }
+function flPush(player) {
+  const now = Date.now()
+  const look = player.getLookAngle()
+  flPushed.shots = now - flPushed.last > 400 ? 0 : flPushed.shots + 1
+  flPushed.last = now
+  if (look.y() > FL_PUSH.down) return
+  const speed = FL_PUSH.speed + FL_PUSH.blast * Math.exp(-flPushed.shots / 6)
+  player.setMotion(-look.x() * speed, -look.y() * speed, -look.z() * speed)
+}
+
 // Those that were put away. Gone when folded, or when their holder is.
 function flDrawGoing(mc, event, at, solid, dt, now) {
   if (flGoing.length === 0) return
@@ -571,6 +662,7 @@ function flFrame(event, solid) {
     fl = flAll[ids[i]]
     if (solid && flHolds(fl.entity.getMainHandItem())) flStep(mc, event.getPartialTick(), dt, now)
     if (fl.state) flDraw(mc, event, at, solid)
+    if (fl.state && !solid) flFan(event, at)
   }
   flDrawGoing(mc, event, at, solid, dt, now)
   if (!solid) flDrawNumbers(at, event.getCamera(), now)
@@ -623,7 +715,21 @@ ClientEvents.tick(event => {
 })
 
 // Somebody fired: from TaCZ's own message, so it is known for others as well.
-global.EG_FS_SHOT = entity => { if (flAll[entity.getId()]) flAll[entity.getId()].shot = Date.now() }
+global.EG_FS_SHOT = entity => {
+  const one = flAll[entity.getId()]
+  if (!one) return
+  one.shot = Date.now()
+  if (one.me && one.mods.thrust) flPush(entity)
+}
+
+// What the fan has hit, for the numbers.
+NetworkEvents.dataReceived('egsf_fs_fan', event => {
+  const level = FL_MC.getInstance().level
+  String(event.data.getString('ids')).split(',').forEach(id => {
+    const mob = level.getEntity(Number(id))
+    if (mob) global.EG_FS_HIT(mob)
+  })
+})
 
 global.EG_FS_DRAW = event => {
   if (flOff) return

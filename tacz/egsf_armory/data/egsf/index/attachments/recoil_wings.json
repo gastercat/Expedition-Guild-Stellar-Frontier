@@ -1,0 +1,8 @@
+{
+  "name": "egsf.attachment.recoil_wings.name",
+  "tooltip": "egsf.attachment.recoil_wings.desc",
+  "display": "egsf:recoil_wings_display",
+  "data": "egsf:recoil_wings_data",
+  "type": "stock",
+  "sort": 900
+}

@@ -59,6 +59,13 @@
   "wing_3": false,
   "wing_4": false,
   "wing_5": true,
-  "wing_6": false
+  "wing_6": false,
+  "prism": false,
+  "kit_1": false,
+  "kit_2": false,
+  "kit_3": false,
+  "kit_4": false,
+  "kit_5": false,
+  "kit_6": false
  }
 }

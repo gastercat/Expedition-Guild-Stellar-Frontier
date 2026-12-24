@@ -22,8 +22,10 @@ CORE = 'b'                         # rena_core_a or rena_core_b
 SHOTS = 120                        # one core: 6 seconds, one shot every tick. PER_CORE in falling_star_logic.lua
 CORES = 4                          # as many as the cells on its belly
 DAMAGE = 45                        # docs/design/11 §9
+ICONS = {'supernova_prism': 'prism_icon', 'recoil_wings': 'wings_icon'}     # rena's, in ART/mods
 COOLDOWN = 45                      # seconds from as hot as it gets to cold; in ticks in the .lua as well
 UNFOLD = 7
+MODS = (('supernova_prism', 'muzzle'), ('recoil_wings', 'stock'))     # what they do: kubejs/server_scripts/eg_falling_star_mods.js
 RPM = 1500                         # one shot every tick. At 1200, exactly a tick apart, any that comes late misses its tick
 
 
@@ -55,7 +57,7 @@ def gun():
         'draw_time': UNFOLD, 'put_away_time': .6, 'aim_time': .3, 'sprint_time': .4, 'weight': 20, 'movement_speed': {'base': -.25, 'aim': -.4, 'reload': -.4},
         'fire_mode': ['auto'], 'recoil': {'pitch': still, 'yaw': still}, 'inaccuracy': {'stand': 0, 'move': 0, 'sneak': 0, 'lie': 0, 'aim': 0},
         'melee': {'distance': 1, 'cooldown': 1, 'default': {'animation_type': 'melee_stock', 'distance': 2, 'range_angle': 60, 'damage': 6, 'knockback': 1.5, 'prep': .1}},
-        'allow_attachment_types': []})
+        'allow_attachment_types': [kind for _, kind in MODS]})
     put(A / 'display/guns/falling_star_display.json', {
         'model': 'egsf:gun/falling_star_geo', 'texture': 'egsf:gun/uv/falling_star', 'hud': 'egsf:gun/hud/falling_star', 'slot': 'egsf:gun/slot/falling_star',
         'animation': 'egsf:falling_star', 'use_default_animation': 'rifle', 'third_person_animation': 'default',
@@ -74,7 +76,8 @@ def nothing():
         'bones': [bone('root', at=(0, 8, 0), cubes=[{'origin': [0, 8, 0], 'size': [.01, .01, .01], 'uv': [0, 0]}]),
                   bone('muzzle_flash', 'root', (0, 8, -10)), bone('muzzle_pos', 'root', (0, 8, -10)), bone('constraint', 'root', (0, 8, -8)),
                   bone('views', at=(2, 12, 12)), bone('idle_view', 'views', (1.5, 11, 12.75)), bone('iron_view', 'views', (0, 9.2, 9.5)),
-                  bone('refit_view', 'views', (20, 6, 2)), bone('camera', at=(1.5, 11, 12.75)), bone('positioning'),
+                  bone('refit_view', 'views', (20, 6, 2)), bone('refit_muzzle_view', 'views', (20, 6, 2)), bone('refit_stock_view', 'views', (20, 6, 2)),
+                  bone('stock_pos', 'root', (0, 8, 4)), bone('camera', at=(1.5, 11, 12.75)), bone('positioning'),
                   bone('fixed', 'positioning', (1.35, 5.3, 3)), bone('ground', 'positioning', (0, 0, 2)), bone('thirdperson_hand', 'positioning', (0, 4.8, 2.4))]}]})
     still = lambda length, **more: {'animation_length': length, 'bones': {'root': {'rotation': [0, 0, 0]}}, **more}
     put(A / 'animations/falling_star.animation.json', {'format_version': '1.8.0', 'animations': {
@@ -132,8 +135,26 @@ def core():
         'bones': [{'name': 'root', 'pivot': [0, 0, 0], 'cubes': [box(a, b, tall), box(b, a, tall), box(c, c, tall)]}]}]})
 
 
+def mods():
+    """The attachments. Like the gun they have nothing to see in the hand: the cannon wears them."""
+    for name, kind in MODS:
+        put(D / f'index/attachments/{name}.json', {'name': f'egsf.attachment.{name}.name', 'tooltip': f'egsf.attachment.{name}.desc', 'display': f'egsf:{name}_display',
+                                                   'data': f'egsf:{name}_data', 'type': kind, 'sort': 900})
+        put(D / f'data/attachments/{name}_data.json', {'weight': 0})
+        put(A / f'display/attachments/{name}_display.json', {
+            'slot': f'egsf:attachment/slot/{name}', 'model': 'egsf:attachment/nothing_geo', 'texture': 'egsf:gun/uv/falling_star',
+            'sounds': {'install': 'tacz:attachments/attachment_general_a', 'uninstall': 'tacz:attachments/attachment_general_uninstall'}})
+        put(A / f'textures/attachment/slot/{name}.png', Image.open(ART / f'mods/{ICONS[name]}.png').convert('RGBA'))
+    put(A / 'geo_models/attachment/nothing_geo.json', {'format_version': '1.12.0', 'minecraft:geometry': [{
+        'description': {'identifier': 'geometry.nothing', 'texture_width': 16, 'texture_height': 16, 'visible_bounds_width': 1, 'visible_bounds_height': 1,
+                        'visible_bounds_offset': [0, 0, 0]},
+        'bones': [{'name': 'root', 'pivot': [0, 0, 0], 'cubes': [{'origin': [0, 0, 0], 'size': [.01, .01, .01], 'uv': [0, 0]}]}]}]})
+    put(D / 'tacz_tags/attachments/allow_attachments/falling_star.json', [f'egsf:{name}' for name, _ in MODS])
+
+
 if __name__ == '__main__':
     gun()
     nothing()
+    mods()
     pictures()
     core()

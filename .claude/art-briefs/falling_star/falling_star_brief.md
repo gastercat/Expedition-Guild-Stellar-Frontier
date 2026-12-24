@@ -136,6 +136,14 @@ python3 -I scripts/art/build_falling_star_gun.py
 - **音效**：多一段 `unfold`（五截各鎖一次，最後一次最重）和 `stow`（收起）。
 - **看過的**：單人世界，第一人稱與側面、蓄力、照射。展開時約 58–119 幀，之後約 81–120 幀。音效由 Project Maintainer 聽過，覺得有感。**還沒看過**：過熱與裝填的動作（只有離線預覽）、光影、多人。
 
+## 改裝配件（2026-12-24）
+
+- 設計圖與圖示是 rena 畫的，需求單與原圖在 [`mods/`](mods/BRIEF.md)。模型是 `build_falling_star.py` 的 `prism()` 與 `kit()`，配件檔由 `build_falling_star_gun.py` 的 `mods()` 產生，效果在 `kubejs/server_scripts/eg_falling_star_mods.js`，推力在 client script 的 `flPush`。
+- 稜鏡圍著砲口的光球慢慢轉；噴射翼推人時，六個噴嘴會噴火。
+- 貼圖用到 963／1024 列，再加零件前要先降 `DENSITY`。
+- **量測**（單人世界）：照同樣時間，扇形 10、30、47 格的傷害依序遞減，55 格、背後與村民是 0。垂直往下照滿一輪升高約 82 格，45 度約往上 57、往後 60，落地都不扣血。改裝畫面的裝上按過，別的槍口配件裝不上。
+- **還沒看過**：多人、光影、女僕裝稜鏡、噴火在遊戲裡從旁邊看的樣子。Dedicated server 要 `allow-flight=true`（公會的 server 包已經開了），否則飛超過 4 秒會被踢。
+
 ## 還能加強（Claude 的建議，還沒決定）
 
 1. 砲口內側：現在是一片暗色，可以加加速環與焦痕。

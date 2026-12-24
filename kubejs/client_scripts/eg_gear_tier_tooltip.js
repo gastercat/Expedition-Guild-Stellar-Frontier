@@ -105,6 +105,17 @@ function gtTooltipForceLine(meant) {
   return Text.of({ text: '', italic: false, extra: parts })
 }
 
+// The rest of what the guild has to say about it (Project Maintainer, 2026-12-24).
+function gtTooltipWonderLines(meant) {
+  const line = (label, rest) => Text.of({ text: '', italic: false, extra: [{ text: label, color: GT_TOOLTIP_GRAY }].concat(rest) })
+  return [
+    line('類型：', gtTooltipGradient('星界工程奇蹟', [0xC99BFF, 0x7AF5DE, 0xFFE66D])),
+    line('建議使用場所：', [{ text: '其他維度', color: GT_TOOLTIP_WHITE }]),
+    gtTooltipForceLine(meant),
+    Text.of({ text: '「公會不承擔任何因天體消失而產生的賠償責任。」', italic: true, color: GT_TOOLTIP_GRAY })
+  ]
+}
+
 ItemEvents.tooltip(event => {
   const gear = global.EG_GEAR
   if (!gear) return
@@ -133,7 +144,7 @@ ItemEvents.tooltip(event => {
     if (!gun || gun.chapter === undefined) return
     gtTooltipLines(gun.cls, gun.chapter).forEach(line => text.add(line))
     if (gun.id === 'egsf:setting_sun') text.add(gtTooltipRepairLine())
-    if (gun.id === 'egsf:falling_star') text.add(gtTooltipForceLine(global.EG_FALLING_STAR.isTrue(stack)))
+    if (gun.id === 'egsf:falling_star') gtTooltipWonderLines(global.EG_FALLING_STAR.isTrue(stack)).forEach(line => text.add(line))
     // TaCZ's tooltip shows the gun pack's damage, before the guild's scale.
     const scale = gear.gunScale ? gear.gunScale[gun.id] : undefined
     if (scale !== undefined) text.add(gtTooltipScaleLine(scale))

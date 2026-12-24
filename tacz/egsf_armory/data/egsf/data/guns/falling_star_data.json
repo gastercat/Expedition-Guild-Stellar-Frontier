@@ -127,5 +127,8 @@
       "prep": 0.1
     }
   },
-  "allow_attachment_types": []
+  "allow_attachment_types": [
+    "muzzle",
+    "stock"
+  ]
 }
