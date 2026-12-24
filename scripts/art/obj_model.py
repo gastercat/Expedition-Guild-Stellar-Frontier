@@ -128,11 +128,11 @@ class Mesh:
             self.lathe([(.22, 0), (.16, .16), (0, .16)], bolts, 6, Q @ np.array([x, y + h, z]), Q @ rx(-90))
 
 
-def painted(parts, groups, colours, lit=(), density=7, warm=(), scale=1, same={}, near=.22, spill=SPILL, width=1024):
+def painted(parts, groups, colours, lit=(), density=7, warm=(), scale=1, same={}, near=.22, spill=SPILL, width=1024, gloss=0):
     """parts: name to Mesh. groups: names that never move against each other;
     shade is only baked within one. same: a part that is a turned copy of
     another, and which; it shares that one's paint. scale: blocks per unit.
-    warm, spill, width: see mesh_paint.paint.
+    warm, spill, width, gloss: see mesh_paint.paint.
     Returns the texture, and per part its visible faces: (corners in blocks,
     normal, colour, uv, which of NIGHT)."""
     first, faces = {}, []
@@ -140,7 +140,7 @@ def painted(parts, groups, colours, lit=(), density=7, warm=(), scale=1, same={}
         first[n] = len(faces)
         faces += [(q * scale, normal, mat) for q, normal, mat in parts[n].faces]
     spans = [[i for n in group for i in range(first[n], first[n] + len(parts[n].faces))] for group in groups]
-    picture, uv, lamps = paint(faces, spans, colours, lit, density, warm, spill, width)
+    picture, uv, lamps = paint(faces, spans, colours, lit, density, warm, spill, width, gloss)
     out = {}
     for n, mesh in parts.items():
         at = first[same.get(n, n)]

@@ -16,6 +16,13 @@
 // a satellite would say, the damage itself is in the gun's data. Only
 // EgTrueForce really deals it, see startup_scripts/eg_falling_star.js.
 //
+// It comes out of the circle folded, and is never quite still after that
+// (Project Maintainer, 2026-12-24): the barrel comes out like a telescope, tube
+// after tube, the wings open like an umbrella. Then gears, pistons, wings and
+// two rings round the barrel move all the time, faster while it charges and
+// fires. While it is loaded, the magazine under its belly slides out. FL_FOLD
+// says when.
+//
 // Models and sounds: scripts/art/build_falling_star.py --ship. Sources:
 // RenderLevelStageEvent as in eg_vanguard_forms_slash.js, renderStatic as in
 // eg_guild_figures.js. TaCZ 1.2.0 (javap): IGun,
@@ -43,6 +50,7 @@ const FL_BRIGHT = 15728880
 const FL_FEEL = {
   keel: 9.6, half: 4,              // blocks from its axis down to the keel, and half the keel's width: that lies on the right shoulder
   mine: { right: 10.5, up: 2.5, back: 14 },   // in first person instead: under its belly there would be nothing to see
+  show: { right: 42, up: 14, back: -78, turn: 62, from: 88, length: 34 },     // and while it unfolds: in the sky ahead, seen from the side. Then it comes down on the shoulder
   back: 16,                        // how far its middle is behind the one who carries it
   near: 0.6,                       // the muzzle is this far on the way to the target, at most
   sway: 0.07,                      // seconds it lags behind the view
@@ -53,6 +61,13 @@ const FL_READY = 141               // ticks to unfold, as in charge_motion.py; d
 const FL_FOCUS = 105
 const FL_WHEEL = 5.3333
 const FL_HINGE = 4.2
+// Ticks: [start, length]. Places in blocks, from the shape in build_falling_star.py
+// (TUBE): each of the tubes takes step ticks and is long blocks long; before that
+// it is thin times as wide, about the middle of its half of the barrel.
+const FL_FOLD = {
+  out: [18, 16], tubes: 36, step: 7, count: 5, long: 8.4, thin: 0.8, middle: 3.13,
+  back: [40, 18], wing: [57, 20], rings: [84, 20], lean: 60, inside: 6, gear: 9.067, ring: [36, 48, 76]
+}
 const FL_BEAM = 170
 const FL_FAR = 230
 const FL_HEAT = 120                // as in the gun's data
@@ -73,6 +88,8 @@ function flNew(entity, own) {
     burn: 0,                       // ticks the beam has been on
     end: 0,                        // ticks since it went out
     spin: 0, clock: 0,
+    gear: 0, ring: 0,              // degrees they have turned
+    vent: 0, load: 0,              // how far the wings hang and the magazine is out, 0 to 1
     own: own,                      // seen in first person
     sway: null,                    // { yaw, pitch }
     far: 0,                        // logarithm of the blocks to the target
@@ -147,7 +164,7 @@ function flAsk(now) {
 }
 
 function flUnfoldSounds(mc, before) {
-  const at = { open: 0, emerge: 18, wings: 42, spin: 60 }
+  const at = { open: 0, emerge: 18, unfold: 36, wings: 60, spin: 60 }
   Object.keys(at).forEach(name => { if (before <= at[name] && fl.time > at[name]) flPlay(mc, name, 1) })
 }
 
@@ -169,7 +186,13 @@ function flAdvance(mc, dt, now) {
     if (fl.end > 12) { fl.burn = 0; fl.end = 0 }
   }
   fl.clock += ticks
-  fl.spin += ticks * flSmooth(fl.time, 60, 80) * (fl.state.locked ? 1.5 : 4 + 8 * Math.max(fl.charge, fl.burn > 0 ? 1 : 0))
+  const busy = Math.max(fl.charge, fl.burn > 0 ? 1 : 0)
+  const calm = fl.state.locked ? 0.3 : 1
+  fl.gear += ticks * calm * (fl.time < FL_READY ? 7 : 2 + 12 * busy)
+  fl.ring += ticks * calm * (3 + 15 * busy)
+  fl.vent += ((fl.state.locked ? 1 : 0) - fl.vent) * (1 - Math.exp(-dt * 5))
+  fl.load += ((fl.state.reload ? 1 : 0) - fl.load) * (1 - Math.exp(-dt * 4))
+  fl.spin += ticks * flSmooth(fl.time, 60, 80) * (fl.state.locked ? 1.5 : 4 + 8 * busy)
 }
 
 // The view it follows, a little late; and how far the target is.
@@ -201,25 +224,101 @@ function flAbout(pose, z, sx, sy, sz) {
   pose.translate(0, 0, -z)
 }
 
+function flStage(name) {
+  return flSmooth(fl.time, FL_FOLD[name][0], FL_FOLD[name][1])
+}
+
+// How far a wing leans back: shut like an umbrella at first, then breathing.
+// They draw together while it charges and are thrown open by the shot.
+function flLean(i, t) {
+  const open = flSpring(t, FL_FOLD.wing[0] + 3 * i, FL_FOLD.wing[1])
+  const fired = fl.burn > 0 ? Math.exp(-fl.burn / 5) * -9 : 0
+  return FL_FOLD.lean * (1 - open) + Math.min(1, open) * (2 * Math.sin(fl.clock / 22 + i * 1.047) + 13 * fl.charge * (fl.burn > 0 ? 0 : 1) + fired + 16 * fl.vent)
+}
+
+// Turned round an axis across the barrel, at height y and z.
+function flTilt(pose, y, z, degrees) {
+  pose.translate(0, y, z)
+  pose.mulPose(FL_AXIS.XP.rotationDegrees(degrees))
+  pose.translate(0, -y, -z)
+}
+
+// How far tube 1 to 5 still has to go, in tubes. The muzzle goes out with the
+// last one, and every further tube pushes all before it on.
+function flLeft(tube) {
+  let left = 0
+  for (let k = FL_FOLD.count - tube; k < FL_FOLD.count; k++) left += 1 - flSmooth(fl.time, FL_FOLD.tubes + k * FL_FOLD.step, FL_FOLD.step)
+  return left
+}
+
+// Narrow while it slides out of the base, then it snaps to full size.
+function flTube(pose, side, tube) {
+  const born = FL_FOLD.tubes + (FL_FOLD.count - tube) * FL_FOLD.step
+  const wide = FL_FOLD.thin + (1 - FL_FOLD.thin) * flSpring(fl.time, born + FL_FOLD.step * 0.6, 5)
+  pose.translate(0, side * FL_FOLD.middle, -FL_FOLD.long * flLeft(tube))
+  pose.scale(wide, wide, 1)
+  pose.translate(0, -side * FL_FOLD.middle, 0)
+}
+
+function flBarrel(body, side) {
+  const k = side > 0 ? 1 : 2
+  if (fl.time > FL_FOLD.tubes + FL_FOLD.count * FL_FOLD.step + 6) return body('barrel_' + k)
+  body('rail_' + k)
+  body('muzzle_' + k, pose => pose.translate(0, 0, -FL_FOLD.long * flLeft(FL_FOLD.count)))
+  for (let i = 1; i <= FL_FOLD.count; i++) flOneTube(body, k, side, i)
+}
+
+function flOneTube(body, k, side, i) {
+  if (fl.time > FL_FOLD.tubes + (FL_FOLD.count - i) * FL_FOLD.step) body('tube_' + k + '_' + i, pose => flTube(pose, side, i))
+}
+
+function flPiston(which) {
+  if (fl.burn > 0 && fl.end === 0) return 1.45 * Math.abs(Math.sin(fl.clock * 0.55 + which * 1.5708))
+  return 0.4 * (1 + Math.sin(fl.clock / 14 + which * 3.1416)) + 0.6 * fl.charge
+}
+
+// Two rings round the barrel, one against the other.
+function flRing(pose, which) {
+  const out = flStage('rings')
+  const wave = fl.burn > 0 ? 3 * Math.sin(fl.clock * 0.6 - which * 1.6) : 1.6 * Math.sin(fl.clock / 26 + which * 2)
+  const size = Math.max(0.01, out)
+  pose.translate(0, 0, FL_FOLD.ring[0] + (FL_FOLD.ring[which] - FL_FOLD.ring[0]) * out + (wave + 5 * fl.charge) * out)
+  pose.scale(size, size, size)
+  pose.mulPose(FL_AXIS.ZP.rotationDegrees(which === 1 ? fl.ring : -fl.ring * 0.8))
+}
+
 function flWing(pose, i, t, size, back) {
   const a = 60 * i - 30
   pose.translate(0, 0, back)
   pose.scale(size, size, size)
   pose.mulPose(FL_AXIS.ZP.rotationDegrees(fl.spin + a))
   pose.translate(FL_HINGE, 0, -FL_WHEEL)
-  pose.mulPose(FL_AXIS.YP.rotationDegrees(42 * (1 - flSpring(t, 39 + 3 * i, 18))))
+  pose.mulPose(FL_AXIS.YP.rotationDegrees(flLean(i, t)))
   pose.translate(-FL_HINGE, 0, FL_WHEEL)
   pose.mulPose(FL_AXIS.ZP.rotationDegrees(-a))
 }
 
 function flSolid(at, light) {
   const t = fl.time
-  const size = flSpring(t, 18, 24)
+  const size = flSpring(t, FL_FOLD.out[0], FL_FOLD.out[1])
   if (size < 0.02) return
   const back = -5 * flSmooth(fl.burn, 0, 6) * (1 - flSmooth(fl.end, 0, 12)) + (fl.burn > 0 ? Math.sin(fl.clock * 1.9) * 0.12 : 0)
-  flPart(at, 'hull', light, pose => { pose.translate(0, 0, back); pose.scale(size, size, size) })
-  flPart(at, 'turn', light, pose => { pose.translate(0, 0, back); pose.scale(size, size, size); pose.mulPose(FL_AXIS.ZP.rotationDegrees(fl.spin)) })
-  for (let i = 1; i <= 6; i++) flOneWing(at, light, i, t, size, back)
+  const behind = back + FL_FOLD.inside * (1 - flStage('back'))
+  const body = (part, how) => flPart(at, part, light, pose => { pose.translate(0, 0, back); pose.scale(size, size, size); if (how) how(pose) })
+  body('hull')
+  flBarrel(body, 1)
+  flBarrel(body, -1)
+  body('gears', pose => flTilt(pose, 0, FL_FOLD.gear, fl.gear))
+  body('scope', pose => pose.translate(0, 0, 0.35 * Math.sin(fl.clock / 17) + 0.8 * fl.charge))
+  body('keel', pose => pose.translate(0, 0, 6.5 * fl.load))
+  body('piston_1', pose => pose.translate(0, 0, flPiston(0)))
+  body('piston_2', pose => pose.translate(0, 0, flPiston(1)))
+  if (flStage('rings') > 0.02) {
+    body('ring_1', pose => flRing(pose, 1))
+    body('ring_2', pose => flRing(pose, 2))
+  }
+  flPart(at, 'turn', light, pose => { pose.translate(0, 0, behind); pose.scale(size, size, size); pose.mulPose(FL_AXIS.ZP.rotationDegrees(fl.spin)) })
+  for (let i = 1; i <= 6; i++) flOneWing(at, light, i, t, size, behind)
   const orb = flOrb()
   if (orb > 0.02) flPart(at, 'orb', FL_BRIGHT, pose => flAbout(pose, FL_FOCUS, orb, orb, orb))
   const wide = flWide()
@@ -395,9 +494,11 @@ function flDraw(mc, event, at, solid) {
   const far = Math.max(fl.own ? 0 : 150, Math.exp(fl.far))         // seen from outside it must not swing across the one who carries it
   const size = fl.own ? Math.max(0.02, Math.min(1, FL_FEEL.near * far / FL_FOCUS)) : 1
   const tall = fl.entity.getBbHeight()
-  const right = (fl.own ? FL_FEEL.mine.right : fl.entity.getBbWidth() * 0.5 + FL_FEEL.half) * size
-  const up = (fl.own ? FL_FEEL.mine.up : tall * 0.8 - fl.entity.getEyeHeight() + FL_FEEL.keel) * size
-  const back = (fl.own ? FL_FEEL.mine.back : FL_FEEL.back) * size
+  const show = fl.own ? 1 - flSmooth(fl.time, FL_FEEL.show.from, FL_FEEL.show.length) : 0
+  const mine = name => FL_FEEL.mine[name] + (FL_FEEL.show[name] - FL_FEEL.mine[name]) * show
+  const right = (fl.own ? mine('right') : fl.entity.getBbWidth() * 0.5 + FL_FEEL.half) * size
+  const up = (fl.own ? mine('up') : tall * 0.8 - fl.entity.getEyeHeight() + FL_FEEL.keel) * size
+  const back = (fl.own ? mine('back') : FL_FEEL.back) * size
   const ahead = far + back
   fl.reach = Math.max(2, Math.sqrt(right * right + up * up + ahead * ahead) / size - FL_FOCUS)
   pose.pushPose()
@@ -407,6 +508,7 @@ function flDraw(mc, event, at, solid) {
   pose.translate(-right, up, -back)
   pose.mulPose(FL_AXIS.YP.rotationDegrees(Math.atan2(right, ahead) * 57.29578))
   pose.mulPose(FL_AXIS.XP.rotationDegrees(Math.atan2(up, ahead) * 57.29578))
+  if (show > 0) pose.mulPose(FL_AXIS.YP.rotationDegrees(FL_FEEL.show.turn * show))
   pose.scale(size, size, size)
   if (solid) flSolid(at, FL_LEVEL.getLightColor(mc.level, FL_POS.containing(eye.x(), eye.y(), eye.z())))
   else flGlass(at)

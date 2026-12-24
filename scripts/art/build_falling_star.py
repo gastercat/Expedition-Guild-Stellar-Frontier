@@ -31,9 +31,12 @@ art by Rena.
 - The barrel lies along Z: muzzle at -Z, up is +Y. The origin is on the axis,
   at the rear end of the hull. The star stands behind it, across the barrel.
 - The parts are drawn in units of their own; the file is in blocks, at full
-  size (BLOCK). Every part is an object: rails, hull, joint, wheel, wing_1 to
-  wing_6, thrusters. Joint, wheel, wings and thrusters are meant to turn
-  together around Z; the hull and the rails stay still.
+  size (BLOCK). Every part that moves by itself is an object (Project
+  Maintainer, 2026-12-24: it should unfold, and look alive): the barrel is an
+  upper and a lower half, and each of them a telescope: a base (rail), five
+  tubes and the muzzle; gears, scope, pistons and keel sit on the hull; two accelerator
+  rings float round the barrel. Joint, wheel, wings and thrusters turn together
+  around Z. How they move: kubejs/client_scripts/eg_falling_star.js.
 - The parts are drawn in plain colours; mesh_paint.py turns those into one
   texture with shade, wear and brushed metal, and leaves out hidden faces.
 - The energy is thin lines, never large crystals (Project Maintainer,
@@ -45,6 +48,7 @@ art by Rena.
 No random numbers: the same script writes the same files.
 """
 import argparse
+import copy
 import json
 import sys
 from math import cos, pi, sin
@@ -68,11 +72,17 @@ COLOURS = {'steel': (84, 86, 108), 'steel_light': (98, 101, 126), 'dark': (56, 5
 STEEL, STEEL2, DARK, SEAM, WHITE, GOLD, PINK, LIGHT, LAMP = COLOURS
 LIT = ('crystal', 'crystal_light', 'lamp')     # these shine by themselves
 DENSITY = 2.75                     # texels per block: as fine as fits in 512x1024. Every player loads it: at 1024x1024 the game's atlas doubles
+GLOSS = 1                          # polished metal (Project Maintainer, 2026-12-24): 0 is worn and matt
 H3 = 3 ** .5 / 2
 WHEEL = 8                          # how far the star stands behind the hull
 RAIL, SLOT = 8, 2.1                # the rails' hexagon, and half the slot between them
 WING_TILT = 18                     # degrees the wings lean back
 THICK = 1.7                        # half the thickness of a wing
+TUBES, TUBE = 5, 12.6              # the barrel is a telescope: so many tubes, each so long
+JOINT = -53.95                     # tube i goes from JOINT - TUBE * i to JOINT - TUBE * (i + 1), what is behind the first is the base
+BARREL = [(f'rail_{k}', *(f'tube_{k}_{i}' for i in range(1, TUBES + 1)), f'muzzle_{k}') for k in (1, 2)]
+FIXED = (*BARREL[0], *BARREL[1], 'hull', 'scope', 'keel', 'piston_1', 'piston_2')     # these never turn round the barrel
+TURNING = ('joint', 'wheel', 'thrusters')
 
 
 def side(s):
@@ -119,15 +129,15 @@ class Cannon(Mesh):
             n /= np.linalg.norm(n)
             self.quad([top, a, b, b], n if n @ up > 0 else -n, GOLD)
 
-    def shell(self, r, t, z0, z1, mat, slot):
+    def shell(self, r, t, z0, z1, mat, slot, sides=(1, -1)):
         """The outer faces of a hexagon split by a slot, t thick, mitred."""
         outer, inner = half_hexagon(r, slot), half_hexagon(r - t / H3, slot)
-        for s in (1, -1):
+        for s in sides:
             for k in range(3):
                 self.solid([(x, s * y, z) for z in (z0, z1) for x, y in (outer[k], outer[k + 1], inner[k + 1], inner[k])], mat)
 
-    def core(self, r, z0, z1, slot):
-        for s in (1, -1):
+    def core(self, r, z0, z1, slot, sides=(1, -1)):
+        for s in sides:
             self.solid([(x, s * y, z) for z in (z0, z1) for x, y in half_hexagon(r, slot)], DARK)
 
     def wedge(self, w0, z0, z1, y0, w1, z2, z3, y1, mat):
@@ -136,45 +146,61 @@ class Cannon(Mesh):
 
 
 # ---- parts ---------------------------------------------------------------
-def rails():
+def tube(i):
+    """One length of the upper half of the barrel; 0 is the base, which stays in
+    the hull. The lower half is the same, turned round."""
     m, r, g = Cannon(), RAIL, SLOT
-    m.core(r - .6, -131, -44, g)
-    m.shell(r, .8, -131, -44, STEEL, g)
-    faces = [(s, a) for s in (0, 180) for a in (0, -60, 60)]
-    for i in range(6):                                 # white panels in two layouts, a hoop after each
-        z1 = -54 - i * 12.6
-        z0 = z1 - 11
+    z0, z1 = JOINT - TUBE * (i + 1), JOINT - TUBE * i if i else -44
+    m.core(r - .6, z0, z1, g, (1,))
+    m.shell(r, .8, z0, z1, STEEL, g, (1,))
+    faces = [(0, a) for a in (0, -60, 60)]
+    foot, z1 = z0, -54 - i * TUBE
+    z0 = z1 - 11
+    for s, a in faces:
+        Q, y = rz(s + a), r * H3 - .02
+        x0 = -r / 2 + .45 + (g / H3 + 1.05 if a == 60 else 0)
+        x1 = r / 2 - .45 - (g / H3 + 1.05 if a == -60 else 0)
+        if a:
+            x = (r / 2 - g / H3 - .78) * (-1 if a == 60 else 1)
+            m.box((x - .5, y, z0 + .2), (x + .5, y + .14, z1 - .2), DARK, Q)
+            for k in (-1, 1):
+                m.box((x + k * .5, y, z0 + .2), (x + k * .62, y + .3, z1 - .2), GOLD, Q)
+            for k in range(3):
+                m.box((x - .17, y + .12, z0 + .9 + k * 3.45), (x + .17, y + .26, z0 + 3.2 + k * 3.45), PINK, Q)
+        if i % 2:
+            m.plates(x0, x1, z0 + .2, z1 - .2, y, WHITE, Q, rows=(1.3, 5, 1.3))
+            x = (x0 + x1) / 2
+            for k in (-1, 1):
+                m.box((x + k * 1.35, y + .34, z0 + 3), (x + k * 1.5, y + .42, z1 - 3), GOLD, Q)
+            m.box((x - .5, y + .3, z0 + 4), (x + .5, y + .5, z1 - 4), STEEL, Q)
+        else:
+            m.plates(x0, x1, z0 + .2, z1 - .2, y, WHITE, Q, cols=(1, 3.2, 1), rows=(2.2, 1), bolts=GOLD)
+    if i < TUBES:
+        m.shell(r + .35, .8, z0 - 1.5, z0 - .1, GOLD, g, (1,))
+        m.shell(r + .7, .8, z0 - 1.5, z0 - 1.15, GOLD, g, (1,))
+        m.shell(r + .7, .8, z0 - .45, z0 - .1, GOLD, g, (1,))
         for s, a in faces:
-            Q, y = rz(s + a), r * H3 - .02
-            x0 = -r / 2 + .45 + (g / H3 + 1.05 if a == 60 else 0)
-            x1 = r / 2 - .45 - (g / H3 + 1.05 if a == -60 else 0)
-            if a:
-                x = (r / 2 - g / H3 - .78) * (-1 if a == 60 else 1)
-                m.box((x - .5, y, z0 + .2), (x + .5, y + .14, z1 - .2), DARK, Q)
-                for k in (-1, 1):
-                    m.box((x + k * .5, y, z0 + .2), (x + k * .62, y + .3, z1 - .2), GOLD, Q)
-                for k in range(3):
-                    m.box((x - .17, y + .12, z0 + .9 + k * 3.45), (x + .17, y + .26, z0 + 3.2 + k * 3.45), PINK, Q)
-            if i % 2:
-                m.plates(x0, x1, z0 + .2, z1 - .2, y, WHITE, Q, rows=(1.3, 5, 1.3))
-                x = (x0 + x1) / 2
-                for k in (-1, 1):
-                    m.box((x + k * 1.35, y + .34, z0 + 3), (x + k * 1.5, y + .42, z1 - 3), GOLD, Q)
-                m.box((x - .5, y + .3, z0 + 4), (x + .5, y + .5, z1 - 4), STEEL, Q)
-            else:
-                m.plates(x0, x1, z0 + .2, z1 - .2, y, WHITE, Q, cols=(1, 3.2, 1), rows=(2.2, 1), bolts=GOLD)
-        if i < 5:
-            m.shell(r + .35, .8, z0 - 1.5, z0 - .1, GOLD, g)
-            m.shell(r + .7, .8, z0 - 1.5, z0 - 1.15, GOLD, g)
-            m.shell(r + .7, .8, z0 - .45, z0 - .1, GOLD, g)
-            for s, a in faces:
-                m.lamp(0, (r + .35) * H3, z0 - .8, rz(s + a))
+            m.lamp(0, (r + .35) * H3, z0 - .8, rz(s + a))
 
-    # muzzle: whole gold faces, cut at a slant that reaches furthest at the slot
+    end, start = foot, (JOINT - TUBE * i if i else -56)   # a dashed line along the slot
+    m.box((-1.1, g - .22, end), (1.1, g, start), STEEL2)
+    m.box((-.6, g - .28, end), (.6, g - .2, start), DARK)
+    for z in np.arange(end + .55, start - 1, TUBE / 4):
+        m.box((-.2, g - .4, z), (.2, g - .26, z + 2), PINK)
+    for x in (-5, 5):
+        m.box((x - .18, g - .2, end), (x + .18, g, start), GOLD)
+    return m
+
+
+def muzzle():
+    """Whole gold faces, cut at a slant that reaches furthest at the slot."""
+    m, r, g = Cannon(), RAIL, SLOT
+    m.core(r - .6, -131, JOINT - TUBE * (TUBES + 1), g, (1,))
+    m.shell(r, .8, -131, JOINT - TUBE * (TUBES + 1), STEEL, g, (1,))
     back, top, tip, edge = -128.1, -138, -149, r / 2 - g / H3
     corner = r / 2 + .3
     slant = lambda x: top + (tip - top) * (x + corner) / (edge + corner)
-    for s in (0, 180):
+    for s in (0,):
         for y0, y1, mat, z in ((r * H3 - .9, r * H3 - .05, DARK, -131), (r * H3 - .1, r * H3 + .95, GOLD, back)):
             m.box((-corner, y0, top), (corner, y1, z), mat, rz(s))
             for a, k in ((-60, 1), (60, -1)):
@@ -193,23 +219,16 @@ def rails():
                                  for x, z in ((xa, z1 - v), (xb, z1 - v), (xb, end(xb)), (xa, end(xa)))], GOLD)
 
         m.lamp(0, r * H3 + 1.2, -129.6, rz(s))
-    for s in (1, -1):                                  # a dashed line along the slot
-        m.box((-1.1, s * (g - .22), -130), (1.1, s * g, -56), STEEL2)
-        m.box((-.6, s * (g - .28), -129.6), (.6, s * (g - .2), -56.4), DARK)
-        for z in np.arange(-129, -58, 3.45):
-            m.box((-.2, s * (g - .4), z), (.2, s * (g - .26), z + 2.1), PINK)
-        for x in (-5, 5):
-            m.box((x - .18, s * (g - .2), -131), (x + .18, s * g, -54), GOLD)
-    m.ring(1.6, -50, -43, GOLD)                        # the emitter between them
-    m.ring(1.25, -54, -50, STEEL)
-    for z in (-53.4, -52.3, -51.2):
-        m.ring(1.38, z, z + .3, PINK)
-    m.lathe([(0, -56.4), (.85, -54)], STEEL2)
     return m
 
 
 def hull():
     m = Cannon()
+    m.ring(1.6, -50, -43, GOLD)                        # the emitter between them
+    m.ring(1.25, -54, -50, STEEL)
+    for z in (-53.4, -52.3, -51.2):
+        m.ring(1.38, z, z + .3, PINK)
+    m.lathe([(0, -56.4), (.85, -54)], STEEL2)
     m.ring(8.4, -41, -4, DARK)
     m.ring(9.1, -9, -3.4, STEEL)
     m.ring(9, -41, -37, STEEL)
@@ -244,28 +263,47 @@ def hull():
         for a in (-60, 0, 60):
             m.lamp(0, 10.9 * H3, -46.1, rz(s + a))
     for s in (1, -1):
-        gear(m, s)
+        m.lathe([(1.9, 0), (1.9, 1.5), (1.7, 1.7), (0, 1.7)], GOLD, 16, *hub(s))
+        m.lathe([(1.5, 1.7), (1.5, 1.78), (1.25, 1.78), (1.25, 1.7)], PINK, 16, *hub(s))
+        m.lathe([(.8, 1.7), (.65, 2.1), (0, 2.1)], STEEL2, 8, *hub(s))
         window(m, s)
         for t in (1, -1):                              # capacitors, half sunk into the hull
             o = (s * 6.6, t * 6.4, 0)
             m.ring(2.3, -36, -21, STEEL, 16, o)
-            m.hoop(2.75, -30.5, -27.5, 16, o, PINK)
-            m.hoop(2.65, -37, -35.4, 16, o)
-            for z in (-34.6, -33.4, -32.2, -26.4, -25.2, -24, -22.8):
+            for z in (-34.6, -33.4, -26.4, -25.2, -24, -22.8):
                 m.ring(2.45, z, z + .55, STEEL2, 16, o)
-            m.lens(2.3, -37, o, back=True)
     tower(m)
-    keel(m)
+    return m
+
+
+def pistons(t):
+    """The sliding part of two capacitors across from each other."""
+    m = Cannon()
+    for s in (1, -1):
+        o = (s * 6.6, s * t * 6.4, 0)
+        m.ring(1.7, -37, -31, GOLD, 12, o)             # the rod
+        m.hoop(2.75, -30.5, -27.5, 16, o, PINK)
+        m.hoop(2.65, -37, -35.4, 16, o)
+        m.lens(2.3, -37, o, back=True)
+    return m
+
+
+def hub(s):
+    """Where a gear sits, and its frame: z of it points out of the side."""
+    return np.array([s * 8.2, 0, -13.6]), np.array([[0, 0, s], [0, 1, 0], [1, 0, 0.]])
+
+
+def gears():
+    m = Cannon()
+    for s in (1, -1):
+        gear(m, s)
     return m
 
 
 def gear(m, s):
-    o, S = np.array([s * 8.2, 0, -13.6]), np.array([[0, 0, s], [0, 1, 0], [1, 0, 0.]])      # z of S points out of the side
+    o, S = hub(s)
     m.lathe([(0, 0), (4.2, 0), (4.2, .8), (4, 1), (0, 1)], GOLD, 40, o, S)
     m.lathe([(3.4, 1.02), (0, 1.02)], DARK, 40, o, S)
-    m.lathe([(1.9, 1), (1.9, 1.5), (1.7, 1.7), (0, 1.7)], GOLD, 16, o, S)
-    m.lathe([(1.5, 1.7), (1.5, 1.78), (1.25, 1.78), (1.25, 1.7)], PINK, 16, o, S)
-    m.lathe([(.8, 1.7), (.65, 2.1), (0, 2.1)], STEEL2, 8, o, S)
     for i in range(10):
         m.solid([S @ rz(i * 36) @ np.array(p) + o for p in ((-.95, 4, 0), (.95, 4, 0), (.6, 5.4, 0), (-.6, 5.4, 0),
                                                             (-.95, 4, .95), (.95, 4, .95), (.5, 5.2, .95), (-.5, 5.2, .95))], GOLD)
@@ -308,16 +346,21 @@ def tower(m):
         m.box((s * 4.4, 8.9, -32.4), (s * 5.4, 9.7, -4), GOLD)
         for z in (-29, -18.2, -7.4):
             m.lamp(9.3, 5.4, z, side(s))
-    o = (0, 10.4, 0)                                   # scope
-    m.ring(2.7, -37, -31, STEEL, 16, o)
+
+
+def scope():
+    m, o = Cannon(), (0, 10.4, 0)
+    m.ring(2.7, -37, -27, STEEL, 16, o)
     m.hoop(3.2, -38, -35.4, 16, o)
     m.ring(2.85, -34.4, -33.8, STEEL2, 16, o)
     m.ring(2.85, -33, -32.4, STEEL2, 16, o)
     m.lens(2.75, -38, o, back=True)
+    return m
 
 
-def keel(m):
+def keel():
     """The energy magazine along the belly, four cells a side."""
+    m = Cannon()
     m.wedge(4.6, -42, -7, -7.4, 4.6, -42, -7, -10, DARK)
     m.wedge(4, -43, -9, -10, 4, -43, -9, -12.4, STEEL)
     m.wedge(4, -43, -9, -12.4, 1.8, -38, -15, -14.4, DARK)
@@ -336,6 +379,29 @@ def keel(m):
             for k in range(6):                         # one cell is six thin bars
                 m.box((s * 4.25, -11.85, z + .32 + k * .9), (s * 4.5, -10.65, z + .62 + k * .9), PINK)
         m.star(2.2, rz(-90 * s), (s * 4.6, -11.2, -26.5), .5)
+    return m
+
+
+def accelerator():
+    """A ring in three pieces that floats round the barrel. Its middle is the origin."""
+    m = Cannon()
+    at = lambda r, a, z: (r * sin(a * pi / 180), r * cos(a * pi / 180), z)
+
+    def arc(a0, a1, r0, r1, z, mat, lean=0):
+        """From angle to angle; lean slants the far end."""
+        m.solid([at(r, a, e * z * k) for r in (r0, r1) for a, e, k in ((a0, -1, 1), (a1, -1, 1 - lean), (a1, 1, 1 - lean), (a0, 1, 1))], mat)
+
+    for i in range(3):
+        for k in range(4):
+            a = i * 120 + k * 20
+            arc(a, a + 20, 10.6, 11.9, 1.5, STEEL if k % 2 else STEEL2)
+            arc(a + .8, a + 19.2, 11.8, 12.3, .95, WHITE)
+            arc(a + 3, a + 17, 12.2, 12.42, .2, PINK)
+            arc(a + 3, a + 17, 10.42, 10.7, .25, PINK)
+        for a, d in ((i * 120, -9), (i * 120 + 80, 9)):      # gold claws at both ends
+            arc(a, a - d * .35, 10.3, 12.7, 2.1, GOLD)
+            arc(a, a + d, 10.7, 12.3, 1.9, GOLD, .85)
+    return m
 
 
 def joint():
@@ -428,7 +494,10 @@ def thrusters():
 
 
 def build():
-    parts = {'rails': rails(), 'hull': hull(), 'joint': joint(), 'wheel': wheel()}
+    low = lambda m: copy.deepcopy(m).turned(rz(180))
+    ring, half = accelerator(), [*(tube(i) for i in range(TUBES + 1)), muzzle()]
+    parts = {**dict(zip(BARREL[0], half)), **{n: low(m) for n, m in zip(BARREL[1], half)}, 'hull': hull(), 'gears': gears(), 'scope': scope(),
+             'keel': keel(), 'piston_1': pistons(1), 'piston_2': pistons(-1), 'ring_1': ring, 'ring_2': copy.deepcopy(ring), 'joint': joint(), 'wheel': wheel()}
     for i in range(6):
         parts[f'wing_{i + 1}'] = wing(30 + i * 60)
     parts['thrusters'] = thrusters()
@@ -459,14 +528,14 @@ def write_effects():
 
 def probe(path):
     """Everything in one zip that is resource pack and data pack."""
-    names = ('rails', 'hull', 'joint', 'wheel', 'thrusters', *(f'wing_{i}' for i in range(1, 7)))
+    names = (*FIXED, 'gears', 'ring_1', 'ring_2', *TURNING, *(f'wing_{i}' for i in range(1, 7)))
     layers, lights = ('outer', 'inner', 'orbits'), charge_motion.LIGHTS
     models = {1: ('falling_star', model('falling_star')), 5: ('energy_flow', model('energy_flow', glass=True))}
     for i, layer in enumerate(layers):
         models[i + 2] = f'star_circle_{layer}', model('star_circle', show=(layer,), every=layers, glass=True)
     for part, number in charge_motion.PARTS.items():                         # the cannon again, in the parts that move
         if 10 <= number < 20:
-            shown = {'hull': ('rails', 'hull'), 'turn': ('joint', 'wheel', 'thrusters')}.get(part, (part,))
+            shown = {'hull': (*FIXED, 'gears'), 'turn': TURNING}.get(part, (part,))
             models[number] = f'falling_star_{part}', model('falling_star', show=shown, every=names)
     for part, number in lights.items():
         models[number] = f'light_{part}', model('light_effects', show=(part,), every=lights, glass=part not in light_effects.SOLID)
@@ -475,21 +544,22 @@ def probe(path):
         files[f'data/egsf_probe/functions/{n}.mcfunction'] = text
     for n, x in cannon_sounds.sounds().items():
         files[f'assets/egsf_probe/sounds/cannon/{n}.ogg'] = cannon_sounds.ogg(x)
-    files['assets/egsf_probe/sounds.json'] = json.dumps({f'cannon.{n}': {'sounds': [f'egsf_probe:cannon/{n}']} for n in (*cannon_sounds.TIMES, *cannon_sounds.HELD)})
+    files['assets/egsf_probe/sounds.json'] = json.dumps({f'cannon.{n}': {'sounds': [f'egsf_probe:cannon/{n}']} for n in (*cannon_sounds.TIMES, *cannon_sounds.UNFOLD, *cannon_sounds.HELD)})
     test_pack(path, models, files, 'EGSF probe: falling star. Test only.')
 
 
 SHIPPED = Path('kubejs/assets/egsf')
-SOUNDS = ('open', 'emerge', 'wings', 'spin', 'hum', 'strike', 'burn', 'fade')
+SOUNDS = ('open', 'emerge', 'unfold', 'wings', 'spin', 'hum', 'strike', 'burn', 'fade')
 
 
 def ship():
     """What the game needs of it, into the pack: one model for each part that
     moves by itself. Their order is FS_PARTS in kubejs/startup_scripts/eg_falling_star.js."""
-    names = ('rails', 'hull', 'joint', 'wheel', 'thrusters', *(f'wing_{i}' for i in range(1, 7)))
+    names = (*FIXED, 'gears', 'ring_1', 'ring_2', *TURNING, *(f'wing_{i}' for i in range(1, 7)))
     layers, lights = ('outer', 'inner', 'orbits'), charge_motion.LIGHTS
-    models = {'hull': model('falling_star', show=('rails', 'hull'), every=names), 'turn': model('falling_star', show=('joint', 'wheel', 'thrusters'), every=names),
-              **{f'wing_{i}': model('falling_star', show=(f'wing_{i}',), every=names) for i in range(1, 7)},
+    models = {'turn': model('falling_star', show=TURNING, every=names),
+              **{f'barrel_{k + 1}': model('falling_star', show=BARREL[k], every=names) for k in (0, 1)},      # once it is out, one piece
+              **{n: model('falling_star', show=(n,), every=names) for n in names if n not in TURNING},
               **{n: model('star_circle', show=(n,), every=layers, glass=True) for n in layers}, 'flow': model('energy_flow', glass=True),
               **{n: model('light_effects', show=(n,), every=lights, glass=n not in light_effects.SOLID) for n in lights if n != 'pillars'}}
     here = lambda text: text.replace('egsf_probe:models/item/', 'egsf:models/item/falling_star/').replace('egsf_probe:item/', 'egsf:item/falling_star/')
@@ -525,14 +595,18 @@ def main():
             ship()
         return probe(args.probe) if args.probe else None
     parts = build()
-    wings = {f'wing_{i}': 'wing_1' for i in range(1, 7)}                      # one wing, painted once
-    picture, shown = painted(parts, [('rails', 'hull'), ('joint', 'wheel', 'thrusters'), ('wing_1',)], COLOURS, LIT, DENSITY, ('lamp',), BLOCK, wings, width=512)
-    write_obj(OUT, 'falling_star', picture, shown, ('rails', 'hull'), 'build_falling_star.py')
+    same = {**{f'wing_{i}': 'wing_1' for i in range(1, 7)}, **{f'tube_1_{i}': f'tube_1_{i - 2}' for i in (3, 4)}}
+    same = {**same, **{b: same.get(a, a) for a, b in zip(*BARREL)}, 'piston_2': 'piston_1', 'ring_2': 'ring_1'}     # painted once
+    groups = [(n,) for n in parts if n not in TURNING and same.get(n, n) == n]
+    picture, shown = painted(parts, [*groups, TURNING], COLOURS, LIT, DENSITY, ('lamp',), BLOCK, same, width=512, gloss=GLOSS)
+    write_obj(OUT, 'falling_star', picture, shown, FIXED, 'build_falling_star.py')
     write_effects()
     points = np.concatenate([f[0] for m in parts.values() for f in m.faces]) * BLOCK
     print('faces', sum(map(len, shown.values())), {n: len(f) for n, f in shown.items()})
     print('blocks', np.ptp(points, 0).round(1))
     if args.preview:
+        for n, z in (('ring_1', -72), ('ring_2', -114)):                      # where the rings float in the game
+            shown[n] = [(q + np.array([0, 0, z * BLOCK]), *rest) for q, *rest in shown[n]]
         views(picture, shown, args.preview, [(*a, scale / BLOCK, np.array(at) * BLOCK, night) for *a, scale, at, night in SHOTS], LIT)
     if args.ship:
         ship()

@@ -110,7 +110,20 @@ def engraving(inset, x, y, size, seed, texel, square):
     return out
 
 
-def paint(faces, groups, colours, lit, density, warm=(), spill=SPILL, width=1024):
+def mirror(normals, points, middles, reach):
+    """How bright polished metal is, about 1, and how much white glare is on it.
+    The game has no reflections, so they are painted: a panel is taken to bulge a
+    little, and mirrors a bright horizon with dark ground under it."""
+    away = (points - middles) / np.maximum(reach, .3)[:, None]
+    up = normals @ np.array([.18, .9, .4]) + away @ np.array([.12, .5, .22])
+    sky, ground = 1.42 - .5 * np.clip(up, 0, 1.2), .62 + .5 * np.clip(-up, 0, 1.2)
+    edge = np.clip(up / .1 + .5, 0, 1)
+    sweep = (points @ np.array([.1, .2, .97])) % 11 - 5.5                    # a soft broad light every few blocks: a sharp one breaks into squares
+    glare = .16 * np.exp(-(sweep / 1.5) ** 2)
+    return ground + (sky - ground) * edge, glare + .34 * np.exp(-((up - .16) / .12) ** 2)
+
+
+def paint(faces, groups, colours, lit, density, warm=(), spill=SPILL, width=1024, gloss=0):
     """faces: (corners in blocks, normal, material). groups: lists of face
     numbers that never move against each other. Returns the texture and, for
     each face, None when it is hidden or its corners' (u, v) from 0 to 1, and how
@@ -118,7 +131,8 @@ def paint(faces, groups, colours, lit, density, warm=(), spill=SPILL, width=1024
     lamps; spill is what each kind adds to the faces
     beside it. width: of the texture. Colours called gold and white are treated
     as brass, which turns brown in corners, and as enamel, which chips and
-    carries a gold inlay."""
+carries a gold inlay. gloss: 0 is worn and matt, 1 is polished: less dirt and
+    grain, and every panel mirrors a sky that is not there (mirror)."""
     faces = [(np.array(q, float), np.array(n, float), m) for q, n, m in faces]
     plan = [layout(q, density) for q, _, _ in faces]
     spots, owner, inside = [], [], []
@@ -179,14 +193,16 @@ def paint(faces, groups, colours, lit, density, warm=(), spill=SPILL, width=1024
     texel = np.floor(points * density + .01)
     blotch, fine, speck = noise(points / 2.6, 1), noise(points / .7, 2), grain(texel, 3)
     brushed = noise(points * [2.6, 2.6, .3], 4)
-    value = 1 + .05 * tint + .07 * blotch + .05 * fine + .035 * speck + np.where(metal, .07 * brushed, 0)
+    matt = 1 - gloss
+    value = 1 + .05 * (1 - .6 * gloss) * tint + matt * (.07 * blotch + .05 * fine + .035 * speck + np.where(metal, .07 * brushed, 0))
     worn = (inset < 1.1 / density) & (fine + .6 * speck > .05) | thin & (speck > -.4)
-    value += np.where(worn & metal & (shade > .45), .2, 0)
+    rim = (inset < 1.1 / density) & ~thin
+    value += np.where(worn & metal & (shade > .45), .2 * matt, 0) + np.where(rim & (shade > .4), .28 * gloss, 0)
     colour = base * value[:, None]
     gold = kind == 'gold'                                                   # brass: brown where hands and rain do not reach
-    age = np.clip((.75 - shade) * 1.3 + .35 * blotch + .25 * fine, 0, .75)[:, None]
+    age = np.clip((.75 - shade) * 1.3 + .35 * blotch + .25 * fine, 0, .75)[:, None] * (1 - .7 * gloss)
     colour = np.where(gold[:, None], colour * (1 - age) + np.array([122, 78, 44]) * value[:, None] * age, colour)
-    chip = (kind == 'white') & (inset < 1.6 / density) & (fine + .5 * speck > .78)
+    chip = (kind == 'white') & (inset < 1.6 / density) & (fine + .5 * speck > .78) & (gloss < .5)
     colour = np.where(chip[:, None], np.array([112, 108, 112]) * value[:, None], colour)
     inlay = np.zeros(len(points), bool)
     for i, (q, _, mat) in enumerate(faces):
@@ -197,7 +213,15 @@ def paint(faces, groups, colours, lit, density, warm=(), spill=SPILL, width=1024
                                      np.linalg.norm(np.cross(q[2] - q[0], q[3] - q[1])) / 2 > .95 * size.prod())
     colour = np.where(inlay[:, None], np.array([226, 168, 86]) * (value + .08 * speck)[:, None], colour)
     dirt = np.clip(1 - shade, 0, 1)[:, None]
-    colour = colour * (1 - dirt * np.array([.72, .74, .64]))
+    colour = colour * (1 - dirt * np.array([.72, .74, .64]) * (1 - .45 * gloss))
+    if gloss:
+        middles = corners.mean(1)
+        reach = np.array([max(np.linalg.norm(q - q.mean(0), axis=1).max() * .7, .3) for q in corners])
+        bright, glare = mirror(normals[owner], points, middles[owner], reach[owner])
+        colour = colour * (1 + gloss * (bright - 1))[:, None]
+        over = np.maximum(1, colour.max(1) / 244)[:, None]                      # too bright turns pale, not yellow
+        colour = colour / over
+        colour = colour + (255 - colour) * np.clip((over - 1) * .9 + (gloss * glare * (.25 + .75 * shade))[:, None], 0, .85)
     colour = colour + glow[:, None] * np.array(spill[0]) + lamp[:, None] * np.array(spill[1])
     hot = np.isin(kind, list(lit))
     colour = np.where(hot[:, None], base * (1 + .06 * speck[:, None]), colour)

@@ -1,0 +1,64 @@
+{
+ "loader": "forge:obj",
+ "model": "egsf:models/item/falling_star/falling_star.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:solid",
+ "transform": {
+  "translation": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "textures": {
+  "particle": "egsf:item/falling_star/falling_star"
+ },
+ "display": {
+  "gui": {
+   "rotation": [
+    15,
+    -60,
+    0
+   ],
+   "scale": [
+    0.008,
+    0.008,
+    0.008
+   ]
+  }
+ },
+ "visibility": {
+  "rail_1": false,
+  "tube_1_1": false,
+  "tube_1_2": false,
+  "tube_1_3": false,
+  "tube_1_4": false,
+  "tube_1_5": false,
+  "muzzle_1": false,
+  "rail_2": false,
+  "tube_2_1": false,
+  "tube_2_2": false,
+  "tube_2_3": false,
+  "tube_2_4": false,
+  "tube_2_5": false,
+  "muzzle_2": false,
+  "hull": false,
+  "scope": false,
+  "keel": true,
+  "piston_1": false,
+  "piston_2": false,
+  "gears": false,
+  "ring_1": false,
+  "ring_2": false,
+  "joint": false,
+  "wheel": false,
+  "thrusters": false,
+  "wing_1": false,
+  "wing_2": false,
+  "wing_3": false,
+  "wing_4": false,
+  "wing_5": false,
+  "wing_6": false
+ }
+}
