@@ -94,7 +94,7 @@ hash = "46996c759015fe863abc8d11543461fc7fce1a0636e354764ff86fc36c54361e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/2.snbt"
-hash = "4529e2edd02137a7fe4f0f6868b44272a351e91bfec2c648e9d8bd215c3d42ac"
+hash = "7f82781af885ceb5681e492672dcd42749eca400d91059b1d5dd2242dc7b89b9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
@@ -134,7 +134,7 @@ hash = "4bbe5d58b1aab2828ae2c4eb2e0d8eec0b15927396ca2f3dc7e6b3e63a4346bd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/contracts.snbt"
-hash = "310285ef4e0481c816e092b48244c3ae0990f9b301a05c0840db09e00a3f864f"
+hash = "0c73cb857eb85337eb136cfc32498f999d7b6693662af5da57d166c87c741f50"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/exchange.snbt"
@@ -142,7 +142,7 @@ hash = "8937117c350d71d98ece38c26477150af9a71afa694064f0653f246f0dbe10d0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/facilities.snbt"
-hash = "8645970c70930fdffec359230c8231f93c38ec258dd1ad564732230c32d01a5f"
+hash = "f82c793c9cf3d1be1935b86ca0eed45ccb9148984348c98696247ca2ffe78004"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hall.snbt"
@@ -154,7 +154,7 @@ hash = "aab361935a212f8da1ed69964a40cb3d4a3850832a5fb3112077ca43025d8017"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
-hash = "07caf93b71e246ddf24a87a9ae0bd3c20a2039fbdb80abb8f5b396928dfedd87"
+hash = "87bf64084c9efb8675b62fdc183a59977e24977df04a1c142179b0367d1b9119"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/stolen_arms.snbt"
@@ -322,11 +322,19 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "04b41685dea12d625951d4dc41f844bab0ee465bdd0045d6753bd94764ffa0c1"
+hash = "ebcd4b221143edd562a459be355b59490e2fcd708b9305fb5d1425c225fb2a46"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "3b4d2f7ab34ceff4e02ebce96b66c18f3165d0a34306e34933133068ac628978"
+hash = "c81586c1a537015691d43201c8bf239883fabd5bb747817beb953e69fba70d41"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/guild_counter_appraisal_model.json"
+hash = "e2085e1862789f29ea0435a5911894b71f3db27d14708ba38fb7fff2ff4ffdcb"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/guild_counter_arcane_model.json"
+hash = "4c027ee76e50205250c865752ba4e7974e6c4282abb0d91daa38205f171fa3b1"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_counter_engineering_model.json"
@@ -337,12 +345,20 @@ file = "kubejs/assets/egsf/models/block/guild_counter_forge_model.json"
 hash = "8e1bdbd9e30572cfce122230f781da5d51e4ec1aacaab288e27767e4cdd1bfe8"
 
 [[files]]
+file = "kubejs/assets/egsf/models/block/guild_counter_hunt_model.json"
+hash = "2d6c5a725126b8be984543f8234d72fbc68d6d63bd50d8d6e65841d326aa36d2"
+
+[[files]]
 file = "kubejs/assets/egsf/models/block/guild_counter_kitchen_model.json"
 hash = "003de2e0c50ad43a4b64519276db7a213ae2032d138058f974822be59270ddb5"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_counter_reception_model.json"
 hash = "030006ddac499e89797137bb23787fe02e633aa487330a89eaba86fceb54d352"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/guild_counter_warehouse_model.json"
+hash = "e149cc0c5121cabd5066c831d435c9c531ba66e80105d4eafccc40eb19899fbd"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_repair_bench_model.json"
@@ -609,6 +625,34 @@ file = "kubejs/assets/egsf/models/item/ice_dragonsteel_staff_model.json"
 hash = "dce6069b182544ca0b0cf062d8e65e28786b7bbceeb1346c597c1add9ab20eac"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/npc/appraiser_arm_left.json"
+hash = "456cca6724bdf35ed8f3211336b107c2b178ea74c65e831c5c52ed71215f10de"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/appraiser_arm_right.json"
+hash = "76507de47ebe12db43742b9bcfa85f4160100d33f0ac995c8e41dad11d94e53d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/appraiser_body.json"
+hash = "ed74dc657fa7e34c08048df7d70e85b6578ae77c98b4db649be82a47a77c38a2"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/appraiser_hair.json"
+hash = "c98b1fab59be90cdaa673e4791c9340ecddf0c36d8a033752290fac9f23e0e91"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/appraiser_head.json"
+hash = "2b81a149ca8d33ba945de48518ca924312f0b5b11de705878b4407b2e76b6218"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/appraiser_head_blink.json"
+hash = "0783b8f51048148bf73ca56a014aa770b53073fc6feb4a03e29d4290d6c2276d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/appraiser_head_careful.json"
+hash = "272327b34f77bf4b8070a9474670fdd69bdbbf3d9c8e0377c12706870614cdce"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/npc/cook_arm_left.json"
 hash = "f2ae30dd8b9f5a4816cd713a221fe50d08dd056ab85b03f43a765832d247f832"
 
@@ -637,6 +681,34 @@ file = "kubejs/assets/egsf/models/item/npc/cook_head_puff.json"
 hash = "3d6cce373c7c907cb80bbd73399757cc2fd6baed79da0de8a54030fc1ed0bd3b"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/npc/dean_arm_left.json"
+hash = "459fbe540a5c5f8979863163e160d138c770fa8a7884cefe448b89798deffb00"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/dean_arm_right.json"
+hash = "0bbfea98babba87f645f575e2c4fc9050c442f364d4efe0ab820c075db1e7be9"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/dean_body.json"
+hash = "77e5c8e62349ed97b868032b0f308ba4a53cc5ea0af56e5e3fe355c6ca457c80"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/dean_hair.json"
+hash = "8dc272691d76dbc093df560a150ad2d697af7ad4b1e02ad6efc4f60348904be5"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/dean_head.json"
+hash = "2eda64280f464e5a02f686f0a5d01061cc7b40925eb1106b4fd7bd04408f2e9c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/dean_head_blink.json"
+hash = "ca64a6e439c58317bef4d4eac853b9cf0c9d1a09984b8e3713334ab374a2e140"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/dean_head_stuck.json"
+hash = "dea9a42aa17f2bddb5494e9e4691056f631716adf9c065ce2ddb577aaf03bcf9"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/npc/engineer_arm_left.json"
 hash = "ff62c2f84ca17b55507a621f75ee864342226bef96deb2cad0b4c4a4720c9233"
 
@@ -659,6 +731,62 @@ hash = "a16a41857ceacb3a142c618796e31fc3b4089e6901ad3ae78665cf8a0d425876"
 [[files]]
 file = "kubejs/assets/egsf/models/item/npc/engineer_head_serious.json"
 hash = "12ff909185e4d163f5555e5ce27e516e6bb53068a8d753058f57d807f58ec409"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/hunt_arm_left.json"
+hash = "b1d9e6c7ad0a700d1ac3f23b31e7cbbb8990841c0c84d9e7cdedd820caa8293c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/hunt_arm_right.json"
+hash = "36722b238b2d7665b2278a626cb510c9bca694a06b19573b6d01886eab590707"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/hunt_body.json"
+hash = "7cf05a6924d4d482e826d77b20600902d8f9bf4899e6853a6099c04a43d7adb5"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/hunt_hair.json"
+hash = "493d7deb3d3fc1a275d93a613af6b45709a4852f9e4f463ccdbe85e50d2cf90b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/hunt_head.json"
+hash = "f02e19dae5900727e8a50bbfd7a50826fb75d4fc991bfef4a22b3dc39325bd73"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/hunt_head_blink.json"
+hash = "f2c47cc019ec7970aee043c60fcd65f963f2b8d97cbe335b23fa707487bf38ee"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/hunt_head_ouch.json"
+hash = "2930396300cb2a06f710306824a9653c3735019b28017a11655591ed478d6541"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/keeper_arm_left.json"
+hash = "8c648a983707fd5548cddb4288b5a04b7a661a1c69d18607b2fbf6762fc26471"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/keeper_arm_right.json"
+hash = "c4e641375ab05ed9b359d83838973c55a1e4161fdea57ec5f5646720d935c3f0"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/keeper_body.json"
+hash = "6ad0f269d0dd53a1b05da3d66a42fbbc4d870a080099149a500ab6e131c9e385"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/keeper_hair.json"
+hash = "66d14b66f830e78708af06114ebff5eee4c9e5044c6ce3151a8ba4652b3635bd"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/keeper_head.json"
+hash = "bc327d1c7c05e3a00d2063f2ba538621cf3897c2f2e0f28b26fc4b252b41b7e8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/keeper_head_blink.json"
+hash = "7f66931b7fee5e49093750879160922aa8931cd8246e43a0237c31c0c9e3f2a6"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/npc/keeper_head_yawn.json"
+hash = "df1965ea63ff62cf86945d1ed0b460ff6e322cce70e51c8be40c7863032f6b31"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/npc/rei_arm_left.json"
@@ -2233,6 +2361,18 @@ file = "kubejs/assets/egsf/textures/item/iron_shard.png"
 hash = "d200813001939d66a19d2953698b66c7d7b461fdcb1331d7b4ceff48f882b1b1"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/npc/appraiser.png"
+hash = "b781f649c83144b4cf213a049754cfca442b80cd1f3f770a5374b706b142be56"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/npc/appraiser_blink.png"
+hash = "c242d8cd5a80e1a699296249412a5893267b4b20856e44fd96a2decbeb325697"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/npc/appraiser_careful.png"
+hash = "3b31607899c292b891937cc28d5225ee6086d3b27e4897040b77cdd70d938ed5"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/npc/cook.png"
 hash = "017936360b82f6b59595f09e069802d582a609b125cc4b7a0dd3f2f85222ef3a"
 
@@ -2245,6 +2385,18 @@ file = "kubejs/assets/egsf/textures/item/npc/cook_puff.png"
 hash = "195463b31d6ed4b67a8e9481b5339b3a32a45b772de20da4c15b635386c4d372"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/npc/dean.png"
+hash = "ff9980923fbc2ada984386efeb318adba7a405faed756ab2c0d5c2355ab1b79c"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/npc/dean_blink.png"
+hash = "973276a33ad6b330fcdeb25f22c0ce1752170cf597431ee3f04c88aeb89ea528"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/npc/dean_stuck.png"
+hash = "dd3f85186fcbe58810cc0b4a5495561e343652551fc0f50439b3d14f73d0f39e"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/npc/engineer.png"
 hash = "e7654b9f282bc11992e157663ce6288cd83eca5b52201ba45c0fc2cc498e825a"
 
@@ -2255,6 +2407,30 @@ hash = "f3d99f0211238d515eb6fd445cecfaafa552027b30ed43b24728eb98557e44b5"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/npc/engineer_serious.png"
 hash = "3b91dabc1ae62a43cb315fd735c517696e1534cfc5fffc6db084395e76f6a8e6"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/npc/hunt.png"
+hash = "1d3908cfd6d2e53c71a9b8523434c1b86c2784e0c361a3ba5940184e78467f86"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/npc/hunt_blink.png"
+hash = "aab3285113eafcddceb6837a85d25dcfa4e91dcec9cfd2675e9afe623e57c5cf"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/npc/hunt_ouch.png"
+hash = "a458119191e78de3e75bc0907d9801027b16451503f14c1a74930d4de8b2fe85"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/npc/keeper.png"
+hash = "8eb679625f80559d72b020d1b777b18a23e2fd7a07ca0fbc244a16be7ff37325"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/npc/keeper_blink.png"
+hash = "ad41963365d8689bd60517ae9ee78f5507293f3e52d5a7f4a7c312b268d8a539"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/npc/keeper_yawn.png"
+hash = "1fae0a5a27ebf0e5333534b8a5e54863ca02946642b8d3b80c0fbaa309b5befd"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/npc/rei.png"
@@ -2986,11 +3162,11 @@ hash = "e6ab9a55207603f89d34268a36b41ce30f4749decb288f7963db4d34db8a5001"
 
 [[files]]
 file = "kubejs/client_scripts/eg_guild_figures.js"
-hash = "324f9732374c4c060d8896e712ed888903cc088c27f447dc22f2c88d19fc0bc0"
+hash = "efb9204aa869062b7dbe22603a7d67580314d77bc7469d0b0870586029314b88"
 
 [[files]]
 file = "kubejs/client_scripts/eg_guild_talk_scene.js"
-hash = "9f19640b5d00cc0ce0ef37cd437ebb6326d857745c249fb5cedc39c519082ddc"
+hash = "7052e120ba5aa59f38405ba00a34b1f7f35428674ebf0199741cd366f7b1c011"
 
 [[files]]
 file = "kubejs/client_scripts/eg_lc_simplify.js"
@@ -4562,7 +4738,7 @@ hash = "bc066414c00573e716bf3ff348e26bea40b321a389ec9becad8d04adefcaafb4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_npc.js"
-hash = "f759993994ab3feb43e688f87338ed1c0aad4a2e7ecb88d4d94ff1e12ccbb749"
+hash = "93645cc2ee5186071a7343e55015240723101dccdf607ad0a45f843bc59883ee"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_rei_hello.js"
@@ -4770,11 +4946,11 @@ hash = "1160d2d68261a4163dca163e8a93d7a12cc1073919387b8a014f177cdedb6ea5"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_counter.js"
-hash = "9cbef2ce6f97ab87b034f0cea0963f5a0830f5dd586b8c23a227e9b3e1f96438"
+hash = "e7a34eaff82e20d4fb9021b6b42c46398e6d88992203203bf4bc9b2a48c1a9c5"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_figures.js"
-hash = "7d0271b397ba2675a6b3458557dda37dd5c66214c98751055f13b5b66aa50a01"
+hash = "1ccfe018b4ccf6ef255d5b2c9404520879bb1d0aa2d9ec1038b61be7ffe20b07"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_gear_anvil.js"

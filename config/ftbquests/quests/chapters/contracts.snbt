@@ -688,10 +688,16 @@
 		y: 3.2d
 	}, {
 		dependencies: ["4100000000000001", "1A0000000000001B"]
-		description: ["討伐課的夜班永遠缺人。外面有什麼就打什麼，數字到了就來領錢，不用交屍體。"]
+		description: ["討伐課的夜班永遠缺人。外面有什麼就打什麼，數字到了就來領錢，不用交屍體。獎勵有一張討伐課櫃台：擺在本部，課長就會站到後面，領錢找課長就好。"]
 		hide_dependency_lines: true
 		icon: "minecraft:iron_sword"
 		id: "4100000000000073"
+		rewards: [{
+			id: "4F00000000000306"
+			item: "egsf:guild_counter_hunt"
+			team_reward: true
+			type: "item"
+		}]
 		shape: "hexagon"
 		size: 1.2d
 		tasks: [{

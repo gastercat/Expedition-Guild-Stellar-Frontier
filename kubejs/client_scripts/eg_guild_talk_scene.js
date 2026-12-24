@@ -262,6 +262,7 @@ function gtRowNote(row, wait, here) {
   if (wait > 60) return `${Math.ceil(wait / 60)} 分鐘後再收`
   if (wait > 0) return `${wait} 秒後再收`
   if (row.done) return '點一下領錢'
+  if (row.kills) return `打倒 ${row.have} / ${row.need}`
   const count = `${row.have} / ${row.need}`
   return here && row.have > 0 ? `${count}　點一下交貨` : count
 }

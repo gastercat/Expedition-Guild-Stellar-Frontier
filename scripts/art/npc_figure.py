@@ -39,6 +39,21 @@ def noise(*key):
     return (h * 1274126177 & 0xffffffff) / 0xffffffff
 
 
+class Face:
+    """8 by 8 units of face. Positions are in units from the top left."""
+    def __init__(self, skin):
+        self.art = np.zeros((8 * D, 8 * D, 4), 'uint8')
+        self.art[..., 3] = 255
+        self.art[..., :3] = rgb(skin)
+
+    def one(self, x0, y0, x1, y1, colour):
+        self.art[round(y0 * D):round(y1 * D), round(x0 * D):round(x1 * D), :3] = rgb(colour)
+
+    def both(self, x0, y0, x1, y1, colour):
+        self.one(x0, y0, x1, y1, colour)
+        self.one(8 - x1, y0, 8 - x0, y1, colour)
+
+
 class Figure:
     def __init__(self, name, materials):
         self.name, self.parts = name, {}
@@ -95,6 +110,72 @@ class Figure:
             e['rotation'] = {'axis': turn[0], 'angle': turn[1], 'origin': lift(origin)}
         boxes.append(e)
 
+    # ---- what several figures share. The mirror is x -> 16 - x.
+    def both(self, part, material, low, high, turn=None, paint=None):
+        self.box(part, material, low, high, turn=turn, paint=paint)
+        if turn:
+            turn = (turn[0], turn[1] if turn[0] == 'x' else -turn[1]) + tuple([16 - o[0], o[1], o[2]] for o in turn[2:])
+        self.box(part, material, [16 - high[0], low[1], low[2]], [16 - low[0], high[1], high[2]], turn=turn,
+                 paint=paint and {side: art[:, ::-1] for side, art in paint.items()})
+
+    def arms(self, material, low, high, paint=None):
+        """Low and high are the right arm's, at the left of the front view."""
+        self.box('arm_right', material, low, high, paint=paint)
+        self.box('arm_left', material, [16 - high[0], low[1], low[2]], [16 - low[0], high[1], high[2]],
+                 paint=paint and {side: art[:, ::-1] for side, art in paint.items()})
+
+    def lock(self, part, x, z, wide, deep, top, bottom, ramp, sway=.35, out=0., back=0., mirror=False, step=2.3):
+        """A wavy lock of hair hanging down: x and z are its left back edge at the
+        top, out and back how far each step moves on. ramp: [(down to y, [shades])]."""
+        n = max(1, round((top - bottom) / step))
+        high = (top - bottom) / n
+        for i in range(n):
+            y = top - i * high
+            shades = next((m for low, m in ramp if y - high / 2 >= low), ramp[-1][1])
+            thin = .2 * wide if i == n - 1 and n > 1 else 0
+            a, b = x + out * i + (sway if i % 2 else -sway), z - back * i + (.15 if i % 2 else 0)
+            (self.both if mirror else self.box)(part, shades[(i + int(x * 2)) % len(shades)],
+                                                [a + thin, y - high - (0 if i == n - 1 else .25), b], [a + wide - thin, y, b + deep])
+
+    def skirt(self, steps):
+        """Pleats: (from y, to y, half width, half depth, dark, light), from the top."""
+        for y0, y1, w, d, a, b in steps:
+            self.box('body', a, [8 - w, y0, 8 - d], [8 + w, y1, 8 + d])
+            step = 2 * w / 5
+            for i in range(0, 5, 2):
+                x = 8 - w + i * step
+                self.box('body', b, [x, y0, 8 - d - .3], [x + step, y1, 8 + d + .3])
+            self.box('body', b, [8 - w - .3, y0, 6.9], [8 + w + .3, y1, 9.1])
+
+    def coat(self, steps, edge=None, back=True):
+        """An open coat below the belt: (from y, to y, half width, half depth, half
+        gap in front, material), from the top. edge: hem and front edge."""
+        for i, (y0, y1, w, d, gap, m) in enumerate(steps):
+            if back:
+                self.box('body', m, [8 - w, y0, 8 - d], [8 + w, y1, 9 - d])
+            self.both('body', m, [8 - w, y0, 8 - d + .05], [9 - w, y1, 8 + d - .05])
+            self.both('body', m, [8 - w + .05, y0, 7 + d], [8 - gap, y1, 8 + d])
+            if edge:
+                self.both('body', edge, [8 - gap - .55, y0, 7.1 + d], [8 - gap + .06, y1, 8.12 + d])
+            if edge and i == len(steps) - 1:
+                if back:
+                    self.box('body', edge, [7.9 - w, y0 - .05, 7.9 - d], [8.1 + w, y0 + .55, 9.1 - d])
+                self.both('body', edge, [7.88 - w, y0 - .06, 7.92 - d], [9.1 - w, y0 + .54, 7.95 + d])
+                self.both('body', edge, [7.93 - w, y0 - .07, 6.9 + d], [8.04 - gap, y0 + .53, 8.08 + d])
+
+    def cross(self, part, material, x, y, z, size=.6, thick=.2, thin=.22):
+        """A small plus sign that faces the front, z its back."""
+        self.box(part, material, [x - thin, y - size, z], [x + thin, y + size, z + thick])
+        self.box(part, material, [x - size, y - thin, z], [x + size, y + thin, z + thick - .03])
+
+    def badge(self, x, y, z, gold, stone=None, size=1.25):
+        """The guild's star with eight points."""
+        s = [x, y, z]
+        for angle, long, thick in ((0, size, .45), (45, size * .68, .35)):
+            for w, h in ((.24, long), (long, .24)):
+                self.box('body', gold, [x - w, y - h, z], [x + w, y + h, z + thick - (.04 if w > h else 0)], turn=('z', angle, s) if angle else None)
+        self.box('body', stone or gold, [x - .42, y - .42, z], [x + .42, y + .42, z + .62])
+
     def model(self, part, texture=None):
         t = f'egsf:item/npc/{texture or self.name}'
         return {'credit': 'Expedition Guild', 'texture_size': [SHEET, SHEET], 'textures': {'0': t, 'particle': t}, 'elements': self.parts[part]}
@@ -131,9 +212,9 @@ class Figure:
         busy = still + posed('arm_right', rot('y', right[1]) @ rot('x', right[0]), (x, y - DOWN, z)) + posed('arm_left', rot('y', -left[1]) @ rot('x', left[0]), (16 - x, y - DOWN, z))
         plain = still + posed('arm_right') + posed('arm_left')
         look = lambda elements, *a: render({'textures': self.model('head')['textures'], 'elements': elements}, *a, (225, 225, 228))
-        whole, bust = np.array([8, 12.3, 8]), np.array([8, 21, 8])
-        views = [look(plain, np.eye(3), 26, (420, 900), whole), look(plain, rot('y', 180), 26, (420, 900), whole),
-                 look(plain, rot('y', 90), 26, (330, 900), whole), look(busy, rot('x', 6) @ rot('y', -28), 44, (760, 900), bust)]
+        whole, bust = np.array([8, 13.6, 8]), np.array([8, 21, 8])
+        views = [look(plain, np.eye(3), 24, (440, 900), whole), look(plain, rot('y', 180), 24, (440, 900), whole),
+                 look(plain, rot('y', 90), 24, (520, 900), whole), look(busy, rot('x', 6) @ rot('y', -28), 38, (760, 900), bust)]
         sheet = Image.new('RGB', (sum(v.width for v in views), 900))
         x = 0
         for v in views:

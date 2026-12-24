@@ -439,7 +439,9 @@ CONTRACTS_LATE = [
 # 討伐課（2026-12-21，Project Maintainer，多人測試後）：合約板第五列，交的是戰果不是物品。
 # 任務是擊殺數，接單之後才開始算，隊伍裡誰打的都算。(標題, 圖示, 怪物, 數量, 份量, 前置, 前置的說明, 描述)
 HUNT_DEPARTMENT = ("討伐課", "minecraft:iron_sword",
-                   "討伐課的夜班永遠缺人。外面有什麼就打什麼，數字到了就來領錢，不用交屍體。")
+                   "討伐課的夜班永遠缺人。外面有什麼就打什麼，數字到了就來領錢，不用交屍體。"
+                   "獎勵有一張討伐課櫃台：擺在本部，課長就會站到後面，領錢找課長就好。")
+HUNT_COUNTER = ("4F00000000000306", "egsf:guild_counter_hunt")     # 整隊一張，弄丟了可以合成
 HUNTS = [
     ("夜班：殭屍", "minecraft:zombie_head", "minecraft:zombie", 30, 2, CH1, "Ch1",
      "30 隻殭屍。據點外圍每天晚上都有，打到天亮差不多就湊滿了。"),
@@ -585,11 +587,12 @@ def advancement_task(tid, title, advancement, icon) -> str:
             "\t\t}")
 
 
-def item_reward(rid, item, count) -> str:
+def item_reward(rid, item, count, team=False) -> str:
     return ("{\n"
-            f"\t\t\tcount: {count}\n"
+            + (f"\t\t\tcount: {count}\n" if count > 1 or not team else "") +
             f"\t\t\tid: {q(rid)}\n"
             f"\t\t\titem: {q(item)}\n"
+            + ("\t\t\tteam_reward: true\n" if team else "") +
             "\t\t\ttype: \"item\"\n"
             "\t\t}")
 
@@ -849,7 +852,7 @@ def build() -> dict[Path, str]:
         qid=head_q, title=f"{dept}公告", icon=icon, desc=notice,
         x=hx, y=hy, deps=[entry_q, CH1], kind="head",
         tasks=[checkmark_task(head_t, f"讀完{dept}公告")],
-        rewards=None,
+        rewards=[item_reward(*HUNT_COUNTER, 1, team=True)],
     ))
     for i, (title, icon, entity, count, effort, gate, gate_name, desc) in enumerate(HUNTS):
         cq, ct, cr = ids()

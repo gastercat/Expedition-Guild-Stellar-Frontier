@@ -68,9 +68,18 @@ const NPC_FORGE = [
   ['6D10000000000010', 'arcanist'], ['6D1000000000001D', ''], ['6D1000000000001E', ''], ['6D1000000000001F', ''], ['6D10000000000020', ''], ['6D1000000000001A', '']
 ]
 
+// The guild's supply lines and stores, in the same form, for the warehouse.
+const NPC_STORES = [
+  ['31550D7DB56FA83C', ''], ['1A00000000000015', ''], ['2A00000000000021', ''], ['2A00000000000026', ''], ['2A00000000000029', ''], ['2A0000000000002D', ''], ['0200000000007000', ''],
+  ['4A00000000000032', ''], ['4A00000000000033', ''], ['4A00000000000043', ''], ['4A00000000000067', ''], ['4A00000000000068', ''], ['4A00000000000069', ''], ['4A0000000000006A', ''],
+  ['5A00000000000028', '']
+]
+const NPC_LISTS = { forge: NPC_FORGE, stores: NPC_STORES }
+
 // notice: the department's notice on the contract board; facility: moving in.
-// closed: what is said before that. steps: takes nothing, shows quests instead,
-// 'story' or 'forge'. A line of talk may be
+// closed: what is said before that; both only where there is a room to move
+// into. The contracts may ask for goods or for kills. steps: takes nothing,
+// shows quests instead, 'story' or one of NPC_LISTS. A line of talk may be
 // { text, face }: the face is for the figure (client_scripts/eg_guild_figures.js).
 const NPC_STAFF = {
   // docs/design/13_EGSF_Story.md §3. The pencil line belongs to Ch0 and is not
@@ -141,6 +150,70 @@ const NPC_STAFF = {
       { stage: 'eg.chapter.5.calamity_foreshadowing', lines: [{ text: '「坐在龍心下面不是怕冷。你也閉上眼睛聽。……那個拍子，不像龍。」', face: 'listen' },
         '「圖是七年前的，不用拿給我看。尺寸我記得，誰嫌太重我也記得。」'] },
       { stage: 'eg.chapter.6.mid_gear', lines: [{ text: '「三顆一起停的那一下，我也聽見了。……爐子別熄，今晚我坐這裡。」', face: 'listen' }] }
+    ]
+  },
+  // The next four have no pronoun yet: only 你, 我 and the title.
+  'egsf:guild_counter_arcane': {
+    name: '奧術院院長', profession: 'minecraft:cleric', color: '#C05A1E',
+    notice: '410000000000000B', facility: '4500000000000004',
+    closed: '「抄寫室還沒整理好，我的筆記現在放在地上。先到任務書的「後勤設施」把進駐辦好，拜託。」',
+    hello: ['「請進。小心腳邊，那疊是有順序的。……曾經有。」', '「你說得完全正確。……抱歉，口頭禪。請說。」', '「稍等，我把這一句寫完。好，現在專心聽你說。」'],
+    thanks: '「品質很好。我會記在報告裡，而且這次會記得寫是誰送來的。」',
+    talk: [
+      { lines: ['「手上的墨水？洗得掉。只是洗完又會有，所以我決定跟它和平共處。」',
+        '「有人說我解釋得太長。這件事我可以分三點說明。」',
+        '「不確定的事，我會說不確定。這比背咒語難多了。」'] },
+      { stage: 'eg.chapter.3.first_hunt', lines: [{ text: '「學徒說一個晚上就翻得出來。三個字，我陪著坐到天亮。……其中一個，怎麼查都不對。」', face: 'stuck' }] },
+      { stage: 'eg.chapter.4.first_defense', lines: [{ text: '「進度很好。嗯，非常好。……好吧，還是同一個字。別跟櫃台說。」', face: 'stuck' }] },
+      { stage: 'eg.chapter.5.calamity_foreshadowing', lines: ['「我把錯的翻法也全留著。哪天有人接著查，至少不用再錯一次。」',
+        '「學徒說不然用猜的。可以，但是旁邊要寫上『猜的』。」'] },
+      { stage: 'eg.chapter.6.mid_gear', lines: [{ text: '「法典整本翻完了，沒有。……沒關係，世上總有一本我還沒讀過的。」', face: 'stuck' }] }
+    ]
+  },
+  'egsf:guild_counter_hunt': {
+    name: '討伐課長', profession: 'minecraft:fletcher', color: '#A02A3E',
+    notice: '4100000000000073',
+    hello: ['「來得正好！外面有東西要打，你有手，對吧？」', '「懸賞都在這，挑一張。挑兩張也行！」', '「今天誰欠揍？啊，不是說你。」'],
+    thanks: '「漂亮！錢拿去。下次叫我，我也想打。」',
+    talk: [
+      { lines: [{ text: '「臉上這道？小傷啦。……別碰！會痛！」', face: 'ouch' },
+        '「夜班永遠缺人。薪水不高，但是殭屍很多，這是福利。」',
+        '「翅膀是髮飾。飛不起來，我從鐘塔上試過了。」'] },
+      { stage: 'eg.chapter.3.first_hunt', lines: [{ text: '「Naga 的尾巴我也挨過。一樣，小傷。躺了兩個禮拜的小傷。」', face: 'ouch' }] },
+      { stage: 'eg.chapter.4.first_defense', lines: ['「守城那晚你們沒有一個人先跑。我在公會看過很多次先跑的。……今天我請客。」'] },
+      { stage: 'eg.chapter.5.calamity_foreshadowing', lines: ['「龍都敢打了，還來接殭屍的單？好，我喜歡，不挑工作。」',
+        '「最近的怪很怪。不是往人這邊跑，是全往同一個方向看。」'] },
+      { stage: 'eg.chapter.6.mid_gear', lines: ['「再遠的地方，討伐課一樣收單。記得活著回來領錢，我不寄的。」'] }
+    ]
+  },
+  'egsf:guild_counter_appraisal': {
+    name: '遺物鑑定師', profession: 'minecraft:cartographer', color: '#7A58B0',
+    notice: '7E00000000000001',
+    hello: ['「……請慢慢放。桌子是新的。」', '「有獎章？一次一枚，我需要時間。」', '「燈不要動。水晶也不要動。你可以動。」'],
+    thanks: '「鑑定完畢。請拿好，出了這扇門就不能退了。」',
+    talk: [
+      { lines: ['「大家說我很神祕。其實我只是不敢說話太大聲，架子會晃。」',
+        { text: '「戴手套不是講究。是上次……沒事，那個花瓶本來就是兩半。」', face: 'careful' },
+        '「旁邊這團藍色的？自己跟來的。很有禮貌，但什麼問題都想回答。」'] },
+      { stage: 'eg.chapter.3.first_hunt', lines: ['「那塊鐵片我只看了一眼就還給你們了。有些東西，還是不要鑑定得太清楚。」'] },
+      { stage: 'eg.chapter.4.first_defense', lines: [{ text: '「裂隙關上那天，架子上的東西全都在抖。我抱住最貴的那一件，抱了一整晚。」', face: 'careful' }] },
+      { stage: 'eg.chapter.5.calamity_foreshadowing', lines: ['「龍心還燙的時候別拿來。……也不要問我怎麼知道會燒穿桌子。」'] },
+      { stage: 'eg.chapter.6.mid_gear', lines: ['「你們帶回來的東西，我一件都沒有弄丟過。……掉在地上的，不算弄丟。」'] }
+    ]
+  },
+  // On the night shift until the arms are stolen (after Ch5), then on days: 13 §6.
+  'egsf:guild_counter_warehouse': {
+    name: '倉庫管理員', profession: 'minecraft:mason', color: '#6B4FB0', steps: 'stores',
+    hello: ['「……嗯？喔，歡迎。我沒睡，我在盤點。」', '「東西都在。應該。你要找哪一箱？」', '「先說好，鐵不在我這。每個人都問我鐵放哪。」'],
+    done: '「現在沒有要蓋的，架上也滿了。……那我可以瞇一下嗎？」',
+    talk: [
+      { lines: [{ text: '「我的作息跟別人相反。現在對我來說，是半夜兩點。」', face: 'yawn' },
+        '「提燈白天也點著，習慣了。倉庫最裡面，白天也是黑的。」',
+        '「箱子要貼標籤。上次有一箱寫『不要開』，大家都開了。」'] },
+      { stage: 'eg.chapter.4.first_defense', lines: ['「他們說要請村民當倉管，還有雞。……雞也行？那我算什麼？」'] },
+      { stage: 'eg.chapter.5.calamity_foreshadowing', lines: ['「那天晚上真的有人敲門。三下，停一下，再三下。沒有人信我。」',
+        { text: '「調來白天班了。大家說是為我好。……可是白天好亮。」', face: 'yawn' }] },
+      { stage: 'eg.chapter.6.mid_gear', lines: ['「最裡面那扇門開了以後，倉庫變得好安靜。我反而睡不著了。」'] }
     ]
   }
 }
@@ -296,7 +369,13 @@ function npcContracts(staff, data) {
   return list.sort((a, b) => a.getCodeString() < b.getCodeString() ? -1 : 1)
 }
 
+// Goods, not kills: a kill task has nothing to test an item with.
+function npcIsGoods(task) {
+  return !!(task.getItemStack && task.submitTask && task.test)
+}
+
 function npcCarried(player, task) {
+  if (!npcIsGoods(task)) return 0
   const inventory = player.getInventory()
   let count = 0
   for (let i = 0; i < 36; i++) if (task.test(inventory.getItem(i))) count += inventory.getItem(i).getCount()
@@ -309,7 +388,7 @@ function npcClosed(staff, data) {
   if (staff.steps) return null
   const notice = npcQuest(staff.notice)
   if (data.isCompleted(notice)) return null
-  if (!data.isCompleted(npcQuest(staff.facility))) return staff.closed
+  if (staff.facility && !data.isCompleted(npcQuest(staff.facility))) return staff.closed
   if (!data.canStartTasks(notice)) return '「先去任務書看一眼「公會合約板」，不然我沒辦法付錢給你。」'
   notice.getTasks().toArray().forEach(task => data.setProgress(task, task.getMaxProgress()))
   return null
@@ -325,6 +404,7 @@ function npcPay(player, quest, data) {
 function npcTakeGoods(player, quest, data) {
   if (!data.canStartTasks(quest)) return '「這張剛收過，晚點再來。」'
   const tasks = quest.getTasks().toArray()
+  if (!npcIsGoods(tasks[0])) return `「還差 ${tasks[0].getMaxProgress() - data.getProgress(tasks[0])} 隻。打完再來，跑不掉的。」`
   if (tasks.every(task => npcCarried(player, task) === 0)) return '「你手上沒有我要的東西啊。」'
   tasks.forEach(task => task.submitTask(data, player))
   return data.isCompleted(quest) ? null : `「先收下了，還差 ${tasks[0].getMaxProgress() - data.getProgress(tasks[0])} 個。」`
@@ -360,22 +440,22 @@ function npcStory(data) {
   return open ? npcReady(npcQuest(open[1]), data, [], {}).map(quest => ({ quest: quest, again: false, note: `${open[0]}　點一下翻到這一題` })) : []
 }
 
-// What the forge can make for this player: new things first, then what may be
+// What of a list is open to this player: new things first, then what may be
 // made again. A repeatable quest starts over once it is paid, so only the count
 // tells. The count is the team's: a second vanguard still finds theirs below.
-function npcForge(player, data) {
-  const open = NPC_FORGE.filter(entry => !entry[1] || player.stages.has('eg.class.' + entry[1])).map(entry => npcQuest(entry[0]))
+function npcListed(entries, player, data) {
+  const open = entries.filter(entry => !entry[1] || player.stages.has('eg.class.' + entry[1])).map(entry => npcQuest(entry[0]))
     .filter(quest => data.areDependenciesComplete(quest) && (quest.canBeRepeated() || !data.isCompleted(quest)))
     .map(quest => {
       const again = !data.isCompleted(quest) && data.getCompletionCount(quest) > 0
-      return { quest: quest, again: again, note: data.isCompleted(quest) ? '好了，去任務書領' : again ? '打過了，還可以再打' : '點一下翻到這一題' }
+      return { quest: quest, again: again, note: data.isCompleted(quest) ? '好了，去任務書領' : again ? '做過了，還可以再做' : '點一下翻到這一題' }
     })
   return open.filter(step => !step.again).concat(open.filter(step => step.again))
 }
 
 // [{ quest, again, note }]
 function npcSteps(staff, player) {
-  return staff.steps === 'forge' ? npcForge(player, npcData(player)) : npcStory(npcData(player))
+  return NPC_LISTS[staff.steps] ? npcListed(NPC_LISTS[staff.steps], player, npcData(player)) : npcStory(npcData(player))
 }
 
 // The icon the quest has in the book: private, but it is written with the quest.
@@ -387,10 +467,10 @@ function npcStepIcon(quest) {
   return icon.contains('id') ? [String(icon.getString('id')), icon.contains('tag') ? String(icon.getCompound('tag')) : ''] : ['minecraft:writable_book', '']
 }
 
-// The master need not say which department it is.
+// Nobody need say which department they are.
 function npcStepName(staff, quest) {
   const name = String(quest.getRawTitle())
-  return staff.steps === 'forge' ? name.replace(/^(鍛造部|奧術院)：/, '') : name
+  return NPC_LISTS[staff.steps] ? name.replace(/^(鍛造部|奧術院|後勤部)：/, '') : name
 }
 
 function npcStepRow(staff, step, index) {
@@ -437,7 +517,7 @@ function npcContractLines(player, data, quest, index) {
   if (data.isCompleted(quest)) return [npcLink(`▶ ${name}：領錢`, `give ${index}`, '東西交齊了，按一下領報酬')].concat(pay)
   if (wait > 0) return [npcText(`　${name}`, { color: 'gray' }), npcText(`\n　${npcWait(wait)}再收`, { color: 'gray' })]
   const have = Math.min(need, Number(data.getProgress(task)) + npcCarried(player, task))
-  return [npcLink(`▶ ${name}`, `give ${index}`, '按一下，從背包交貨'), npcText(` ${have}/${need}`, { color: have >= need ? 'dark_green' : 'dark_gray' })].concat(pay)
+  return [npcLink(`▶ ${name}`, `give ${index}`, npcIsGoods(task) ? '按一下，從背包交貨' : '打完再來按'), npcText(` ${have}/${need}`, { color: have >= need ? 'dark_green' : 'dark_gray' })].concat(pay)
 }
 
 function npcContractPage(player, data, quests, from) {
@@ -487,8 +567,10 @@ function npcTalkLine(player, staff, turn) {
 function npcRow(player, data, quest, index) {
   const task = quest.getTasks().toArray()[0]
   const need = Number(task.getMaxProgress())
+  const goods = npcIsGoods(task)
+  const icon = goods ? [String(task.getItemStack().getId()), ''] : npcStepIcon(quest)
   return {
-    index: index, name: String(quest.getRawTitle()).replace('訂單：', ''), icon: String(task.getItemStack().getId()),
+    index: index, name: String(quest.getRawTitle()).replace('訂單：', ''), icon: icon[0], tag: icon[1], kills: goods ? 0 : 1,
     need: need, have: Math.min(need, Number(data.getProgress(task)) + npcCarried(player, task)),
     done: !!data.isCompleted(quest), wait: Number(data.getMilliSecondsUntilRepeatable(quest)),
     pay: quest.getRewards().toArray().filter(reward => reward.getItem && reward.getCount).map(reward => [String(reward.getItem().getId()), Number(reward.getCount())])
@@ -628,4 +710,16 @@ ServerEvents.recipes(event => {
   event.shaped('egsf:guild_counter_forge', ['PPP', 'WLW', 'WIW'], {
     P: 'minecraft:dark_oak_planks', W: 'minecraft:polished_deepslate', L: 'minecraft:leather', I: 'minecraft:iron_ingot'
   }).id('egsf:guild_counter_forge')
+  event.shaped('egsf:guild_counter_arcane', ['PPP', 'WBW', 'WAW'], {
+    P: 'minecraft:dark_oak_planks', W: 'minecraft:purple_terracotta', B: 'minecraft:book', A: 'minecraft:amethyst_shard'
+  }).id('egsf:guild_counter_arcane')
+  event.shaped('egsf:guild_counter_hunt', ['PPP', 'WRW', 'WBW'], {
+    P: 'minecraft:dark_oak_planks', W: 'minecraft:spruce_planks', R: 'minecraft:red_wool', B: 'minecraft:bone'
+  }).id('egsf:guild_counter_hunt')
+  event.shaped('egsf:guild_counter_appraisal', ['PPP', 'WAW', 'WLW'], {
+    P: 'minecraft:birch_planks', W: 'minecraft:quartz_bricks', A: 'minecraft:amethyst_shard', L: 'minecraft:lantern'
+  }).id('egsf:guild_counter_appraisal')
+  event.shaped('egsf:guild_counter_warehouse', ['PPP', 'WLW', 'WCW'], {
+    P: 'minecraft:dark_oak_planks', W: 'minecraft:barrel', L: 'minecraft:blue_wool', C: 'minecraft:chest'
+  }).id('egsf:guild_counter_warehouse')
 })
