@@ -7,8 +7,8 @@ After the Project Maintainer's drawing of 2026-12-24 (not in the repo, the
 script does not read it). The wanted posters of the drawing are in the left
 hand, and lean back a little when that arm is raised by 40.
 
-The character is after one by ZipZipPipe, so this figure is CC BY-NC-SA 4.0 like
-it: kubejs/assets/egsf/credits.txt.
+The character is after one by ZipZipPipe, whose licence for it is not known:
+kubejs/assets/egsf/credits.txt.
 
 x is left to right as seen from the front, the figure looks to +z (south).
 """

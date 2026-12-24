@@ -20,7 +20,7 @@ MODELS = Path('kubejs/assets/egsf/models/item/npc')
 TEXTURES = Path('kubejs/assets/egsf/textures/item/npc')
 D = 4                   # texels per unit
 # A drawing after somebody else's character says so in every model: see kubejs/assets/egsf/credits.txt.
-ZIP = 'Expedition Guild, after a character by ZipZipPipe, CC BY-NC-SA 4.0'
+ZIP = 'Expedition Guild, after a character by ZipZipPipe, fan work, not for commercial use'
 WHALE = 'Expedition Guild, after Mingyue by Shangshan Wuxing and her maid version by ZipZipPipe, CC BY-NC-SA 4.0'
 SWATCH = 12             # units a swatch is wide and high
 SHEET = 512

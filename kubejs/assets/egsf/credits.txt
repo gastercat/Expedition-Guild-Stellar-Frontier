@@ -1,9 +1,13 @@
 Expedition Guild: Stellar Frontier - credits for the guild's people
 
 Five of the figures behind the guild counters are adapted from characters by
-other people. These five, meaning their models (models/item/npc/), textures
-(textures/item/npc/) and the scripts that generate them
-(scripts/art/build_npc_*.py in the repository), are shared under the same
+other people. None of the five may be used for anything commercial.
+
+1. Under a licence
+
+cook (Miyuki / 深雪, head of the kitchen): its models (models/item/npc/cook_*),
+textures (textures/item/npc/cook*) and the script that generates them
+(scripts/art/build_npc_cook.py in the repository) are shared under the same
 licence as the originals:
 
   Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
@@ -13,7 +17,6 @@ You may share and adapt them if you name the authors below, say what you
 changed, use them for nothing commercial, and share your version under the same
 licence.
 
-cook (Miyuki / 深雪, head of the kitchen)
   Original character: Mingyue (溟月) by 上善无形, CC BY-NC-SA 4.0
   https://www.bilibili.com/opus/1231977657712771073
   Maid design based on it: ZipZipPipe, CC BY-NC-SA 4.0
@@ -21,12 +24,17 @@ cook (Miyuki / 深雪, head of the kitchen)
   Changes: redrawn as a guild cook with a ladle, a bowl of rice, a whale apron
   and the guild badge, then rebuilt as a block model.
 
+2. Fan work, licence not known
+
 keeper (warehouse), dean (arcane college), hunt (hunting section),
 appraiser (relic appraisal)
-  Based on character designs by ZipZipPipe, CC BY-NC-SA 4.0
+  Based on character designs by ZipZipPipe
   https://space.bilibili.com/4168597
   Changes: new clothes, tools and guild badges for their work in the guild, then
   rebuilt as block models.
+  The author's statement linked above is about the maid only. We know of no
+  licence for these four and pass none on: please do not reuse them. They will be
+  changed or taken out if the author asks.
 
 These are fan works. Nobody named here, and no company, has endorsed them.
 

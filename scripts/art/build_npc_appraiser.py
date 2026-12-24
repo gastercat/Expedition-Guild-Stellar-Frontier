@@ -8,8 +8,8 @@ script does not read it). The crystal of the drawing is in the right hand; the
 small blue spirit floats beside the left shoulder and belongs to the hair, so
 it drifts when the head turns. The lamp stands on the counter.
 
-The character is after one by ZipZipPipe, so this figure is CC BY-NC-SA 4.0 like
-it: kubejs/assets/egsf/credits.txt.
+The character is after one by ZipZipPipe, whose licence for it is not known:
+kubejs/assets/egsf/credits.txt.
 
 x is left to right as seen from the front, the figure looks to +z (south).
 """
