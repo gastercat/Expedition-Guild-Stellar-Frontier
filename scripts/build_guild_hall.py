@@ -449,6 +449,8 @@ def build():
         b.put(x, 1, 5, PLANKS)
     for x in (MID - 3, MID + 3):
         b.log(x, 1, 5)
+    for x in (MID - 2, MID, MID + 2):                 # gaps for the quartermaster, the reception and the guide
+        b.counter_spot(x, 5)
     for dx in range(-3, 4):                           # set into the back wall: the gallery is narrow
         for dy in range(-2, 3):
             star = abs(dx) + abs(dy) <= 2

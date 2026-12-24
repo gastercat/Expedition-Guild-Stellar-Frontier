@@ -62,6 +62,7 @@ def build():
     for x, z, high in ((9, 12, 2), (9, 11, 1), (17, 12, 1)):
         for y in range(1, high + 1):
             b.put(x, y, z, "barrel", facing="up", open="false")
+    b.counter_spot(19, 8)                             # the keeper, beside the way in from the gate
     b.clear()
     return b
 

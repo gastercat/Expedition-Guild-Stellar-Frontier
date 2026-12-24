@@ -157,6 +157,9 @@ def building(b):
         for y in range(1, 5):
             b.log(1, y, z)
 
+    # ---- place for the armory's counter: left of the door, off the way to the range
+    b.counter_spot(6, 12)
+
     # ---- clear the inside
     b.air_inside(1, 1, 1, X1 - 1, PLATE, Z1 - 1)
 

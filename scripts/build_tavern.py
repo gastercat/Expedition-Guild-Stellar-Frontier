@@ -94,6 +94,7 @@ def build():
         b.beam_end(x, BEAM, Z1 + 1, "south")
         b.lantern(x, BEAM - 1, Z1 + 1, True)
     b.ties((6, 11, 16), lantern_z=(4, 10))
+    b.counter_spot(5, 10)                             # the hunting section, on the side of the notice board
     b.clear()
     return b
 

@@ -51,6 +51,7 @@ def build():
 
     b.ends(front, back, sides, lanterns=(4, 12))
     b.ties((4, 12), lantern_z=(4, 8))
+    b.counter_spot(8, 4)                              # the appraiser, straight ahead of the door
     b.clear()
     return b
 

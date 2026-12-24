@@ -214,6 +214,9 @@ def build(cream):
         b.fill(1, 1, z, 1, 4, z, "stripped_spruce_log", axis="y")
         b.fill(3, 2, z, 3, 4, z, "stripped_spruce_log", axis="y")
 
+    # ---- place for engineering's counter: beside the machine floor, seen from the opening
+    b.counter_spot(14, 11)
+
     # ---- clear the inside
     b.air_inside(1, 1, 3, 2, 6, 14)
     b.air_inside(2, 6, 5, 2, 7, 10)
