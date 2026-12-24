@@ -7,6 +7,9 @@ After the Project Maintainer's drawing of 2026-12-24 (not in the repo, the
 script does not read it). The quill of the drawing is in the right hand, the
 notes that fall apart lie on the counter.
 
+The character is after one by ZipZipPipe, so this figure is CC BY-NC-SA 4.0 like
+it: kubejs/assets/egsf/credits.txt.
+
 x is left to right as seen from the front, the figure looks to +z (south).
 """
 import sys
@@ -14,7 +17,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, 'scripts/art')
-from npc_figure import D, Face, Figure, rgb  # noqa: E402
+from npc_figure import ZIP, D, Face, Figure, rgb  # noqa: E402
 
 # A little lighter than the drawing: the game darkens the sides of everything.
 M = {
@@ -23,7 +26,7 @@ M = {
     'gold': ('#EBB146', 7), 'gold2': ('#C98F35', 6), 'plum': ('#6E3F66', 6), 'plum2': ('#5B3355', 5), 'bow': ('#4A3338', 5), 'leather': ('#855334', 7),
     'shoe': ('#6A4234', 5), 'sole': ('#43291F', 3), 'ink': ('#6B4587', 6), 'feather': ('#FFF0CC', 6), 'paper': ('#F3E3C6', 5),
 }
-f = Figure('dean', M)
+f = Figure('dean', M, ZIP)
 
 
 def inked(material, w, h, spots):

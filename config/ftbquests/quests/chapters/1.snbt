@@ -83,7 +83,7 @@
 		y: -1.2d
 	}, {
 		dependencies: ["1A00000000000001"]
-		description: ["在本部放一塊 Waystone，讓迷路的隊友有地方回來。名字取清楚，順便在地圖上標起來，再用 FTB Chunks 把本部的核心區塊圈好（怎麼圈看第 0 章的「名冊與地盤」）。放好之後，準心對著它看一秒就算數。"]
+		description: ["在本部放一塊 Waystone，讓迷路的隊友有地方回來。名字取清楚，順便在地圖上標起來，再用 FTB Chunks 把本部的核心區塊圈好（怎麼圈看第 0 章的「名冊與地盤」）。放好之後，準心對著它看一秒就算數。", "獎勵有一張探險部櫃台，整隊一張：擺在本部，嚮導就會站到後面。接下來該往哪裡走，問嚮導就好。"]
 		icon: "waystones:waystone"
 		id: "63CCDEBF567E4DB9"
 		rewards: [{
@@ -99,6 +99,11 @@
 			id: "1F00000000000008"
 			type: "xp_levels"
 			xp_levels: 1
+		}, {
+			id: "4F0000000000030B"
+			item: "egsf:guild_counter_exploration"
+			team_reward: true
+			type: "item"
 		}]
 		shape: "circle"
 		size: 0.9d

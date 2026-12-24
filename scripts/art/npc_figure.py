@@ -19,9 +19,13 @@ from PIL import Image
 MODELS = Path('kubejs/assets/egsf/models/item/npc')
 TEXTURES = Path('kubejs/assets/egsf/textures/item/npc')
 D = 4                   # texels per unit
+# A drawing after somebody else's character says so in every model: see kubejs/assets/egsf/credits.txt.
+ZIP = 'Expedition Guild, after a character by ZipZipPipe, CC BY-NC-SA 4.0'
+WHALE = 'Expedition Guild, after Mingyue by Shangshan Wuxing and her maid version by ZipZipPipe, CC BY-NC-SA 4.0'
 SWATCH = 12             # units a swatch is wide and high
 SHEET = 512
 DOWN = 4                # the feet are at -4: a model may not go above 32
+HIGH = {'top': 12}       # what stands on the head (a bun) goes higher: a part of its own, moved down further
 SIDES = {'north': (0, 1), 'south': (0, 1), 'east': (2, 1), 'west': (2, 1), 'up': (0, 2), 'down': (0, 2)}
 
 
@@ -55,8 +59,8 @@ class Face:
 
 
 class Figure:
-    def __init__(self, name, materials):
-        self.name, self.parts = name, {}
+    def __init__(self, name, materials, credit='Expedition Guild'):
+        self.name, self.parts, self.credit = name, {}, credit
         self.sheet = np.zeros((SHEET, SHEET, 4), 'uint8')
         self.x = self.y = self.row = 0
         self.swatches = {}
@@ -101,7 +105,7 @@ class Figure:
                 oy = math.floor(noise(side, len(boxes), part) * (SWATCH - h)) if h < SWATCH - 1 else 0
                 uv = [sx + ox * D, sy + oy * D, sx + (ox + w) * D, sy + (oy + h) * D]
             faces[side] = {'uv': [round(v * 16 / SHEET, 4) for v in uv], 'texture': '#0'}
-        lift = lambda p: [round(p[0], 3), round(p[1] - DOWN, 3), round(p[2], 3)]
+        lift = lambda p: [round(p[0], 3), round(p[1] - HIGH.get(part, DOWN), 3), round(p[2], 3)]
         e = {'from': lift(low), 'to': lift(high), 'faces': faces}
         for v in e['from'] + e['to']:
             assert -16 <= v <= 32, (part, low, high)
@@ -178,7 +182,7 @@ class Figure:
 
     def model(self, part, texture=None):
         t = f'egsf:item/npc/{texture or self.name}'
-        return {'credit': 'Expedition Guild', 'texture_size': [SHEET, SHEET], 'textures': {'0': t, 'particle': t}, 'elements': self.parts[part]}
+        return {'credit': self.credit, 'texture_size': [SHEET, SHEET], 'textures': {'0': t, 'particle': t}, 'elements': self.parts[part]}
 
     def write(self, extra=()):
         """extra: (part, model name, texture name) that differ in the sheet only."""
@@ -207,7 +211,8 @@ class Figure:
         def posed(part, turn=np.eye(3), pivot=(8, 20, 8)):
             pivot = np.array(pivot, float)
             return [dict(e, pose=(turn.tolist(), (pivot - turn @ pivot).tolist())) for e in self.model(part)['elements']]
-        still = sum([posed(p) for p in self.parts if not p.startswith('arm')], [])
+        still = sum([posed(p) for p in self.parts if not p.startswith('arm') and p not in HIGH], [])
+        still += [dict(e, pose=(np.eye(3).tolist(), [0, HIGH[p] - DOWN, 0])) for p in self.parts if p in HIGH for e in self.model(p)['elements']]
         x, y, z = shoulder
         busy = still + posed('arm_right', rot('y', right[1]) @ rot('x', right[0]), (x, y - DOWN, z)) + posed('arm_left', rot('y', -left[1]) @ rot('x', left[0]), (16 - x, y - DOWN, z))
         plain = still + posed('arm_right') + posed('arm_left')

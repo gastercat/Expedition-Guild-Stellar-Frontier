@@ -45,8 +45,10 @@ function gtReceive(player, data) {
   }
   if (!global.EG_TALK_OPEN) return
   const said = gtState.talk ? gtState.talk.line : null
+  const shelf = gtState.talk ? gtState.talk.shelf : null
   gtState.talk = JSON.parse(String(data.getString('talk')))
   gtState.got = Date.now()
+  if (gtState.talk.shelf !== shelf) gtState.page = 0
   if (global.EG_FIGURE_FACE) global.EG_FIGURE_FACE[gtState.talk.who] = gtState.talk.face
   if (gtState.talk.line === said) return
   gtState.lines = null
@@ -160,7 +162,8 @@ function gtRows() {
 
 // The buttons below: what they say and do.
 function gtButtons() {
-  const buttons = [{ text: '聊聊', action: 'talk' }]
+  // in front of a shelf of the shop the first button goes back to all of them
+  const buttons = [gtState.talk.shelf >= 0 ? { text: '返回', action: 'home' } : { text: '聊聊', action: 'talk' }]
   if (gtPages() > 1) buttons.push({ text: `下一頁 ${gtState.page + 1}/${gtPages()}`, action: 'page' })
   buttons.push({ text: '離開', action: 'leave' })
   const wide = (GT_WIDE - 4 * (buttons.length - 1)) / buttons.length
@@ -259,8 +262,10 @@ function gtDrawRow(graphics, mc, row, i, mouse, grown) {
 
 function gtRowNote(row, wait, here) {
   if (row.note) return row.note
-  if (wait > 60) return `${Math.ceil(wait / 60)} 分鐘後再收`
-  if (wait > 0) return `${wait} 秒後再收`
+  const again = row.buy ? '再賣' : '再收'
+  if (wait > 60) return `${Math.ceil(wait / 60)} 分鐘後${again}`
+  if (wait > 0) return `${wait} 秒後${again}`
+  if (row.buy) return row.have >= row.need ? '點一下買' : `還差 ${row.need - row.have} 枚`
   if (row.done) return '點一下領錢'
   if (row.kills) return `打倒 ${row.have} / ${row.need}`
   const count = `${row.have} / ${row.need}`

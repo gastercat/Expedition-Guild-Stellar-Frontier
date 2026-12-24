@@ -3,7 +3,8 @@
 // Put a counter down and the head of that department takes the place behind it
 // (server_scripts/eg_guild_npc.js). Engineering came first, then the reception of
 // the guild hall, the kitchen and the forge (Project Maintainer, 2026-12-23), then
-// the arcane college, the hunting section, the appraiser and the warehouse.
+// the arcane college, the hunting section, the appraiser, the warehouse, the
+// armory, the quartermaster and the exploration section.
 //
 // Models: kubejs/assets/egsf/models/block/guild_counter_<name>_model.json, vanilla
 // textures only. Their front is north: 'cardinal' turns it to the player.
@@ -33,4 +34,7 @@ StartupEvents.registry('block', event => {
   counter('hunt', 0)
   counter('appraisal', 0.7)
   counter('warehouse', 0)
+  counter('armory', 0)
+  counter('quartermaster', 0)
+  counter('exploration', 0.4)
 })

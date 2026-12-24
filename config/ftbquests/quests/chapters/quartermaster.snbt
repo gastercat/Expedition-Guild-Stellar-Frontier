@@ -9,9 +9,15 @@
 	quest_links: [ ]
 	quests: [{
 		dependencies: ["1A0000000000001B"]
-		description: ["軍需處的櫃檯只收星輝幣。上面一排是交易所入門，教你錢包、ATM、玩家交易和拍賣所；下面是商店，跟著章節一排一排開放。合約板收的東西這裡不賣，金蘋果和遺物鑑定這種好東西有限購。"]
+		description: ["軍需處的櫃檯只收星輝幣。上面一排是交易所入門，教你錢包、ATM、玩家交易和拍賣所；下面是商店，跟著章節一排一排開放。合約板收的東西這裡不賣，金蘋果和遺物鑑定這種好東西有限購。獎勵有一張軍需處櫃台：擺在本部，軍需官就會站到後面，當面就能買。"]
 		icon: "minecraft:barrel"
 		id: "4100000000000017"
+		rewards: [{
+			id: "4F00000000000309"
+			item: "egsf:guild_counter_quartermaster"
+			team_reward: true
+			type: "item"
+		}]
 		shape: "octagon"
 		size: 1.6d
 		tasks: [{

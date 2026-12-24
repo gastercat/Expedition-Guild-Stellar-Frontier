@@ -442,6 +442,7 @@ HUNT_DEPARTMENT = ("討伐課", "minecraft:iron_sword",
                    "討伐課的夜班永遠缺人。外面有什麼就打什麼，數字到了就來領錢，不用交屍體。"
                    "獎勵有一張討伐課櫃台：擺在本部，課長就會站到後面，領錢找課長就好。")
 HUNT_COUNTER = ("4F00000000000306", "egsf:guild_counter_hunt")     # 整隊一張，弄丟了可以合成
+QM_COUNTER = ("4F00000000000309", "egsf:guild_counter_quartermaster")
 HUNTS = [
     ("夜班：殭屍", "minecraft:zombie_head", "minecraft:zombie", 30, 2, CH1, "Ch1",
      "30 隻殭屍。據點外圍每天晚上都有，打到天亮差不多就湊滿了。"),
@@ -770,10 +771,11 @@ def build() -> dict[Path, str]:
         qid=qm_q, title="軍需處", icon="minecraft:barrel",
         desc=("軍需處的櫃檯只收星輝幣。上面一排是交易所入門，教你錢包、ATM、玩家交易和拍賣所；"
               "下面是商店，跟著章節一排一排開放。合約板收的東西這裡不賣，"
-              "金蘋果和遺物鑑定這種好東西有限購。"),
+              "金蘋果和遺物鑑定這種好東西有限購。"
+              "獎勵有一張軍需處櫃台：擺在本部，軍需官就會站到後面，當面就能買。"),
         x=0.0, y=-4.4, deps=[ENTRY_AFTER], kind="entry",
         tasks=[checkmark_task(qm_t, "看過軍需處")],
-        rewards=None,
+        rewards=[item_reward(*QM_COUNTER, 1, team=True)],
     ))
     # 版面：左邊「公共櫃檯」、右邊「職業進修」兩塊，一個分類一列。ID 照 SHOP 的順序配，
     # 這裡只決定位置，所以 QM_LAYOUT 的順序可以跟 SHOP 不同。

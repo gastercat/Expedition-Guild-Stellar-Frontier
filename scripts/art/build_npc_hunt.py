@@ -7,6 +7,9 @@ After the Project Maintainer's drawing of 2026-12-24 (not in the repo, the
 script does not read it). The wanted posters of the drawing are in the left
 hand, and lean back a little when that arm is raised by 40.
 
+The character is after one by ZipZipPipe, so this figure is CC BY-NC-SA 4.0 like
+it: kubejs/assets/egsf/credits.txt.
+
 x is left to right as seen from the front, the figure looks to +z (south).
 """
 import sys
@@ -14,7 +17,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, 'scripts/art')
-from npc_figure import D, Face, Figure, rgb  # noqa: E402
+from npc_figure import ZIP, D, Face, Figure, rgb  # noqa: E402
 
 # A little lighter than the drawing: the game darkens the sides of everything.
 M = {
@@ -23,7 +26,7 @@ M = {
     'shirt': ('#FAF1EA', 4), 'wing': ('#54405A', 5), 'wing2': ('#433248', 5), 'leather': ('#6E4837', 6), 'sock': ('#765C5C', 4), 'boot': ('#4A3A4C', 5),
     'sole': ('#352938', 3), 'gem': ('#D83A56', 8), 'paper': ('#F5E4C4', 5), 'paper2': ('#D9BF94', 6),
 }
-f = Figure('hunt', M)
+f = Figure('hunt', M, ZIP)
 
 
 # ---- the face: a grin, and a scar on the left cheek

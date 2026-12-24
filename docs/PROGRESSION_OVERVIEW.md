@@ -115,8 +115,11 @@
 - **討伐課櫃台・課長**（2026-12-24）：合約板的「討伐課公告」整隊送一張（`egsf:guild_counter_hunt`）。合約是擊殺數，窗口顯示打倒幾隻，數字到了點一下領錢。
 - **遺物鑑定所櫃台・鑑定師**（2026-12-24）：「遺物鑑定所」整隊送一張（`egsf:guild_counter_appraisal`），收四種討伐獎章，當場抽飾品。
 - **公會倉庫櫃台・管理員**（2026-12-24）：Ch2「後勤部：攪拌器」整隊送一張（`egsf:guild_counter_warehouse`）。不收貨，列出倉庫與後勤產線現在能做的任務，清單寫在 `NPC_STORES`。
-- 四張都可以合成。
-- 專屬造型：玩家端不畫村民，改畫我們自己的 3D 模型（`eg_guild_figures.js`，client 與 startup 各一份；模型由 `scripts/art/build_npc_<名字>.py` 產生，八位都有）。頭會轉、會眨眼、會呼吸，台詞可以指定表情。畫不出來時會變回村民。
+- **軍械部櫃台・槍匠**（2026-12-24）：「軍械庫：軍械部進駐」整隊送一張（`egsf:guild_counter_armory`），收軍械部的合約。
+- **軍需處櫃台・軍需官**（2026-12-24）：「軍需處」整隊送一張（`egsf:guild_counter_quartermaster`）。窗口先列架子（軍需處章節的分類），再列商品，付星輝幣就買。商品、價錢、限購都讀任務書。要「挑一個」的（配件、補發配給）會翻到任務書去挑。
+- **探險部櫃台・嚮導**（2026-12-24）：Ch1「本部的 Waystone」整隊送一張（`egsf:guild_counter_exploration`）。不收貨，列出現在能去的地方，清單寫在 `NPC_TRAILS`。
+- 每張櫃台都可以合成。
+- 專屬造型：玩家端不畫村民，改畫我們自己的 3D 模型（`eg_guild_figures.js`，client 與 startup 各一份；模型由 `scripts/art/build_npc_<名字>.py` 產生，十一位都有）。頭會轉、會眨眼、會呼吸，台詞可以指定表情。畫不出來時會變回村民。
 - 程式：`kubejs/startup_scripts/eg_guild_counter.js`、`kubejs/server_scripts/eg_guild_npc.js`（`NPC_STAFF` 加一筆就是新部門），窗口在 `eg_guild_talk_scene.js`（client 與 startup 各一份）。
 
 ## 建築兌換（「公會設施」群組）

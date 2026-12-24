@@ -96,9 +96,15 @@
 		y: 0.0d
 	}, {
 		dependencies: ["4500000000000001", "4D00000000000001"]
-		description: ["死者之王打完，軍械部的槍沒地方掛了。在本部騰一間軍械庫，牆上釘一塊穿孔板，軍械部就會搬進來，開始收火藥和彈殼。"]
+		description: ["死者之王打完，軍械部的槍沒地方掛了。在本部騰一間軍械庫，牆上釘一塊穿孔板，軍械部就會搬進來，開始收火藥和彈殼。獎勵有一張軍械部櫃台：擺在本部，槍匠就會站到後面，以後可以當面交貨。"]
 		icon: "tacz:gun_pegboard"
 		id: "4500000000000005"
+		rewards: [{
+			id: "4F0000000000030A"
+			item: "egsf:guild_counter_armory"
+			team_reward: true
+			type: "item"
+		}]
 		shape: "hexagon"
 		size: 1.2d
 		tasks: [{

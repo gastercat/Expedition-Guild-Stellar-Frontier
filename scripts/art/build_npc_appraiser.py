@@ -8,6 +8,9 @@ script does not read it). The crystal of the drawing is in the right hand; the
 small blue spirit floats beside the left shoulder and belongs to the hair, so
 it drifts when the head turns. The lamp stands on the counter.
 
+The character is after one by ZipZipPipe, so this figure is CC BY-NC-SA 4.0 like
+it: kubejs/assets/egsf/credits.txt.
+
 x is left to right as seen from the front, the figure looks to +z (south).
 """
 import sys
@@ -15,7 +18,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, 'scripts/art')
-from npc_figure import D, Face, Figure, rgb  # noqa: E402
+from npc_figure import ZIP, D, Face, Figure, rgb  # noqa: E402
 
 # A little lighter than the drawing: the game darkens the sides of everything.
 M = {
@@ -24,7 +27,7 @@ M = {
     'gold': ('#E6B650', 7), 'gold2': ('#C89A50', 6), 'sand': ('#EAC68E', 5), 'horn': ('#F1E4D8', 5), 'horn2': ('#7550AE', 7), 'horn3': ('#8E68C4', 7),
     'crystal': ('#B07CF0', 10), 'crystal2': ('#9460DC', 9), 'leather': ('#74483F', 6), 'glove': ('#FFFDFB', 3), 'spirit': ('#9CC2F6', 5), 'spirit2': ('#7FA9E8', 5),
 }
-f = Figure('appraiser', M)
+f = Figure('appraiser', M, ZIP)
 
 
 # ---- the face

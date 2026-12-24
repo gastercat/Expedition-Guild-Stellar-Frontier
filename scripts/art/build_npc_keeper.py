@@ -7,12 +7,15 @@ After the Project Maintainer's drawing of 2026-12-24 (not in the repo, the
 script does not read it). The lantern of the drawing is in the right hand
 and stands upright when that arm is raised by 45.
 
+The character is after one by ZipZipPipe, so this figure is CC BY-NC-SA 4.0 like
+it: kubejs/assets/egsf/credits.txt.
+
 x is left to right as seen from the front, the figure looks to +z (south).
 """
 import sys
 
 sys.path.insert(0, 'scripts/art')
-from npc_figure import D, Face, Figure  # noqa: E402
+from npc_figure import ZIP, D, Face, Figure  # noqa: E402
 
 # A little lighter than the drawing: the game darkens the sides of everything.
 M = {
@@ -22,7 +25,7 @@ M = {
     'skirt': ('#75527E', 6), 'skirt2': ('#64456E', 5), 'leather': ('#74492F', 6), 'boot': ('#453959', 4), 'sole': ('#30273F', 3),
     'brass': ('#9C6A35', 6), 'glow': ('#FFE79A', 5), 'gem': ('#B59CF2', 8), 'dark': ('#2A2144', 3),
 }
-f = Figure('keeper', M)
+f = Figure('keeper', M, ZIP)
 
 
 # ---- the face: eyes half shut, and shadows under them
