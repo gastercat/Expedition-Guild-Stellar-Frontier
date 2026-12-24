@@ -92,6 +92,10 @@ UNMAPPED_METHODS = {
         "讀 KubeJS 的 `stack.nbt`（參考 eg_guild_gear_sockets.js 的 gsGunChapter）",
         "2026-12-11 #236，TypeError 叫不到方法",
     ),
+    "getGameTime": (
+        "改用 `level.getTime()`",
+        "2026-12-24 料理增益，TypeError: Cannot find function getGameTime in object ServerLevel",
+    ),
     # 這個不是名稱沒對應：KubeJS 的 getPlayers() 讓 players 變成清單屬性，蓋掉同名的原版方法。
     "players": (
         "改用 `level.getPlayers()`",

@@ -909,6 +909,15 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 實體的 `moveTo(x, y, z, yaw, pitch)` 與 `distanceToSqr(x, y, z)` 找不到方法，用 `setPositionAndRotation` 與自己算的距離。
 - 會轉向的方塊：`event.create(id, 'cardinal')`，模型正面朝北，放下時正面朝玩家。
 
+## 吃東西之後做事（KubeJS `ItemEvents.foodEaten`）
+
+2026-12-25 在本機 server 用一位真人玩家的 client 確認（`eg_guild_dishes.js`）：
+
+- server script 的 `ItemEvents.foodEaten(event => …)`，`event.player`、`event.item.id` 可用。包括 KubeJS 自己註冊的食物。
+- 事件當下食物自己的效果還沒算完，用 `scheduleInTicks(1, …)` 延後一 tick 再加自己的。
+- `player.potionEffects.getActive('minecraft:speed')` 拿得到目前的效果，沒有就是 `null`；移除用 `player.removeEffect('minecraft:speed')`。
+- 遊戲時間用 `level.getTime()`，`getGameTime()` 叫不到。
+
 ## 把一隻生物換成自己的 3D 模型（KubeJS）
 
 2026-12-23 遊戲畫面確認（`eg_guild_figures.js`，client 與 startup 各一份）：

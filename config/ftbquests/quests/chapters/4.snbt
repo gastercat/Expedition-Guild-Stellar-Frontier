@@ -1185,6 +1185,92 @@
 		title: "櫃台：茶涼了"
 		x: 9.0d
 		y: 0.0d
+	}, {
+		dependencies: ["63D174E951A08B2D", "4A00000000000031"]
+		description: ["守夜那口大鍋煮得動，就是慢。深雪盯上了工程部的燃燒室：「牠整天坐在那邊發熱耶！不拿來煮飯，好浪費。」", "帶 4 個黃銅錠來，炊事部跟工程部換一位烈焰人過來，再附一本《烹飪指南》。這條線整條都是選修，手煮的飯一樣好吃，一樣過關。"]
+		hide_dependency_lines: true
+		icon: "create_central_kitchen:cooking_guide"
+		id: "4F00000000000350"
+		rewards: [{
+			id: "4F00000000010500"
+			item: "create:blaze_burner"
+			type: "item"
+		}, {
+			id: "4F00000000010501"
+			item: "create_central_kitchen:cooking_guide"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			consume_items: true
+			count: 4
+			id: "4F00000000020500"
+			item: "create:brass_ingot"
+			title: "交 4 個黃銅錠"
+			type: "item"
+		}]
+		title: "炊事部：會噴火的同事"
+		x: 0.0d
+		y: 6.0d
+	}, {
+		dependencies: ["4F00000000000350"]
+		description: ["把燃燒室放好，拿著《烹飪指南》蹲下對它按右鍵，它就升級成烈焰爐灶。準心對著爐灶看一秒，深雪就當你們報到了。", "鍋子放在爐灶上面就能煮。記得餵牠木炭或煤炭，火越旺煮得越快。直接把肉放在爐灶上煎也行，但是別餵烈焰蛋糕，火太大，食材一放就焦。", "空手對爐灶按右鍵會打開指南，把想煮的菜設定進去。這一步現在用不到，第 5 章的機械臂會照著它拿料。"]
+		hide_dependency_lines: true
+		icon: "create_central_kitchen:blaze_stove"
+		id: "4F00000000000351"
+		rewards: [{
+			id: "4F00000000010510"
+			item: "farmersdelight:cooking_pot"
+			type: "item"
+		}, {
+			count: 2
+			id: "4F00000000010511"
+			item: "farmersdelight:basket"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000020510"
+			observe_type: 0
+			timer: 20L
+			title: "看著烈焰爐灶"
+			to_observe: "create_central_kitchen:blaze_stove"
+			type: "observation"
+		}]
+		title: "炊事部：烈焰爐灶"
+		x: 1.5d
+		y: 6.0d
+	}, {
+		dependencies: ["4F00000000000350"]
+		description: ["三明治最煩的不是做，是做十六個。帶子上排三台機械手，麵包從頭走到尾，一站加一樣：先放熟雞肉，再放高麗菜（或菜葉），最後放胡蘿蔔。順序不能換，做到一半的會變成「半成品」，走到下一站就會繼續。", "拿著食材對準「手」的那一面按右鍵，就能先塞給它。點到側面那個小格子是設過濾，不是餵食。要一直做下去，就用漏斗從旁邊餵。培根三明治和漢堡也能這樣做，JEI 裡查它們就看得到順序。", "做 16 個拿來驗收。炊事部櫃台剛好一直在收雞肉三明治，你懂的。"]
+		hide_dependency_lines: true
+		icon: "create:deployer"
+		id: "4F00000000000352"
+		rewards: [{
+			count: 5
+			id: "4F00000000010520"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000020520"
+			item: "create:deployer"
+			title: "做一台機械手"
+			type: "item"
+		}, {
+			count: 16
+			id: "4F00000000020521"
+			item: "farmersdelight:chicken_sandwich"
+			title: "做 16 個雞肉三明治"
+			type: "item"
+		}]
+		title: "炊事部：三明治產線"
+		x: 3.0d
+		y: 6.0d
 	}]
 	title: "第 4 章：守城演習"
 }

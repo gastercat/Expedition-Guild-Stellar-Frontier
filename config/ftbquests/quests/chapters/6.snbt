@@ -990,6 +990,36 @@
 		title: "櫃台：最底層的抽屜"
 		x: 13.5d
 		y: 0.0d
+	}, {
+		dependencies: ["6D10000000000018", "404FB0539DF1497E"]
+		description: ["接下來要去更遠的地方，三隻龍的份一次備齊。炊事部開出這輩子最大的一張單：48 盒屠龍便當。", "用手做會做到天荒地老。便當的六樣材料丟進工作盆，攪拌器轉一轉，一次就是兩盒：烤培根兩份、高麗菜、番茄、烤馬鈴薯、麵包。培根有燻肉線，菜有收割機，剩下的交給漏斗。", "交貨付 16 枚星輝幣，再還你們 8 盒帶著走。深雪說盒子要記得還。"]
+		hide_dependency_lines: true
+		icon: "egsf:dragon_hunt_bento"
+		id: "4F00000000000355"
+		rewards: [{
+			count: 16
+			id: "4F00000000010550"
+			item: "egsf:star_coin"
+			type: "item"
+		}, {
+			count: 8
+			id: "4F00000000010551"
+			item: "egsf:dragon_hunt_bento"
+			type: "item"
+		}]
+		shape: "diamond"
+		size: 0.95d
+		tasks: [{
+			consume_items: true
+			count: 48
+			id: "4F00000000020550"
+			item: "egsf:dragon_hunt_bento"
+			title: "交出 48 盒屠龍便當"
+			type: "item"
+		}]
+		title: "大訂單：遠征口糧"
+		x: -1.5d
+		y: 1.5d
 	}]
 	title: "第 6 章：龍族的回應"
 }

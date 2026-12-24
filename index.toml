@@ -102,15 +102,15 @@ hash = "f126f09d1141cce763f14400213a21dc0163b0fd0d69cb9de2b01a4abd582ac2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "0d1634fedcf1a029164440aff78afbd1f0793fb1596c27672f51114a1f9d5fdc"
+hash = "5202a23bce8872eb98ddfd86ef2ac7fb874728132c96ce314ebc49e06c95d53c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "6dd77c2d1290ece9b90f8d7a306c7bb80ac7f3502758513fbf3ac98aea9a6cfc"
+hash = "7ada2fdb299da56d07e00850f66c592070982aa3b23521fec54558bbe7a617f5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "2d8286af495c6ab45d40afe857200050e0066cfcb108dd91c2051d5af58503c9"
+hash = "e4ceb06c87561591d44972a2871e6c648be2477204d0e632a894dcaa938ac9f9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -3317,6 +3317,10 @@ file = "kubejs/client_scripts/eg_gear_tier_tooltip.js"
 hash = "e6ab9a55207603f89d34268a36b41ce30f4749decb288f7963db4d34db8a5001"
 
 [[files]]
+file = "kubejs/client_scripts/eg_guild_dishes.js"
+hash = "8bd8367587d2ff638d99f363455e6896c4d7670af4f205be32950468f3b2b93d"
+
+[[files]]
 file = "kubejs/client_scripts/eg_guild_figures.js"
 hash = "8e526567a9d3757edaed4e3cc397497d31d5dbb8876a111a1e99c044f914a843"
 
@@ -4885,6 +4889,10 @@ file = "kubejs/server_scripts/eg_glint_gates.js"
 hash = "b82b9b99edf27a2234ba6aca2aee9170e1a588b095c96d2e4a6d539dab011dcc"
 
 [[files]]
+file = "kubejs/server_scripts/eg_guild_dishes.js"
+hash = "52079e5fb8772134829cb8bbf0c544cc676e91a47b1d0f28bfe89d4653376e79"
+
+[[files]]
 file = "kubejs/server_scripts/eg_guild_errands.js"
 hash = "9c9c0d18640d36103b48c8baac1dfdfce236c20e01d515213924cd55064ea8f4"
 
@@ -5119,6 +5127,10 @@ hash = "1160d2d68261a4163dca163e8a93d7a12cc1073919387b8a014f177cdedb6ea5"
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_counter.js"
 hash = "6a20fdd7fde70c184fc914ab32c341c6ba42b078c69c922544f83d19b685cca3"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_guild_dishes.js"
+hash = "3268bba485b949e53963ae9cf97bda2f193d1354f972aa5241bb0f08559c9a6e"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_figures.js"
@@ -5373,6 +5385,11 @@ metafile = true
 [[files]]
 file = "mods/cosmetic-armor-reworked.pw.toml"
 hash = "cfa8aa9c0437721dab2057c932c9cf8ec3d3a11f672040601305238d13df85e8"
+metafile = true
+
+[[files]]
+file = "mods/create-central-kitchen.pw.toml"
+hash = "674b1efa0d61bd1f422ed674cb8196d06150dc1b79f4e0c4096ddee800b31176"
 metafile = true
 
 [[files]]
