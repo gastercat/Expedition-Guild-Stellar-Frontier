@@ -25,6 +25,7 @@ __pycache__/
 
 # Claude Code session handoff docs (machine-local; do not commit)
 .claude/handoffs/
+.claude/playthroughs/
 .claude/handoff-nudge-state.json
 
 # Dedicated server packs built by .claude/skills/server-pack (local test only)
