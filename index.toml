@@ -82,7 +82,7 @@ hash = "586b3c8594427a3ab79b79f9988862f390420b6114ce13873abb8a7512c6c0aa"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "f7363e4884346d678fa42f827e2aaf10b8e242577cc21cd514e2bc5d0157e289"
+hash = "3f3cd87c856c7636ef9c74d5fcd2396deb74004882b38b51e56fe8eef15cd844"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -138,7 +138,7 @@ hash = "ff3476760a91f262cb99c933579afe866dbeb3dcf952a31b37af0c9ea3c6d6cd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/errands.snbt"
-hash = "1fdb5e65ce79451be8af036e2b6a92bf92f984c3a76abbf190779579b2216c6f"
+hash = "d98082c17459245e31fc2f1d48ded043d66b9597154e6eb7de64c2d4f5f2ccab"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/exchange.snbt"
@@ -151,6 +151,10 @@ hash = "df863b13818e1e51622da92d1281fb48e4e4fb478a95cbad06355213f82dce7e"
 [[files]]
 file = "config/ftbquests/quests/chapters/hall.snbt"
 hash = "ef5bd271d96f9652641761fadf6c58a7fb2613aadbc5cd84f80652731280c5e4"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/hidden_stories.snbt"
+hash = "efc59c1dc22a9ab6c0672f22c7b0c3d0c9204dc3f8ccedad63d622c2ab8f041a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/quartermaster.snbt"
@@ -334,11 +338,11 @@ hash = "c59d21d0ba5648ec7fc2c7c9d17cbaffc826d4fbb49d4f6cc14c4bc87df0dcd5"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "30ff6a65ebf07ed7af35544bf8f4cd80c38bf0e7705f4a99764e967727250924"
+hash = "b2d01c70860e4284617ea5e43e52cdb6d156eede67e64720b3a84488d4202704"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "5762932998b1a4bb45f75edeb87201b905928d4684222407facf687d7b4369fc"
+hash = "c0e0f4268e87839cd09655acf8a5920eea46d5b9ed40233a54215572ad29359f"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_counter_appraisal_model.json"
@@ -2321,6 +2325,18 @@ file = "kubejs/assets/egsf/textures/item/building_voucher.png"
 hash = "55afb56582341098c29392f67975ca8dea20e26becb2338c6fd8bc812c0960c8"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/clockwork_core.png"
+hash = "d58b546db33f58924e3b54d3bba20ab443e1c72901358ecdc1df54670e77b459"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/clockwork_core_glowing.png"
+hash = "d6c6647a7617d6be4cf4c9c02a8e7f7d2fd31bb572ac0fcbc3d3f195842e5c32"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/clockwork_core_ticking.png"
+hash = "c0fed6a0eeb72bb0b5210618c9cd062ad205ceb1f3c0f1f86873e28a4f462592"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/corona_judgment.png"
 hash = "d42a0fe90abf2f2307dbeb3be8d94a4a8272682b5bad0c88d7354c202cc3d7b0"
 
@@ -3279,6 +3295,10 @@ hash = "dcd18bb0f4a87ef803b1394b72b1f1e22d2db9af5f75131815a89520f264d400"
 [[files]]
 file = "kubejs/client_scripts/eg_chinese_bridge_enable.js"
 hash = "3e68be2c1422be22c5248e0a74d11a6eccdd123ae2df7c8d7c4e47d4b4533284"
+
+[[files]]
+file = "kubejs/client_scripts/eg_clockwork_core_jei.js"
+hash = "b1fdf603f67c8a73445be14da0b654fcb1c1b19724af74b9fb7044a251e79a4b"
 
 [[files]]
 file = "kubejs/client_scripts/eg_dragon_soul_tooltip.js"
@@ -4805,6 +4825,10 @@ file = "kubejs/server_scripts/eg_classes.js"
 hash = "5273552c1bb57f2bac0e3744d763982d697f7c750507e151589be52c98206270"
 
 [[files]]
+file = "kubejs/server_scripts/eg_clockwork_core.js"
+hash = "f0d1a0c370454650bced5b569d60e9ad130a45145c084f8935af1a1cc871e1e5"
+
+[[files]]
 file = "kubejs/server_scripts/eg_create_supply.js"
 hash = "a5252f1c0c42b96e78e925d889bb96647f75cccabfe865cfa31caed5565d523e"
 
@@ -4878,7 +4902,7 @@ hash = "bc066414c00573e716bf3ff348e26bea40b321a389ec9becad8d04adefcaafb4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_npc.js"
-hash = "c720de0b5b162774ec785b0f1b174fb29a3f48d3e4403864c2308cc8b712d2e2"
+hash = "0f09b4f531600c3d77911e35f273b6491a23537de743fa7bee8670a851af6cbd"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_rei_hello.js"
@@ -4907,6 +4931,10 @@ hash = "39c0b1d2fdb61066928bb8c1a036653cb5382a6caa9ad0447f48239539d78fd9"
 [[files]]
 file = "kubejs/server_scripts/eg_gunner_weak_point.js"
 hash = "4ea30ddbc7e1618a90f8d255f3696e71e834feb50f128334ba99a166f04f23a8"
+
+[[files]]
+file = "kubejs/server_scripts/eg_hidden_stories.js"
+hash = "44bdc159304eb847c855fd2d22afc8dc5eb58700d98c8d6b87ef089bd61955c7"
 
 [[files]]
 file = "kubejs/server_scripts/eg_invasion_compat.js"
@@ -4966,7 +4994,7 @@ hash = "8efcc759157a083778110ded867a79a7eecbab7f149f7bf9b15820fd7e772d95"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stolen_arms.js"
-hash = "324c4f462034bb888609484d96ace23cb751c47ba1592d957496fdf88cfd322d"
+hash = "1ab1cc825adc5278c06bf773a74e1ab9b63f6461d44e9fead91c1b37aec56c78"
 
 [[files]]
 file = "kubejs/server_scripts/eg_tacz_ammo.js"
@@ -5043,6 +5071,10 @@ hash = "ed8ee58d9b1f853ec050b90323f1ca78d50c0812293c248086df6b9922d4a323"
 [[files]]
 file = "kubejs/startup_scripts/eg_class_item_rarity.js"
 hash = "332a520a25f0df191993169c1cc67b9bc30ad22e6a39f2f17adec0313299dd0b"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_clockwork_core.js"
+hash = "dd78e9fd67dc846ec44e244d1bd092c9536274ce9e2982a89d41ebda30b9ca78"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_corona_staff.js"

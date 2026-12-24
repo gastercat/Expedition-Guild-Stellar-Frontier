@@ -72,6 +72,7 @@ function saOpen(player, held, use) {
   // into the inventory: moving empties it.
   const name = found[0].getDisplayName()
   held.shrink(use.cost)
+  player.stages.add(HS_ARMS)      // eg_hidden_stories.js
   const inventory = player.getInventory()
   let dropped = false
   found.forEach(stack => {

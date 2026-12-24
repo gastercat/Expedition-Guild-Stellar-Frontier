@@ -29,12 +29,12 @@ CHAPTER_ID = "4000000000000009"
 CH2, CH3 = "2A0000000000001D", "3C00000000000001"
 
 
-def keepsake(item, name, lore, color="#E8C66A"):
+def keepsake(item, name, *lore, color="#E8C66A"):
     """帶名字和說明的紀念品，單行 SNBT。
 
     收東西時不看 NBT，所以紀念品不要用合約或別的委託會收的物品，否則會被一起收走。"""
     text = lambda t, c: q('{"text":"' + t + '","color":"' + c + '","italic":false}')
-    return f"{{Count:1,id:{q(item)},tag:{{display:{{Name:{text(name, color)},Lore:[{text(lore, 'gray')}]}}}}}}"
+    return f"{{Count:1,id:{q(item)},tag:{{display:{{Name:{text(name, color)},Lore:[{','.join(text(line, 'gray') for line in lore)}]}}}}}}"
 
 
 def goods(*items):
@@ -50,7 +50,7 @@ ERRANDS = [
         ([], "自己種出來的高麗菜、洋蔥、番茄各 8 個。",
          goods(("farmersdelight:cabbage", 8, "高麗菜"), ("farmersdelight:onion", 8, "洋蔥"), ("farmersdelight:tomato", 8, "番茄")), [(COIN, 2)]),
         ([], "4 碗菜湯，用烹飪鍋煮。", goods(("farmersdelight:vegetable_soup", 4, "菜湯")),
-         [(COIN, 5), (keepsake("farmersdelight:pumpkin_soup", "第 9 天的菜湯", "炊事推薦。真的不是雜草。"), 3)]),
+         [(COIN, 5), (keepsake("farmersdelight:pumpkin_soup", "第 9 天的菜湯", "炊事推薦。真的不是雜草。", "要是那排菜能回到門邊就好了。"), 3)]),
     ]),
     ("編號", "create:wrench", [
         ([CH5], "4 個精密構件。", goods(("create:precision_mechanism", 4, "精密構件")), [(COIN, 3)]),
@@ -90,7 +90,7 @@ ERRANDS = [
     ("有人敲門", "minecraft:lantern", [
         ([CH5], "2 杯熱可可，用烹飪鍋煮。", goods(("farmersdelight:hot_cocoa", 2, "熱可可")), [(COIN, 2)]),
         ([], "天黑以後，待在公會倉庫的櫃台旁邊，不要走開，聽一分鐘。中途離開要重來。", CHECK("陪管理員聽完一分鐘"),
-         [(COIN, 5), (keepsake("minecraft:soul_lantern", "值夜班的提燈", "白天也點著，習慣了。"), 1)]),
+         [(COIN, 5), (keepsake("minecraft:soul_lantern", "值夜班的提燈", "白天也點著，習慣了。", "半夜放在公共箱旁邊，火會斜向門口。"), 1)]),
     ]),
     ("盤點誤差", "minecraft:tripwire_hook", [
         ([CH3], "6 個麵包。", goods(("minecraft:bread", 6, "麵包")), [(COIN, 2), ("minecraft:bread", 6)]),
