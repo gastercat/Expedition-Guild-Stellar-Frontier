@@ -32,5 +32,6 @@
   "egsf.attachment.supernova_prism.name": "Supernova Scatter Prism",
   "egsf.attachment.supernova_prism.desc": "Muzzle: splits the beam into a 50-block fan that sweeps whole crowds, weaker with distance.",
   "egsf.attachment.recoil_wings.name": "Recoil-Vector Wings",
-  "egsf.attachment.recoil_wings.desc": "Stock: firing downwards pushes you the other way, and the landing does not hurt."
+  "egsf.attachment.recoil_wings.desc": "Stock: firing downwards pushes you the other way, and the landing does not hurt.",
+  "tacz.type.egsf_wonder.name": "§dAstral §bEngineering §eWonder"
 }

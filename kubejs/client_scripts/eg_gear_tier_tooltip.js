@@ -106,10 +106,10 @@ function gtTooltipForceLine(meant) {
 }
 
 // The rest of what the guild has to say about it (Project Maintainer, 2026-12-24).
+// Its category, 星界工程奇蹟, is TaCZ's own line: tacz.type.egsf_wonder.name.
 function gtTooltipWonderLines(meant) {
   const line = (label, rest) => Text.of({ text: '', italic: false, extra: [{ text: label, color: GT_TOOLTIP_GRAY }].concat(rest) })
   return [
-    line('類型：', gtTooltipGradient('星界工程奇蹟', [0xC99BFF, 0x7AF5DE, 0xFFE66D])),
     line('建議使用場所：', [{ text: '其他維度', color: GT_TOOLTIP_WHITE }]),
     gtTooltipForceLine(meant),
     Text.of({ text: '「公會不承擔任何因天體消失而產生的賠償責任。」', italic: true, color: GT_TOOLTIP_GRAY })

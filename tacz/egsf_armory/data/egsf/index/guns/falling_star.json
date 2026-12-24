@@ -3,6 +3,6 @@
   "display": "egsf:falling_star_display",
   "data": "egsf:falling_star_data",
   "tooltip": "egsf.gun.falling_star.desc",
-  "type": "mg",
+  "type": "egsf_wonder",
   "sort": 900
 }

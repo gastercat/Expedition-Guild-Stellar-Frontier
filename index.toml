@@ -2978,11 +2978,11 @@ hash = "11ba45ce068439ecc0ad1f40d1bb04e40632e658b57a914337b65008b200c888"
 
 [[files]]
 file = "kubejs/client_scripts/eg_falling_star.js"
-hash = "b510d8e2564060a90cda8eeed922cfd5993d22ced7cf617291b38ec272c9ef27"
+hash = "8fbba61f1aabc8fa2d9b8053d24d5abca168f4c03d510d4ddc315876f148d1c5"
 
 [[files]]
 file = "kubejs/client_scripts/eg_gear_tier_tooltip.js"
-hash = "db5224b831b8c84d1480efce97732d6b3ddc0a12941bdac0e65aff4ce4b1b50e"
+hash = "e6ab9a55207603f89d34268a36b41ce30f4749decb288f7963db4d34db8a5001"
 
 [[files]]
 file = "kubejs/client_scripts/eg_guild_figures.js"
@@ -3658,7 +3658,7 @@ hash = "c96fa82cc878c87597749e424608af8527b03ffa689422cb8b2f90b555efea38"
 
 [[files]]
 file = "kubejs/data/egsf/functions/creative/falling_star.mcfunction"
-hash = "7b04a3317d8e0552236f08754d3b4a97e0eaf4c87ca0b6406833be7eda1c35ed"
+hash = "7e31ccfa185205560c16653a658dff112f0488146f1d33325c2b6de3be98032c"
 
 [[files]]
 file = "kubejs/data/egsf/functions/creative/falling_star_mods.mcfunction"
@@ -3666,7 +3666,7 @@ hash = "7ebbb531f42c09a67bd338214d9f3f23b730dfc92178832fd8d8a729864a0a74"
 
 [[files]]
 file = "kubejs/data/egsf/functions/creative/falling_star_true.mcfunction"
-hash = "b83af1b2e42944a1ae9c0ee763a8dcd5b301650a365efd66efac0fb83a266e7d"
+hash = "50e9a828cb74abad174c0c85f4b257fd676784bb9a05d9b0a9476f19d2ac9114"
 
 [[files]]
 file = "kubejs/data/egsf/functions/death/keep_off.mcfunction"
@@ -4758,7 +4758,7 @@ hash = "022034bdde2d2f81f04181beada913b74bc93ccbfe282b1ba645737d8476d888"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_falling_star.js"
-hash = "afe9c4c6464f52d73ff9b6ccc8aa09950f805710bffda8e0829d26b221454d4b"
+hash = "4b93b64a974bbcfc42b5fd616df9df615e0adccaa7532739d16bede654e48a69"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_frost_staff.js"
@@ -5749,11 +5749,11 @@ hash = "435b4a07be1e45f06f954c23cd7387c775dfc3b4e82d7a485ba10d48fcfffc31"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/en_us.json"
-hash = "81ca63b7368b4cc36b13015ee791e1779e94fef8f9de4b47c5e3d63eb2ed7394"
+hash = "6cd2c8e2e14b04e3d6eea3bc87748fa26c86e998a49b40d4239773863d0ce3d1"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/zh_tw.json"
-hash = "953b6c20406b7f4aacb13c1e82cd26b5c1c1717186117bc0b8cde61366b442b8"
+hash = "1d31ec4e79a75e19167c72f929fd29dc82dce6b2e583c661cdbbbbeb1c1debfb"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/player_animator/falling_star.player_animation.json"
@@ -5989,7 +5989,7 @@ hash = "d62710f1ac9d352a8689be8614197cb3c5184155ce422f5795352c1636d15690"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/index/guns/falling_star.json"
-hash = "4d740794f73792e9dbcf58edb9f03a16d2467dd8d4435fe0c40474babac7291a"
+hash = "694d6870d1fab0e60b2c58505e705dc4cd4ae0e2ecb6daa8ce455452023a3db3"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/index/guns/mg3.json"
