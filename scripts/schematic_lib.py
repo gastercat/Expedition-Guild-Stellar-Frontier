@@ -115,6 +115,7 @@ class Build:
     def __init__(self):
         self.blocks = {}  # {(x, y, z): (name, props)}
         self.nbt = {}     # {(x, y, z): block entity data}
+        self.counters = []  # (x, z) of the places kept for a department counter
 
     def put(self, x, y, z, name, **props):
         self.blocks[(x, y, z)] = (_full(name), props)
@@ -139,6 +140,26 @@ class Build:
     def button(self, x, y, z, facing, name="oak_button"):
         """A button on the side of the block behind it; facing points away from that block."""
         self.put(x, y, z, name, face="wall", facing=facing, powered="false")
+
+    def counter_spot(self, x, z):
+        """A place for a department counter, marked in the floor: blue where the counter goes,
+        bamboo behind it (north) for whoever stands there. The guest comes from the south.
+
+        The counter itself is not in the schematic: a quest gives it, and a second one would put
+        the same person there twice.
+        """
+        self.put(x, 0, z, "blue_concrete")
+        self.put(x, 0, z - 1, "bamboo_planks")
+        for y in (1, 2):
+            for at in (z, z - 1):
+                self.put(x, y, at, "air")
+        self.counters.append((x, z))
+
+    def blocked_counters(self):
+        """Places for a counter where the counter, its person or the guest would not fit."""
+        return [f"{x}, {z}" for x, z in self.counters
+                if any(self.name_at(x, y, at) not in (None, "minecraft:air") for y in (1, 2) for at in (z - 1, z, z + 1, z + 2))
+                or self.name_at(x, 0, z) != "minecraft:blue_concrete" or self.name_at(x, 0, z - 1) != "minecraft:bamboo_planks"]
 
     def beam_end(self, x, y, z, facing):
         """The end of a beam sticking one block out of a wall, capped with a button."""
@@ -238,6 +259,8 @@ class Build:
     def save(self, path):
         loose = self.loose()
         assert not loose, f"{path}: nothing holds " + "; ".join(loose)
+        blocked = self.blocked_counters()
+        assert not blocked, f"{path}: no room for the counter at " + "; ".join(blocked)
         low = [min(p[i] for p in self.blocks) for i in range(3)]
         moved = {tuple(p[i] - low[i] for i in range(3)): v for p, v in self.blocks.items()}
         moved_nbt = {tuple(p[i] - low[i] for i in range(3)): v for p, v in self.nbt.items()}

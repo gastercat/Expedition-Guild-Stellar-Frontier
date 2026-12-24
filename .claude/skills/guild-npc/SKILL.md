@@ -112,7 +112,7 @@ python3 .claude/skills/guild-npc/preview_faces.py <scratchpad>/faces.png <id> re
 - 台詞用口語，一句最多三行（窗口一行約 18 個中文字）。`13_EGSF_Story.md` 只准講一次的句子不要放進來，劇情要掛在對的 `stage` 後面。
 - 開放新章節時，`NPC_CHAPTERS` 要加一筆，每位也看一下要不要多一句台詞。
 
-櫃台用任務發，掛在這個部門開張的那一題，整隊一張（`team_reward: true`）。部門進駐的任務由 `scripts/build_facilities.py` 的 `COUNTERS` 產生；其他任務直接改 SNBT。任務說明補一句櫃台擺在哪、找誰。
+櫃台用任務發，掛在這個部門開張的那一題，整隊一張（`team_reward: true`）。部門進駐的任務由 `scripts/build_facilities.py` 的 `COUNTERS` 產生；其他任務直接改 SNBT。任務說明補一句櫃台擺在哪、找誰。這個部門有兌換用的建築時，在 `scripts/build_<建築>.py` 用 `counter_spot` 留位置，並在 `build_exchange.py` 的描述補一句，不要把櫃台放進藍圖。
 
 ## 6. 懸浮窗口
 

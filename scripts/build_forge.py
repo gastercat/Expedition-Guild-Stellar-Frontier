@@ -225,6 +225,9 @@ def build():
     for x in (west, east):
         b.guild_flag(x, 4, FRONT + 1, "south")
 
+    # ---- place for the forge's counter: at the edge of the smithy, clear of the side doors
+    b.counter_spot(17, 8)
+
     # ---- clear the inside, up to the underside of the roof
     for x in range(1, X1):
         for z in range(1, FRONT + 1):

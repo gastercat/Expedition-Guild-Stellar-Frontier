@@ -119,6 +119,7 @@
 - **軍需處櫃台・軍需官**（2026-12-24）：「軍需處」整隊送一張（`egsf:guild_counter_quartermaster`）。窗口先列架子（軍需處章節的分類），再列商品，付星輝幣就買。商品、價錢、限購都讀任務書。要「挑一個」的（配件、補發配給）會翻到任務書去挑。
 - **探險部櫃台・嚮導**（2026-12-24）：Ch1「本部的 Waystone」整隊送一張（`egsf:guild_counter_exploration`）。不收貨，列出現在能去的地方，清單寫在 `NPC_TRAILS`。
 - 每張櫃台都可以合成。
+- 櫃台跟建築分開：任務送櫃台，「建築兌換」的藍圖只用藍地磚標出建議位置（總部：Rei、軍需官、嚮導；酒館：討伐課長；其他各站自己的部門）。自己蓋房子的人不受影響。
 - 專屬造型：玩家端不畫村民，改畫我們自己的 3D 模型（`eg_guild_figures.js`，client 與 startup 各一份；模型由 `scripts/art/build_npc_<名字>.py` 產生，十一位都有）。頭會轉、會眨眼、會呼吸，台詞可以指定表情。畫不出來時會變回村民。
 - 程式：`kubejs/startup_scripts/eg_guild_counter.js`、`kubejs/server_scripts/eg_guild_npc.js`（`NPC_STAFF` 加一筆就是新部門），窗口在 `eg_guild_talk_scene.js`（client 與 startup 各一份）。
 

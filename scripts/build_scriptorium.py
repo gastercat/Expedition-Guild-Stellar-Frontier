@@ -189,6 +189,9 @@ def build():
             b.put(17, y, z, COPPER)
     b.put(17, 17, 7, "black_concrete")                # lens
 
+    # ---- place for the college's counter: left of the carpet, facing the door
+    b.counter_spot(5, 11)
+
     # ---- clear the inside
     b.air_inside(MID - 1, 1, Z1, MID + 1, 4, Z1)
     b.air_inside(1, 1, 1, X1 - 1, PLATE, Z1 - 1)

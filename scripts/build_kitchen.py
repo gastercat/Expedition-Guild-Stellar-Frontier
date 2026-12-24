@@ -185,6 +185,9 @@ def build():
     b.put(cx, 15, MID, "campfire", facing="north", lit="true", signal_fire="false", waterlogged="false")
     b.put(cx, 16, MID, "air")
 
+    # ---- place for the kitchen's counter: in the hall, seen from the opening
+    b.counter_spot(13, 3)
+
     # ---- clear the inside
     b.air_inside(OPEN[0], 1, Z1, OPEN[1], PLATE - 1, Z1)
     for z in range(1, Z1):
