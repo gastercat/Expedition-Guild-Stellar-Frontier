@@ -632,6 +632,7 @@ function npcRead(quest, data) {
 // A click in the shop: what is said.
 function npcShopClick(player, staff, talk, index) {
   const data = npcData(player)
+  if (talk.pick === 'answer') return staff.hello[0]     // a click on what was shown before the answers
   if (talk.pick) return npcPickClick(player, staff, talk, index, data)
   const shelves = npcShelves(staff, data)
   const shelf = shelves[talk.shelf]
@@ -760,6 +761,8 @@ function npcPages(player, staff, line, talk) {
   const closed = npcClosed(staff, data)
   const head = [npcText(staff.title || staff.name, { bold: true, color: staff.color }), npcText(`\n${closed || line}\n`), npcLink('▶ 聊聊', 'talk', '聽他說兩句')]
   if (closed) return [[''].concat(head)]
+  erPages(player, talk, data).forEach(part => head.push(part))
+  if (talk.pick === 'answer') return [[''].concat(head)]
   if (staff.steps) {
     return [[''].concat(head, npcSteps(staff, player).slice(0, NPC_STEPS).reduce((all, step, i) => all.concat([npcText('\n\n'), npcLink(`▶ ${npcStepName(staff, step.quest)}`, `give ${i}`, '翻到這一題')]), []))]
   }
@@ -773,7 +776,8 @@ function npcPages(player, staff, line, talk) {
 
 function npcShopPages(player, staff, line, talk, data) {
   const rows = npcShopRows(player, staff, talk, data)
-  const pages = [['', npcText(staff.name, { bold: true, color: staff.color }), npcText(`\n${line}\n`), npcLink('▶ 聊聊', 'talk', '聽兩句'), npcText('\n'), npcLink('▶ 返回', 'home', '回到上一層')]]
+  const pages = [['', npcText(staff.name, { bold: true, color: staff.color }), npcText(`\n${line}\n`), npcLink('▶ 聊聊', 'talk', '聽兩句'), npcText('\n'), npcLink('▶ 返回', 'home', '回到上一層')].concat(talk.shelf < 0 ? erPages(player, talk, data) : [])]
+  if (talk.pick === 'answer') return pages
   for (let i = 0; i < rows.length; i += NPC_PER_PAGE * 2) {
     pages.push([''].concat(rows.slice(i, i + NPC_PER_PAGE * 2).reduce((all, row) => all.concat([
       row.wait > 0 ? npcText(row.name, { color: 'gray' }) : npcLink(`▶ ${row.name || row.icon}`, `give ${row.index}`, row.note || '按一下就買'),
@@ -819,11 +823,20 @@ function npcRow(player, data, quest, index) {
   }
 }
 
+// What the window lists: the head's own errand first, then what the counter is for.
+function npcRows(player, staff, talk, data) {
+  const errand = talk.shelf < 0 ? erRows(player, talk, data) : []      // eg_guild_errands.js
+  if (talk.pick === 'answer') return errand
+  if (staff.shop) return errand.concat(npcShopRows(player, staff, talk, data))
+  if (staff.steps) return errand.concat(npcSteps(staff, player).map((step, index) => npcStepRow(staff, step, index)))
+  return errand.concat(npcContracts(staff, data).map((quest, index) => npcRow(player, data, quest, index)))
+}
+
 function npcWindow(player, talk, line, open) {
   const staff = NPC_STAFF[talk.kind]
   const data = npcData(player)
   const closed = npcClosed(staff, data)
-  const rows = closed ? [] : staff.shop ? npcShopRows(player, staff, talk, data) : staff.steps ? npcSteps(staff, player).map((step, index) => npcStepRow(staff, step, index)) : npcContracts(staff, data).map((quest, index) => npcRow(player, data, quest, index))
+  const rows = closed ? [] : npcRows(player, staff, talk, data)
   const place = npcPlace(player.getServer(), talk.key)
   const front = NPC_SIDES[String(place.level.getBlock(place.x, place.y, place.z).properties.facing)] || NPC_SIDES.north
   const spot = npcSpot(place) || { x: place.x + 0.5 - front[0], z: place.z + 0.5 - front[1] }
@@ -831,7 +844,7 @@ function npcWindow(player, talk, line, open) {
   player.sendData('egsf_npc_talk', {
     open: open ? 1 : 0, x: place.x, y: place.y, z: place.z, dx: front[0], dz: front[1],
     back: -(away[0] * front[0] + away[1] * front[1]), right: away[0] * front[1] - away[1] * front[0],
-    talk: JSON.stringify({ name: staff.title || staff.name, who: staff.name, face: closed ? '' : talk.face || '', line: closed || line, rows: rows, shelf: talk.shelf, pick: talk.pick })
+    talk: JSON.stringify({ name: staff.title || staff.name, who: staff.name, face: closed ? '' : talk.face || '', line: closed || line, rows: rows, shelf: talk.pick === 'answer' ? 0 : talk.shelf, pick: talk.pick })
   })
 }
 
@@ -856,8 +869,9 @@ function npcOpen(player, key, kind) {
   npcUnlock(player)
   const idle = staff.shop ? npcShelves(staff, npcData(player)).length === 0 : staff.steps && npcSteps(staff, player).every(step => step.again)
   const own = staff.steps === 'story' ? npcGuard('hello', () => rhHello(player, Date.now())) : null   // eg_guild_rei_hello.js
-  const line = own ? own.text : idle ? staff.done : staff.hello[Math.floor(Math.random() * staff.hello.length)]
-  const talk = { key: key, kind: kind, turn: 0, book: false, seen: false, chat: false, shelf: -1, pick: '', face: own ? own.face : '' }
+  const met = npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => erMeet(player, kind))
+  const line = met ? met.text : own ? own.text : idle ? staff.done : staff.hello[Math.floor(Math.random() * staff.hello.length)]
+  const talk = { key: key, kind: kind, turn: 0, book: false, seen: false, chat: false, shelf: -1, pick: '', face: met ? met.face : own ? own.face : '' }
   npcTalks[String(player.getStringUuid())] = talk
   npcSay(player, talk, line, true)
   npcWaitForWindow(player, talk, line, Date.now())
@@ -883,6 +897,14 @@ function npcTalkOf(player) {
   return String(place.level.getBlock(place.x, place.y, place.z).id) === talk.kind ? talk : null
 }
 
+function npcErrand(player, staff, talk, index) {
+  const said = npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => erClick(player, talk, index))
+  talk.chat = false
+  talk.face = said ? said.face : ''
+  npcSay(player, talk, said ? said.text : staff.hello[0], false)
+  return 1
+}
+
 // From the picks to the shelf, from the shelf to all of them.
 function npcStepBack(talk) {
   if (!talk.pick) talk.shelf = -1
@@ -896,6 +918,7 @@ function npcAnswer(player, action, index) {
     return 0
   }
   const staff = NPC_STAFF[talk.kind]
+  if (action === 'give' && index >= ER_ROW) return npcErrand(player, staff, talk, index)
   if (staff.steps && action === 'give' && npcShowStep(staff, player, index)) return 1
   if (action === 'home') npcStepBack(talk)
   const sold = staff.shop && action === 'give' ? npcShopClick(player, staff, talk, index) : ''

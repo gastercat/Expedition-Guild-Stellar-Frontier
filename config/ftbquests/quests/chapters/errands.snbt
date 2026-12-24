@@ -1,0 +1,1221 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "errands"
+	group: "6F00000000000002"
+	icon: "egsf:star_coin"
+	id: "4000000000000009"
+	order_index: 10
+	quest_links: [ ]
+	quests: [{
+		dependencies: ["2A0000000000001D", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "farmersdelight:wild_cabbages"
+		id: "4E00000000010100"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000010110"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "那一排菜（1／3）：接下"
+		x: 3.0d
+		y: 1.5d
+	}, {
+		dependencies: ["4E00000000010100", "4F00000000000321"]
+		description: ["野生高麗菜、野生洋蔥、野生番茄藤各 2 株。要用剪刀剪，才會整株帶得回來。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "farmersdelight:wild_cabbages"
+		id: "4E00000000010101"
+		rewards: [{
+			count: 2
+			id: "4E00000000010140"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 2L
+			disable_toast: true
+			id: "4E00000000010120"
+			item: "farmersdelight:wild_cabbages"
+			title: "交出 2 個野生高麗菜"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 2L
+			disable_toast: true
+			id: "4E00000000010121"
+			item: "farmersdelight:wild_onions"
+			title: "交出 2 個野生洋蔥"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 2L
+			disable_toast: true
+			id: "4E00000000010122"
+			item: "farmersdelight:wild_tomatoes"
+			title: "交出 2 個野生番茄藤"
+			type: "item"
+		}]
+		title: "那一排菜（1／3）"
+		x: 4.5d
+		y: 1.5d
+	}, {
+		dependencies: ["4E00000000010101", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "farmersdelight:wild_cabbages"
+		id: "4E00000000010200"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000010210"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "那一排菜（2／3）：接下"
+		x: 6.0d
+		y: 1.5d
+	}, {
+		dependencies: ["4E00000000010200", "4F00000000000321"]
+		description: ["自己種出來的高麗菜、洋蔥、番茄各 8 個。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "farmersdelight:wild_cabbages"
+		id: "4E00000000010201"
+		rewards: [{
+			count: 2
+			id: "4E00000000010240"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 8L
+			disable_toast: true
+			id: "4E00000000010220"
+			item: "farmersdelight:cabbage"
+			title: "交出 8 個高麗菜"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 8L
+			disable_toast: true
+			id: "4E00000000010221"
+			item: "farmersdelight:onion"
+			title: "交出 8 個洋蔥"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 8L
+			disable_toast: true
+			id: "4E00000000010222"
+			item: "farmersdelight:tomato"
+			title: "交出 8 個番茄"
+			type: "item"
+		}]
+		title: "那一排菜（2／3）"
+		x: 7.5d
+		y: 1.5d
+	}, {
+		dependencies: ["4E00000000010201", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "farmersdelight:wild_cabbages"
+		id: "4E00000000010300"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000010310"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "那一排菜（3／3）：接下"
+		x: 9.0d
+		y: 1.5d
+	}, {
+		dependencies: ["4E00000000010300", "4F00000000000321"]
+		description: ["4 碗菜湯，用烹飪鍋煮。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "farmersdelight:wild_cabbages"
+		id: "4E00000000010301"
+		rewards: [{
+			count: 5
+			id: "4E00000000010340"
+			item: "egsf:star_coin"
+			type: "item"
+		}, {
+			count: 3
+			id: "4E00000000010341"
+			item: {Count:1,id:"farmersdelight:pumpkin_soup",tag:{display:{Name:"{\"text\":\"第 9 天的菜湯\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"炊事推薦。真的不是雜草。\",\"color\":\"gray\",\"italic\":false}"]}}}
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 4L
+			disable_toast: true
+			id: "4E00000000010320"
+			item: "farmersdelight:vegetable_soup"
+			title: "交出 4 個菜湯"
+			type: "item"
+		}]
+		title: "那一排菜（3／3）"
+		x: 10.5d
+		y: 1.5d
+	}, {
+		dependencies: ["5D00000000000001", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "create:wrench"
+		id: "4E00000000020100"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000020110"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "編號（1／3）：接下"
+		x: 3.0d
+		y: 3.0d
+	}, {
+		dependencies: ["4E00000000020100", "4F00000000000321"]
+		description: ["4 個精密構件。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "create:wrench"
+		id: "4E00000000020101"
+		rewards: [{
+			count: 3
+			id: "4E00000000020140"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 4L
+			disable_toast: true
+			id: "4E00000000020120"
+			item: "create:precision_mechanism"
+			title: "交出 4 個精密構件"
+			type: "item"
+		}]
+		title: "編號（1／3）"
+		x: 4.5d
+		y: 3.0d
+	}, {
+		dependencies: ["4E00000000020101", "6D10000000000015", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "create:wrench"
+		id: "4E00000000020200"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000020210"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "編號（2／3）：接下"
+		x: 6.0d
+		y: 3.0d
+	}, {
+		dependencies: ["4E00000000020200", "4F00000000000321"]
+		description: ["2 組徘徊者供彈機。打贏第 6 章的失竊軍械就有。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "create:wrench"
+		id: "4E00000000020201"
+		rewards: [{
+			count: 3
+			id: "4E00000000020240"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 2L
+			disable_toast: true
+			id: "4E00000000020220"
+			item: "egsf:prowler_feeder"
+			title: "交出 2 個徘徊者供彈機"
+			type: "item"
+		}]
+		title: "編號（2／3）"
+		x: 7.5d
+		y: 3.0d
+	}, {
+		dependencies: ["4E00000000020201", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "create:wrench"
+		id: "4E00000000020300"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000020310"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "編號（3／3）：接下"
+		x: 9.0d
+		y: 3.0d
+	}, {
+		dependencies: ["4E00000000020300", "4F00000000000321"]
+		description: ["1 塊 Create 的剪貼板。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "create:wrench"
+		id: "4E00000000020301"
+		rewards: [{
+			count: 5
+			id: "4E00000000020340"
+			item: "egsf:star_coin"
+			type: "item"
+		}, {
+			id: "4E00000000020341"
+			item: {Count:1,id:"create:goggles",tag:{display:{Name:"{\"text\":\"部長的備用護目鏡\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"鏡片內側用很小的字抄了一串編號。\",\"color\":\"gray\",\"italic\":false}"]}}}
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 1L
+			disable_toast: true
+			id: "4E00000000020320"
+			item: "create:clipboard"
+			title: "交出 1 個剪貼板"
+			type: "item"
+		}]
+		title: "編號（3／3）"
+		x: 10.5d
+		y: 3.0d
+	}, {
+		dependencies: ["2A0000000000001D", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:bell"
+		id: "4E00000000030100"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000030110"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "圖上的字（1／3）：接下"
+		x: 3.0d
+		y: 4.5d
+	}, {
+		dependencies: ["4E00000000030100", "4F00000000000321"]
+		description: ["4 盞燈籠。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:bell"
+		id: "4E00000000030101"
+		rewards: [{
+			count: 2
+			id: "4E00000000030140"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 4L
+			disable_toast: true
+			id: "4E00000000030120"
+			item: "minecraft:lantern"
+			title: "交出 4 個燈籠"
+			type: "item"
+		}]
+		title: "圖上的字（1／3）"
+		x: 4.5d
+		y: 4.5d
+	}, {
+		dependencies: ["4E00000000030101", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:bell"
+		id: "4E00000000030200"
+		rewards: [{
+			id: "4E00000000030230"
+			item: {Count:1,id:"create:empty_schematic",tag:{display:{Name:"{\"text\":\"很舊的圖紙\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"柄長 三十一　刃寬 八　重 十二斤\",\"color\":\"gray\",\"italic\":false}"]}}}
+			type: "item"
+		}]
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000030210"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "圖上的字（2／3）：接下"
+		x: 6.0d
+		y: 4.5d
+	}, {
+		dependencies: ["4E00000000030200", "4F00000000000321"]
+		description: ["先看剛拿到的那張圖紙，再回答柄長是多少。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:bell"
+		id: "4E00000000030201"
+		rewards: [{
+			count: 2
+			id: "4E00000000030240"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000030220"
+			title: "唸對圖紙上的柄長"
+			type: "checkmark"
+		}]
+		title: "圖上的字（2／3）"
+		x: 7.5d
+		y: 4.5d
+	}, {
+		dependencies: ["4E00000000030201", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:bell"
+		id: "4E00000000030300"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000030310"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "圖上的字（3／3）：接下"
+		x: 9.0d
+		y: 4.5d
+	}, {
+		dependencies: ["4E00000000030300", "4F00000000000321"]
+		description: ["1 支望遠鏡。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:bell"
+		id: "4E00000000030301"
+		rewards: [{
+			count: 5
+			id: "4E00000000030340"
+			item: "egsf:star_coin"
+			type: "item"
+		}, {
+			id: "4E00000000030341"
+			item: {Count:1,id:"minecraft:bell",tag:{display:{Name:"{\"text\":\"聽得出好壞的鈴\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"老師傅敲一下，就知道是什麼鐵。\",\"color\":\"gray\",\"italic\":false}"]}}}
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 1L
+			disable_toast: true
+			id: "4E00000000030320"
+			item: "minecraft:spyglass"
+			title: "交出 1 個望遠鏡"
+			type: "item"
+		}]
+		title: "圖上的字（3／3）"
+		x: 10.5d
+		y: 4.5d
+	}, {
+		dependencies: ["3C00000000000001", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:writable_book"
+		id: "4E00000000040100"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000040110"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "同一個字（1／3）：接下"
+		x: 3.0d
+		y: 6.0d
+	}, {
+		dependencies: ["4E00000000040100", "4F00000000000321"]
+		description: ["4 個書櫃。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:writable_book"
+		id: "4E00000000040101"
+		rewards: [{
+			count: 2
+			id: "4E00000000040140"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 4L
+			disable_toast: true
+			id: "4E00000000040120"
+			item: "minecraft:bookshelf"
+			title: "交出 4 個書櫃"
+			type: "item"
+		}]
+		title: "同一個字（1／3）"
+		x: 4.5d
+		y: 6.0d
+	}, {
+		dependencies: ["4E00000000040101", "4D00000000000001", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:writable_book"
+		id: "4E00000000040200"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000040210"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "同一個字（2／3）：接下"
+		x: 6.0d
+		y: 6.0d
+	}, {
+		dependencies: ["4E00000000040200", "4F00000000000321"]
+		description: ["2 本附魔書，哪一種都可以。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:writable_book"
+		id: "4E00000000040201"
+		rewards: [{
+			count: 3
+			id: "4E00000000040240"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 2L
+			disable_toast: true
+			id: "4E00000000040220"
+			item: "minecraft:enchanted_book"
+			title: "交出 2 個附魔書"
+			type: "item"
+		}]
+		title: "同一個字（2／3）"
+		x: 7.5d
+		y: 6.0d
+	}, {
+		dependencies: ["4E00000000040201", "6D10000000000015", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:writable_book"
+		id: "4E00000000040300"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000040310"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "同一個字（3／3）：接下"
+		x: 9.0d
+		y: 6.0d
+	}, {
+		dependencies: ["4E00000000040300", "4F00000000000321"]
+		description: ["說說看你覺得那個字像什麼。沒有標準答案。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:writable_book"
+		id: "4E00000000040301"
+		rewards: [{
+			count: 5
+			id: "4E00000000040340"
+			item: "egsf:star_coin"
+			type: "item"
+		}, {
+			id: "4E00000000040341"
+			item: {Count:1,id:"minecraft:feather",tag:{display:{Name:"{\"text\":\"洗不掉墨水的羽毛筆\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"院長說送你，其實是找到更好寫的了。\",\"color\":\"gray\",\"italic\":false}"]}}}
+			type: "item"
+		}]
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000040320"
+			title: "說出你的看法"
+			type: "checkmark"
+		}]
+		title: "同一個字（3／3）"
+		x: 10.5d
+		y: 6.0d
+	}, {
+		dependencies: ["4D00000000000001", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:gold_nugget"
+		id: "4E00000000050100"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000050110"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "第十二顆（1／2）：接下"
+		x: 3.0d
+		y: 7.5d
+	}, {
+		dependencies: ["4E00000000050100", "4F00000000000321"]
+		description: ["去公會倉庫的櫃台，問管理員有沒有看到那顆彈殼。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:gold_nugget"
+		id: "4E00000000050101"
+		rewards: [{
+			count: 2
+			id: "4E00000000050140"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000050120"
+			title: "問過管理員"
+			type: "checkmark"
+		}]
+		title: "第十二顆（1／2）"
+		x: 4.5d
+		y: 7.5d
+	}, {
+		dependencies: ["4E00000000050101", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:gold_nugget"
+		id: "4E00000000050200"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000050210"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "第十二顆（2／2）：接下"
+		x: 6.0d
+		y: 7.5d
+	}, {
+		dependencies: ["4E00000000050200", "4F00000000000321"]
+		description: ["去炊事部的櫃台找深雪，把彈殼要回來。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:gold_nugget"
+		id: "4E00000000050201"
+		rewards: [{
+			count: 5
+			id: "4E00000000050240"
+			item: "egsf:star_coin"
+			type: "item"
+		}, {
+			id: "4E00000000050241"
+			item: {Count:1,id:"minecraft:gold_nugget",tag:{display:{Name:"{\"text\":\"第十二顆\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"有一點點湯的味道。\",\"color\":\"gray\",\"italic\":false}"]}}}
+			type: "item"
+		}]
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000050220"
+			title: "問過深雪"
+			type: "checkmark"
+		}]
+		title: "第十二顆（2／2）"
+		x: 7.5d
+		y: 7.5d
+	}, {
+		dependencies: ["3C00000000000001", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:honey_bottle"
+		id: "4E00000000060100"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000060110"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "只是小傷（1／2）：接下"
+		x: 3.0d
+		y: 9.0d
+	}, {
+		dependencies: ["4E00000000060100", "4F00000000000321"]
+		description: ["打倒 15 隻蜘蛛。隊友打的也算。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:honey_bottle"
+		id: "4E00000000060101"
+		rewards: [{
+			count: 3
+			id: "4E00000000060140"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			disable_toast: true
+			entity: "minecraft:spider"
+			id: "4E00000000060120"
+			title: "打倒 15 隻蜘蛛"
+			type: "kill"
+			value: 15L
+		}]
+		title: "只是小傷（1／2）"
+		x: 4.5d
+		y: 9.0d
+	}, {
+		dependencies: ["4E00000000060101", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:honey_bottle"
+		id: "4E00000000060200"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000060210"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "只是小傷（2／2）：接下"
+		x: 6.0d
+		y: 9.0d
+	}, {
+		dependencies: ["4E00000000060200", "4F00000000000321"]
+		description: ["8 塊白色羊毛和 2 瓶蜂蜜。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:honey_bottle"
+		id: "4E00000000060201"
+		rewards: [{
+			count: 5
+			id: "4E00000000060240"
+			item: "egsf:star_coin"
+			type: "item"
+		}, {
+			id: "4E00000000060241"
+			item: {Count:1,id:"farmersdelight:canvas",tag:{display:{Name:"{\"text\":\"勇敢獎狀\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"茲證明：這真的只是小傷。寫在包紮剩下的布上。\",\"color\":\"gray\",\"italic\":false}"]}}}
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 8L
+			disable_toast: true
+			id: "4E00000000060220"
+			item: "minecraft:white_wool"
+			title: "交出 8 個白色羊毛"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 2L
+			disable_toast: true
+			id: "4E00000000060221"
+			item: "minecraft:honey_bottle"
+			title: "交出 2 個蜂蜜瓶"
+			type: "item"
+		}]
+		title: "只是小傷（2／2）"
+		x: 7.5d
+		y: 9.0d
+	}, {
+		dependencies: ["3C00000000000001", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:decorated_pot"
+		id: "4E00000000070100"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000070110"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "本來就是兩半（1／3）：接下"
+		x: 3.0d
+		y: 10.5d
+	}, {
+		dependencies: ["4E00000000070100", "4F00000000000321"]
+		description: ["4 顆史萊姆球。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:decorated_pot"
+		id: "4E00000000070101"
+		rewards: [{
+			count: 2
+			id: "4E00000000070140"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 4L
+			disable_toast: true
+			id: "4E00000000070120"
+			item: "minecraft:slime_ball"
+			title: "交出 4 個史萊姆球"
+			type: "item"
+		}]
+		title: "本來就是兩半（1／3）"
+		x: 4.5d
+		y: 10.5d
+	}, {
+		dependencies: ["4E00000000070101", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:decorated_pot"
+		id: "4E00000000070200"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000070210"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "本來就是兩半（2／3）：接下"
+		x: 6.0d
+		y: 10.5d
+	}, {
+		dependencies: ["4E00000000070200", "4F00000000000321"]
+		description: ["4 個金錠。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:decorated_pot"
+		id: "4E00000000070201"
+		rewards: [{
+			count: 3
+			id: "4E00000000070240"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 4L
+			disable_toast: true
+			id: "4E00000000070220"
+			item: "minecraft:gold_ingot"
+			title: "交出 4 個金錠"
+			type: "item"
+		}]
+		title: "本來就是兩半（2／3）"
+		x: 7.5d
+		y: 10.5d
+	}, {
+		dependencies: ["4E00000000070201", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:decorated_pot"
+		id: "4E00000000070300"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000070310"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "本來就是兩半（3／3）：接下"
+		x: 9.0d
+		y: 10.5d
+	}, {
+		dependencies: ["4E00000000070300", "4F00000000000321"]
+		description: ["3 朵矢車菊。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:decorated_pot"
+		id: "4E00000000070301"
+		rewards: [{
+			count: 5
+			id: "4E00000000070340"
+			item: "egsf:star_coin"
+			type: "item"
+		}, {
+			id: "4E00000000070341"
+			item: {Count:1,id:"minecraft:decorated_pot",tag:{display:{Name:"{\"text\":\"本來就是兩半的花瓶\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"站在對的角度，就看不出來。\",\"color\":\"gray\",\"italic\":false}"]}}}
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 3L
+			disable_toast: true
+			id: "4E00000000070320"
+			item: "minecraft:cornflower"
+			title: "交出 3 個矢車菊"
+			type: "item"
+		}]
+		title: "本來就是兩半（3／3）"
+		x: 10.5d
+		y: 10.5d
+	}, {
+		dependencies: ["5D00000000000001", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:lantern"
+		id: "4E00000000080100"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000080110"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "有人敲門（1／2）：接下"
+		x: 3.0d
+		y: 12.0d
+	}, {
+		dependencies: ["4E00000000080100", "4F00000000000321"]
+		description: ["2 杯熱可可，用烹飪鍋煮。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:lantern"
+		id: "4E00000000080101"
+		rewards: [{
+			count: 2
+			id: "4E00000000080140"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 2L
+			disable_toast: true
+			id: "4E00000000080120"
+			item: "farmersdelight:hot_cocoa"
+			title: "交出 2 個熱可可"
+			type: "item"
+		}]
+		title: "有人敲門（1／2）"
+		x: 4.5d
+		y: 12.0d
+	}, {
+		dependencies: ["4E00000000080101", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:lantern"
+		id: "4E00000000080200"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000080210"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "有人敲門（2／2）：接下"
+		x: 6.0d
+		y: 12.0d
+	}, {
+		dependencies: ["4E00000000080200", "4F00000000000321"]
+		description: ["天黑以後，待在公會倉庫的櫃台旁邊，不要走開，聽一分鐘。中途離開要重來。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:lantern"
+		id: "4E00000000080201"
+		rewards: [{
+			count: 5
+			id: "4E00000000080240"
+			item: "egsf:star_coin"
+			type: "item"
+		}, {
+			id: "4E00000000080241"
+			item: {Count:1,id:"minecraft:soul_lantern",tag:{display:{Name:"{\"text\":\"值夜班的提燈\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"白天也點著，習慣了。\",\"color\":\"gray\",\"italic\":false}"]}}}
+			type: "item"
+		}]
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000080220"
+			title: "陪管理員聽完一分鐘"
+			type: "checkmark"
+		}]
+		title: "有人敲門（2／2）"
+		x: 7.5d
+		y: 12.0d
+	}, {
+		dependencies: ["3C00000000000001", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:tripwire_hook"
+		id: "4E00000000090100"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000090110"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "盤點誤差（1／2）：接下"
+		x: 3.0d
+		y: 13.5d
+	}, {
+		dependencies: ["4E00000000090100", "4F00000000000321"]
+		description: ["6 個麵包。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:tripwire_hook"
+		id: "4E00000000090101"
+		rewards: [{
+			count: 2
+			id: "4E00000000090140"
+			item: "egsf:star_coin"
+			type: "item"
+		}, {
+			count: 6
+			id: "4E00000000090141"
+			item: "minecraft:bread"
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 6L
+			disable_toast: true
+			id: "4E00000000090120"
+			item: "minecraft:bread"
+			title: "交出 6 個麵包"
+			type: "item"
+		}]
+		title: "盤點誤差（1／2）"
+		x: 4.5d
+		y: 13.5d
+	}, {
+		dependencies: ["4E00000000090101", "4D00000000000001", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:tripwire_hook"
+		id: "4E00000000090200"
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000090210"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "盤點誤差（2／2）：接下"
+		x: 6.0d
+		y: 13.5d
+	}, {
+		dependencies: ["4E00000000090200", "4F00000000000321"]
+		description: ["決定那六份補給要怎麼辦。沒有標準答案。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:tripwire_hook"
+		id: "4E00000000090201"
+		rewards: [{
+			count: 5
+			id: "4E00000000090240"
+			item: "egsf:star_coin"
+			type: "item"
+		}, {
+			id: "4E00000000090241"
+			item: {Count:1,id:"minecraft:tripwire_hook",tag:{display:{Name:"{\"text\":\"第三十二把鑰匙\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"帳上沒有這一把。\",\"color\":\"gray\",\"italic\":false}"]}}}
+			type: "item"
+		}]
+		tasks: [{
+			disable_toast: true
+			id: "4E00000000090220"
+			title: "說出你的決定"
+			type: "checkmark"
+		}]
+		title: "盤點誤差（2／2）"
+		x: 7.5d
+		y: 13.5d
+	}, {
+		dependencies: ["3C00000000000001", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:map"
+		id: "4E000000000A0100"
+		tasks: [{
+			disable_toast: true
+			id: "4E000000000A0110"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "印壞的那一頁（1／3）：接下"
+		x: 3.0d
+		y: 15.0d
+	}, {
+		dependencies: ["4E000000000A0100", "4F00000000000321"]
+		description: ["找一座村莊和一座廢棄礦坑，站進去就算。接下之後才開始算。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:map"
+		id: "4E000000000A0101"
+		rewards: [{
+			count: 3
+			id: "4E000000000A0140"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			disable_toast: true
+			id: "4E000000000A0120"
+			structure: "#minecraft:village"
+			title: "走進村莊"
+			type: "structure"
+		}, {
+			disable_toast: true
+			id: "4E000000000A0121"
+			structure: "minecraft:mineshaft"
+			title: "走進廢棄礦坑"
+			type: "structure"
+		}]
+		title: "印壞的那一頁（1／3）"
+		x: 4.5d
+		y: 15.0d
+	}, {
+		dependencies: ["4E000000000A0101", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:map"
+		id: "4E000000000A0200"
+		tasks: [{
+			disable_toast: true
+			id: "4E000000000A0210"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "印壞的那一頁（2／3）：接下"
+		x: 6.0d
+		y: 15.0d
+	}, {
+		dependencies: ["4E000000000A0200", "4F00000000000321"]
+		description: ["去一趟下界。接下之後才開始算。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:map"
+		id: "4E000000000A0201"
+		rewards: [{
+			count: 2
+			id: "4E000000000A0240"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		tasks: [{
+			dimension: "minecraft:the_nether"
+			disable_toast: true
+			id: "4E000000000A0220"
+			title: "進入下界"
+			type: "dimension"
+		}]
+		title: "印壞的那一頁（2／3）"
+		x: 7.5d
+		y: 15.0d
+	}, {
+		dependencies: ["4E000000000A0201", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:map"
+		id: "4E000000000A0300"
+		tasks: [{
+			disable_toast: true
+			id: "4E000000000A0310"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "印壞的那一頁（3／3）：接下"
+		x: 9.0d
+		y: 15.0d
+	}, {
+		dependencies: ["4E000000000A0300", "4F00000000000321"]
+		description: ["8 張紙。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:map"
+		id: "4E000000000A0301"
+		rewards: [{
+			count: 5
+			id: "4E000000000A0340"
+			item: "egsf:star_coin"
+			type: "item"
+		}, {
+			id: "4E000000000A0341"
+			item: {Count:1,id:"minecraft:paper",tag:{display:{Name:"{\"text\":\"少一頁的地圖\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"目錄上有第十三頁，裡面沒有。\",\"color\":\"gray\",\"italic\":false}"]}}}
+			type: "item"
+		}]
+		tasks: [{
+			consume_items: true
+			count: 8L
+			disable_toast: true
+			id: "4E000000000A0320"
+			item: "minecraft:paper"
+			title: "交出 8 個紙"
+			type: "item"
+		}]
+		title: "印壞的那一頁（3／3）"
+		x: 10.5d
+		y: 15.0d
+	}, {
+		dependencies: ["4E00000000010301", "4E00000000020301", "4E00000000030301", "4E00000000040301", "4E00000000050201", "4E00000000060201", "4E00000000070301", "4E00000000080201", "4E00000000090201", "4E000000000A0301", "4F00000000000321"]
+		description: ["跟櫃台的人聊過才會接下。"]
+		disable_toast: true
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "farmersdelight:apple_cider"
+		id: "4E000000000B0100"
+		tasks: [{
+			disable_toast: true
+			id: "4E000000000B0110"
+			title: "聽完了"
+			type: "checkmark"
+		}]
+		title: "一杯茶：接下"
+		x: 3.0d
+		y: 16.5d
+	}, {
+		dependencies: ["4E000000000B0100", "4F00000000000321"]
+		description: ["坐下來，把茶喝了。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "farmersdelight:apple_cider"
+		id: "4E000000000B0101"
+		rewards: [{
+			count: 10
+			id: "4E000000000B0140"
+			item: "egsf:star_coin"
+			type: "item"
+		}, {
+			id: "4E000000000B0141"
+			item: {Count:1,id:"farmersdelight:apple_cider",tag:{display:{Name:"{\"text\":\"還熱著的茶\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"這次沒有放涼。\",\"color\":\"gray\",\"italic\":false}"]}}}
+			type: "item"
+		}]
+		tasks: [{
+			disable_toast: true
+			id: "4E000000000B0120"
+			title: "喝茶"
+			type: "checkmark"
+		}]
+		title: "一杯茶"
+		x: 4.5d
+		y: 16.5d
+	}]
+	title: "個人委託"
+}

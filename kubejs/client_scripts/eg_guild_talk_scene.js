@@ -26,6 +26,7 @@ const GT_PLATE = 0xB0141220 | 0
 const GT_PLATE_HOVER = 0xD0263A66 | 0
 const GT_PLATE_SAY = 0xC80E0C18 | 0
 const GT_PLATE_TIP = 0xE80E0C18 | 0
+const GT_PLATE_ERRAND = 0xB82C2140 | 0    // the head's own errand, above the rest
 const GT_EDGE = 0xFF8A6A1F | 0
 const GT_EDGE_HOVER = 0xFFFFD166 | 0
 const GT_EDGE_DIM = 0xFF3A3A48 | 0
@@ -271,9 +272,9 @@ function gtDrawRow(graphics, mc, row, i, mouse, grown) {
   const here = wait === 0 && gtInside(mouse, GT_LEFT, y, GT_WIDE, GT_ROW.high)
   const ready = row.done || row.have >= row.need
   gtMoved(graphics, i + 1, grown, () => {
-    gtPlate(graphics, GT_LEFT, y, GT_WIDE, GT_ROW.high, here ? GT_PLATE_HOVER : GT_PLATE, here ? GT_EDGE_HOVER : wait > 0 ? GT_EDGE_DIM : GT_EDGE)
+    gtPlate(graphics, GT_LEFT, y, GT_WIDE, GT_ROW.high, here ? GT_PLATE_HOVER : row.errand ? GT_PLATE_ERRAND : GT_PLATE, here || row.errand ? GT_EDGE_HOVER : wait > 0 ? GT_EDGE_DIM : GT_EDGE)
     gtItem(graphics, row.icon, GT_LEFT + 6, y + 5, 1, row.tag)
-    gtText(graphics, mc, gtName(row), GT_LEFT + 28, y + 5, wait > 0 ? GT_GRAY : GT_WHITE)
+    gtText(graphics, mc, gtName(row), GT_LEFT + 28, y + 5, wait > 0 ? GT_GRAY : row.errand ? GT_GOLD : GT_WHITE)
     gtText(graphics, mc, gtRowNote(row, wait, here), GT_LEFT + 28, y + 15, wait > 0 ? GT_GRAY : ready ? GT_GREEN : GT_GRAY)
     row.pay.forEach((pay, k) => gtDrawPay(graphics, mc, pay, GT_LEFT + GT_WIDE - 40 - k * 36, y + 5))
   })

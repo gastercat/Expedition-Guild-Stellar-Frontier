@@ -115,6 +115,15 @@ python3 .claude/skills/guild-npc/preview_faces.py <scratchpad>/faces.png <id> re
 
 櫃台用任務發，掛在這個部門開張的那一題，整隊一張（`team_reward: true`）。部門進駐的任務由 `scripts/build_facilities.py` 的 `COUNTERS` 產生；其他任務直接改 SNBT。任務說明補一句櫃台擺在哪、找誰。這個部門有兌換用的建築時，在 `scripts/build_<建築>.py` 用 `counter_spot` 留位置，並在 `build_exchange.py` 的描述補一句，不要把櫃台放進藍圖。
 
+### 個人委託
+
+每位 NPC 一條 2 到 3 段的小故事。新的 NPC 也要有一條。
+
+- `scripts/build_errands.py` 的 `ERRANDS`：前置、說明、要交的東西、獎勵。`eg_guild_errands.js` 的 `ER_ERRANDS`：`way`（`goods` 交貨、`go` 擊殺或地點、`ask` 問別的 NPC、`pick` 選答案、`watch` 守夜、`gift` 收禮）和台詞。段數兩邊要一樣，編號用過就不要改。
+- 收東西不看 NBT：紀念品不要用合約或委託會收的物品，否則會被一起收走。
+- 至少一半要溫暖或好笑。故事照 `13` §7，新定下來的事寫回去。
+- 測試時每一段都要跑過：先接、空手點、交貨、領獎，再換下一段。
+
 ## 6. 懸浮窗口
 
 加新 NPC 不用動窗口。要改版面時：

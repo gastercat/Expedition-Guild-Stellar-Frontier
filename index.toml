@@ -137,6 +137,10 @@ file = "config/ftbquests/quests/chapters/contracts.snbt"
 hash = "ff3476760a91f262cb99c933579afe866dbeb3dcf952a31b37af0c9ea3c6d6cd"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/errands.snbt"
+hash = "1fdb5e65ce79451be8af036e2b6a92bf92f984c3a76abbf190779579b2216c6f"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/exchange.snbt"
 hash = "9289c150aa0ba8c97fb7b42f0607e74ee19289ffc29abe2e16ee423f6fb15765"
 
@@ -3298,7 +3302,7 @@ hash = "8e526567a9d3757edaed4e3cc397497d31d5dbb8876a111a1e99c044f914a843"
 
 [[files]]
 file = "kubejs/client_scripts/eg_guild_talk_scene.js"
-hash = "dbf70dafe5526538fb02eb8e8446afb26bbb16ceef39eeac759e450daa59dc23"
+hash = "80566435d0f357bcbde8ba29d6f0c13b270439a3ef05fa052c6aaf25400b648e"
 
 [[files]]
 file = "kubejs/client_scripts/eg_lc_simplify.js"
@@ -4857,6 +4861,10 @@ file = "kubejs/server_scripts/eg_glint_gates.js"
 hash = "b82b9b99edf27a2234ba6aca2aee9170e1a588b095c96d2e4a6d539dab011dcc"
 
 [[files]]
+file = "kubejs/server_scripts/eg_guild_errands.js"
+hash = "9c9c0d18640d36103b48c8baac1dfdfce236c20e01d515213924cd55064ea8f4"
+
+[[files]]
 file = "kubejs/server_scripts/eg_guild_gear_affix_lock.js"
 hash = "f80c147fc6eb64d0bce4910459ca8eafa609b4ccbd48ad8459c0db4664e677aa"
 
@@ -4870,7 +4878,7 @@ hash = "bc066414c00573e716bf3ff348e26bea40b321a389ec9becad8d04adefcaafb4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_npc.js"
-hash = "5a8aa4d31719f9ffeb3e358ac61785c5ef7adb0ac03807b8c39a1f98361dd46d"
+hash = "c720de0b5b162774ec785b0f1b174fb29a3f48d3e4403864c2308cc8b712d2e2"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_rei_hello.js"
