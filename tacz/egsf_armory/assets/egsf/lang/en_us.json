@@ -28,5 +28,9 @@
   "egsf.attachment.pierce_bolt_case.desc": "5 bolts that do not burst. Heavier and deeper: each hit takes 5% of the armor, up to five times. With charge, each bolt spends one for 40% more damage.",
   "egsf.gun.falling_star.name": "Heavenly Judgment · Falling Star",
   "egsf.gun.falling_star.desc": "The one that fell from orbit. The guild carried it home. Look behind you before you fire.",
-  "egsf.ammo.star_core.name": "Orbital Star Core"
+  "egsf.ammo.star_core.name": "Orbital Star Core",
+  "egsf.attachment.supernova_prism.name": "Supernova Scatter Prism",
+  "egsf.attachment.supernova_prism.desc": "Muzzle: splits the beam into a 50-block fan that sweeps whole crowds, weaker with distance.",
+  "egsf.attachment.recoil_wings.name": "Recoil-Vector Wings",
+  "egsf.attachment.recoil_wings.desc": "Stock: firing downwards pushes you the other way, and the landing does not hurt."
 }

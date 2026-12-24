@@ -28,5 +28,9 @@
   "egsf.attachment.pierce_bolt_case.desc": "一匣 5 發，不會爆炸。箭頭更重，穿得更深，每中一箭護甲少 5%，最多疊 5 層。有充能時每發用 1 格，傷害再加四成。",
   "egsf.gun.falling_star.name": "天穹裁決 · 墜星",
   "egsf.gun.falling_star.desc": "從軌道上掉下來，被公會扛回來的那一顆。開火前先看看後面有沒有人。",
-  "egsf.ammo.star_core.name": "軌道星核"
+  "egsf.ammo.star_core.name": "軌道星核",
+  "egsf.attachment.supernova_prism.name": "超新星擴散稜鏡",
+  "egsf.attachment.supernova_prism.desc": "槍口：光束散成 50 格的扇形，一次掃過整群怪，越遠越弱。",
+  "egsf.attachment.recoil_wings.name": "反衝向量噴射翼",
+  "egsf.attachment.recoil_wings.desc": "槍托：槍口朝下照射時，把你往反方向一路推出去，落地不會受傷。"
 }

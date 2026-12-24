@@ -104,6 +104,33 @@
           ]
         },
         {
+          "name": "refit_muzzle_view",
+          "parent": "views",
+          "pivot": [
+            20,
+            6,
+            2
+          ]
+        },
+        {
+          "name": "refit_stock_view",
+          "parent": "views",
+          "pivot": [
+            20,
+            6,
+            2
+          ]
+        },
+        {
+          "name": "stock_pos",
+          "parent": "root",
+          "pivot": [
+            0,
+            8,
+            4
+          ]
+        },
+        {
           "name": "camera",
           "pivot": [
             1.5,

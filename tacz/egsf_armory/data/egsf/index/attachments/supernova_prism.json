@@ -1,0 +1,8 @@
+{
+  "name": "egsf.attachment.supernova_prism.name",
+  "tooltip": "egsf.attachment.supernova_prism.desc",
+  "display": "egsf:supernova_prism_display",
+  "data": "egsf:supernova_prism_data",
+  "type": "muzzle",
+  "sort": 900
+}

@@ -35,7 +35,8 @@ art by Rena.
   Maintainer, 2026-12-24: it should unfold, and look alive): the barrel is an
   upper and a lower half, and each of them a telescope: a base (rail), five
   tubes and the muzzle; gears, scope, pistons and keel sit on the hull; two accelerator
-  rings float round the barrel. Joint, wheel, wings and thrusters turn together
+  rings float round the barrel. prism and kit_1 to kit_6 are its attachments,
+  after designs by Rena (art-briefs/falling_star/mods). Joint, wheel, wings and thrusters turn together
   around Z. How they move: kubejs/client_scripts/eg_falling_star.js.
 - The parts are drawn in plain colours; mesh_paint.py turns those into one
   texture with shade, wear and brushed metal, and leaves out hidden faces.
@@ -68,8 +69,8 @@ OUT = Path('.claude/art-briefs/falling_star')
 BLOCK = 2 / 3                      # blocks per unit: about 120 blocks long
 COLOURS = {'steel': (84, 86, 108), 'steel_light': (98, 101, 126), 'dark': (56, 57, 74), 'seam': (40, 41, 54),
            'white': (232, 224, 212), 'gold': (220, 158, 84), 'crystal': (255, 104, 200), 'crystal_light': (255, 190, 234),
-           'lamp': (255, 214, 140)}
-STEEL, STEEL2, DARK, SEAM, WHITE, GOLD, PINK, LIGHT, LAMP = COLOURS
+           'lamp': (255, 214, 140), 'red': (216, 50, 60), 'black': (35, 34, 43)}
+STEEL, STEEL2, DARK, SEAM, WHITE, GOLD, PINK, LIGHT, LAMP, RED, BLACK = COLOURS
 LIT = ('crystal', 'crystal_light', 'lamp')     # these shine by themselves
 DENSITY = 2.75                     # texels per block: as fine as fits in 512x1024. Every player loads it: at 1024x1024 the game's atlas doubles
 GLOSS = 1                          # polished metal (Project Maintainer, 2026-12-24): 0 is worn and matt
@@ -83,6 +84,7 @@ JOINT = -53.95                     # tube i goes from JOINT - TUBE * i to JOINT 
 BARREL = [(f'rail_{k}', *(f'tube_{k}_{i}' for i in range(1, TUBES + 1)), f'muzzle_{k}') for k in (1, 2)]
 FIXED = (*BARREL[0], *BARREL[1], 'hull', 'scope', 'keel', 'piston_1', 'piston_2')     # these never turn round the barrel
 TURNING = ('joint', 'wheel', 'thrusters')
+MODS = ('prism', *(f'kit_{i}' for i in range(1, 7)))     # only seen when they are mounted
 
 
 def side(s):
@@ -433,13 +435,83 @@ def wheel():
     return m
 
 
+def blade(angle):
+    """The frame of a wing, a point in it, and half its width at r."""
+    Q = ry(90) @ rx(angle) @ ry(WING_TILT)
+    return Q, lambda x, y, r: Q @ np.array([y, x, -r]) + np.array([0, 0, WHEEL]), lambda r: float(np.interp(r, [6, 12.5, 28.5], [2.8, 6.3, 1.3]))
+
+
+NOZZLE = 25.4                      # how far out on a wing
+
+
+def kit(angle):
+    """What the recoil wings add to one wing: a warning stripe along one edge and a nozzle that looks back."""
+    m, h = Cannon(), THICK
+    Q, at, width = blade(angle)
+    back = 1 if (Q @ np.array([1, 0, 0]))[2] > 0 else -1
+
+    def slab(r0, r1, inner, outer, y, mat, slant=0):
+        m.solid([at(x, k * y, r) for k in (-1, 1) for x, r in ((width(r0) + inner, r0), (width(r0 + slant) + outer, r0 + slant),
+                                                               (width(r1 + slant) + outer, r1 + slant), (width(r1) + inner, r1))], mat)
+
+    slab(12.6, 24.2, -1.2, 1.05, h + .25, STEEL)
+    for i in range(9):
+        slab(13.5 + i * 1.12, 14.62 + i * 1.12, -1.0, 1.3, h + .55, BLACK if i % 2 else RED, -.9)
+    slab(11.9, 13.3, -1.5, 1.5, h + .8, GOLD)
+    slab(23.2, 24.3, -1.2, 1.4, h + .7, GOLD)
+    m.box((-h - .5, -1.7, -NOZZLE - 1.7), (h + .5, 1.7, -NOZZLE + 1.7), STEEL, Q, (0, 0, WHEEL))
+    m.box((-h - .8, -1.2, -NOZZLE - 1.2), (h + .8, 1.2, -NOZZLE + 1.2), GOLD, Q, (0, 0, WHEEL))
+    N = Q @ ry(90 * back)                                                     # z of N points out of the back of the wing
+    o = at(0, 0, NOZZLE)
+    put = lambda profile, mat: m.lathe(profile, mat, 12, o, N)
+    put([(0, h + .7), (1.9, h + .7), (1.9, h + 1.5), (0, h + 1.5)], GOLD)
+    put([(1.45, h + 1.4), (1.45, h + 3.6)], STEEL2)
+    for z in (1.8, 2.5, 3.2):
+        put([(1.45, h + z), (1.65, h + z + .1), (1.65, h + z + .3), (1.45, h + z + .4)], DARK)
+    put([(1.4, h + 3.5), (1.9, h + 3.5), (1.9, h + 4.1), (1.7, h + 4.1), (2.6, h + 7), (3, h + 7), (3, h + 7.9), (2.5, h + 7.9)], GOLD)
+    put([(2.5, h + 7.9), (1.5, h + 5.4), (0, h + 5.4)], DARK)
+    put([(2.15, h + 7.2), (1.75, h + 6.2)][::-1], PINK)
+    put([(.9, h + 5.45), (.7, h + 5.7), (0, h + 5.7)], LIGHT)
+    return m
+
+
+def prism():
+    """A hexagon that floats round the ball at the muzzle, with a star of thin light in it. Its middle is the origin."""
+    m = Cannon()
+    for i in range(6):
+        Q = rz(60 * i)                                                       # a corner, and the line of light across from it
+        for f in (1, -1):
+            m.box((-12.1, 6.65, f * .1), (12.1, 7.35, f * .55), DARK, Q)
+            m.box((-12, 6.82, f * .5), (12, 7.18, f * .8), PINK, Q)
+        m.box((-1.9, 13.6, -2.7), (1.9, 20.2, 2.7), STEEL, Q)
+        m.box((-1.5, 15.6, -3), (1.5, 20.5, 3), GOLD, Q)
+        m.box((-1.1, 13.1, -1.4), (1.1, 14, 1.4), DARK, Q)
+        for f in (1, -1):
+            m.box((-1.05, 14.3, f * 2.9), (1.05, 19.4, f * 3.2), DARK, Q)
+            for k, mat in enumerate((PINK, LIGHT, PINK)):
+                m.box((-.62, 14.9 + 1.5 * k, f * 3.1), (.62, 15.6 + 1.5 * k, f * 3.4), mat, Q)
+        m.box((-1, 14, 2.6), (1, 15.8, 5), DARK, Q)                          # it is held from the muzzle's side
+        m.box((-.6, 14.4, 5), (.6, 15.4, 5.3), PINK, Q)
+        E = rz(60 * i + 30)                                                  # an edge, and where two lines of light cross
+        m.box((-8.2, 14.4, -1.7), (8.2, 16.5, 1.7), DARK, E)
+        m.box((-3.4, 14.1, -2.1), (3.4, 16.9, 2.1), STEEL2, E)
+        for x in (1, -1):
+            m.box((x * 3.8, 16.1, -2.2), (x * 7.7, 17.2, 2.2), GOLD, E)
+            m.box((x * 4, 14.5, -2.05), (x * 6.6, 15.7, 2.05), WHITE, E)
+        for f in (1, -1):
+            m.box((-2.7, 14.35, f * 2.05), (2.7, 14.65, f * 2.3), PINK, E)
+            for k in range(5):
+                m.box((-2.4 + k * 1.05, 15.1, f * 2.05), (-1.8 + k * 1.05, 16.4, f * 2.3), LAMP if k == 2 else GOLD, E)
+            m.box((-.75, 7.35, f * .1), (.75, 8.85, f * .95), DARK, E)
+            m.box((-.35, 7.75, f * .9), (.35, 8.45, f * 1.15), LAMP, E)
+    return m
+
+
 def wing(angle):
     """One blade. In its own frame x runs across it, y out of its face, r from
     the axis to the tip."""
     m, h = Cannon(), THICK
-    Q = ry(90) @ rx(angle) @ ry(WING_TILT)
-    at = lambda x, y, r: Q @ np.array([y, x, -r]) + np.array([0, 0, WHEEL])
-    width = lambda r: float(np.interp(r, [6, 12.5, 28.5], [2.8, 6.3, 1.3]))
+    Q, at, width = blade(angle)
 
     def panel(r0, r1, a, b, y0, y1, mat, v=0):
         """Between two slanted lines a(r) and b(r), bevelled by v."""
@@ -500,6 +572,9 @@ def build():
              'keel': keel(), 'piston_1': pistons(1), 'piston_2': pistons(-1), 'ring_1': ring, 'ring_2': copy.deepcopy(ring), 'joint': joint(), 'wheel': wheel()}
     for i in range(6):
         parts[f'wing_{i + 1}'] = wing(30 + i * 60)
+    for i in range(6):
+        parts[f'kit_{i + 1}'] = kit(30 + i * 60)
+    parts['prism'] = prism()
     parts['thrusters'] = thrusters()
     return parts
 
@@ -528,7 +603,7 @@ def write_effects():
 
 def probe(path):
     """Everything in one zip that is resource pack and data pack."""
-    names = (*FIXED, 'gears', 'ring_1', 'ring_2', *TURNING, *(f'wing_{i}' for i in range(1, 7)))
+    names = (*FIXED, 'gears', 'ring_1', 'ring_2', *TURNING, *(f'wing_{i}' for i in range(1, 7)), *MODS)
     layers, lights = ('outer', 'inner', 'orbits'), charge_motion.LIGHTS
     models = {1: ('falling_star', model('falling_star')), 5: ('energy_flow', model('energy_flow', glass=True))}
     for i, layer in enumerate(layers):
@@ -555,7 +630,7 @@ SOUNDS = ('open', 'emerge', 'unfold', 'stow', 'wings', 'spin', 'hum', 'strike', 
 def ship():
     """What the game needs of it, into the pack: one model for each part that
     moves by itself. Their order is FS_PARTS in kubejs/startup_scripts/eg_falling_star.js."""
-    names = (*FIXED, 'gears', 'ring_1', 'ring_2', *TURNING, *(f'wing_{i}' for i in range(1, 7)))
+    names = (*FIXED, 'gears', 'ring_1', 'ring_2', *TURNING, *(f'wing_{i}' for i in range(1, 7)), *MODS)
     layers, lights = ('outer', 'inner', 'orbits'), charge_motion.LIGHTS
     models = {'turn': model('falling_star', show=TURNING, every=names),
               **{f'barrel_{k + 1}': model('falling_star', show=BARREL[k], every=names) for k in (0, 1)},      # once it is out, one piece
@@ -595,7 +670,7 @@ def main():
             ship()
         return probe(args.probe) if args.probe else None
     parts = build()
-    same = {**{f'wing_{i}': 'wing_1' for i in range(1, 7)}, **{f'tube_1_{i}': f'tube_1_{i - 2}' for i in (3, 4)}}
+    same = {**{f'wing_{i}': 'wing_1' for i in range(1, 7)}, **{f'kit_{i}': 'kit_1' for i in range(1, 7)}, **{f'tube_1_{i}': f'tube_1_{i - 2}' for i in (3, 4)}}
     same = {**same, **{b: same.get(a, a) for a, b in zip(*BARREL)}, 'piston_2': 'piston_1', 'ring_2': 'ring_1'}     # painted once
     groups = [(n,) for n in parts if n not in TURNING and same.get(n, n) == n]
     picture, shown = painted(parts, [*groups, TURNING], COLOURS, LIT, DENSITY, ('lamp',), BLOCK, same, width=512, gloss=GLOSS)
@@ -605,6 +680,7 @@ def main():
     print('faces', sum(map(len, shown.values())), {n: len(f) for n, f in shown.items()})
     print('blocks', np.ptp(points, 0).round(1))
     if args.preview:
+        shown = {n: faces for n, faces in shown.items() if n not in MODS}
         for n, z in (('ring_1', -72), ('ring_2', -114)):                      # where the rings float in the game
             shown[n] = [(q + np.array([0, 0, z * BLOCK]), *rest) for q, *rest in shown[n]]
         views(picture, shown, args.preview, [(*a, scale / BLOCK, np.array(at) * BLOCK, night) for *a, scale, at, night in SHOTS], LIT)

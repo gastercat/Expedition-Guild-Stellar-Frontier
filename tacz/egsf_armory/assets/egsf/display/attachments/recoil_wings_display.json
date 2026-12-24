@@ -1,0 +1,9 @@
+{
+  "slot": "egsf:attachment/slot/recoil_wings",
+  "model": "egsf:attachment/nothing_geo",
+  "texture": "egsf:gun/uv/falling_star",
+  "sounds": {
+    "install": "tacz:attachments/attachment_general_a",
+    "uninstall": "tacz:attachments/attachment_general_uninstall"
+  }
+}
