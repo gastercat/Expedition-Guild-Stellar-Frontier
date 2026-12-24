@@ -197,6 +197,10 @@ file = "config/ftbquests/quests/reward_tables/6f000000000000a4.snbt"
 hash = "695d9b47bbc3b5d8dff355d6ffe0d5e4447a8392b08f7078d94dcbb4aa008f47"
 
 [[files]]
+file = "config/godwand-server.json"
+hash = "2f6a1547a6a92463bb61c0b5fb05731cf60a5395c6d64ef4937195ac64407917"
+
+[[files]]
 file = "config/gunsmithlib-common.toml"
 hash = "208eb683b450c37573f318cf5493a4ec5627bdde2a4d6cfc191751559a175b12"
 
@@ -3301,6 +3305,10 @@ file = "kubejs/client_scripts/eg_apprentice_codex_jei.js"
 hash = "dcd18bb0f4a87ef803b1394b72b1f1e22d2db9af5f75131815a89520f264d400"
 
 [[files]]
+file = "kubejs/client_scripts/eg_broken_staff_jei.js"
+hash = "4c7fb55c071f8e19c286b794881cb9aeb4b8bb877ac19e5102afc5a78a55641d"
+
+[[files]]
 file = "kubejs/client_scripts/eg_chinese_bridge_enable.js"
 hash = "3e68be2c1422be22c5248e0a74d11a6eccdd123ae2df7c8d7c4e47d4b4533284"
 
@@ -4825,6 +4833,10 @@ file = "kubejs/server_scripts/eg_boss_spells.js"
 hash = "953a58b8b437c2dabbf9a13752451a9715640d99480ba9e00a67e1d23e75dad9"
 
 [[files]]
+file = "kubejs/server_scripts/eg_broken_staff.js"
+hash = "9eae458329bd089b78ae8f571ad93f031d4bf06dc2d0d95d53073d6639223344"
+
+[[files]]
 file = "kubejs/server_scripts/eg_cataclysm_gates.js"
 hash = "4cb1cbf0cb66b58ce7ba90bd15eba89151c978703972344fcfc992d495c54e6d"
 
@@ -5087,6 +5099,10 @@ hash = "be069259984f2a01e1f6badd72a0e3cf85de127a7f903ba6e36097f2b569ff0b"
 [[files]]
 file = "kubejs/startup_scripts/eg_boss_spells.js"
 hash = "0c99cdf83da6819d276be2af88aeccc33ba9dc38bd8b386df4d21044faedf4f7"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_broken_staff.js"
+hash = "2c1270e31530734b8d206a9b57d1e3b36a6b316a056cb080bfeb85aa0c272c5d"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_building_voucher.js"
@@ -5550,6 +5566,11 @@ metafile = true
 [[files]]
 file = "mods/gnetum.pw.toml"
 hash = "27d876ca41c5e8dd9f4a2867e4d31de5be01b7cd34386c14fc452a0d1e9a6556"
+metafile = true
+
+[[files]]
+file = "mods/god-wand.pw.toml"
+hash = "d1109693b094e61a0512e4565070171abdfcf50f2447b5ceb2802a0f9feb8412"
 metafile = true
 
 [[files]]

@@ -1,0 +1,22 @@
+{
+  "cooldownDefaultsVersion": 4,
+  "terrainDamage": false,
+  "pvp": false,
+  "spellTargets": "hostile",
+  "disabledSkills": [
+    "spatial_path",
+    "singularity",
+    "earth_drill",
+    "supernova",
+    "stone_cannon",
+    "atomic",
+    "fuga",
+    "purple",
+    "block_dominion",
+    "sword_rain",
+    "ice_domain",
+    "crimson_shrine"
+  ],
+  "gateBeamDamage": 35,
+  "gateBarrageTicks": 100
+}
