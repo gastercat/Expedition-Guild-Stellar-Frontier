@@ -1,0 +1,13 @@
+name = "God Wand"
+filename = "godwand-forge-1.20.1-1.10.6.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "9718becfa42c3f70ff7988bcf9582933ae093e88"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10462056
+project-id = 1760928

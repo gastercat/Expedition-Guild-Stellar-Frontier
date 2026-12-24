@@ -181,6 +181,10 @@ file = "config/ftbquests/quests/reward_tables/6f000000000000a4.snbt"
 hash = "695d9b47bbc3b5d8dff355d6ffe0d5e4447a8392b08f7078d94dcbb4aa008f47"
 
 [[files]]
+file = "config/godwand-server.json"
+hash = "1ebf31ddc060a28944b1583d4cc308f232555f28196c0f84a5de7c58c61626de"
+
+[[files]]
 file = "config/gunsmithlib-common.toml"
 hash = "208eb683b450c37573f318cf5493a4ec5627bdde2a4d6cfc191751559a175b12"
 
@@ -4853,6 +4857,10 @@ file = "kubejs/server_scripts/eg_glint_gates.js"
 hash = "b82b9b99edf27a2234ba6aca2aee9170e1a588b095c96d2e4a6d539dab011dcc"
 
 [[files]]
+file = "kubejs/server_scripts/eg_god_wand_probe.js"
+hash = "2ea0a972d98ee6f83cb5c61a01c7913a0db9d1ca14dd9dc603837e787c3921f3"
+
+[[files]]
 file = "kubejs/server_scripts/eg_guild_gear_affix_lock.js"
 hash = "f80c147fc6eb64d0bce4910459ca8eafa609b4ccbd48ad8459c0db4664e677aa"
 
@@ -5469,6 +5477,11 @@ metafile = true
 [[files]]
 file = "mods/gnetum.pw.toml"
 hash = "27d876ca41c5e8dd9f4a2867e4d31de5be01b7cd34386c14fc452a0d1e9a6556"
+metafile = true
+
+[[files]]
+file = "mods/god-wand.pw.toml"
+hash = "d1109693b094e61a0512e4565070171abdfcf50f2447b5ceb2802a0f9feb8412"
 metafile = true
 
 [[files]]
