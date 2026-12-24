@@ -23,6 +23,10 @@
 // fires. While it is loaded, the magazine under its belly slides out. FL_FOLD
 // says when.
 //
+// The first moment of a shot runs down the barrel: each tube is knocked back
+// into the one behind it, the front one first, and springs out again. Put away,
+// it folds up backwards into the circle (Project Maintainer, 2026-12-24).
+//
 // Models and sounds: scripts/art/build_falling_star.py --ship. Sources:
 // RenderLevelStageEvent as in eg_vanguard_forms_slash.js, renderStatic as in
 // eg_guild_figures.js. TaCZ 1.2.0 (javap): IGun,
@@ -50,6 +54,7 @@ const FL_BRIGHT = 15728880
 const FL_FEEL = {
   keel: 9.6, half: 4,              // blocks from its axis down to the keel, and half the keel's width: that lies on the right shoulder
   mine: { right: 10.5, up: 2.5, back: 14 },   // in first person instead: under its belly there would be nothing to see
+  away: { up: 9, back: 46 },       // and put away in first person: it draws back over the shoulder by this much, out of sight
   show: { right: 42, up: 14, back: -78, turn: 62, from: 88, length: 34 },     // and while it unfolds: in the sky ahead, seen from the side. Then it comes down on the shoulder
   back: 16,                        // how far its middle is behind the one who carries it
   near: 0.6,                       // the muzzle is this far on the way to the target, at most
@@ -58,6 +63,11 @@ const FL_FEEL = {
   panel: [0.05, -0.37, 1.15]         // right, up, ahead
 }
 const FL_READY = 141               // ticks to unfold, as in charge_motion.py; draw_time in the gun's data
+const FL_AWAY = { from: 106, pace: 3.4 }     // put away: from where in the unfolding it runs backwards, and how many times as fast
+// The shot in the barrel: how much of a tube is knocked in, ticks from one tube
+// to the next, ticks in and out, and how much narrower it is then, not to
+// flicker inside the one behind it.
+const FL_KNOCK = { deep: 0.5, wave: 1.1, rise: 1.8, fall: 13, thin: 0.05 }
 const FL_FOCUS = 105
 const FL_WHEEL = 5.3333
 const FL_HINGE = 4.2
@@ -76,6 +86,7 @@ const FL_FULL = 480                 // four of them, the cells of its belly
 
 let flLast = 0
 let flAll = {}                     // entity id -> state
+let flGoing = []                   // states of those that were put away and are still folding
 let fl = null                      // the state of the one being drawn
 let flOff = false
 const flStacks = {}
@@ -87,6 +98,8 @@ function flNew(entity, own) {
     charge: 0,                     // 0 to 1
     burn: 0,                       // ticks the beam has been on
     end: 0,                        // ticks since it went out
+    knock: 999,                    // ticks since the shot began
+    leaving: false,                // put away: it folds up again
     spin: 0, clock: 0,
     gear: 0, ring: 0,              // degrees they have turned
     vent: 0, load: 0,              // how far the wings hang and the magazine is out, 0 to 1
@@ -171,12 +184,13 @@ function flUnfoldSounds(mc, before) {
 function flAdvance(mc, dt, now) {
   const ticks = dt * 20
   const before = fl.time
-  fl.time = Math.min(FL_READY, fl.time + ticks * (fl.state.firing ? 6 : 1))                        // a maid does not wait for it
-  flUnfoldSounds(mc, before)
+  const pace = fl.leaving ? -FL_AWAY.pace : fl.state.firing ? 6 : 1                               // a maid does not wait for it
+  fl.time = Math.min(FL_READY, fl.time + ticks * pace)
+  if (!fl.leaving) flUnfoldSounds(mc, before)
   if (fl.time >= FL_READY && (!fl.hum || now > fl.hum.next)) fl.hum = { sound: flPlay(mc, 'hum', 0.6), next: now + 6000 }
   fl.charge += (fl.state.charge - fl.charge) * Math.min(1, dt * 14)
   if (fl.state.firing) {
-    if (fl.burn === 0 || fl.end > 0) { fl.burn = 0; flPlay(mc, 'strike', 1) }
+    if (fl.burn === 0 || fl.end > 0) { fl.burn = 0; fl.knock = 0; flPlay(mc, 'strike', 1) }
     if (!fl.loop || now > fl.loop.next) fl.loop = { sound: flPlay(mc, 'burn', 1), next: now + 3000 }
     fl.burn += ticks
     fl.end = 0
@@ -186,6 +200,7 @@ function flAdvance(mc, dt, now) {
     if (fl.end > 12) { fl.burn = 0; fl.end = 0 }
   }
   fl.clock += ticks
+  fl.knock += ticks
   const busy = Math.max(fl.charge, fl.burn > 0 ? 1 : 0)
   const calm = fl.state.locked ? 0.3 : 1
   fl.gear += ticks * calm * (fl.time < FL_READY ? 7 : 2 + 12 * busy)
@@ -243,18 +258,32 @@ function flTilt(pose, y, z, degrees) {
   pose.translate(0, -y, -z)
 }
 
+// How far a tube is knocked into the one behind it, in tubes: in at once, out
+// again slowly and a little too far.
+function flKnock(tube) {
+  const t = fl.knock - (FL_FOLD.count - tube) * FL_KNOCK.wave
+  if (t <= 0 || t >= FL_KNOCK.rise + FL_KNOCK.fall) return 0
+  return FL_KNOCK.deep * (t < FL_KNOCK.rise ? flSmooth(t, 0, FL_KNOCK.rise) : 1 - flSpring(t, FL_KNOCK.rise, FL_KNOCK.fall))
+}
+
+function flKnocked(tube) {
+  let sum = 0
+  for (let k = 1; k <= tube; k++) sum += flKnock(k)
+  return sum
+}
+
 // How far tube 1 to 5 still has to go, in tubes. The muzzle goes out with the
 // last one, and every further tube pushes all before it on.
 function flLeft(tube) {
   let left = 0
   for (let k = FL_FOLD.count - tube; k < FL_FOLD.count; k++) left += 1 - flSmooth(fl.time, FL_FOLD.tubes + k * FL_FOLD.step, FL_FOLD.step)
-  return left
+  return left + flKnocked(tube)
 }
 
 // Narrow while it slides out of the base, then it snaps to full size.
 function flTube(pose, side, tube) {
   const born = FL_FOLD.tubes + (FL_FOLD.count - tube) * FL_FOLD.step
-  const wide = FL_FOLD.thin + (1 - FL_FOLD.thin) * flSpring(fl.time, born + FL_FOLD.step * 0.6, 5)
+  const wide = (FL_FOLD.thin + (1 - FL_FOLD.thin) * flSpring(fl.time, born + FL_FOLD.step * 0.6, 5)) * (1 - FL_KNOCK.thin * Math.max(0, flKnocked(tube)) / FL_KNOCK.deep)
   pose.translate(0, side * FL_FOLD.middle, -FL_FOLD.long * flLeft(tube))
   pose.scale(wide, wide, 1)
   pose.translate(0, -side * FL_FOLD.middle, 0)
@@ -262,7 +291,8 @@ function flTube(pose, side, tube) {
 
 function flBarrel(body, side) {
   const k = side > 0 ? 1 : 2
-  if (fl.time > FL_FOLD.tubes + FL_FOLD.count * FL_FOLD.step + 6) return body('barrel_' + k)
+  const still = fl.knock > FL_KNOCK.rise + FL_KNOCK.fall + FL_FOLD.count * FL_KNOCK.wave
+  if (still && fl.time > FL_FOLD.tubes + FL_FOLD.count * FL_FOLD.step + 6) return body('barrel_' + k)
   body('rail_' + k)
   body('muzzle_' + k, pose => pose.translate(0, 0, -FL_FOLD.long * flLeft(FL_FOLD.count)))
   for (let i = 1; i <= FL_FOLD.count; i++) flOneTube(body, k, side, i)
@@ -282,7 +312,7 @@ function flRing(pose, which) {
   const out = flStage('rings')
   const wave = fl.burn > 0 ? 3 * Math.sin(fl.clock * 0.6 - which * 1.6) : 1.6 * Math.sin(fl.clock / 26 + which * 2)
   const size = Math.max(0.01, out)
-  pose.translate(0, 0, FL_FOLD.ring[0] + (FL_FOLD.ring[which] - FL_FOLD.ring[0]) * out + (wave + 5 * fl.charge) * out)
+  pose.translate(0, 0, FL_FOLD.ring[0] + (FL_FOLD.ring[which] - FL_FOLD.ring[0]) * out + (wave + 5 * fl.charge - FL_FOLD.long * flKnocked(which === 1 ? 1 : 4)) * out)
   pose.scale(size, size, size)
   pose.mulPose(FL_AXIS.ZP.rotationDegrees(which === 1 ? fl.ring : -fl.ring * 0.8))
 }
@@ -482,7 +512,8 @@ function flDrawNumbers(at, camera, now) {
 // Moves one on by dt. Before anything of it is drawn.
 function flStep(mc, partial, dt, now) {
   fl.own = fl.me && mc.options.getCameraType().isFirstPerson()
-  flAsk(now)
+  if (fl.leaving) fl.state = { heat: 0, locked: false, ammo: 0, charge: 0, firing: false, reload: false }
+  else flAsk(now)
   flAdvance(mc, dt, now)
   flLook(partial, dt)
 }
@@ -494,11 +525,12 @@ function flDraw(mc, event, at, solid) {
   const far = Math.max(fl.own ? 0 : 150, Math.exp(fl.far))         // seen from outside it must not swing across the one who carries it
   const size = fl.own ? Math.max(0.02, Math.min(1, FL_FEEL.near * far / FL_FOCUS)) : 1
   const tall = fl.entity.getBbHeight()
-  const show = fl.own ? 1 - flSmooth(fl.time, FL_FEEL.show.from, FL_FEEL.show.length) : 0
+  const show = fl.own && !fl.leaving ? 1 - flSmooth(fl.time, FL_FEEL.show.from, FL_FEEL.show.length) : 0
   const mine = name => FL_FEEL.mine[name] + (FL_FEEL.show[name] - FL_FEEL.mine[name]) * show
   const right = (fl.own ? mine('right') : fl.entity.getBbWidth() * 0.5 + FL_FEEL.half) * size
-  const up = (fl.own ? mine('up') : tall * 0.8 - fl.entity.getEyeHeight() + FL_FEEL.keel) * size
-  const back = (fl.own ? mine('back') : FL_FEEL.back) * size
+  const gone = fl.own && fl.leaving ? 1 - flSmooth(fl.time, 0, FL_AWAY.from) : 0
+  const up = (fl.own ? mine('up') + FL_FEEL.away.up * gone : tall * 0.8 - fl.entity.getEyeHeight() + FL_FEEL.keel) * size
+  const back = (fl.own ? mine('back') + FL_FEEL.away.back * gone : FL_FEEL.back) * size
   const ahead = far + back
   fl.reach = Math.max(2, Math.sqrt(right * right + up * up + ahead * ahead) / size - FL_FOCUS)
   pose.pushPose()
@@ -516,6 +548,17 @@ function flDraw(mc, event, at, solid) {
   pose.popPose()
 }
 
+// Those that were put away. Gone when folded, or when their holder is.
+function flDrawGoing(mc, event, at, solid, dt, now) {
+  if (flGoing.length === 0) return
+  if (solid) flGoing = flGoing.filter(one => one.time > 0 && one.entity.isAlive() && mc.level.getEntity(one.entity.getId()) === one.entity)
+  for (let i = 0; i < flGoing.length; i++) {
+    fl = flGoing[i]
+    if (solid) flStep(mc, event.getPartialTick(), dt, now)
+    flDraw(mc, event, at, solid)
+  }
+}
+
 function flFrame(event, solid) {
   const mc = FL_MC.getInstance()
   if (!mc.player || !mc.level) return
@@ -529,6 +572,7 @@ function flFrame(event, solid) {
     if (solid && flHolds(fl.entity.getMainHandItem())) flStep(mc, event.getPartialTick(), dt, now)
     if (fl.state) flDraw(mc, event, at, solid)
   }
+  flDrawGoing(mc, event, at, solid, dt, now)
   if (!solid) flDrawNumbers(at, event.getCamera(), now)
   fl = flAll[mc.player.getId()]
   if (solid || !fl || !fl.state) return
@@ -548,13 +592,22 @@ function flLookRound() {
     if (found[id]) return
     fl = flAll[id]
     flHush(mc)
+    if (mc.level && fl.state) flPutAway(mc)
   })
   flAll = found
+}
+
+function flPutAway(mc) {
+  fl.leaving = true
+  fl.time = Math.min(fl.time, FL_AWAY.from)
+  if (fl.time > FL_FOLD.tubes) flPlay(mc, 'stow', 1)
+  flGoing.push(fl)
 }
 
 function flNotice(mc, found, entity) {
   if (!entity.isLiving() || !flHolds(entity.getMainHandItem())) return
   const id = entity.getId()
+  if (!flAll[id]) flGoing = flGoing.filter(one => one.entity !== entity)                           // taken out again: it starts anew
   found[id] = flAll[id] && flAll[id].entity === entity ? flAll[id] : flNew(entity, entity === mc.player || id === mc.player.getId())
 }
 
