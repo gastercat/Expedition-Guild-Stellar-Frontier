@@ -8,16 +8,44 @@
 	order_index: 1
 	quest_links: [ ]
 	quests: [{
-		dependencies: ["1A0000000000001B"]
+		description: ["藏任務用的，見 scripts/build_contracts.py。"]
+		hide_dependency_lines: true
+		icon: "egsf:star_coin"
+		id: "4F00000000000320"
+		invisible: true
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			id: "4F00000000000322"
+			title: "不要勾"
+			type: "checkmark"
+		}]
+		title: "不會完成"
+		x: -6.0d
+		y: -2.6d
+	}, {
+		dependencies: ["4F00000000000320"]
+		description: ["藏任務用的，見 scripts/build_contracts.py。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "egsf:star_coin"
+		id: "4F00000000000321"
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			id: "4F00000000000323"
+			title: "由櫃台勾"
+			type: "checkmark"
+		}]
+		title: "櫃台專用"
+		x: -6.0d
+		y: -1.0d
+	}, {
+		dependencies: ["1A0000000000001B", "4F00000000000321"]
 		description: ["本部大廳的那面軟木板上，釘滿了各部門的訂單。交貨就發星輝幣，公會自己的錢，只有這裡發得出來。每張合約都能重複接，但交完要等一陣子，部門要等自己的設施在本部蓋好、搬進來，才開始接單（見「後勤設施」）。星輝幣拿去隔壁的軍需處花，換開大面額用 ATM。"]
+		hide_until_deps_visible: true
 		icon: "minecraft:writable_book"
 		id: "4100000000000001"
-		rewards: [{
-			count: 2
-			id: "4300000000000001"
-			item: "egsf:star_coin"
-			type: "item"
-		}]
 		shape: "octagon"
 		size: 1.6d
 		tasks: [{
@@ -29,9 +57,10 @@
 		x: 0.0d
 		y: -2.6d
 	}, {
-		dependencies: ["4100000000000001", "4500000000000002"]
+		dependencies: ["4100000000000001", "4500000000000002", "4F00000000000321"]
 		description: ["炊事部的大鍋從早煮到晚，還是不夠遠征隊吃。交熟食來，一份一份算錢，不賒帳。（「後勤設施」的廚房蓋好、炊事部進駐後開放）"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "farmersdelight:chicken_sandwich"
 		id: "4100000000000002"
 		shape: "hexagon"
@@ -46,9 +75,10 @@
 		y: -1.0d
 	}, {
 		can_repeat: true
-		dependencies: ["4100000000000002"]
+		dependencies: ["4100000000000002", "4F00000000000321"]
 		description: ["遠征隊出門一趟要扛好幾份午餐。16 個雞肉三明治送來，炊事部按件計酬。報酬 2 枚星輝幣。交完要等 20 分鐘才能再接。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "farmersdelight:chicken_sandwich"
 		id: "4100000000000003"
 		repeat_cooldown: 1200
@@ -73,9 +103,10 @@
 		y: -1.0d
 	}, {
 		can_repeat: true
-		dependencies: ["4100000000000002"]
+		dependencies: ["4100000000000002", "4F00000000000321"]
 		description: ["炊事長說菜湯是最誠實的食物。8 碗，碗也要一起交。報酬 2 枚星輝幣。交完要等 20 分鐘才能再接。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "farmersdelight:vegetable_soup"
 		id: "4100000000000004"
 		repeat_cooldown: 1200
@@ -100,9 +131,10 @@
 		y: -1.0d
 	}, {
 		can_repeat: true
-		dependencies: ["4100000000000002"]
+		dependencies: ["4100000000000002", "4F00000000000321"]
 		description: ["前鋒吵著要吃肉，奧術院吵著要吃麵，肉丸義麵剛好讓兩邊都閉嘴。8 份，後勤部的麵食線派得上用場。報酬 3 枚星輝幣。交完要等 20 分鐘才能再接。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "farmersdelight:pasta_with_meatballs"
 		id: "4100000000000005"
 		repeat_cooldown: 1200
@@ -127,9 +159,10 @@
 		y: -1.0d
 	}, {
 		can_repeat: true
-		dependencies: ["4100000000000002"]
+		dependencies: ["4100000000000002", "4F00000000000321"]
 		description: ["守城那晚要辦慶功宴。兩隻烤全雞，整隻交，炊事部負責切。報酬 5 枚星輝幣。交完要等 20 分鐘才能再接。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "farmersdelight:roast_chicken_block"
 		id: "4100000000000006"
 		repeat_cooldown: 1200
@@ -153,9 +186,10 @@
 		x: 2.2d
 		y: -1.0d
 	}, {
-		dependencies: ["4100000000000001", "4500000000000003"]
+		dependencies: ["4100000000000001", "4500000000000003", "4F00000000000321"]
 		description: ["工程部的機器一直在擴建，零件永遠不夠。你家的 Create 產線有多的，就交來換錢。（「後勤設施」的工坊蓋好、工程部進駐後開放）"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "create:andesite_alloy"
 		id: "4100000000000007"
 		shape: "hexagon"
@@ -170,9 +204,10 @@
 		y: 0.4d
 	}, {
 		can_repeat: true
-		dependencies: ["4100000000000007"]
+		dependencies: ["4100000000000007", "4F00000000000321"]
 		description: ["工程部所有機器的地基。32 個安山合金，越多越好，但一次只收 32 個。報酬 2 枚星輝幣。交完要等 20 分鐘才能再接。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "create:andesite_alloy"
 		id: "4100000000000008"
 		repeat_cooldown: 1200
@@ -197,9 +232,10 @@
 		y: 0.4d
 	}, {
 		can_repeat: true
-		dependencies: ["4100000000000007"]
+		dependencies: ["4100000000000007", "4F00000000000321"]
 		description: ["16 個齒輪。工程部長說齒輪跟隊友一樣，少一個整台就不轉。報酬 3 枚星輝幣。交完要等 20 分鐘才能再接。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "create:cogwheel"
 		id: "4100000000000009"
 		repeat_cooldown: 1200
@@ -224,9 +260,10 @@
 		y: 0.4d
 	}, {
 		can_repeat: true
-		dependencies: ["4100000000000007"]
+		dependencies: ["4100000000000007", "4F00000000000321"]
 		description: ["8 條傳送帶。據點的物流線要拉長了。報酬 3 枚星輝幣。交完要等 20 分鐘才能再接。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "create:belt_connector"
 		id: "410000000000000A"
 		repeat_cooldown: 1200
@@ -250,9 +287,10 @@
 		x: 1.1d
 		y: 0.4d
 	}, {
-		dependencies: ["4100000000000001", "4500000000000004"]
+		dependencies: ["4100000000000001", "4500000000000004", "4F00000000000321"]
 		description: ["奧術院的學徒每天都在練習抄寫捲軸，墨水和青金石消耗得很兇。（「後勤設施」的抄寫室蓋好、奧術院進駐後開放）"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "minecraft:lapis_lazuli"
 		id: "410000000000000B"
 		shape: "hexagon"
@@ -267,9 +305,10 @@
 		y: 1.8d
 	}, {
 		can_repeat: true
-		dependencies: ["410000000000000B"]
+		dependencies: ["410000000000000B", "4F00000000000321"]
 		description: ["32 顆青金石。院長說是研究用，學徒說是拿來畫壁畫。報酬 2 枚星輝幣。交完要等 20 分鐘才能再接。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "minecraft:lapis_lazuli"
 		id: "410000000000000C"
 		repeat_cooldown: 1200
@@ -294,9 +333,10 @@
 		y: 1.8d
 	}, {
 		can_repeat: true
-		dependencies: ["410000000000000B"]
+		dependencies: ["410000000000000B", "4F00000000000321"]
 		description: ["8 瓶普通墨水。Ch2 的攪拌機產線做得出來，不用去翻箱子。報酬 3 枚星輝幣。交完要等 20 分鐘才能再接。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "irons_spellbooks:common_ink"
 		id: "410000000000000D"
 		repeat_cooldown: 1200
@@ -321,9 +361,10 @@
 		y: 1.8d
 	}, {
 		can_repeat: true
-		dependencies: ["410000000000000B"]
+		dependencies: ["410000000000000B", "4F00000000000321"]
 		description: ["16 份奧術精華。拆捲軸、打法師都拿得到，奧術院照單全收。報酬 5 枚星輝幣。交完要等 20 分鐘才能再接。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "irons_spellbooks:arcane_essence"
 		id: "410000000000000E"
 		repeat_cooldown: 1200
@@ -347,9 +388,10 @@
 		x: 1.1d
 		y: 1.8d
 	}, {
-		dependencies: ["4100000000000001", "4500000000000005"]
+		dependencies: ["4100000000000001", "4500000000000005", "4F00000000000321"]
 		description: ["打完死者之王，軍械部的彈藥庫空了一半。子彈線開著的話，順手幫忙補貨。（「後勤設施」的軍械庫蓋好、軍械部進駐後開放）"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "minecraft:gunpowder"
 		id: "410000000000000F"
 		shape: "hexagon"
@@ -364,9 +406,10 @@
 		y: 3.2d
 	}, {
 		can_repeat: true
-		dependencies: ["410000000000000F"]
+		dependencies: ["410000000000000F", "4F00000000000321"]
 		description: ["32 個火藥。苦力怕或 Create 的加熱攪拌都可以，軍械部不問來源。報酬 2 枚星輝幣。交完要等 20 分鐘才能再接。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "minecraft:gunpowder"
 		id: "4100000000000010"
 		repeat_cooldown: 1200
@@ -391,9 +434,10 @@
 		y: 3.2d
 	}, {
 		can_repeat: true
-		dependencies: ["410000000000000F"]
+		dependencies: ["410000000000000F", "4F00000000000321"]
 		description: ["64 個 9mm 彈殼。軍械部自己裝填，你只要把殼壓出來。報酬 3 枚星輝幣。交完要等 20 分鐘才能再接。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "createtaczauto:casing_9mm"
 		id: "4100000000000011"
 		repeat_cooldown: 1200
@@ -418,9 +462,10 @@
 		y: 3.2d
 	}, {
 		can_repeat: true
-		dependencies: ["410000000000000F"]
+		dependencies: ["410000000000000F", "4F00000000000321"]
 		description: ["32 個 5.56 彈殼，步槍用的。比 9mm 大一號，也貴一點。報酬 3 枚星輝幣。交完要等 20 分鐘才能再接。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "createtaczauto:casing_556x_45mm"
 		id: "4100000000000012"
 		repeat_cooldown: 1200
@@ -445,9 +490,10 @@
 		y: 3.2d
 	}, {
 		can_repeat: true
-		dependencies: ["4100000000000002", "3B00000000000016"]
+		dependencies: ["4100000000000002", "3B00000000000016", "4F00000000000321"]
 		description: ["上次那批便當在討伐課口碑很好，現在每個部門都想訂。一樣 24 個，燻肉線別停。報酬 3 枚星輝幣。交完要等 20 分鐘才能再接。（Ch3「大訂單：討伐便當」完成後開放）"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "farmersdelight:bacon_sandwich"
 		id: "410000000000006A"
 		repeat_cooldown: 1200
@@ -472,9 +518,10 @@
 		y: -1.0d
 	}, {
 		can_repeat: true
-		dependencies: ["4100000000000002", "4D00000000000001"]
+		dependencies: ["4100000000000002", "4D00000000000001", "4F00000000000321"]
 		description: ["守完城的隔天，全公會都想吃點熱的。兩整盤牧羊人派，馬鈴薯泥要鋪滿。報酬 6 枚星輝幣。交完要等 20 分鐘才能再接。（Ch4完成後開放）"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "farmersdelight:shepherds_pie_block"
 		id: "410000000000006B"
 		repeat_cooldown: 1200
@@ -499,9 +546,10 @@
 		y: -1.0d
 	}, {
 		can_repeat: true
-		dependencies: ["4100000000000007", "3C00000000000001"]
+		dependencies: ["4100000000000007", "3C00000000000001", "4F00000000000321"]
 		description: ["32 個黃銅錠。工程部要換一整排的齒輪箱，安山合金撐不住了。報酬 5 枚星輝幣。交完要等 20 分鐘才能再接。（Ch3完成後開放）"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "create:brass_ingot"
 		id: "410000000000006C"
 		repeat_cooldown: 1200
@@ -526,9 +574,10 @@
 		y: 0.4d
 	}, {
 		can_repeat: true
-		dependencies: ["4100000000000007", "4D00000000000001"]
+		dependencies: ["4100000000000007", "4D00000000000001", "4F00000000000321"]
 		description: ["4 個精密構件。序列組裝線拉好了，就交幾個來證明它真的會動。報酬 6 枚星輝幣。交完要等 20 分鐘才能再接。（Ch4完成後開放）"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "create:precision_mechanism"
 		id: "410000000000006D"
 		repeat_cooldown: 1200
@@ -553,9 +602,10 @@
 		y: 0.4d
 	}, {
 		can_repeat: true
-		dependencies: ["4100000000000007", "5D00000000000001"]
+		dependencies: ["4100000000000007", "5D00000000000001", "4F00000000000321"]
 		description: ["2 台電動馬達。本部的廠房要通電了，工程部長說這次不想再爬上去換風車帆。報酬 6 枚星輝幣。交完要等 20 分鐘才能再接。（Ch5完成後開放）"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "createaddition:electric_motor"
 		id: "410000000000006E"
 		repeat_cooldown: 1200
@@ -580,9 +630,10 @@
 		y: 0.4d
 	}, {
 		can_repeat: true
-		dependencies: ["410000000000000B", "4D00000000000001"]
+		dependencies: ["410000000000000B", "4D00000000000001", "4F00000000000321"]
 		description: ["8 個裂隙通量。守城留下的裂隙還在發光，院長想知道它們是從哪裡漏過來的。報酬 6 枚星輝幣。交完要等 20 分鐘才能再接。（Ch4完成後開放）"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "invmod:rift_flux"
 		id: "410000000000006F"
 		repeat_cooldown: 1200
@@ -607,9 +658,10 @@
 		y: 1.8d
 	}, {
 		can_repeat: true
-		dependencies: ["410000000000000B", "5D00000000000001"]
+		dependencies: ["410000000000000B", "5D00000000000001", "4F00000000000321"]
 		description: ["4 塊奧術錠。新進的學徒要打自己的第一根法杖，院長不想讓他們拿鐵棍湊合。報酬 6 枚星輝幣。交完要等 20 分鐘才能再接。（Ch5完成後開放）"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "irons_spellbooks:arcane_ingot"
 		id: "4100000000000070"
 		repeat_cooldown: 1200
@@ -634,9 +686,10 @@
 		y: 1.8d
 	}, {
 		can_repeat: true
-		dependencies: ["410000000000000F", "5D00000000000001"]
+		dependencies: ["410000000000000F", "5D00000000000001", "4F00000000000321"]
 		description: ["32 個 .308 彈殼。精準射手越來越多，軍械部的庫存一直見底。報酬 5 枚星輝幣。交完要等 20 分鐘才能再接。（Ch5完成後開放）"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "createtaczauto:casing_308"
 		id: "4100000000000071"
 		repeat_cooldown: 1200
@@ -661,9 +714,10 @@
 		y: 3.2d
 	}, {
 		can_repeat: true
-		dependencies: ["410000000000000F", "6D10000000000015"]
+		dependencies: ["410000000000000F", "6D10000000000015", "4F00000000000321"]
 		description: ["8 根龍骨。鍛造部想試試看龍骨能不能拿來做槍托，軍械部先幫他們收。報酬 8 枚星輝幣。交完要等 20 分鐘才能再接。（Ch6完成後開放）"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "iceandfire:dragonbone"
 		id: "4100000000000072"
 		repeat_cooldown: 1200
@@ -687,17 +741,12 @@
 		x: 3.3d
 		y: 3.2d
 	}, {
-		dependencies: ["4100000000000001", "1A0000000000001B"]
-		description: ["討伐課的夜班永遠缺人。外面有什麼就打什麼，數字到了就來領錢，不用交屍體。獎勵有一張討伐課櫃台：擺在本部，課長就會站到後面，領錢找課長就好。"]
+		dependencies: ["4100000000000001", "1A0000000000001B", "4F00000000000321"]
+		description: ["討伐課的夜班永遠缺人。外面有什麼就打什麼，數字到了就來領錢，不用交屍體。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "minecraft:iron_sword"
 		id: "4100000000000073"
-		rewards: [{
-			id: "4F00000000000306"
-			item: "egsf:guild_counter_hunt"
-			team_reward: true
-			type: "item"
-		}]
 		shape: "hexagon"
 		size: 1.2d
 		tasks: [{
@@ -710,9 +759,10 @@
 		y: 4.6d
 	}, {
 		can_repeat: true
-		dependencies: ["4100000000000073"]
+		dependencies: ["4100000000000073", "4F00000000000321"]
 		description: ["30 隻殭屍。據點外圍每天晚上都有，打到天亮差不多就湊滿了。報酬 3 枚星輝幣。接單後才開始算，隊伍裡誰打的都算。交完要等 20 分鐘才能再接。（Ch1 完成後開放）"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "minecraft:zombie_head"
 		id: "4100000000000074"
 		repeat_cooldown: 1200
@@ -736,9 +786,10 @@
 		y: 4.6d
 	}, {
 		can_repeat: true
-		dependencies: ["4100000000000073"]
+		dependencies: ["4100000000000073", "4F00000000000321"]
 		description: ["20 隻骷髏。牠們會躲在暗處放冷箭，前鋒擋、銃士收。報酬 3 枚星輝幣。接單後才開始算，隊伍裡誰打的都算。交完要等 20 分鐘才能再接。（Ch1 完成後開放）"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "minecraft:skeleton_skull"
 		id: "4100000000000075"
 		repeat_cooldown: 1200
@@ -762,9 +813,10 @@
 		y: 4.6d
 	}, {
 		can_repeat: true
-		dependencies: ["4100000000000073", "3C00000000000001"]
+		dependencies: ["4100000000000073", "3C00000000000001", "4F00000000000321"]
 		description: ["10 隻烈焰使者。下界要塞裡的那種，工程部的燃燒室也等著牠們的棒子。報酬 6 枚星輝幣。接單後才開始算，隊伍裡誰打的都算。交完要等 20 分鐘才能再接。（Ch3 完成後開放）"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "minecraft:blaze_rod"
 		id: "4100000000000076"
 		repeat_cooldown: 1200
@@ -788,9 +840,10 @@
 		y: 4.6d
 	}, {
 		can_repeat: true
-		dependencies: ["4100000000000073", "4D00000000000001"]
+		dependencies: ["4100000000000073", "4D00000000000001", "4F00000000000321"]
 		description: ["10 隻凋零骷髏。牠們打到會讓人凋零，帶牛奶去。報酬 6 枚星輝幣。接單後才開始算，隊伍裡誰打的都算。交完要等 20 分鐘才能再接。（Ch4 完成後開放）"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "minecraft:wither_skeleton_skull"
 		id: "4100000000000077"
 		repeat_cooldown: 1200
@@ -814,9 +867,10 @@
 		y: 4.6d
 	}, {
 		can_repeat: true
-		dependencies: ["4100000000000073", "5D00000000000001"]
+		dependencies: ["4100000000000073", "5D00000000000001", "4F00000000000321"]
 		description: ["16 隻終界使者。別盯著牠們的眼睛看，除非你已經準備好了。報酬 6 枚星輝幣。接單後才開始算，隊伍裡誰打的都算。交完要等 20 分鐘才能再接。（Ch5 完成後開放）"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "minecraft:ender_pearl"
 		id: "4100000000000078"
 		repeat_cooldown: 1200

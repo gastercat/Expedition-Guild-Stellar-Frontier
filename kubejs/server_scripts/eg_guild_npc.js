@@ -4,8 +4,14 @@
 // to a person, what has to be read stays in the quest book. A head stands
 // behind the counter of the department (startup_scripts/eg_guild_counter.js).
 // Clicking them or the counter opens a short talk with the department's open
-// contracts; handing in there is the same as in the book.
+// contracts; the book does not show them.
 //
+// - Contracts, shop, appraisal and reissue are done here only (Project
+//   Maintainer, 2026-12-24): their quests are hidden in the book
+//   but still keep the progress, the locks and the time between orders. They
+//   depend on NPC_LOCK, a quest nobody ever sees and that is completed here
+//   (npcUnlock). Not always_invisible: rewards in such a chapter pay themselves,
+//   the quest starts over in the middle of submitTask and takes the next stack.
 // - No second set of books. The contracts are read from the quest file (every
 //   quest that depends on the department's notice), goods go in through
 //   Task#submitTask and pay comes out through TeamData#claimReward, so prices,
@@ -42,8 +48,11 @@ const NPC_UPKEEP = 40
 const NPC_PER_PAGE = 3      // in the book
 const NPC_PATIENCE = 3000   // milliseconds
 const NPC_STORE = 'egsfGuildCounters'
+const NPC_LOCK = '4F00000000000321'    // scripts/build_contracts.py
+const NPC_BOARD = '4100000000000001'   // the first quest of the hidden contract board
 const NPC_TEAMS = Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile')
 const NPC_LONG = Java.loadClass('java.lang.Long')
+const NPC_CHANGE = Java.loadClass('dev.ftb.mods.ftbquests.util.ProgressChange')
 const NPC_TAGS = Java.loadClass('net.minecraft.nbt.CompoundTag')
 const NPC_POS = Java.loadClass('net.minecraft.core.BlockPos')
 const NPC_CHUNK = Java.loadClass('net.minecraft.world.level.ChunkPos')
@@ -440,9 +449,10 @@ function npcClosed(staff, data) {
   if (staff.steps || staff.shop) return null
   const notice = npcQuest(staff.notice)
   if (data.isCompleted(notice)) return null
+  npcRead(npcQuest(NPC_BOARD), data)
   if (staff.facility && !data.isCompleted(npcQuest(staff.facility))) return staff.closed
-  if (!data.canStartTasks(notice)) return '「先去任務書看一眼「公會合約板」，不然我沒辦法付錢給你。」'
-  notice.getTasks().toArray().forEach(task => data.setProgress(task, task.getMaxProgress()))
+  if (!data.canStartTasks(notice)) return '「本部還沒驗收，我這裡還不能付錢。先把第 1 章辦完。」'
+  npcRead(notice, data)
   return null
 }
 
@@ -522,10 +532,20 @@ function npcStepIcon(quest) {
 // ---- the shop: its shelves are the quests that only have to be read ("看過…"),
 // what depends on such a quest is what lies on that shelf.
 // claimReward does nothing for a reward that lets the player pick (ChoiceReward
-// #claim is empty, only its screen gives something): those open in the book, or
-// the money would be gone for nothing.
-function npcPicks(quest) {
-  return quest.getRewards().toArray().some(reward => String(reward.getType().getTypeId()) === 'ftbquests:choice')
+// #claim is empty, only its screen gives something): the window lists what is in
+// its table, the one picked is claimed here, and claimReward only ends the quest.
+function npcChoice(quest) {
+  return quest.getRewards().toArray().filter(reward => String(reward.getType().getTypeId()) === 'ftbquests:choice')[0] || null
+}
+
+// What may be picked: of the standard issue only what is for the player's class.
+function npcPicks(player, quest) {
+  return npcChoice(quest).getTable().getWeightedRewards().toArray().map(entry => entry.getReward()).filter(reward => {
+    const tag = new NPC_TAGS()
+    reward.writeData(tag)
+    const job = String(tag.getString('command')).match(/\/(vanguard|gunner|arcanist)/)
+    return !job || player.stages.has('eg.class.' + job[1])
+  })
 }
 
 function npcSold(shelf, data) {
@@ -551,7 +571,7 @@ function npcShelves(staff, data) {
 
 function npcShelfRow(shelf, index) {
   const icon = shelf.quest ? npcStepIcon(shelf.quest) : ['minecraft:barrel', '']
-  return { index: index, name: shelf.quest ? String(shelf.quest.getRawTitle()) : '補發配給', icon: icon[0], tag: icon[1], note: `${shelf.count} 樣`, need: 1, have: 0, done: false, wait: 0, pay: [] }
+  return { tip: shelf.quest ? npcTip(shelf.quest) : '裝備弄丟了、轉職了，還是被苦力怕炸飛了？照那一章的標準配給再發一份，只發你現在的職業。', index: index, name: shelf.quest ? String(shelf.quest.getRawTitle()) : '補發配給', icon: icon[0], tag: icon[1], note: `${shelf.count} 樣`, need: 1, have: 0, done: false, wait: 0, pay: [] }
 }
 
 function npcSaleRow(player, data, quest, index) {
@@ -560,7 +580,7 @@ function npcSaleRow(player, data, quest, index) {
   const price = Number(task.getMaxProgress())
   return {
     index: index, name: String(quest.getRawTitle()), icon: icon[0], tag: icon[1], buy: 1, need: price, have: npcMoney(player, data, task),
-    note: npcPicks(quest) ? '點一下，在任務書挑' : '', done: false, wait: Number(data.getMilliSecondsUntilRepeatable(quest)), pay: [[String(task.getItemStack().getId()), price]]
+    tip: npcTip(quest), note: npcChoice(quest) ? '點一下挑款式' : '', done: false, wait: Number(data.getMilliSecondsUntilRepeatable(quest)), pay: [[String(task.getItemStack().getId()), price]]
   }
 }
 
@@ -569,11 +589,35 @@ function npcMoney(player, data, task) {
   return Number(data.getProgress(task)) + npcCarried(player, task)
 }
 
+// The price of the standard issue is taken by its function (data/egsf/functions/
+// quartermaster/pay); the quest's text is where a player can read it.
+function npcIssuePrice(quest) {
+  const said = npcPlain(quest).match(/每份 (\d+) (?:枚|個)(星輝幣|裂隙通量)/)
+  return said ? [[said[2] === '星輝幣' ? 'egsf:star_coin' : 'invmod:rift_flux', Number(said[1])]] : []
+}
+
+function npcPlain(quest) {
+  return quest.getRawDescription().toArray().map(line => String(line)).filter(line => line).join(' ').replace(/&./g, '')
+}
+
+// What the quest says, without what the row already shows.
+function npcTip(quest) {
+  return npcPlain(quest).replace(/(?:報酬|價格) \d+ 枚星輝幣。/g, '').replace(/(?:交完|買完)要等 \d+ 分鐘才能再[接買]。/g, '').replace(/（[^（）]*(?:開放|後開放)）/g, '').trim()
+}
+
+function npcPickRow(quest, reward, index) {
+  const icon = reward.getItem ? [String(reward.getItem().getId()), String(reward.getItem().nbt || '')] : npcStepIcon(reward)
+  const price = NPC_REISSUE.some(entry => entry[1] === String(quest.getCodeString())) ? npcIssuePrice(quest) : []
+  // an item without a title is named by the client, a dedicated server has no names
+  return { index: index, name: reward.getItem ? '' : String(reward.getRawTitle()), icon: icon[0], tag: icon[1], note: '點一下拿這個', need: 1, have: 0, done: false, wait: 0, pay: price }
+}
+
 function npcShopRows(player, staff, talk, data) {
+  if (talk.pick) return npcPicks(player, npcQuest(talk.pick)).map((reward, index) => npcPickRow(npcQuest(talk.pick), reward, index))
   const shelf = npcShelves(staff, data)[talk.shelf]
   if (!shelf) return npcShelves(staff, data).map(npcShelfRow)
   if (shelf.quest) return npcSold(shelf.quest, data).map((quest, index) => npcSaleRow(player, data, quest, index))
-  return npcReissue(data).map((entry, index) => ({ index: index, name: `${entry[0]}的標準配給`, icon: 'minecraft:barrel', tag: '', note: '點一下，在任務書挑', need: 1, have: 0, done: false, wait: 0, pay: [] }))
+  return npcReissue(data).map((entry, index) => ({ index: index, name: `${entry[0]}的標準配給`, icon: 'minecraft:barrel', tag: '', note: '點一下挑一份', need: 1, have: 0, done: false, wait: 0, pay: npcIssuePrice(npcQuest(entry[1])) }))
 }
 
 function npcOpenBook(player, quest) {
@@ -585,9 +629,10 @@ function npcRead(quest, data) {
   if (!data.isCompleted(quest) && data.canStartTasks(quest)) quest.getTasks().toArray().forEach(task => data.setProgress(task, task.getMaxProgress()))
 }
 
-// A click in the shop: what is said, or null when the book opened instead.
+// A click in the shop: what is said.
 function npcShopClick(player, staff, talk, index) {
   const data = npcData(player)
+  if (talk.pick) return npcPickClick(player, staff, talk, index, data)
   const shelves = npcShelves(staff, data)
   const shelf = shelves[talk.shelf]
   if (!shelf) {
@@ -599,21 +644,54 @@ function npcShopClick(player, staff, talk, index) {
   }
   const quest = shelf.quest ? npcSold(shelf.quest, data)[index] : npcReissue(data)[index] ? npcQuest(npcReissue(data)[index][1]) : null
   if (!quest) return staff.hello[0]
-  if (!shelf.quest || npcPicks(quest)) {
-    npcOpenBook(player, quest)
-    return null
+  const wrong = shelf.quest ? npcTooDear(player, quest, data) : null
+  if (wrong) return wrong
+  if (!shelf.quest || npcChoice(quest)) {
+    talk.pick = String(quest.getCodeString())
+    return '「挑一個。只有一個。」'
   }
-  return npcSell(player, staff, quest, data)
+  return npcSell(player, staff, quest, data, null)
 }
 
-// All of the price or nothing: the book would keep a part of it.
-function npcSell(player, staff, quest, data) {
+function npcPickClick(player, staff, talk, index, data) {
+  const quest = npcQuest(talk.pick)
+  const picked = npcPicks(player, quest)[index]
+  if (!picked) return staff.hello[0]
+  if (NPC_REISSUE.some(entry => entry[1] === talk.pick)) return npcIssue(player, staff, quest, picked, data)
+  const said = npcSell(player, staff, quest, data, picked)
+  if (said === staff.thanks) talk.pick = ''
+  return said
+}
+
+// The function behind the reward asks for the class and takes the price itself,
+// all or nothing, and leaves its answer in a score.
+function npcIssue(player, staff, quest, picked, data) {
+  const who = player.getStringUuid()
+  npcRead(quest, data)
+  player.getServer().runCommandSilent(`execute as ${who} run scoreboard players set @s eg_qm_ok 0`)
+  picked.claim(player, false)
+  npcPay(player, quest, data)
+  return player.getServer().runCommandSilent(`execute as ${who} if score @s eg_qm_ok matches 1`) > 0 ? staff.thanks : '「不夠。什麼都沒收，湊齊再來。」'
+}
+
+// Why this cannot be sold now, or null. Paid for but not taken home (in the book,
+// before it was hidden there) is as good as bought.
+function npcTooDear(player, quest, data) {
+  if (data.isCompleted(quest)) return null
   if (!data.canStartTasks(quest)) return '「這個限購。晚點再來，我會記得你來過。」'
   const task = quest.getTasks().toArray()[0]
   const short = Number(task.getMaxProgress()) - npcMoney(player, data, task)
-  if (short > 0) return `「還差 ${short} 枚。不賒帳。」`
-  task.submitTask(data, player)
+  return short > 0 ? `「還差 ${short} 枚。不賒帳。」` : null
+}
+
+// All of the price or nothing: the quest would keep a part of it. picked: the one
+// chosen where the quest lets the player choose.
+function npcSell(player, staff, quest, data, picked) {
+  const wrong = npcTooDear(player, quest, data)
+  if (wrong) return wrong
+  if (!data.isCompleted(quest)) quest.getTasks().toArray()[0].submitTask(data, player)
   if (!data.isCompleted(quest)) return '「……數目不對，再算一次。」'
+  if (picked) picked.claim(player, true)
   npcPay(player, quest, data)
   player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run playsound minecraft:entity.experience_orb.pickup player @s ~ ~ ~ 0.5 0.8`)
   return staff.thanks
@@ -695,10 +773,10 @@ function npcPages(player, staff, line, talk) {
 
 function npcShopPages(player, staff, line, talk, data) {
   const rows = npcShopRows(player, staff, talk, data)
-  const pages = [['', npcText(staff.name, { bold: true, color: staff.color }), npcText(`\n${line}\n`), npcLink('▶ 聊聊', 'talk', '聽兩句'), npcText('\n'), npcLink('▶ 看全部的架子', 'home', '回到第一頁')]]
+  const pages = [['', npcText(staff.name, { bold: true, color: staff.color }), npcText(`\n${line}\n`), npcLink('▶ 聊聊', 'talk', '聽兩句'), npcText('\n'), npcLink('▶ 返回', 'home', '回到上一層')]]
   for (let i = 0; i < rows.length; i += NPC_PER_PAGE * 2) {
     pages.push([''].concat(rows.slice(i, i + NPC_PER_PAGE * 2).reduce((all, row) => all.concat([
-      row.wait > 0 ? npcText(row.name, { color: 'gray' }) : npcLink(`▶ ${row.name}`, `give ${row.index}`, row.note || '按一下就買'),
+      row.wait > 0 ? npcText(row.name, { color: 'gray' }) : npcLink(`▶ ${row.name || row.icon}`, `give ${row.index}`, row.note || '按一下就買'),
       npcText(row.buy ? `　${row.need} 枚\n\n` : '\n\n', { color: '#8A6A1F' })]), [])))
   }
   return pages
@@ -734,7 +812,7 @@ function npcRow(player, data, quest, index) {
   const goods = npcIsGoods(task)
   const icon = goods ? [String(task.getItemStack().getId()), ''] : npcStepIcon(quest)
   return {
-    index: index, name: String(quest.getRawTitle()).replace('訂單：', ''), icon: icon[0], tag: icon[1], kills: goods ? 0 : 1,
+    tip: npcTip(quest), index: index, name: String(quest.getRawTitle()).replace('訂單：', ''), icon: icon[0], tag: icon[1], kills: goods ? 0 : 1,
     need: need, have: Math.min(need, Number(data.getProgress(task)) + npcCarried(player, task)),
     done: !!data.isCompleted(quest), wait: Number(data.getMilliSecondsUntilRepeatable(quest)),
     pay: quest.getRewards().toArray().filter(reward => reward.getItem && reward.getCount).map(reward => [String(reward.getItem().getId()), Number(reward.getCount())])
@@ -753,7 +831,7 @@ function npcWindow(player, talk, line, open) {
   player.sendData('egsf_npc_talk', {
     open: open ? 1 : 0, x: place.x, y: place.y, z: place.z, dx: front[0], dz: front[1],
     back: -(away[0] * front[0] + away[1] * front[1]), right: away[0] * front[1] - away[1] * front[0],
-    talk: JSON.stringify({ name: staff.title || staff.name, who: staff.name, face: closed ? '' : talk.face || '', line: closed || line, rows: rows, shelf: talk.shelf })
+    talk: JSON.stringify({ name: staff.title || staff.name, who: staff.name, face: closed ? '' : talk.face || '', line: closed || line, rows: rows, shelf: talk.shelf, pick: talk.pick })
   })
 }
 
@@ -762,12 +840,24 @@ function npcSay(player, talk, line, open) {
   else npcWindow(player, talk, line, open)
 }
 
+// Lets the hidden quests start: for the kills it has to be done before anybody
+// comes to the counter.
+function npcUnlock(player) {
+  const data = npcData(player)
+  const lock = npcQuest(NPC_LOCK)
+  // by force, as /ftbquests change_progress does: what it waits for never happens
+  if (!data.isCompleted(lock)) lock.forceProgress(data, new NPC_CHANGE(NPC_TEAMS.INSTANCE, lock, player.getUuid()).setReset(false))
+}
+
+PlayerEvents.loggedIn(event => event.server.scheduleInTicks(40, () => npcGuard('unlock', () => npcUnlock(event.player))))
+
 function npcOpen(player, key, kind) {
   const staff = NPC_STAFF[kind]
+  npcUnlock(player)
   const idle = staff.shop ? npcShelves(staff, npcData(player)).length === 0 : staff.steps && npcSteps(staff, player).every(step => step.again)
   const own = staff.steps === 'story' ? npcGuard('hello', () => rhHello(player, Date.now())) : null   // eg_guild_rei_hello.js
   const line = own ? own.text : idle ? staff.done : staff.hello[Math.floor(Math.random() * staff.hello.length)]
-  const talk = { key: key, kind: kind, turn: 0, book: false, seen: false, chat: false, shelf: -1, face: own ? own.face : '' }
+  const talk = { key: key, kind: kind, turn: 0, book: false, seen: false, chat: false, shelf: -1, pick: '', face: own ? own.face : '' }
   npcTalks[String(player.getStringUuid())] = talk
   npcSay(player, talk, line, true)
   npcWaitForWindow(player, talk, line, Date.now())
@@ -793,6 +883,12 @@ function npcTalkOf(player) {
   return String(place.level.getBlock(place.x, place.y, place.z).id) === talk.kind ? talk : null
 }
 
+// From the picks to the shelf, from the shelf to all of them.
+function npcStepBack(talk) {
+  if (!talk.pick) talk.shelf = -1
+  talk.pick = ''
+}
+
 function npcAnswer(player, action, index) {
   const talk = npcTalkOf(player)
   if (!talk) {
@@ -801,9 +897,8 @@ function npcAnswer(player, action, index) {
   }
   const staff = NPC_STAFF[talk.kind]
   if (staff.steps && action === 'give' && npcShowStep(staff, player, index)) return 1
-  if (action === 'home') talk.shelf = -1
+  if (action === 'home') npcStepBack(talk)
   const sold = staff.shop && action === 'give' ? npcShopClick(player, staff, talk, index) : ''
-  if (sold === null) return 1
   talk.chat = action === 'talk'
   const said = talk.chat ? npcTalkLine(player, staff, talk.turn++) : null
   talk.face = said ? said.face : ''
