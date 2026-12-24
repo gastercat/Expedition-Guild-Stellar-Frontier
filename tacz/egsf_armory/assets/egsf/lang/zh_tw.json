@@ -32,5 +32,6 @@
   "egsf.attachment.supernova_prism.name": "超新星擴散稜鏡",
   "egsf.attachment.supernova_prism.desc": "槍口：光束散成 50 格的扇形，一次掃過整群怪，越遠越弱。",
   "egsf.attachment.recoil_wings.name": "反衝向量噴射翼",
-  "egsf.attachment.recoil_wings.desc": "槍托：槍口朝下照射時，把你往反方向一路推出去，落地不會受傷。"
+  "egsf.attachment.recoil_wings.desc": "槍托：槍口朝下照射時，把你往反方向一路推出去，落地不會受傷。",
+  "tacz.type.egsf_wonder.name": "§d星界§b工程§e奇蹟"
 }

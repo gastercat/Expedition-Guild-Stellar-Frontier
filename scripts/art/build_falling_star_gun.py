@@ -41,7 +41,7 @@ def gun():
     still = [{'time': 0, 'value': [0, 0]}, {'time': .3, 'value': [0, 0]}]
     cooling = round(SHOTS / COOLDOWN / 20, 4)
     put(D / 'index/guns/falling_star.json', {'name': 'egsf.gun.falling_star.name', 'display': 'egsf:falling_star_display', 'data': 'egsf:falling_star_data',
-                                             'tooltip': 'egsf.gun.falling_star.desc', 'type': 'mg', 'sort': 900})
+                                             'tooltip': 'egsf.gun.falling_star.desc', 'type': 'egsf_wonder', 'sort': 900})      # its name is tacz.type.egsf_wonder.name; no creative tab has it, so eg_falling_star.js puts the gun in one
     put(D / 'data/guns/falling_star_data.json', {
         'ammo': 'egsf:star_core', 'ammo_amount': SHOTS * CORES, 'bolt': 'open_bolt', 'rpm': RPM, 'can_slide': False, 'can_crawl': False,
         'script': 'egsf:falling_star_logic',

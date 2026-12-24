@@ -46,6 +46,8 @@ const FL_EVENT = Java.loadClass('net.minecraft.sounds.SoundEvent')
 const FL_RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
 const FL_GUN = Java.loadClass('com.tacz.guns.api.item.IGun')
 const FL_HANDS = Java.loadClass('com.tacz.guns.api.client.gameplay.IClientPlayerGunOperator')
+const FL_GUNS = Java.loadClass('com.tacz.guns.api.TimelessAPI')
+const FL_ROOM = Java.loadClass('com.tacz.guns.util.AttachmentDataUtils')
 const FL_OPERATOR = Java.loadClass('com.tacz.guns.api.entity.IGunOperator')
 const FL_OVERLAY = 655360
 const FL_BRIGHT = 15728880
@@ -89,7 +91,6 @@ const FL_BEAM = 170
 const FL_FAR = 230
 const FL_HEAT = 120                // as in the gun's data
 const FL_CORE = 120                 // shots in one 軌道星核
-const FL_FULL = 480                 // four of them, the cells of its belly
 
 let flLast = 0
 let flAll = {}                     // entity id -> state
@@ -167,6 +168,13 @@ function flHolds(stack) {
   return String(stack.getId()) === 'tacz:modern_kinetic_gun' && stack.nbt && String(stack.nbt.getString('GunId')) === 'egsf:falling_star'
 }
 
+// How many cores go into it: four, or more with an affix or a gem for capacity,
+// which GunsmithLib adds in here. Only whole ones are ever loaded.
+function flCores(stack) {
+  const index = FL_GUNS.getCommonGunIndex(new FL_RL(global.EG_FALLING_STAR.gun))
+  return index.isPresent() ? Math.max(1, Math.floor(FL_ROOM.getAmmoCountWithAttachment(stack, index.get().getGunData()) / FL_CORE)) : 4
+}
+
 // What TaCZ says about the gun, once a frame. How far somebody else has
 // charged is not known here; that he fired is (startup_scripts/eg_falling_star.js).
 function flAsk(now) {
@@ -178,7 +186,7 @@ function flAsk(now) {
   fl.mods = global.EG_FALLING_STAR.mods(fl.entity)
   if (fl.state && (heat > fl.state.heat + 0.0001 || ammo < fl.state.ammo)) fl.shot = now             // hotter: a shot
   fl.state = {
-    heat: heat, locked: locked, ammo: ammo,
+    heat: heat, locked: locked, ammo: ammo, cores: fl.me ? flCores(stack) : 4,
     charge: fl.me ? Math.max(0, Math.min(1, FL_HANDS.fromLocalPlayer(fl.entity).getDataHolder().chargeProgress / 100)) : 0,
     firing: now - fl.shot < 220 && !(fl.me && locked),
     reload: FL_OPERATOR.fromLivingEntity(fl.entity).getSynReloadState().getStateType().isReloading()
@@ -482,7 +490,10 @@ function flPanel(at) {
   const words = flWords()
   const hot = Math.max(0, Math.min(1, fl.state.heat))
   const blink = fl.state.locked && Math.floor(fl.clock / 5) % 2 === 0
-  const energy = Math.max(0, fl.state.ammo) / FL_FULL
+  const energy = Math.max(0, fl.state.ammo) / FL_CORE
+  const cells = Math.max(fl.state.cores, Math.ceil(energy))
+  const step = 110.4 / cells
+  const cell = step - Math.min(3, step * 0.25)
   at.pose.pushPose()
   at.pose.translate(-FL_FEEL.panel[0], FL_FEEL.panel[1] + Math.sin(fl.clock / 22) * 0.004, FL_FEEL.panel[2])
   at.pose.mulPose(FL_AXIS.YP.rotationDegrees(-8))
@@ -496,16 +507,16 @@ function flPanel(at) {
     if (i / 24 < hot) flBox(at, -55 + i * 4.6, 7, -51.6 + i * 4.6, 13, 1, blink ? 0.15 : 0.62 - 0.45 * i / 24, blink ? 0.2 : 0.85 - 0.6 * i / 24, 0.95)
     else flBox(at, -55 + i * 4.6, 7, -51.6 + i * 4.6, 13, 1, 1, 1, 0.13)
   }
-  for (let i = 0; i < 4; i++) {                                    // energy, the four cells of its belly
-    flBox(at, -55 + i * 27.6, 22, -30.4 + i * 27.6, 25, 1, 1, 1, 0.13)
-    flBox(at, -55 + i * 27.6, 22, -55 + i * 27.6 + 24.6 * Math.max(0, Math.min(1, energy * 4 - i)), 25, 1, 0.77, 0.42, 0.95)
+  for (let i = 0; i < cells; i++) {                                // energy, one cell for each core
+    flBox(at, -55 + i * step, 22, -55 + i * step + cell, 25, 1, 1, 1, 0.13)
+    flBox(at, -55 + i * step, 22, -55 + i * step + cell * Math.max(0, Math.min(1, energy - i)), 25, 1, 0.77, 0.42, 0.95)
   }
   at.buffers.endBatch(FL_TYPES.guiOverlay())
   flText(at, '天穹裁決 · 墜星', -55, -25, 0.95, 0xFFFFC46A | 0)
   flText(at, fl.seen >= FL_FAR - 1 ? '--- m' : Math.round(fl.seen) + ' m', 34, -24, 0.7, 0xFFD9C8FF | 0)
   flText(at, words[0], -55, -12, 1.35, words[1])
   flText(at, '熱量', -55, 0.2, 0.7, 0xFFB9A6D8 | 0)
-  flText(at, '星核 ' + Math.ceil(Math.max(0, fl.state.ammo) / FL_CORE) + ' / 4', -55, 14.8, 0.7, 0xFFB9A6D8 | 0)
+  flText(at, '星核 ' + Math.ceil(energy) + ' / ' + cells, -55, 14.8, 0.7, 0xFFB9A6D8 | 0)
   at.buffers.endBatch()
   at.pose.popPose()
 }
@@ -557,7 +568,7 @@ function flDrawNumbers(at, camera, now) {
 // Moves one on by dt. Before anything of it is drawn.
 function flStep(mc, partial, dt, now) {
   fl.own = fl.me && mc.options.getCameraType().isFirstPerson()
-  if (fl.leaving) fl.state = { heat: 0, locked: false, ammo: 0, charge: 0, firing: false, reload: false }
+  if (fl.leaving) fl.state = { heat: 0, locked: false, ammo: 0, cores: 4, charge: 0, firing: false, reload: false }
   else flAsk(now)
   flAdvance(mc, dt, now)
   flLook(partial, dt)

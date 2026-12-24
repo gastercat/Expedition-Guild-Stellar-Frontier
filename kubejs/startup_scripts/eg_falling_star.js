@@ -47,6 +47,11 @@ StartupEvents.registry('item', event => {
   })
 })
 
+// Its type is its own (星界工程奇蹟), so TaCZ puts it in none of its tabs.
+StartupEvents.modifyCreativeTab('tacz:mg', event => {
+  event.add(Item.of('tacz:modern_kinetic_gun', '{GunId:"' + FS_GUN + '",GunFireMode:"AUTO",GunCurrentAmmoCount:480}'))
+})
+
 function fsSpared(entity) {
   if (entity.isPlayer()) return true
   if (FS_FRIENDS.indexOf(String(entity.getType())) >= 0) return true
