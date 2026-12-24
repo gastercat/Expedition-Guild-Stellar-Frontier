@@ -8,13 +8,23 @@
 	quest_links: [ ]
 	quests: [{
 		dependencies: ["2A0000000000001D"]
-		description: ["目標：Naga，一條守在暮色森林樹籬庭院裡的巨蛇。演習與補給都確認後，公會會發給你們開門的鑽石。別一個人去。"]
+		description: ["目標：Naga，一條守在暮色森林樹籬庭院裡的巨蛇。演習與補給都確認後，公會會發給你們開門的鑽石。別一個人去。", "打倒 Boss 時，在場每個人都會拿到一枚討伐獎章，不用搶。獎勵有一張遺物鑑定所櫃台，整隊一張：擺在本部，鑑定師就會站到後面，一枚獎章換一次飾品抽獎。"]
 		icon: "minecraft:paper"
 		id: "3A00000000000001"
 		rewards: [{
 			count: 4
 			id: "3A00000000000002"
 			item: "minecraft:paper"
+			type: "item"
+		}, {
+			count: 2
+			id: "7F00000000000002"
+			item: "minecraft:item_frame"
+			type: "item"
+		}, {
+			id: "4F00000000000307"
+			item: "egsf:guild_counter_appraisal"
+			team_reward: true
 			type: "item"
 		}]
 		shape: "octagon"
@@ -392,7 +402,7 @@
 		y: -3.6d
 	}, {
 		dependencies: ["3B00000000000015"]
-		description: ["整支遠征隊的便當，24 個培根三明治。一個要麵包、烤培根、高麗菜（或高麗菜葉）和番茄各一份，一顆高麗菜切得出兩片葉子，省著用剛剛好。", "肉交給帶子，你專心顧田。做好交來，公會付 8 枚星輝幣，再分 8 個給你們帶去打 Naga。之後合約板的炊事部會一直收這個，想賺零用錢就讓它繼續轉。"]
+		description: ["整支遠征隊的便當，24 個培根三明治。一個要麵包、烤培根、高麗菜（或高麗菜葉）和番茄各一份，一顆高麗菜切得出兩片葉子，省著用剛剛好。", "肉交給帶子，你專心顧田。做好交來，公會付 8 枚星輝幣，再分 8 個給你們帶去打 Naga。之後深雪的櫃台會一直收這個，想賺零用錢就讓它繼續轉。"]
 		icon: "farmersdelight:bacon_sandwich"
 		id: "3B00000000000016"
 		rewards: [{
@@ -934,6 +944,7 @@
 		description: ["裝備弄丟了、轉職了，還是被苦力怕炸飛了？軍需處照這一章的標準配給再發一份，每份 6 枚星輝幣（公會合約板發的），從按下領取的人自己的背包扣。只發給你現在的職業：職業不對或錢不夠，什麼都不會扣。打勾之後在獎勵裡挑一份，這張單可以一直交。"]
 		icon: "minecraft:barrel"
 		id: "3A00000000000026"
+		invisible: true
 		rewards: [{
 			id: "6E0000000000056C"
 			table_data: {

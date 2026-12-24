@@ -1,0 +1,2670 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "shop"
+	group: "6F00000000000002"
+	icon: "egsf:star_coin"
+	id: "4000000000000008"
+	order_index: 9
+	quest_links: [ ]
+	quests: [{
+		dependencies: ["4100000000000017", "4F00000000000321"]
+		description: ["軍需處的日常補給。金蘋果和遺物鑑定有限購，其他的錢夠就能買。帳本上有六份補給一直沒有結案，每個月照樣多備六份，誰問都說是盤點誤差。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "waystones:return_scroll"
+		id: "4100000000000018"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "4200000000000018"
+			title: "看過補給課"
+			type: "checkmark"
+		}]
+		title: "補給課"
+		x: -6.4d
+		y: -1.2d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000018", "4F00000000000321"]
+		description: ["遠征被圍住的時候，撕一張就回本部。價格 2 枚星輝幣。（Ch1 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "waystones:return_scroll"
+		id: "4100000000000019"
+		rewards: [{
+			count: 2
+			id: "4300000000000019"
+			item: "waystones:return_scroll"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 2L
+			id: "4200000000000019"
+			item: "egsf:star_coin"
+			title: "付 2 枚星輝幣"
+			type: "item"
+		}]
+		title: "回城卷軸 ×2"
+		x: -4.9d
+		y: -1.2d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000018", "4F00000000000321"]
+		description: ["修裝備、上附魔都用得到。價格 5 枚星輝幣。（Ch1 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:experience_bottle"
+		id: "410000000000001A"
+		rewards: [{
+			count: 32
+			id: "430000000000001A"
+			item: "minecraft:experience_bottle"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 5L
+			id: "420000000000001A"
+			item: "egsf:star_coin"
+			title: "付 5 枚星輝幣"
+			type: "item"
+		}]
+		title: "經驗瓶 ×32"
+		x: -3.8d
+		y: -1.2d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000018", "2A0000000000001D", "4F00000000000321"]
+		description: ["可以傳到任何一座你啟動過的 Waystone，據點之間跑腿用。價格 4 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "waystones:warp_scroll"
+		id: "410000000000001B"
+		rewards: [{
+			count: 1
+			id: "430000000000001B"
+			item: "waystones:warp_scroll"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 4L
+			id: "420000000000001B"
+			item: "egsf:star_coin"
+			title: "付 4 枚星輝幣"
+			type: "item"
+		}]
+		title: "傳送卷軸"
+		x: -2.7d
+		y: -1.2d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000018", "3C00000000000001", "4F00000000000321"]
+		description: ["打 Boss 的保命糧。公會的存量有限，一個遊戲日只賣一次。價格 6 枚星輝幣。買完要等 20 分鐘才能再買。（Ch3 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:golden_apple"
+		id: "410000000000001C"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 2
+			id: "430000000000001C"
+			item: "minecraft:golden_apple"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 6L
+			id: "420000000000001C"
+			item: "egsf:star_coin"
+			title: "付 6 枚星輝幣"
+			type: "item"
+		}]
+		title: "金蘋果 ×2"
+		x: -1.6d
+		y: -1.2d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000018", "3C00000000000001", "4F00000000000321"]
+		description: ["沒有獎章也能鑑定一次，抽的是銅討伐獎章那個基本池。鑑定師很忙，三個遊戲日只接一次。價格 20 枚星輝幣。買完要等 60 分鐘才能再買。（Ch3 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:item_frame"
+		id: "410000000000001D"
+		repeat_cooldown: 3600
+		rewards: [{
+			id: "430000000000001D"
+			table_id: 7998392938210001057L
+			type: "random"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 20L
+			id: "420000000000001D"
+			item: "egsf:star_coin"
+			title: "付 20 枚星輝幣"
+			type: "item"
+		}]
+		title: "遺物鑑定：基本池"
+		x: -0.5d
+		y: -1.2d
+	}, {
+		dependencies: ["4100000000000017", "4F00000000000321"]
+		description: ["Sophisticated Backpacks 的升級，自己做得出來，在這裡買省得跑材料。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "sophisticatedbackpacks:magnet_upgrade"
+		id: "410000000000001E"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "420000000000001E"
+			title: "看過背包工坊"
+			type: "checkmark"
+		}]
+		title: "背包工坊"
+		x: -6.4d
+		y: 0.2d
+	}, {
+		can_repeat: true
+		dependencies: ["410000000000001E", "4F00000000000321"]
+		description: ["附近掉在地上的東西會自己飛進背包。價格 4 枚星輝幣。（Ch1 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "sophisticatedbackpacks:magnet_upgrade"
+		id: "410000000000001F"
+		rewards: [{
+			count: 1
+			id: "430000000000001F"
+			item: "sophisticatedbackpacks:magnet_upgrade"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 4L
+			id: "420000000000001F"
+			item: "egsf:star_coin"
+			title: "付 4 枚星輝幣"
+			type: "item"
+		}]
+		title: "磁吸升級"
+		x: -4.9d
+		y: 0.2d
+	}, {
+		can_repeat: true
+		dependencies: ["410000000000001E", "4F00000000000321"]
+		description: ["肚子餓了背包會自己餵你，打 Boss 不用分心吃東西。價格 4 枚星輝幣。（Ch1 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "sophisticatedbackpacks:feeding_upgrade"
+		id: "4100000000000020"
+		rewards: [{
+			count: 1
+			id: "4300000000000020"
+			item: "sophisticatedbackpacks:feeding_upgrade"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 4L
+			id: "4200000000000020"
+			item: "egsf:star_coin"
+			title: "付 4 枚星輝幣"
+			type: "item"
+		}]
+		title: "自動進食升級"
+		x: -3.8d
+		y: 0.2d
+	}, {
+		can_repeat: true
+		dependencies: ["410000000000001E", "3C00000000000001", "4F00000000000321"]
+		description: ["範圍更大，還能設定要吸哪些東西。價格 10 枚星輝幣。（Ch3 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "sophisticatedbackpacks:advanced_magnet_upgrade"
+		id: "4100000000000021"
+		rewards: [{
+			count: 1
+			id: "4300000000000021"
+			item: "sophisticatedbackpacks:advanced_magnet_upgrade"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 10L
+			id: "4200000000000021"
+			item: "egsf:star_coin"
+			title: "付 10 枚星輝幣"
+			type: "item"
+		}]
+		title: "進階磁吸升級"
+		x: -2.7d
+		y: 0.2d
+	}, {
+		can_repeat: true
+		dependencies: ["410000000000001E", "3C00000000000001", "4F00000000000321"]
+		description: ["可以設定吃什麼、什麼時候吃。價格 10 枚星輝幣。（Ch3 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "sophisticatedbackpacks:advanced_feeding_upgrade"
+		id: "4100000000000022"
+		rewards: [{
+			count: 1
+			id: "4300000000000022"
+			item: "sophisticatedbackpacks:advanced_feeding_upgrade"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 10L
+			id: "4200000000000022"
+			item: "egsf:star_coin"
+			title: "付 10 枚星輝幣"
+			type: "item"
+		}]
+		title: "進階自動進食升級"
+		x: -1.6d
+		y: 0.2d
+	}, {
+		dependencies: ["4100000000000017", "4F00000000000321"]
+		description: ["軍械改裝第一課的附魔書，公會核發，鐵砧上跟槍合在一起。換了新槍要重新上附魔的時候來這裡補。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:enchanted_book"
+		id: "4100000000000023"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "4200000000000023"
+			title: "看過軍械部：第一課"
+			type: "checkmark"
+		}]
+		title: "軍械部：第一課"
+		x: 1.6d
+		y: 1.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000023", "3C00000000000001", "4F00000000000321"]
+		description: ["對沒穿護甲的目標更痛。價格 8 枚星輝幣。（Ch3 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:enchanted_book"
+		id: "4100000000000024"
+		rewards: [{
+			id: "4300000000000024"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "enchanted_arsenal:hollow_point"
+						lvl: 2s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：空尖彈 II"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 8L
+			id: "4200000000000024"
+			item: "egsf:star_coin"
+			title: "付 8 枚星輝幣"
+			type: "item"
+		}]
+		title: "空尖彈 II"
+		x: 3.1d
+		y: 1.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000023", "3C00000000000001", "4F00000000000321"]
+		description: ["子彈帶毒。價格 8 枚星輝幣。（Ch3 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:enchanted_book"
+		id: "4100000000000025"
+		rewards: [{
+			id: "4300000000000025"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "enchanted_arsenal:poison_tipped"
+						lvl: 1s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：淬毒"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 8L
+			id: "4200000000000025"
+			item: "egsf:star_coin"
+			title: "付 8 枚星輝幣"
+			type: "item"
+		}]
+		title: "淬毒"
+		x: 4.2d
+		y: 1.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000023", "3C00000000000001", "4F00000000000321"]
+		description: ["拿著槍走得比較快。價格 8 枚星輝幣。（Ch3 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:enchanted_book"
+		id: "4100000000000026"
+		rewards: [{
+			id: "4300000000000026"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "enchanted_arsenal:lightweight"
+						lvl: 1s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：輕量化"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 8L
+			id: "4200000000000026"
+			item: "egsf:star_coin"
+			title: "付 8 枚星輝幣"
+			type: "item"
+		}]
+		title: "輕量化"
+		x: 5.3d
+		y: 1.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000023", "3C00000000000001", "4F00000000000321"]
+		description: ["打中的目標會發光。價格 8 枚星輝幣。（Ch3 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:enchanted_book"
+		id: "4100000000000027"
+		rewards: [{
+			id: "4300000000000027"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "enchanted_arsenal:illuminating"
+						lvl: 1s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：照明"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 8L
+			id: "4200000000000027"
+			item: "egsf:star_coin"
+			title: "付 8 枚星輝幣"
+			type: "item"
+		}]
+		title: "照明"
+		x: 6.4d
+		y: 1.6d
+	}, {
+		dependencies: ["4100000000000017", "4F00000000000321"]
+		description: ["軍械改裝第二課的附魔書，公會核發。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:enchanted_book"
+		id: "4100000000000028"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "4200000000000028"
+			title: "看過軍械部：第二課"
+			type: "checkmark"
+		}]
+		title: "軍械部：第二課"
+		x: 1.6d
+		y: 3.0d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000028", "4D00000000000001", "4F00000000000321"]
+		description: ["專打有護甲的目標。價格 12 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:enchanted_book"
+		id: "4100000000000029"
+		rewards: [{
+			id: "4300000000000029"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "enchanted_arsenal:armour_piercing"
+						lvl: 3s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：穿甲 III"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 12L
+			id: "4200000000000029"
+			item: "egsf:star_coin"
+			title: "付 12 枚星輝幣"
+			type: "item"
+		}]
+		title: "穿甲 III"
+		x: 3.1d
+		y: 3.0d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000028", "4D00000000000001", "4F00000000000321"]
+		description: ["打中會著火。價格 12 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:enchanted_book"
+		id: "410000000000002A"
+		rewards: [{
+			id: "430000000000002A"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "enchanted_arsenal:enflamed"
+						lvl: 1s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：燃燒彈"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 12L
+			id: "420000000000002A"
+			item: "egsf:star_coin"
+			title: "付 12 枚星輝幣"
+			type: "item"
+		}]
+		title: "燃燒彈"
+		x: 4.2d
+		y: 3.0d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000028", "4D00000000000001", "4F00000000000321"]
+		description: ["打中會讓目標暈頭轉向。價格 12 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:enchanted_book"
+		id: "410000000000002B"
+		rewards: [{
+			id: "430000000000002B"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "enchanted_arsenal:shell_shock"
+						lvl: 1s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：震撼彈"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 12L
+			id: "420000000000002B"
+			item: "egsf:star_coin"
+			title: "付 12 枚星輝幣"
+			type: "item"
+		}]
+		title: "震撼彈"
+		x: 5.3d
+		y: 3.0d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000028", "4D00000000000001", "4F00000000000321"]
+		description: ["拿著槍比較不容易被打退。價格 12 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:enchanted_book"
+		id: "410000000000002C"
+		rewards: [{
+			id: "430000000000002C"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "enchanted_arsenal:juggernaught"
+						lvl: 2s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：重裝 II"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 12L
+			id: "420000000000002C"
+			item: "egsf:star_coin"
+			title: "付 12 枚星輝幣"
+			type: "item"
+		}]
+		title: "重裝 II"
+		x: 6.4d
+		y: 3.0d
+	}, {
+		dependencies: ["4100000000000017", "4F00000000000321"]
+		description: ["第 1 章的三個法術的 2 級捲軸。刻進法術書，會取代原本的 1 級。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:scroll"
+		id: "410000000000002D"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "420000000000002D"
+			title: "看過奧術院：基礎進修"
+			type: "checkmark"
+		}]
+		title: "奧術院：基礎進修"
+		x: 1.6d
+		y: 11.4d
+	}, {
+		can_repeat: true
+		dependencies: ["410000000000002D", "2A0000000000001D", "4F00000000000321"]
+		description: ["補得更多。價格 6 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:scroll"
+		id: "410000000000002E"
+		rewards: [{
+			command: "createScroll irons_spellbooks:heal 2"
+			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
+			id: "430000000000002E"
+			title: "捲軸：治療術 II"
+			type: "command"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 6L
+			id: "420000000000002E"
+			item: "egsf:star_coin"
+			title: "付 6 枚星輝幣"
+			type: "item"
+		}]
+		title: "治療術 II"
+		x: 3.1d
+		y: 11.4d
+	}, {
+		can_repeat: true
+		dependencies: ["410000000000002D", "2A0000000000001D", "4F00000000000321"]
+		description: ["拖得更久。價格 6 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:scroll"
+		id: "410000000000002F"
+		rewards: [{
+			command: "createScroll irons_spellbooks:slow 2"
+			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
+			id: "430000000000002F"
+			title: "捲軸：遲緩術 II"
+			type: "command"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 6L
+			id: "420000000000002F"
+			item: "egsf:star_coin"
+			title: "付 6 枚星輝幣"
+			type: "item"
+		}]
+		title: "遲緩術 II"
+		x: 4.2d
+		y: 11.4d
+	}, {
+		can_repeat: true
+		dependencies: ["410000000000002D", "2A0000000000001D", "4F00000000000321"]
+		description: ["打得更痛。價格 6 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:scroll"
+		id: "4100000000000030"
+		rewards: [{
+			command: "createScroll irons_spellbooks:magic_missile 2"
+			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
+			id: "4300000000000030"
+			title: "捲軸：魔法飛彈 II"
+			type: "command"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 6L
+			id: "4200000000000030"
+			item: "egsf:star_coin"
+			title: "付 6 枚星輝幣"
+			type: "item"
+		}]
+		title: "魔法飛彈 II"
+		x: 5.3d
+		y: 11.4d
+	}, {
+		dependencies: ["4100000000000017", "4F00000000000321"]
+		description: ["第 3、4 章學到的法術的 2 級捲軸。刻進法術書，會取代原本的 1 級。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:scroll"
+		id: "4100000000000031"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "4200000000000031"
+			title: "看過奧術院：進階進修"
+			type: "checkmark"
+		}]
+		title: "奧術院：進階進修"
+		x: 1.6d
+		y: 12.8d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000031", "4D00000000000001", "4F00000000000321"]
+		description: ["牆更長、燒得更久。價格 10 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:scroll"
+		id: "4100000000000032"
+		rewards: [{
+			command: "createScroll irons_spellbooks:wall_of_fire 2"
+			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
+			id: "4300000000000032"
+			title: "捲軸：火牆術 II"
+			type: "command"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 10L
+			id: "4200000000000032"
+			item: "egsf:star_coin"
+			title: "付 10 枚星輝幣"
+			type: "item"
+		}]
+		title: "火牆術 II"
+		x: 3.1d
+		y: 12.8d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000031", "4D00000000000001", "4F00000000000321"]
+		description: ["多叫一隻幫手。價格 10 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:scroll"
+		id: "4100000000000033"
+		rewards: [{
+			command: "createScroll irons_spellbooks:summon_vex 2"
+			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
+			id: "4300000000000033"
+			title: "捲軸：召喚惱鬼 II"
+			type: "command"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 10L
+			id: "4200000000000033"
+			item: "egsf:star_coin"
+			title: "付 10 枚星輝幣"
+			type: "item"
+		}]
+		title: "召喚惱鬼 II"
+		x: 4.2d
+		y: 12.8d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000031", "4D00000000000001", "4F00000000000321"]
+		description: ["範圍治療補得更多。價格 10 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:scroll"
+		id: "4100000000000034"
+		rewards: [{
+			command: "createScroll irons_spellbooks:healing_circle 2"
+			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
+			id: "4300000000000034"
+			title: "捲軸：治愈之環 II"
+			type: "command"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 10L
+			id: "4200000000000034"
+			item: "egsf:star_coin"
+			title: "付 10 枚星輝幣"
+			type: "item"
+		}]
+		title: "治愈之環 II"
+		x: 5.3d
+		y: 12.8d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000031", "4D00000000000001", "4F00000000000321"]
+		description: ["打得更痛。價格 10 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:scroll"
+		id: "4100000000000035"
+		rewards: [{
+			command: "createScroll irons_spellbooks:lightning_lance 2"
+			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
+			id: "4300000000000035"
+			title: "捲軸：雷鳴長槍 II"
+			type: "command"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 10L
+			id: "4200000000000035"
+			item: "egsf:star_coin"
+			title: "付 10 枚星輝幣"
+			type: "item"
+		}]
+		title: "雷鳴長槍 II"
+		x: 6.4d
+		y: 12.8d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000031", "4D00000000000001", "4F00000000000321"]
+		description: ["凍得更久。價格 10 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:scroll"
+		id: "4100000000000036"
+		rewards: [{
+			command: "createScroll irons_spellbooks:cone_of_cold 2"
+			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
+			id: "4300000000000036"
+			title: "捲軸：刺骨寒風 II"
+			type: "command"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 10L
+			id: "4200000000000036"
+			item: "egsf:star_coin"
+			title: "付 10 枚星輝幣"
+			type: "item"
+		}]
+		title: "刺骨寒風 II"
+		x: 7.5d
+		y: 12.8d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000031", "4D00000000000001", "4F00000000000321"]
+		description: ["護盾更厚。價格 10 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:scroll"
+		id: "4100000000000037"
+		rewards: [{
+			command: "createScroll irons_spellbooks:fortify 2"
+			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
+			id: "4300000000000037"
+			title: "捲軸：神聖守護 II"
+			type: "command"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 10L
+			id: "4200000000000037"
+			item: "egsf:star_coin"
+			title: "付 10 枚星輝幣"
+			type: "item"
+		}]
+		title: "神聖守護 II"
+		x: 8.6d
+		y: 12.8d
+	}, {
+		dependencies: ["4100000000000017", "4F00000000000321"]
+		description: ["奧術院調的戰鬥藥劑，三個職業都喝得到。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:oakskin_elixir"
+		id: "4100000000000038"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "4200000000000038"
+			title: "看過藥劑櫃"
+			type: "checkmark"
+		}]
+		title: "藥劑櫃"
+		x: -6.4d
+		y: 1.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000038", "2A0000000000001D", "4F00000000000321"]
+		description: ["皮膚像樹皮一樣硬，受到的傷害變少。價格 2 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:oakskin_elixir"
+		id: "4100000000000039"
+		rewards: [{
+			count: 1
+			id: "4300000000000039"
+			item: "irons_spellbooks:oakskin_elixir"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 2L
+			id: "4200000000000039"
+			item: "egsf:star_coin"
+			title: "付 2 枚星輝幣"
+			type: "item"
+		}]
+		title: "橡木皮藥劑"
+		x: -4.9d
+		y: 1.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000038", "2A0000000000001D", "4F00000000000321"]
+		description: ["有機會閃開攻擊。價格 2 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:evasion_elixir"
+		id: "410000000000003A"
+		rewards: [{
+			count: 1
+			id: "430000000000003A"
+			item: "irons_spellbooks:evasion_elixir"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 2L
+			id: "420000000000003A"
+			item: "egsf:star_coin"
+			title: "付 2 枚星輝幣"
+			type: "item"
+		}]
+		title: "閃避藥劑"
+		x: -3.8d
+		y: 1.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000038", "2A0000000000001D", "4F00000000000321"]
+		description: ["溜過去或撤退用。價格 2 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:invisibility_elixir"
+		id: "410000000000003B"
+		rewards: [{
+			count: 1
+			id: "430000000000003B"
+			item: "irons_spellbooks:invisibility_elixir"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 2L
+			id: "420000000000003B"
+			item: "egsf:star_coin"
+			title: "付 2 枚星輝幣"
+			type: "item"
+		}]
+		title: "隱身藥劑"
+		x: -2.7d
+		y: 1.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000038", "4D00000000000001", "4F00000000000321"]
+		description: ["效果更強的橡木皮。價格 5 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:greater_oakskin_elixir"
+		id: "410000000000003C"
+		rewards: [{
+			count: 1
+			id: "430000000000003C"
+			item: "irons_spellbooks:greater_oakskin_elixir"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 5L
+			id: "420000000000003C"
+			item: "egsf:star_coin"
+			title: "付 5 枚星輝幣"
+			type: "item"
+		}]
+		title: "強效橡木皮藥劑"
+		x: -1.6d
+		y: 1.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000038", "4D00000000000001", "4F00000000000321"]
+		description: ["效果更強的閃避。價格 5 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:greater_evasion_elixir"
+		id: "410000000000003D"
+		rewards: [{
+			count: 1
+			id: "430000000000003D"
+			item: "irons_spellbooks:greater_evasion_elixir"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 5L
+			id: "420000000000003D"
+			item: "egsf:star_coin"
+			title: "付 5 枚星輝幣"
+			type: "item"
+		}]
+		title: "強效閃避藥劑"
+		x: -0.5d
+		y: 1.6d
+	}, {
+		dependencies: ["4100000000000017", "4F00000000000321"]
+		description: ["Apotheosis 的附魔台要靠書架撐等級，地獄書架以上的書架配方都要一枚公會印記。印記照章節開放，一次 4 枚。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "egsf:shelf_seal_tidefire"
+		id: "410000000000003E"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "420000000000003E"
+			title: "看過書架印記"
+			type: "checkmark"
+		}]
+		title: "書架印記"
+		x: -6.4d
+		y: 3.0d
+	}, {
+		can_repeat: true
+		dependencies: ["410000000000003E", "2A0000000000001D", "4F00000000000321"]
+		description: ["地獄書架、海洋書架用的。附魔台的上限從 30 級拉到 45 級，灌注之後再高一點。價格 6 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "egsf:shelf_seal_tidefire"
+		id: "410000000000003F"
+		rewards: [{
+			count: 4
+			id: "430000000000003F"
+			item: "egsf:shelf_seal_tidefire"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 6L
+			id: "420000000000003F"
+			item: "egsf:star_coin"
+			title: "付 6 枚星輝幣"
+			type: "item"
+		}]
+		title: "熔潮印記 ×4"
+		x: -4.9d
+		y: 3.0d
+	}, {
+		can_repeat: true
+		dependencies: ["410000000000003E", "3C00000000000001", "4F00000000000321"]
+		description: ["熾焰、輝光地獄書架，水晶、海心海洋書架用的。附魔台的上限到 60 級。價格 10 枚星輝幣。（Ch3 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "egsf:shelf_seal_blazecrystal"
+		id: "4100000000000040"
+		rewards: [{
+			count: 4
+			id: "4300000000000040"
+			item: "egsf:shelf_seal_blazecrystal"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 10L
+			id: "4200000000000040"
+			item: "egsf:star_coin"
+			title: "付 10 枚星輝幣"
+			type: "item"
+		}]
+		title: "熾晶印記 ×4"
+		x: -3.8d
+		y: 3.0d
+	}, {
+		can_repeat: true
+		dependencies: ["410000000000003E", "4D00000000000001", "4F00000000000321"]
+		description: ["深淵書架、幽匿書架用的。幽匿書架還要伏守者的觸鬚。附魔台的上限到 80 級。價格 14 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "egsf:shelf_seal_abyss"
+		id: "4100000000000041"
+		rewards: [{
+			count: 4
+			id: "4300000000000041"
+			item: "egsf:shelf_seal_abyss"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 14L
+			id: "4200000000000041"
+			item: "egsf:star_coin"
+			title: "付 14 枚星輝幣"
+			type: "item"
+		}]
+		title: "深淵印記 ×4"
+		x: -2.7d
+		y: 3.0d
+	}, {
+		can_repeat: true
+		dependencies: ["410000000000003E", "5D00000000000001", "4F00000000000321"]
+		description: ["終界書架用的。附魔台的上限到 100 級，也就是 Apotheosis 的頂。價格 20 枚星輝幣。（Ch5 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "egsf:shelf_seal_end"
+		id: "4100000000000042"
+		rewards: [{
+			count: 4
+			id: "4300000000000042"
+			item: "egsf:shelf_seal_end"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 20L
+			id: "4200000000000042"
+			item: "egsf:star_coin"
+			title: "付 20 枚星輝幣"
+			type: "item"
+		}]
+		title: "終界印記 ×4"
+		x: -1.6d
+		y: 3.0d
+	}, {
+		dependencies: ["4100000000000017", "4F00000000000321"]
+		description: ["前鋒的附魔附魔台都打得出來，這裡賣的是不用碰運氣、指定要哪一本。等級不會超過那一章附魔台打得到的。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:enchanted_book"
+		id: "4100000000000043"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "4200000000000043"
+			title: "看過鍛造部：第一課"
+			type: "checkmark"
+		}]
+		title: "鍛造部：第一課"
+		x: 1.6d
+		y: -1.2d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000043", "2A0000000000001D", "4F00000000000321"]
+		description: ["砍得更痛，什麼都砍。價格 6 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:enchanted_book"
+		id: "4100000000000044"
+		rewards: [{
+			id: "4300000000000044"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "minecraft:sharpness"
+						lvl: 4s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：鋒利 IV"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 6L
+			id: "4200000000000044"
+			item: "egsf:star_coin"
+			title: "付 6 枚星輝幣"
+			type: "item"
+		}]
+		title: "鋒利 IV"
+		x: 3.1d
+		y: -1.2d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000043", "2A0000000000001D", "4F00000000000321"]
+		description: ["什麼傷害都少吃一點。價格 6 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:enchanted_book"
+		id: "4100000000000045"
+		rewards: [{
+			id: "4300000000000045"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "minecraft:protection"
+						lvl: 3s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：保護 III"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 6L
+			id: "4200000000000045"
+			item: "egsf:star_coin"
+			title: "付 6 枚星輝幣"
+			type: "item"
+		}]
+		title: "保護 III"
+		x: 4.2d
+		y: -1.2d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000043", "2A0000000000001D", "4F00000000000321"]
+		description: ["大傢伙揮一下就掉一格耐久，這本讓它撐久一點。價格 6 枚星輝幣。（Ch2 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:enchanted_book"
+		id: "4100000000000046"
+		rewards: [{
+			id: "4300000000000046"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "minecraft:unbreaking"
+						lvl: 3s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：耐久 III"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 6L
+			id: "4200000000000046"
+			item: "egsf:star_coin"
+			title: "付 6 枚星輝幣"
+			type: "item"
+		}]
+		title: "耐久 III"
+		x: 5.3d
+		y: -1.2d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000043", "3C00000000000001", "4F00000000000321"]
+		description: ["砍中的目標會著火。價格 8 枚星輝幣。（Ch3 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:enchanted_book"
+		id: "4100000000000047"
+		rewards: [{
+			id: "4300000000000047"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "minecraft:fire_aspect"
+						lvl: 2s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：火焰附加 II"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 8L
+			id: "4200000000000047"
+			item: "egsf:star_coin"
+			title: "付 8 枚星輝幣"
+			type: "item"
+		}]
+		title: "火焰附加 II"
+		x: 6.4d
+		y: -1.2d
+	}, {
+		dependencies: ["4100000000000017", "4F00000000000321"]
+		description: ["站在最前面的人要的東西。胸甲的兩本是 Apotheosis 的附魔，附魔台很難打出來。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:enchanted_book"
+		id: "4100000000000048"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "4200000000000048"
+			title: "看過鍛造部：第二課"
+			type: "checkmark"
+		}]
+		title: "鍛造部：第二課"
+		x: 1.6d
+		y: 0.2d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000048", "4D00000000000001", "4F00000000000321"]
+		description: ["原版的頂，再上去要自己去附魔台打。價格 12 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:enchanted_book"
+		id: "4100000000000049"
+		rewards: [{
+			id: "4300000000000049"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "minecraft:sharpness"
+						lvl: 5s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：鋒利 V"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 12L
+			id: "4200000000000049"
+			item: "egsf:star_coin"
+			title: "付 12 枚星輝幣"
+			type: "item"
+		}]
+		title: "鋒利 V"
+		x: 3.1d
+		y: 0.2d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000048", "4D00000000000001", "4F00000000000321"]
+		description: ["原版的頂，扛 Boss 的基本盤。價格 12 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:enchanted_book"
+		id: "410000000000004A"
+		rewards: [{
+			id: "430000000000004A"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "minecraft:protection"
+						lvl: 4s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：保護 IV"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 12L
+			id: "420000000000004A"
+			item: "egsf:star_coin"
+			title: "付 12 枚星輝幣"
+			type: "item"
+		}]
+		title: "保護 IV"
+		x: 4.2d
+		y: 0.2d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000048", "4D00000000000001", "4F00000000000321"]
+		description: ["胸甲用。打你的人會被凍慢，隊友比較好收尾。價格 12 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:enchanted_book"
+		id: "410000000000004B"
+		rewards: [{
+			id: "430000000000004B"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "apotheosis:icy_thorns"
+						lvl: 2s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：冰刺 II"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 12L
+			id: "420000000000004B"
+			item: "egsf:star_coin"
+			title: "付 12 枚星輝幣"
+			type: "item"
+		}]
+		title: "冰刺 II"
+		x: 5.3d
+		y: 0.2d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000048", "5D00000000000001", "4F00000000000321"]
+		description: ["胸甲用。挨打的時候會暴怒：自己先掉一顆多心，換來 25 秒的抗性、力量和速度，冷卻 45 秒。價格 16 枚星輝幣。（Ch5 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:enchanted_book"
+		id: "410000000000004C"
+		rewards: [{
+			id: "430000000000004C"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "apotheosis:berserkers_fury"
+						lvl: 1s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：狂戰士之怒"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 16L
+			id: "420000000000004C"
+			item: "egsf:star_coin"
+			title: "付 16 枚星輝幣"
+			type: "item"
+		}]
+		title: "狂戰士之怒"
+		x: 6.4d
+		y: 0.2d
+	}, {
+		dependencies: ["4100000000000017", "4F00000000000321"]
+		description: ["子彈線還沒蓋好，或是一個人顧不了工廠，先來這裡買一點撐著。價格比自己做貴很多，量也不多，軍械部的意思是：工廠還是要蓋。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "tacz:ammo_box"
+		id: "4100000000000052"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "4200000000000052"
+			title: "看過軍械部：保底彈藥"
+			type: "checkmark"
+		}]
+		title: "軍械部：保底彈藥"
+		x: 1.6d
+		y: 4.4d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000052", "4D00000000000001", "4F00000000000321"]
+		description: ["M16A4 一匣多一點。價格 4 枚星輝幣。買完要等 20 分鐘才能再買。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "createtaczauto:casing_556x_45mm"
+		id: "4100000000000053"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 30
+			id: "4300000000000053"
+			item: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:556x45"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 4L
+			id: "4200000000000053"
+			item: "egsf:star_coin"
+			title: "付 4 枚星輝幣"
+			type: "item"
+		}]
+		title: "5.56 ×30"
+		x: 3.1d
+		y: 4.4d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000052", "5D00000000000001", "4F00000000000321"]
+		description: ["SVD 用的。價格 5 枚星輝幣。買完要等 20 分鐘才能再買。（Ch5 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "createtaczauto:casing_762x54"
+		id: "4100000000000054"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 20
+			id: "4300000000000054"
+			item: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:762x54"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 5L
+			id: "4200000000000054"
+			item: "egsf:star_coin"
+			title: "付 5 枚星輝幣"
+			type: "item"
+		}]
+		title: "7.62x54 ×20"
+		x: 4.2d
+		y: 4.4d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000052", "5D00000000000001", "4F00000000000321"]
+		description: ["SKS Tactical 用的。價格 5 枚星輝幣。買完要等 20 分鐘才能再買。（Ch5 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "createtaczauto:casing_762x_39mm"
+		id: "4100000000000055"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 20
+			id: "4300000000000055"
+			item: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:762x39"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 5L
+			id: "4200000000000055"
+			item: "egsf:star_coin"
+			title: "付 5 枚星輝幣"
+			type: "item"
+		}]
+		title: "7.62x39 ×20"
+		x: 5.3d
+		y: 4.4d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000052", "5D00000000000001", "4F00000000000321"]
+		description: ["SCAR Mk 20 用的。價格 5 枚星輝幣。買完要等 20 分鐘才能再買。（Ch5 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "createtaczauto:casing_308"
+		id: "4100000000000056"
+		repeat_cooldown: 1200
+		rewards: [{
+			count: 20
+			id: "4300000000000056"
+			item: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:308"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 5L
+			id: "4200000000000056"
+			item: "egsf:star_coin"
+			title: "付 5 枚星輝幣"
+			type: "item"
+		}]
+		title: ".308 ×20"
+		x: 6.4d
+		y: 4.4d
+	}, {
+		dependencies: ["4100000000000017", "4F00000000000321"]
+		description: ["1 級擴容彈匣在這裡買。2、3 級要把前一級放上 Create 的序列組裝線，用機械手裝材料、壓製機壓好；3 級彈匣再上一次線，才做得出空尖彈這類特殊彈藥。彈匣和特殊彈藥共用同一格，只能裝一個。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:extended_mag_1"}}
+		id: "4100000000000057"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "4200000000000057"
+			title: "看過軍械部：擴容彈匣"
+			type: "checkmark"
+		}]
+		title: "軍械部：擴容彈匣"
+		x: 1.6d
+		y: 5.8d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000057", "4D00000000000001", "4F00000000000321"]
+		description: ["格洛克、MP5、M1911 用的。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:light_extended_mag_1"}}
+		id: "4100000000000058"
+		rewards: [{
+			id: "4300000000000058"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:light_extended_mag_1"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "4200000000000058"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "手槍與衝鋒槍彈匣"
+		x: 3.1d
+		y: 5.8d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000057", "4D00000000000001", "4F00000000000321"]
+		description: ["M870 用的。價格 4 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:shotgun_extended_mag_1"}}
+		id: "4100000000000059"
+		rewards: [{
+			id: "4300000000000059"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:shotgun_extended_mag_1"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 4L
+			id: "4200000000000059"
+			item: "egsf:star_coin"
+			title: "付 4 枚星輝幣"
+			type: "item"
+		}]
+		title: "霰彈槍彈匣"
+		x: 4.2d
+		y: 5.8d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000057", "4D00000000000001", "4F00000000000321"]
+		description: ["M16A4、SKS Tactical、SCAR 用的。價格 5 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:extended_mag_1"}}
+		id: "410000000000005A"
+		rewards: [{
+			id: "430000000000005A"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:extended_mag_1"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 5L
+			id: "420000000000005A"
+			item: "egsf:star_coin"
+			title: "付 5 枚星輝幣"
+			type: "item"
+		}]
+		title: "步槍彈匣"
+		x: 5.3d
+		y: 5.8d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000057", "4D00000000000001", "4F00000000000321"]
+		description: ["AWP、M95、M107 這些失竊軍械開得出來的狙擊槍用的。SVD 沒有彈匣格，裝不上。價格 6 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sniper_extended_mag_1"}}
+		id: "410000000000005B"
+		rewards: [{
+			id: "430000000000005B"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:sniper_extended_mag_1"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 6L
+			id: "420000000000005B"
+			item: "egsf:star_coin"
+			title: "付 6 枚星輝幣"
+			type: "item"
+		}]
+		title: "狙擊槍彈匣"
+		x: 6.4d
+		y: 5.8d
+	}, {
+		dependencies: ["4100000000000017", "4F00000000000321"]
+		description: ["配件工作台收掉了，配件改由軍械部配發。付一次錢、從選單挑一個，買幾次都可以。選單照槍種分，只放那類槍裝得上的；倍鏡要打完第 5 章才開課。配件在槍上按改裝鍵裝。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_t2"}}
+		id: "410000000000005C"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "420000000000005C"
+			title: "看過軍械部：配件課"
+			type: "checkmark"
+		}]
+		title: "軍械部：配件課"
+		x: 1.6d
+		y: 7.2d
+	}, {
+		can_repeat: true
+		dependencies: ["410000000000005C", "4D00000000000001", "4F00000000000321"]
+		description: ["格洛克用得上全部，M1911 只裝得上消音器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_rmr_dot"}}
+		id: "410000000000005D"
+		rewards: [{
+			id: "430000000000005D"
+			table_data: {
+				rewards: [{
+					id: "4400000000005D00"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_rmr_dot"}}
+					type: "item"
+				}, {
+					id: "4400000000005D01"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_deltapoint_pistol"}}
+					type: "item"
+				}, {
+					id: "4400000000005D02"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_silencer_mirage"}}
+					type: "item"
+				}, {
+					id: "4400000000005D03"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_silencer_wraith"}}
+					type: "item"
+				}, {
+					id: "4400000000005D04"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:laser_compact"}}
+					type: "item"
+				}]
+			}
+			title: "挑一個手槍配件"
+			type: "choice"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "420000000000005D"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "手槍配件"
+		x: 3.1d
+		y: 7.2d
+	}, {
+		can_repeat: true
+		dependencies: ["410000000000005C", "4D00000000000001", "4F00000000000321"]
+		description: ["MP5 用的，戰備箱開到的 UMP、P90 也大多裝得上。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:grip_vertical_military"}}
+		id: "410000000000005E"
+		rewards: [{
+			id: "430000000000005E"
+			table_data: {
+				rewards: [{
+					id: "4400000000005E00"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_t2"}}
+					type: "item"
+				}, {
+					id: "4400000000005E01"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_exp3"}}
+					type: "item"
+				}, {
+					id: "4400000000005E02"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_silencer_ursus"}}
+					type: "item"
+				}, {
+					id: "4400000000005E03"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_brake_cyclone_d2"}}
+					type: "item"
+				}, {
+					id: "4400000000005E04"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_compensator_trident"}}
+					type: "item"
+				}, {
+					id: "4400000000005E05"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:grip_vertical_military"}}
+					type: "item"
+				}, {
+					id: "4400000000005E06"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:grip_cobra"}}
+					type: "item"
+				}, {
+					id: "4400000000005E07"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:oem_stock_heavy"}}
+					type: "item"
+				}, {
+					id: "4400000000005E08"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:stock_moe"}}
+					type: "item"
+				}, {
+					id: "4400000000005E09"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:laser_nightstick"}}
+					type: "item"
+				}]
+			}
+			title: "挑一個衝鋒槍配件"
+			type: "choice"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "420000000000005E"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "衝鋒槍配件"
+		x: 4.2d
+		y: 7.2d
+	}, {
+		can_repeat: true
+		dependencies: ["410000000000005C", "4D00000000000001", "4F00000000000321"]
+		description: ["M16A4、SKS Tactical、SCAR 用的。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_exp3"}}
+		id: "410000000000005F"
+		rewards: [{
+			id: "430000000000005F"
+			table_data: {
+				rewards: [{
+					id: "4400000000005F00"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_t2"}}
+					type: "item"
+				}, {
+					id: "4400000000005F01"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_exp3"}}
+					type: "item"
+				}, {
+					id: "4400000000005F02"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_uh1"}}
+					type: "item"
+				}, {
+					id: "4400000000005F03"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_silencer_ursus"}}
+					type: "item"
+				}, {
+					id: "4400000000005F04"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_brake_cyclone_d2"}}
+					type: "item"
+				}, {
+					id: "4400000000005F05"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_compensator_trident"}}
+					type: "item"
+				}, {
+					id: "4400000000005F06"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:grip_vertical_military"}}
+					type: "item"
+				}, {
+					id: "4400000000005F07"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:grip_cobra"}}
+					type: "item"
+				}, {
+					id: "4400000000005F08"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:stock_moe"}}
+					type: "item"
+				}, {
+					id: "4400000000005F09"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:stock_heavy_ctr"}}
+					type: "item"
+				}, {
+					id: "4400000000005F0A"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:laser_peq15"}}
+					type: "item"
+				}]
+			}
+			title: "挑一個步槍配件"
+			type: "choice"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "420000000000005F"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "步槍配件"
+		x: 5.3d
+		y: 7.2d
+	}, {
+		can_repeat: true
+		dependencies: ["410000000000005C", "4D00000000000001", "4F00000000000321"]
+		description: ["M870 只有槍口一格：喉縮讓彈著集中，消音器小聲一點，制退器壓後座。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_choke_sg"}}
+		id: "4100000000000060"
+		rewards: [{
+			id: "4300000000000060"
+			table_data: {
+				rewards: [{
+					id: "4400000000006000"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_choke_sg"}}
+					type: "item"
+				}, {
+					id: "4400000000006001"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_silencer_sg"}}
+					type: "item"
+				}, {
+					id: "4400000000006002"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_brake_mastiff_sg"}}
+					type: "item"
+				}]
+			}
+			title: "挑一個霰彈槍槍口"
+			type: "choice"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "4200000000000060"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "霰彈槍配件"
+		x: 6.4d
+		y: 7.2d
+	}, {
+		can_repeat: true
+		dependencies: ["410000000000005C", "5D00000000000001", "4F00000000000321"]
+		description: ["2 倍到 25 倍都有。步槍和狙擊槍用，PSO-1 是 SVD 的原廠鏡。價格 5 枚星輝幣。（Ch5 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:scope_elcan_4x"}}
+		id: "4100000000000061"
+		rewards: [{
+			id: "4300000000000061"
+			table_data: {
+				rewards: [{
+					id: "4400000000006100"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:scope_acog_ta31"}}
+					type: "item"
+				}, {
+					id: "4400000000006101"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:scope_elcan_4x"}}
+					type: "item"
+				}, {
+					id: "4400000000006102"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:scope_lpvo_1_6"}}
+					type: "item"
+				}, {
+					id: "4400000000006103"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:scope_standard_8x"}}
+					type: "item"
+				}, {
+					id: "4400000000006104"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:scope_pso_1"}}
+					type: "item"
+				}, {
+					id: "4400000000006105"
+					item: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:scope_mk5hd"}}
+					type: "item"
+				}]
+			}
+			title: "挑一個倍鏡"
+			type: "choice"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 5L
+			id: "4200000000000061"
+			item: "egsf:star_coin"
+			title: "付 5 枚星輝幣"
+			type: "item"
+		}]
+		title: "倍鏡"
+		x: 7.5d
+		y: 7.2d
+	}, {
+		dependencies: ["4100000000000017", "4F00000000000321"]
+		description: ["進修用的墨水。捲軸和墨水一起放上奧術鐵砧，一瓶升一級；要哪一種，看升級後那一級的稀有度。稀有和史詩墨水用機械攪拌器自己拌比較划算，材料看 JEI。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:rare_ink"
+		id: "4100000000000062"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "4200000000000062"
+			title: "看過奧術院：墨水櫃"
+			type: "checkmark"
+		}]
+		title: "奧術院：墨水櫃"
+		x: 1.6d
+		y: 14.2d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000062", "4D00000000000001", "4F00000000000321"]
+		description: ["把捲軸升到稀有等級用的。價格 8 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:rare_ink"
+		id: "4100000000000063"
+		rewards: [{
+			count: 1
+			id: "4300000000000063"
+			item: "irons_spellbooks:rare_ink"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 8L
+			id: "4200000000000063"
+			item: "egsf:star_coin"
+			title: "付 8 枚星輝幣"
+			type: "item"
+		}]
+		title: "稀有墨水"
+		x: 3.1d
+		y: 14.2d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000062", "5D00000000000001", "4F00000000000321"]
+		description: ["把捲軸升到史詩等級用的。價格 14 枚星輝幣。（Ch5 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:epic_ink"
+		id: "4100000000000064"
+		rewards: [{
+			count: 1
+			id: "4300000000000064"
+			item: "irons_spellbooks:epic_ink"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 14L
+			id: "4200000000000064"
+			item: "egsf:star_coin"
+			title: "付 14 枚星輝幣"
+			type: "item"
+		}]
+		title: "史詩墨水"
+		x: 4.2d
+		y: 14.2d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000062", "6D10000000000015", "4F00000000000321"]
+		description: ["把捲軸升到傳說等級用的。攪拌器拌不出來，只有院長的櫃子裡有。價格 24 枚星輝幣。（Ch6 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:legendary_ink"
+		id: "4100000000000065"
+		rewards: [{
+			count: 1
+			id: "4300000000000065"
+			item: "irons_spellbooks:legendary_ink"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 24L
+			id: "4200000000000065"
+			item: "egsf:star_coin"
+			title: "付 24 枚星輝幣"
+			type: "item"
+		}]
+		title: "傳說墨水"
+		x: 5.3d
+		y: 14.2d
+	}, {
+		dependencies: ["4100000000000017", "4F00000000000321"]
+		description: ["「變形神兵 · 落日」的箭匣，別的槍裝不上。什麼都不裝就是一匣 5 發爆裂箭；想換打法，拿著落日按改裝鍵，裝進擴容彈匣那一格，一次只能裝一個。瞄具和雷射去配件課買。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"egsf:pin_bolt_case"}}
+		id: "4100000000000066"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "4200000000000066"
+			title: "看過軍械部：落日箭匣"
+			type: "checkmark"
+		}]
+		title: "軍械部：落日箭匣"
+		x: 1.6d
+		y: 10.0d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000066", "6D10000000000015", "4F00000000000321"]
+		description: ["一匣 3 發。把敵人釘在原地，1.5 秒後引爆，充能越多炸得越大。頭目釘不住，但照樣會炸。放上工程部的組裝線，加精密機構和 2 個動力熔岩電池，可以改成一匣 5 發。價格 6 枚星輝幣。（Ch6 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"egsf:pin_bolt_case"}}
+		id: "4100000000000067"
+		rewards: [{
+			id: "4300000000000067"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "egsf:pin_bolt_case"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 6L
+			id: "4200000000000067"
+			item: "egsf:star_coin"
+			title: "付 6 枚星輝幣"
+			type: "item"
+		}]
+		title: "釘箭匣"
+		x: 3.1d
+		y: 10.0d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000066", "6D10000000000015", "4F00000000000321"]
+		description: ["一匣 8 發爆裂箭，少換幾次。放上工程部的組裝線，加精密機構和 2 個動力熔岩電池，可以改成一匣 12 發。價格 6 枚星輝幣。（Ch6 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"egsf:large_bolt_case"}}
+		id: "4100000000000068"
+		rewards: [{
+			id: "4300000000000068"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "egsf:large_bolt_case"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 6L
+			id: "4200000000000068"
+			item: "egsf:star_coin"
+			title: "付 6 枚星輝幣"
+			type: "item"
+		}]
+		title: "擴充箭匣"
+		x: 4.2d
+		y: 10.0d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000066", "6D10000000000015", "4F00000000000321"]
+		description: ["一匣 5 發，專打硬的。不會爆炸，但每中一箭護甲少 5%，最多疊 5 層；有充能時每發用 1 格，傷害再加四成。價格 6 枚星輝幣。（Ch6 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"egsf:pierce_bolt_case"}}
+		id: "4100000000000069"
+		rewards: [{
+			id: "4300000000000069"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "egsf:pierce_bolt_case"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 6L
+			id: "4200000000000069"
+			item: "egsf:star_coin"
+			title: "付 6 枚星輝幣"
+			type: "item"
+		}]
+		title: "破甲箭匣"
+		x: 5.3d
+		y: 10.0d
+	}, {
+		dependencies: ["4100000000000017", "4F00000000000321"]
+		description: ["每一款雷射指示器都賣，一個 3 枚，買了自己挑槍裝。開著雷射，腰射的時候比較知道子彈會往哪裡去。不是每把槍都裝得上每一款，拿著槍按改裝鍵就看得到雷射那一格收不收。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:laser_peq15"}}
+		id: "4100000000000079"
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "4200000000000079"
+			title: "看過軍械部：雷射指示器"
+			type: "checkmark"
+		}]
+		title: "軍械部：雷射指示器"
+		x: 1.6d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000079", "4D00000000000001", "4F00000000000321"]
+		description: ["Militech 緊湊型雷射指示器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:laser_compact"}}
+		id: "410000000000007A"
+		rewards: [{
+			id: "430000000000007A"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:laser_compact"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "420000000000007A"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "Militech 緊湊型"
+		x: 3.1d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000079", "4D00000000000001", "4F00000000000321"]
+		description: ["Nightstick 緊湊型雷射指示器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:laser_nightstick"}}
+		id: "410000000000007B"
+		rewards: [{
+			id: "430000000000007B"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:laser_nightstick"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "420000000000007B"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "Nightstick 緊湊型"
+		x: 4.2d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000079", "4D00000000000001", "4F00000000000321"]
+		description: ["PEQ-15雷射指示器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:laser_peq15"}}
+		id: "410000000000007C"
+		rewards: [{
+			id: "430000000000007C"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:laser_peq15"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "420000000000007C"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "PEQ-15"
+		x: 5.3d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000079", "4D00000000000001", "4F00000000000321"]
+		description: ["PEQ-6 戰術燈與雷射雷射指示器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:laser_peq6"}}
+		id: "410000000000007D"
+		rewards: [{
+			id: "430000000000007D"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:laser_peq6"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "420000000000007D"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "PEQ-6 戰術燈與雷射"
+		x: 6.4d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000079", "4D00000000000001", "4F00000000000321"]
+		description: ["LoPro 戰術型雷射指示器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:laser_lopro"}}
+		id: "410000000000007E"
+		rewards: [{
+			id: "430000000000007E"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:laser_lopro"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "420000000000007E"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "LoPro 戰術型"
+		x: 7.5d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000079", "4D00000000000001", "4F00000000000321"]
+		description: ["NGAL雷射指示器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:laser_ngal"}}
+		id: "410000000000007F"
+		rewards: [{
+			id: "430000000000007F"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "tacz:laser_ngal"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "420000000000007F"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "NGAL"
+		x: 8.6d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000079", "4D00000000000001", "4F00000000000321"]
+		description: ["Daffa 戰術雷射雷射指示器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"daffas_arsenal:laser_regular"}}
+		id: "4100000000000080"
+		rewards: [{
+			id: "4300000000000080"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "daffas_arsenal:laser_regular"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "4200000000000080"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "Daffa 戰術雷射"
+		x: 9.7d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000079", "4D00000000000001", "4F00000000000321"]
+		description: ["Daffa 純雷射雷射指示器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"daffas_arsenal:laser_only"}}
+		id: "4100000000000081"
+		rewards: [{
+			id: "4300000000000081"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "daffas_arsenal:laser_only"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "4200000000000081"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "Daffa 純雷射"
+		x: 10.8d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000079", "4D00000000000001", "4F00000000000321"]
+		description: ["「民主」雷射雷射指示器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"helldiver2:laser_democracy"}}
+		id: "4100000000000082"
+		rewards: [{
+			id: "4300000000000082"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "helldiver2:laser_democracy"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "4200000000000082"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "「民主」雷射"
+		x: 11.9d
+		y: 8.6d
+	}, {
+		can_repeat: true
+		dependencies: ["4100000000000079", "4D00000000000001", "4F00000000000321"]
+		description: ["「名正言順」戰術雷射雷射指示器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"zeta:laser_de"}}
+		id: "4100000000000083"
+		rewards: [{
+			id: "4300000000000083"
+			item: {
+				Count: 1
+				id: "tacz:attachment"
+				tag: {
+					AttachmentId: "zeta:laser_de"
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			consume_items: true
+			count: 3L
+			id: "4200000000000083"
+			item: "egsf:star_coin"
+			title: "付 3 枚星輝幣"
+			type: "item"
+		}]
+		title: "「名正言順」戰術雷射"
+		x: 13.0d
+		y: 8.6d
+	}]
+	title: "軍需處商店"
+}

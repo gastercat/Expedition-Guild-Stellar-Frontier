@@ -190,6 +190,16 @@ tag: {
 
 來源：jar 內 `quest/loot/RewardTable#readData`（`rewards`、`weight`、`loot_size`）、`quest/reward/RandomReward#readData`（`table_id`）、`quest/Quest`（`can_repeat`）。檢查方法：server `latest.log` 的 `Loaded ... N reward tables`。
 
+## 把任務藏起來，但照樣進行（FTB Quests）
+
+2026-12-24 在本機 server 與 client 確認（ftb-quests-forge-2001.4.22，javap）。櫃台（`eg_guild_npc.js`）代辦的任務都這樣藏。
+
+- **不要用章節的 `always_invisible`。** `Reward#getAutoClaimType` 會把那種章節的獎勵改成自動發放：任務一完成就領獎重置，`submitTask` 還在逐格收東西，就會從下一疊繼續扣。
+- 任務的 `invisible: true` 是「完成之前看不見」，完成就會出現。適合領完馬上重置的可重複任務（六題「補發配給」）。
+- 要一直看不見：任務加 `hide_until_deps_visible: true`，並依賴一題永遠看不見、但已經完成的任務。做法是兩題：`NEVER`（`invisible: true`，永不完成）與 `LOCK`（依賴 `NEVER`、`hide_until_deps_visible: true`）。`LOCK` 由 script 在玩家登入時用 `Quest#forceProgress` 完成；用 `setProgress` 不行，它的前置沒完成。
+- 整章都看不見時，章節也會從側欄消失（`Chapter#isVisible`）。
+- 任務搬到別的章節檔，ID 不變，進度、冷卻與領獎紀錄都會留著（用舊版存檔測過）。
+
 ## FTB Quests 章節群組
 
 `config/ftbquests/quests/chapter_groups.snbt` 列出群組，章節的 `group` 填群組 ID；`group: ""` 的章節在最上面（主線），群組在下面。群組只有 `id` 與 `title`（jar 內 `quest/ChapterGroup`）。2026-12-02 依 Yoi 回饋把「遺物鑑定所」移進「公會設施」群組；群組的顯示還沒在遊戲內確認。

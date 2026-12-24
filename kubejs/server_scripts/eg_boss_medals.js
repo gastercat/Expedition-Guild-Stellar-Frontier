@@ -91,6 +91,6 @@ EntityEvents.death(event => {
     if (player.level !== boss.level || player.isSpectator()) return
     if (player.distanceToSqr(boss) > r2) return
     player.give(Item.of(medal))
-    player.tell(Text.gold(`[公會] 討伐成功！在場的隊員都領到一枚${MEDAL_NAMES[medal]}，可以拿去遺物鑑定所。`))
+    player.tell(Text.gold(`[公會] 討伐成功！在場的隊員都領到一枚${MEDAL_NAMES[medal]}，可以拿去找遺物鑑定師。`))
   })
 })

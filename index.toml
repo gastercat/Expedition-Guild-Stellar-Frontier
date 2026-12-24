@@ -82,7 +82,7 @@ hash = "586b3c8594427a3ab79b79f9988862f390420b6114ce13873abb8a7512c6c0aa"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "8225492df3c3adc9e9b10fcafd0e2d29a1710b878573a0bfdc950d5f7ea55de1"
+hash = "f7363e4884346d678fa42f827e2aaf10b8e242577cc21cd514e2bc5d0157e289"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -94,23 +94,23 @@ hash = "46996c759015fe863abc8d11543461fc7fce1a0636e354764ff86fc36c54361e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/2.snbt"
-hash = "7f82781af885ceb5681e492672dcd42749eca400d91059b1d5dd2242dc7b89b9"
+hash = "bd2f23c504ae61aa6cc2097d9696016963e80692ab7c6fb40a4d498b089ef3b2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "89ec7d0f149add38fb0890d50a13669e8c27213e940a1fd7b094927d69430afa"
+hash = "f126f09d1141cce763f14400213a21dc0163b0fd0d69cb9de2b01a4abd582ac2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "4477ae5484d8b6ad4838a77d9ebe156b7d88ff7b85c75b7edde818f4640dc255"
+hash = "0d1634fedcf1a029164440aff78afbd1f0793fb1596c27672f51114a1f9d5fdc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "e65eb82332e7b262266310e5e01899337b470ffba6e5d04d417bbfe9d161bce8"
+hash = "6dd77c2d1290ece9b90f8d7a306c7bb80ac7f3502758513fbf3ac98aea9a6cfc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "f6886900e4de8932077b9ddec279cd45adab0e7329f74c5238acbc2c2f4e5014"
+hash = "2d8286af495c6ab45d40afe857200050e0066cfcb108dd91c2051d5af58503c9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -134,7 +134,7 @@ hash = "4bbe5d58b1aab2828ae2c4eb2e0d8eec0b15927396ca2f3dc7e6b3e63a4346bd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/contracts.snbt"
-hash = "0c73cb857eb85337eb136cfc32498f999d7b6693662af5da57d166c87c741f50"
+hash = "ff3476760a91f262cb99c933579afe866dbeb3dcf952a31b37af0c9ea3c6d6cd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/exchange.snbt"
@@ -142,7 +142,7 @@ hash = "9289c150aa0ba8c97fb7b42f0607e74ee19289ffc29abe2e16ee423f6fb15765"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/facilities.snbt"
-hash = "3f0776109165cafd5d5591f1ccafcc5a552c721e1227adbe6971c3af891b7401"
+hash = "df863b13818e1e51622da92d1281fb48e4e4fb478a95cbad06355213f82dce7e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/hall.snbt"
@@ -150,11 +150,15 @@ hash = "ef5bd271d96f9652641761fadf6c58a7fb2613aadbc5cd84f80652731280c5e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/quartermaster.snbt"
-hash = "b5d92e190867c77bac4ef7c350dccee6602609b03ce4c2e61daa2f81c0e158ee"
+hash = "25da9cbe52341abbfa9aeda2b573a0871d0bf49eb391c00063b05002a1a62105"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
-hash = "87bf64084c9efb8675b62fdc183a59977e24977df04a1c142179b0367d1b9119"
+hash = "1c47684d4aac68f36671caaad663155bf7fdf33227a0bb8f0642dea5d83955de"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/shop.snbt"
+hash = "ab5edadde42f644e5840f54c43d400ab957bf4130acaa1a8a52638d7793ac618"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/stolen_arms.snbt"
@@ -3294,7 +3298,7 @@ hash = "8e526567a9d3757edaed4e3cc397497d31d5dbb8876a111a1e99c044f914a843"
 
 [[files]]
 file = "kubejs/client_scripts/eg_guild_talk_scene.js"
-hash = "176206937ff58d0e97bfb89e2df4df587d93de4cc91f07e65cf62b35e30c7b09"
+hash = "dbf70dafe5526538fb02eb8e8446afb26bbb16ceef39eeac759e450daa59dc23"
 
 [[files]]
 file = "kubejs/client_scripts/eg_lc_simplify.js"
@@ -4774,7 +4778,7 @@ hash = "1988d2310e1be745152f1ebd4ff94ee0aa4eb0178d178e979ecbefbc5906b05a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_boss_medals.js"
-hash = "383fce098b883868c26f1ed1b6f61986900ddb8668eaf75d731ae11ad4f279c0"
+hash = "cfc0cd0e95d2bebeb7b8dcd1611c964374c1be2019efe98db3eb8d0e7cfc4cbf"
 
 [[files]]
 file = "kubejs/server_scripts/eg_boss_spells.js"
@@ -4866,7 +4870,7 @@ hash = "bc066414c00573e716bf3ff348e26bea40b321a389ec9becad8d04adefcaafb4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_npc.js"
-hash = "33d314b858a60d94db83da83d39ba2ae12f936060ab0f940fdbd9e3b0fadae68"
+hash = "5a8aa4d31719f9ffeb3e358ac61785c5ef7adb0ac03807b8c39a1f98361dd46d"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_rei_hello.js"
@@ -5138,7 +5142,7 @@ hash = "19844282940cd33730587550d3d328b793500e44891b8e504351ecd690cb8b82"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_star_coin.js"
-hash = "e8c9f279c5b80f7c5e6a09b3bb6ae8e74623cb86edbdefdee85f2ef9c02fc607"
+hash = "c1f3656bba569b3be861f00553d6bea99fde1f91e910983ec5e4766e30c59daf"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_stolen_arms.js"

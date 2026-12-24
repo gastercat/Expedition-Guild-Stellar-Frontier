@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """產生公會合約板與軍需處（`config/ftbquests/quests/chapters/contracts.snbt`、
-`quartermaster.snbt`）。
+`shop.snbt`、`quartermaster.snbt`）。
+
+2026-12-24（Project Maintainer）：合約與商品只在櫃台辦（`eg_guild_npc.js`），`contracts.snbt`
+與 `shop.snbt` 整章看不見。任務照樣在跑：進度、冷卻、前置都由 FTB Quests 記，櫃台只是
+另一個畫面。**不能用 `always_invisible`**：`Reward#getAutoClaimType` 會把那種章節的獎勵改成
+自動發放，任務一完成就重置，交貨時會繼續收下一疊。改成每一題都接在 `LOCK` 後面，配上
+`hide_until_deps_visible`：`LOCK` 自己永遠看不見，由 `eg_guild_npc.js` 標成完成。看得到的 `quartermaster.snbt` 只剩入口和交易所入門。
+描述會顯示在櫃台窗口裡，所以還是要寫。
 
 合約板是「公會設施」底下的支線章節，跟遺物鑑定所並排。每個部門一排，
 排頭是部門公告，後面是可重複的交貨合約，報酬是星輝幣（`egsf:star_coin`，
@@ -9,7 +16,7 @@
 
 軍需處（2026-12-11）是花星輝幣的地方：交易所入門（2026-12-12 取代兌換櫃檯）
 和商店。商店不賣合約板收的東西，避免兩邊來回套利；有戰力的商品用
-`repeat_cooldown` 限購。兩章共用同一個 ID 計數器。
+`repeat_cooldown` 限購。三章共用同一個 ID 計數器。
 
 這個檔案是唯一要手改的地方：改合約、改報酬、改商品都改下面的表，然後重跑：
 
@@ -37,12 +44,18 @@ from pathlib import Path
 
 OUT = Path("config/ftbquests/quests/chapters/contracts.snbt")
 QM_OUT = Path("config/ftbquests/quests/chapters/quartermaster.snbt")
+SHOP_OUT = Path("config/ftbquests/quests/chapters/shop.snbt")
 COIN = "egsf:star_coin"
 
 # ID：章節 4000…，任務 41…，task 42…，reward 43…。開頭不能是 8–F：FTB Quests 用
 # Long.parseLong(s, 16) 讀 ID，超出 signed long 會被換成隨機 ID（2026-12-12 改，原本是 C0…–C3…）。
 CHAPTER_ID = "4000000000000001"
 QM_CHAPTER_ID = "4000000000000002"
+SHOP_CHAPTER_ID = "4000000000000008"
+# 藏任務用的兩題。NEVER 看不見（`invisible`：完成前隱藏），也永遠不會完成；LOCK 接在它後面，
+# 前置看不見就跟著看不見，但完成了，所以不擋後面的任務。
+NEVER = "4F00000000000320"
+LOCK = "4F00000000000321"
 GROUP_ID = "6F00000000000002"  # 公會設施（chapter_groups.snbt）
 
 # 合約板入口：Ch1「本部驗收：E 級」之後。
@@ -439,9 +452,9 @@ CONTRACTS_LATE = [
 # 討伐課（2026-12-21，Project Maintainer，多人測試後）：合約板第五列，交的是戰果不是物品。
 # 任務是擊殺數，接單之後才開始算，隊伍裡誰打的都算。(標題, 圖示, 怪物, 數量, 份量, 前置, 前置的說明, 描述)
 HUNT_DEPARTMENT = ("討伐課", "minecraft:iron_sword",
-                   "討伐課的夜班永遠缺人。外面有什麼就打什麼，數字到了就來領錢，不用交屍體。"
-                   "獎勵有一張討伐課櫃台：擺在本部，課長就會站到後面，領錢找課長就好。")
-HUNT_COUNTER = ("4F00000000000306", "egsf:guild_counter_hunt")     # 整隊一張，弄丟了可以合成
+                   "討伐課的夜班永遠缺人。外面有什麼就打什麼，數字到了就來領錢，不用交屍體。")
+# 討伐課的櫃台由 Ch1「本部驗收：E 級」發（1.snbt，reward 4F00000000000306）。
+# 軍需處的櫃台整隊一張，弄丟了可以合成。
 QM_COUNTER = ("4F00000000000309", "egsf:guild_counter_quartermaster")
 HUNTS = [
     ("夜班：殭屍", "minecraft:zombie_head", "minecraft:zombie", 30, 2, CH1, "Ch1",
@@ -518,7 +531,7 @@ def num(value: float) -> str:
 
 def quest_block(*, qid, title, icon, desc, x, y, deps=None, repeat=False,
                 cooldown=REPEAT_COOLDOWN, kind=None,
-                tasks, rewards) -> str:
+                tasks, rewards, hide=None) -> str:
     lines = ["\t{"]
     if repeat:
         lines.append("\t\tcan_repeat: true")
@@ -527,8 +540,12 @@ def quest_block(*, qid, title, icon, desc, x, y, deps=None, repeat=False,
     lines.append(f"\t\tdescription: [{q(desc)}]")
     if kind in HIDE_LINES:
         lines.append("\t\thide_dependency_lines: true")
+    if hide == "hide_until_deps_visible":
+        lines.append("\t\thide_until_deps_visible: true")
     lines.append(f"\t\ticon: {icon if icon.startswith('{') else q(icon)}")
     lines.append(f"\t\tid: {q(qid)}")
+    if hide == "invisible":
+        lines.append("\t\tinvisible: true")
     if repeat and cooldown:
         lines.append(f"\t\trepeat_cooldown: {cooldown}")
     if rewards:
@@ -721,7 +738,18 @@ def chapter(filename, chapter_id, order, title, quests) -> str:
 def build() -> dict[Path, str]:
     contracts = []
     qm = []
+    shop = []
     n = 0
+
+    def hidden(**quest):
+        return quest_block(**{**quest, "deps": [*(quest.get("deps") or []), LOCK], "hide": "hide_until_deps_visible"})
+
+    contracts.append(quest_block(
+        qid=NEVER, title="不會完成", icon=COIN, desc="藏任務用的，見 scripts/build_contracts.py。", x=-6.0, y=-2.6, kind="item", hide="invisible",
+        tasks=[checkmark_task("4F00000000000322", "不要勾")], rewards=None))
+    contracts.append(quest_block(
+        qid=LOCK, title="櫃台專用", icon=COIN, desc="藏任務用的，見 scripts/build_contracts.py。", x=-6.0, y=-1.0, deps=[NEVER], kind="item",
+        hide="hide_until_deps_visible", tasks=[checkmark_task("4F00000000000323", "由櫃台勾")], rewards=None))
 
     def ids():
         nonlocal n
@@ -729,21 +757,22 @@ def build() -> dict[Path, str]:
         return (f"41{n:014X}", f"42{n:014X}", f"43{n:014X}")
 
     entry_q, entry_t, _ = ids()
-    contracts.append(quest_block(
+    contracts.append(hidden(
         qid=entry_q, title="公會合約板", icon="minecraft:writable_book",
         desc=("本部大廳的那面軟木板上，釘滿了各部門的訂單。交貨就發星輝幣，"
               "公會自己的錢，只有這裡發得出來。每張合約都能重複接，但交完要等一陣子，部門要等自己的設施在本部蓋好、搬進來，才開始接單（見「後勤設施」）。"
               "星輝幣拿去隔壁的軍需處花，換開大面額用 ATM。"),
         x=0.0, y=-2.6, deps=[ENTRY_AFTER], kind="entry",
         tasks=[checkmark_task(entry_t, "看過合約板")],
-        rewards=[item_reward(f"43{n:014X}", COIN, 2)],
+        rewards=None,                                 # 2 枚星輝幣搬到軍需處入口，這一題由櫃台代讀
     ))
+    first_coins = item_reward(f"43{n:014X}", COIN, 2)
 
     # 版面：一個部門一列，公告在左，合約往右排。
     for row_i, (dept, after, facility, notice, items) in enumerate(DEPARTMENTS):
         hx, hy = row_pos(-2.6, -1.0, row_i)
         head_q, head_t, _ = ids()
-        contracts.append(quest_block(
+        contracts.append(hidden(
             qid=head_q, title=f"{dept}公告", icon=items[0][1],
             desc=f"{notice}（「後勤設施」的{facility}蓋好、{dept}進駐後開放）",
             x=hx, y=hy, deps=[entry_q, after], kind="head",
@@ -754,7 +783,7 @@ def build() -> dict[Path, str]:
             cq, ct, cr = ids()
             pay = star_coins(dept, effort)
             x, y = row_pos(-2.6, -1.0, row_i, i)
-            contracts.append(quest_block(
+            contracts.append(hidden(
                 qid=cq, title=title, icon=item,
                 desc=f"{desc}報酬 {pay} 枚星輝幣。交完要等 {REPEAT_COOLDOWN // 60} 分鐘才能再接。",
                 x=x, y=y, deps=[head_q], repeat=True, kind="item",
@@ -769,13 +798,12 @@ def build() -> dict[Path, str]:
     qm_q, qm_t, qm_r = ids()
     qm.append(quest_block(
         qid=qm_q, title="軍需處", icon="minecraft:barrel",
-        desc=("軍需處的櫃檯只收星輝幣。上面一排是交易所入門，教你錢包、ATM、玩家交易和拍賣所；"
-              "下面是商店，跟著章節一排一排開放。合約板收的東西這裡不賣，"
-              "金蘋果和遺物鑑定這種好東西有限購。"
-              "獎勵有一張軍需處櫃台：擺在本部，軍需官就會站到後面，當面就能買。"),
+        desc=("公會自己的錢叫星輝幣。部門搬進本部之後，把貨交到他們的櫃台，或是去討伐課接懸賞，都會當場付錢。"
+              "獎勵有一張軍需處櫃台：擺在本部，軍需官就會站到後面。回城卷軸、藥水、彈匣到法術捲軸都有賣，東西會隨章節變多，裝備弄丟了也在那裡補發。"
+              "下面這一排是交易所入門，教你錢包、ATM、玩家交易和拍賣所。"),
         x=0.0, y=-4.4, deps=[ENTRY_AFTER], kind="entry",
         tasks=[checkmark_task(qm_t, "看過軍需處")],
-        rewards=[item_reward(*QM_COUNTER, 1, team=True)],
+        rewards=[item_reward(*QM_COUNTER, 1, team=True), first_coins],
     ))
     # 版面：左邊「公共櫃檯」、右邊「職業進修」兩塊，一個分類一列。ID 照 SHOP 的順序配，
     # 這裡只決定位置，所以 QM_LAYOUT 的順序可以跟 SHOP 不同。
@@ -788,7 +816,7 @@ def build() -> dict[Path, str]:
         ox, row_i = placed[cat]
         hx, hy = row_pos(ox, -1.2, row_i)
         head_q, head_t, _ = ids()
-        qm.append(quest_block(
+        shop.append(hidden(
             qid=head_q, title=cat, icon=icon, desc=notice,
             x=hx, y=hy, deps=[qm_q], kind="head",
             tasks=[checkmark_task(head_t, f"看過{cat}")],
@@ -798,7 +826,7 @@ def build() -> dict[Path, str]:
             sq, st, sr = ids()
             x, y = row_pos(ox, -1.2, row_i, i)
             limit = (f"買完要等 {cooldown // 60} 分鐘才能再買。" if cooldown else "")
-            qm.append(quest_block(
+            shop.append(hidden(
                 qid=sq, title=title, icon=item_icon,
                 desc=f"{desc}價格 {price} 枚星輝幣。{limit}（{gate_name} 完成後開放）",
                 x=x, y=y, deps=[head_q, gate] if gate != ENTRY_AFTER else [head_q],
@@ -837,7 +865,7 @@ def build() -> dict[Path, str]:
         cq, ct, cr = ids()
         pay = star_coins(dept, effort)
         x, y = row_pos(-2.6, -1.0, row_i, place)
-        contracts.append(quest_block(
+        contracts.append(hidden(
             qid=cq, title=title, icon=item,
             desc=f"{desc}報酬 {pay} 枚星輝幣。交完要等 {REPEAT_COOLDOWN // 60} 分鐘才能再接。（{after_name}完成後開放）",
             x=x, y=y, deps=[f"41{head_n:014X}", after], repeat=True, kind="item",
@@ -850,17 +878,17 @@ def build() -> dict[Path, str]:
     dept, icon, notice = HUNT_DEPARTMENT
     hx, hy = row_pos(-2.6, -1.0, hunt_row)
     head_q, head_t, _ = ids()
-    contracts.append(quest_block(
+    contracts.append(hidden(
         qid=head_q, title=f"{dept}公告", icon=icon, desc=notice,
         x=hx, y=hy, deps=[entry_q, CH1], kind="head",
         tasks=[checkmark_task(head_t, f"讀完{dept}公告")],
-        rewards=[item_reward(*HUNT_COUNTER, 1, team=True)],
+        rewards=None,
     ))
     for i, (title, icon, entity, count, effort, gate, gate_name, desc) in enumerate(HUNTS):
         cq, ct, cr = ids()
         pay = star_coins(dept, effort)
         x, y = row_pos(-2.6, -1.0, hunt_row, i)
-        contracts.append(quest_block(
+        contracts.append(hidden(
             qid=cq, title=title, icon=icon,
             desc=(f"{desc}報酬 {pay} 枚星輝幣。接單後才開始算，隊伍裡誰打的都算。"
                   f"交完要等 {REPEAT_COOLDOWN // 60} 分鐘才能再接。（{gate_name} 完成後開放）"),
@@ -874,6 +902,7 @@ def build() -> dict[Path, str]:
 
     return {
         OUT: chapter("contracts", CHAPTER_ID, 1, "公會合約板", contracts),
+        SHOP_OUT: chapter("shop", SHOP_CHAPTER_ID, 9, "軍需處商店", shop),
         QM_OUT: chapter("quartermaster", QM_CHAPTER_ID, 2, "軍需處", qm),
     }
 
@@ -889,7 +918,7 @@ def main() -> int:
         for p in bad:
             print(f"{p} 跟 scripts/build_contracts.py 對不上，請重跑產生器。")
         if not bad:
-            print("contracts.snbt、quartermaster.snbt OK")
+            print("contracts.snbt、shop.snbt、quartermaster.snbt OK")
         return 1 if bad else 0
     for p, text in outputs.items():
         p.write_text(text, encoding="utf-8")

@@ -19,11 +19,13 @@ const GT_WIDE = 176
 const GT_SAY = { top: -112, high: 54 }
 const GT_ROW = { top: -50, high: 27, step: 31, count: 4 }
 const GT_BUTTON = { top: 80, high: 18 }
+const GT_TIP = { left: -188, bottom: 98, wide: 176 }   // what the order under the mouse is about, below the face
 const GT_LINE = 162                     // width of a line of speech
 const GT_LETTERS = 2                    // letters a tick
 const GT_PLATE = 0xB0141220 | 0
 const GT_PLATE_HOVER = 0xD0263A66 | 0
 const GT_PLATE_SAY = 0xC80E0C18 | 0
+const GT_PLATE_TIP = 0xE80E0C18 | 0
 const GT_EDGE = 0xFF8A6A1F | 0
 const GT_EDGE_HOVER = 0xFFFFD166 | 0
 const GT_EDGE_DIM = 0xFF3A3A48 | 0
@@ -45,10 +47,10 @@ function gtReceive(player, data) {
   }
   if (!global.EG_TALK_OPEN) return
   const said = gtState.talk ? gtState.talk.line : null
-  const shelf = gtState.talk ? gtState.talk.shelf : null
+  const shelf = gtState.talk ? gtState.talk.shelf + gtState.talk.pick : null
   gtState.talk = JSON.parse(String(data.getString('talk')))
   gtState.got = Date.now()
-  if (gtState.talk.shelf !== shelf) gtState.page = 0
+  if (gtState.talk.shelf + gtState.talk.pick !== shelf) gtState.page = 0
   if (global.EG_FIGURE_FACE) global.EG_FIGURE_FACE[gtState.talk.who] = gtState.talk.face
   if (gtState.talk.line === said) return
   gtState.lines = null
@@ -210,6 +212,7 @@ function gtDraw(graphics) {
   gtDrawSpeech(graphics, mc, grown)
   gtRows().forEach((row, i) => gtDrawRow(graphics, mc, row, i, mouse, grown))
   gtButtons().forEach(button => gtDrawButton(graphics, mc, button, mouse, grown))
+  gtDrawTip(graphics, mc, mouse)
   pose.popPose()
 }
 
@@ -246,6 +249,22 @@ function gtDrawSaid(graphics, mc) {
   })
 }
 
+// Grows upwards from the lower edge, so a long text does not reach the face.
+function gtDrawTip(graphics, mc, mouse) {
+  const row = gtRows().filter((r, i) => gtInside(mouse, GT_LEFT, GT_ROW.top + i * GT_ROW.step, GT_WIDE, GT_ROW.high))[0]
+  if (!row || !row.tip) return
+  if (!row.lines) row.lines = gtWrap(graphics, mc, row.tip)
+  const high = row.lines.length * 11 + 11
+  gtPlate(graphics, GT_TIP.left, GT_TIP.bottom - high, GT_TIP.wide, high, GT_PLATE_TIP, GT_EDGE)
+  row.lines.forEach((line, i) => gtText(graphics, mc, line, GT_TIP.left + 7, GT_TIP.bottom - high + 7 + i * 11, GT_WHITE))
+}
+
+// Attachments and the like: only the client knows what they are called.
+function gtName(row) {
+  if (!row.name) row.name = String(gtIcon(row.icon, row.tag).getHoverName().getString())
+  return row.name
+}
+
 function gtDrawRow(graphics, mc, row, i, mouse, grown) {
   const y = GT_ROW.top + i * GT_ROW.step
   const wait = gtWait(row)
@@ -254,7 +273,7 @@ function gtDrawRow(graphics, mc, row, i, mouse, grown) {
   gtMoved(graphics, i + 1, grown, () => {
     gtPlate(graphics, GT_LEFT, y, GT_WIDE, GT_ROW.high, here ? GT_PLATE_HOVER : GT_PLATE, here ? GT_EDGE_HOVER : wait > 0 ? GT_EDGE_DIM : GT_EDGE)
     gtItem(graphics, row.icon, GT_LEFT + 6, y + 5, 1, row.tag)
-    gtText(graphics, mc, row.name, GT_LEFT + 28, y + 5, wait > 0 ? GT_GRAY : GT_WHITE)
+    gtText(graphics, mc, gtName(row), GT_LEFT + 28, y + 5, wait > 0 ? GT_GRAY : GT_WHITE)
     gtText(graphics, mc, gtRowNote(row, wait, here), GT_LEFT + 28, y + 15, wait > 0 ? GT_GRAY : ready ? GT_GREEN : GT_GRAY)
     row.pay.forEach((pay, k) => gtDrawPay(graphics, mc, pay, GT_LEFT + GT_WIDE - 40 - k * 36, y + 5))
   })
