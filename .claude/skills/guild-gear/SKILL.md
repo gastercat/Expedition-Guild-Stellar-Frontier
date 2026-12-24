@@ -18,7 +18,7 @@ description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色
 | 日冕軍令 · 貫日（銃士 Ch5 步槍，`egsf:corona_decree`） | EGSF 自己的 TaCZ 槍包，引用 Daffa's Arsenal 的模型，只換材質和子彈 | `tacz/egsf_armory/`、`scripts/art/build_corona_decree.py`、`scripts/art/tacz_geo.py` |
 | 蒼雷天威 · 霆鳴、天罰（銃士 Ch6，`egsf:thunder_assault`、`egsf:thunder_marksman`） | 同一個槍包，自己的模型與狀態機（多開配件槽），特效寫在 KubeJS | `scripts/art/build_thunder_guns.py`、`scripts/art/build_thunder_models.py`、`kubejs/server_scripts/eg_thunder_guns.js` |
 | 燼魂雙誓 · 叛焰、熔獄機樞 · 轟鳴（銃士，失竊軍械打造，`egsf:dual_mac10`、`egsf:mg3`） | 同上，材質從設計圖投影到模型上。不是神裝，沒有特效，用可重複的任務收材料打造 | `scripts/art/build_stolen_arms_guns.py`、`scripts/art/build_thunder_models.py`、`scripts/build_stolen_arms.py` |
-| 長夜守燈 · 歸魂、獸鳴哨衛 · 齊鳴（奧術師 Ch5、Ch6 頭目武器，`egsf:soul_lantern`、`egsf:prowler_turret`） | KubeJS 物品，效果寫在 server script，看到的東西由 client script 畫，沒有實體。砲台的模型是從三視圖拆出來的零件 | `kubejs/*_scripts/eg_soul_lantern.js`、`eg_prowler_turret.js`、`scripts/art/build_soul_lantern.py`、`build_prowler_turret.py` |
+| 長夜守燈 · 歸魂、獸鳴哨衛 · 齊鳴（奧術師 Ch5、Ch6 頭目武器，`egsf:soul_lantern`、`egsf:prowler_turret`） | KubeJS 物品，效果寫在 server script，看到的東西由 client script 畫，沒有實體。砲台的模型是從三視圖拆出來的零件 | `kubejs/*_scripts/eg_soul_lantern.js`、`eg_prowler_turret.js`、`scripts/art/build_soul_lantern.py`、`build_prowler_turret.py`、`build_cat_lantern.py`（守燈的彩蛋） |
 | 天穹裁決 · 墜星（銃士，S 級，`egsf:falling_star`） | 同一個槍包，模型是空的，外觀由 client script 每幀畫。彈藥 `egsf:star_core` 是自己的，一顆等於 120 發，裝填寫在 Lua | `scripts/art/build_falling_star_gun.py`、`kubejs/client_scripts/eg_falling_star.js`、`tacz/egsf_armory/data/egsf/scripts/falling_star_logic.lua` |
 
 新的裝備從最接近的那一件開始改。用 `grep -rn '<那件的 id>' kubejs config` 可以一次看到它接到哪些地方，第 4 步的清單就是這樣整理出來的。

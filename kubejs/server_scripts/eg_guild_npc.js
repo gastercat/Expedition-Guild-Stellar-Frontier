@@ -121,7 +121,9 @@ const NPC_STAFF = {
       { stage: 'eg.chapter.3.first_hunt', lines: [{ text: '「打 Naga 之前有沒有吃飯？……就知道沒有！下次不准空著肚子出門。」', face: 'puff' }] },
       { stage: 'eg.chapter.4.first_defense', lines: ['「守城那晚我把大鍋搬到門口了。怪有沒有進來我不知道，湯一滴都沒灑。」'] },
       { stage: 'eg.chapter.5.calamity_foreshadowing', lines: ['「日誌第 9 天那排菜，我看了好多遍。每天去看三次……換成我也會。」',
-        '「你們在野外找到的那些菜，長得好整齊。野菜才不會自己排隊。」'] },
+        '「你們在野外找到的那些菜，長得好整齊。野菜才不會自己排隊。」',
+        // where the cat of eg_soul_lantern.js is to be found
+        '「守夜班以前每天半夜都來要一條魚，也不說是給誰吃的。」'] },
       { stage: 'eg.chapter.6.mid_gear', lines: ['「你們要去更遠的地方對吧？便當我先想好了，幾個人去，就裝幾份。」',
         { text: '「盒子要還我。……我是說，要自己拿回來還。」', face: 'puff' }] }
     ]
