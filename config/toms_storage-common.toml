@@ -1,0 +1,6 @@
+# Expedition Guild: only what differs from the mod's defaults.
+#
+# The connector already walks from chest to chest on its own. A Sophisticated
+# Storage controller among them hands it the same chests again, and everything is
+# counted twice (seen on a local server, 2026-12-25): leave controllers out.
+blockedBlocks = ["sophisticatedstorage:controller"]
