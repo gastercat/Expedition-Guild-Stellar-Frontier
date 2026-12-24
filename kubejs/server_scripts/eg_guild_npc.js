@@ -103,7 +103,7 @@ const NPC_REISSUE = [
 // { text, face }: the face is for the figure (client_scripts/eg_guild_figures.js).
 const NPC_STAFF = {
   // docs/design/13_EGSF_Story.md §3. The pencil line belongs to Ch0 and is not
-  // said again here. The villager's name picks the figure.
+  // said again here. The villager's name picks the figure. quest: only once that one is done.
   'egsf:guild_counter_reception': {
     name: 'Rei', title: '櫃台・Rei', profession: 'minecraft:librarian', color: '#6C4FA0', steps: 'story',
     hello: ['「歡迎回來，今天也辛苦了。」', '「等我一下，先把這行寫完……好了，請說。」', '「接下來是這個。慢慢來，不趕。」'],
@@ -153,6 +153,8 @@ const NPC_STAFF = {
         '「你們在野外找到的那些菜，長得好整齊。野菜才不會自己排隊。」',
         // where the cat of eg_soul_lantern.js is to be found
         '「守夜班以前每天半夜都來要一條魚，也不說是給誰吃的。」'] },
+      // the garden of eg_hidden_stories.js, once her own errand is done
+      { quest: '4E00000000010301', lines: ['「他們的據點，旁邊是一扇歪掉的門。那排菜應該也種在那裡吧？三種排在一起，一定很漂亮。」'] },
       { stage: 'eg.chapter.6.mid_gear', lines: ['「你們要去更遠的地方對吧？便當我先想好了，幾個人去，就裝幾份。」',
         { text: '「盒子要還我。……我是說，要自己拿回來還。」', face: 'puff' }] }
     ]
@@ -233,6 +235,8 @@ const NPC_STAFF = {
       { stage: 'eg.chapter.4.first_defense', lines: ['「他們說要請村民當倉管，還有雞。……雞也行？那我算什麼？」'] },
       { stage: 'eg.chapter.5.calamity_foreshadowing', lines: ['「那天晚上真的有人敲門。三下，停一下，再三下。沒有人信我。」',
         { text: '「調來白天班了。大家說是為我好。……可是白天好亮。」', face: 'yawn' }] },
+      // the knock of eg_hidden_stories.js
+      { quest: '4E00000000080201', lines: ['「它最近不敲倉庫了。改敲放公共箱的那一間，都是半夜。……我這次不會去開。你也不要。」'] },
       { stage: 'eg.chapter.6.mid_gear', lines: ['「最裡面那扇門開了以後，倉庫變得好安靜。我反而睡不著了。」'] }
     ]
   },
@@ -802,7 +806,8 @@ function npcShow(player, pages) {
 }
 
 function npcTalkLine(player, staff, turn) {
-  const known = staff.talk.filter(part => !part.stage || player.stages.has(part.stage))
+  const data = npcData(player)
+  const known = staff.talk.filter(part => (!part.stage || player.stages.has(part.stage)) && (!part.quest || data.isCompleted(npcQuest(part.quest))))
   // the newest first, then the older ones
   const lines = known.reverse().reduce((all, part) => all.concat(part.lines), [])
   const line = lines[turn % lines.length]
@@ -827,6 +832,7 @@ function npcRow(player, data, quest, index) {
 function npcRows(player, staff, talk, data) {
   const errand = talk.shelf < 0 ? erRows(player, talk, data) : []      // eg_guild_errands.js
   if (talk.pick === 'answer') return errand
+  if (talk.kind === 'egsf:guild_counter_engineering') ccRows(player, data).forEach(row => errand.push(row))      // eg_clockwork_core.js
   if (staff.shop) return errand.concat(npcShopRows(player, staff, talk, data))
   if (staff.steps) return errand.concat(npcSteps(staff, player).map((step, index) => npcStepRow(staff, step, index)))
   return errand.concat(npcContracts(staff, data).map((quest, index) => npcRow(player, data, quest, index)))
@@ -869,7 +875,7 @@ function npcOpen(player, key, kind) {
   npcUnlock(player)
   const idle = staff.shop ? npcShelves(staff, npcData(player)).length === 0 : staff.steps && npcSteps(staff, player).every(step => step.again)
   const own = staff.steps === 'story' ? npcGuard('hello', () => rhHello(player, Date.now())) : null   // eg_guild_rei_hello.js
-  const met = npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => erMeet(player, kind))
+  const met = npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => erMeet(player, kind) || hsMeet(player, kind))      // eg_hidden_stories.js
   const line = met ? met.text : own ? own.text : idle ? staff.done : staff.hello[Math.floor(Math.random() * staff.hello.length)]
   const talk = { key: key, kind: kind, turn: 0, book: false, seen: false, chat: false, shelf: -1, pick: '', face: met ? met.face : own ? own.face : '' }
   npcTalks[String(player.getStringUuid())] = talk
@@ -898,7 +904,7 @@ function npcTalkOf(player) {
 }
 
 function npcErrand(player, staff, talk, index) {
-  const said = npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => erClick(player, talk, index))
+  const said = npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => index === CC_ROW ? ccClick(player) : erClick(player, talk, index))
   talk.chat = false
   talk.face = said ? said.face : ''
   npcSay(player, talk, said ? said.text : staff.hello[0], false)

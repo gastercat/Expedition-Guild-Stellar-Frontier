@@ -61,12 +61,16 @@
 		y: -1.2d
 	}, {
 		dependencies: ["76102167B0AA9E42"]
-		description: ["至少擺兩個箱子，一個放建材，一個放食物和工具。東西都塞在自己背包裡的隊伍，下一章找安山岩時會很痛苦。"]
+		description: ["至少擺兩個箱子，一個放建材，一個放食物和工具。東西都塞在自己背包裡的隊伍，下一章找安山岩時會很痛苦。", "搬箱子的時候，角落滾出一顆生鏽的圓球，搖一搖會喀喀響。問了一圈，沒有人說是自己的。你先收著吧，以後可以拿去給工程部長看看。"]
 		icon: "minecraft:chest"
 		id: "31550D7DB56FA83C"
 		rewards: [{
 			id: "1F00000000000004"
 			item: "sophisticatedstorage:chest"
+			type: "item"
+		}, {
+			id: "4F00000000000340"
+			item: "egsf:clockwork_core"
 			type: "item"
 		}]
 		shape: "circle"

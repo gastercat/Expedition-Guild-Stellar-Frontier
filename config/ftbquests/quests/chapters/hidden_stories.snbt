@@ -1,0 +1,52 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "hidden_stories"
+	group: "6F00000000000002"
+	icon: "minecraft:writable_book"
+	id: "400000000000000A"
+	order_index: 11
+	quest_links: [ ]
+	quests: [{
+		description: ["三下，停一下，再三下。敲了一分鐘，沒有人去開。", "天亮以後你去看過，門外的草沒有被踩過的痕跡。"]
+		icon: "minecraft:dark_oak_door"
+		id: "4F00000000000330"
+		invisible: true
+		rewards: [{
+			id: "4F00000000001330"
+			item: {Count:1,id:"minecraft:chain",tag:{display:{Name:"{\"text\":\"沒有拉開的門閂\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"那一晚，你沒有開門。\",\"color\":\"gray\",\"italic\":false}"]}}}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 1.2d
+		tasks: [{
+			id: "4F00000000002330"
+			title: "已經發生過了"
+			type: "checkmark"
+		}]
+		title: "有人敲門"
+		x: 0.0d
+		y: 0.0d
+	}, {
+		description: ["高麗菜、洋蔥、番茄，種在那扇歪掉的門旁邊，一排一排，間距都一樣。", "七年前也有人在這裡種過，每天來看三次。"]
+		icon: "farmersdelight:wild_tomatoes"
+		id: "4F00000000000331"
+		invisible: true
+		rewards: [{
+			id: "4F00000000001331"
+			item: {Count:1,id:"minecraft:fern",tag:{display:{Name:"{\"text\":\"雜草\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"這株才是。\",\"color\":\"gray\",\"italic\":false}"]}}}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 1.2d
+		tasks: [{
+			id: "4F00000000002331"
+			title: "已經發生過了"
+			type: "checkmark"
+		}]
+		title: "不是雜草"
+		x: 3.0d
+		y: 0.0d
+	}]
+	title: "沒有寫進紀錄的事"
+}

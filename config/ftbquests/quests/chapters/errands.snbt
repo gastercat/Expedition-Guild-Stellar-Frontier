@@ -155,7 +155,7 @@
 		}, {
 			count: 3
 			id: "4E00000000010341"
-			item: {Count:1,id:"farmersdelight:pumpkin_soup",tag:{display:{Name:"{\"text\":\"第 9 天的菜湯\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"炊事推薦。真的不是雜草。\",\"color\":\"gray\",\"italic\":false}"]}}}
+			item: {Count:1,id:"farmersdelight:pumpkin_soup",tag:{display:{Name:"{\"text\":\"第 9 天的菜湯\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"炊事推薦。真的不是雜草。\",\"color\":\"gray\",\"italic\":false}","{\"text\":\"要是那排菜能回到門邊就好了。\",\"color\":\"gray\",\"italic\":false}"]}}}
 			type: "item"
 		}]
 		tasks: [{
@@ -939,7 +939,7 @@
 			type: "item"
 		}, {
 			id: "4E00000000080241"
-			item: {Count:1,id:"minecraft:soul_lantern",tag:{display:{Name:"{\"text\":\"值夜班的提燈\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"白天也點著，習慣了。\",\"color\":\"gray\",\"italic\":false}"]}}}
+			item: {Count:1,id:"minecraft:soul_lantern",tag:{display:{Name:"{\"text\":\"值夜班的提燈\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"白天也點著，習慣了。\",\"color\":\"gray\",\"italic\":false}","{\"text\":\"半夜放在公共箱旁邊，火會斜向門口。\",\"color\":\"gray\",\"italic\":false}"]}}}
 			type: "item"
 		}]
 		tasks: [{
