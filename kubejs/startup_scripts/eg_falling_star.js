@@ -27,7 +27,10 @@ const FS_FRIENDS = ['minecraft:villager', 'minecraft:iron_golem', 'minecraft:sno
 // In this order they are the CustomModelData: add new ones at the end.
 // Written by scripts/art/build_falling_star.py --ship.
 const FS_PARTS = ['hull', 'turn', 'wing_1', 'wing_2', 'wing_3', 'wing_4', 'wing_5', 'wing_6', 'orb', 'beam_core',
-  'outer', 'inner', 'orbits', 'flow', 'gather', 'halo', 'beam', 'beam_glow', 'shock', 'rays']
+  'outer', 'inner', 'orbits', 'flow', 'gather', 'halo', 'beam', 'beam_glow', 'shock', 'rays',
+  'barrel_1', 'barrel_2', 'gears', 'scope', 'keel', 'piston_1', 'piston_2', 'ring_1', 'ring_2',
+  'rail_1', 'tube_1_1', 'tube_1_2', 'tube_1_3', 'tube_1_4', 'tube_1_5', 'muzzle_1',
+  'rail_2', 'tube_2_1', 'tube_2_2', 'tube_2_3', 'tube_2_4', 'tube_2_5', 'muzzle_2']
 let fsHookBroken = false
 
 StartupEvents.registry('item', event => {

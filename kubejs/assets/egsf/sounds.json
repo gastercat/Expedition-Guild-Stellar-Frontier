@@ -9,6 +9,11 @@
       "egsf:falling_star/emerge"
     ]
   },
+  "falling_star.unfold": {
+    "sounds": [
+      "egsf:falling_star/unfold"
+    ]
+  },
   "falling_star.wings": {
     "sounds": [
       "egsf:falling_star/wings"

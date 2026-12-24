@@ -7,6 +7,7 @@ seconds. TIMES says at which tick of charge_motion.py each one starts.
 
 - open:    the magic circle: a chord swells out of nothing.
 - emerge:  the hull comes through: a long groan of steel over a falling bass.
+- unfold:  the barrel comes out in five tubes, each with a lock, the last the heaviest.
 - wings:   six motors, each ending in a lock that slams home.
 - spin:    the wheel runs up like a turbine.
 - hum:     charged. ROUND ticks long and overlapping itself, so it can repeat.
@@ -24,10 +25,11 @@ import numpy as np
 RATE = 44100
 TIMES = {'open': 0, 'emerge': 18, 'wings': 42, 'spin': 60, 'hum': 144, 'inhale': 144, 'fire': 156, 'cool': 207}
 BURN = 3                           # seconds until the held beam's sound comes round
+UNFOLD = 'unfold',                 # only the gun does this: eg_falling_star.js says when
 HELD = ('strike', 'burn', 'fade')  # for a beam that lasts as long as it is held: its start, its middle, its end
 SHOT_ONLY = ('inhale', 'fire', 'cool')
-LOUD = {'open': .3, 'emerge': .44, 'wings': .5, 'spin': .4, 'hum': .22, 'inhale': .42, 'fire': .97, 'cool': .5, 'strike': .95, 'burn': .6, 'fade': .55}     # peak: the shot is far above the rest
-DENSE = {'emerge': 1.6, 'wings': 1.8, 'spin': 1.5, 'fire': 4.5, 'strike': 4, 'burn': 1.8, 'fade': 3}      # how much the quiet parts are pulled up
+LOUD = {'open': .3, 'emerge': .44, 'unfold': .6, 'wings': .5, 'spin': .4, 'hum': .22, 'inhale': .42, 'fire': .97, 'cool': .5, 'strike': .95, 'burn': .6, 'fade': .55}     # peak: the shot is far above the rest
+DENSE = {'emerge': 1.6, 'unfold': 1.8, 'wings': 1.8, 'spin': 1.5, 'fire': 4.5, 'strike': 4, 'burn': 1.8, 'fade': 3}      # how much the quiet parts are pulled up
 
 
 def clock(seconds):
@@ -117,6 +119,18 @@ def make_emerge():
     x = bass + (groan + grit) * env(t, (0, 0), (.3, 1), (1.7, .7), (2.4, 0))
     put(x, clank(2.6, 23), 1.2)                                              # it stops
     return hall(x, 2.6, .7, 24, 3000)
+
+
+def make_unfold():
+    x = np.zeros(int(3 * RATE))
+    for i in range(5):                                                       # as in eg_falling_star.js: 7 ticks each
+        t = clock(.5)
+        f = 58 + 9 * i + 60 * np.clip(t / .35, 0, 1)
+        slide = band(drive(sum(sweep(f * k) / k for k in range(1, 9)), 1.6), 60, 1700) * env(t, (0, 0), (.04, 1), (.3, .8), (.36, 0), (.5, 0)) * .4
+        slide += band(noise(len(t), 25 + i), 500, 3800) * env(t, (0, 0), (.1, .22), (.33, 0), (.5, 0))
+        put(x, slide, .35 * i)
+        put(x, clank(1.5 + .25 * i, 60 + i) * (.7 + .15 * i), .35 * i + .3)
+    return hall(x, 2.6, .55, 28, 3600)
 
 
 def make_wings():
@@ -222,7 +236,7 @@ def make_fade():
 
 def sounds():
     out = {}
-    for name in (*TIMES, *HELD):
+    for name in (*TIMES, *UNFOLD, *HELD):
         x = globals()[f'make_{name}']()
         x = x / np.abs(x).max()
         x = LOUD[name] * (drive(x, DENSE[name]) if name in DENSE else x)
@@ -245,7 +259,7 @@ def track(seconds, shot=True):
     out = np.zeros((int(seconds * RATE), 2))
     made = sounds()
     for name, x in made.items():
-        if name in HELD:
+        if name in (*UNFOLD, *HELD):
             continue
         starts = [TIMES[name] / 20] + ([TIMES[name] / 20 + 6 * k for k in (1, 2)] if name == 'hum' else [])
         for k, at in enumerate(starts):
