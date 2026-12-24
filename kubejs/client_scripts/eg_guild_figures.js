@@ -22,16 +22,24 @@ const FD_SCALE = 0.9375                 // as players are drawn
 const FD_NEAR = 64                      // squared blocks: looks up or down at somebody this close
 const FD_BLINK = [4300, 140]            // every, for so long, in milliseconds
 // Joints: neck, right shoulder. right, left: how the arms rest, forward and
-// inward. hair: has long hair of its own part.
+// inward. hair: has long hair of its own part. top: what stands on the head is a
+// part of its own too, and its model lies this much lower than the others.
 const FD_FIGURES = {
   'Rei': { id: 'rei', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-40, 16], left: [-40, 16], hair: true },
   '工程部長': { id: 'engineer', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-42, 0], left: [-40, 16] },
   '深雪': { id: 'cook', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-42, 0], left: [-45, 14], hair: true },   // 45: the bowl is level
-  '老師傅': { id: 'smith', neck: [8, 24, 8], shoulders: [3, 23, 8], right: [-46, 0], left: [-40, 12] }
+  '老師傅': { id: 'smith', neck: [8, 24, 8], shoulders: [3, 23, 8], right: [-46, 0], left: [-40, 12] },
+  '倉庫管理員': { id: 'keeper', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-45, 0], left: [-40, 14], hair: true },   // 45: the lantern stands upright
+  '奧術院院長': { id: 'dean', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-45, 6], left: [-40, 16], hair: true },   // 45: the quill stands upright
+  '討伐課長': { id: 'hunt', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-40, 14], left: [-40, 14], hair: true },
+  '遺物鑑定師': { id: 'appraiser', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-45, 10], left: [-40, 16], hair: true },   // 45: the crystal stands straight
+  '槍匠': { id: 'gunsmith', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-45, 4], left: [-45, 12] },
+  '軍需官': { id: 'quartermaster', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-40, 14], left: [-45, 14], top: 8 },   // 45: the ledger is level
+  '嚮導': { id: 'guide', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-45, 8], left: [-40, 14] }
 }
 const fdStacks = {}
 let fdBroken = false
-global.EG_FIGURE_FACE = {}              // name -> the face for the line being said ('pale', 'serious', 'puff', 'listen'), or ''
+global.EG_FIGURE_FACE = {}              // name -> the face for the line being said ('pale', 'puff', <id>_head_<face>), or ''
 
 function fdStack(part) {
   if (!fdStacks[part]) {
@@ -47,13 +55,13 @@ function fdFigureOf(entity) {
 }
 
 // One part, turned round a joint: turns are [axis, degrees], the first one last.
-function fdPart(at, part, joint, turns) {
+function fdPart(at, part, joint, turns, lift) {
   const pose = at.pose
   pose.pushPose()
   pose.translate((joint[0] - 8) / 16, joint[1] / 16, (joint[2] - 8) / 16)
   turns.forEach(turn => pose.mulPose(FD_AXIS[turn[0]].rotationDegrees(turn[1])))
   // the item is drawn with the middle of its block at the origin
-  pose.translate(-(joint[0] - 8) / 16, (12 - joint[1]) / 16, -(joint[2] - 8) / 16)
+  pose.translate(-(joint[0] - 8) / 16, (12 - joint[1] + (lift || 0)) / 16, -(joint[2] - 8) / 16)
   at.items.renderStatic(fdStack(part), FD_CONTEXT.NONE, at.light, FD_OVERLAY.NO_OVERLAY, pose, at.buffers, at.level, 0)
   pose.popPose()
 }
@@ -98,7 +106,9 @@ function fdDraw(event) {
   at.pose.scale(FD_SCALE, FD_SCALE, FD_SCALE)
   fdPart(at, figure.id + '_body', figure.neck, [])
   if (figure.hair) fdPart(at, figure.id + '_hair', figure.neck, [['YP', -look[0] * 0.35], ['XP', breath * 0.5]])
-  fdPart(at, fdFace(figure, String(entity.getCustomName().getString()), now), figure.neck, [['YP', -look[0]], ['XP', look[1] + breath * 0.4]])
+  const nod = [['YP', -look[0]], ['XP', look[1] + breath * 0.4]]
+  fdPart(at, fdFace(figure, String(entity.getCustomName().getString()), now), figure.neck, nod)
+  if (figure.top) fdPart(at, figure.id + '_top', figure.neck, nod, figure.top)
   fdPart(at, figure.id + '_arm_right', figure.shoulders, [['YP', figure.right[1]], ['XP', figure.right[0] + breath * 0.8]])
   fdPart(at, figure.id + '_arm_left', left, [['YP', -figure.left[1]], ['XP', figure.left[0] + breath * 0.8]])
   at.pose.popPose()

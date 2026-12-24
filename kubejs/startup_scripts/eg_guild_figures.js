@@ -16,7 +16,14 @@ const FG_PARTS = [
   'rei_head', 'rei_head_blink', 'rei_head_pale', 'rei_hair', 'rei_body', 'rei_arm_right', 'rei_arm_left',
   'engineer_head', 'engineer_head_blink', 'engineer_head_serious', 'engineer_body', 'engineer_arm_right', 'engineer_arm_left',
   'cook_head', 'cook_head_blink', 'cook_head_puff', 'cook_hair', 'cook_body', 'cook_arm_right', 'cook_arm_left',
-  'smith_head', 'smith_head_blink', 'smith_head_listen', 'smith_body', 'smith_arm_right', 'smith_arm_left'
+  'smith_head', 'smith_head_blink', 'smith_head_listen', 'smith_body', 'smith_arm_right', 'smith_arm_left',
+  'keeper_head', 'keeper_head_blink', 'keeper_head_yawn', 'keeper_hair', 'keeper_body', 'keeper_arm_right', 'keeper_arm_left',
+  'dean_head', 'dean_head_blink', 'dean_head_stuck', 'dean_hair', 'dean_body', 'dean_arm_right', 'dean_arm_left',
+  'hunt_head', 'hunt_head_blink', 'hunt_head_ouch', 'hunt_hair', 'hunt_body', 'hunt_arm_right', 'hunt_arm_left',
+  'appraiser_head', 'appraiser_head_blink', 'appraiser_head_careful', 'appraiser_hair', 'appraiser_body', 'appraiser_arm_right', 'appraiser_arm_left',
+  'gunsmith_head', 'gunsmith_head_blink', 'gunsmith_head_aim', 'gunsmith_body', 'gunsmith_arm_right', 'gunsmith_arm_left',
+  'quartermaster_head', 'quartermaster_head_blink', 'quartermaster_head_worry', 'quartermaster_top', 'quartermaster_body', 'quartermaster_arm_right', 'quartermaster_arm_left',
+  'guide_head', 'guide_head_blink', 'guide_head_oops', 'guide_body', 'guide_arm_right', 'guide_arm_left'
 ]
 global.EG_FIGURE_PARTS = FG_PARTS
 

@@ -58,6 +58,15 @@ Expedition Guild: Stellar Frontier 是 Minecraft `1.20.1` Forge 的多人戰役�
 
 完整清單與版本鎖定以 `mods/*.pw.toml` 和 [`docs/operations/COMPATIBILITY.md`](docs/operations/COMPATIBILITY.md) 為準。不要自行升級 Create 或 Ad Astra。
 
+## 素材來源
+
+公會櫃台有五位 NPC 改編自他人的角色設計，都**不得用於商業用途**：
+
+- 炊事長深雪：原角色「溟月」作者[上善无形](https://www.bilibili.com/opus/1231977657712771073)，女僕裝設計 [ZipZipPipe](https://t.bilibili.com/1231980045693616162)。兩者都採 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant)，深雪的模型與材質也以同樣的授權分享。
+- 倉庫管理員、奧術院院長、討伐課長、遺物鑑定師：二次創作，參考 [ZipZipPipe](https://space.bilibili.com/4168597) 的角色設計。作者沒有為這幾個角色公布授權，請不要另外取用；作者有異議時會修改或移除。
+
+完整說明在 [`credits.txt`](kubejs/assets/egsf/credits.txt)，槍包的素材來源在 [`tacz/egsf_armory/credits.txt`](tacz/egsf_armory/credits.txt)。
+
 ## 回報問題
 
 最有用的回報會包含：

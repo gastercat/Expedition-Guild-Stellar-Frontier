@@ -8,13 +8,18 @@
 	order_index: 0
 	quest_links: [ ]
 	quests: [{
-		description: ["公會現在發 Boss 討伐獎章：Boss 倒下時，48 格內的每位隊員都會拿到一枚，不用再搶那一座頭像。鑑定師說獎章上附著那場仗的魔力，一枚換一次飾品抽獎：銅章（Naga、Lich）抽基本池；銀章（暮色森林的 Minoshroom、Knight Phantom、Hydra、Ur-Ghast，Terramity 的 Gob、Super Sniffer）抽進階池；金章（Alpha Yeti、Snow Queen、Warden，Terramity 的暗影巫師、Ultra Sniffer）抽秘藏池。進階池偶爾會開出一件蒸氣龐克裝甲，護腿能二段跳、靴子不會摔傷，四件湊齊要靠運氣。秘藏池裡的遺物外面找不到，只有鑑定所換得到。頭像就留著，擺進戰利品殿堂。抽到的飾品戴在飾品欄，背包介面旁邊的按鈕可以打開。"]
+		description: ["公會現在發 Boss 討伐獎章：Boss 倒下時，48 格內的每位隊員都會拿到一枚，不用再搶那一座頭像。鑑定師說獎章上附著那場仗的魔力，一枚換一次飾品抽獎：銅章（Naga、Lich）抽基本池；銀章（暮色森林的 Minoshroom、Knight Phantom、Hydra、Ur-Ghast，Terramity 的 Gob、Super Sniffer）抽進階池；金章（Alpha Yeti、Snow Queen、Warden，Terramity 的暗影巫師、Ultra Sniffer）抽秘藏池。進階池偶爾會開出一件蒸氣龐克裝甲，護腿能二段跳、靴子不會摔傷，四件湊齊要靠運氣。秘藏池裡的遺物外面找不到，只有鑑定所換得到。頭像就留著，擺進戰利品殿堂。抽到的飾品戴在飾品欄，背包介面旁邊的按鈕可以打開。", "獎勵有一張遺物鑑定所櫃台，整隊一張：擺在本部，鑑定師就會站到後面，以後獎章可以當面交。"]
 		icon: "minecraft:item_frame"
 		id: "7E00000000000001"
 		rewards: [{
 			count: 2
 			id: "7F00000000000002"
 			item: "minecraft:item_frame"
+			type: "item"
+		}, {
+			id: "4F00000000000307"
+			item: "egsf:guild_counter_appraisal"
+			team_reward: true
 			type: "item"
 		}]
 		shape: "octagon"
