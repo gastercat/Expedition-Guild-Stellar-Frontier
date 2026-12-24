@@ -950,6 +950,74 @@
 		x: 8.0d
 		y: 0.0d
 
+	}, {
+		dependencies: ["5A00000000000001", "3B00000000000013"]
+		description: ["屠龍便當要的菜，不會自己走進鍋子裡。把機械收割機裝在會動的機構上，例如動力軸承帶著轉的一排木板，讓它掃過公會農田：熟的收下來，順手種回去，沒熟的不碰。", "機構上放一個箱子，收成就會存進去；再加一個移動式物品介面，經過時還能自己卸貨。番茄也收得動，藤會留著。", "&c站在田裡的人它不會讓。&r收成 32 個高麗菜來看看。"]
+		hide_dependency_lines: true
+		icon: "create:mechanical_harvester"
+		id: "4F00000000000353"
+		rewards: [{
+			count: 3
+			id: "4F00000000010530"
+			item: "egsf:star_coin"
+			type: "item"
+		}, {
+			count: 4
+			id: "4F00000000010531"
+			item: "farmersdelight:rich_soil"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000020530"
+			item: "create:mechanical_harvester"
+			title: "做一台機械收割機"
+			type: "item"
+		}, {
+			count: 32
+			id: "4F00000000020531"
+			item: "farmersdelight:cabbage"
+			title: "收成 32 個高麗菜"
+			type: "item"
+		}]
+		title: "炊事部：自動收割"
+		x: -1.5d
+		y: 6.0d
+	}, {
+		dependencies: ["4F00000000000351", "4F00000000000353"]
+		description: ["深雪說她想休假一天，一天就好。所以你們需要一條手臂。", "打開烈焰爐灶的《烹飪指南》，把燉牛肉的材料擺進去。四個置物台，牛肉、胡蘿蔔、馬鈴薯和碗各放一個。機械臂還拿在手上時，&e蹲著&r對四個置物台各按一次右鍵，亮藍框的是來源；再對鍋子按兩次，變成黃框，那是目的地。沒蹲的話鍋子會打開。都選好了才把機械臂放下來、接上動力。", "手臂只拿指南上寫的東西。煮好的湯要另外一條手臂拿：來源選鍋子，目的地選空的置物台，不想蓋第二條就自己去盛。煮 16 碗燉牛肉來。吃了有一分鐘的抗性，炊事部自己也留了幾碗。"]
+		hide_dependency_lines: true
+		icon: "create:mechanical_arm"
+		id: "4F00000000000354"
+		rewards: [{
+			count: 6
+			id: "4F00000000010540"
+			item: "egsf:star_coin"
+			type: "item"
+		}, {
+			count: 4
+			id: "4F00000000010541"
+			item: "farmersdelight:beef_stew"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000020540"
+			item: "create:mechanical_arm"
+			title: "做一條機械臂"
+			type: "item"
+		}, {
+			count: 16
+			id: "4F00000000020541"
+			item: "farmersdelight:beef_stew"
+			title: "煮 16 碗燉牛肉"
+			type: "item"
+		}]
+		title: "炊事部：機械臂掌廚"
+		x: 0.0d
+		y: 6.0d
 	}]
 	title: "第 5 章：災變與龍"
 }
