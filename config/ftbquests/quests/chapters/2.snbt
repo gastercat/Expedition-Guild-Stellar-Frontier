@@ -569,6 +569,54 @@
 		x: 0.0d
 		y: 1.5d
 
+	}, {
+		dependencies: ["2A00000000000001", "4F00000000000360"]
+		description: ["連接器擺好了嗎？準心對著它看一秒，後勤部就把第二樣東西給你：存儲終端，一樣整隊一台。", "&e蹲著&r把終端貼在連接器上，沒蹲的話連接器只會跟你報剩幾格。打開它，整座倉庫的東西都列在同一頁，上面那一格打字就能找。點一下拿走，按住 Shift 點背包裡的東西就收進去，它自己會找位子放。", "倉庫管理員聽完只說了一句：「以後問它，別問我。」"]
+		icon: "toms_storage:ts.storage_terminal"
+		id: "4F00000000000361"
+		rewards: [{
+			id: "4F00000000010610"
+			item: "toms_storage:ts.storage_terminal"
+			team_reward: true
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000020610"
+			observe_type: 0
+			timer: 20L
+			title: "看著存儲連接器"
+			to_observe: "toms_storage:ts.inventory_connector"
+			type: "observation"
+		}]
+		title: "後勤部：搜尋終端"
+		x: 1.5d
+		y: -1.5d
+	}, {
+		dependencies: ["4F00000000000361"]
+		description: ["每次合成都要先跑一趟倉庫拿材料？把終端拆下來，跟 4 個鑽石、4 張工作台一起合成，它就升級成合成終端。", "終端底下多了一張工作台，格子裡的材料用掉，會從倉庫自己補上。一樣蹲著貼回連接器，看著它一秒就算完成。鑽石不夠就先欠著，這一題不急。"]
+		icon: "toms_storage:ts.crafting_terminal"
+		id: "4F00000000000362"
+		rewards: [{
+			count: 3
+			id: "4F00000000010620"
+			item: "egsf:star_coin"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000020620"
+			observe_type: 0
+			timer: 20L
+			title: "看著合成終端"
+			to_observe: "toms_storage:ts.crafting_terminal"
+			type: "observation"
+		}]
+		title: "後勤部：合成終端"
+		x: 3.0d
+		y: -1.5d
 	}]
 	title: "第 2 章：討伐前準備"
 }

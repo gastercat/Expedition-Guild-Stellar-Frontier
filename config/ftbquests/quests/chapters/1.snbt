@@ -604,6 +604,34 @@
 		title: "奧術師試煉：別讓它炸"
 		x: 4.5d
 		y: 3.6d
+	}, {
+		dependencies: ["31550D7DB56FA83C"]
+		description: ["「鐵放哪？」是公會最常聽到的一句話。治它的辦法很簡單：箱子全部排在一起，一個碰一個，不要東一個西一個。", "做 4 個木桶加入行列，公會就發一個存儲連接器，整隊一個。把它貼著任何一個箱子放，碰在一起的箱子和木桶，它會自己一路認過去，最遠 16 格。中間斷了一格，後面的就不算。空手對它按右鍵，會告訴你整座倉庫還剩幾格。", "這是選修，東西一樣可以自己找。連接器要比較器跟鑽石，第 3 章拿到下界通行證以後才湊得齊，先別弄丟。"]
+		icon: "toms_storage:ts.inventory_connector"
+		id: "4F00000000000360"
+		rewards: [{
+			id: "4F00000000010600"
+			item: "toms_storage:ts.inventory_connector"
+			team_reward: true
+			type: "item"
+		}, {
+			count: 4
+			id: "4F00000000010601"
+			item: "minecraft:oak_sign"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			count: 4
+			id: "4F00000000020600"
+			item: "minecraft:barrel"
+			title: "做 4 個木桶"
+			type: "item"
+		}]
+		title: "後勤部：公會倉庫"
+		x: 4.5d
+		y: -2.4d
 	}]
 	title: "第 1 章：職業訓練場"
 }

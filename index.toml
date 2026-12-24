@@ -82,7 +82,7 @@ hash = "586b3c8594427a3ab79b79f9988862f390420b6114ce13873abb8a7512c6c0aa"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "3f3cd87c856c7636ef9c74d5fcd2396deb74004882b38b51e56fe8eef15cd844"
+hash = "02623c2adb90ba94c3b8ed2650641a481718f96bcff299e53e08b10604842f32"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -94,7 +94,7 @@ hash = "46996c759015fe863abc8d11543461fc7fce1a0636e354764ff86fc36c54361e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/2.snbt"
-hash = "bd2f23c504ae61aa6cc2097d9696016963e80692ab7c6fb40a4d498b089ef3b2"
+hash = "8a3d8f815eb9c279c585550cbd089da9fbc87a36ec0ff60e0a9b65f5398ad7e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
@@ -102,7 +102,7 @@ hash = "f126f09d1141cce763f14400213a21dc0163b0fd0d69cb9de2b01a4abd582ac2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "5202a23bce8872eb98ddfd86ef2ac7fb874728132c96ce314ebc49e06c95d53c"
+hash = "9e2526a949d7d76a50baeabe965a5df4f602e8ab8e7bfd9b0598676eef0d514d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
@@ -247,6 +247,10 @@ hash = "7f4a2a7b97776a138da27ee035bd13fac909c97407d17b552a791be408c939b1"
 [[files]]
 file = "config/simplyswords_main/loot.json5"
 hash = "6f17d47f31dd2aa872096f296d1d4086fdce2a04981349d94c7e8f743d2b7209"
+
+[[files]]
+file = "config/toms_storage-common.toml"
+hash = "72259fe20ec1e2d6c0685346df94584507f1a4d9c8ba7f775ee55f61ba0f1c03"
 
 [[files]]
 file = "config/touhou_little_maid-common.toml"
@@ -4910,7 +4914,7 @@ hash = "bc066414c00573e716bf3ff348e26bea40b321a389ec9becad8d04adefcaafb4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_npc.js"
-hash = "0f09b4f531600c3d77911e35f273b6491a23537de743fa7bee8670a851af6cbd"
+hash = "164fe7f0236c4e60f166a35b546c102e8b2bbc7cfcc9e3d6aeb4432d976189d0"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_rei_hello.js"
