@@ -549,7 +549,7 @@ def probe(path):
 
 
 SHIPPED = Path('kubejs/assets/egsf')
-SOUNDS = ('open', 'emerge', 'unfold', 'wings', 'spin', 'hum', 'strike', 'burn', 'fade')
+SOUNDS = ('open', 'emerge', 'unfold', 'stow', 'wings', 'spin', 'hum', 'strike', 'burn', 'fade')
 
 
 def ship():

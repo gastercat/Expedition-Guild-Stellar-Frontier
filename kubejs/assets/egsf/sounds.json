@@ -14,6 +14,11 @@
       "egsf:falling_star/unfold"
     ]
   },
+  "falling_star.stow": {
+    "sounds": [
+      "egsf:falling_star/stow"
+    ]
+  },
   "falling_star.wings": {
     "sounds": [
       "egsf:falling_star/wings"

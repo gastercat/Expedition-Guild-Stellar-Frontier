@@ -1850,7 +1850,7 @@ hash = "370dbc5d6fee890ca1464c5d9c1c9f4f5edf193c7dc4ad8a230b03d187709886"
 
 [[files]]
 file = "kubejs/assets/egsf/sounds.json"
-hash = "2483a862db2c6144ad95bb9e15acb55b50066634d1f135ba01d614af23d03042"
+hash = "df1febc8165fec933a3cb081681527c1f4a83833606f9ce14f34e6c3cab2524d"
 
 [[files]]
 file = "kubejs/assets/egsf/sounds/falling_star/burn.ogg"
@@ -1875,6 +1875,10 @@ hash = "03bed7111b9c71ad525e30e70e4abb4c0d5ead75a3fa9ab913cb8356a27fe9b3"
 [[files]]
 file = "kubejs/assets/egsf/sounds/falling_star/spin.ogg"
 hash = "6eebbb2a5e8b51e55bcff2d848c0d318f59604d4416f908919e66d2c4adda231"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/falling_star/stow.ogg"
+hash = "3be4b15f531e1bfe853194829a3c99bd871f6a000dd6e03eb34d3e21d6a17aa6"
 
 [[files]]
 file = "kubejs/assets/egsf/sounds/falling_star/strike.ogg"
@@ -2946,7 +2950,7 @@ hash = "11ba45ce068439ecc0ad1f40d1bb04e40632e658b57a914337b65008b200c888"
 
 [[files]]
 file = "kubejs/client_scripts/eg_falling_star.js"
-hash = "363bf06e3a809872663669f9d3c6411db4c85676b973b042b11203b0b41e07a7"
+hash = "a3f3767f7b3323b5c1fbdbbab0f79a41956d6a8489fb163f977cb0ed14037f18"
 
 [[files]]
 file = "kubejs/client_scripts/eg_gear_tier_tooltip.js"

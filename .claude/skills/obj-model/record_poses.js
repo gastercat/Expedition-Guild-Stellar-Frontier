@@ -20,9 +20,9 @@ vm.createContext(ctx);
 vm.runInContext(fs.readFileSync('kubejs/client_scripts/eg_falling_star.js','utf8')+`
 flAsk=()=>{};flPlay=()=>null;flStop=()=>{};
 this.go=(at,script,step)=>{fl=flNew({},false);fl.reach=170;const out=[];
- for(let k=0;k<script.length;k++){fl.state=Object.assign({heat:0,locked:false,ammo:480,charge:0,firing:false,reload:false},script[k]);flAdvance({},step/20,k*50*step);at.rec=[];flSolid(at,0);flGlass(at);out.push(at.rec)}return out}`,ctx);
+ for(let k=0;k<script.length;k++){if(script[k].leave&&!fl.leaving){fl.leaving=true;fl.time=Math.min(fl.time,FL_AWAY.from)}if(fl.leaving&&fl.time<=0)break;fl.state=Object.assign({heat:0,locked:false,ammo:480,charge:0,firing:false,reload:false},script[k]);flAdvance({},step/20,k*50*step);at.rec=[];flSolid(at,0);flGlass(at);out.push(at.rec)}return out}`,ctx);
 const at={pose:new Pose(),level:0,buffers:0,items:{renderStatic:(st,a,b,c,pose)=>at.rec.push([ctx.global.EG_FALLING_STAR.parts[st.o.v-1],pose.m])}};
 const n=(k,o)=>Array(k).fill(o);const step=2;
 const ch=[];for(let i=0;i<12;i++)ch.push({charge:i/11});
-const script=[...n(80,{}),...ch,...n(20,{firing:true}),...n(25,{locked:true}),...n(22,{reload:true}),...n(12,{})];
+const script=[...n(80,{}),...ch,...n(20,{firing:true}),...n(25,{locked:true}),...n(22,{reload:true}),...n(12,{}),...n(20,{leave:true})];
 fs.writeFileSync(process.argv[2],JSON.stringify(ctx.go(at,script,step)));console.log(script.length,'frames');
