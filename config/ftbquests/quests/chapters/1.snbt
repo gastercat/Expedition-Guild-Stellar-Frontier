@@ -8,7 +8,7 @@
 	quest_links: [ ]
 	quests: [{
 		dependencies: ["32D617E88A77E20B"]
-		description: ["公會需要一個家。挑一塊靠水、夠大、大家都找得到的地方，之後工坊、觀測台，甚至火箭發射場都會蓋在這附近，別選懸崖邊。", "這一章要做三件事：工程部把本部蓋起來、在本部放一塊 Waystone，還有每個人都去登記職業：Vanguard（前鋒）、Gunner（銃士）或 Arcanist（奧術師），再通過職業試煉。", "櫃台的 Rei 說要跟你們一起搬過去。獎勵有一張總部櫃台，整隊一張：擺在本部，她就會站到後面。不知道接下來該做什麼，去問她就好。"]
+		description: ["公會需要一個家。挑一塊靠水、夠大、大家都找得到的地方，之後工坊、觀測台，甚至火箭發射場都會蓋在這附近，別選懸崖邊。", "這一章要做三件事：工程部把本部蓋起來、在本部放一塊 Waystone，還有每個人都去找 Rei 登記職業：前鋒（Vanguard）、銃士（Gunner）或奧術師（Arcanist），再通過職業試煉。", "櫃台的 Rei 說要跟你們一起搬過去。獎勵有一張總部櫃台，整隊一張：擺在本部，她就會站到後面。不知道接下來該做什麼，去問她就好。"]
 		icon: "minecraft:white_banner"
 		id: "1A00000000000001"
 		rewards: [{
@@ -124,62 +124,22 @@
 		y: 0.0d
 	}, {
 		dependencies: ["1A00000000000001"]
-		description: ["前鋒的工作是挨打，而且要挨得很穩。登記後血量、護甲與擊退抗性提升，登記當下配一件胸甲、一支戰號角和一個試驗假人，接著到「鍛造部：變形神兵」領武器。戰號角是前鋒的戰吼：吹下去，12 格內的怪會全部轉頭來找你，你也會硬上幾秒，20 格內的隊友順便回點血。吹完要喘 12 秒才能再吹。起始裝備每人只發一次，就是第一次登記的那個職業。之後想換職業，到「轉職申請」付一筆手續費。"]
-		icon: "minecraft:shield"
-		id: "1A00000000000006"
-		rewards: [{
-			auto: "disabled"
-			command: "function egsf:class/register/vanguard"
-			elevate_perms: true
-			icon: "minecraft:iron_chestplate"
-			id: "1C00000000000003"
-			title: "前鋒起始裝備"
-			type: "command"
-		}]
+		description: ["公會的人都要有職業。前鋒（Vanguard）站最前面挨打，銃士（Gunner）保持距離開槍，奧術師（Arcanist）施法、治療、拖慢敵人。三種都有人當，打 Boss 會輕鬆很多。", "登記找 Rei：把總部櫃台擺在本部，點她，再點「職業登記」。三張表都在她手上，滑鼠移上去看細節，簽名前還會再問你一次。前鋒要帶盾牌，銃士要帶弓和 16 支箭，奧術師要帶書和 4 個青金石，給她看一眼就好，不收走。", "每個人各自登記，起始裝備只有第一次登記會發。之後每一章的職業裝備，也都是跟她領。想換職業一樣找她，打倒 Naga 之前可以免費換一次，之後每次收 8 個裂隙通量。"]
+		icon: "minecraft:writable_book"
+		id: "1A00000000000060"
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
-			id: "1A00000000000009"
-			item: "minecraft:shield"
-			title: "交出你的盾牌"
-			type: "item"
+			id: "1D00000000000060"
+			stage: "eg.class.registered"
+			title: "找 Rei 登記職業"
+			type: "gamestage"
 		}]
-		title: "登記：Vanguard"
-		x: 1.5d
-		y: 1.2d
-	}, {
-		dependencies: ["1A00000000000001"]
-		description: ["銃士的工作是讓敵人碰不到你，碰不到前鋒更好。登記後箭矢傷害與移動速度提升，再配一把格洛克 17、60 發 9mm 手槍彈、一把十字弓、32 支箭、一支弱點觀測鏡和一個試驗假人。弱點觀測鏡就是銃士的弱點標記：按住右鍵，用準星掃過想標的怪，標到第一隻後 3 秒內最多標 3 隻（公會階級越高越多）。被標的怪發光 10 秒、護甲減半、受到的傷害增加，全隊都打得更痛。掃完冷卻 20 秒。弄丟了也不用慌，它其實就是望遠鏡，用 2 個銅錠和 1 個紫水晶碎片就能再做一支。子彈打完就在工作台自己裝，槍匠工作台暫時不對外開放，公會的槍要一把一把發。弓箭留著當備用，箭矢加成照樣有效。起始裝備每人只發一次，就是第一次登記的那個職業。之後想換職業，到「轉職申請」付一筆手續費。"]
-		icon: "minecraft:bow"
-		id: "1A0000000000000A"
-		rewards: [{
-			auto: "disabled"
-			command: "function egsf:class/register/gunner"
-			elevate_perms: true
-			icon: "minecraft:crossbow"
-			id: "1C00000000000006"
-			title: "銃士起始裝備"
-			type: "command"
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "1A0000000000000D"
-			item: "minecraft:bow"
-			title: "帶來一把弓"
-			type: "item"
-		}, {
-			count: 16
-			id: "1A0000000000000E"
-			item: "minecraft:arrow"
-			title: "備好箭矢"
-			type: "item"
-		}]
-		title: "登記：Gunner"
+		title: "職業登記：找 Rei"
 		x: 1.5d
 		y: 2.4d
 	}, {
-		dependencies: ["1A0000000000000A"]
+		dependencies: ["1A00000000000060"]
 		description: ["公會發的子彈只夠你熟悉手感，之後得自己裝。在工作台放 5 個銅錠和 1 個火藥，就是 50 發 9mm，位置隨便擺。火藥不夠的話，1 燧石、2 糖和 3 木炭也能合成 3 個。手工裝很費銅，等第 4 章工程部的子彈線蓋好，一個銅錠能做的子彈會多好幾倍。先裝一批給軍械部看，下一批的材料公會出。軍械部管公會所有的槍和子彈，銃士以後換槍、改配件都找他們。"]
 		icon: "tacz:ammo_box"
 		id: "1A0000000000001F"
@@ -207,37 +167,6 @@
 		title: "軍械部：自己做子彈"
 		x: 3.0d
 		y: 2.4d
-	}, {
-		dependencies: ["1A00000000000001"]
-		description: ["奧術師的工作是讓大家活著回來，順便讓敵人慢下來。登記後法力上限與法力恢復提升，再配一本初學者日誌、三張法術捲軸（治療、遲緩、魔法飛彈）和一個試驗假人。捲軸要自己在法術抄寫台裝進書裡。墨水只發到卓越，更強的法術公會之後再談。起始裝備每人只發一次，就是第一次登記的那個職業。之後想換職業，到「轉職申請」付一筆手續費。"]
-		icon: "irons_spellbooks:copper_spell_book"
-		id: "1A0000000000000F"
-		rewards: [{
-			auto: "disabled"
-			command: "function egsf:class/register/arcanist"
-			elevate_perms: true
-			icon: "irons_spellbooks:copper_spell_book"
-			id: "1C00000000000009"
-			title: "奧術師起始裝備"
-			type: "command"
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "1A00000000000012"
-			item: "minecraft:book"
-			title: "帶來一本書"
-			type: "item"
-		}, {
-			count: 4
-			id: "1D00000000000009"
-			item: "minecraft:lapis_lazuli"
-			title: "備好青金石"
-			type: "item"
-		}]
-		title: "登記：Arcanist"
-		x: 1.5d
-		y: 3.6d
 	}, {
 		dependencies: ["31550D7DB56FA83C"]
 		description: ["遠征隊最常見的危機不是怪物，是出發前發現沒人帶火把。把食物、燃料和照明收進公共箱子。", "櫃台後面那間舊倉庫，最裡面有一扇鎖著的門，七年沒開過了。別往那邊堆東西，問鑰匙在哪，櫃台都說弄丟了。"]
@@ -354,7 +283,7 @@
 		y: -2.4d
 	}, {
 		can_repeat: true
-		dependencies: ["1A00000000000006"]
+		dependencies: ["1A00000000000060"]
 		description: ["鍛造部是公會的打鐵舖，前鋒的武器和盔甲以後都找他們。老師傅說與其讓你在一堆武器裡挑，不如打一把會自己換形狀的。這把「變形神兵」會陪你打到最後，以後只強化、不換新。", "", "剛開始會兩種型態。&l永晝&r是一面雙手塔盾：左鍵用盾砸人、會把敵人撞開，按住右鍵舉盾，擋下攻擊會存充能，還會放出一圈震波，讓附近的怪轉頭來找你；抓準時機舉盾還能把敵人震開。&l碎星&r是巨劍：按住右鍵也能格擋，擋下來會馬上反劈一刀；蹲下按右鍵橫掃，把充能一次花光。蹲下按 F 換型態，按住 R 開輪盤挑。先拿試驗假人練練手感。", "", "每個前鋒領一把，轉職過來的也有。弄丟了找軍需官補發。"]
 		icon: {Count:1,id:"egsf:triform_sword",tag:{EgTier:"F"}}
 		id: "1A00000000000028"
@@ -383,67 +312,10 @@
 		x: 3.0d
 		y: 1.2d
 	}, {
-		can_repeat: true
-		dependencies: ["6E00000000000101"]
-		description: ["選錯職業了？公會可以幫你改登記，但起始裝備不會再發一次。新人試用期：討伐 Naga 之前，每個人可以免費轉一次。過了試用期，每次轉職收 8 個裂隙通量（第 4 章的公會討伐令會掉）。打勾之後在獎勵裡挑新職業，手續費從你自己的背包扣；不夠的話什麼都不會扣，公會會告訴你還缺多少。這張申請可以一直交。"]
-		icon: "minecraft:writable_book"
-		id: "1A0000000000002A"
-		rewards: [{
-			id: "1A0000000000002C"
-			table_data: {
-				rewards: [{
-					auto: "disabled"
-					command: "function egsf:class/switch/vanguard"
-					elevate_perms: true
-					icon: "minecraft:iron_chestplate"
-					id: "1C0000000000000B"
-					title: "轉職：Vanguard（前鋒）"
-					type: "command"
-				}, {
-					auto: "disabled"
-					command: "function egsf:class/switch/gunner"
-					elevate_perms: true
-					icon: "minecraft:crossbow"
-					id: "1C0000000000000C"
-					title: "轉職：Gunner（銃士）"
-					type: "command"
-				}, {
-					auto: "disabled"
-					command: "function egsf:class/switch/arcanist"
-					elevate_perms: true
-					icon: "irons_spellbooks:copper_spell_book"
-					id: "1C0000000000000D"
-					title: "轉職：Arcanist（奧術師）"
-					type: "command"
-				}]
-			}
-			title: "挑一個新職業"
-			type: "choice"
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "1A0000000000002B"
-			title: "填好轉職申請"
-			type: "checkmark"
-		}]
-		title: "轉職申請"
-		x: 7.5d
-		y: 3.6d
-	}, {
-		dependencies: ["1A0000000000000F"]
-		description: ["奧術院是公會法師念書的地方，捲軸、墨水和藥劑都歸他們管。院裡的招牌法術「元素湧現」，只有奧術師念得出來。施放時隨機放出一種元素：火是一圈熱浪，冰是凍住周圍的冰霜波，雷是在敵人之間亂跳的連鎖閃電（不用瞄準），聖光是打在所有敵人身上的神聖打擊，不死族吃雙倍，身邊的隊友還會多一層巫妖護盾，擋掉下一次攻擊。每次放完，畫面下方會預告下一次是什麼，看準時機再放。穿上對應元素的法袍，那個元素就會更強。捲軸一樣要在法術抄寫台裝進書裡。轉職過來的奧術師也領得到。"]
+		dependencies: ["1A00000000000060"]
+		description: ["奧術院是公會法師念書的地方，捲軸、墨水和藥劑都歸他們管。院裡的招牌法術「元素湧現」，只有奧術師念得出來。施放時隨機放出一種元素：火是一圈熱浪，冰是凍住周圍的冰霜波，雷是在敵人之間亂跳的連鎖閃電（不用瞄準），聖光是打在所有敵人身上的神聖打擊，不死族吃雙倍，身邊的隊友還會多一層巫妖護盾，擋掉下一次攻擊。每次放完，畫面下方會預告下一次是什麼，看準時機再放。穿上對應元素的法袍，那個元素就會更強。捲軸一樣要在法術抄寫台裝進書裡。轉職過來的奧術師也領得到。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "irons_spellbooks:scroll"
 		id: "1A0000000000002D"
-		rewards: [{
-			auto: "disabled"
-			command: "createScroll egsf:elemental_surge 1"
-			elevate_perms: true
-			icon: "irons_spellbooks:scroll"
-			id: "1C0000000000000E"
-			title: "元素湧現捲軸"
-			type: "command"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
@@ -506,8 +378,8 @@
 		y: 2.4d
 
 	}, {
-		dependencies: ["1A00000000000006"]
-		description: ["試驗假人不會還手，殭屍會。出去打倒 5 隻殭屍：吹響戰號角把它們拉到你身上，站穩別退。只有前鋒交得了這張單，轉職過來的也算。"]
+		dependencies: ["1A00000000000060"]
+		description: ["試驗假人不會還手，殭屍會。出去打倒 5 隻殭屍：吹響戰號角把它們拉到你身上，站穩別退。", "戰號角是前鋒的戰吼：吹下去，12 格內的怪會全部轉頭來找你，你也會硬上幾秒，20 格內的隊友順便回點血。吹完要喘 12 秒才能再吹。", "只有前鋒交得了這張單，轉職過來的也算。"]
 		hide_dependency_lines: true
 		icon: "minecraft:shield"
 		id: "1A00000000000040"
@@ -539,8 +411,8 @@
 		x: 4.5d
 		y: 1.2d
 	}, {
-		dependencies: ["1A0000000000000A"]
-		description: ["骷髏也會射箭，所以這是一場公平的對決。打倒 5 隻骷髏，先用弱點觀測鏡標起來，打起來會輕鬆很多。只有銃士交得了這張單，轉職過來的也算。"]
+		dependencies: ["1A00000000000060"]
+		description: ["骷髏也會射箭，所以這是一場公平的對決。打倒 5 隻骷髏，先用弱點觀測鏡標起來，打起來會輕鬆很多。", "觀測鏡的用法：按住右鍵，用準星掃過想標的怪，標到第一隻後 3 秒內最多標 3 隻（公會階級越高越多）。被標的怪發光 10 秒、護甲減半、受到的傷害增加，全隊都打得更痛。掃完冷卻 20 秒。弄丟了也不用慌，它其實就是望遠鏡，用 2 個銅錠和 1 個紫水晶碎片就能再做一支。", "只有銃士交得了這張單，轉職過來的也算。"]
 		hide_dependency_lines: true
 		icon: "minecraft:crossbow"
 		id: "1A00000000000042"
@@ -572,8 +444,8 @@
 		x: 4.5d
 		y: 2.4d
 	}, {
-		dependencies: ["1A0000000000000F"]
-		description: ["苦力怕走到隊友旁邊之前，讓它倒下。打倒 3 隻苦力怕，遲緩和魔法飛彈都很好用。只有奧術師交得了這張單，轉職過來的也算。"]
+		dependencies: ["1A00000000000060"]
+		description: ["苦力怕走到隊友旁邊之前，讓它倒下。打倒 3 隻苦力怕，遲緩和魔法飛彈都很好用。捲軸要自己在法術抄寫台裝進書裡，裝好才放得出來。", "只有奧術師交得了這張單，轉職過來的也算。"]
 		hide_dependency_lines: true
 		icon: "minecraft:creeper_head"
 		id: "1A00000000000044"

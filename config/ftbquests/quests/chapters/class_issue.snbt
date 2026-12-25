@@ -1,0 +1,1024 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "class_issue"
+	group: "6F00000000000002"
+	icon: "minecraft:barrel"
+	id: "400000000000000C"
+	order_index: 12
+	quest_links: [ ]
+	quests: [{
+		dependencies: ["4F00000000000320", "1A0000000000002D"]
+		description: ["元素湧現的法術捲軸一張，要在法術抄寫台裝進書裡。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:scroll"
+		id: "4F00000000000401"
+		rewards: [{
+			auto: "disabled"
+			command: "createScroll egsf:elemental_surge 1"
+			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
+			id: "1C0000000000000E"
+			title: "元素湧現捲軸"
+			type: "command"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000002401"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "元素湧現捲軸"
+		x: 0.0d
+		y: 0.0d
+	}, {
+		dependencies: ["4F00000000000320", "3A00000000000004"]
+		description: ["重甲四件，再幫你把變形神兵磨利一階。神兵要帶在身上才磨得到，先放進背包再點。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:shield"
+		id: "4F00000000000402"
+		rewards: [{
+			auto: "disabled"
+			command: "egsf_form ch3_drill"
+			elevate_perms: true
+			icon: {Count:1,id:"egsf:triform_greatsword",tag:{EgTier:"E"}}
+			id: "3E00000000000001"
+			title: "把變形神兵磨利"
+			type: "command"
+		}, {
+			id: "3E00000000000005"
+			item: "immersive_armors:heavy_helmet"
+			type: "item"
+		}, {
+			id: "3E00000000000014"
+			item: "immersive_armors:heavy_chestplate"
+			type: "item"
+		}, {
+			id: "3E00000000000015"
+			item: "immersive_armors:heavy_leggings"
+			type: "item"
+		}, {
+			id: "3E00000000000016"
+			item: "immersive_armors:heavy_boots"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000002402"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "重甲一套"
+		x: 1.5d
+		y: 0.0d
+	}, {
+		dependencies: ["4F00000000000320", "3A00000000000008"]
+		description: ["M870 霰彈槍或 M1911 手槍挑一把，加上突擊服四件、9mm 子彈 60 發，還有 12 鉛徑與 .45 的彈殼樣品。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:bow"
+		id: "4F00000000000403"
+		rewards: [{
+			id: "3E00000000000011"
+			table_data: {
+				rewards: [{
+					id: "3E00000000000012"
+					item: {
+						Count: 1
+						id: "tacz:modern_kinetic_gun"
+						tag: {
+							GunCurrentAmmoCount: 0
+							GunFireMode: "SEMI"
+							GunId: "tacz:m870"
+						}
+					}
+					type: "item"
+				}, {
+					id: "3E00000000000013"
+					item: {
+						Count: 1
+						id: "tacz:modern_kinetic_gun"
+						tag: {
+							GunCurrentAmmoCount: 0
+							GunFireMode: "SEMI"
+							GunId: "tacz:m1911"
+						}
+					}
+					type: "item"
+				}]
+			}
+			title: "挑一把副武器"
+			type: "choice"
+		}, {
+			count: 60
+			id: "3E00000000000006"
+			item: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:9mm"
+				}
+			}
+			type: "item"
+		}, {
+			id: "3E00000000000017"
+			item: "lrarmor:attacker_helmet"
+			type: "item"
+		}, {
+			id: "3E00000000000018"
+			item: "lrarmor:attacker_chestplate"
+			type: "item"
+		}, {
+			id: "3E00000000000019"
+			item: "lrarmor:attacker_leggings"
+			type: "item"
+		}, {
+			id: "3E0000000000001A"
+			item: "lrarmor:attacker_boots"
+			type: "item"
+		}, {
+			id: "3E0000000000001F"
+			item: "createtaczauto:casing_12g"
+			type: "item"
+		}, {
+			id: "3E00000000000020"
+			item: "createtaczauto:casing_45acp"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000002403"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "副武器與突擊服"
+		x: 3.0d
+		y: 0.0d
+	}, {
+		dependencies: ["4F00000000000320", "3A0000000000000D"]
+		description: ["祭司袍四件，加上一本鐵箍書卷。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:copper_spell_book"
+		id: "4F00000000000404"
+		rewards: [{
+			id: "3E00000000000008"
+			item: "irons_spellbooks:iron_spell_book"
+			type: "item"
+		}, {
+			id: "3E0000000000001B"
+			item: "irons_spellbooks:priest_helmet"
+			type: "item"
+		}, {
+			id: "3E0000000000001C"
+			item: "irons_spellbooks:priest_chestplate"
+			type: "item"
+		}, {
+			id: "3E0000000000001D"
+			item: "irons_spellbooks:priest_leggings"
+			type: "item"
+		}, {
+			id: "3E0000000000001E"
+			item: "irons_spellbooks:priest_boots"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000002404"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "祭司袍與鐵箍書卷"
+		x: 4.5d
+		y: 0.0d
+	}, {
+		dependencies: ["4F00000000000320", "3A00000000000023"]
+		description: ["火牆術、召喚惱鬼、治愈之環，加上一本學徒法術書。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:scroll"
+		id: "4F00000000000405"
+		rewards: [{
+			auto: "disabled"
+			command: "createScroll irons_spellbooks:wall_of_fire 1"
+			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
+			id: "6E0000000000032A"
+			title: "捲軸：火牆術"
+			type: "command"
+		}, {
+			auto: "disabled"
+			command: "createScroll irons_spellbooks:summon_vex 1"
+			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
+			id: "6E0000000000032B"
+			title: "捲軸：召喚惱鬼"
+			type: "command"
+		}, {
+			auto: "disabled"
+			command: "createScroll irons_spellbooks:healing_circle 1"
+			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
+			id: "6E0000000000032C"
+			title: "捲軸：治愈之環"
+			type: "command"
+		}, {
+			id: "6E00000000000380"
+			item: "irons_spellbooks:gold_spell_book"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000002405"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "第一課：捲軸三張"
+		x: 6.0d
+		y: 0.0d
+	}, {
+		dependencies: ["4F00000000000320", "3A00000000000024"]
+		description: ["空尖彈 II 一本，再從淬毒、輕量化、照明挑一本。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "tacz:ammo_box"
+		id: "4F00000000000406"
+		rewards: [{
+			id: "6E00000000000340"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "enchanted_arsenal:hollow_point"
+						lvl: 2s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：空尖彈 II"
+			type: "item"
+		}, {
+			id: "6E00000000000341"
+			table_data: {
+				rewards: [{
+					id: "6E00000000000342"
+					item: {
+						Count: 1
+						id: "minecraft:enchanted_book"
+						tag: {
+							StoredEnchantments: [{
+								id: "enchanted_arsenal:poison_tipped"
+								lvl: 1s
+							}]
+							egsf_guild_issued: 1b
+						}
+					}
+					title: "附魔書：淬毒"
+					type: "item"
+				}, {
+					id: "6E00000000000343"
+					item: {
+						Count: 1
+						id: "minecraft:enchanted_book"
+						tag: {
+							StoredEnchantments: [{
+								id: "enchanted_arsenal:lightweight"
+								lvl: 1s
+							}]
+							egsf_guild_issued: 1b
+						}
+					}
+					title: "附魔書：輕量化"
+					type: "item"
+				}, {
+					id: "6E00000000000344"
+					item: {
+						Count: 1
+						id: "minecraft:enchanted_book"
+						tag: {
+							StoredEnchantments: [{
+								id: "enchanted_arsenal:illuminating"
+								lvl: 1s
+							}]
+							egsf_guild_issued: 1b
+						}
+					}
+					title: "附魔書：照明"
+					type: "item"
+				}]
+			}
+			title: "挑一本特色附魔書"
+			type: "choice"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000002406"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "第一課：附魔書"
+		x: 7.5d
+		y: 0.0d
+	}, {
+		dependencies: ["4F00000000000320", "3A00000000000025"]
+		description: ["匠師之杖一根。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:artificer_cane"
+		id: "4F00000000000407"
+		rewards: [{
+			id: "6E00000000000547"
+			item: "irons_spellbooks:artificer_cane"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000002407"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "匠師之杖"
+		x: 0.0d
+		y: 1.5d
+	}, {
+		dependencies: ["4F00000000000320", "3A00000000000027"]
+		description: ["奧術鐵砧一台，捲軸進修用的。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:arcane_anvil"
+		id: "4F00000000000408"
+		rewards: [{
+			id: "6E00000000000513"
+			item: "irons_spellbooks:arcane_anvil"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000002408"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "奧術鐵砧"
+		x: 1.5d
+		y: 1.5d
+	}, {
+		dependencies: ["4F00000000000320", "03A37245E774227B"]
+		description: ["海晶甲四件、爆炸保護 III 一本，還有 4 個鐵錠。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "minecraft:shield"
+		id: "4F00000000000409"
+		rewards: [{
+			count: 4
+			id: "6E00000000000407"
+			item: "minecraft:iron_ingot"
+			type: "item"
+		}, {
+			id: "6E00000000000457"
+			item: "immersive_armors:prismarine_helmet"
+			type: "item"
+		}, {
+			id: "6E00000000000458"
+			item: "immersive_armors:prismarine_chestplate"
+			type: "item"
+		}, {
+			id: "6E00000000000459"
+			item: "immersive_armors:prismarine_leggings"
+			type: "item"
+		}, {
+			id: "6E0000000000045A"
+			item: "immersive_armors:prismarine_boots"
+			type: "item"
+		}, {
+			id: "6E00000000000473"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "minecraft:blast_protection"
+						lvl: 3s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：爆炸保護 III"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000002409"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "海晶甲一套"
+		x: 3.0d
+		y: 1.5d
+	}, {
+		dependencies: ["4F00000000000320", "4E34859F2D912802"]
+		description: ["M16A4 一把、醫護服四件，加上 9mm 子彈 30 發。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "tacz:ammo_box"
+		id: "4F0000000000040A"
+		rewards: [{
+			id: "6E00000000000456"
+			item: {
+				Count: 1
+				id: "tacz:modern_kinetic_gun"
+				tag: {
+					GunCurrentAmmoCount: 0
+					GunFireMode: "BURST"
+					GunId: "tacz:m16a4"
+				}
+			}
+			type: "item"
+		}, {
+			count: 30
+			id: "6E00000000000409"
+			item: {
+				Count: 1
+				id: "tacz:ammo"
+				tag: {
+					AmmoId: "tacz:9mm"
+				}
+			}
+			type: "item"
+		}, {
+			id: "6E0000000000045B"
+			item: "lrarmor:medical_helmet"
+			type: "item"
+		}, {
+			id: "6E0000000000045C"
+			item: "lrarmor:medical_chestplate"
+			type: "item"
+		}, {
+			id: "6E0000000000045D"
+			item: "lrarmor:medical_leggings"
+			type: "item"
+		}, {
+			id: "6E0000000000045E"
+			item: "lrarmor:medical_boots"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F0000000000240A"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "M16A4 與醫護服"
+		x: 4.5d
+		y: 1.5d
+	}, {
+		dependencies: ["4F00000000000320", "74D4D89529B627C7"]
+		description: ["火系、冰系、雷系法袍挑一套，加上兩瓶治療藥水。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:copper_spell_book"
+		id: "4F0000000000040B"
+		rewards: [{
+			count: 2
+			id: "6E0000000000040C"
+			item: {
+				Count: 1
+				id: "minecraft:potion"
+				tag: {
+					Potion: "minecraft:healing"
+				}
+			}
+			type: "item"
+		}, {
+			id: "6E0000000000045F"
+			table_data: {
+				rewards: [{
+					auto: "disabled"
+					command: "function egsf:armor/pyromancer"
+					elevate_perms: true
+					icon: "irons_spellbooks:pyromancer_chestplate"
+					id: "6E00000000000460"
+					title: "火系法袍（整套）"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:armor/cryomancer"
+					elevate_perms: true
+					icon: "irons_spellbooks:cryomancer_chestplate"
+					id: "6E00000000000461"
+					title: "冰系法袍（整套）"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:armor/electromancer"
+					elevate_perms: true
+					icon: "irons_spellbooks:electromancer_chestplate"
+					id: "6E00000000000462"
+					title: "雷系法袍（整套）"
+					type: "command"
+				}]
+			}
+			title: "挑一套元素法袍"
+			type: "choice"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F0000000000240B"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "元素法袍"
+		x: 6.0d
+		y: 1.5d
+	}, {
+		dependencies: ["4F00000000000320", "4A00000000000023"]
+		description: ["雷鳴長槍、刺骨寒風、神聖守護，加上一本附魔法術書。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:scroll"
+		id: "4F0000000000040C"
+		rewards: [{
+			auto: "disabled"
+			command: "createScroll irons_spellbooks:lightning_lance 1"
+			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
+			id: "6E0000000000043A"
+			title: "捲軸：雷鳴長槍"
+			type: "command"
+		}, {
+			auto: "disabled"
+			command: "createScroll irons_spellbooks:cone_of_cold 1"
+			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
+			id: "6E0000000000043B"
+			title: "捲軸：刺骨寒風"
+			type: "command"
+		}, {
+			auto: "disabled"
+			command: "createScroll irons_spellbooks:fortify 1"
+			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
+			id: "6E0000000000043C"
+			title: "捲軸：神聖守護"
+			type: "command"
+		}, {
+			id: "6E00000000000480"
+			item: "irons_spellbooks:diamond_spell_book"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F0000000000240C"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "第二課：捲軸三張"
+		x: 7.5d
+		y: 1.5d
+	}, {
+		dependencies: ["4F00000000000320", "4A00000000000024"]
+		description: ["穿甲 III 一本，再從燃燒彈、震撼彈、重裝 II 挑一本。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "tacz:ammo_box"
+		id: "4F0000000000040D"
+		rewards: [{
+			id: "6E00000000000450"
+			item: {
+				Count: 1
+				id: "minecraft:enchanted_book"
+				tag: {
+					StoredEnchantments: [{
+						id: "enchanted_arsenal:armour_piercing"
+						lvl: 3s
+					}]
+					egsf_guild_issued: 1b
+				}
+			}
+			title: "附魔書：穿甲 III"
+			type: "item"
+		}, {
+			id: "6E00000000000451"
+			table_data: {
+				rewards: [{
+					id: "6E00000000000452"
+					item: {
+						Count: 1
+						id: "minecraft:enchanted_book"
+						tag: {
+							StoredEnchantments: [{
+								id: "enchanted_arsenal:enflamed"
+								lvl: 1s
+							}]
+							egsf_guild_issued: 1b
+						}
+					}
+					title: "附魔書：燃燒彈"
+					type: "item"
+				}, {
+					id: "6E00000000000453"
+					item: {
+						Count: 1
+						id: "minecraft:enchanted_book"
+						tag: {
+							StoredEnchantments: [{
+								id: "enchanted_arsenal:shell_shock"
+								lvl: 1s
+							}]
+							egsf_guild_issued: 1b
+						}
+					}
+					title: "附魔書：震撼彈"
+					type: "item"
+				}, {
+					id: "6E00000000000454"
+					item: {
+						Count: 1
+						id: "minecraft:enchanted_book"
+						tag: {
+							StoredEnchantments: [{
+								id: "enchanted_arsenal:juggernaught"
+								lvl: 2s
+							}]
+							egsf_guild_issued: 1b
+						}
+					}
+					title: "附魔書：重裝 II"
+					type: "item"
+				}]
+			}
+			title: "挑一本特色附魔書"
+			type: "choice"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F0000000000240D"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "第二課：附魔書"
+		x: 0.0d
+		y: 3.0d
+	}, {
+		dependencies: ["4F00000000000320", "4A00000000000063"]
+		description: ["熾金魔杖一根。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:pyrium_staff"
+		id: "4F0000000000040E"
+		rewards: [{
+			id: "6E0000000000054C"
+			item: "irons_spellbooks:pyrium_staff"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F0000000000240E"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "熾金魔杖"
+		x: 1.5d
+		y: 3.0d
+	}, {
+		dependencies: ["4F00000000000320", "4A00000000000064"]
+		description: ["冰霜魔杖一根。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:ice_staff"
+		id: "4F0000000000040F"
+		rewards: [{
+			id: "6E00000000000551"
+			item: "irons_spellbooks:ice_staff"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F0000000000240F"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "冰霜魔杖"
+		x: 3.0d
+		y: 3.0d
+	}, {
+		dependencies: ["4F00000000000320", "4A00000000000065"]
+		description: ["雷霆之杖一根。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:lightning_rod"
+		id: "4F00000000000410"
+		rewards: [{
+			id: "6E00000000000556"
+			item: "irons_spellbooks:lightning_rod"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000002410"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "雷霆之杖"
+		x: 4.5d
+		y: 3.0d
+	}, {
+		dependencies: ["4F00000000000320", "5A00000000000020"]
+		description: ["5 級雷暴捲軸一張，加上一本龍鱗法術書。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:scroll"
+		id: "4F00000000000411"
+		rewards: [{
+			auto: "disabled"
+			command: "createScroll irons_spellbooks:thunderstorm 5"
+			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
+			id: "6E00000000000521"
+			title: "捲軸：雷暴"
+			type: "command"
+		}, {
+			id: "6E00000000000590"
+			item: "irons_spellbooks:dragonskin_spell_book"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000002411"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "雷暴與龍鱗法術書"
+		x: 6.0d
+		y: 3.0d
+	}, {
+		dependencies: ["4F00000000000320", "5A00000000000024"]
+		description: ["SVD、SKS Tactical、SCAR Mk 20 挑一把，加上三種彈殼樣品各一個。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "tacz:ammo_box"
+		id: "4F00000000000412"
+		rewards: [{
+			id: "5F0000000000000E"
+			table_data: {
+				rewards: [{
+					id: "5F0000000000000F"
+					item: {
+						Count: 1
+						id: "tacz:modern_kinetic_gun"
+						tag: {
+							GunCurrentAmmoCount: 0
+							GunFireMode: "SEMI"
+							GunId: "tacz:svd"
+						}
+					}
+					type: "item"
+				}, {
+					id: "5F00000000000010"
+					item: {
+						Count: 1
+						id: "tacz:modern_kinetic_gun"
+						tag: {
+							GunCurrentAmmoCount: 0
+							GunFireMode: "SEMI"
+							GunId: "tacz:sks_tactical"
+						}
+					}
+					type: "item"
+				}, {
+					id: "5F00000000000011"
+					item: {
+						Count: 1
+						id: "tacz:modern_kinetic_gun"
+						tag: {
+							GunCurrentAmmoCount: 0
+							GunFireMode: "SEMI"
+							GunId: "tacz:scar_mk20"
+						}
+					}
+					type: "item"
+				}]
+			}
+			title: "挑一把屠龍槍械"
+			type: "choice"
+		}, {
+			id: "5F00000000000026"
+			item: "createtaczauto:casing_762x54"
+			type: "item"
+		}, {
+			id: "5F00000000000027"
+			item: "createtaczauto:casing_762x_39mm"
+			type: "item"
+		}, {
+			id: "5F00000000000028"
+			item: "createtaczauto:casing_308"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000002412"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "屠龍槍械"
+		x: 7.5d
+		y: 3.0d
+	}, {
+		dependencies: ["4F00000000000320", "5A00000000000025"]
+		description: ["神聖甲四件。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "immersive_armors:divine_chestplate"
+		id: "4F00000000000413"
+		rewards: [{
+			id: "5F00000000000016"
+			item: "immersive_armors:divine_helmet"
+			type: "item"
+		}, {
+			id: "5F00000000000017"
+			item: "immersive_armors:divine_chestplate"
+			type: "item"
+		}, {
+			id: "5F00000000000018"
+			item: "immersive_armors:divine_leggings"
+			type: "item"
+		}, {
+			id: "5F00000000000019"
+			item: "immersive_armors:divine_boots"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000002413"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "屠龍神聖甲"
+		x: 0.0d
+		y: 4.5d
+	}, {
+		dependencies: ["4F00000000000320", "5A00000000000026"]
+		description: ["防禦服四件。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "lrarmor:defender_chestplate"
+		id: "4F00000000000414"
+		rewards: [{
+			id: "5F0000000000001C"
+			item: "lrarmor:defender_helmet"
+			type: "item"
+		}, {
+			id: "5F0000000000001D"
+			item: "lrarmor:defender_chestplate"
+			type: "item"
+		}, {
+			id: "5F0000000000001E"
+			item: "lrarmor:defender_leggings"
+			type: "item"
+		}, {
+			id: "5F0000000000001F"
+			item: "lrarmor:defender_boots"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000002414"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "屠龍防禦服"
+		x: 1.5d
+		y: 4.5d
+	}, {
+		dependencies: ["4F00000000000320", "5A00000000000027"]
+		description: ["雷系法袍四件。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:electromancer_chestplate"
+		id: "4F00000000000415"
+		rewards: [{
+			id: "5F00000000000022"
+			item: "irons_spellbooks:electromancer_helmet"
+			type: "item"
+		}, {
+			id: "5F00000000000023"
+			item: "irons_spellbooks:electromancer_chestplate"
+			type: "item"
+		}, {
+			id: "5F00000000000024"
+			item: "irons_spellbooks:electromancer_leggings"
+			type: "item"
+		}, {
+			id: "5F00000000000025"
+			item: "irons_spellbooks:electromancer_boots"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000002415"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "雷系法袍"
+		x: 3.0d
+		y: 4.5d
+	}, {
+		dependencies: ["4F00000000000320", "6D1000000000001B"]
+		description: ["焚城的法術捲軸一張。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "cataclysm:ignitium_ingot"
+		id: "4F00000000000416"
+		rewards: [{
+			auto: "disabled"
+			command: "createScroll egsf:burning_city 1"
+			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
+			id: "6D3000000000001F"
+			title: "捲軸：焚城"
+			type: "command"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000002416"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "焚城捲軸"
+		x: 4.5d
+		y: 4.5d
+	}, {
+		dependencies: ["4F00000000000320", "6D1000000000001C"]
+		description: ["震獄的法術捲軸一張。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "cataclysm:monstrous_horn"
+		id: "4F00000000000417"
+		rewards: [{
+			auto: "disabled"
+			command: "createScroll egsf:hell_quake 1"
+			elevate_perms: true
+			icon: "irons_spellbooks:scroll"
+			id: "6D30000000000021"
+			title: "捲軸：震獄"
+			type: "command"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000002417"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "震獄捲軸"
+		x: 6.0d
+		y: 4.5d
+	}, {
+		dependencies: ["4F00000000000320", "6D10000000000021"]
+		description: ["遠古法典一本。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "irons_spellbooks:netherite_spell_book"
+		id: "4F00000000000418"
+		rewards: [{
+			id: "6D30000000000054"
+			item: "irons_spellbooks:netherite_spell_book"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000002418"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "遠古法典"
+		x: 7.5d
+		y: 4.5d
+	}]
+	title: "職業配給"
+}
