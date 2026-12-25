@@ -38,7 +38,7 @@ hash = "cf4b9410c66ff09daeb0d8f4bb8d4150ecc1f769f0098b0cc636cf599c2f61ab"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "60b8154ef246c392176900be83cedbbea434f32c2b64ca0f1e1a914d6aa89055"
+hash = "a82f7a505084c7b755ff6b57673bab8931b1190012f9edcafd5d63962832ba0e"
 
 [[files]]
 file = "config/enigmaticlegacy-common.omniconf"
@@ -195,6 +195,10 @@ hash = "d83f51d03f5f579dc6c93702f369cb5d6e0b923494715b1d5e7413df31a23c1b"
 [[files]]
 file = "config/ftbquests/quests/reward_tables/6f000000000000a4.snbt"
 hash = "695d9b47bbc3b5d8dff355d6ffe0d5e4447a8392b08f7078d94dcbb4aa008f47"
+
+[[files]]
+file = "config/godwand-client.json"
+hash = "23cafae22736e8c931e45d0a5ba96f5b79a91bbe448c1afb36ea45b0f79402a4"
 
 [[files]]
 file = "config/godwand-server.json"
@@ -4834,7 +4838,7 @@ hash = "953a58b8b437c2dabbf9a13752451a9715640d99480ba9e00a67e1d23e75dad9"
 
 [[files]]
 file = "kubejs/server_scripts/eg_broken_staff.js"
-hash = "9eae458329bd089b78ae8f571ad93f031d4bf06dc2d0d95d53073d6639223344"
+hash = "9e4bd2391947c7ed50fc99b07e07fbed09b3143ff05d14bfd3a27c9a7a854b8a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_cataclysm_gates.js"

@@ -12,6 +12,8 @@
 // until they do something themselves after the gate has shut. It is not
 // invulnerability: God Wand only gives that to its own wand.
 //
+// God Wand's own wand is not drawn: wandSkin FIST in config/godwand-client.json.
+//
 // Not a word is said (Project Maintainer, 2026-12-26): no chat line, no title,
 // and the music stops. Only refusals are written, over the hotbar.
 //
@@ -51,7 +53,7 @@ const BS_CAST = 'castAsEntity(net.minecraft.world.entity.LivingEntity,net.godwan
 const BS_BOX = Java.loadClass('net.minecraft.world.phys.AABB')
 const BS_HOSTILE = ['iceandfire:fire_dragon', 'iceandfire:ice_dragon', 'iceandfire:lightning_dragon']
 const BS_UNSTOPPABLE = ['outOfWorld', 'genericKill', 'starve']
-const bsGates = {}    // caster uuid -> { player, level, target, x, y, z, at, guarded, stood }
+const bsGates = {}    // caster uuid -> { player, level, target, x, y, z, at, guarded, stood, power }
 const bsReady = {}    // caster uuid -> Date.now() from which it can be cast again
 let bsStriking = false
 
@@ -109,7 +111,8 @@ function bsOpen(player) {
   if (!BS_API[BS_CAST](player, BS_SKILL.SILENT_GATE, target, BS_OPTIONS.safeDefaults())) return '它沒有反應'
   bsGates[key] = {
     player: player, level: player.level, target: target, x: target.getX(), y: target.getY(), z: target.getZ(),
-    at: player.getServer().getTickCount(), guarded: true, stood: false
+    at: player.getServer().getTickCount(), guarded: true, stood: false,
+    power: bsPower(player)     // as it was when the gate was called, whatever is in the hand when it shuts
   }
   bsCool(key, player, BS.coolMs)
   return null
@@ -162,7 +165,7 @@ global.EG_BROKEN_STAFF_BEAM = event => {
   const gate = caster ? bsGateOf(caster) : undefined
   if (!gate) return
   const age = bsAge(gate)
-  if (age >= BS.open && age < BS.shut && bsIsBeam(caster, event.getAmount())) event.setAmount(event.getAmount() * bsPower(caster))
+  if (age >= BS.open && age < BS.shut && bsIsBeam(caster, event.getAmount())) event.setAmount(event.getAmount() * gate.power)
   else if (age > BS.shut + BS.parts * BS.apart) gate.guarded = false
 }
 
@@ -205,7 +208,7 @@ function bsPart(gate, main, damage, part) {
 function bsShut(gate) {
   const prey = bsPrey(gate)
   const main = bsMain(gate, prey)
-  const damage = BS.strike / BS.parts * bsPower(gate.player)
+  const damage = BS.strike / BS.parts * gate.power
   console.info(`[eg_broken_staff] shut: ${prey.length} within reach, ${damage.toFixed(0)} x ${BS.parts} on ${main ? main.getType() : 'nobody'}`)
   bsRun(gate, `playsound godwand:gate_kill player @a[distance=..192] ~ ~ ~ 12 0.8`)
   for (let i = 0; i < BS.parts; i++) bsLater(gate, main, damage, i)
