@@ -174,7 +174,7 @@ hash = "ab5edadde42f644e5840f54c43d400ab957bf4130acaa1a8a52638d7793ac618"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/stolen_arms.snbt"
-hash = "87001d2589c757f1cd7d3feda0d57bdf30d8f374d1b8417d55f47b9e0a653c32"
+hash = "dca6aa290f8460765f06c11c88eca26b0cdbd88410de9e41ad003f84fc08b7fb"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -4813,6 +4813,10 @@ file = "kubejs/server_scripts/eg_armor_gates.js"
 hash = "1988d2310e1be745152f1ebd4ff94ee0aa4eb0178d178e979ecbefbc5906b05a"
 
 [[files]]
+file = "kubejs/server_scripts/eg_arms_desk.js"
+hash = "e7f6117640c6221690e3755c7dec2bbfe5cd28bc954d141a00f45116e8a41a6a"
+
+[[files]]
 file = "kubejs/server_scripts/eg_boss_medals.js"
 hash = "cfc0cd0e95d2bebeb7b8dcd1611c964374c1be2019efe98db3eb8d0e7cfc4cbf"
 
@@ -4882,7 +4886,7 @@ hash = "547b31c9f92aa9a7b049e2ea6998d002aac9e2a4e9737f3b2ef3b01fd595c238"
 
 [[files]]
 file = "kubejs/server_scripts/eg_forge_orders.js"
-hash = "265d62140054567229a40d20cfa9dc491e12d15994be171f2965755cdbce74bf"
+hash = "2d30fc4c80a05d228c5a363651c0e825687dfe13ee0f25a28cd76c68741db3ad"
 
 [[files]]
 file = "kubejs/server_scripts/eg_frost_staff.js"
@@ -4926,7 +4930,7 @@ hash = "bc066414c00573e716bf3ff348e26bea40b321a389ec9becad8d04adefcaafb4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_npc.js"
-hash = "0fcd7ec666b61eda6886902a8a63d4c9ee264548d60f06be61e73fe286b3d71a"
+hash = "0853c3d822ce43c48f88a3b67cc5de3cc6e9f9c2163f63214863903105ba6c1c"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_rei_hello.js"
@@ -5214,7 +5218,7 @@ hash = "c1f3656bba569b3be861f00553d6bea99fde1f91e910983ec5e4766e30c59daf"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_stolen_arms.js"
-hash = "8717c8fdeab29bae276e69764506fb85ee44aa2bbefa3ce0fea59f72d2b2c1ff"
+hash = "a15da2b5948f84a2588eb978d20514771c49dc3b47a93557d9dfa98419dc906c"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_tacz_mag_items.js"

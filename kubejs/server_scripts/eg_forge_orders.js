@@ -48,8 +48,9 @@ const FO_ICE = 'iceandfire:dragonsteel_ice_ingot'
 const FO_THUNDER = 'iceandfire:dragonsteel_lightning_ingot'
 const FO_BONE = 'iceandfire:dragonbone'
 
-// key: of the tag. after: the quest that opens it. job: of VQ_JOBS, else run. ways:
-// the materials, the first way that can be paid is the one that is taken.
+// key: of the tag. after: the quest that opens it. job: of VQ_JOBS, else run, else
+// quest: a hidden one of stolen_arms.snbt that holds the materials and the piece.
+// ways: the materials, the first way that can be paid is the one that is taken.
 const FO_ORDERS = [
   { key: 'ch3', chapter: '第 3 章', of: 'vanguard', name: '鱗粉淬鍊', icon: ['egsf:triform_greatsword', '{EgTier:"D"}'], after: '3C00000000000001', job: 'ch3',
     tip: '把 Naga 的鱗粉抹進變形神兵的接縫，砍起來重得多。附魔、詞綴和寶石都會留著。', ways: [[FO_WEAPON, foOf('twilightforest:naga_scale', 4)]] },
@@ -63,6 +64,10 @@ const FO_ORDERS = [
     tip: '公會的第一把全自動步槍。每分鐘 550 發，一發 17 點、無視一半護甲，打中的東西會燒 4 秒。槍上的寶石會退回來。', ways: [[FO_CH5_GUN, foOf(FO_BONE, 8)]] },
   { key: 'ch5_dragon', chapter: '第 5 章', of: 'arcanist', name: '日冕聖裁 · 焚天', icon: ['egsf:corona_judgment', ''], after: '222D5CC7873F2922', run: 'ch5_corona_judgment',
     tip: '法術強度 +12%、火系法術強度 +15%，詠唱時間和冷卻各 -10%。', ways: [[FO_STAFF, foOf(FO_BONE, 8)]] },
+  { key: 'arms_ch5', chapter: '失竊軍械', of: 'vanguard', name: '殘月', icon: ['egsf:triform_scythe', '{EgTier:"C"}'], after: '5D00000000000001', job: 'ch5_scythe',
+    tip: '鐮刀。每砍中一次就留一個印記，最多五個，右鍵收割一次引爆，還會幫你回血。專門對付血厚的。', ways: [[foOf('egsf:soulfire_ember', 4)]] },
+  { key: 'arms_ch5', chapter: '失竊軍械', of: 'gunner', after: '5D00000000000001', quest: '5B00000000030000' },
+  { key: 'arms_ch5', chapter: '失竊軍械', of: 'arcanist', after: '5D00000000000001', quest: '5B00000000070000' },
   { key: 'ch6', chapter: '第 6 章', of: 'vanguard', name: '星焰', icon: ['egsf:triform_banner', '{EgTier:"C"}'], after: '6D10000000000005', job: 'ch6',
     tip: '戰旗槍。插旗後 15 格內的隊友傷害更高、受傷更少，還會慢慢回血。打好之後就刻得上前鋒的星紋。', ways: [[FO_WEAPON, foOf(FO_FIRE, 2)]] },
   { key: 'ch6', chapter: '第 6 章', of: 'gunner', name: '突擊線：霆鳴', icon: foGun('egsf:thunder_assault'), after: '6D1000000000000B', run: 'ch6_thunder_assault',
@@ -76,6 +81,10 @@ const FO_ORDERS = [
     ways: [[{ any: [['minecraft:bow', ''], ['minecraft:crossbow', '']], count: 1, name: '弓或十字弓' }, foOf(FO_THUNDER, 2)], [FO_ASSAULT, foOf(FO_THUNDER, 1)], [FO_MARKSMAN, foOf(FO_THUNDER, 1)]] },
   { key: 'ch6', chapter: '第 6 章', of: 'arcanist', name: '霜淵聖諭 · 凜冬', icon: ['egsf:ice_dragonsteel_staff', ''], after: '6D10000000000008', run: 'ch6_ice_staff',
     tip: '法術強度 +18%、冰系法術強度 +20%、詠唱和冷卻各 -12%。用法術書施法時會炸開一圈冰霜波。火系的加成就沒了。', ways: [[foOf('egsf:corona_judgment', 1), foOf(FO_ICE, 2)]] },
+  { key: 'arms_ch6', chapter: '失竊軍械', of: 'vanguard', name: '落日', icon: ['egsf:triform_crossbow', '{EgTier:"C"}'], after: '6D10000000000015', job: 'ch6_crossbow',
+    tip: '重弩，射爆裂箭。右鍵瞄準，R 換彈，不吃子彈。箭匣在軍需處換。它沒有耐久，要先變回別的型態才能修。', ways: [[foOf('egsf:prowler_feeder', 4), foOf('cataclysm:lava_power_cell', 8)]] },
+  { key: 'arms_ch6', chapter: '失竊軍械', of: 'gunner', after: '6D10000000000015', quest: '5B00000000040000' },
+  { key: 'arms_ch6', chapter: '失竊軍械', of: 'arcanist', after: '6D10000000000015', quest: '5B00000000080000' },
   { key: 'dragon_soul_boots', chapter: '第 6 章', of: '', name: '曜星龍魂靴', icon: ['egsf:dragon_soul_boots', ''], after: '6D10000000000008', run: 'ch6_dragon_soul_boots',
     tip: '三個職業都能穿。穿滿四件受到的傷害少 15%，再照職業加成。弄丟了可以再打。', ways: [[foOf(FO_FIRE, 1), foOf(FO_ICE, 1)]] },
   { key: 'dragon_soul_leggings', chapter: '第 6 章', of: '', name: '曜星龍魂護腿', icon: ['egsf:dragon_soul_leggings', ''], after: '6D1000000000000B', run: 'ch6_dragon_soul_leggings',
@@ -90,6 +99,14 @@ const FO_ORDERS = [
 const FO_DONE = ['「……好了。拿穩。」', '「趁熱揮兩下，我聽。」', '「行。這一件，我放心讓你帶出去。」']
 // The weapon's steps (VQ_JOBS) and the tag each stands for, for who had them before.
 const FO_STEPS = [[4, 'ch3'], [5, 'ch4'], [6, 'ch5'], [7, 'ch5_dragon'], [8, 'ch6']]
+const FO_FORMS = [['scythe', 'arms_ch5'], ['crossbow', 'arms_ch6']]
+
+// An order that is kept in a quest gets its name, look and materials from there.
+function foFull(order) {
+  if (!order.quest || order.ways) return order
+  const quest = npcQuest(order.quest)
+  return Object.assign({}, order, { name: String(quest.getRawTitle()), icon: npcStepIcon(quest), tip: npcTip(quest), ways: [adPrice(quest).map(price => foOf(price[0], price[1]))] })
+}
 
 // ---- what is in the bag
 function foIs(stack, kind) {
@@ -98,11 +115,12 @@ function foIs(stack, kind) {
   return !asked || (!!stack.nbt && String(stack.nbt.getString(asked[1])) === asked[2])
 }
 
+// The bag and the hotbar, not the other hand: that is where the prices are taken from.
 function foHave(player, need) {
   if (need.weapon) return vgWeapon(player) ? 1 : 0
   const inventory = player.getInventory()
   let count = 0
-  for (let i = 0; i < inventory.getContainerSize(); i++) {
+  for (let i = 0; i < 36; i++) {
     if (need.any.some(kind => foIs(inventory.getItem(i), kind))) count += inventory.getItem(i).getCount()
   }
   return count
@@ -122,6 +140,7 @@ function foWay(player, order) {
 function foOver(player, order) {
   const job = order.job ? VQ_JOBS[order.job] : null
   if (!job || (job.learn || []).some(form => !vqKnows(player, form))) return false
+  if (!job.step) return true
   const stack = vgWeapon(player)
   return (stack ? vgStep(stack) : vqReached(player)) >= job.step
 }
@@ -135,9 +154,12 @@ function foMay(player, data, order) {
   return foFor(player, order) && data.isCompleted(npcQuest(order.after)) && !foOver(player, order)
 }
 
-// [{ order, index }], the newest chapter first.
+// [{ order, index }]: what can be paid now, then the rest, the newest chapter first.
 function foOpen(player, data) {
-  return FO_ORDERS.map((order, index) => ({ order: order, index: index })).filter(entry => foMay(player, data, entry.order)).reverse()
+  const open = FO_ORDERS.map((order, index) => ({ order: order, index: index })).filter(entry => foMay(player, data, entry.order))
+    .map(entry => ({ order: foFull(entry.order), index: entry.index })).reverse()
+  const ready = open.filter(entry => foPaid(player, foWay(player, entry.order)))
+  return ready.concat(open.filter(entry => ready.indexOf(entry) < 0))
 }
 
 // ---- what the window lists
@@ -160,7 +182,7 @@ function foOrderRow(player, entry) {
 
 function foNow(talk) {
   const at = Number(talk.pick.slice(6))
-  return talk.pick.indexOf('order:') === 0 ? FO_ORDERS[at] : null
+  return talk.pick.indexOf('order:') === 0 && FO_ORDERS[at] ? foFull(FO_ORDERS[at]) : null
 }
 
 function foOrderRows(player, order) {
@@ -204,7 +226,7 @@ function foClick(player, talk, index) {
   const order = FO_ORDERS[index - FO_ORDER]
   if (!order || !foMay(player, data, order)) return null
   talk.pick = 'order:' + (index - FO_ORDER)
-  return foSaid(foPaid(player, foWay(player, order)) ? '「材料對了。要打就按下去，打下去就不能反悔。」' : '「還差幾樣。湊齊再來，爐子不會跑。」')
+  return foSaid(foPaid(player, foWay(player, foFull(order))) ? '「材料對了。要打就按下去，打下去就不能反悔。」' : '「還差幾樣。湊齊再來，爐子不會跑。」')
 }
 
 function foMake(player, talk, data, order) {
@@ -219,9 +241,19 @@ function foMake(player, talk, data, order) {
 // Whether it was made.
 function foRun(player, order) {
   if (order.job) return vqDo(player, order.job) === 1
+  if (order.quest) return foGive(player, order)
   cdRun(player, 'scoreboard players set @s eg_qm_ok 0')
   cdRun(player, `function egsf:forge/${order.run}`)
   if (player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} if score @s eg_qm_ok matches 1..`) === 0) return false
+  cdRun(player, 'playsound minecraft:block.anvil.use player @s ~ ~ ~ 0.6 0.9')
+  return true
+}
+
+// Counted again, then taken: all or nothing.
+function foGive(player, order) {
+  if (!order.ways[0].every(need => ccCount(player, need.any[0][0]) >= need.count)) return false
+  order.ways[0].forEach(need => ccTake(player, need.any[0][0], need.count))
+  npcQuest(order.quest).getRewards().toArray().forEach(reward => reward.claim(player, false))
   cdRun(player, 'playsound minecraft:block.anvil.use player @s ~ ~ ~ 0.6 0.9')
   return true
 }
@@ -235,7 +267,7 @@ function foBack(talk) {
 // Who had the weapon raised in the book before gets the quests ticked off too.
 function foRemember(player) {
   const reached = vqReached(player)
-  FO_STEPS.filter(step => reached >= step[0]).forEach(step => { if (!player.getTags().contains(FO_TAG + step[1])) player.addTag(FO_TAG + step[1]) })
+  FO_STEPS.filter(step => reached >= step[0]).concat(FO_FORMS.filter(form => vqKnows(player, form[0]))).forEach(step => { if (!player.getTags().contains(FO_TAG + step[1])) player.addTag(FO_TAG + step[1]) })
 }
 
 PlayerEvents.loggedIn(event => npcGuard('forged', () => foRemember(event.player)))

@@ -768,7 +768,8 @@ function npcPages(player, staff, line, talk) {
   if (closed) return [[''].concat(head)]
   if (cdPage(talk)) return cdPages(player, head, talk, data, cdRows(player, talk, data))
   if (foPage(talk)) return foPages(player, head, talk, data)
-  if (talk.pick !== 'answer') cdLinks(cdHead(player, talk, data).concat(foHead(player, talk, data))).forEach(part => head.push(part))
+  if (adPage(talk)) return cdPages(player, head, talk, data, adRows(player, talk, data))
+  if (talk.pick !== 'answer') cdLinks(npcHeads(player, talk, data)).forEach(part => head.push(part))
   erPages(player, talk, data).forEach(part => head.push(part))
   if (talk.pick === 'answer') return [[''].concat(head)]
   if (staff.steps) {
@@ -832,11 +833,18 @@ function npcRow(player, data, quest, index) {
   }
 }
 
+// What opens a page of its own, above everything: Rei's classes, the master's
+// orders, the stolen arms.
+function npcHeads(player, talk, data) {
+  return cdHead(player, talk, data).concat(foHead(player, talk, data), adHead(talk, data))
+}
+
 // What the window lists: the head's own errand first, then what the counter is for.
 function npcRows(player, staff, talk, data) {
   if (cdPage(talk)) return cdRows(player, talk, data)      // eg_class_desk.js
   if (foPage(talk)) return foRows(player, talk, data)      // eg_forge_orders.js
-  const errand = cdHead(player, talk, data).concat(foHead(player, talk, data), talk.shelf < 0 ? erRows(player, talk, data) : [])      // eg_guild_errands.js
+  if (adPage(talk)) return adRows(player, talk, data)      // eg_arms_desk.js
+  const errand = npcHeads(player, talk, data).concat(talk.shelf < 0 ? erRows(player, talk, data) : [])      // eg_guild_errands.js
   if (talk.pick === 'answer') return erRows(player, talk, data)
   if (talk.kind === 'egsf:guild_counter_engineering') ccRows(player, data).forEach(row => errand.push(row))      // eg_clockwork_core.js
   if (staff.shop) return errand.concat(npcShopRows(player, staff, talk, data))
@@ -856,7 +864,7 @@ function npcWindow(player, talk, line, open) {
   player.sendData('egsf_npc_talk', {
     open: open ? 1 : 0, x: place.x, y: place.y, z: place.z, dx: front[0], dz: front[1],
     back: -(away[0] * front[0] + away[1] * front[1]), right: away[0] * front[1] - away[1] * front[0],
-    talk: JSON.stringify({ name: staff.title || staff.name, who: staff.name, face: closed ? '' : talk.face || '', line: closed || line, rows: rows, shelf: talk.pick === 'answer' || cdPage(talk) || foPage(talk) ? 0 : talk.shelf, pick: talk.pick })
+    talk: JSON.stringify({ name: staff.title || staff.name, who: staff.name, face: closed ? '' : talk.face || '', line: closed || line, rows: rows, shelf: talk.pick === 'answer' || cdPage(talk) || foPage(talk) || adPage(talk) ? 0 : talk.shelf, pick: talk.pick })
   })
 }
 
@@ -917,9 +925,17 @@ function npcHasty(talk, index) {
   return hasty
 }
 
+// Whose row it is: every script counts its rows from a number of its own.
+function npcPage(player, talk, index) {
+  if (index >= AD_ROW) return adClick(player, talk, index)
+  if (index >= FO_ROW) return foClick(player, talk, index)
+  if (index >= CD_ROW) return cdClick(player, talk, index)
+  return index === CC_ROW ? ccClick(player) : erClick(player, talk, index)
+}
+
 function npcErrand(player, staff, talk, index) {
   if (npcHasty(talk, index)) return 1
-  const said = npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => index >= FO_ROW ? foClick(player, talk, index) : index >= CD_ROW ? cdClick(player, talk, index) : index === CC_ROW ? ccClick(player) : erClick(player, talk, index))
+  const said = npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => npcPage(player, talk, index))
   talk.chat = false
   talk.face = said ? said.face : ''
   npcSay(player, talk, said ? said.text : staff.hello[0], false)
@@ -928,7 +944,7 @@ function npcErrand(player, staff, talk, index) {
 
 // From the picks to the shelf, from the shelf to all of them.
 function npcStepBack(talk) {
-  if (cdBack(talk) || foBack(talk)) return
+  if (cdBack(talk) || foBack(talk) || adBack(talk)) return
   if (!talk.pick) talk.shelf = -1
   talk.pick = ''
 }

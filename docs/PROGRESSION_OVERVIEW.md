@@ -114,7 +114,7 @@
   - **打造**（2026-12-25，`kubejs/server_scripts/eg_forge_orders.js`）：變形神兵的強化（Ch3–6）、龍骨神兵（Ch5）、曜星神兵與龍魂甲（Ch6）、拼星紋都在這裡做。只列自己職業的，點一件會列出每樣材料「有幾個／要幾個」，齊了當場打。扣材料的還是原本的 `functions/forge/` 與 `egsf_form`；`FO_ORDERS` 的材料只用來顯示，改價錢兩邊都要改。
   - 任務書把原本 16 題收成 7 個里程碑（Ch3、Ch4 各一，Ch5 兩題，Ch6 三題）。打好時玩家拿到 entity tag `eg.forged.<key>`，任務用 `gamestage` 讀它，隊伍有人打好就完成。沒有任務接在里程碑後面。
 - **奧術院櫃台・院長**（2026-12-24）：「抄寫室：奧術院進駐」整隊送一張（`egsf:guild_counter_arcane`），收奧術院的合約。
-- **討伐課櫃台・課長**（2026-12-24）：Ch1「本部驗收：E 級」整隊送一張（`egsf:guild_counter_hunt`）。合約是擊殺數，窗口顯示打倒幾隻，數字到了點一下領錢。
+- **討伐課櫃台・課長**（2026-12-24）：Ch1「本部驗收：E 級」整隊送一張（`egsf:guild_counter_hunt`）。合約是擊殺數，窗口顯示打倒幾隻，數字到了點一下領錢。2026-12-25 起也辦失竊軍械：申請兩張討伐令、用 10 張特許券換自己職業的裝備（見「失竊軍械」）。
 - **遺物鑑定所櫃台・鑑定師**（2026-12-24）：Ch3「第一討伐令」整隊送一張（`egsf:guild_counter_appraisal`），收四種討伐獎章，當場抽飾品。
 - **公會倉庫櫃台・管理員**（2026-12-24）：Ch2「後勤部：攪拌器」整隊送一張（`egsf:guild_counter_warehouse`）。不收貨，列出倉庫與後勤產線現在能做的任務，清單寫在 `NPC_STORES`。
 - **軍械部櫃台・槍匠**（2026-12-24）：「軍械庫：軍械部進駐」整隊送一張（`egsf:guild_counter_armory`），收軍械部的合約。
@@ -173,7 +173,7 @@
 
 ## 失竊軍械（「公會設施」群組）
 
-`chapters/stolen_arms.snbt` 與 `kubejs/data/egsf/loot_tables/stolen_arms/`，由 `scripts/build_stolen_arms.py` 產生（2026-12-14，只改 script）。打完 Ch5 終章開放。公會戰備箱（Ch5、Ch6）右鍵開箱，先抽職業再抽裝備；公會特許券 10 張換自己職業自選一件，Ch6 的要打完 Ch6 終章；稀有軍械碎片 3 枚右鍵抽稀有混池，由 Ch6 版的失竊軍械、焰魔、獄髓巨獸的討伐令掉（25%）。戰備箱與特許券來自兩張可重複的討伐令：Ch5（10 枚星輝幣，頭目提洛斯）與 Ch6（15 枚，頭目徘徊者，要打完 Ch6 終章）。頭目材料（各 4 份，任務可重複）：銃士打造雙持 MAC10 與 MG3，前鋒學殘月與落日，奧術師打造長夜守燈（`egsf:soul_lantern`）與獸鳴哨衛（`egsf:prowler_turret`，2026-12-24）。設計見 [`11`](design/11_EGSF_Guild_Arsenal.md) §5。
+`chapters/stolen_arms.snbt` 與 `kubejs/data/egsf/loot_tables/stolen_arms/`，由 `scripts/build_stolen_arms.py` 產生（2026-12-14，只改 script）。打完 Ch5 終章開放。公會戰備箱（Ch5、Ch6）右鍵開箱，先抽職業再抽裝備；公會特許券 10 張換自己職業自選一件，Ch6 的要打完 Ch6 終章；稀有軍械碎片 3 枚右鍵抽稀有混池，由 Ch6 版的失竊軍械、焰魔、獄髓巨獸的討伐令掉（25%）。**2026-12-25 起討伐令與特許券找討伐課長（`kubejs/server_scripts/eg_arms_desk.js`），頭目材料的六件找老師傅（`eg_forge_orders.js`）**；書上只留說明和兩隻頭目共三題，有人用頭目材料打好武器就自動打勾，其餘題目看不見，只存價錢與獎勵。戰備箱與特許券來自兩張可重複的討伐令：Ch5（10 枚星輝幣，頭目提洛斯）與 Ch6（15 枚，頭目徘徊者，要打完 Ch6 終章）。頭目材料（各 4 份，可以重複打）：銃士打造雙持 MAC10 與 MG3，前鋒學殘月與落日，奧術師打造長夜守燈（`egsf:soul_lantern`）與獸鳴哨衛（`egsf:prowler_turret`，2026-12-24）。設計見 [`11`](design/11_EGSF_Guild_Arsenal.md) §5。
 
 ## 三職業
 
@@ -184,7 +184,6 @@ Ch1 從三個職業中登記一個。登記會移除另外兩個職業的 stage�
 - 窗口的「職業登記」是三張職業卡片，選了再確認一次，跑 `function egsf:class/register/<職業>`。任務書只留一題「職業登記：找 Rei」，隊伍有人登記就完成（讀 entity tag `eg.class.registered`）。
 - **職業裝備**：25 題職業任務（Ch1「變形神兵」與「元素湧現」，Ch3–6 的演習、守城準備、課程、法杖、防具與捲軸）留在任務書，隊伍一起做；獎勵改放在看不見的 `chapters/class_issue.snbt`，從 Rei 的「職業配給」領。只列隊伍做完的、自己現在職業的，每人每份一次；轉職後可以領新職業的，轉回來不會再發。原因：FTB Quests 的 `gamestage` 只檢查完成任務的人，獎勵全隊都能領，所以隊友領得到別職業的裝備。獎勵 ID 沒有變，舊存檔領過的不會再領一次。
 - 新增職業裝備：任務不寫獎勵，在 `class_issue.snbt` 加一題，前置寫 `4F00000000000320` 和那題任務，獎勵寫在這裡。
-- 還沒搬的：失竊軍械的打造與特許券（整隊一份）。
 - 起始裝備只在**每個人第一次登記**時發（entity tag `eg.class.registered`），轉職不會再拿一份。前鋒的第一把變形神兵也在「職業配給」，每個前鋒一次，轉職過來的也有。
 - 之後要換職業，同一個窗口的「轉職申請」（`function egsf:class/switch/<職業>`）。只換 stage，不發裝備。
 - 手續費從自己的背包扣（`class/switch/pay.mcfunction`）：新人試用期（完成 Ch3「討伐：Naga」之前，tag `eg.class.trial_over`，2026-12-23 起自動加上）可以免費轉一次；之後每次 8 個裂隙通量。
