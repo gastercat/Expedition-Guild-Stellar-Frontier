@@ -5346,7 +5346,7 @@ hash = "bc066414c00573e716bf3ff348e26bea40b321a389ec9becad8d04adefcaafb4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_npc.js"
-hash = "3dfb51f6add193c6a3eaa83741eecadce4b264b6f149f9fc173330265bb0b4c7"
+hash = "7f1523896e94329806d6a10db2b0e89c05c74988aa38e60ca1567a7cfcf479b9"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_rei_hello.js"
@@ -5423,6 +5423,10 @@ hash = "23ab059ac725c1655ab8d83bfee489c8459102bf90176f1b3de270b6027ecf98"
 [[files]]
 file = "kubejs/server_scripts/eg_shop_coupon.js"
 hash = "321d02ae88f89a706809e366878beb75fa99156394a87bdf921ad7227f346474"
+
+[[files]]
+file = "kubejs/server_scripts/eg_shop_wallet.js"
+hash = "6d61e5c6ad29bb390f4682d287e947f591ebd60eb3e2ef2eccc1d660fa49219f"
 
 [[files]]
 file = "kubejs/server_scripts/eg_siege_control.js"

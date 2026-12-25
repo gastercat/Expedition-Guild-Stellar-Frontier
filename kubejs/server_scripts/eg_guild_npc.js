@@ -591,9 +591,9 @@ function npcSaleRow(player, talk, data, quest, index) {
   }
 }
 
-// What was already paid in through the book counts too.
+// What was already paid in through the book counts too, and what is in the wallet.
 function npcMoney(player, data, task) {
-  return Number(data.getProgress(task)) + npcCarried(player, task)
+  return Number(data.getProgress(task)) + npcCarried(player, task) + swFor(player, task)      // eg_shop_wallet.js
 }
 
 // The price of the standard issue is taken by its function (data/egsf/functions/
@@ -678,9 +678,12 @@ function npcIssue(player, staff, quest, picked, data) {
   const who = player.getStringUuid()
   npcRead(quest, data)
   player.getServer().runCommandSilent(`execute as ${who} run scoreboard players set @s eg_qm_ok 0`)
+  const moved = swPocket(player, npcIssuePrice(quest))      // eg_shop_wallet.js
   picked.claim(player, false)
   npcPay(player, quest, data)
-  return player.getServer().runCommandSilent(`execute as ${who} if score @s eg_qm_ok matches 1`) > 0 ? staff.thanks : '「不夠。什麼都沒收，湊齊再來。」'
+  if (player.getServer().runCommandSilent(`execute as ${who} if score @s eg_qm_ok matches 1`) > 0) return staff.thanks
+  swUnpocket(player, moved)
+  return '「不夠。什麼都沒收，湊齊再來。」'
 }
 
 // Why this cannot be sold now, or null. Paid for but not taken home (in the book,
@@ -699,6 +702,8 @@ function npcTooDear(player, talk, quest, data) {
 function npcSell(player, staff, talk, quest, data, picked) {
   const wrong = npcTooDear(player, talk, quest, data)
   if (wrong) return wrong
+  const price = quest.getTasks().toArray()[0]
+  if (!data.isCompleted(quest) && !swPay(player, data, price, cpOff(player, talk, Number(price.getMaxProgress())))) return '「……數目不對，再算一次。」'
   cpPay(player, talk, quest, data)      // eg_shop_coupon.js
   if (!data.isCompleted(quest)) quest.getTasks().toArray()[0].submitTask(data, player)
   if (!data.isCompleted(quest)) return '「……數目不對，再算一次。」'
