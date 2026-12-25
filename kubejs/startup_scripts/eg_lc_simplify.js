@@ -49,16 +49,25 @@ const LC_FAMILIES = {
   tax_block: /^tax_block$/,                        // 稅收器，向附近的商店抽稅
   trader_interface: /^item_trader_interface$/,     // 讓漏斗和 Create 幫商店補貨
   coin_jars: /^(piggy_bank|coinjar_blue|sus_jar)$/, // 存錢筒
+  cash_register: /^cash_register$/,                // 收銀機，一次開好幾間店
+  coin_chest: /^coin_chest(_.+)?$/,                // 錢箱和只有它能用的升級
+  money_bag: /^money_bag$/,                        // 錢袋
+  gem_terminal: /^(portable_)?gem_terminal$/,      // 交易終端的寶石外觀
+  interface_upgrades: /^(speed|interaction)_upgrade_\d$/, // 只有 trader_interface 能用
 }
 
-// Hidden (Project Maintainer, 2026-12-12): what stays is a line from small to
-// big (display case, shelf, vending machine, large vending machine, network
-// trader) plus the auction stand, which stays so the auction house is open
-// from the start. Gacha and slot machines would move 星輝幣 around at random,
-// which doesn't fit "only the contract board pays out".
+// Hidden (Project Maintainer, 2026-12-12, cut down to six blocks 2026-12-26):
+// what stays is the ATM, the display case, the two vending machines, the
+// auction stand (the auction house is open from the start) and the trading
+// terminal. A shop gets into the terminal with a network upgrade ("Makes a
+// trader visible from a trading terminal", for all non-network traders), so the
+// network traders are not needed. Gacha and slot machines would move 星輝幣
+// around at random, which doesn't fit "only the contract board pays out".
 const LC_HIDDEN_FAMILIES = [
   'gacha', 'slot_machine', 'paygate', 'tickets', 'tax_block', 'trader_interface',
   'coin_jars', 'freezer', 'card_display', 'bookshelf_trader', 'shelf_2x2', 'armor_display',
+  'shelf', 'network_trader', 'cash_register', 'coin_chest', 'money_bag', 'gem_terminal',
+  'interface_upgrades',
 ]
 
 global.egsfLcHidden = id => {

@@ -1,0 +1,55 @@
+{
+ "Entries": [
+  {
+   "Position": {
+    "x": 0.27687,
+    "y": 1.5375,
+    "z": 0.3125
+   }
+  },
+  {
+   "Position": {
+    "x": 0.53563,
+    "y": 1.5375,
+    "z": 0.3125
+   }
+  },
+  {
+   "Position": {
+    "x": 0.27687,
+    "y": 1.06875,
+    "z": 0.3125
+   }
+  },
+  {
+   "Position": {
+    "x": 0.53563,
+    "y": 1.06875,
+    "z": 0.3125
+   }
+  },
+  {
+   "Position": {
+    "x": 0.27687,
+    "y": 0.6,
+    "z": 0.3125
+   }
+  },
+  {
+   "Position": {
+    "x": 0.53563,
+    "y": 0.6,
+    "z": 0.3125
+   }
+  }
+ ],
+ "Scale": 0.25,
+ "ExtraCount": 2,
+ "MinLight": 10,
+ "RotationType": {
+  "type": "lightmanscurrency:facing"
+ },
+ "offsetX": 0.0001,
+ "offsetY": 0.0001,
+ "offsetZ": 0.2
+}

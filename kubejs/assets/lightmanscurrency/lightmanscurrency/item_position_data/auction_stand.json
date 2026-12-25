@@ -1,0 +1,16 @@
+{
+ "Entries": [
+  {
+   "Position": {
+    "x": 0.5,
+    "y": 1.15,
+    "z": 0.5
+   },
+   "RotationType": {
+    "type": "lightmanscurrency:spinning",
+    "speed": 2.0
+   },
+   "Scale": 0.5
+  }
+ ]
+}
