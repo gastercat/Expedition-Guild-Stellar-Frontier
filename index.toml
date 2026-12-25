@@ -162,7 +162,7 @@ hash = "efc59c1dc22a9ab6c0672f22c7b0c3d0c9204dc3f8ccedad63d622c2ab8f041a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/quartermaster.snbt"
-hash = "25da9cbe52341abbfa9aeda2b573a0871d0bf49eb391c00063b05002a1a62105"
+hash = "ac8f69a30f3685387978d4de46cc32b20208a166a6edf74dc013ca83c0464edb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/relic_appraisal.snbt"
@@ -3001,6 +3001,22 @@ file = "kubejs/assets/lightmanscurrency/textures/gui/common/container/slot_yello
 hash = "010dc76c058cb753f248d2d353e22b2be02fdc1be2d6e2041fab9ea68c9c84cb"
 
 [[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/button_bigarrow_down.png"
+hash = "52d7a637a72a33a74b23640bd0b932daec5f975c7cb0fb8d836d6a8ad38a8797"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/button_bigarrow_left.png"
+hash = "e3391109253b2b7e502bbc4c6c3ee156f5188ed5c8ddf357c65ca78dbaf97a55"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/button_bigarrow_right.png"
+hash = "42d04cd3a639b2b77b713148a7e96c22a242c6fc657fef5532a5b36203ba2716"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/button_bigarrow_up.png"
+hash = "377c9fe5edb02cb2600991fd590a77934545cef20622ed9560ab9b358c9aa2f8"
+
+[[files]]
 file = "kubejs/assets/lightmanscurrency/textures/gui/common/widgets/button_brown.png"
 hash = "ea922ba0ac1c3e25bd6708789c4e90c6ae7662c35fe6a929b54354e3aac0a1bf"
 
@@ -3126,7 +3142,7 @@ hash = "5e738120d1fa26f47abfbc6f0258114b6f19b499ce516ae12de828b4b1f566ee"
 
 [[files]]
 file = "kubejs/assets/lightmanscurrency/textures/gui/container/atm.png"
-hash = "79bb2b693087afda4f230b92a6d993a9448e03fa3f45b13ff9df2fb825521af0"
+hash = "d73a7603b6ca4a970fbdd0d0e8438f8a2435907926eaa6b372cea5e6726c6505"
 
 [[files]]
 file = "kubejs/assets/lightmanscurrency/textures/gui/container/block_variant.png"
@@ -3350,11 +3366,15 @@ hash = "4f86fbd20401f4fa221c4e007982170fec005f1d7e57b080d7e4c81ac1b6a6b8"
 
 [[files]]
 file = "kubejs/client_scripts/eg_repair_bench_scene.js"
-hash = "ac0e48f34fd2c376fcb69148ef754112796e4ce7ce2da82f44388a830888d092"
+hash = "82b9ca42f69ca6269a64e7dac1e6a565fa4032b61dc1232f7d454dd83ee488a7"
 
 [[files]]
 file = "kubejs/client_scripts/eg_repair_bench_sparkle.js"
 hash = "53020bfeff978fc16202845e6e8ebd54c37b26d535c362557d26dd3c9a8fbeb2"
+
+[[files]]
+file = "kubejs/client_scripts/eg_shop_scene.js"
+hash = "12546c5929e532bdd69a04a9898f39d19a42ace4d48998767cd020af6d42dacf"
 
 [[files]]
 file = "kubejs/client_scripts/eg_soul_lantern.js"
@@ -5182,7 +5202,7 @@ hash = "1e22a94c2629f82b3cf8d0c41eb3d324c6906f25edb5b528edc076bce023c2d3"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_lc_simplify.js"
-hash = "c0f08c120a2c1377914cceb91f3baeb3c62e73a5d13532d2ca9d6c96bf99a637"
+hash = "917a985ceb252927e2d88db2d2851bad43c2dd54ef050727f200bb4db88b0295"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_prowler_turret.js"
@@ -5203,6 +5223,10 @@ hash = "b4cffdc885368053194b5782304da900f013805ef6e30850c2cc37926127d975"
 [[files]]
 file = "kubejs/startup_scripts/eg_shelf_seals.js"
 hash = "0125db1809d1944e6fe622e07a527be7d3387b37b88385b871a307a6e88fb660"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_shop_scene.js"
+hash = "ccf5cade4435a4a5498f846c3a8526ef6e896162eba7d5339ea6ea5f9b476b26"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_sniffer_lightning.js"

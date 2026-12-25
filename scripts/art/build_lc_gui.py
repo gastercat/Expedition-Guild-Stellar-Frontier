@@ -73,6 +73,12 @@ PANELS = [
     'container/block_variant.png',
 ]
 
+# Screens that float beside their block (kubejs/client_scripts/eg_shop_scene.js,
+# Project Maintainer, 2026-12-26): no heavy frame, one gold line, and the
+# parchment lets the world through. Still light: the text is 0x404040.
+FLOATING = {'container/atm.png'}
+FLOAT_ALPHA = 222
+
 BUTTON_HOVER = {c('74AAFF'): c('FFE08A'), V_LIGHT: c('FFF4C2'),
                 c('003C9A'): c('A06A18'), c('3B87FF'): GOLD}
 BUTTONS = {
@@ -89,6 +95,9 @@ BUTTONS = {
     'common/widgets/button_brown.png': (
         {c('A09172'): c('D8BC85'), c('E0CA9F'): GOLD_LIGHT, c('544C3B'): c('8A5A1C')},
         BUTTON_HOVER),
+    **{f'common/widgets/button_bigarrow_{d}.png': (
+        {V_BG: c('EAD6A8'), V_LIGHT: GOLD_LIGHT, V_SLOT_DARK: OUTLINE, V_SLOT: GOLD},
+        BUTTON_HOVER) for d in ('up', 'down', 'left', 'right')},
     # green stays green: only the lit edge turns gold
     'common/widgets/button_green.png': ({V_LIGHT: GOLD_LIGHT}, {V_LIGHT: GOLD_LIGHT}),
     'common/widgets/button_trade_green.png': ({V_LIGHT: GOLD_LIGHT}, {V_LIGHT: GOLD_LIGHT}),
@@ -204,6 +213,16 @@ def build_panel(im, name):
             table = FRAME if d <= 3 else (FRAME_INNER if d == 4 else INTERIOR)
             if (r, g, b) in table:
                 px[x, y] = table[(r, g, b)] + (a,)
+    if name in FLOATING:
+        for y in range(h):
+            for x in range(w):
+                d = dist[y][x]
+                if d == 1:
+                    px[x, y] = GOLD_DARK + (255,)
+                elif d == 2:
+                    px[x, y] = GOLD_LIGHT + (255,)
+                elif d in (3, 4) or px[x, y] == PARCH + (255,):
+                    px[x, y] = PARCH + (FLOAT_ALPHA,)
     if name in CORNER_BOXES:
         draw_corners(im, CORNER_BOXES[name])
 
