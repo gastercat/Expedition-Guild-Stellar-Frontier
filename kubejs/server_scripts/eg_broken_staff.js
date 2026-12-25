@@ -6,10 +6,13 @@
 //   tick 0-480    the gate comes down and opens; the caster cannot move
 //   tick 492-592  beams, a volley every 4 ticks (gateBarrageTicks in the config)
 //   tick 662      the gate falls shut: the real hit, in BS.parts parts
-//   tick 845      the camera is given back; Esc or F5 gives it back sooner
+//                 and the camera is given back, so that they see it land. For
+//                 the second and a half before it there is no sound at all
+//                 (client_scripts/eg_broken_staff.js)
+//   tick 845      the gate has gone up again
 //
-// The caster takes a fifth of all damage and is not pushed until tick 845, or
-// until they do something themselves after the gate has shut. It is not
+// The caster takes a fifth of all damage and is not pushed until a moment after
+// the gate has shut, or until they do something themselves then. It is not
 // invulnerability: God Wand only gives that to its own wand.
 //
 // God Wand's own wand is not drawn: wandSkin FIST in config/godwand-client.json.
@@ -35,7 +38,10 @@ const BS = {
   strike: 11000,      // on the main target, times spell power
   others: 0.4,        // of that on everyone else
   parts: 10,
-  apart: 2,           // ticks between two parts
+  apart: 1,           // ticks between two parts: they should feel like one
+  hush: 30,           // ticks of silence before it
+  steady: 30,         // ticks after it that the caster is still guarded
+  push: 1.4,          // how hard the others are thrown back
   taken: 0.2,         // of the damage, after armor
   across: 64,
   upDown: 32,
@@ -202,7 +208,37 @@ function bsPart(gate, main, damage, part) {
   } finally {
     bsStriking = false
   }
-  bsRing(gate, 4 + part * 6)
+  if (part === 0) bsThrow(gate, main)
+}
+
+function bsThrow(gate, main) {
+  if (!main) return
+  bsPrey(gate).forEach(mob => {
+    if (mob === main) return
+    const x = main.getX() - mob.getX()
+    const z = main.getZ() - mob.getZ()
+    const away = Math.sqrt(x * x + z * z)
+    if (away < 24) mob.knockback(BS.push * (1 - away / 32), x, z)
+  })
+}
+
+// Everyone near sees and feels it; only the caster gets the camera back.
+function bsTell(gate, data) {
+  gate.level.getPlayers().forEach(player => {
+    if (player.distanceToSqr(gate.player) > 192 * 192) return
+    data.own = player === gate.player
+    player.sendData('egsf_staff', data)
+  })
+}
+
+function bsPlace(mob) {
+  return `${mob.getX().toFixed(2)},${mob.getY().toFixed(2)},${mob.getZ().toFixed(2)},${mob.getBbHeight().toFixed(2)}`
+}
+
+const BS_SOUNDS = [['godwand:gate_kill', 0.8], ['minecraft:entity.generic.explode', 0.5], ['minecraft:entity.warden.sonic_boom', 0.5], ['minecraft:block.anvil.land', 0.5]]
+function bsSlam(gate) {
+  BS_SOUNDS.forEach(sound => bsRun(gate, `execute as @a[distance=..192] at @s run playsound ${sound[0]} player @s ~ ~ ~ 1 ${sound[1]}`))
+  bsRun(gate, 'particle minecraft:explosion_emitter ~ ~1 ~ 3 0.5 3 0 6 force')
 }
 
 function bsShut(gate) {
@@ -210,7 +246,11 @@ function bsShut(gate) {
   const main = bsMain(gate, prey)
   const damage = BS.strike / BS.parts * gate.power
   console.info(`[eg_broken_staff] shut: ${prey.length} within reach, ${damage.toFixed(0)} x ${BS.parts} on ${main ? main.getType() : 'nobody'}`)
-  bsRun(gate, `playsound godwand:gate_kill player @a[distance=..192] ~ ~ ~ 12 0.8`)
+  bsTell(gate, {
+    op: 'slam', main: main ? bsPlace(main) : `${gate.x.toFixed(2)},${gate.y.toFixed(2)},${gate.z.toFixed(2)},0`, hit: main !== null,
+    others: prey.filter(mob => mob !== main).slice(0, 24).map(mob => bsPlace(mob)).join(';')
+  })
+  gate.level.getServer().scheduleInTicks(1, () => bsSlam(gate))      // the sound is back by then
   for (let i = 0; i < BS.parts; i++) bsLater(gate, main, damage, i)
 }
 
@@ -220,15 +260,6 @@ function bsLater(gate, main, damage, part) {
 
 function bsRun(gate, command) {
   gate.level.getServer().runCommandSilent(`execute in ${gate.level.dimension} positioned ${gate.x.toFixed(2)} ${gate.y.toFixed(2)} ${gate.z.toFixed(2)} run ${command}`)
-}
-
-// A ring of dust that runs outwards. Stands in for a drawn one (/magic-circle).
-function bsRing(gate, radius) {
-  const count = 32
-  for (let i = 0; i < count; i++) {
-    let angle = i * 6.283185 / count
-    bsRun(gate, `particle minecraft:end_rod ~${(Math.cos(angle) * radius).toFixed(2)} ~0.4 ~${(Math.sin(angle) * radius).toFixed(2)} 0.2 0.1 0.2 0.03 2 force`)
-  }
 }
 
 // ---- every tick while a gate is up
@@ -250,7 +281,9 @@ function bsStep(key, gate) {
   if (!gate.player.isCrouching()) gate.stood = true
   else if (gate.stood && age < BS.open) BS_API.cancelEntityCast(gate.player)
   if (age > 1 && age < BS.open && !BS_API.isEntityCasting(gate.player)) return bsEnd(key, gate)
+  if (age === BS.shut - BS.hush) bsTell(gate, { op: 'hush', ticks: BS.hush })
   if (age === BS.shut) bsShut(gate)
+  if (age === BS.shut + BS.steady) gate.guarded = false
   if (age >= BS.over) bsEnd(key, gate)
 }
 

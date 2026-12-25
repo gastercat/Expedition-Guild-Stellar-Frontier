@@ -28,3 +28,9 @@ ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingDamageEvent', 
 ForgeEvents.onEvent('net.minecraftforge.event.entity.living.LivingKnockBackEvent', event => {
   if (bstPass('EG_BROKEN_STAFF_STAND', event)) event.setCanceled(true)
 })
+
+// Drawn by client_scripts/eg_broken_staff.js.
+if (Platform.isClientEnvironment()) {
+  ForgeEvents.onEvent('net.minecraftforge.client.event.RenderLevelStageEvent', event => { bstPass('EG_BROKEN_STAFF_DRAW', event) })
+  ForgeEvents.onEvent('net.minecraftforge.client.event.RenderGuiEvent$Post', event => { bstPass('EG_BROKEN_STAFF_FLASH', event) })
+}

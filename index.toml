@@ -3309,6 +3309,10 @@ file = "kubejs/client_scripts/eg_apprentice_codex_jei.js"
 hash = "dcd18bb0f4a87ef803b1394b72b1f1e22d2db9af5f75131815a89520f264d400"
 
 [[files]]
+file = "kubejs/client_scripts/eg_broken_staff.js"
+hash = "654149fe106648f731cabd18e8ccfd51dcf27480ef5cbccbb6410f13d956862f"
+
+[[files]]
 file = "kubejs/client_scripts/eg_broken_staff_jei.js"
 hash = "4c7fb55c071f8e19c286b794881cb9aeb4b8bb877ac19e5102afc5a78a55641d"
 
@@ -4838,7 +4842,7 @@ hash = "953a58b8b437c2dabbf9a13752451a9715640d99480ba9e00a67e1d23e75dad9"
 
 [[files]]
 file = "kubejs/server_scripts/eg_broken_staff.js"
-hash = "9e4bd2391947c7ed50fc99b07e07fbed09b3143ff05d14bfd3a27c9a7a854b8a"
+hash = "f0cbe762610f5c750586b98f63171dea4aac72be39bf9fd1c029d9b0e851714e"
 
 [[files]]
 file = "kubejs/server_scripts/eg_cataclysm_gates.js"
@@ -5106,7 +5110,7 @@ hash = "0c99cdf83da6819d276be2af88aeccc33ba9dc38bd8b386df4d21044faedf4f7"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_broken_staff.js"
-hash = "2c1270e31530734b8d206a9b57d1e3b36a6b316a056cb080bfeb85aa0c272c5d"
+hash = "a3f70974cb8e90a4b1131ef8619ddfb474c7a42fd7736c2026ac74fe7083b194"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_building_voucher.js"
