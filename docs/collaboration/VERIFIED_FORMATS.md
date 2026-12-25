@@ -207,7 +207,7 @@ tag: {
 - 獎勵放在一題看不見、也永遠不會完成的任務（前置是 `NEVER`）。沒完成的任務，任務書和「全部領取」都領不到。
 - script 先檢查賺到它的那題完成了沒、玩家的職業對不對，再呼叫 `TeamData#claimReward(player, reward, true)`。它會標記領過並發獎，不檢查任務有沒有完成；領過的（`isRewardClaimed`）不會再發。
 - 紀錄是「玩家＋獎勵 ID」。獎勵搬到別的任務時 ID 不要變，舊存檔領過的才認得。
-- `gamestage` 任務的 `stage` 讀的是原版 entity tag，所以 `/tag` 加的 tag（例如 `eg.class.registered`）也能當條件。
+- `gamestage` 任務的 `stage` 讀的是原版 entity tag，所以 `/tag` 加的 tag（例如 `eg.class.registered`）也能當條件。櫃台做完一件事就 `/tag` 加一個 tag，書上的任務會自己打勾，整隊都算（`職業登記`、`eg.forged.*`）。
 
 ## FTB Quests 章節群組
 

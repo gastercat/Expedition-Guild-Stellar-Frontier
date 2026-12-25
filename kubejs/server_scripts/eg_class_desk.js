@@ -33,6 +33,7 @@ const CD_COUNTER = 'egsf:guild_counter_reception'
 const CD_NOTICE = '1A00000000000001'    // Ch1, the notice that brings the counter
 const CD_QUEST = '1A00000000000060'     // Ch1, signing up
 const CD_CHAPTER = '400000000000000C'   // class_issue.snbt
+const CD_WEAPON = '4F00000000000400'    // the transforming weapon
 const CD_HIDER = '4F00000000000320'
 const CD_FEE = ['invmod:rift_flux', 8]  // data/egsf/functions/class/switch/pay
 
@@ -41,7 +42,7 @@ const CD_FEE = ['invmod:rift_flux', 8]  // data/egsf/functions/class/switch/pay
 const CD_CLASSES = [
   { id: 'vanguard', name: '前鋒', icon: 'minecraft:shield', bring: [['minecraft:shield', 1]], asks: '一面盾牌',
     role: '站最前面，替大家挨打', gift: '血厚、護甲高、不容易被撞退',
-    kit: '起始裝備：鐵胸甲、戰號角、試驗假人，武器再到「鍛造部：變形神兵」領。', tip: '吹戰號角會讓附近的怪全部轉頭找你，還能幫隊友回點血。公會階級越高，你越耐打。' },
+    kit: '起始裝備：鐵胸甲、戰號角、試驗假人，登記完再從「職業配給」領武器。', tip: '吹戰號角會讓附近的怪全部轉頭找你，還能幫隊友回點血。公會階級越高，你越耐打。' },
   { id: 'gunner', name: '銃士', icon: 'minecraft:crossbow', bring: [['minecraft:bow', 1], ['minecraft:arrow', 16]], asks: '一把弓和 16 支箭',
     role: '保持距離，打得又遠又準', gift: '跑得快，箭也比較痛',
     kit: '起始裝備：格洛克 17、9mm 子彈 60 發、十字弓、32 支箭、弱點觀測鏡、試驗假人。', tip: '用弱點觀測鏡掃過的怪，全隊打起來都更痛。' },
@@ -103,6 +104,8 @@ function cdLeft(player, data, kit) {
 function cdMayHave(player, data, kit) {
   const source = cdSource(kit)
   const job = cdNow(player)
+  // everybody has one weapon: who got theirs from the book before is not offered another
+  if (String(kit.getCodeString()) === CD_WEAPON && vqKnows(player, 'sword')) return false
   return !!job && !!source && data.isCompleted(source) && cdClassOf(source) === job.id && cdLeft(player, data, kit).length > 0
 }
 
@@ -197,8 +200,7 @@ function cdLinks(rows) {
   return rows.reduce((all, row) => all.concat([npcText('\n\n'), npcLink(`▶ ${row.name || row.icon}`, `give ${row.index}`, row.tip || row.note)]), [])
 }
 
-function cdPages(player, head, talk, data) {
-  const rows = cdRows(player, talk, data)
+function cdPages(player, head, talk, data, rows) {
   const pages = [[''].concat(head, [npcText('\n'), npcLink('▶ 返回', 'home', '回到上一層')], cdLinks(rows.slice(0, 3)))]
   for (let i = 3; i < rows.length; i += 6) pages.push([''].concat(cdLinks(rows.slice(i, i + 6))))
   return pages

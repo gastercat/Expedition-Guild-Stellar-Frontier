@@ -8,8 +8,9 @@
 //
 // - Quest progress is shared by the team, but everybody has a weapon of their
 //   own. So a job takes its materials from whoever claims it, like
-//   forge/ch5_corona_decree, and its quest can be repeated: refused means
-//   nothing was taken and the next one can try.
+//   forge/ch5_corona_decree: refused means nothing was taken. Since 2026-12-25
+//   the master at the forge calls vqDo for the raising (eg_forge_orders.js) and
+//   Rei hands out the first weapon (eg_class_desk.js), not the quests.
 // - The weapon is raised where it is, in the hand or the bag. Enchantments,
 //   affixes, gems and wear stay.
 // - How far a player's weapon got is kept on the player too (GameStages

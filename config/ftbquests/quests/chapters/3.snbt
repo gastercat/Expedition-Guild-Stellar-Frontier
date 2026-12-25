@@ -510,31 +510,17 @@
 		x: 9.0d
 		y: 0.0d
 	}, {
-		can_repeat: true
 		dependencies: ["3C00000000000001"]
-		description: ["Naga 的鱗片磨成粉，抹進變形神兵的接縫裡，變形時就不會再卡住，砍起來也重得多。帶著武器和 4 片 Naga 鱗片（Naga Scale）過來，鍛造部當場處理。", "東西放在自己背包裡，打勾之後按領取，材料從你身上收。少了哪樣都不會收。隊上每個前鋒都要各自來一趟。"]
+		description: ["Naga 的鱗片磨成粉，抹進變形神兵的接縫裡，變形時就不會再卡住，砍起來也重得多。帶著武器和 4 片 Naga 鱗片（Naga Scale）找老師傅，他當場處理。", "&6打造找老師傅：點鍛造部櫃台，選「打造」，他會列出材料還差什麼。&r", "隊上每個前鋒都要各自打一次。"]
 		icon: {Count:1,id:"egsf:triform_greatsword",tag:{EgTier:"D"}}
 		id: "3A00000000000020"
-		rewards: [{
-			auto: "disabled"
-			command: "egsf_form ch3"
-			elevate_perms: true
-			icon: {Count:1,id:"egsf:triform_greatsword",tag:{EgTier:"D"}}
-			id: "6E00000000000322"
-			title: "交 4 片 Naga 鱗片給鍛造部"
-			type: "command"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
-			id: "3F00000000000002"
-			stage: "eg.class.vanguard"
-			title: "公會認證：前鋒"
+			id: "4F00000000002501"
+			stage: "eg.forged.ch3"
+			title: "變形神兵：鱗粉淬鍊"
 			type: "gamestage"
-		}, {
-			id: "6E00000000000320"
-			title: "武器和鱗片都帶在身上了"
-			type: "checkmark"
 		}]
 		title: "鍛造部：鱗粉淬鍊"
 		x: 10.5d
