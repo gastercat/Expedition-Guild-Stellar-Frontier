@@ -1,4 +1,4 @@
-"""The Arcanist's last staff, 斷杖 · 靜門, after a concept by Rei
+"""The Arcanist's last staff, 蒼穹聖扉 · 緘默之翼, after a concept by Rei
 (.claude/art-briefs/broken_staff/rei_staff_concept.webp, 2026-12-26).
 docs/design/11 §13. Needs numpy and Pillow.
 
@@ -9,7 +9,7 @@ staff_circles.obj/.mtl/.png and previews; with --ship also what the game loads,
 in kubejs/assets/egsf. How it moves: kubejs/client_scripts/eg_broken_staff_model.js.
 
 One unit is ten pixels of the whole staff in the concept; it is 106 units tall
-and y = 0 is where the hand is. The crown does not touch the staff: a flat
+and y = 0 is where the hand is. The crown (蒼穹聖扉) does not touch the staff (緘默之翼): a flat
 circle of light holds it up, and that is where the staff is broken. Each part
 that moves is a mesh of its own:
 
@@ -30,6 +30,8 @@ from pathlib import Path
 
 import numpy as np
 
+import cannon_sounds
+import staff_sounds
 import star_circle
 from obj_model import Mesh, model, obj_files, painted, render, rx, ry, rz, write_obj
 from star_circle import Layer
@@ -349,12 +351,13 @@ def tower(tall):
 
 
 GOLD, GREEN = 0, 1
+STEPS = 12                         # in how many steps the lanterns write their circle
 
 
 def circles():
     """Everything drawn with light. back stands behind the halo and turns slowly,
     signs in front of it the other way; tray and foot lie flat; paths and ribbon stay."""
-    out = {n: Layer() for n in ('back', 'signs', 'paths', 'tray', 'tray_in', 'foot', 'ribbon')}
+    out = {n: Layer() for n in ('back', 'signs', 'paths', 'tray', 'tray_in', 'foot', 'ribbon', *(f'draw_{k}' for k in range(STEPS)), 'seal', 'flare', 'pillar')}
     polar = lambda r, a: (cos(a) * r, sin(a) * r)
     at = lambda layer, o, flat=False: [None for i, (p, uv) in enumerate(layer.faces) if layer.faces.__setitem__(i, ((p @ rx(-90).T if flat else p) + np.array(o, float), uv))]
 
@@ -425,11 +428,45 @@ def circles():
         side *= broad * min(1, 6 * min(u, 1 - u) + .06) / 2 / np.linalg.norm(side)
         return at(u) - side, at(u) + side
 
-    for broad, far, colour, rim in ((3, 0, GREEN, .02), (1.5, .06, GOLD, .3)):
+    for broad, far, colour, rim in ((3, 0, GOLD, .02), (1.5, .06, GOLD, .3)):
         for k in range(2 * n):
             u, flat = k % n / n, k >= n
             (a, d), (b, c) = place(u, broad, far, flat), place(u + 1 / n, broad, far, flat)
             r.quad([a, b, c, d], (rim, rim, 1 - rim, 1 - rim), colour)
+
+    # What the four lanterns write above the crown while a spell is cast, about
+    # the origin and lying flat. Each writes a quarter, so a step is four pieces.
+    for k in range(STEPS):
+        d, step = out[f'draw_{k}'], pi / 2 / STEPS
+        for q in range(4):
+            for j in range(2):
+                a, b = (q * pi / 2 + step * (k + (j + e) / 2) for e in (0, 1.06))
+                for radius, w, colour in ((9.5, .75, GOLD), (8.5, .4, GREEN), (6.1, .5, GOLD)):
+                    d.quad([(*polar(radius - w / 2, a), 0), (*polar(radius - w / 2, b), 0), (*polar(radius + w / 2, b), 0), (*polar(radius + w / 2, a), 0)], (.02, .02, .98, .98), colour)
+            a = q * pi / 2 + step * k
+            if k % 3 == 0:
+                d.line(polar(6.2, a), polar(8.4, a + step * 1.5), .34, GREEN)
+                d.line(polar(6.2, a + step * 3), polar(8.4, a + step * 1.5), .34, GREEN)
+            d.line(polar(9.8, a), polar(10.5, a), .22, GOLD)
+        at(d, (0, 0, 0), True)
+    e = out['seal']                                                          # and what lights up in it once it is whole
+    for turn_ in (0, pi / 4):
+        for k in range(4):
+            e.line(polar(5.8, turn_ + k * pi / 2), polar(5.8, turn_ + (k + 1) * pi / 2), .4, GOLD if turn_ else GREEN)
+    e.ring(3.3, .5, GOLD, 40)
+    e.star(0, 0, 3.4, GREEN)
+    e.star(0, 0, 5.6, GOLD, pi / 4)
+    at(e, (0, 0, 0), True)
+    for n, size, colour in ((0, 4.6, GREEN), (1, 2.6, GOLD)):                # a glint, for whatever crystal is alight; seen from every side
+        glint = Layer()
+        glint.star(0, 0, size, colour, 0)
+        for Q in (np.eye(3), ry(90)):
+            out['flare'].faces += [(p_ @ Q.T, uv) for p_, uv in glint.faces]
+    for k in range(3):                                                       # the light that comes down when the gate shuts
+        for w, colour, rim in ((15, GREEN, .02), (9, GOLD, .02), (4, GOLD, .3)):
+            x, z = cos(k * pi / 3) * w / 2, sin(k * pi / 3) * w / 2
+            for y0_, y1_ in ((-45, 30), (30, 110), (110, 230)):
+                out['pillar'].quad([(-x, y0_, -z), (-x, y1_, -z), (x, y1_, z), (x, y0_, z)], (rim, rim, 1 - rim, 1 - rim), colour)
     return out
 
 
@@ -609,7 +646,8 @@ def main(out):
         image = np.asarray(image).copy()
         image[(image == image[0, 0]).all(2)] = back
         bare = Image.fromarray(image)
-        return light(glaze(bare, depth, glass, paint, yaw, pitch, scale, size, centre), bare, lights, colours, yaw, pitch, scale, size, centre)
+        rest = {n: k for n, k in lights.items() if not n.startswith(('draw', 'seal', 'flare', 'pillar'))}
+        return light(glaze(bare, depth, glass, paint, yaw, pitch, scale, size, centre), bare, rest, colours, yaw, pitch, scale, size, centre)
 
     def sheet(file, size, *shots):
         out_ = Image.new('RGB', size)
@@ -656,6 +694,11 @@ def ship(out, solid, glass, lights):
         for path, data in obj_files(out, n).items():
             files[path.replace('assets/egsf_probe/', '').replace('/item/', '/item/broken_staff/')] = here(data) if isinstance(data, str) else data
     files['textures/item/broken_staff/icon.png'] = (out / 'broken_staff_icon.png').read_bytes()
+    for n, x in staff_sounds.sounds().items():
+        files[f'sounds/broken_staff/{n}.ogg'] = cannon_sounds.ogg(x)
+    listed = json.loads((home / 'sounds.json').read_text())
+    listed.update({f'broken_staff.{n}': {'sounds': [f'egsf:broken_staff/{n}']} for n in staff_sounds.LOUD})
+    files['sounds.json'] = json.dumps(listed, indent=2) + '\n'
     for path, data in files.items():
         (home / path).parent.mkdir(parents=True, exist_ok=True)
         (home / path).write_bytes(data.encode() if isinstance(data, str) else data)

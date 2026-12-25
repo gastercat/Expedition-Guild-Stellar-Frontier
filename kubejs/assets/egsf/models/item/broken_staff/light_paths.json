@@ -21,6 +21,21 @@
   "tray": false,
   "tray_in": false,
   "foot": false,
-  "ribbon": false
+  "ribbon": false,
+  "draw_0": false,
+  "draw_1": false,
+  "draw_2": false,
+  "draw_3": false,
+  "draw_4": false,
+  "draw_5": false,
+  "draw_6": false,
+  "draw_7": false,
+  "draw_8": false,
+  "draw_9": false,
+  "draw_10": false,
+  "draw_11": false,
+  "seal": false,
+  "flare": false,
+  "pillar": false
  }
 }

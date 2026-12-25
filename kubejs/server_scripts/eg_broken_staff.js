@@ -1,4 +1,4 @@
-// Expedition Guild: the 斷杖 (docs/design/11 §13). PROTOTYPE, test branch only.
+// Expedition Guild: 蒼穹聖扉 · 緘默之翼, the 斷杖 (docs/design/11 §13). PROTOTYPE, test branch only.
 //
 // The item: startup_scripts/eg_broken_staff_item.js; how it looks and moves:
 // client_scripts/eg_broken_staff_model.js. Sneak and right-click at an enemy: God Wand's
@@ -176,7 +176,19 @@ global.EG_BROKEN_STAFF_BEAM = event => {
   else if (age > BS.shut + BS.parts * BS.apart) gate.guarded = false
 }
 
+// The lanterns answer every spell: client_scripts/eg_broken_staff_model.js.
+function bsAnswer(player) {
+  if (!player || !player.isPlayer() || String(player.getMainHandItem().id) !== BS.staff) return
+  player.level.getPlayers().forEach(other => { if (other.distanceToSqr(player) < 64 * 64) other.sendData('egsf_staff_spell', { id: player.getId() }) })
+  player.getServer().runCommandSilent(`execute in ${player.level.dimension} positioned ${player.getX().toFixed(2)} ${player.getY().toFixed(2)} ${player.getZ().toFixed(2)} run playsound egsf:broken_staff.release player @a[distance=..24] ~ ~ ~ 0.6 1`)
+}
+
 ISSEvents.spellOnCast(event => {
+  try {
+    bsAnswer(event.getEntity())
+  } catch (e) {
+    console.error('[eg_broken_staff] answer: ' + e)
+  }
   const gate = bsGateOf(event.getEntity())
   if (gate && bsAge(gate) > BS.shut) gate.guarded = false
 })
@@ -236,9 +248,9 @@ function bsPlace(mob) {
   return `${mob.getX().toFixed(2)},${mob.getY().toFixed(2)},${mob.getZ().toFixed(2)},${mob.getBbHeight().toFixed(2)}`
 }
 
-const BS_SOUNDS = [['godwand:gate_kill', 0.8], ['minecraft:entity.generic.explode', 0.5], ['minecraft:entity.warden.sonic_boom', 0.5], ['minecraft:block.anvil.land', 0.5]]
 function bsSlam(gate) {
-  BS_SOUNDS.forEach(sound => bsRun(gate, `execute as @a[distance=..192] at @s run playsound ${sound[0]} player @s ~ ~ ~ 1 ${sound[1]}`))
+  // our own: scripts/art/staff_sounds.py
+  bsRun(gate, 'execute as @a[distance=..192] at @s run playsound egsf:broken_staff.shut player @s ~ ~ ~ 1 1')
   bsRun(gate, 'particle minecraft:explosion_emitter ~ ~1 ~ 3 0.5 3 0 6 force')
 }
 

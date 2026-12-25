@@ -1,4 +1,7 @@
-// Expedition Guild: the Arcanist's last staff, 斷杖 · 靜門 (egsf:broken_staff)
+// Expedition Guild: the Arcanist's last staff, 蒼穹聖扉 · 緘默之翼 (egsf:broken_staff)
+//
+// The name is the Project Maintainer's (2026-12-26): 蒼穹聖扉 is the crown, 緘默之翼
+// the staff that was broken off under it.
 //
 // docs/design/11 §13. PROTOTYPE, test branch only: nothing hands it out but
 //   /function egsf:creative/broken_staff
@@ -17,9 +20,9 @@
 // SeparateTransformsModel, ItemLayerModel); RenderHandEvent and
 // RenderLivingEvent$Post (javap). First use of these four in this repo.
 
-const BSI_NAME = '斷杖 · 靜門'
-const BSI_FROM = [201, 174, 106]
-const BSI_TO = [125, 240, 214]
+const BSI_NAME = '蒼穹聖扉 · 緘默之翼'
+const BSI_FROM = [255, 206, 104]     // the gold of the crown
+const BSI_TO = [104, 240, 200]       // the glass of the wings
 
 // In this order they are the CustomModelData: add new ones at the end.
 const BSM_PARTS = [
@@ -28,7 +31,10 @@ const BSM_PARTS = [
   'tower_big_r_out', 'tower_big_l_out', 'tower_small_r_out', 'tower_small_l_out',
   'glass_staff', 'glass_wing_r', 'glass_wing_l', 'glass_crown', 'glass_shrine',
   'glass_tower_big_r', 'glass_tower_big_l', 'glass_tower_small_r', 'glass_tower_small_l',
-  'light_back', 'light_signs', 'light_paths', 'light_tray', 'light_tray_in', 'light_foot', 'light_ribbon'
+  'light_back', 'light_signs', 'light_paths', 'light_tray', 'light_tray_in', 'light_foot', 'light_ribbon',
+  'light_draw_0', 'light_draw_1', 'light_draw_2', 'light_draw_3', 'light_draw_4', 'light_draw_5',
+  'light_draw_6', 'light_draw_7', 'light_draw_8', 'light_draw_9', 'light_draw_10', 'light_draw_11',
+  'light_seal', 'light_flare', 'light_pillar'
 ]
 global.EG_BROKEN_STAFF_PARTS = BSM_PARTS
 

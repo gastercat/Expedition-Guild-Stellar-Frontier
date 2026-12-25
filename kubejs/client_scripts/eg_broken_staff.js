@@ -137,7 +137,7 @@ function bqDraw(event) {
   at.buffers.endBatch()
   at.pose.popPose()
   bqHit.others.forEach(place => bqNumber(at, camera, place, BQ.other, 1.4, age))
-  if (bqHit.hit) bqNumber(at, camera, bqHit.main, BQ.main, 3.6, age)
+  if (bqHit.hit) bqNumber(at, camera, bqHit.main, BQ.main, 3, age)
   at.buffers.endBatch()
 }
 

@@ -1,10 +1,13 @@
-// Expedition Guild: the 斷杖 as it is seen (docs/design/11 §13). PROTOTYPE.
+// Expedition Guild: 蒼穹聖扉 · 緘默之翼, the 斷杖, as it is seen (docs/design/11 §13). PROTOTYPE.
 //
 // Its parts are items (egsf:broken_staff_part) drawn here one by one, because
 // each moves on its own. Three places:
 // - in somebody's hand: RenderLivingEvent$Post, hung on the arm as vanilla's
 //   ItemInHandLayer hangs an item there
-// - in one's own hand in first person: RenderHandEvent, as ItemInHandRenderer does
+// - in one's own hand in first person: RenderHandEvent, as ItemInHandRenderer
+//   does. While Iron's plays a casting animation there is no such event: the
+//   body is drawn instead, and the staff would swing out of sight with its arm.
+//   Then it is drawn after the level, held as always
 // - while the gate is opened: in front of the caster, where God Wand would let
 //   its own wand float (GatePose.wand)
 //
@@ -16,6 +19,14 @@
 //   662       the gate shuts: the crown comes down, the missing piece of the halo
 //             closes it, and the four lanterns go out
 //   662-760   back to the way it was
+// The crown is 蒼穹聖扉, the staff under it 緘默之翼.
+//
+// Casting a spell (Project Maintainer, 2026-12-26): the four lanterns leave their
+// places, circle above the crown and write a magic circle there, a quarter each;
+// the crystals light up; when the spell goes off the circle is let go. Whether
+// somebody is casting is in Iron's own synced data. A spell without a cast time
+// is told by the server (egsf_staff_spell) and gets a quick version. They do
+// the same while the gate is opened.
 //
 // Units are those of scripts/art/build_broken_staff.py, BM_U blocks each; y = 0
 // is in the hand. Everything solid is drawn first, then glass and light, which
@@ -24,13 +35,17 @@
 // Sources: RenderLivingEvent$Post, RenderHandEvent (forge 47.4.10, javap);
 // LivingEntityRenderer#render, ItemInHandLayer#renderArmWithItem and
 // ItemInHandRenderer#renderArmWithItem (Minecraft 1.20.1) for the poses;
-// GatePose, SilentGateRenderer$Frame (God Wand 1.10.6, javap). renderStatic,
+// GatePose, SilentGateRenderer$Frame (God Wand 1.10.6, javap). ClientMagicData
+// isCasting, getSyncedSpellData (Iron's Spells 3.16.4, javap). renderStatic,
 // flSmooth and flSpring: eg_falling_star.js; client scripts share one scope.
 
 const BM_MC = Java.loadClass('net.minecraft.client.Minecraft')
 const BM_AXIS = Java.loadClass('com.mojang.math.Axis')
 const BM_CONTEXT = Java.loadClass('net.minecraft.world.item.ItemDisplayContext')
 const BM_STAGE = Java.loadClass('net.minecraftforge.client.event.RenderLevelStageEvent$Stage').AFTER_ENTITIES
+const BM_LAST = Java.loadClass('net.minecraftforge.client.event.RenderLevelStageEvent$Stage').AFTER_LEVEL
+const BM_POSE = Java.loadClass('com.mojang.blaze3d.vertex.PoseStack')
+const BM_SYSTEM = Java.loadClass('com.mojang.blaze3d.systems.RenderSystem')
 const BM_MATRIX = Java.loadClass('org.joml.Matrix3f')
 const BM_QUAT = Java.loadClass('org.joml.Quaternionf')
 const BM_LEVEL = Java.loadClass('net.minecraft.client.renderer.LevelRenderer')
@@ -41,14 +56,18 @@ const BM_U = 0.03
 const BM_AT = { wing: 21.6, crown: 51, tray: 35.3 }     // WING, CROWN and TRAY of the build script
 const BM_AWAY = [1.806, 1.870]     // how far the missing piece has drifted, along 46 degrees
 const BM_SHUT = 662
+const BM_STEPS = 12                // draw_0 to draw_11
+const BM_RING = { up: 16.5, wide: 9.5, over: 5, small: 0.72 }     // the circle above the crown: how high, how wide; the lanterns: how far over it, how much smaller
+const BM_HOME = [[16.6, 5.4], [-16.6, 5.4], [14.4, -5.8], [-14.4, -5.8]]     // of the lanterns, from the middle of the crown
 // To try out: how it sits in one's own hand. right, up, ahead in blocks, size, and how far it leans.
-const BM_MINE = { x: 0.14, y: -0.12, z: -0.5, size: 0.62, lean: 6, tilt: 8 }
+const BM_MINE = { x: 0.3, y: -0.4, z: -0.5, size: 0.85, lean: 5, tilt: 6, back: 0.3 }     // back: further away while the lanterns write above it
 
 const BM_UPRIGHT = 28              // degrees: a resting arm holds a staff leaning forwards by as much
 
 const bmStacks = {}
 let bmStates = {}                  // entity id -> { born, last, turn, open }
 let bmOff = false
+let bmBody = false                 // one's own body was drawn in first person, in this frame
 
 function bmTry(run) {
   if (bmOff) return
@@ -80,9 +99,53 @@ function bmClock(id, partial) {
 }
 
 // ---- how far everything is, at this moment
-function bmPose(id, clock) {
+function bmIsCasting(entity) {
+  const magic = Java.loadClass('io.redspace.ironsspellbooks.player.ClientMagicData')
+  if (entity === BM_MC.getInstance().player) return magic.isCasting()
+  return entity.isPlayer() && magic.getSyncedSpellData(entity).isCasting()
+}
+
+function bmSound(name, loud) {
+  BM_MC.getInstance().getSoundManager().play(FL_SOUND.forUI(FL_EVENT.createVariableRangeEvent(new FL_RL('egsf', 'broken_staff.' + name)), 1, loud))
+}
+
+function bmBegin(st, now, takes) {
+  st.castAt = now
+  st.takes = takes
+  st.whirl = 0
+}
+
+// How far the circle above the crown is written, and how bright all of it is.
+function bmSpell(st, entity, clock, now, dt) {
+  const gate = clock >= 60 && clock < 650
+  const casting = gate || bmIsCasting(entity)
+  if (casting && !st.casting) {
+    bmBegin(st, now, gate ? 4000 : 850)
+    if (!gate && entity === BM_MC.getInstance().player) bmSound('draw', 0.5)
+  }
+  st.casting = casting
+  st.charge += ((casting || now < st.holdUntil ? 1 : 0) - st.charge) * (1 - Math.exp(-dt / 0.13))
+  if (st.charge < 0.01) st.charge = 0
+  const written = st.charge === 0 ? 0 : Math.min(1, (now - st.castAt) / st.takes)
+  const burst = st.burstAt > 0 && now >= st.burstAt ? 1 - flSmooth(now - st.burstAt, 0, 600) : 0
+  if (written >= 1) st.whirl += dt * (95 + 420 * burst)
+  return { charge: st.charge, written: written, whole: st.charge === 0 ? 0 : flSmooth(now - st.castAt - st.takes, 0, 260), whirl: st.whirl, flash: burst }
+}
+
+NetworkEvents.dataReceived('egsf_staff_spell', event => bmTry(() => {
+  const st = bmStates[event.data.getInt('id')]
   const now = Date.now()
-  const st = bmStates[id] || { born: now, last: now, turn: 0, open: 0 }
+  if (!st) return
+  const quick = !st.casting && now > st.holdUntil
+  if (quick) bmBegin(st, now, 260)
+  st.burstAt = quick ? now + 300 : now
+  st.holdUntil = st.burstAt + 500
+}))
+
+function bmPose(entity, clock) {
+  const id = entity.getId()
+  const now = Date.now()
+  const st = bmStates[id] || { born: now, last: now, turn: 0, open: 0, casting: false, castAt: 0, takes: 900, charge: 0, whirl: 0, burstAt: 0, holdUntil: 0 }
   bmStates[id] = st
   if (now - st.last > 1500) st.born = now                       // it was put away
   const dt = Math.min(0.1, (now - st.last) / 1000)
@@ -95,12 +158,14 @@ function bmPose(id, clock) {
   const slam = since >= 0 ? 1 - flSmooth(since, 6, 50) : 0      // 1 at the blow, then it lets go
   const fall = since >= 0 ? flSmooth(since, 0, 3) : 0
   const t = now / 1000
+  const spell = bmSpell(st, entity, clock, now, dt)
   const grown = (now - st.born) / 1000
   return {
-    t: t, turn: st.turn, open: st.open,
+    t: t, turn: st.turn, open: st.open, spell: spell,
+    pillar: since >= 0 && since < 26 ? Math.pow(1 - since / 26, 1.4) * (1 + 0.5 * (1 - flSmooth(since, 0, 5))) : 0,
     grown: flSpring(grown, 0.15, 0.7), wide: flSpring(grown, 0.35, 0.8), unfold: 1 - flSmooth(grown, 0, 0.6),
-    lift: 0.9 * Math.sin(t * 1.5) * (1 - slam) + 5 * st.open + 3.5 * breath + (since >= 0 ? 8.5 * (1 - fall) - 5.5 * fall * slam : 0),
-    wings: 3 * Math.sin(t * 1.1) + 13 * st.open + 6 * breath - 58 * (1 - flSmooth(grown, 0, 0.6)) - 26 * fall * slam,
+    lift: 0.9 * Math.sin(t * 1.5) * (1 - slam) + 2 * spell.charge + 5 * st.open + 3.5 * breath + (since >= 0 ? 8.5 * (1 - fall) - 5.5 * fall * slam : 0),
+    wings: 3 * Math.sin(t * 1.1) + 13 * Math.max(st.open, 0.7 * spell.charge) + 6 * breath - 58 * (1 - flSmooth(grown, 0, 0.6)) - 26 * fall * slam,
     closed: since >= -3 ? flSmooth(since, -3, 3) * (1 - flSmooth(since, 60, 40)) : 0,
     burst: since >= 0 ? 1.5 * fall * slam : 0,
     out: since >= 0 && since < 56
@@ -129,8 +194,15 @@ function bmCrown(pose, p) {
 
 function bmTower(pose, p, k) {
   const side = k % 2 === 0 ? 1 : -1
+  const home = BM_HOME[k]
+  const to = flSmooth(p.spell.charge, 0, 1)
+  const a = (90 * k + 90 * p.spell.written + p.spell.whirl) * 0.0174533
   bmCrown(pose, p)
-  bmMove(pose, side * (1.6 * p.open + 0.35 * Math.sin(p.t * 0.9 + k * 2) - 2.2 * p.closed), 0.8 * Math.sin(p.t * 1.2 + k * 1.7), 0.8 * Math.cos(p.t * 0.8 + k * 2.3))
+  bmMove(pose, to * (Math.cos(a) * BM_RING.wide - home[0]), to * (BM_RING.up + BM_RING.over - home[1]), to * -Math.sin(a) * BM_RING.wide)
+  bmMove(pose, home[0], BM_AT.crown + home[1], 0)
+  pose.scale(1 - (1 - BM_RING.small) * to, 1 - (1 - BM_RING.small) * to, 1 - (1 - BM_RING.small) * to)
+  bmMove(pose, -home[0], -BM_AT.crown - home[1], 0)
+  bmMove(pose, (1 - to) * side * (1.6 * p.open + 0.35 * Math.sin(p.t * 0.9 + k * 2) - 2.2 * p.closed), (1 - to) * 0.8 * Math.sin(p.t * 1.2 + k * 1.7), (1 - to) * 0.8 * Math.cos(p.t * 0.8 + k * 2.3))
 }
 
 function bmFlat(pose, p, y, way, size) {
@@ -178,6 +250,34 @@ function bmStaff(at, p) {
   BM_GLASS.forEach(n => bmPart(at, 'glass_' + n, BM_PLACE[n], p))
   if (!p.out) BM_TOWERS.forEach(n => bmPart(at, 'glass_' + n, BM_PLACE[n], p))
   BM_LIGHTS.forEach(n => bmPart(at, 'light_' + n, BM_LIGHT[n], p))
+  if (p.pillar > 0) bmPart(at, 'light_pillar', pose => bmSized(pose, 0, p.pillar, true), p)
+  if (p.spell.charge > 0) bmWritten(at, p)
+  bmGlints(at, p)
+}
+
+// The circle above the crown, as far as it is written.
+function bmWritten(at, p) {
+  const s = p.spell
+  const place = (pose, way, size) => {
+    bmCrown(pose, p)
+    bmMove(pose, 0, BM_AT.crown + BM_RING.up, 0)
+    pose.scale(size, 1, size)
+    pose.mulPose(BM_AXIS.YP.rotationDegrees(way))
+  }
+  const size = Math.max(0.001, s.charge * (1 + 0.7 * s.flash))
+  for (let k = 0; k < BM_STEPS && k < s.written * BM_STEPS; k++) bmPart(at, 'light_draw_' + k, pose => place(pose, s.whirl, size), p)
+  if (s.whole > 0) bmPart(at, 'light_seal', pose => place(pose, -1.4 * s.whirl, size * s.whole), p)
+}
+
+// A glint on every crystal while a spell is cast, and when the gate shuts.
+const BM_GLINTS = [[27.6, 0, 1], [BM_AT.wing, 2.9, 0.8], [BM_AT.wing, -2.9, 0.8], [-29, 0, 1.1]]
+function bmGlints(at, p) {
+  const bright = p.spell.charge * (0.55 + 0.2 * Math.sin(p.t * 9)) * (0.4 + 0.6 * p.spell.written) + 1.1 * p.spell.flash + 1.2 * p.burst
+  if (bright < 0.03) return
+  const glint = (pose, y, z, size) => { bmMove(pose, 0, y, z); pose.scale(bright * size, bright * size, bright * size) }
+  BM_GLINTS.forEach(g => bmPart(at, 'light_flare', pose => glint(pose, g[0], g[1], g[2]), p))
+  bmPart(at, 'light_flare', pose => { bmCrown(pose, p); glint(pose, BM_AT.crown - 1, 0, 1.4) }, p)
+  if (!p.out) BM_HOME.forEach((home, k) => bmPart(at, 'light_flare', pose => { bmTower(pose, p, k); bmMove(pose, home[0], 0, 0); glint(pose, BM_AT.crown + home[1], 0, 1) }, p))
 }
 
 function bmAt(pose, buffers, light) {
@@ -195,10 +295,12 @@ function bmUpright(entity, arm, partial) {
 function bmHeld(event) {
   const entity = event.getEntity()
   if (!bmHolds(entity) || entity.isInvisible() || entity.isFallFlying() || entity.isVisuallySwimming() || entity.isSleeping() || !entity.isAlive()) return
+  const mc = BM_MC.getInstance()
   const partial = event.getPartialTick()
   const clock = bmClock(entity.getId(), partial)
   if (clock >= 0 && clock < BM_SHUT) return                     // it floats, see bmFloats
-  const p = bmPose(entity.getId(), clock)
+  if (entity === mc.player && !mc.screen && mc.options.getCameraType().isFirstPerson()) { bmBody = true; return }
+  const p = bmPose(entity, clock)
   const pose = event.getPoseStack()
   const model = event.getRenderer().getModel()
   const left = String(entity.getMainArm()) === 'LEFT'
@@ -221,23 +323,42 @@ function bmHeld(event) {
 // ---- in one's own hand
 function bmHand(event) {
   if (String(event.getHand()) !== 'MAIN_HAND' || String(event.getItemStack().id) !== BM_ITEM) return
+  bmMine(event.getPoseStack(), event.getMultiBufferSource(), event.getPackedLight(), event.getPartialTick(), event.getSwingProgress(), event.getEquipProgress())
+}
+
+// pose: as the eye sees it, -z ahead.
+function bmMine(pose, buffers, light, partial, swing, equip) {
   const player = BM_MC.getInstance().player
-  const clock = bmClock(player.getId(), event.getPartialTick())
+  const clock = bmClock(player.getId(), partial)
   if (clock >= 0 && clock < BM_SHUT) return
-  const p = bmPose(player.getId(), clock)
+  const p = bmPose(player, clock)
   const side = String(player.getMainArm()) === 'LEFT' ? -1 : 1
-  const swing = event.getSwingProgress()
   const root = Math.sqrt(swing)
   const pi = 3.14159265
-  const pose = event.getPoseStack()
+  const back = BM_MINE.back * flSmooth(p.spell.charge, 0, 1)
   pose.pushPose()
-  pose.translate(side * (0.56 + BM_MINE.x - 0.4 * Math.sin(root * pi)), -0.52 + BM_MINE.y - 0.6 * event.getEquipProgress() + 0.2 * Math.sin(root * 2 * pi), -0.72 + BM_MINE.z - 0.2 * Math.sin(swing * pi))
+  pose.translate(side * (0.56 + BM_MINE.x - 0.4 * Math.sin(root * pi)), -0.52 + BM_MINE.y - 0.6 * equip + 0.2 * Math.sin(root * 2 * pi), -0.72 + BM_MINE.z - back - 0.2 * Math.sin(swing * pi))
   pose.mulPose(BM_AXIS.YP.rotationDegrees(side * -20 * Math.sin(swing * swing * pi)))
   pose.mulPose(BM_AXIS.ZP.rotationDegrees(side * (-BM_MINE.lean - 20 * Math.sin(root * pi))))
   pose.mulPose(BM_AXIS.XP.rotationDegrees(-BM_MINE.tilt - 50 * Math.sin(root * pi)))
   pose.scale(BM_MINE.size, BM_MINE.size, BM_MINE.size)
-  bmStaff(bmAt(pose, event.getMultiBufferSource(), event.getPackedLight()), p)
+  bmStaff(bmAt(pose, buffers, light), p)
   pose.popPose()
+}
+
+// After the level, where vanilla would draw the hand next, and over everything as that is.
+function bmMineLast(event) {
+  if (!bmBody) return
+  bmBody = false
+  const mc = BM_MC.getInstance()
+  const eye = event.getCamera().getPosition()
+  const pose = new BM_POSE()                                    // empty: that is what the eye sees
+  const buffers = mc.renderBuffers().bufferSource()
+  BM_SYSTEM.clear(256, true)
+  const wider = Math.tan(mc.options.fov().get() * 0.00872665) / 0.7002      // the level is seen at the player's field of view, a hand always at 70
+  pose.scale(wider, wider, 1)
+  bmMine(pose, buffers, BM_LEVEL.getLightColor(mc.level, BM_POS.containing(eye.x(), eye.y(), eye.z())), event.getPartialTick(), 0, 0)
+  buffers.endBatch()
 }
 
 // ---- in front of whoever opens a gate
@@ -259,7 +380,7 @@ function bmFloat(mc, event, player, partial) {
   const spot = place.pos()
   const eye = event.getCamera().getPosition()
   const pose = event.getPoseStack()
-  const p = bmPose(player.getId(), clock)
+  const p = bmPose(player, clock)
   const buffers = mc.renderBuffers().bufferSource()
   const size = 0.4 + 0.6 * flSmooth(clock, 0, 14)
   pose.pushPose()
@@ -273,6 +394,9 @@ function bmFloat(mc, event, player, partial) {
 
 global.EG_BROKEN_STAFF_HELD = event => bmTry(() => bmHeld(event))
 global.EG_BROKEN_STAFF_HAND = event => bmTry(() => bmHand(event))
-global.EG_BROKEN_STAFF_FLOAT = event => { if (BM_STAGE.equals(event.getStage())) bmTry(() => bmFloats(event)) }
+global.EG_BROKEN_STAFF_FLOAT = event => {
+  if (BM_STAGE.equals(event.getStage())) bmTry(() => bmFloats(event))
+  if (BM_LAST.equals(event.getStage())) bmTry(() => bmMineLast(event))
+}
 
 JEIEvents.hideItems(event => event.hide('egsf:broken_staff_part'))
