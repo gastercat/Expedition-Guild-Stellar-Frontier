@@ -1,4 +1,7 @@
 {
+  "block.lightmanscurrency.auction_stand_oak": "拍賣台",
+  "block.lightmanscurrency.vending_machine": "販賣機",
+  "block.lightmanscurrency.vending_machine_large": "大型販賣機",
   "button.lightmanscurrency.bank.atm_card.verification.reset": "讓舊的 ATM 卡失效",
   "button.lightmanscurrency.bank.salary.salary_settings.disable": "停止自動發薪",
   "button.lightmanscurrency.bank.salary.salary_settings.enable": "開始自動發薪",

@@ -2986,23 +2986,143 @@ hash = "4a7522bbbf83fa9d448dda9cc24175c59a756208a189b184c02509a230e2f852"
 
 [[files]]
 file = "kubejs/assets/lightmanscurrency/lang/zh_tw.json"
-hash = "e6cd67cf7cbac0f2900b8a4bd27ed16e4102ae8e280f2c529adfdeb06fa02d55"
+hash = "3ea69a8f9c72846ea240f0ae5cccc2d52ff54c450f21aeb8570818717c699b99"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/lightmanscurrency/item_position_data/auction_stand.json"
+hash = "14032fe656658329bcb2397fc34553b1ae617f6cfa5093a5d959b3619c1ddbae"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/lightmanscurrency/item_position_data/display_case.json"
+hash = "df19a19f164cc8214b2f64ffe068d95439dea5c02fee6117f7e0505955478a7e"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/lightmanscurrency/item_position_data/large_vending_machine.json"
+hash = "be65ce83fac0bac4d999532d67d721c6a999ef94773d44efe07124afae88f966"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/lightmanscurrency/item_position_data/vending_machine.json"
+hash = "2dfd45a17677f24b4da10c579859eb7b7528273cc22efc56c13f094f2e87a4d2"
 
 [[files]]
 file = "kubejs/assets/lightmanscurrency/models/block/atm.json"
-hash = "d56989ef970d580d03c394fa6f6c61ceb96ae4872a3e98f3f79be7c2b3d5d3cb"
+hash = "85d5a1140f80316b636b8c40434a54ad9ef63e30ba986df29dc8435ba96c757b"
 
 [[files]]
 file = "kubejs/assets/lightmanscurrency/models/block/atm_bottom.json"
-hash = "39bbc0bfb211b8fda38a562c73e52248301061ea26f180b70ff595ec4cb54349"
+hash = "24089db3a04124254a46e6ed9ecde5570160351ca9158500f5908d50ac4bb83d"
 
 [[files]]
 file = "kubejs/assets/lightmanscurrency/models/block/atm_top.json"
-hash = "079b02992a1823c1bf57a5517456680f3684f2d970897735a0913e9f9a27447e"
+hash = "bdf5a6c8e0972f603990b6caffd78226bbe3111c0ec4c821187944be2c35fe1a"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/models/block/auction_stand/oak.json"
+hash = "d99b58ec3c3106365b1031a8e20ca553a5caf22415dea0f789b18d04c4f0b1b4"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/models/block/display_case/white.json"
+hash = "725020e2e101d0f7c229ba5da37d0105c3a885f73f0ae030b8cffbf2fcb77402"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/models/block/large_vending_machine/white_bottom_left.json"
+hash = "0a11aa21e8588355b190969563de03b4dc174e8fd977b2ba36dd91e8c37e5faf"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/models/block/large_vending_machine/white_bottom_right.json"
+hash = "e514cc14dfdfcfcad1fdb6a41f4754149f4598379a76c6c7d12869152a538162"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/models/block/large_vending_machine/white_item.json"
+hash = "63acb8045b7183dbe8ddcd58fbe7be53a9f08364e6e645680c1286a30b9ba198"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/models/block/large_vending_machine/white_top_left.json"
+hash = "5443ece4009750008f009f44bce4f6a56191f106d3bd0915aee979a4bfff263d"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/models/block/large_vending_machine/white_top_right.json"
+hash = "2a278c856a1c9492567996caeae2db35ed976a805e81bbb9afdae5305833386d"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/models/block/terminal.json"
+hash = "2a8fccca9bc9a679259da680121a58d5f83bf7e3e913d69e0646ed881ca9eda8"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/models/block/vending_machine/white_bottom.json"
+hash = "54a70780b8774ff972d9eeaa699405188253fdfd04f3b71e77543d98ff201990"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/models/block/vending_machine/white_item.json"
+hash = "fb503928653183e025914407ff9b29f084ba32fa2e0c2cdb0f932c77ef713e54"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/models/block/vending_machine/white_top.json"
+hash = "1c62536eed21d24ef59194ee8305c5f4f2ecd62862c1a77798a336ff7a444fab"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/models/item/wallet_hip/wallet_base.json"
+hash = "c7be352b1f8c24db40bc55cee6c34a9ca299e5ab756331f0824b8d6bf3491ad6"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/models/item/wallet_hip/wallet_copper.json"
+hash = "d8c3668c7439e22e8ee91562ff526356ffb138895b58e9ec57c078b6ae1438f6"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/models/item/wallet_hip/wallet_diamond.json"
+hash = "3a9aba1921cbceca85466848218fac040d163fa3a4ceec987c878613d4e629d1"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/models/item/wallet_hip/wallet_emerald.json"
+hash = "30321c6480271794ab2151767727976629fcc2cdc461565686658e8a67a4fe58"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/models/item/wallet_hip/wallet_ender_dragon.json"
+hash = "dde553568e27593026c2e1c0042aac7b5eaa6e17142e19a3a26f78b5c22dbda5"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/models/item/wallet_hip/wallet_gold.json"
+hash = "e5478c9e90d2e757c9c4ab431de0eea793c849bb5b8187ff959ed5d160bca51f"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/models/item/wallet_hip/wallet_iron.json"
+hash = "acd479af6ac32ae813a93e796197a2df8ab2ee414212e8d2e605d0281a5a59c3"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/models/item/wallet_hip/wallet_leather.json"
+hash = "b01105c3dfe69f3c24dfdbb84ddbc028f7bb469e474a42eeb6e5812756156b15"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/models/item/wallet_hip/wallet_nether_star.json"
+hash = "f0c945dea8e0b2153090831036fadf0443c1632ba357e12fecbe5f2ebc50786e"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/models/item/wallet_hip/wallet_netherite.json"
+hash = "8ae29060f2cc30e1f5dd6cee320255a7b67e2b2a6ccb5a3ca99f1e85760199a6"
 
 [[files]]
 file = "kubejs/assets/lightmanscurrency/textures/block/atm.png"
-hash = "7423c3191138f4b325df89cfce7759a76b2afd14924d92cb775e8e5a062d00b5"
+hash = "4b772437553f9d6c8920c3830eef01a4fb5b6e4742cb3c535134b42fb6d07c44"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/block/auction_stand/guild.png"
+hash = "3e4be2adbeb636903598b59999f464b7500dc11a5ef01848c3f9d87f133c7e30"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/block/displaycase/guild.png"
+hash = "c2c3377c2d3be867adad2b7b464f478bdb319b5f30d2737e30d7b711b810d202"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/block/large_vending_machine/guild.png"
+hash = "d49cc270ed3ad8978740f99e8d79339cccf4bcb25004e6eba5063dafc5fcd36c"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/block/terminal.png"
+hash = "3a0ecee1cd391e170e0498744d197313459260b9093abbde586cb7db66c503c3"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/block/vending_machine/guild.png"
+hash = "cbf87e2f980804b54e952f215da5bcc7c8e414668e8ce8eee1a029f21458d6a5"
 
 [[files]]
 file = "kubejs/assets/lightmanscurrency/textures/gui/common/container/search_field.png"
@@ -3211,6 +3331,46 @@ hash = "1699034dedfa61606d3fee1d45a1f85b63af98df1c2d6d4bbcc1889b993b8d7d"
 [[files]]
 file = "kubejs/assets/lightmanscurrency/textures/gui/teammanager.png"
 hash = "e74ca89085861d8fad58e9ee3d6848659b9d7b691bdb582edaeb67e7868c2442"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/item/portable_atm.png"
+hash = "85306bb8c339301dcb94849d76452d55a99f5d1e3d75c45190004605b38aa876"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/item/wallet_copper.png"
+hash = "6d73256f87961d71d3b8eb15c40da3bdb296807c52ef2f1895a636bb0375dd68"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/item/wallet_diamond.png"
+hash = "9dcbb519e86173b6a2c7ea421171c1d36367ad0414875f987312929c09925cdf"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/item/wallet_emerald.png"
+hash = "ad679e3500b1aeb07a03d7c1378329e72299d1a315f51dfb138c60100f97d81f"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/item/wallet_ender_dragon.png"
+hash = "e90d9a97488134dc1f7be0e0f26bc5e199563e7856748647835c834120e3e4c2"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/item/wallet_gold.png"
+hash = "7e40fc4090746ff30045d31562dfa3717dbf14bb18078adf92f706a05d07ae4f"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/item/wallet_iron.png"
+hash = "a5e6a1959b0f120115bdb799bc09f10441ee8c51c0ca8cd33fef5f43b7812f75"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/item/wallet_leather.png"
+hash = "25877350973f4f9aef84b5553023492a6d6899ab73001e04966ed86d7d40e15a"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/item/wallet_nether_star.png"
+hash = "79d5cd4400ad79bceba18079ca67f2538c5bf00aef7f4b46e8593bf7745685be"
+
+[[files]]
+file = "kubejs/assets/lightmanscurrency/textures/item/wallet_netherite.png"
+hash = "0288e6f1e79e19d11f4627e43a3a293a80827db35f149dd2d8ae6dfd540173ac"
 
 [[files]]
 file = "kubejs/assets/lionfishapi/lang/zh_tw.json"

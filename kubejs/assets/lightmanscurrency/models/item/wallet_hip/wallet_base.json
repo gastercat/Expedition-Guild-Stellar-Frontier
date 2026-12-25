@@ -1,0 +1,352 @@
+{
+ "textures": {
+  "particle": "#main"
+ },
+ "elements": [
+  {
+   "name": "purse",
+   "from": [
+    0.25,
+    0,
+    -0.5
+   ],
+   "to": [
+    1.75,
+    3.6,
+    4.5
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      0,
+      2,
+      16,
+      14
+     ],
+     "texture": "#main"
+    },
+    "west": {
+     "uv": [
+      16,
+      2,
+      0,
+      14
+     ],
+     "texture": "#main"
+    },
+    "north": {
+     "uv": [
+      1,
+      4,
+      2,
+      5
+     ],
+     "texture": "#main"
+    },
+    "south": {
+     "uv": [
+      1,
+      4,
+      2,
+      5
+     ],
+     "texture": "#main"
+    },
+    "up": {
+     "uv": [
+      1,
+      4,
+      2,
+      5
+     ],
+     "texture": "#main"
+    },
+    "down": {
+     "uv": [
+      1,
+      4,
+      2,
+      5
+     ],
+     "texture": "#main"
+    }
+   }
+  },
+  {
+   "name": "flap",
+   "from": [
+    0,
+    1.8,
+    -0.6
+   ],
+   "to": [
+    2,
+    3.7,
+    4.6
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      0,
+      2,
+      16,
+      8
+     ],
+     "texture": "#main"
+    },
+    "west": {
+     "uv": [
+      16,
+      2,
+      0,
+      8
+     ],
+     "texture": "#main"
+    },
+    "north": {
+     "uv": [
+      1,
+      4,
+      2,
+      5
+     ],
+     "texture": "#main"
+    },
+    "south": {
+     "uv": [
+      1,
+      4,
+      2,
+      5
+     ],
+     "texture": "#main"
+    },
+    "up": {
+     "uv": [
+      1,
+      4,
+      2,
+      5
+     ],
+     "texture": "#main"
+    },
+    "down": {
+     "uv": [
+      1,
+      4,
+      2,
+      5
+     ],
+     "texture": "#main"
+    }
+   }
+  },
+  {
+   "name": "clasp",
+   "from": [
+    -0.15,
+    1.2,
+    1.375
+   ],
+   "to": [
+    2.15,
+    3.3,
+    2.625
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      6,
+      3,
+      10,
+      10
+     ],
+     "texture": "#main"
+    },
+    "west": {
+     "uv": [
+      10,
+      3,
+      6,
+      10
+     ],
+     "texture": "#main"
+    },
+    "north": {
+     "uv": [
+      1,
+      4,
+      2,
+      5
+     ],
+     "texture": "#main"
+    },
+    "south": {
+     "uv": [
+      1,
+      4,
+      2,
+      5
+     ],
+     "texture": "#main"
+    },
+    "up": {
+     "uv": [
+      1,
+      4,
+      2,
+      5
+     ],
+     "texture": "#main"
+    },
+    "down": {
+     "uv": [
+      1,
+      4,
+      2,
+      5
+     ],
+     "texture": "#main"
+    }
+   }
+  },
+  {
+   "name": "loop",
+   "from": [
+    0.6,
+    3.7,
+    0.45
+   ],
+   "to": [
+    1.4,
+    4.3,
+    1.4
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      3,
+      0,
+      6,
+      2
+     ],
+     "texture": "#main"
+    },
+    "west": {
+     "uv": [
+      6,
+      0,
+      3,
+      2
+     ],
+     "texture": "#main"
+    },
+    "north": {
+     "uv": [
+      1,
+      4,
+      2,
+      5
+     ],
+     "texture": "#main"
+    },
+    "south": {
+     "uv": [
+      1,
+      4,
+      2,
+      5
+     ],
+     "texture": "#main"
+    },
+    "up": {
+     "uv": [
+      1,
+      4,
+      2,
+      5
+     ],
+     "texture": "#main"
+    },
+    "down": {
+     "uv": [
+      1,
+      4,
+      2,
+      5
+     ],
+     "texture": "#main"
+    }
+   }
+  },
+  {
+   "name": "loop",
+   "from": [
+    0.6,
+    3.7,
+    2.6
+   ],
+   "to": [
+    1.4,
+    4.3,
+    3.55
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      10,
+      0,
+      13,
+      2
+     ],
+     "texture": "#main"
+    },
+    "west": {
+     "uv": [
+      13,
+      0,
+      10,
+      2
+     ],
+     "texture": "#main"
+    },
+    "north": {
+     "uv": [
+      1,
+      4,
+      2,
+      5
+     ],
+     "texture": "#main"
+    },
+    "south": {
+     "uv": [
+      1,
+      4,
+      2,
+      5
+     ],
+     "texture": "#main"
+    },
+    "up": {
+     "uv": [
+      1,
+      4,
+      2,
+      5
+     ],
+     "texture": "#main"
+    },
+    "down": {
+     "uv": [
+      1,
+      4,
+      2,
+      5
+     ],
+     "texture": "#main"
+    }
+   }
+  }
+ ]
+}
