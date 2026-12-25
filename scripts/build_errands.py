@@ -3,7 +3,8 @@
 
 委託在櫃台的窗口裡接、回報、領獎，任務書看不到（藏法見 `build_contracts.py` 的 `LOCK`）。
 每位 NPC 一條，2 到 3 段；故事出自 `docs/design/13_EGSF_Story.md` §7。獎勵只有星輝幣和
-紀念品，不擋主線（Project Maintainer 2026-12-24 同意大綱）。
+紀念品，不擋主線（Project Maintainer 2026-12-24 同意大綱）。十位 NPC 的最後一段各多給一張
+軍需處折扣券（2026-12-26），每人總共十張；委託不重複，所以不會再有。
 
 這裡決定要做什麼、什麼時候開放、給什麼；說的話在 `kubejs/server_scripts/eg_guild_errands.js`。
 兩邊用「第幾條、第幾段」對起來，改段數要兩邊一起改。
@@ -27,6 +28,8 @@ from build_contracts import CH4, CH5, CH6, COIN, GROUP_ID, LOCK, q  # noqa: E402
 OUT = Path("config/ftbquests/quests/chapters/errands.snbt")
 CHAPTER_ID = "4000000000000009"
 CH2, CH3 = "2A0000000000001D", "3C00000000000001"
+COUPON = "egsf:shop_coupon"      # kubejs/server_scripts/eg_shop_coupon.js
+COUPON_SLOT = 0x4F               # 獎勵 ID 的尾碼，排在其他獎勵後面，已經領過的不受影響
 
 
 def keepsake(item, name, *lore, color="#E8C66A"):
@@ -159,8 +162,11 @@ def build() -> str:
             title = name if len(steps) == 1 else f"{name}（{s}／{len(steps)}）"
             quests.append(quest(accept, f"{title}：接下", icon, "跟櫃台的人聊過才會接下。", [*before, *gate], [task(rid(n, s, 0x10), ("check", "聽完了"))],
                                 [reward(rid(n, s, 0x30 + i), *r) for i, r in enumerate(given[0])] if given else [], s * 3.0, n * 1.5, False))
+            gifts = [reward(rid(n, s, 0x40 + i), *r) for i, r in enumerate(rewards)]
+            if s == len(steps) and n < len(ERRANDS):      # Rei 的茶不算委託
+                gifts.append(reward(rid(n, s, COUPON_SLOT), COUPON, 1))
             quests.append(quest(work, title, icon, desc, [accept], [task(rid(n, s, 0x20 + i), t) for i, t in enumerate(tasks)],
-                                [reward(rid(n, s, 0x40 + i), *r) for i, r in enumerate(rewards)], s * 3.0 + 1.5, n * 1.5, True))
+                                gifts, s * 3.0 + 1.5, n * 1.5, True))
             before = [work]
         finals.append(before[0])
     return ("{\n\tdefault_hide_dependency_lines: false\n\tdefault_quest_shape: \"\"\n\tfilename: \"errands\"\n"
