@@ -8,6 +8,32 @@
 	order_index: 12
 	quest_links: [ ]
 	quests: [{
+		dependencies: ["4F00000000000320", "1A00000000000028"]
+		description: ["變形神兵一把，會永晝和碎星兩種變法。蹲下按 F 換型態，按住 R 開輪盤。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"egsf:triform_sword",tag:{EgTier:"F"}}
+		id: "4F00000000000400"
+		rewards: [{
+			auto: "disabled"
+			command: "egsf_form ch1"
+			elevate_perms: true
+			icon: {Count:1,id:"egsf:triform_sword",tag:{EgTier:"F"}}
+			id: "1A00000000000007"
+			title: "領取變形神兵"
+			type: "command"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "4F00000000002400"
+			title: "由 Rei 發"
+			type: "checkmark"
+		}]
+		title: "變形神兵"
+		x: -1.5d
+		y: 0.0d
+	}, {
 		dependencies: ["4F00000000000320", "1A0000000000002D"]
 		description: ["元素湧現的法術捲軸一張，要在法術抄寫台裝進書裡。"]
 		hide_dependency_lines: true

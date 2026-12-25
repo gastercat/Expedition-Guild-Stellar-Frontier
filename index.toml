@@ -82,7 +82,7 @@ hash = "586b3c8594427a3ab79b79f9988862f390420b6114ce13873abb8a7512c6c0aa"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "a2cca2764d9aea5991d5f0f480aa655407cc033cb0f06f1903c02546598148af"
+hash = "90fc04f1b618921f47ab497d2b2a3fc874030640a8c791ee074c2c8c4c2dd6a4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -98,19 +98,19 @@ hash = "8a3d8f815eb9c279c585550cbd089da9fbc87a36ec0ff60e0a9b65f5398ad7e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "bc94231d33ef0541aa54193314468db6df401585d3fa2f6e2f2884acc995a158"
+hash = "ffa06abe13248380151ad9429a1373eac5e27d14579b03b807eef6611fe96f24"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "bc87658f43377ddebfca46056cb9e573ab7c701b92d159b37b35f06eb6be7d9b"
+hash = "898a1db376632bb51793c8f18200e7ed1e106350f70912b7ecde1c4931dfe96d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "2f143f898f04aa257da2d8f77daaf249927abd40b47cb4f5bb5a90c7be4aebc1"
+hash = "c68f0b68a1072d599c42a080686c8b6327fb1da9de50564187c2fec6dc06a570"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "c8c6814882577924ac1c24d1b71c1ae44d0880419c61a3f3386d7fc73fd2e4f4"
+hash = "61832f024ddeb0f0ac6a8eaf45b15e5e7ace4d003ca8e3fb64fc32439c31ac81"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -130,7 +130,7 @@ hash = "42c3e139d5f435a58524ad19e546d121a485006b4b7cd72e2a01304d5c93c7e2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/class_issue.snbt"
-hash = "c567457a9860ce74e24cf7c40e5a9d9ac0db720a33303595760cd80420a003d3"
+hash = "a2e721b79154ebaeded41fc91910999055e2f4abddf96122c4947c3d1efecdf4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/codex.snbt"
@@ -3334,7 +3334,7 @@ hash = "8e526567a9d3757edaed4e3cc397497d31d5dbb8876a111a1e99c044f914a843"
 
 [[files]]
 file = "kubejs/client_scripts/eg_guild_talk_scene.js"
-hash = "602cc106ab78765c4618c3034a4dbb913491253372f1e4bb8c48dc41429288ec"
+hash = "aa1dd4bca10215d8689eb4287818c3cd6025957cf7552dfa6d6e2b3c306132cc"
 
 [[files]]
 file = "kubejs/client_scripts/eg_lc_simplify.js"
@@ -4834,7 +4834,7 @@ hash = "1c49f410c8b2f10c40223953cf14f2a1ddc921194d56349b46d7dd8c6871abea"
 
 [[files]]
 file = "kubejs/server_scripts/eg_class_desk.js"
-hash = "f4fca2bd8f11949f6cd75d84f3875b5671a9334a3e854b3e089dcb3abfed6d20"
+hash = "b9ce7dd2cc8c3852941430da716181e7735c8ea1953b33026a486047db57be12"
 
 [[files]]
 file = "kubejs/server_scripts/eg_classes.js"
@@ -4881,6 +4881,10 @@ file = "kubejs/server_scripts/eg_falling_star_mods.js"
 hash = "547b31c9f92aa9a7b049e2ea6998d002aac9e2a4e9737f3b2ef3b01fd595c238"
 
 [[files]]
+file = "kubejs/server_scripts/eg_forge_orders.js"
+hash = "265d62140054567229a40d20cfa9dc491e12d15994be171f2965755cdbce74bf"
+
+[[files]]
 file = "kubejs/server_scripts/eg_frost_staff.js"
 hash = "7939575052bd3c95c0ffcee559d33da186a9f4c43902a6edf38294a141f7e5cf"
 
@@ -4922,7 +4926,7 @@ hash = "bc066414c00573e716bf3ff348e26bea40b321a389ec9becad8d04adefcaafb4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_npc.js"
-hash = "fe5ed9fea4d3ed7038472f19c1a45fb88cdf534b4b01f8f1326c233ea17f194d"
+hash = "0fcd7ec666b61eda6886902a8a63d4c9ee264548d60f06be61e73fe286b3d71a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_rei_hello.js"
@@ -5054,7 +5058,7 @@ hash = "90802924e12cd29063bbdb20fc0429b6df73f27082c49d76be9234b4f1393836"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_quests.js"
-hash = "0c7ab78db1ae9d4701979a00c8db150c47b389bf5f8027f646de09f8af20e035"
+hash = "eaef51cb4bf548535e6885db594c97454452d587816743c4dc5e6489bb17bb3e"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_shoot.js"

@@ -1,0 +1,241 @@
+// Expedition Guild: what the old master forges at the counter
+//
+// The forging quests of Chapters 3 to 6 were buttons in the quest book. Now the
+// book keeps one quest for each step of the story and the forging is done here
+// (Project Maintainer, 2026-12-25): choose a piece, see what it takes and what of
+// it is in the bag, have it made. Only what the player's class can use is listed.
+//
+// - The prices are taken by what took them before: the functions in
+//   data/egsf/functions/forge and vqDo (eg_vanguard_forms_quests.js). They check
+//   again, take all or nothing and say what is missing. What stands here under
+//   `ways` is only shown: change a price in both places.
+// - Whoever has something made gets the entity tag eg.forged.<key>. The quests in
+//   the book wait for it with a gamestage task, so they tick themselves off for
+//   the whole team (see eg_classes.js for the tags).
+//
+// eg_guild_npc.js calls foRows, foClick, foBack, foHead and foPages for the
+// counter of the forge. talk.pick: 'orders' (all of them), 'order:<key>' (one).
+//
+// Sources: as eg_guild_npc.js and eg_class_desk.js.
+
+const FO_COUNTER = 'egsf:guild_counter_forge'
+const FO_ROW = 1600                     // opens the list
+const FO_MAKE = 1601
+const FO_ORDER = 1610                   // + the place in FO_ORDERS
+const FO_MATERIAL = 1690                // a line that only shows
+const FO_TAG = 'eg.forged.'
+const FO_GUN = 'tacz:modern_kinetic_gun'
+
+function foGun(gun) {
+  return [FO_GUN, `{GunId:"${gun}"}`]
+}
+
+// What is needed: { any: [[id, tag]], count, name }. Without a name the client
+// writes the item's own. weapon: the transforming weapon, in whatever form.
+const FO_WEAPON = { weapon: true, any: [['egsf:triform_sword', '']], count: 1, name: '變形神兵' }
+const FO_CH5_GUN = { any: [foGun('tacz:svd'), foGun('tacz:sks_tactical'), foGun('tacz:scar_mk20')], count: 1, name: 'SVD、SKS 或 SCAR Mk 20' }
+const FO_ASSAULT = { any: [foGun('egsf:thunder_assault')], count: 1, name: '霆鳴（換線）' }
+const FO_MARKSMAN = { any: [foGun('egsf:thunder_marksman')], count: 1, name: '天罰（換線）' }
+const FO_BOW = { any: [['iceandfire:dragonbone_bow', '{CustomModelData:1,EgGear:"thunder_bow"}']], count: 1, name: '雷弦（換線）' }
+const FO_STAFF = { any: [['irons_spellbooks:pyrium_staff', ''], ['irons_spellbooks:ice_staff', ''], ['irons_spellbooks:lightning_rod', '']], count: 1, name: '第 4 章的元素法杖' }
+
+function foOf(id, count) {
+  return { any: [[id, '']], count: count, name: '' }
+}
+
+const FO_FIRE = 'iceandfire:dragonsteel_fire_ingot'
+const FO_ICE = 'iceandfire:dragonsteel_ice_ingot'
+const FO_THUNDER = 'iceandfire:dragonsteel_lightning_ingot'
+const FO_BONE = 'iceandfire:dragonbone'
+
+// key: of the tag. after: the quest that opens it. job: of VQ_JOBS, else run. ways:
+// the materials, the first way that can be paid is the one that is taken.
+const FO_ORDERS = [
+  { key: 'ch3', chapter: '第 3 章', of: 'vanguard', name: '鱗粉淬鍊', icon: ['egsf:triform_greatsword', '{EgTier:"D"}'], after: '3C00000000000001', job: 'ch3',
+    tip: '把 Naga 的鱗粉抹進變形神兵的接縫，砍起來重得多。附魔、詞綴和寶石都會留著。', ways: [[FO_WEAPON, foOf('twilightforest:naga_scale', 4)]] },
+  { key: 'ch4', chapter: '第 4 章', of: 'vanguard', name: '裂隙灌注', icon: ['egsf:triform_twin', '{EgTier:"D"}'], after: '4D00000000000001', job: 'ch4',
+    tip: '傷害往上跳一大截，還會多一種型態：晨昏，一金一紫的雙劍。', ways: [[FO_WEAPON, foOf('invmod:rift_flux', 4)]] },
+  { key: 'ch5', chapter: '第 5 章', of: 'vanguard', name: '屠龍重鍛', icon: ['egsf:triform_greatsword', '{EgTier:"D"}'], after: '5A00000000000025', job: 'ch5',
+    tip: '整把拆開、灌滿裂隙通量再裝回去，專門對付龍鱗。', ways: [[FO_WEAPON, foOf('invmod:rift_flux', 6)]] },
+  { key: 'ch5_dragon', chapter: '第 5 章', of: 'vanguard', name: '燎原', icon: ['egsf:triform_chain', '{EgTier:"C"}'], after: '222D5CC7873F2922', job: 'ch5_dragon',
+    tip: '龍骨串成的鎖鏈刃，砍到什麼，什麼就著火。武器升到 C 級，另外送一台變形配置台。', ways: [[FO_WEAPON, foOf(FO_BONE, 8)]] },
+  { key: 'ch5_dragon', chapter: '第 5 章', of: 'gunner', name: '日冕軍令 · 貫日', icon: foGun('egsf:corona_decree'), after: '222D5CC7873F2922', run: 'ch5_corona_decree',
+    tip: '公會的第一把全自動步槍。每分鐘 550 發，一發 17 點、無視一半護甲，打中的東西會燒 4 秒。槍上的寶石會退回來。', ways: [[FO_CH5_GUN, foOf(FO_BONE, 8)]] },
+  { key: 'ch5_dragon', chapter: '第 5 章', of: 'arcanist', name: '日冕聖裁 · 焚天', icon: ['egsf:corona_judgment', ''], after: '222D5CC7873F2922', run: 'ch5_corona_judgment',
+    tip: '法術強度 +12%、火系法術強度 +15%，詠唱時間和冷卻各 -10%。', ways: [[FO_STAFF, foOf(FO_BONE, 8)]] },
+  { key: 'ch6', chapter: '第 6 章', of: 'vanguard', name: '星焰', icon: ['egsf:triform_banner', '{EgTier:"C"}'], after: '6D10000000000005', job: 'ch6',
+    tip: '戰旗槍。插旗後 15 格內的隊友傷害更高、受傷更少，還會慢慢回血。打好之後就刻得上前鋒的星紋。', ways: [[FO_WEAPON, foOf(FO_FIRE, 2)]] },
+  { key: 'ch6', chapter: '第 6 章', of: 'gunner', name: '突擊線：霆鳴', icon: foGun('egsf:thunder_assault'), after: '6D1000000000000B', run: 'ch6_thunder_assault',
+    tip: '全自動，傷害 18、射速 600、彈匣 25 發，每 8 秒放一道連鎖閃電。日冕軍令不收。從另外兩條線換過來只要 1 錠。',
+    ways: [[{ any: [foGun('tacz:m16a4')], count: 1, name: '第 4 章的 M16A4' }, foOf(FO_THUNDER, 2)], [FO_MARKSMAN, foOf(FO_THUNDER, 1)], [FO_BOW, foOf(FO_THUNDER, 1)]] },
+  { key: 'ch6', chapter: '第 6 章', of: 'gunner', name: '精準線：天罰', icon: foGun('egsf:thunder_marksman'), after: '6D1000000000000B', run: 'ch6_thunder_marksman',
+    tip: '半自動狙擊，一發 32 傷害、彈匣 6 發，打天上飛的傷害再 ×1.5。從另外兩條線換過來只要 1 錠。',
+    ways: [[FO_CH5_GUN, foOf(FO_THUNDER, 2)], [FO_ASSAULT, foOf(FO_THUNDER, 1)], [FO_BOW, foOf(FO_THUNDER, 1)]] },
+  { key: 'ch6', chapter: '第 6 章', of: 'gunner', name: '弓線：雷弦', icon: FO_BOW.any[0], after: '6D1000000000000B', run: 'ch6_thunder_bow',
+    tip: '重弓，力量 IV、無限，拉滿的傷害是普通弓的 6 倍，拿著走路慢 15%。會收走背包裡第一把弓或十字弓，附魔過的先收好。換線只要 1 錠。',
+    ways: [[{ any: [['minecraft:bow', ''], ['minecraft:crossbow', '']], count: 1, name: '弓或十字弓' }, foOf(FO_THUNDER, 2)], [FO_ASSAULT, foOf(FO_THUNDER, 1)], [FO_MARKSMAN, foOf(FO_THUNDER, 1)]] },
+  { key: 'ch6', chapter: '第 6 章', of: 'arcanist', name: '霜淵聖諭 · 凜冬', icon: ['egsf:ice_dragonsteel_staff', ''], after: '6D10000000000008', run: 'ch6_ice_staff',
+    tip: '法術強度 +18%、冰系法術強度 +20%、詠唱和冷卻各 -12%。用法術書施法時會炸開一圈冰霜波。火系的加成就沒了。', ways: [[foOf('egsf:corona_judgment', 1), foOf(FO_ICE, 2)]] },
+  { key: 'dragon_soul_boots', chapter: '第 6 章', of: '', name: '曜星龍魂靴', icon: ['egsf:dragon_soul_boots', ''], after: '6D10000000000008', run: 'ch6_dragon_soul_boots',
+    tip: '三個職業都能穿。穿滿四件受到的傷害少 15%，再照職業加成。弄丟了可以再打。', ways: [[foOf(FO_FIRE, 1), foOf(FO_ICE, 1)]] },
+  { key: 'dragon_soul_leggings', chapter: '第 6 章', of: '', name: '曜星龍魂護腿', icon: ['egsf:dragon_soul_leggings', ''], after: '6D1000000000000B', run: 'ch6_dragon_soul_leggings',
+    tip: '剛打好的前十分鐘不要碰門把。穿滿四件才有套裝效果。', ways: [[foOf(FO_FIRE, 1), foOf(FO_THUNDER, 1)]] },
+  { key: 'dragon_soul_helmet', chapter: '第 6 章', of: '', name: '曜星龍魂盔', icon: ['egsf:dragon_soul_helmet', ''], after: '6D10000000000011', run: 'ch6_dragon_soul_helmet',
+    tip: '左邊那道火要焰魔的才燒得出來。焰魔一次掉 3 個焰魔錠，隊友可以分。', ways: [[foOf(FO_ICE, 1), foOf(FO_THUNDER, 1), foOf('cataclysm:ignitium_ingot', 1)]] },
+  { key: 'dragon_soul_chestplate', chapter: '第 6 章', of: '', name: '曜星龍魂鎧', icon: ['egsf:dragon_soul_chestplate', ''], after: '6D10000000000013', run: 'ch6_dragon_soul_chestplate',
+    tip: '胸口那顆星亮起來，就代表它認得你的職業了。動力熔岩電池是獄髓巨獸掉的。', ways: [[foOf(FO_FIRE, 1), foOf(FO_ICE, 1), foOf(FO_THUNDER, 1), foOf('cataclysm:lava_power_cell', 4)]] },
+  { key: 'engraving', chapter: '第 6 章', of: 'any', name: '拼星紋', icon: ['egsf:engraving_shard', ''], after: '6D10000000000015', run: 'engraving_exchange',
+    tip: '拼成一枚自己職業的星紋，兩種裡隨機一種，不能指定。', ways: [[foOf('egsf:engraving_shard', 25)]] }
+]
+const FO_DONE = ['「……好了。拿穩。」', '「趁熱揮兩下，我聽。」', '「行。這一件，我放心讓你帶出去。」']
+// The weapon's steps (VQ_JOBS) and the tag each stands for, for who had them before.
+const FO_STEPS = [[4, 'ch3'], [5, 'ch4'], [6, 'ch5'], [7, 'ch5_dragon'], [8, 'ch6']]
+
+// ---- what is in the bag
+function foIs(stack, kind) {
+  if (stack.isEmpty() || String(stack.id) !== kind[0]) return false
+  const asked = kind[1].match(/(GunId|EgGear):"([^"]+)"/)
+  return !asked || (!!stack.nbt && String(stack.nbt.getString(asked[1])) === asked[2])
+}
+
+function foHave(player, need) {
+  if (need.weapon) return vgWeapon(player) ? 1 : 0
+  const inventory = player.getInventory()
+  let count = 0
+  for (let i = 0; i < inventory.getContainerSize(); i++) {
+    if (need.any.some(kind => foIs(inventory.getItem(i), kind))) count += inventory.getItem(i).getCount()
+  }
+  return count
+}
+
+function foPaid(player, way) {
+  return way.every(need => foHave(player, need) >= need.count)
+}
+
+// The way that can be paid, else the one whose old piece is there, else the first.
+function foWay(player, order) {
+  return order.ways.filter(way => foPaid(player, way))[0] || order.ways.filter(way => foHave(player, way[0]) > 0)[0] || order.ways[0]
+}
+
+// ---- which orders
+// A weapon is raised once; what one learned is known from the forms.
+function foOver(player, order) {
+  const job = order.job ? VQ_JOBS[order.job] : null
+  if (!job || (job.learn || []).some(form => !vqKnows(player, form))) return false
+  const stack = vgWeapon(player)
+  return (stack ? vgStep(stack) : vqReached(player)) >= job.step
+}
+
+function foFor(player, order) {
+  const now = cdNow(player)
+  return !order.of || (!!now && (order.of === 'any' || order.of === now.id))
+}
+
+function foMay(player, data, order) {
+  return foFor(player, order) && data.isCompleted(npcQuest(order.after)) && !foOver(player, order)
+}
+
+// [{ order, index }], the newest chapter first.
+function foOpen(player, data) {
+  return FO_ORDERS.map((order, index) => ({ order: order, index: index })).filter(entry => foMay(player, data, entry.order)).reverse()
+}
+
+// ---- what the window lists
+function foPage(talk) {
+  return talk.kind === FO_COUNTER && talk.pick.indexOf('order') === 0
+}
+
+function foHead(player, talk, data) {
+  if (talk.kind !== FO_COUNTER) return []
+  const open = foOpen(player, data)
+  const ready = open.filter(entry => foPaid(player, foWay(player, entry.order))).length
+  return open.length > 0 ? [cdRow(FO_ROW, '打造', 'minecraft:anvil', ready > 0 ? `${ready} 件材料齊了` : `${open.length} 件可以打`, { errand: 1, have: ready > 0 ? 1 : 0, tip: '你的職業現在能打、能強化的東西。點進去看材料還差什麼。' })] : []
+}
+
+function foOrderRow(player, entry) {
+  const order = entry.order
+  const short = foWay(player, order).filter(need => foHave(player, need) < need.count).length
+  return cdRow(FO_ORDER + entry.index, order.name, order.icon[0], `${order.chapter}　${short > 0 ? `還差 ${short} 樣` : '材料齊了'}`, { tag: order.icon[1], tip: order.tip, have: short > 0 ? 0 : 1 })
+}
+
+function foNow(talk) {
+  const at = Number(talk.pick.slice(6))
+  return talk.pick.indexOf('order:') === 0 ? FO_ORDERS[at] : null
+}
+
+function foOrderRows(player, order) {
+  const way = foWay(player, order)
+  const ready = foPaid(player, way)
+  return [cdRow(FO_MAKE, ready ? `打造：${order.name}` : order.name, order.icon[0], '', { line: 1, errand: 1, tag: order.icon[1], tip: order.tip, side: ready ? '開打' : '材料不夠', have: ready ? 1 : 0 })]
+    .concat(way.map(need => {
+      const kind = need.any.filter(one => foHave(player, { any: [one] }) > 0)[0] || need.any[0]
+      const have = foHave(player, need)
+      return cdRow(FO_MATERIAL, need.name, kind[0], '', { line: 1, tag: kind[1], side: `${have} / ${need.count}`, have: have >= need.count ? 1 : 0 })
+    }))
+}
+
+function foRows(player, talk, data) {
+  const order = foNow(talk)
+  return order ? foOrderRows(player, order) : foOpen(player, data).map(entry => foOrderRow(player, entry))
+}
+
+// For the book: a line that only shows is no link.
+function foPages(player, head, talk, data) {
+  if (!foNow(talk)) return cdPages(player, head, talk, data, foRows(player, talk, data))
+  return [[''].concat(head, [npcText('\n'), npcLink('▶ 返回', 'home', '回到上一層')], foRows(player, talk, data).reduce((all, row) => all.concat([npcText('\n'),
+    row.index === FO_MAKE ? npcLink(`▶ ${row.name}`, `give ${row.index}`, row.tip) : row.name ? npcText(`　${row.name}`) : npcText('　', { extra: [{ translate: String(Item.of(row.icon).getDescriptionId()) }] }),
+    npcText(` ${row.side}`, { color: row.have ? 'dark_green' : 'dark_gray' })]), []))]
+}
+
+// ---- a click
+function foSaid(text, face) {
+  return { text: text, face: face || '' }
+}
+
+function foClick(player, talk, index) {
+  const data = npcData(player)
+  if (talk.kind !== FO_COUNTER) return null
+  if (index === FO_MATERIAL) return foSaid('「那是材料，不是鈴。按上面那一列。」')
+  if (index === FO_MAKE) return foMake(player, talk, data, foNow(talk))
+  if (index === FO_ROW) {
+    talk.pick = 'orders'
+    return foSaid('「現在能打的都在這。先看材料，再開口。」')
+  }
+  const order = FO_ORDERS[index - FO_ORDER]
+  if (!order || !foMay(player, data, order)) return null
+  talk.pick = 'order:' + (index - FO_ORDER)
+  return foSaid(foPaid(player, foWay(player, order)) ? '「材料對了。要打就按下去，打下去就不能反悔。」' : '「還差幾樣。湊齊再來，爐子不會跑。」')
+}
+
+function foMake(player, talk, data, order) {
+  if (!order || !foMay(player, data, order)) return null
+  if (!foPaid(player, foWay(player, order))) return foSaid('「材料不夠，我不敲空氣。」')
+  if (!foRun(player, order)) return foSaid('「……不對。東西你先收著，我再看一次圖。」')
+  cdRun(player, `tag @s add ${FO_TAG}${order.key}`)
+  talk.pick = foOpen(player, data).length > 0 ? 'orders' : ''
+  return foSaid(FO_DONE[Math.floor(Math.random() * FO_DONE.length)], 'listen')
+}
+
+// Whether it was made.
+function foRun(player, order) {
+  if (order.job) return vqDo(player, order.job) === 1
+  cdRun(player, 'scoreboard players set @s eg_qm_ok 0')
+  cdRun(player, `function egsf:forge/${order.run}`)
+  if (player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} if score @s eg_qm_ok matches 1..`) === 0) return false
+  cdRun(player, 'playsound minecraft:block.anvil.use player @s ~ ~ ~ 0.6 0.9')
+  return true
+}
+
+function foBack(talk) {
+  if (!foPage(talk)) return false
+  talk.pick = foNow(talk) ? 'orders' : ''
+  return true
+}
+
+// Who had the weapon raised in the book before gets the quests ticked off too.
+function foRemember(player) {
+  const reached = vqReached(player)
+  FO_STEPS.filter(step => reached >= step[0]).forEach(step => { if (!player.getTags().contains(FO_TAG + step[1])) player.addTag(FO_TAG + step[1]) })
+}
+
+PlayerEvents.loggedIn(event => npcGuard('forged', () => foRemember(event.player)))

@@ -19,6 +19,7 @@ const GT_WIDE = 176
 const GT_SAY = { top: -112, high: 54 }
 const GT_ROW = { top: -50, high: 27, step: 31, count: 4 }
 const GT_CARD = { top: -50, high: 40, step: 43, count: 3 }   // rows of three lines: the classes at the reception
+const GT_LINES = { top: -50, high: 22, step: 25, count: 5 }  // rows of one line: a piece and what it takes
 const GT_BUTTON = { top: 80, high: 18 }
 const GT_TIP = { left: -188, bottom: 98, wide: 176 }   // what the order under the mouse is about, below the face
 const GT_LINE = 162                     // width of a line of speech
@@ -157,7 +158,8 @@ function gtMouse(mc) {
 }
 
 function gtGrid() {
-  return gtState.talk.rows.length > 0 && gtState.talk.rows[0].card ? GT_CARD : GT_ROW
+  const first = gtState.talk.rows[0] || {}
+  return first.card ? GT_CARD : first.line ? GT_LINES : GT_ROW
 }
 
 function gtPages() {
@@ -286,8 +288,9 @@ function gtDrawRow(graphics, mc, row, i, mouse, grown) {
   gtMoved(graphics, i + 1, grown, () => {
     gtPlate(graphics, GT_LEFT, y, GT_WIDE, grid.high, here ? GT_PLATE_HOVER : row.errand ? GT_PLATE_ERRAND : GT_PLATE, here || row.errand ? GT_EDGE_HOVER : wait > 0 ? GT_EDGE_DIM : GT_EDGE)
     gtItem(graphics, row.icon, GT_LEFT + 6, y + (grid.high - 17) / 2, 1, row.tag)
-    gtText(graphics, mc, gtName(row), GT_LEFT + 28, y + 5, wait > 0 ? GT_GRAY : row.errand ? GT_GOLD : GT_WHITE)
-    gtText(graphics, mc, gtRowNote(row, wait, here), GT_LEFT + 28, y + 15, wait > 0 ? GT_GRAY : ready && !row.card ? GT_GREEN : GT_GRAY)
+    gtText(graphics, mc, gtName(row), GT_LEFT + 28, y + (row.line ? 7 : 5), wait > 0 ? GT_GRAY : row.errand ? GT_GOLD : GT_WHITE)
+    if (row.line) gtText(graphics, mc, row.side, GT_LEFT + GT_WIDE - 7 - gtWidth(graphics, mc, row.side), y + 7, ready ? GT_GREEN : GT_GRAY)
+    else gtText(graphics, mc, gtRowNote(row, wait, here), GT_LEFT + 28, y + 15, wait > 0 ? GT_GRAY : ready && !row.card ? GT_GREEN : GT_GRAY)
     if (row.card) gtText(graphics, mc, row.more, GT_LEFT + 28, y + 26, ready ? GT_GREEN : GT_GRAY)
     row.pay.forEach((pay, k) => gtDrawPay(graphics, mc, pay, GT_LEFT + GT_WIDE - 40 - k * 36, y + 5))
   })

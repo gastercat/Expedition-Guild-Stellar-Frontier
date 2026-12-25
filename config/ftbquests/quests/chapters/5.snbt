@@ -388,31 +388,17 @@
 		x: 0.0d
 		y: 3.6d
 	}, {
-		can_repeat: true
 		dependencies: ["5A00000000000025"]
-		description: ["龍鱗比死者之王的骨頭硬多了，現在這把還敲不太動。鍛造部要把它整把拆開、灌滿裂隙通量再裝回去。帶著武器和 6 個裂隙通量過來。老師傅保證零件一個都不會少，雖然他上次也是這樣說的。", "東西放在自己背包裡，打勾之後按領取，材料從你身上收。少了哪樣都不會收。隊上每個前鋒都要各自來一趟。"]
+		description: ["龍鱗比死者之王的骨頭硬多了，現在這把還敲不太動。鍛造部要把它整把拆開、灌滿裂隙通量再裝回去。帶著武器和 6 個裂隙通量過來。老師傅保證零件一個都不會少，雖然他上次也是這樣說的。", "&6打造找老師傅：點鍛造部櫃台，選「打造」，他會列出材料還差什麼。&r", "隊上每個前鋒都要各自打一次。"]
 		icon: {Count:1,id:"egsf:triform_greatsword",tag:{EgTier:"D"}}
 		id: "5A00000000000021"
-		rewards: [{
-			auto: "disabled"
-			command: "egsf_form ch5"
-			elevate_perms: true
-			icon: {Count:1,id:"egsf:triform_greatsword",tag:{EgTier:"D"}}
-			id: "5F00000000000002"
-			title: "交 6 個裂隙通量給鍛造部"
-			type: "command"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
-			id: "5F00000000000003"
-			stage: "eg.class.vanguard"
-			title: "公會認證：前鋒"
+			id: "4F00000000002503"
+			stage: "eg.forged.ch5"
+			title: "變形神兵：屠龍重鍛"
 			type: "gamestage"
-		}, {
-			id: "5F00000000000004"
-			title: "武器和通量都帶在身上了"
-			type: "checkmark"
 		}]
 		title: "鍛造部：屠龍重鍛"
 		x: -2.5d
@@ -650,93 +636,21 @@
 		x: 3.5d
 		y: 1.2d
 	}, {
-		can_repeat: true
 		dependencies: ["222D5CC7873F2922"]
-		description: ["火龍倒下的那一刻，奧術院的人說杖都在發燙。把你的元素法杖（熾金、冰霜、雷霆哪一根都可以）和 8 根龍骨交給鍛造部，他們會用龍骨做杖身、金冕做杖頭，打出公會自己的法杖：日冕聖裁 · 焚天。法術強度 +12%、火系法術強度 +15%，詠唱時間和冷卻各 -10%。龍心照樣掛在牆上，不用交。", "", "東西放在自己背包裡，打勾之後按領取，鍛造部會收一根法杖和 8 根龍骨。少了哪樣都不會收。杖弄丟了可以再來打一把，材料照收。"]
-		icon: "egsf:corona_judgment"
-		id: "5A00000000000034"
-		rewards: [{
-			command: "function egsf:forge/ch5_corona_judgment"
-			elevate_perms: true
-			icon: "egsf:corona_judgment"
-			id: "6E0000000000055B"
-			title: "交法杖和龍骨給鍛造部"
-			type: "command"
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "6E00000000000557"
-			stage: "eg.class.arcanist"
-			title: "公會認證：奧術師"
-			type: "gamestage"
-		}, {
-			id: "6E00000000000558"
-			title: "法杖和龍骨都帶在身上了"
-			type: "checkmark"
-		}]
-		title: "奧術院：日冕聖裁"
-		x: 5.0d
-		y: 1.2d
-	}, {
-		can_repeat: true
-		dependencies: ["222D5CC7873F2922"]
-		description: ["火龍一倒，鍛造部的爐子就沒熄過。帶一把第 5 章的槍（SVD、SKS Tactical、SCAR Mk 20 哪一把都行）和 8 根龍骨過來，他們拿龍骨做槍托、把熔岩封進槍身的裂縫，打出公會的第一把全自動步槍：日冕軍令 · 貫日。每分鐘 550 發，一發 17 點、無視一半護甲，打中的東西會燒 4 秒。", "", "東西放在自己背包裡，打勾之後按領取，鍛造部會收一把槍和 8 根龍骨。少了哪樣都不會收。槍弄丟了可以再來打一把，材料照收。"]
-		icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunId:"egsf:corona_decree"}}
+		description: ["火龍一倒，鍛造部的爐子就沒熄過。龍骨有了，老師傅要替三個職業各打一件公會自己的神兵，每件 8 根龍骨，再加上你手上那把舊的。", "", "前鋒：變形神兵學會新的變法 &l燎原&r，龍骨串成的鎖鏈刃，砍到什麼，什麼就著火；右鍵甩兩圈，第一圈點燃，第二圈引爆。另外送一台&l變形配置台&r：武器一次只帶得了四種型態，拿著它點配置台，挑要帶哪四個。", "銃士：帶一把第 5 章的槍，換 &l日冕軍令 · 貫日&r，公會的第一把全自動步槍，每分鐘 550 發，打中的東西會燒 4 秒。", "奧術師：帶一根元素法杖（熾金、冰霜、雷霆都可以），換 &l日冕聖裁 · 焚天&r，法術強度 +12%、火系再 +15%。龍心照樣掛在牆上，不用交。", "", "&6打造找老師傅：點鍛造部櫃台，選「打造」，他會列出材料還差什麼。&r", "鎖鏈柄的內側多了一行小字。老師傅說是照七年前的舊圖刻的，沒有解釋是刻給誰的。"]
+		icon: "iceandfire:dragonbone"
 		id: "5A00000000000036"
-		rewards: [{
-			command: "function egsf:forge/ch5_corona_decree"
-			elevate_perms: true
-			icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunId:"egsf:corona_decree"}}
-			id: "6E00000000000580"
-			title: "交槍和龍骨給鍛造部"
-			type: "command"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
-			id: "6E00000000000581"
-			stage: "eg.class.gunner"
-			title: "公會認證：銃士"
+			id: "4F00000000002504"
+			stage: "eg.forged.ch5_dragon"
+			title: "打好一件龍骨神兵"
 			type: "gamestage"
-		}, {
-			id: "6E00000000000582"
-			title: "槍和龍骨都帶在身上了"
-			type: "checkmark"
 		}]
-		title: "鍛造部：日冕軍令"
+		title: "鍛造部：龍骨神兵"
 		x: 5.0d
 		y: -1.2d
-	}, {
-		can_repeat: true
-		dependencies: ["222D5CC7873F2922"]
-		description: ["火龍是前鋒扛下來的，鍛造部記得。帶著變形神兵和 8 根龍骨過來，他們拿龍骨串成鎖鏈，教它一種新的變法。&l燎原&r是鎖鏈刃：砍到什麼，什麼就著火；右鍵甩兩圈，第一圈點燃，第二圈引爆。武器本身也跟著升到 C 級，換上新的光。", "", "另外送你一台&l變形配置台&r。武器一次只帶得了四種型態，而你學到第五種了。拿著它點配置台，挑要帶哪四個。", "東西放在自己背包裡，打勾之後按領取，材料從你身上收。少了哪樣都不會收。隊上每個前鋒都要各自來一趟。", "鎖鏈柄的內側多了一行小字。老師傅說是照七年前的舊圖刻的，沒有解釋是刻給誰的。"]
-		icon: {Count:1,id:"egsf:triform_chain",tag:{EgTier:"C"}}
-		id: "5A00000000000037"
-		rewards: [{
-			auto: "disabled"
-			command: "egsf_form ch5_dragon"
-			elevate_perms: true
-			icon: {Count:1,id:"egsf:triform_chain",tag:{EgTier:"C"}}
-			id: "6E00000000000583"
-			title: "交 8 根龍骨給鍛造部"
-			type: "command"
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "6E00000000000584"
-			stage: "eg.class.vanguard"
-			title: "公會認證：前鋒"
-			type: "gamestage"
-		}, {
-			id: "6E00000000000585"
-			title: "武器和龍骨都帶在身上了"
-			type: "checkmark"
-		}]
-		title: "鍛造部：燎原"
-		x: 6.5d
-		y: 1.5d
 	}, {
 		can_repeat: true
 		dependencies: ["5A00000000000001"]
