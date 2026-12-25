@@ -1,6 +1,7 @@
 // Expedition Guild: the 斷杖 (docs/design/11 §13). PROTOTYPE, test branch only.
 //
-// 霜淵聖諭 · 凜冬 stands in for it. Sneak and right-click at an enemy: God Wand's
+// The item: startup_scripts/eg_broken_staff_item.js; how it looks and moves:
+// client_scripts/eg_broken_staff_model.js. Sneak and right-click at an enemy: God Wand's
 // Silent Gate opens, cast by the player, so its camera takes over.
 //
 //   tick 0-480    the gate comes down and opens; the caster cannot move
@@ -32,7 +33,7 @@
 //   because Cataclysm's bosses cap a single hit.
 
 const BS = {
-  staff: 'egsf:ice_dragonsteel_staff',   // stands in for the broken staff
+  staff: 'egsf:broken_staff',
   range: 48,
   beam: 35,           // must be gateBeamDamage in config/godwand-server.json
   strike: 11000,      // on the main target, times spell power

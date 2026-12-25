@@ -145,6 +145,7 @@ const WP_STAFF_CHAPTER = {
   'egsf:soul_lantern': 5,  // the Arcanist's boss weapon (docs/design/11 §6)
   'egsf:ice_dragonsteel_staff': 6,
   'egsf:prowler_turret': 6,  // the Arcanist's Ch6 boss weapon (docs/design/11 §6)
+  'egsf:broken_staff': 11,  // S (docs/design/11 §13): after the last battle of Ch10
   'irons_spellbooks:blood_staff': 6  // stolen arms rare pool
 }
 // Armor set prefix -> chapter, per class. Items are <prefix>_<slot>.
@@ -245,6 +246,7 @@ const WP_SPELL_CHAPTER = {
   'irons_spellbooks:lightning_lance': 4, 'irons_spellbooks:cone_of_cold': 4, 'irons_spellbooks:fortify': 4,
   'irons_spellbooks:thunderstorm': 5,
   'egsf:burning_city': 6, 'egsf:hell_quake': 6,
+  'egsf:broken_staff': 11,
   'egsf:prowler_turret': 6  // no spell, but it deals its damage from a script in the same way
 }
 

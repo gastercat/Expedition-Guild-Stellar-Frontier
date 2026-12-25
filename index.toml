@@ -354,11 +354,11 @@ hash = "c59d21d0ba5648ec7fc2c7c9d17cbaffc826d4fbb49d4f6cc14c4bc87df0dcd5"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "b2d01c70860e4284617ea5e43e52cdb6d156eede67e64720b3a84488d4202704"
+hash = "beb43569dd580bdde6e10d9720f9f4d283f5b7784db6fa353f679b83b2889615"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "c0e0f4268e87839cd09655acf8a5920eea46d5b9ed40233a54215572ad29359f"
+hash = "598089da8ef6efc85a7e8a7d0a8acac3910ab0717d6eba1d1e3811b9180a388c"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_counter_appraisal_model.json"
@@ -411,6 +411,154 @@ hash = "50850096fa86e3e916a89888d7f2a0d45506e616234c153ba53e16e12494910b"
 [[files]]
 file = "kubejs/assets/egsf/models/block/transform_bench_model.json"
 hash = "7390a78aa3572915e3474f6374b363399d3a4e99854918ec336e1135410343fb"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/broken_staff.mtl"
+hash = "e19f6785a1830eecc7549f9374fba6b0b07b6e4a03c219c359b00fd83b62f9aa"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/broken_staff.obj"
+hash = "af4337541f2e42249bf48e58b5f3480a7e3634f4fa4d819664d0c5af1792ca4e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/crown.json"
+hash = "bfcf639ed7404a98687b438f9a649b19d984a72a979e0d04bd5db8a30276f190"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/glass_crown.json"
+hash = "e36b2afc2183d334950bd22dfb43791ab1318b8e401b48b67d02624862d2f95d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/glass_shrine.json"
+hash = "636c8ed46f61e71102fda4a72971aff5a71de088545843b9b13426f477664513"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/glass_staff.json"
+hash = "610b0ac9ce2709b0313a61d40531351b8ce7066fc1148eccb8d82a81dda7414b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/glass_tower_big_l.json"
+hash = "772639a4db40c72415370f946271a9dccd8b79bcf37266daced2b764acde382e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/glass_tower_big_r.json"
+hash = "06f07a13325f095e8613fa042260c9aa9e5aa568e0f86fa52d89332e363f9ceb"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/glass_tower_small_l.json"
+hash = "89dd83e26409499f8952bd28741d83e6330baf4d5d6362a2a6e1ccc3b53ef3ce"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/glass_tower_small_r.json"
+hash = "e38aefbd4f26b9b40c3cad60f5eee2df5a79634c28c831e0965de91c02d2e5ab"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/glass_wing_l.json"
+hash = "cda85e9381ca4f8d6e05433a9831d932b18745fde57aff4aa737338ea5fd00e6"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/glass_wing_r.json"
+hash = "c3018da4625c208599209a932b0dc1738ea7c682f35fd08789bda55845c03adb"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/light_back.json"
+hash = "672ca9d8aaf8bb5c5a61fd1eaff5d67b5d666411f62d478e884eea42eb4aa7c2"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/light_foot.json"
+hash = "f5923a3133d9908cd253e551564c0dde1256685d724f28f439f736376aa121a1"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/light_paths.json"
+hash = "08b51638f26c252feca0d4d8baa252fddb018e216f464417a04f4da9ead55fa2"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/light_ribbon.json"
+hash = "0fe01c23c68314de1b23eae09f1aa3c1619a157647940f625c59a7075379abf2"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/light_signs.json"
+hash = "be327f32c2fa0197525685b4aa9e2974a0619d08b0b7572d2b4ac9696bfe2977"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/light_tray.json"
+hash = "3c7b727c196e6977fb5d39e9e1379ec31c8683b8aba3f43aad25c5a5b3731b63"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/light_tray_in.json"
+hash = "f4430ce2f3f6bc3cf9f422c6ea31ed97984242c676ebefb91dc147ea787565f0"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/motes.json"
+hash = "fbc13528a5890549cbfcc5ab0dbd945d4f9850a75dcbec9fc9fe078801e24164"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/piece.json"
+hash = "1792baf506e477ede50018649acd176333af14fd49f330bbbcd81bbaee92f9ef"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/shrine.json"
+hash = "864a79a2aba72b03958f7b4d36c4737de3e60c87bae78550130702e7a51fdfa8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/staff.json"
+hash = "61b0281d974eefa851788952aee4a9f18d1a752eda57241ba827b466a8c0051c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/staff_circles.mtl"
+hash = "866c93b8f2deb10e177c5c28272eab8e45df8b482a41fb4b0543f2fd74fee138"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/staff_circles.obj"
+hash = "e3330faabb5785856cae7975318303ca53d483199ce3f98fee60e9aad30f04cd"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/staff_glass.mtl"
+hash = "97c45a777ab8d7ac9b787d4669ea64baf765ec8383dc3cd96166a94a286c2d95"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/staff_glass.obj"
+hash = "bf3919bcb7313cb2b2b0c8f2fcc2c698c676b9927e64306aa49c809fed4654df"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/tower_big_l.json"
+hash = "f95e11a1345839a3b45f555caf020df8e6ebcee3e668316de5c07ff74a5d8cb0"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/tower_big_l_out.json"
+hash = "4f226107e594f85ec67229f2c3f9843b39ab9b6e4e6a88b8328059a666a6056c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/tower_big_r.json"
+hash = "395f71acc49eed6c86927ae343783c2ca088be42e1a8a8eff07e89d0f9d0a3d8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/tower_big_r_out.json"
+hash = "6622fbc6f227caba440ca31a1516a7134eab8800ae66e5bb25212731fb93da98"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/tower_small_l.json"
+hash = "0ffdc714878bdb0998f6afc89c55e3844e6aa364c734a8d85083ab2081cd63ab"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/tower_small_l_out.json"
+hash = "f437df64f9809a18f8cedf39e220f0c48ece26e40c76c2d9d8b4caa5adac8bf8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/tower_small_r.json"
+hash = "7ae07f0b8f33418e36301cb1c101d3f3079ad85c9e2efb8cba14ee0fe32c44e2"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/tower_small_r_out.json"
+hash = "2b2fc05c6699c5d93d454d5e4541592d644214ae1152c65604713ee3988f5466"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/wing_l.json"
+hash = "0369e3ab5c764c867f71374b543901a4a6d4edb623107401502d05f4cc98f4e1"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/broken_staff/wing_r.json"
+hash = "323bfdd1b1d1f5702fd8edff25cf3cc9a04eb99d3993ef75f9ed871ea523e6ad"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
@@ -2337,6 +2485,22 @@ file = "kubejs/assets/egsf/textures/item/boss_medal_silver.png"
 hash = "1016e2aad3f44be4348812406d66ebff5231cca09229181335da34bb90091e14"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/broken_staff/broken_staff.png"
+hash = "1b4193ebff59d08f4daa7acb71fa46b7f4681534b7e3aff998d9a72b346d5a62"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/broken_staff/icon.png"
+hash = "e70284fedf16ca2130145f2e76ccf2ba3b39349b0cf9818e0f2a2d52ccce9f03"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/broken_staff/staff_circles.png"
+hash = "a1c87437b8cbb0fc5f3efb6c202d2359ef7e6808f1dd2f746e058cefdd9b5c8d"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/broken_staff/staff_glass.png"
+hash = "9513b7a2ef21aa8cf1391ffae2299cdac7065a5442ef6752c1c3bbb4fadcdcb8"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/building_voucher.png"
 hash = "55afb56582341098c29392f67975ca8dea20e26becb2338c6fd8bc812c0960c8"
 
@@ -3317,6 +3481,10 @@ file = "kubejs/client_scripts/eg_broken_staff_jei.js"
 hash = "4c7fb55c071f8e19c286b794881cb9aeb4b8bb877ac19e5102afc5a78a55641d"
 
 [[files]]
+file = "kubejs/client_scripts/eg_broken_staff_model.js"
+hash = "d7d89dcd0b5ff9121aca52b66ce7c54f13655d94e4874ee138e664cb85572e23"
+
+[[files]]
 file = "kubejs/client_scripts/eg_chinese_bridge_enable.js"
 hash = "3e68be2c1422be22c5248e0a74d11a6eccdd123ae2df7c8d7c4e47d4b4533284"
 
@@ -3386,7 +3554,7 @@ hash = "4f44c0ad3a7e9cf1543767a62964bcae97a1616e0b549bc33a36fe9bec82cfd6"
 
 [[files]]
 file = "kubejs/client_scripts/eg_story_tooltip.js"
-hash = "48e6ed8be79df71f99d72ca1e943673fc0e3ef932a45a64e3d3beb70b656b66c"
+hash = "f8df191f404898569e61d442e316b7ac848baa6d07381ceefeb3523f290b36b2"
 
 [[files]]
 file = "kubejs/client_scripts/eg_thunder_bow_aim.js"
@@ -4015,6 +4183,10 @@ hash = "abc09c303404836216515813f9fe1d6c9277d7ba730518a26ec0239edc90858d"
 [[files]]
 file = "kubejs/data/egsf/functions/class/switch/vanguard.mcfunction"
 hash = "aee887929e7681bbc332d88c8fc7062055c1503d07fd525ac6b91d80d9543e86"
+
+[[files]]
+file = "kubejs/data/egsf/functions/creative/broken_staff.mcfunction"
+hash = "0e89a310843ef0126b2efb42bc1f126657b87238a6afafe7757c1dec606843ab"
 
 [[files]]
 file = "kubejs/data/egsf/functions/creative/falling_star.mcfunction"
@@ -4842,7 +5014,7 @@ hash = "953a58b8b437c2dabbf9a13752451a9715640d99480ba9e00a67e1d23e75dad9"
 
 [[files]]
 file = "kubejs/server_scripts/eg_broken_staff.js"
-hash = "f0cbe762610f5c750586b98f63171dea4aac72be39bf9fd1c029d9b0e851714e"
+hash = "f891142a85f5a213dc3c35d57ff639dcfdbd80edfa0ad31d2be2272ef5f9bdd7"
 
 [[files]]
 file = "kubejs/server_scripts/eg_cataclysm_gates.js"
@@ -5113,6 +5285,10 @@ file = "kubejs/startup_scripts/eg_broken_staff.js"
 hash = "a3f70974cb8e90a4b1131ef8619ddfb474c7a42fd7736c2026ac74fe7083b194"
 
 [[files]]
+file = "kubejs/startup_scripts/eg_broken_staff_item.js"
+hash = "ac388eca8bc7e12040df4f46bc45936eff84055dec7d85c2949e05de94736070"
+
+[[files]]
 file = "kubejs/startup_scripts/eg_building_voucher.js"
 hash = "b6702c79e1489b3db5585275315401c3407b79a38207e77f4adc9d0a733167a0"
 
@@ -5294,7 +5470,7 @@ hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "5e99a32c274221fcd9ee8b1896cc954abcfcabe1f392b50f5cd1bb65a648561f"
+hash = "9813972e4d2b8c9e4bccc52233fdc44ccd5ce08b24951cda7e77e61dc430ed5d"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"

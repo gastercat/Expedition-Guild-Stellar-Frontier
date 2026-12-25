@@ -2,10 +2,11 @@
 (.claude/art-briefs/broken_staff/rei_staff_concept.webp, 2026-12-26).
 docs/design/11 §13. Needs numpy and Pillow.
 
-    python3 scripts/art/build_broken_staff.py <folder>
+    python3 scripts/art/build_broken_staff.py <folder> [--ship]
 
 Writes broken_staff.obj/.mtl/.png, staff_glass.obj/.mtl/.png,
-staff_circles.obj/.mtl/.png and previews.
+staff_circles.obj/.mtl/.png and previews; with --ship also what the game loads,
+in kubejs/assets/egsf. How it moves: kubejs/client_scripts/eg_broken_staff_model.js.
 
 One unit is ten pixels of the whole staff in the concept; it is 106 units tall
 and y = 0 is where the hand is. The crown does not touch the staff: a flat
@@ -22,6 +23,7 @@ The crystals are see-through and a mesh of their own (glass), with the same
 parts: a shell whose facets are clear in the middle and bright at the rim,
 round a core that shines.
 """
+import json
 import sys
 from math import atan2, cos, degrees, pi, radians, sin
 from pathlib import Path
@@ -29,7 +31,7 @@ from pathlib import Path
 import numpy as np
 
 import star_circle
-from obj_model import Mesh, painted, render, rx, ry, rz, write_obj
+from obj_model import Mesh, model, obj_files, painted, render, rx, ry, rz, write_obj
 from star_circle import Layer
 
 UP = rx(-90)                       # stands up what is drawn along z
@@ -40,6 +42,7 @@ AWAY = 2.6                         # how far the missing piece has drifted
 SIZE = .03                         # blocks per unit: 3.2 blocks in all
 DENSITY = 5                        # texels per unit
 LIFT = .5                          # ivory has to look white: see obj_model.write_obj
+OWN = {'body': .6, 'near': .8, 'glow': 1}   # light of its own: it is a holy thing, a dark night does not dye it
 FINE = 4                           # the paint is worked out at this size: its shade is too coarse for small parts
 
 COLOURS = {'ivory': (246, 228, 204), 'stone': (222, 200, 178), 'gold': (240, 152, 22), 'teal': (14, 70, 74), 'feather': (250, 238, 220),
@@ -591,8 +594,8 @@ def main(out):
     write_glass(out, glass, paint)
     lights, colours = circles(), star_circle.gradient()
     small = {n: [(p * SIZE, *rest) for p, *rest in faces] for n, faces in shown.items()}
-    write_obj(out, 'broken_staff', picture, small, still=tuple(small), by='build_broken_staff.py', lift=LIFT)
-    text, mtl = star_circle.obj({n: scaled(k) for n, k in lights.items()}, 'staff_circles.png', 'staff_circles', 0, ())
+    write_obj(out, 'broken_staff', picture, small, still=tuple(small), by='build_broken_staff.py', night=OWN, lift=LIFT)
+    text, mtl = star_circle.obj({n: scaled(k) for n, k in lights.items()}, 'staff_circles.png', 'staff_circles', 0, tuple(lights))      # the staff is upright most of the time
     (out / 'staff_circles.obj').write_text(text.replace('star_circle.py', 'build_broken_staff.py'))
     (out / 'staff_circles.mtl').write_text(mtl)
     Image.fromarray(colours).save(out / 'staff_circles.png')
@@ -619,6 +622,44 @@ def main(out):
     sheet('held.png', (1500, 1000), (0, 0, 6, 8.2, (500, 1000), (6, 8, 0), (112, 146, 176), True), (500, -40, 10, 8.2, (500, 1000), (6, 8, 0), (112, 146, 176), True),
           (1000, 0, 6, 8.2, (500, 1000), (6, 8, 0), (10, 12, 26), True))
     sheet('crystals.png', (1800, 900), (0, -20, 8, 62, (600, 900), (0, WING + 4, 0)), (600, -20, 8, 46, (600, 900), (0, -28 - LOWER, 0)), (1200, -28, 10, 46, (600, 900), (0, CROWN - 1, 0)))
+
+    icon(shot, out / 'broken_staff_icon.png')
+    if '--ship' in sys.argv:
+        ship(out, list(small), list(glass), list(lights))
+
+
+def icon(shot, path):
+    """The upper part of the staff, leaning as items do. See-through is what differs on black and on white."""
+    from PIL import Image
+    size, k = 1024, 11
+    dark, pale = (np.asarray(shot(0, 6, k, (size, size), (0, WING + 11, 0), back=(c, c, c))).astype(float) for c in (0, 255))
+    alpha = 1 - (pale - dark).mean(2) / 255
+    colour = np.where(alpha[..., None] > .02, dark / np.maximum(alpha, .02)[..., None], 0)
+    image = Image.fromarray(np.dstack([np.clip(colour, 0, 255), alpha * 255]).astype('uint8'), 'RGBA').rotate(-40, Image.BICUBIC).crop((190, 190, 834, 834)).resize((64, 64), Image.LANCZOS)
+    pixels = np.asarray(image).copy()
+    pixels[..., 3] = np.where(pixels[..., 3] > 70, 255, 0)                   # the game cuts, it does not blend
+    Image.fromarray(pixels, 'RGBA').save(path)
+
+
+def ship(out, solid, glass, lights):
+    """One model for every part. Their order is BSM_PARTS in kubejs/startup_scripts/eg_broken_staff_item.js."""
+    home = Path(__file__).parents[2] / 'kubejs/assets/egsf'
+    models = {n: model('broken_staff', show=(n,), every=solid) for n in solid}
+    for n in solid:
+        if n.startswith('tower'):                                            # with its light out
+            models[n + '_out'] = {**models[n], 'emissive_ambient': False}
+    models.update({'glass_' + n: model('staff_glass', show=(n,), every=glass, glass=True) for n in glass})
+    models.update({'light_' + n: model('staff_circles', show=(n,), every=lights, glass=True) for n in lights})
+    here = lambda text: text.replace('egsf_probe:models/item/', 'egsf:models/item/broken_staff/').replace('egsf_probe:item/', 'egsf:item/broken_staff/')
+    files = {f'models/item/broken_staff/{n}.json': here(json.dumps({k: v for k, v in m.items() if k != 'display'}, indent=1)) for n, m in models.items()}
+    for n in ('broken_staff', 'staff_glass', 'staff_circles'):
+        for path, data in obj_files(out, n).items():
+            files[path.replace('assets/egsf_probe/', '').replace('/item/', '/item/broken_staff/')] = here(data) if isinstance(data, str) else data
+    files['textures/item/broken_staff/icon.png'] = (out / 'broken_staff_icon.png').read_bytes()
+    for path, data in files.items():
+        (home / path).parent.mkdir(parents=True, exist_ok=True)
+        (home / path).write_bytes(data.encode() if isinstance(data, str) else data)
+    print(len(files), 'files;', ' '.join(models))
 
 
 def scaled(layer):
