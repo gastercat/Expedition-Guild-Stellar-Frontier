@@ -97,15 +97,29 @@ BUTTON_HOVER = {c('74AAFF'): c('FFE08A'), V_LIGHT: c('FFF4C2'),
 # trades, exchanges, shops in the terminal, players in a list, dropdowns: all on dark plates
 NAVY_BUTTON = {V_BG: c('1E2A4A'), V_LIGHT: GOLD_DARK, V_SHADOW: GOLD_DARK, V_SLOT: GOLD_DARK}
 NAVY_HOVER = {c('74AAFF'): c('2F4C86'), V_LIGHT: GOLD_LIGHT, c('003C9A'): GOLD_LIGHT, c('3B87FF'): GOLD_LIGHT}
+# the little grey pieces: navy with gold signs, a gold knob on a navy rail
+SMALL = {V_BG: c('1E2A4A'), V_LIGHT: GOLD_LIGHT, V_SHADOW: GOLD_DARK, V_SLOT: GOLD_DARK, V_SLOT_DARK: GOLD_LIGHT, **NAVY_HOVER}
+KNOB = {V_BG: GOLD, V_LIGHT: GOLD_LIGHT, V_SHADOW: OUTLINE, V_SLOT: GOLD_DARK, V_SLOT_DARK: OUTLINE}
+RAIL = {V_BG: SLOT, V_SLOT: SLOT, V_LIGHT: SLOT_LIGHT, V_SLOT_DARK: SLOT_DARK, V_SHADOW: SLOT_DARK}
+PIECES = {
+    **{f'common/widgets/{n}.png': SMALL for n in (
+        'button_bigarrow_up', 'button_bigarrow_down', 'button_bigarrow_left', 'button_bigarrow_right', 'button_freetoggle',
+        'button_quick_extract', 'button_quick_insert', 'button_sign_minus', 'button_sign_plus', 'stack_size_area')},
+    **{f'common/widgets/scrollbar_{n}.png': KNOB for n in (
+        'horiz_knob', 'horiz_slider', 'horiz_smallknob', 'vert_knob', 'vert_smallknob')},
+    **{f'common/widgets/{n}.png': RAIL for n in (
+        'scrollbar_horiz_background', 'scrollbar_vert_background', 'button_toggle', 'button_colored_toggle_on', 'button_colored_toggle_off')},
+    **{f'common/widgets/button_checkbox_{n}.png': {V_BLACK: SLOT_LIGHT} for n in ('on', 'off')},
+    'common/widgets/player_display.png': {V_BLACK: SLOT_DARK, V_LIGHT: SLOT_LIGHT},
+    'common/widgets/misc_arrow.png': {V_SLOT: GOLD_DARK},
+    'common/container/search_icon.png': {V_BG: SLOT},
+}
 BUTTONS = {
     # file: (normal-half map, hovered-half map)
     'common/widgets/button_gray.png': (NAVY_BUTTON, NAVY_HOVER),
     'common/widgets/dropdown_main.png': (NAVY_BUTTON, NAVY_HOVER),
     'common/widgets/dropdown_entry.png': (NAVY_BUTTON, NAVY_HOVER),
     'common/widgets/button_brown.png': ({c('A09172'): c('1E2A4A'), c('E0CA9F'): GOLD_DARK, c('544C3B'): GOLD_DARK}, NAVY_HOVER),
-    **{f'common/widgets/button_bigarrow_{d}.png': (
-        {V_BG: c('EAD6A8'), V_LIGHT: GOLD_LIGHT, V_SLOT_DARK: OUTLINE, V_SLOT: GOLD},
-        BUTTON_HOVER) for d in ('up', 'down', 'left', 'right')},
     # green stays green: only the lit edge turns gold
     'common/widgets/button_green.png': ({V_LIGHT: GOLD_LIGHT}, {V_LIGHT: GOLD_LIGHT}),
     'common/widgets/button_trade_green.png': ({V_LIGHT: GOLD_LIGHT}, {V_LIGHT: GOLD_LIGHT}),
@@ -127,7 +141,6 @@ SLOTS = {
     'common/container/slot_green.png': {V_LIGHT: PARCH_LIGHT},
     'common/container/slot_yellow.png': {V_LIGHT: PARCH_LIGHT},
     'common/container/search_field.png': INTERIOR,
-    'common/widgets/stack_size_area.png': INTERIOR,
 }
 
 # star corner, top-left orientation: n navy, d navy edge, s star, o star core
@@ -242,6 +255,22 @@ def build_halves(im, top, bottom):
     remap(im, (0, h // 2, w, h), bottom)
 
 
+def text_buttons():
+    """The three states of the game's own button, 200 by 20 each, as in widgets.png from row 46:
+    off, on, under the mouse. eg_shop_scene.js puts them there while a shop is open."""
+    im = Image.new('RGBA', (200, 60))
+    for i, (edge, top, fill, low) in enumerate((
+            (c('3A3A48'), c('1A1E2E'), c('141827'), c('0F1220')),
+            (GOLD_DARK, c('34508A'), c('22406C'), c('182C4C')),
+            (GOLD_LIGHT, c('5A82C4'), c('34508A'), c('22406C')))):
+        for y in range(20):
+            for x in range(200):
+                d = min(x, 199 - x, y, 19 - y)
+                col = edge if d == 0 else top if y == 1 else low if y >= 17 else fill
+                im.putpixel((x, i * 20 + y), col + (255,))
+    return im
+
+
 def main():
     jar = zipfile.ZipFile(sys.argv[1])
     preview = Path(sys.argv[2]) if len(sys.argv) > 2 else None
@@ -270,6 +299,12 @@ def main():
         im = load(name)
         remap(im, (0, 0) + im.size, table)
         built[name] = im
+
+    for name, table in PIECES.items():
+        im = load(name)
+        remap(im, (0, 0) + im.size, table)
+        built[name] = im
+    text_buttons().save('kubejs/assets/egsf/textures/gui/shop_buttons.png')
 
     for name, im in built.items():
         out = OUT_DIR / name

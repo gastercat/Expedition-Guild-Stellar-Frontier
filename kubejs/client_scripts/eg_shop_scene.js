@@ -30,6 +30,10 @@
 // - The terminal measures itself by the window: two columns and six rows at most
 //   (config/lightmanscurrency-client.txt), so it leaves room for its block.
 //
+// - Text and icon buttons are drawn from the game's own widgets.png, which every
+//   screen shares. While a shop is open the three rows of its button are
+//   overwritten on the graphics card, and put back when it closes.
+//
 // Without its block (the portable ATM) a screen floats and the camera stays.
 // Client scripts share one scope: bs* is eg_repair_bench_scene.js, gt* and GT_*
 // eg_guild_talk_scene.js, VW_* eg_vanguard_forms_wheel.js.
@@ -44,7 +48,7 @@ const EX_ICON_BUTTON = 'io.github.lightman314.lightmanscurrency.client.gui.widge
 const EX_GUI = Java.loadClass('io.github.lightman314.lightmanscurrency.api.misc.client.rendering.EasyGuiGraphics')
 const EX_AT = Java.loadClass('io.github.lightman314.lightmanscurrency.client.util.ScreenPosition')
 const EX_ICONS = new EX_RL('egsf', 'textures/gui/shop_menu_icons.png')
-const EX_ICON_COUNT = 20
+const EX_ICON_COUNT = 47
 const EX_RIGHT = 40         // free space right of the panel, in GUI pixels
 const EX_SHARE = 0.7       // of the window's height, for the tallest panel
 const EX_TALLEST = 243     // all shops use one size
@@ -102,8 +106,17 @@ EX_KINDS[EX_SCREENS + 'PlayerTradeScreen'] = { wide: 176, tabs: {}, actions: [['
 const EX_DARK = ['inventory.WalletScreen', 'inventory.WalletBankScreen', 'ATMCardScreen', 'NotificationScreen', 'TeamManagerScreen']
   .map(name => EX_SCREENS.replace('inventory.', '') + name)
 
+// The tabs inside a tab keep the mod's names; these are their pictures.
+const EX_SUB_ICONS = {
+  NameTab: 20, AllyTab: 21, PermissionsTab: 22, ExternalAuthorizationTab: 22, MiscTab: 23, InputTab: 24, OwnershipTab: 25,
+  TraderLogClientTab: 4, TraderStatsClientTab: 26,
+  SalaryListTab: 6, SalaryInfoTab: 28, SalaryPaymentsTab: 29, SalarySettingsTab: 30, SalaryTargetTab: 31,
+  RuleToggleTab: 11, TradeLimitTab: 11, DiscountCodesTab: 18, PlayerDiscountTab: 18, TimedSaleTab: 7, PriceFluctuationTab: 35,
+  DemandPricingTab: 36, DailyTradesTab: 37, FreeSampleTab: 38, PlayerListingTab: 39, PlayerTradeLimitTab: 39
+}
+
 const EX_FRONT = { north: [0, 1], south: [0, -1], west: [1, 0], east: [-1, 0] }   // the way from the block to who placed it
-const exState = { screen: null, kind: null, wide: 0, since: 0, left: 0, slid: 0, menu: [], all: [], sub: [], subOf: null, later: null, children: -1, subWide: 0, broken: false }
+const exState = { screen: null, kind: null, wide: 0, since: 0, left: 0, slid: 0, buttons: false, menu: [], all: [], sub: [], subOf: null, later: null, children: -1, subWide: 0, broken: false }
 global.EG_SHOP_OPEN = false
 
 function exGuard(label, action) {
@@ -113,6 +126,11 @@ function exGuard(label, action) {
   } catch (e) {
     // the plain screen always works: give everything back and stay out of the way
     exState.broken = true
+    if (exState.buttons && label !== 'buttons') {
+      exState.broken = false
+      exGuard('buttons', () => exButtons(false))
+      exState.broken = true
+    }
     console.error(`[eg_shop_scene] ${label}: ${e}`)
     if (exState.screen) exState.all.forEach(entry => exState.screen.addChild(entry.button))
     if (exState.screen && exState.wide) exState.screen.width = exState.wide
@@ -255,10 +273,18 @@ function exFindSubTabs(screen, kind) {
   const found = exChildren(screen, EX_TAB_BUTTON).concat(exChildren(screen, EX_SMALL_TAB)).map(button => exTab(button, null))
   // taxes are off in this pack (startup_scripts/eg_lc_simplify.js)
   const shown = found.filter(entry => entry.name.indexOf('Tax') < 0)
+  shown.forEach((entry, i) => exSubIcon(entry, i))
   if (found.length) exState.sub = shown
   found.forEach(entry => screen.removeChild(entry.button))
   exState.children = screen.children().size()
   exState.subWide = 0
+}
+
+function exSubIcon(entry, row) {
+  const icon = EX_SUB_ICONS[entry.name.split('.').pop()]
+  if (icon === undefined) return
+  // the log is there twice: of the trades, and further down of the settings
+  entry.icon = icon === 4 && row > 0 ? 27 : icon
 }
 
 // Which of them may be used right now.
@@ -329,8 +355,27 @@ function exDrawEntry(screen, graphics, mc, entry, at, under) {
   graphics[VW_DRAW_STRING](mc.font, entry.text, at.x + EX_MENU.text, at.y + 7, open ? GT_GOLD : off ? GT_GRAY : GT_WHITE, true)
 }
 
+// ---- the game's buttons
+const EX_BUTTONS = { shared: new EX_RL('textures/gui/widgets.png'), ours: new EX_RL('egsf', 'textures/gui/shop_buttons.png'), row: 46, wide: 200, high: 60 }
+const EX_IMAGE = Java.loadClass('com.mojang.blaze3d.platform.NativeImage')
+
+function exButtons(on) {
+  if (exState.buttons === on) return
+  exState.buttons = on
+  const mc = EX_MINECRAFT.getInstance()
+  // read each time: the player may have changed resource packs
+  const image = EX_IMAGE.read(mc.getResourceManager().open(on ? EX_BUTTONS.ours : EX_BUTTONS.shared))
+  // a resource pack with larger buttons keeps them
+  if (on || image.getWidth() === 256) {
+    mc.getTextureManager().getTexture(EX_BUTTONS.shared).bind()
+    image.upload(0, 0, EX_BUTTONS.row, 0, on ? 0 : EX_BUTTONS.row, EX_BUTTONS.wide, EX_BUTTONS.high, false, false)
+  }
+  image.close()
+}
+
 // ---- drawing
 function exDraw(screen, graphics, step) {
+  if (step === 'before' && (screen === exState.screen || exIsDark(screen))) exButtons(true)
   if (screen !== exState.screen) return exDress(screen, step)
   if (step === 'before') {
     const k = 1 - Math.min(1, (Date.now() - exState.since) / EX_SLIDE_MS)
@@ -351,9 +396,13 @@ function exDraw(screen, graphics, step) {
   }
 }
 
+function exIsDark(screen) {
+  return EX_DARK.indexOf(String(screen.getClass().getName())) >= 0
+}
+
 // The mod's other screens stay where they are, but have the same dark plates.
 function exDress(screen, step) {
-  if (EX_DARK.indexOf(String(screen.getClass().getName())) < 0) return
+  if (!exIsDark(screen)) return
   if (step === 'before') EX_RENDER.setShaderFogColor(EX_MARK[0], EX_MARK[1], EX_MARK[2])
   else if (step === 'after') EX_RENDER.setShaderFogColor(0, 0, 0)
   else {
@@ -364,7 +413,10 @@ function exDress(screen, step) {
 
 global.EG_SHOP_INIT = (screen, before) => exGuard('init', () => exInit(screen, before))
 global.EG_SHOP_DRAW = (screen, graphics, step) => exGuard('draw', () => exDraw(screen, graphics, step))
-global.EG_SHOP_CLOSE = screen => exGuard('close', () => { if (screen === exState.screen) exEnd() })
+global.EG_SHOP_CLOSE = screen => exGuard('close', () => {
+  exButtons(false)
+  if (screen === exState.screen) exEnd()
+})
 global.EG_SHOP_CLICK = (screen, x, y) => exGuard('click', () => exClick(screen, x, y)) === true
 // Until the camera is back in the player's head.
 global.EG_SHOP_HIDE = entity => {

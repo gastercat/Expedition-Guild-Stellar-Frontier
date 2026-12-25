@@ -366,8 +366,46 @@ def items():
             'parent': 'lightmanscurrency:item/wallet_hip/wallet_base', 'textures': {'main': f'lightmanscurrency:item/wallet_{name}'}})
 
 
+def strip(name, high=16):
+    """The square pictures of one of rena's strips, from left to right."""
+    im = Image.open(ART / f'{name}.png').convert('RGBA')
+    return [im.crop((x, 0, x + high, high)) for x in range(0, im.width, high)]
+
+
+# Lightman's icon -> its place in rena_gui_icons.png, or in the menu's first two strips
+ICONS = ['collect_coins', 'store_coins', 'coin', 'price_fluctuation', 'demand_pricing', 'daily_trades', 'free_sample', 'player_head',
+         'wallet_exchange', 'wallet_auto_exchange', 'checkmark', 'sign_plus', 'sign_minus', 'sign_x', 'arrow_back']
+MENU_ICONS = {'trade_list': 7, 'settings': 12, 'counting': 13, 'auction_house': 14, 'trader_alt': 16}
+# name, width and height of one state: as wide as the picture they replace, the state under the mouse below
+SMALL_BUTTONS = [('open_wallet', 10), ('team_manager', 9), ('notifications', 9), ('notifications_unseen', 9), ('ejection_menu', 10)]
+
+
+def icons():
+    menu = strip('rena_shop_menu_icons') + strip('rena_shop_menu_icons_2') + strip('rena_shop_menu_icons_3')
+    panel = strip('rena_gui_icons')
+    # one sheet for the menu, its numbers are the ones in eg_shop_scene.js
+    sheet = Image.new('RGBA', (16 * (len(menu) + len(panel)), 16))
+    for i, im in enumerate(menu + panel):
+        sheet.paste(im, (i * 16, 0))
+    sheet.save('kubejs/assets/egsf/textures/gui/shop_menu_icons.png')
+    out = OUT / 'textures/gui/icons'
+    out.mkdir(parents=True, exist_ok=True)
+    for name, im in [*zip(ICONS, panel), *((name, menu[i]) for name, i in MENU_ICONS.items())]:
+        im.save(out / f'{name}.png')
+    for name, im in zip(('portable_terminal', 'trading_core', 'empty_coin_slot', 'empty_wallet_slot'), strip('rena_exchange_items')):
+        im.save(OUT / f'textures/item/{name}.png')
+    write(OUT / 'models/item/trading_core.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'lightmanscurrency:item/trading_core'}})
+    buttons = Image.open(ART / 'rena_small_buttons.png').convert('RGBA')
+    for i, (name, size) in enumerate(SMALL_BUTTONS):
+        im = Image.new('RGBA', (size, size * 2))
+        for state in (0, 1):
+            im.paste(buttons.crop((i * 10, state * 10, i * 10 + size, state * 10 + size)), (0, state * size))
+        im.save(OUT / f'textures/gui/common/widgets/button_{name}.png')
+
+
 def main():
     items()
+    icons()
     a = Image.open(ART / 'rena_atm_sheet_a.png').convert('RGB')
     b = Image.open(ART / 'rena_exchange_sheet.png').convert('RGB')
     low, top = ((0, 0), (16, 16)), ((0, 16), (16, 32))
