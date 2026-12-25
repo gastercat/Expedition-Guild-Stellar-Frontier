@@ -78,29 +78,31 @@ PANELS = [
 # Project Maintainer, 2026-12-26): the see-through plate of the guild counters
 # (GT_PLATE_SAY / GT_EDGE in eg_guild_talk_scene.js). Their 0x404040 text is
 # turned light by kubejs/assets/minecraft/shaders/core/rendertype_text.*.
-FLOATING = {'container/atm.png'}
+# Value: the panel's own box; what lies outside it on the sheet stays as it is.
+# The player trade's two arrows out there are tinted by the game, so they must be white.
+FLOATING = {
+    'container/atm.png': (0, 0, 176, 243), 'container/trader.png': (0, 0, 206, 236),
+    'container/network_terminal.png': (0, 0, 100, 100), 'container/player_trading.png': (0, 0, 176, 222),
+    'container/player_trading_chat.png': (0, 0, 176, 222), 'container/player_trading_money.png': (0, 0, 176, 222),
+    # these do not float, but share buttons and lists with those that do
+    'generic_background.png': (0, 0, 256, 256), 'notifications.png': (0, 0, 200, 200), 'teammanager.png': (0, 0, 200, 200),
+}
 FLOAT_PLATE = (0x10, 0x10, 0x1E, 200)
 FLOAT_EDGE = (0x8A, 0x6A, 0x1F, 255)
 FLOAT_INTERIOR = {V_BG: FLOAT_PLATE, V_LIGHT: SLOT_LIGHT + (255,), V_SHADOW: SLOT_LIGHT + (255,),
-                  V_SLOT: SLOT + (255,), V_SLOT_DARK: SLOT_DARK + (255,)}
+                  V_SLOT: SLOT + (255,), V_SLOT_DARK: SLOT_DARK + (255,), V_BLACK: SLOT_DARK + (220,)}
 
 BUTTON_HOVER = {c('74AAFF'): c('FFE08A'), V_LIGHT: c('FFF4C2'),
                 c('003C9A'): c('A06A18'), c('3B87FF'): GOLD}
+# trades, exchanges, shops in the terminal, players in a list, dropdowns: all on dark plates
+NAVY_BUTTON = {V_BG: c('1E2A4A'), V_LIGHT: GOLD_DARK, V_SHADOW: GOLD_DARK, V_SLOT: GOLD_DARK}
+NAVY_HOVER = {c('74AAFF'): c('2F4C86'), V_LIGHT: GOLD_LIGHT, c('003C9A'): GOLD_LIGHT, c('3B87FF'): GOLD_LIGHT}
 BUTTONS = {
     # file: (normal-half map, hovered-half map)
-    # trades and the ATM's exchanges: coins and items on it, the text is not grey
-    'common/widgets/button_gray.png': (
-        {V_BG: c('1E2A4A'), V_LIGHT: GOLD_DARK, V_SHADOW: GOLD_DARK, V_SLOT: GOLD_DARK},
-        {c('74AAFF'): c('2F4C86'), V_LIGHT: GOLD_LIGHT, c('003C9A'): GOLD_LIGHT, c('3B87FF'): GOLD_LIGHT}),
-    'common/widgets/dropdown_main.png': (
-        {V_BG: c('EAD6A8'), V_LIGHT: GOLD_LIGHT, V_SHADOW: GOLD_DARK, V_SLOT: GOLD},
-        BUTTON_HOVER),
-    'common/widgets/dropdown_entry.png': (
-        {V_BG: c('EAD6A8'), V_LIGHT: GOLD_LIGHT, V_SHADOW: GOLD_DARK, V_SLOT: GOLD},
-        BUTTON_HOVER),
-    'common/widgets/button_brown.png': (
-        {c('A09172'): c('D8BC85'), c('E0CA9F'): GOLD_LIGHT, c('544C3B'): c('8A5A1C')},
-        BUTTON_HOVER),
+    'common/widgets/button_gray.png': (NAVY_BUTTON, NAVY_HOVER),
+    'common/widgets/dropdown_main.png': (NAVY_BUTTON, NAVY_HOVER),
+    'common/widgets/dropdown_entry.png': (NAVY_BUTTON, NAVY_HOVER),
+    'common/widgets/button_brown.png': ({c('A09172'): c('1E2A4A'), c('E0CA9F'): GOLD_DARK, c('544C3B'): GOLD_DARK}, NAVY_HOVER),
     **{f'common/widgets/button_bigarrow_{d}.png': (
         {V_BG: c('EAD6A8'), V_LIGHT: GOLD_LIGHT, V_SLOT_DARK: OUTLINE, V_SLOT: GOLD},
         BUTTON_HOVER) for d in ('up', 'down', 'left', 'right')},
@@ -217,9 +219,16 @@ def build_panel(im, name):
                 continue
             d = dist[y][x]
             if name in FLOATING:
-                px[x, y] = (FLOAT_EDGE if d == 1 else FLOAT_PLATE if d <= 4
-                            else FLOAT_INTERIOR.get((r, g, b), (r, g, b, a)))
-                continue
+                x0, y0, x1, y1 = FLOATING[name]
+                inside = x0 <= x < x1 and y0 <= y < y1
+                if inside:
+                    d = min(d, x - x0 + 1, y - y0 + 1, x1 - x, y1 - y)
+                    px[x, y] = (FLOAT_EDGE if d == 1 else FLOAT_PLATE if d <= 4
+                                else FLOAT_INTERIOR.get((r, g, b), (r, g, b, a)))
+                elif name == 'container/network_terminal.png':     # the ground behind the shops' buttons
+                    px[x, y] = FLOAT_EDGE if (r, g, b) != V_BLACK else SLOT_DARK + (150,)
+                if inside or 'notifications' not in name:
+                    continue
             table = FRAME if d <= 3 else (FRAME_INNER if d == 4 else INTERIOR)
             if (r, g, b) in table:
                 px[x, y] = table[(r, g, b)] + (a,)
