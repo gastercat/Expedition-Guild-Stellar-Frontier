@@ -12,7 +12,10 @@
 - `kubejs/data/egsf/loot_tables/stolen_arms/`：`crate_ch5`、`crate_ch6`、`rare` 先抽職業
   （三職業各三分之一），再進 `<箱>/<職業>` 抽一項。開箱的是
   `kubejs/server_scripts/eg_stolen_arms.js`。
-- `config/ftbquests/quests/chapters/stolen_arms.snbt`：說明與六張特許券自選單。
+- `config/ftbquests/quests/chapters/stolen_arms.snbt`：書上看得到的只有三題（說明與兩隻頭目，
+  頭目那兩題等 `eg.forged.arms_ch5`／`arms_ch6` 這兩個 tag）。其餘十二題看不見也不會完成，
+  只是價錢與獎勵的清單：討伐令與特許券由討伐課長發（`eg_arms_desk.js`），打造由老師傅做
+  （`eg_forge_orders.js`），兩支都從這裡讀（Project Maintainer，2026-12-25）。
   不要在遊戲裡用任務書編輯器改這一章。
 
 格式來源：
@@ -22,8 +25,6 @@
   Iron's 升級時要重新比對。
 - 槍附一疊子彈：一個 entry 只能給一種物品，所以每把槍有自己的小表（兩個 pool）。
 - `choice` reward 與 `table_data`：`VERIFIED_FORMATS.md`。
-
-獎勵都加 `team_reward`：可重複的任務交一次只能領一份，不然每個隊友都能領。
 
 任務 ID 由章節、職業和清單裡的序號組成：新武器加在那個職業清單的最後面，不要插在中間。
 """
@@ -40,6 +41,7 @@ QUESTS = Path("config/ftbquests/quests/chapters/stolen_arms.snbt")
 
 CHAPTER_ID = "4000000000000006"
 GROUP_ID = "6F00000000000002"  # 公會設施
+NEVER = "4F00000000000320"  # 永遠不會完成，藏任務用（scripts/build_contracts.py）
 CH5_DONE = "5D00000000000001"  # 終章：災變與龍
 CH6_DONE = "6D10000000000015"  # 終章：龍族的回應
 VOUCHERS = 10
@@ -236,245 +238,148 @@ INTRO = [
     "",
     "&l公會戰備箱&r：拿在手上按右鍵打開。裡面是哪個職業的裝備要看運氣，三個職業機會一樣，抽到用不到的可以拿去交易所賣。箱子本身也能賣。",
     "",
-    "&l公會特許券&r：收到 10 張，就能在這一頁照自己的職業直接挑一件。",
+    "&l公會特許券&r：收到 10 張，就能找討伐課長照自己的職業直接挑一件。",
     "",
     "&l稀有軍械碎片&r：第 6 章的失竊軍械、焰魔和獄髓巨獸偶爾會掉。湊滿 3 枚，拿在手上按右鍵，會拼出一件稀有軍械。三個職業混在一起抽，沒有保底，軍械部概不退換。",
+    "",
+    "&6討伐令找討伐課長申請，頭目身上的材料找老師傅打成武器。&r",
 ]
 
 
 # 討伐令：(章節, 前置, 門, 星輝幣, 標題, 說明)
 WARRANTS = [
-    (5, CH5_DONE, "ch5_stolen_arms", 10, "討伐令：失竊軍械 · 叛焰", [
+    (5, CH5_DONE, "ch5_stolen_arms", 10, "叛焰討伐令", [
         "前三波是搶匪、弩手，和跟著叛逃的術士。最後出來的是提洛斯，很久以前開門放敵人進來的那位。當年的審問紀錄只有一句話：他說有人在敲門。牠會揮鐮刀、撒一地火焰匕首，還會叫騎士出來幫忙；血掉到一半會放一次大招，離遠一點。",
         "",
-        "交 10 枚星輝幣領一張，照申請當下、隊伍在線的人數發。打贏固定有一個第 5 章的戰備箱、一張特許券和一枚叛焰魂燼，人多的門給雙份。找平坦的空地開，附近沒人打牠的話，牠等一分多鐘就會自己走掉。"]),
-    (6, CH6_DONE, "ch6_stolen_arms", 15, "討伐令：失竊軍械 · 徘徊者", [
+        "討伐令找討伐課長申請，10 枚星輝幣一張，照申請當下、隊伍在線的人數發。打贏固定有一個第 5 章的戰備箱、一張特許券和一枚叛焰魂燼，人多的門給雙份。找平坦的空地開，附近沒人打牠的話，牠等一分多鐘就會自己走掉。"]),
+    (6, CH6_DONE, "ch6_stolen_arms", 15, "徘徊者討伐令", [
         "搶匪把剩下的箱子藏得很好，可惜藏在一頭吃鐵的東西旁邊。徘徊者會用碎肉鋸橫掃，也會掃雷射、放追蹤飛彈。雷射扣的是最大生命的比例，血再厚都會痛，看到牠站定就躲。",
         "",
-        "交 15 枚星輝幣領一張。打贏固定有一個第 6 章的戰備箱、一張特許券和一組徘徊者供彈機，四分之一機率多一枚稀有軍械碎片，人多的門給雙份。工程部想知道這東西是誰造的，目前沒有人答得出來。"]),
+        "討伐令找討伐課長申請，15 枚星輝幣一張。打贏固定有一個第 6 章的戰備箱、一張特許券和一組徘徊者供彈機，四分之一機率多一枚稀有軍械碎片，人多的門給雙份。工程部想知道這東西是誰造的，目前沒有人答得出來。"]),
 ]
 
 
-def build_warrants(intro):
+# 藏起來的清單：價錢（要交的物品）與獎勵。前置有 NEVER，看不見也不會完成。
+def listed(qid, deps, title, tip, icon, stage, costs, rewards, x, y):
+    """costs：[(物品, 數量, 名稱)]；stage：哪個職業，None 是都可以。"""
+    tasks = [f'''
+			id: "{qid[:-2]}F0"
+			stage: "eg.class.{stage}"
+			title: "公會認證：{CLASSES[stage]}"
+			type: "gamestage"
+		'''] if stage else []
+    tasks += [f'''
+			consume_items: true
+			count: {count}L
+			id: "{qid[:-2]}F{n + 1:X}"
+			item: "{cost}"
+			title: "{count} 個{name}"
+			type: "item"
+		''' for n, (cost, count, name) in enumerate(costs)]
+    return f'''		dependencies: [{", ".join(json.dumps(d) for d in [NEVER] + deps)}]
+		description: [{json.dumps(tip, ensure_ascii=False)}]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: {icon}
+		id: "{qid}"
+		rewards: [{rewards}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{{{"}, {".join(tasks)}}}]
+		title: "{title}"
+		x: {x:.1f}d
+		y: {y:.1f}d
+'''
+
+
+# 書上的兩題：打贏頭目、拿材料打成武器。
+BOSS_WEAPONS = {
+    5: ["叛焰魂燼 4 枚，老師傅就能打出一件：前鋒的變形神兵學會 &l殘月&r，一把會留印記、收割回血的鐮刀；銃士拿到一對 &l燼魂雙誓 · 叛焰&r；奧術師拿到 &l長夜守燈 · 歸魂&r，魂會飛過去替隊友擋傷害。"],
+    6: ["徘徊者供彈機 4 組，加上動力熔岩電池 8 個（奧術師不用），老師傅就能打出一件：前鋒的 &l落日&r，射爆裂箭的重弩；銃士的 &l熔獄機樞 · 轟鳴&r，一條彈鏈一百發；奧術師的 &l獸鳴哨衛 · 齊鳴&r，放在地上會自己射怪的砲台。"],
+}
+
+
+def build_bosses(intro):
     blocks = []
     for i, (chapter, done, gate, coins, title, text) in enumerate(WARRANTS):
-        desc = ", ".join(json.dumps(line, ensure_ascii=False) for line in text)
-        deps = f'"{intro}"' if chapter == 5 else f'"{intro}", "{done}"'
-        blocks.append(f'''		can_repeat: true
-		dependencies: [{deps}]
-		description: [{desc}]
+        lines = text + ["", *BOSS_WEAPONS[chapter], "", "&6討伐令找討伐課長，打造找老師傅。&r"]
+        deps = [intro] + ([done] if chapter == 6 else [])
+        name = {5: "失竊軍械：叛焰", 6: "失竊軍械：徘徊者"}[chapter]
+        blocks.append(f'''		dependencies: [{", ".join(json.dumps(d) for d in deps)}]
+		description: [{", ".join(json.dumps(line, ensure_ascii=False) for line in lines)}]
 		icon: "egsf:arms_crate_ch{chapter}"
-		id: "{new_id(0, i + 1)}"
-		rewards: [{{
-			command: "egsf_warrant {gate}"
-			elevate_perms: true
-			icon: {{Count:1,id:"gateways:gate_pearl",tag:{{gateway:"egsf:{gate}"}}}}
-			id: "{new_id(0, i + 1, 1)}"
-			team_reward: true
-			title: "領取討伐令"
-			type: "command"
-		}}]
+		id: "{new_id(0, 9 + i)}"
 		shape: "gear"
 		size: 1.4d
 		tasks: [{{
-			consume_items: true
-			count: {coins}L
-			id: "{new_id(0, i + 1, 2)}"
-			item: "egsf:star_coin"
-			title: "交 {coins} 枚星輝幣"
-			type: "item"
+			id: "{new_id(0, 9 + i, 1)}"
+			stage: "eg.forged.arms_ch{chapter}"
+			title: "用頭目的材料打好一件武器"
+			type: "gamestage"
 		}}]
-		title: "{title}"
+		title: "{name}"
 		x: {-2.4 + i * 4.8:.1f}d
 		y: -1.4d
 ''')
     return blocks
 
 
-# 打造：(章節前置, 槍, 標題, 說明, [(物品, 數量, 名稱)])
-FORGE = [
-    (CH5_DONE, gun("egsf:dual_mac10", "BURST", 60, "daffas_arsenal:acp45", "燼魂雙誓 · 叛焰", ["#8B8A96", "#2FD3E6", "#E6FFFF"], [
+def build_warrants(intro):
+    return [listed(new_id(0, i + 1), [intro] + ([done] if chapter == 6 else []), title,
+                   {5: "頭目是提洛斯。一個第 5 章戰備箱、一張特許券和一枚叛焰魂燼，人多的門給雙份。找平坦的空地開。",
+                    6: "頭目是徘徊者，看到牠站定就躲雷射。一個第 6 章戰備箱、一張特許券和一組供彈機，偶爾多一枚稀有軍械碎片，人多的門給雙份。"}[chapter],
+                   f'"egsf:arms_crate_ch{chapter}"', None, [("egsf:star_coin", coins, "星輝幣")], f'''{{
+			command: "egsf_warrant {gate}"
+			elevate_perms: true
+			icon: {{Count:1,id:"gateways:gate_pearl",tag:{{gateway:"egsf:{gate}"}}}}
+			id: "{new_id(0, i + 1, 1)}"
+			title: "領取討伐令"
+			type: "command"
+		}}''', -2.4 + i * 4.8, 2.0)
+            for i, (chapter, done, gate, coins, title, text) in enumerate(WARRANTS)]
+
+
+# 打造，由老師傅做：(章節, 職業, 物品, 子彈, 標題, 說明, [(材料, 數量, 名稱)])。
+# 前鋒的殘月與落日不在這裡，走 egsf_form（eg_vanguard_forms_quests.js）。
+# 順序就是 ID（3、4 是銃士，7、8 是奧術師），不要改。
+FORGE = {
+    3: (5, "gunner", gun("egsf:dual_mac10", "BURST", 60, "daffas_arsenal:acp45", "燼魂雙誓 · 叛焰", ["#8B8A96", "#2FD3E6", "#E6FFFF"], [
         "立過兩次誓，背叛過一次。", "提洛斯倒下之後，火變成了青色，", "公會把它封進槍裡，免得它又去開誰家的門。"]),
-     "軍械部：燼魂雙誓 · 叛焰", [
-        "追回來的軍械裡有一對被火燒過的衝鋒槍，原本要報廢。槍匠說裡面那團火還沒死透，再餵幾次就會認主。帶 4 枚叛焰魂燼過來，一手一把帶走。",
-        "",
-        "它只吃專屬的 .45 子彈，第一疊公會出。之後用子彈線改裝：六個 .45 彈殼、一小撮火藥加一塊靈魂沙（或靈魂土），做十二發。這張單可以重複交，隊上每個銃士都能有一對。銃士的星紋也刻得上去。"],
-     [("egsf:soulfire_ember", 4, "叛焰魂燼")]),
-    (CH6_DONE, gun("egsf:mg3", "AUTO", 100, "tacz:308", "熔獄機樞 · 轟鳴", ["#D9A24A", "#FF6A1F", "#B3261A"], [
+        "燼魂雙誓 · 叛焰",
+        "一手一把的衝鋒槍。只吃專屬的 .45 子彈，第一疊公會出，之後用子彈線改裝：六個 .45 彈殼、一小撮火藥加一塊靈魂沙，做十二發。刻得上星紋。",
+        [("egsf:soulfire_ember", 4, "叛焰魂燼")]),
+    4: (6, "gunner", gun("egsf:mg3", "AUTO", 100, "tacz:308", "熔獄機樞 · 轟鳴", ["#D9A24A", "#FF6A1F", "#B3261A"], [
         "獄髓的熔岩還在裡面滾。", "徘徊者背著它吞掉半座軍械庫，", "槍托上那三道爪痕是牠不肯放手時留的。"]),
-     "軍械部：熔獄機樞 · 轟鳴", [
-        "徘徊者把公會的機槍裝在自己背上用，保養得比我們還好。工程部長把拆下來的零件排了一整桌，越拆越興奮，直到發現上面的編號比公會還老。要裝回人能扛的樣子，得有 4 組供彈機，再加 8 個動力熔岩電池。獄髓巨獸身上的電池，做完胸甲應該還剩一堆。",
-        "",
-        "一條彈鏈一百發，換彈要八秒，換之前先找人擋著。銃士的星紋也刻得上去。這張單可以重複交。"],
-     [("egsf:prowler_feeder", 4, "徘徊者供彈機"), ("cataclysm:lava_power_cell", 8, "動力熔岩電池")]),
-]
+        "熔獄機樞 · 轟鳴",
+        "一條彈鏈一百發，換彈要八秒，換之前先找人擋著。編號比公會還老。刻得上星紋。",
+        [("egsf:prowler_feeder", 4, "徘徊者供彈機"), ("cataclysm:lava_power_cell", 8, "動力熔岩電池")]),
+    # 奧術師的沒有熔岩電池：外觀是奧術驅動的，不用熔岩（docs/design/11 §6）。
+    7: (5, "arcanist", plain("egsf:soul_lantern"), "長夜守燈 · 歸魂",
+        "拿著它施法會點亮一縷魂，最多六縷，你或 12 格內的隊友挨打時會飛過去擋。蹲下按右鍵，把魂全部放出去打怪。太久沒施法就會散。",
+        [("egsf:soulfire_ember", 4, "叛焰魂燼")]),
+    8: (6, "arcanist", plain("egsf:prowler_turret"), "獸鳴哨衛 · 齊鳴",
+        "對平地按右鍵放下，守一分鐘。在它 12 格內用法術書施法就是裝彈，八格燈全亮就齊射飛彈。蹲下按右鍵收回，一人一座。",
+        [("egsf:prowler_feeder", 4, "徘徊者供彈機")]),
+}
 
 
-def build_forge():
+def build_forge(intro):
     blocks = []
-    for i, (done, item, title, text, costs) in enumerate(FORGE):
-        slot = 3 + i
-        # 前置不能用討伐令：它可以重複，領完就重置成未完成，打造單會跟著鎖回去
-        # （2026-12-15 Project Maintainer 遊戲內發現）。材料只有討伐令拿得到，已經擋得住。
-        deps = f'"{new_id(slot=1)}"' + (f', "{done}"' if done != CH5_DONE else "")
-        desc = ", ".join(json.dumps(line, ensure_ascii=False) for line in text)
-        tasks = "}, {".join(f'''
-			consume_items: true
-			count: {count}L
-			id: "{new_id(0, slot, 4 + n)}"
-			item: "{cost}"
-			title: "交出 {count} 個{name}"
-			type: "item"
-		''' for n, (cost, count, name) in enumerate(costs))
-        blocks.append(f'''		can_repeat: true
-		dependencies: [{deps}]
-		description: [{desc}]
-		hide_dependency_lines: true
-		icon: {quest_item(item)}
-		id: "{new_id(0, slot)}"
-		rewards: [{{
+    for n, (slot, (chapter, cls, item, title, tip, costs)) in enumerate(FORGE.items()):
+        rewards = f'''{{
 			id: "{new_id(0, slot, 1)}"
 			item: {quest_item(item)}
-			team_reward: true
 			type: "item"
-		}}, {{
+		}}'''
+        if "ammo" in item:
+            rewards += f''', {{
 			count: {48 if "308" in item["ammo"] else 60}
 			id: "{new_id(0, slot, 2)}"
 			item: {{Count:1,id:"tacz:ammo",tag:{{AmmoId:"{item["ammo"]}"}}}}
-			team_reward: true
 			type: "item"
-		}}]
-		shape: "hexagon"
-		size: 1.2d
-		tasks: [{{
-			id: "{new_id(0, slot, 3)}"
-			stage: "eg.class.gunner"
-			title: "公會認證：銃士"
-			type: "gamestage"
-		}}, {{{tasks}}}]
-		title: "{title}"
-		x: {-2.4 + i * 4.8:.1f}d
-		y: 0.8d
-''')
-    return blocks
-
-
-# 變形神兵的兩個型態，跟銃士的兩把槍並排：(章節前置, 圖示, 指令, 標題, 說明, 獎勵名稱)。
-# 材料由 egsf_form 從領取的人身上收，條件不符就不收（eg_vanguard_forms_quests.js）。
-FORMS = [
-    (CH5_DONE, "scythe", "ch5_scythe", "鍛造部：殘月", [
-        "提洛斯的鐮刀追回來了，上面那團青色的火誰也不敢碰。變形神兵倒是一口就吞了下去，還學會了牠的架式。帶 4 枚叛焰魂燼過來。",
-        "",
-        "&l殘月&r是鐮刀：每砍中一次，就在敵人身上留一個印記，最多五個。右鍵收割，把印記一次引爆，印記越多越痛，還會幫你回血。專門對付血厚的。",
-        "",
-        "材料從領取的人身上收，不夠就什麼都不收。四格滿了的話，到變形配置台把它換上來。"], "交 4 枚叛焰魂燼給鍛造部"),
-    (CH6_DONE, "crossbow", "ch6_crossbow", "鍛造部：落日", [
-        "徘徊者背上那排熔岩罐，工程部說拆下來會爆炸，鍛造部說那正好。帶 4 組供彈機和 8 個動力熔岩電池過來，變形神兵就能變成一把重弩。",
-        "",
-        "&l落日&r射的是爆裂箭，落在哪裡，太陽就落在哪裡。右鍵瞄準，R 換彈，不吃子彈。軍需處的「軍械部：落日箭匣」有釘箭、擴充、破甲三種箭匣可以換。",
-        "",
-        "材料從領取的人身上收，不夠就什麼都不收。它沒有耐久，要先變回別的型態才能修。"], "交供彈機和電池給鍛造部"),
-]
-
-
-def build_forms():
-    blocks = []
-    for i, (done, form, job, title, text, reward) in enumerate(FORMS):
-        slot = 5 + i
-        deps = f'"{new_id(slot=1)}"' + (f', "{done}"' if done != CH5_DONE else "")
-        desc = ", ".join(json.dumps(line, ensure_ascii=False) for line in text)
-        icon = f'{{Count:1,id:"egsf:triform_{form}",tag:{{EgTier:"C"}}}}'
-        blocks.append(f'''		can_repeat: true
-		dependencies: [{deps}]
-		description: [{desc}]
-		hide_dependency_lines: true
-		icon: {icon}
-		id: "{new_id(0, slot)}"
-		rewards: [{{
-			auto: "disabled"
-			command: "egsf_form {job}"
-			elevate_perms: true
-			icon: {icon}
-			id: "{new_id(0, slot, 1)}"
-			title: "{reward}"
-			type: "command"
-		}}]
-		shape: "hexagon"
-		size: 1.2d
-		tasks: [{{
-			id: "{new_id(0, slot, 2)}"
-			stage: "eg.class.vanguard"
-			title: "公會認證：前鋒"
-			type: "gamestage"
-		}}, {{
-			id: "{new_id(0, slot, 3)}"
-			title: "材料都帶在身上了"
-			type: "checkmark"
-		}}]
-		title: "{title}"
-		x: {-4.4 + i * 8.8:.1f}d
-		y: 0.8d
-''')
-    return blocks
-
-
-# 奧術師的兩件，排在中間：(章節前置, 物品, 標題, 說明, (材料, 數量, 名稱))。
-# 沒有熔岩電池：外觀是奧術驅動的，不用熔岩（docs/design/11 §6）。
-RELICS = [
-    (CH5_DONE, "egsf:soul_lantern", "奧術院：長夜守燈 · 歸魂", [
-        "提洛斯開門的那天晚上，有一整班守夜的人沒有回來。後來發現他們沒走遠，只是找不到路。奧術院做了一盞燈，想帶他們回家，結果他們說不急，先幫你擋一下。帶 4 枚叛焰魂燼過來，裡面還有幾位等著上班。",
-        "",
-        "拿著它施法，會點亮一縷魂，最多六縷。你或 12 格內的隊友挨打時，魂會飛過去擋一下，然後熄滅。想主動出擊就&l蹲下按右鍵&r，把魂全部放出去，不用擔心，過一會兒他們會自己回來打卡。",
-        "",
-        "右鍵可以直接施法。燈收起來，或太久沒施法，魂就會散。這張單可以重複交。"],
-     ("egsf:soulfire_ember", 4, "叛焰魂燼")),
-    (CH6_DONE, "egsf:prowler_turret", "奧術院：獸鳴哨衛 · 齊鳴", [
-        "徘徊者背上那門砲，拆下來之後還會自己找東西瞄準。工程部說那是殘留電流，奧術院說那是殘留脾氣，兩邊吵了一個下午，最後決定幫它裝三隻腳。帶 4 組供彈機過來，它現在吃魔力，不吃鐵了，應該吧。",
-        "",
-        "對著平坦的地面按&l右鍵&r放下，它會守一分鐘，自己射附近的怪。在它 12 格內用法術書施法就是裝彈，八格燈全亮就齊射飛彈，隊上其他奧術師也能幫忙裝。&l蹲下按右鍵&r收回。",
-        "",
-        "一個人一座，走太遠它會自己收工。很適合守城。這張單可以重複交。"],
-     ("egsf:prowler_feeder", 4, "徘徊者供彈機")),
-]
-
-
-def build_relics():
-    blocks = []
-    for i, (done, item, title, text, (cost, count, name)) in enumerate(RELICS):
-        slot = 7 + i
-        deps = f'"{new_id(slot=1)}"' + (f', "{done}"' if done != CH5_DONE else "")
-        desc = ", ".join(json.dumps(line, ensure_ascii=False) for line in text)
-        blocks.append(f'''		can_repeat: true
-		dependencies: [{deps}]
-		description: [{desc}]
-		hide_dependency_lines: true
-		icon: "{item}"
-		id: "{new_id(0, slot)}"
-		rewards: [{{
-			id: "{new_id(0, slot, 1)}"
-			item: "{item}"
-			team_reward: true
-			type: "item"
-		}}]
-		shape: "hexagon"
-		size: 1.2d
-		tasks: [{{
-			id: "{new_id(0, slot, 2)}"
-			stage: "eg.class.arcanist"
-			title: "公會認證：奧術師"
-			type: "gamestage"
-		}}, {{
-			consume_items: true
-			count: {count}L
-			id: "{new_id(0, slot, 3)}"
-			item: "{cost}"
-			title: "交出 {count} 個{name}"
-			type: "item"
-		}}]
-		title: "{title}"
-		x: {-0.8 + i * 1.6:.1f}d
-		y: 0.8d
-''')
+		}}'''
+        blocks.append(listed(new_id(0, slot), [intro] + ([CH6_DONE] if chapter == 6 else []), title, tip,
+                             quest_item(item), cls, costs, rewards, -2.4 + n * 1.6, 3.6))
     return blocks
 
 
@@ -496,7 +401,7 @@ def build_quests():
 		x: 0.0d
 		y: -3.4d
 ''']
-    blocks += build_warrants(intro) + build_forge() + build_forms() + build_relics()
+    blocks += build_bosses(intro) + build_warrants(intro) + build_forge(intro)
     for row, (chapter, done) in enumerate(((5, CH5_DONE), (6, CH6_DONE))):
         for col, (cls, name) in enumerate(CLASSES.items()):
             items = CRATES[chapter][cls]
@@ -508,41 +413,16 @@ def build_quests():
             what = "捲軸" if cls == "arcanist" else "武器"
             tail = "捲軸給的是箱子裡開得到的最高等級。" if cls == "arcanist" else (
                 "槍裡已經裝滿一個彈匣，備彈請自己準備。" if cls == "gunner" else "數值跟箱子開出來的一樣。")
-            deps = f'"{intro}"' if chapter == 5 else f'"{intro}", "{done}"'
-            blocks.append(f'''		can_repeat: true
-		dependencies: [{deps}]
-		description: ["不想賭運氣的，10 張公會特許券換一件第 {chapter} 章的{name}{what}，款式自己挑。{tail}這張單可以一直交。", "", "券是從隊伍裡按交出的那個人身上收的，所以請要領的人自己交、自己領。"]
-		hide_dependency_lines: true
-		icon: {quest_item(items[0])}
-		id: "{new_id(chapter, col + 1)}"
-		rewards: [{{
+            blocks.append(listed(
+                new_id(chapter, col + 1), [intro] + ([done] if chapter == 6 else []), f"第 {chapter} 章的{name}{what}",
+                f"10 張特許券換一件，款式自己挑。{tail}", quest_item(items[0]), cls, [("egsf:arms_voucher", VOUCHERS, "公會特許券")], f'''{{
 			id: "{new_id(chapter, col + 1, 1)}"
 			table_data: {{
 				rewards: [{{{rewards}}}]
 			}}
-			team_reward: true
 			title: "挑一件第 {chapter} 章的{name}{what}"
 			type: "choice"
-		}}]
-		shape: "hexagon"
-		size: 1.2d
-		tasks: [{{
-			id: "{new_id(chapter, col + 1, 2)}"
-			stage: "eg.class.{cls}"
-			title: "公會認證：{name}"
-			type: "gamestage"
-		}}, {{
-			consume_items: true
-			count: {VOUCHERS}L
-			id: "{new_id(chapter, col + 1, 3)}"
-			item: "egsf:arms_voucher"
-			title: "交出 {VOUCHERS} 張公會特許券"
-			type: "item"
-		}}]
-		title: "特許券：{name}（第 {chapter} 章）"
-		x: {(col - 1) * 2.4:.1f}d
-		y: {3.0 + row * 2.0:.1f}d
-''')
+		}}''', (col - 1) * 1.6, 5.2 + row * 1.6))
     body = "\t}, {\n".join(blocks)
     return f'''{{
 	default_hide_dependency_lines: false
