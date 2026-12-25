@@ -5,7 +5,7 @@
 // resolve here.
 //
 // Sources: ScreenEvent$Init$Pre / $Post, ScreenEvent$Render$Pre / $Post,
-// ScreenEvent$BackgroundRendered, RenderHighlightEvent$Block (cancelable),
+// ScreenEvent$BackgroundRendered, $Closing, $MouseButtonPressed$Pre (cancelable), RenderHighlightEvent$Block (cancelable),
 // RenderPlayerEvent$Pre, RenderHandEvent (cancelable), RenderGuiEvent$Pre: forge 47.4.10, javap.
 
 const EGX_SCREEN = 'net.minecraftforge.client.event.ScreenEvent$'
@@ -25,6 +25,13 @@ if (Platform.isClientEnvironment()) {
   })
   ForgeEvents.onEvent(EGX_SCREEN + 'Render$Post', event => {
     if (global.EG_SHOP_DRAW) global.EG_SHOP_DRAW(event.getScreen(), event.getGuiGraphics(), 'after')
+  })
+  // before the next screen is measured: the GUI scale goes back
+  ForgeEvents.onEvent(EGX_SCREEN + 'Closing', event => {
+    if (global.EG_SHOP_CLOSE) global.EG_SHOP_CLOSE(event.getScreen())
+  })
+  ForgeEvents.onEvent(EGX_SCREEN + 'MouseButtonPressed$Pre', event => {
+    if (event.getButton() === 0 && global.EG_SHOP_CLICK && global.EG_SHOP_CLICK(event.getScreen(), event.getMouseX(), event.getMouseY())) event.setCanceled(true)
   })
   ForgeEvents.onEvent('net.minecraftforge.client.event.RenderGuiEvent$Pre', event => {
     if (global.EG_SHOP_OPEN) event.setCanceled(true)
