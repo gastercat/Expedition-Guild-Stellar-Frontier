@@ -275,6 +275,44 @@ function bsRun(gate, command) {
   gate.level.getServer().runCommandSilent(`execute in ${gate.level.dimension} positioned ${gate.x.toFixed(2)} ${gate.y.toFixed(2)} ${gate.z.toFixed(2)} run ${command}`)
 }
 
+// ---- taken in the hand, and put away
+// Heard by everyone near. Only once it has been held for a moment, so that
+// scrolling past it is silent; and nothing for one that was held on joining.
+const bsHeld = {}      // player uuid -> ticks it has been in the hand, 0 when it is not
+const BS_WAKE = 3
+const BS_NEAR = 24
+
+function bsHear(player, name, volume) {
+  player.getServer().runCommandSilent(`execute in ${player.level.dimension} positioned ${player.getX().toFixed(2)} ${player.getY().toFixed(2)} ${player.getZ().toFixed(2)} run playsound egsf:broken_staff.${name} player @a[distance=..${BS_NEAR}] ~ ~ ~ ${volume} 1`)
+}
+
+function bsWatchHand(player) {
+  const key = String(player.getStringUuid())
+  const holds = String(player.getMainHandItem().id) === BS.staff
+  if (bsHeld[key] === undefined) bsHeld[key] = holds ? BS_WAKE + 1 : 0
+  if (holds) {
+    if (bsHeld[key] <= BS_WAKE && ++bsHeld[key] === BS_WAKE) bsHear(player, 'wake', 0.8)
+    return
+  }
+  if (bsHeld[key] >= BS_WAKE && player.isAlive()) {
+    player.getServer().runCommandSilent(`execute as ${key} at @s run stopsound @a[distance=..${BS_NEAR}] player egsf:broken_staff.wake`)
+    bsHear(player, 'sleep', 0.7)
+  }
+  bsHeld[key] = 0
+}
+
+ServerEvents.tick(event => {
+  event.server.getPlayerList().getPlayers().forEach(player => {
+    try {
+      bsWatchHand(player)
+    } catch (e) {
+      console.error('[eg_broken_staff] hand: ' + e)
+    }
+  })
+})
+
+PlayerEvents.loggedOut(event => { delete bsHeld[String(event.player.getStringUuid())] })
+
 // ---- every tick while a gate is up
 function bsLost(gate) {
   const player = gate.player

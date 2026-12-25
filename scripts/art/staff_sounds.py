@@ -5,12 +5,14 @@ build_broken_staff.py; the tools are cannon_sounds.py's. Needs numpy and ffmpeg.
            dropping home, a great bell that is struck by it, a choir in the echo.
 - draw:    the lanterns write a circle: glass that is stroked, four notes upwards.
 - release: the circle is let go: one bright stroke, and air.
+- wake:    taken in the hand: wings beat open, the rings run up, glass upwards, a breath of choir.
+- sleep:   put away: glass downwards, the wings fold, and a small bar falls to.
 """
 import numpy as np
 
 from cannon_sounds import RATE, band, chord, clank, clock, drive, env, hall, noise, put, sweep
 
-LOUD = {'shut': .97, 'draw': .3, 'release': .42}
+LOUD = {'shut': .97, 'draw': .3, 'release': .42, 'wake': .5, 'sleep': .42}
 
 
 def bell(f, seconds, seed=0):
@@ -59,6 +61,35 @@ def make_release():
     for k, f in enumerate((1174.7, 1480, 1760, 2349.3)):
         put(x, glass(f, 1.1, k) * .3, .012 * k)
     return hall(x, 2, .7, 231, 6500)
+
+
+def flap(seconds, seed, low=180, high=2600):
+    """One beat of a large wing."""
+    t = clock(seconds)
+    u = t / seconds
+    return band(noise(len(t), seed), low, high) * np.sin(np.pi * u ** .6) ** 2 + sweep(48 + 40 * (1 - u)) * np.sin(np.pi * u) ** 2 * .5
+
+
+def make_wake():
+    x = np.zeros(int(2.2 * RATE))
+    put(x, flap(.42, 240) * .9, 0)
+    put(x, flap(.34, 241, 300, 4200) * .5, .24)
+    for k, (f, at) in enumerate(((440, .1), (587.3, .2), (740, .3), (880, .4), (1174.7, .52), (1480, .66))):
+        put(x, glass(f, 1.2, k) * (.3 + .05 * k), at)
+    t = clock(2.2)
+    spin = sweep(70 + 150 * np.clip(t / .7, 0, 1) ** 2) * env(t, (0, 0), (.5, .22), (.8, .1), (1.4, 0), (2.2, 0))
+    x = x + spin + chord(t, 242, (293.7, 440, 587.3, 740)) * env(t, (0, 0), (.6, .1), (1, .42), (2.2, 0))
+    put(x, clank(.7, 243, .5) * .16, .62)                                    # the crown settles
+    return hall(x, 2.2, .7, 244, 6000)
+
+
+def make_sleep():
+    x = np.zeros(int(1.4 * RATE))
+    for k, (f, at) in enumerate(((1174.7, 0), (880, .09), (740, .18), (587.3, .28), (440, .38))):
+        put(x, glass(f, .8, k) * (.42 - .04 * k), at)
+    put(x, flap(.4, 250, 160, 2000) * .8, .16)
+    put(x, clank(1.5, 251, .8) * .5, .5)
+    return hall(x, 1.6, .55, 252, 4200)
 
 
 def sounds():

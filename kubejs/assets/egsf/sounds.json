@@ -63,5 +63,15 @@
     "sounds": [
       "egsf:broken_staff/release"
     ]
+  },
+  "broken_staff.wake": {
+    "sounds": [
+      "egsf:broken_staff/wake"
+    ]
+  },
+  "broken_staff.sleep": {
+    "sounds": [
+      "egsf:broken_staff/sleep"
+    ]
   }
 }

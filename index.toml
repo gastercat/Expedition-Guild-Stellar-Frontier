@@ -2366,7 +2366,7 @@ hash = "370dbc5d6fee890ca1464c5d9c1c9f4f5edf193c7dc4ad8a230b03d187709886"
 
 [[files]]
 file = "kubejs/assets/egsf/sounds.json"
-hash = "f8d24adfd07d71284cb57bb904b2a7995c505230fa32e97a6ae6581937316749"
+hash = "e857a1e82a3431b76437226f0f0c110e69b2b74b8694061f4e903e4a693da99e"
 
 [[files]]
 file = "kubejs/assets/egsf/sounds/broken_staff/draw.ogg"
@@ -2379,6 +2379,14 @@ hash = "a1c61353afae7164ec41d831fd7c3813d07e3cd96d212fec9f2e828ab4aa9666"
 [[files]]
 file = "kubejs/assets/egsf/sounds/broken_staff/shut.ogg"
 hash = "6693f9c56062d220b36dc473c19b3d8f422ae095dac4e27fbfa2d078d2ec4964"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/broken_staff/sleep.ogg"
+hash = "d674783b08c1ecc2c7b60cb02fb4a2e0480039103858154ed92cb96d463d1012"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/broken_staff/wake.ogg"
+hash = "581104832064d330da1f193d950b6098a30cf1c74ad99b3b2c58b6e763832962"
 
 [[files]]
 file = "kubejs/assets/egsf/sounds/falling_star/burn.ogg"
@@ -4305,6 +4313,18 @@ file = "kubejs/data/egsf/functions/creative/falling_star_true.mcfunction"
 hash = "50e9a828cb74abad174c0c85f4b257fd676784bb9a05d9b0a9476f19d2ac9114"
 
 [[files]]
+file = "kubejs/data/egsf/functions/creative/hardware_menu.mcfunction"
+hash = "49d3809ef44ff43528febd691c6be06acc212d5f9e9d4aa6784f3855e98eefb3"
+
+[[files]]
+file = "kubejs/data/egsf/functions/creative/hardware_target.mcfunction"
+hash = "964534142694dd0f491d584e16ff86c614e45b929ed658899a3d338508d239a5"
+
+[[files]]
+file = "kubejs/data/egsf/functions/creative/hardware_test.mcfunction"
+hash = "7fa93c293e67b14418ab473f951f33cefd87484f4171989bc9a5c617d0f9d3dd"
+
+[[files]]
 file = "kubejs/data/egsf/functions/death/keep_off.mcfunction"
 hash = "4ec4e31c63b0771c2b6226523a614d8c38d68bc231d46aae028bc4375912fcf0"
 
@@ -5118,7 +5138,7 @@ hash = "953a58b8b437c2dabbf9a13752451a9715640d99480ba9e00a67e1d23e75dad9"
 
 [[files]]
 file = "kubejs/server_scripts/eg_broken_staff.js"
-hash = "5ec896bb0f783930fb2ed868689582e0069610fc460f36f94f73ba11d9b20a29"
+hash = "a5316154bd2132d26a18eb316867fcb186a9f0fcb83fd9a3b607557333e984ab"
 
 [[files]]
 file = "kubejs/server_scripts/eg_cataclysm_gates.js"
