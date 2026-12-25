@@ -230,9 +230,9 @@ def test_pack(path, models, files, about='Test only.'):
             pack.writestr(zipfile.ZipInfo(n, (1980, 1, 1, 0, 0, 0)), data, zipfile.ZIP_DEFLATED)
 
 
-def render(picture, faces, yaw, pitch, scale, size, centre, night=False, lit=(), lift=0):
+def render(picture, faces, yaw, pitch, scale, size, centre, night=False, lit=(), lift=0, deep=False):
     """An orthographic view with a depth buffer, lit the way the game lights items.
-    scale: pixels per block. centre: the block in the middle of the picture."""
+    scale: pixels per block. centre: the block in the middle of the picture. deep: the depth of every pixel as well."""
     from PIL import Image
     w, h = size
     view, k = rx(pitch) @ ry(yaw), 1 / np.linalg.norm([.2, 1, .7])
@@ -261,7 +261,7 @@ def render(picture, faces, yaw, pitch, scale, size, centre, night=False, lit=(),
             at = a[on][:, None] * uv[t[0]] + b[on][:, None] * uv[t[1]] + (1 - a - b)[on][:, None] * uv[t[2]]
             texel = np.clip((at * texture.shape[1::-1]).astype(int), 0, np.array(texture.shape[1::-1]) - 1)
             image[y0:y1 + 1, x0:x1 + 1][on] = texture[texel[:, 1], texel[:, 0]] * light
-    return Image.fromarray(image)
+    return (Image.fromarray(image), depth) if deep else Image.fromarray(image)
 
 
 def views(picture, parts, path, shots, lit=(), width=2000):

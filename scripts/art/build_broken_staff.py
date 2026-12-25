@@ -4,9 +4,10 @@ docs/design/11 §13. Needs numpy and Pillow.
 
     python3 scripts/art/build_broken_staff.py <folder>
 
-Writes broken_staff.obj/.mtl/.png, staff_circles.obj/.mtl/.png and previews.
+Writes broken_staff.obj/.mtl/.png, staff_glass.obj/.mtl/.png,
+staff_circles.obj/.mtl/.png and previews.
 
-One unit is ten pixels of the whole staff in the concept; it is 95 units tall
+One unit is ten pixels of the whole staff in the concept; it is 106 units tall
 and y = 0 is where the hand is. The crown does not touch the staff: a flat
 circle of light holds it up, and that is where the staff is broken. Each part
 that moves is a mesh of its own:
@@ -16,6 +17,10 @@ that moves is a mesh of its own:
 - crown, piece:   the halo and the part of it that is missing, about (0, CROWN)
 - shrine, motes:  float inside the halo and turn round the upright axis
 - tower_*:        four small lanterns beside it
+
+The crystals are see-through and a mesh of their own (glass), with the same
+parts: a shell whose facets are clear in the middle and bright at the rim,
+round a core that shines.
 """
 import sys
 from math import atan2, cos, degrees, pi, radians, sin
@@ -28,18 +33,20 @@ from obj_model import Mesh, painted, render, rx, ry, rz, write_obj
 from star_circle import Layer
 
 UP = rx(-90)                       # stands up what is drawn along z
-WING, CROWN, TRAY, TAIL = 14.6, 44, 28.3, -17.6
+UPPER, LOWER = 7, 4                # how much longer the shaft is than in the concept, above and below the hand (Yoi, 2026-12-26)
+WING, CROWN, TRAY, TAIL = 14.6 + UPPER, 44 + UPPER, 28.3 + UPPER, -17.6 - LOWER
 GAP = 34, 58                       # degrees of the halo that are missing
 AWAY = 2.6                         # how far the missing piece has drifted
-SIZE = .03                         # blocks per unit: 2.9 blocks in all
+SIZE = .03                         # blocks per unit: 3.2 blocks in all
 DENSITY = 5                        # texels per unit
 LIFT = .5                          # ivory has to look white: see obj_model.write_obj
-FINE = 2                           # the paint is worked out at this size: its shade is too coarse for small parts
+FINE = 4                           # the paint is worked out at this size: its shade is too coarse for small parts
 
 COLOURS = {'ivory': (246, 228, 204), 'stone': (222, 200, 178), 'gold': (240, 152, 22), 'teal': (14, 70, 74), 'feather': (250, 238, 220),
-           'deep': (14, 150, 108), 'crystal': (40, 214, 148), 'bright': (134, 250, 204), 'core': (214, 255, 238), 'tip': (104, 238, 188), 'tipend': (188, 255, 228)}
-LIT = 'deep', 'crystal', 'bright', 'core', 'tip', 'tipend'
-FACETS = ['crystal', 'deep', 'bright', 'crystal', 'deep', 'core']        # round a crystal, so that its sides show
+           'deep': (8, 104, 82), 'core': (222, 255, 242), 'gild': (255, 206, 104)}
+LIT = 'deep', 'core', 'gild'
+GLASS = {'g_deep': (0, 196, 140), 'g_mid': (30, 240, 170), 'g_light': (130, 255, 214), 'g_tip': (60, 246, 184)}
+FACETS = ['g_mid', 'g_deep', 'g_light', 'g_mid', 'g_deep', 'g_light']        # round a crystal, so that its sides show
 SPILL = (16, 74, 50), (0, 0, 0)
 
 
@@ -127,28 +134,31 @@ def band(m, y0, y1, r, mat='gold', n=8):
 def staff():
     m = Mesh()
     # from the top: crystal, socket, star, grip
-    turn(m, [(0, 17), (1.05, 17.4), (1.25, 20.4), (0, 23.8)], FACETS, 6)
+    turn(m, [(0, 17), (1.15, 17.4), (1.4, 20.4), (0, 24)], FACETS, 6)
+    turn(m, [(0, 17), (.16, 17.6), (.24, 20.2), (0, 22.2)], 'core', 4)
     turn(m, [(0, 11.6), (1.55, 11.6), (1.55, 17), (1.3, 17.4), (0, 17.4)], 'ivory')
     band(m, 16.1, 16.7, 1.8)
     for k in range(4):
         x, z = cos(k * pi / 2 + pi / 4) * 1.5, sin(k * pi / 2 + pi / 4) * 1.5
         turn(m, [(0, 15.6), (.36, 15.6), (.36, 18), (0, 19.2)], 'gold', 4, (x, 0, z))
-    star(m, 0, WING, 3.9, 3.1, 1.75, .75, 'gold')
-    star(m, 0, WING, 2.7, 2.1, 2.2, .75, 'crystal')
-    star(m, 0, WING, 1.3, .8, 2.75, .45, 'core')
+    star(m, 0, WING - UPPER, 3.9, 3.1, 1.75, .75, 'gold')
+    star(m, 0, WING - UPPER, 2.5, 1.9, 2.2, .3, 'deep')
+    star(m, 0, WING - UPPER, 1.7, 1.1, 2.4, .3, 'core')
+    star(m, 0, WING - UPPER, 2.9, 2.2, 2.3, 1, 'g_light')
     band(m, 10.7, 11.5, 1.75)
     band(m, 11.5, 12.1, 1.45, 'ivory')
     turn(m, [(1.22, 5.2), (1.22, 10.8)], 'teal')
     for k in range(8):
         a = (k + .5) * pi / 4
-        turn(m, [(.13, 5.2), (.13, 10.8)], 'gold', 4, (cos(a) * 1.28, 0, sin(a) * 1.28))
+        turn(m, [(.15, 5.2), (.15, 10.8)], 'gild', 4, (cos(a) * 1.28, 0, sin(a) * 1.28))
     band(m, 4.9, 5.6, 1.8)
     band(m, 4.3, 4.9, 1.5, 'ivory')
     # the shaft: two lengths of ivory with a gold inlay
     for y0, y1 in ((-4.6, 4.4), (-14.6, -8.2)):
         turn(m, [(1.12, y0), (1.12, y1)], 'ivory')
         for k in range(4):
-            m.box((-.3, y0 + 1.1, 1.05), (.3, y1 - 1.1, 1.24), 'gold', ry(k * 90))
+            m.box((-.5, y0 + .9, 1), (.5, y1 - 1, 1.2), 'gold', ry(k * 90))
+            m.box((-.28, y0 + 1.2, 1.1), (.28, y1 - 1.3, 1.3), 'gild', ry(k * 90))
         band(m, y0 + .1, y0 + .6, 1.35)
         band(m, y1 - .8, y1 - .3, 1.35)
     band(m, -5.4, -4.6, 1.7)
@@ -166,7 +176,10 @@ def staff():
         turn(m, [(0, -29.6), (.42, -27), (.72, -25.6), (.72, -20.4), (0, -19.4)], 'ivory', 4, Q @ np.array([2.15, 0, 2.15]))
         turn(m, [(0, -25.9), (.9, -25.9), (.9, -25.2), (0, -25.2)], 'gold', 4, Q @ np.array([2.15, 0, 2.15]))
         turn(m, [(0, -20.7), (.62, -20.3), (.62, -19.6), (0, -17.8)], 'gold', 4, Q @ np.array([2.3, 0, 2.3]))
-    turn(m, [(0, -17.4), (1.35, -18.4), (1.75, -24.5), (0, -36.5)], ['crystal', 'bright', 'core', 'crystal', 'bright', 'core'], 6)
+    turn(m, [(0, -17.4), (1.4, -18.4), (1.85, -24.5), (0, -36.5)], FACETS, 6)
+    turn(m, [(0, -18), (.2, -19), (.32, -24.5), (0, -33)], 'core', 4)
+    for q, _, _ in m.faces:                                                  # only the two lengths of shaft get longer
+        q[:, 1] += np.where(q[:, 1] > 2, UPPER, np.where(q[:, 1] < -11, -LOWER, 0))
     return m
 
 
@@ -178,10 +191,14 @@ def wing():
     for k, (a, b) in enumerate(zip(arm, arm[1:])):
         beam(m, (a[0], y + a[1]), (b[0], y + b[1]), wide[k], wide[k + 1], -.75 + k * .08, .75 - k * .08, 'gold', .12)
         beam(m, (a[0], y + a[1] + .1), (b[0], y + b[1] + .1), wide[k] * .45, wide[k + 1] * .45, -.95 + k * .08, .95 - k * .08, 'gold')
-    glass = (.5, 'feather'), (.86, 'tip'), (1, 'tipend')
+    glass = (.52, 'feather'), (1, 'g_tip')
     long = [((9.6, 5.2), (18, 9.6)), ((9.2, 4.2), (18.9, 5.4)), ((8.4, 3), (17.7, 1.5)), ((7.2, 2.2), (15, -1.9)), ((5.8, 1.6), (11.8, -4.4))]
     for k, (a, b) in enumerate(long):
         blade(m, (a[0], y + a[1]), (b[0], y + b[1]), -.09 + .015 * k, 2.9 - .14 * k, .05 - .1 * (k % 2), glass, .16, 7)
+        d = np.array(b) - a                                                  # a quill of light inside the glass
+        quill = [np.array(a) + d * t + np.array([-d[1], d[0]]) * (-.09 + .015 * k) * 4 * t * (1 - t) for t in (.5, .7, .88)]
+        for u, v, w in ((quill[0], quill[1], .3), (quill[1], quill[2], .2)):
+            beam(m, (u[0], y + u[1]), (v[0], y + v[1]), w, w * .6, .05 - .1 * (k % 2) - .07, .05 - .1 * (k % 2) + .07, 'core')
     for side in (1, -1):                                                     # shorter ones over them, on both faces
         for k in range(7):
             t = k / 6
@@ -251,10 +268,12 @@ def crown():
         for side in (1, -1):
             beam(m, (s * 1.75, y - 8.3), (0, y - 6.7), .55, .55, side * 1.1, side * 1.65, 'gold', .12)
         beam(m, (s * 1.45, y - 11.6), (s * 1.45, y - 8.2), .45, .45, -1.5, 1.5, 'gold')
-    m.box((-.7, y - 11, -1.42), (.7, y - 8.4, 1.42), 'crystal')
-    m.box((-.24, y - 10.7, -1.5), (.24, y - 8.8, 1.5), 'core')
+    m.box((-.8, y - 11.1, -1.26), (.8, y - 8.3, 1.26), 'deep')
+    m.box((-.24, y - 10.7, -1.38), (.24, y - 8.8, 1.38), 'core')
+    m.box((-.8, y - 11.1, -1.6), (.8, y - 8.3, 1.6), 'g_mid')
     star(m, 0, y - 12.6, 1.9, 1.3, .9, .7, 'gold', waist=.33)
-    star(m, 0, y - 12.6, 1.05, .7, 1.4, .5, 'crystal', waist=.33)
+    star(m, 0, y - 12.6, .9, .6, 1.3, .35, 'core', waist=.33)
+    star(m, 0, y - 12.6, 1.3, .9, 1.3, .7, 'g_light', waist=.33)
     return m
 
 
@@ -288,7 +307,8 @@ def shrine():
                                               (0, y + 5.1, 3.4), (0, y + 4.4, 3.4), (s * 2.9, y + 2.5, 3.4), (s * 2.9, y + 3.2, 3.4))], 'gold')
         m.solid([Q @ np.array(p) for p in ((0, y + 4.5, 2.4), (-2.6, y + 2.7, 2.4), (2.6, y + 2.7, 2.4), (.01, y + 4.5, 2.4),
                                           (0, y + 4.5, 3.1), (-2.6, y + 2.7, 3.1), (2.6, y + 2.7, 3.1), (.01, y + 4.5, 3.1))], 'ivory')
-    turn(m, [(0, y - 3.2), (1.25, y - 2), (1.35, y + .3), (0, y + 2.4)], FACETS, 6)
+    turn(m, [(0, y - 3.2), (1.35, y - 2), (1.5, y + .2), (0, y + 2.4)], FACETS, 6)
+    turn(m, [(0, y - 2.7), (.2, y - 1.9), (.28, y), (0, y + 1.6)], 'core', 4)
     return m
 
 
@@ -306,8 +326,9 @@ def tower(tall):
     m.box((-1.15 * s, -h, -1.15 * s), (1.15 * s, h, 1.15 * s), 'ivory')
     for k in range(4):
         Q = ry(k * 90)
-        m.box((-.52 * s, -h + .5, 1.1 * s), (.52 * s, h - .9, 1.27 * s), 'crystal', Q)
-        m.box((-.2 * s, -h + .8, 1.2 * s), (.2 * s, h - 1.3, 1.36 * s), 'core', Q)
+        m.box((-.56 * s, -h + .4, 1.1 * s), (.56 * s, h - .8, 1.18 * s), 'deep', Q)
+        m.box((-.17 * s, -h + .8, 1.12 * s), (.17 * s, h - 1.3, 1.25 * s), 'core', Q)
+        m.box((-.56 * s, -h + .4, 1.2 * s), (.56 * s, h - .8, 1.42 * s), 'g_mid', Q)
         for e in (1, -1):
             m.box((e * .55 * s, -h + .3, 1.1 * s), (e * .82 * s, h - .9, 1.45 * s), 'gold', Q)
             m.solid([Q @ np.array(p) * np.array([s, 1, s]) for p in ((0, h + .1, 1.1), (0, h - .5, 1.1), (e * .95, h - 1.2, 1.1), (e * .95, h - .6, 1.1),
@@ -390,21 +411,119 @@ def circles():
     for layer, y in ((t, TRAY), (i, TRAY + .05), (f, TAIL)):
         at(layer, (0, y, 0), True)
 
-    r = out['ribbon']                                                        # twice round the shaft, facing outwards
-    n, y0, y1 = 72, 12.5, -15.5
-    place = lambda u, up: (cos(u * 4 * pi) * (1.9 + 3.2 * sin(u * pi)), y0 + (y1 - y0) * u + up, sin(u * 4 * pi) * (1.9 + 3.2 * sin(u * pi)))
-    for k in range(n):
-        u, v = k / n, (k + 1) / n
-        w = .5 * min(1, 5 * min(u, 1 - v) + .15)
-        r.quad([place(u, -w / 2), place(v, -w / 2), place(v, w / 2), place(u, w / 2)], (.02, .02, .98, .98), GOLD if .2 < u < .8 else GREEN)
+    r = out['ribbon']                                                        # round the shaft: a broad glow and a bright line in it. Two strips crossed, or it would vanish where it turns its edge
+    n, y0, y1 = 96, WING - 2.2, TAIL + 1.5
+
+    def place(u, broad, far, flat):                                          # both rims, square to the way it runs
+        at = lambda t: np.array([cos(t * 5 * pi) * (2 + 3 * sin(t * pi) + far), y0 + (y1 - y0) * t, sin(t * 5 * pi) * (2 + 3 * sin(t * pi) + far)])
+        way, away = at(u + .002) - at(u - .002), np.array([cos(u * 5 * pi), 0, sin(u * 5 * pi)])
+        side = np.cross(away, way)
+        side = np.cross(side, way) if flat else side
+        side *= broad * min(1, 6 * min(u, 1 - u) + .06) / 2 / np.linalg.norm(side)
+        return at(u) - side, at(u) + side
+
+    for broad, far, colour, rim in ((3, 0, GREEN, .02), (1.5, .06, GOLD, .3)):
+        for k in range(2 * n):
+            u, flat = k % n / n, k >= n
+            (a, d), (b, c) = place(u, broad, far, flat), place(u + 1 / n, broad, far, flat)
+            r.quad([a, b, c, d], (rim, rim, 1 - rim, 1 - rim), colour)
     return out
 
 
-def light(image, layers, colours, yaw, pitch, scale, size, centre):
-    """Draws the light over a picture made by render(): behind what stands before it."""
+TILE = 32
+
+
+def panes():
+    """The paint of the glass, RGBA, one tile per colour and kind. A facet is
+    clear in the middle and bright at its rim, with a slanting glint. A leaf is
+    bright on one long side only, or the feathers would look like ladders."""
+    out = np.zeros((2 * TILE, len(GLASS) * TILE, 4), 'uint8')
+    y, x = (np.mgrid[:TILE, :TILE] + .5) / TILE
+    for k, rgb in enumerate(GLASS.values()):
+        for leaf in (0, 1):
+            rim = 1 - (y if leaf else np.minimum(np.minimum(x, 1 - x), np.minimum(y, 1 - y)) * 2)
+            edge = np.clip((rim - .8) / .14, 0, 1)
+            across = (x + y * .8) % 1.8
+            glint = np.exp(-((across - .72) / .07) ** 2) * .55 + np.exp(-((across - .92) / .025) ** 2) * .4
+            pale = np.clip(edge * .95 + glint * (0 if leaf else 1) + .12 * rim ** 3, 0, 1)[..., None]
+            alpha = np.clip(.3 + .3 * rim ** 3 + .6 * edge + .5 * glint * (1 - leaf) + .16 * leaf, 0, 1)
+            out[leaf * TILE:(leaf + 1) * TILE, k * TILE:(k + 1) * TILE] = np.dstack([np.array(rgb) * (1 - pale) + np.array([236, 255, 248]) * pale, alpha[..., None] * 255])
+    return out
+
+
+def glazed(mesh):
+    """Takes the glass out of a mesh: (corners, normal, uv, inside). Every pane is
+    there twice, the second time as seen from within, which is what shows the
+    facets on the far side."""
+    out, names = [], list(GLASS)
+    for p, normal, mat in [f for f in mesh.faces if f[2] in GLASS]:
+        k, leaf = names.index(mat), mat == 'g_tip'
+        spot = [(.03, .97), (.03, .03), (.97, .03), (.97, .97)] if leaf else [(.03, .97), (.97, .97), (.97, .03), (.03, .03)]
+        if np.abs(p[2] - p[3]).max() < 1e-6 and not leaf:
+            spot = [(.03, .97), (.97, .97), (.5, .03), (.5, .03)]
+        uv = np.array([((k + u) / len(names), (leaf + v) / 2) for u, v in spot])
+        out += [(p, normal, uv, False), (p, -normal, uv, True)]
+    mesh.faces = [f for f in mesh.faces if f[2] not in GLASS]
+    return out
+
+
+def write_glass(folder, parts, picture):
+    from PIL import Image
+    lines, n = ['# Written by scripts/art/build_broken_staff.py. Do not edit.', 'mtllib staff_glass.mtl', 'vn 0 1 0'], 0
+    for name, faces in parts.items():
+        lines += [f'o {name}', 'usemtl glass']
+        for p, normal, uv, _ in sorted(faces, key=lambda f: not f[3]):       # the far side first
+            for (x, y, z), (u, v) in zip(p * SIZE, uv):
+                lines += [f'v {x:.4f} {y:.4f} {z:.4f}', f'vt {u:.4f} {1 - v:.4f}']
+            ids = [n + 1, n + 2, n + 3] + ([n + 4] if np.abs(p[2] - p[3]).max() > 1e-6 else [])
+            n += 4
+            if np.cross(p[1] - p[0], p[2] - p[0]) @ normal < 0:
+                ids = ids[::-1]
+            lines.append('f ' + ' '.join(f'{k}/{k}/1' for k in ids))
+    (folder / 'staff_glass.obj').write_text('\n'.join(lines) + '\n')
+    (folder / 'staff_glass.mtl').write_text('newmtl glass\nKa 1 1 1\nKd 1 1 1\nmap_Kd staff_glass.png\n')
+    Image.fromarray(picture).save(folder / 'staff_glass.png')
+
+
+def glaze(image, depth, parts, picture, yaw, pitch, scale, size, centre):
+    """Draws the glass over a picture made by render(), far panes first."""
+    from PIL import Image
+    w, h = size
+    view, out, texture = rx(pitch) @ ry(yaw), np.asarray(image).astype(float), picture.astype(float)
+    todo = []
+    for p, normal, uv, inside in (f for faces in parts.values() for f in faces):
+        if (view @ normal)[2] > .001:
+            q = (p - np.array(centre)) @ view.T
+            todo.append((q[:, 2].mean(), q, uv, inside))
+    for _, q, uv, inside in sorted(todo, key=lambda t: t[0]):
+        x, y, z = w / 2 + q[:, 0] * scale, h / 2 - q[:, 1] * scale, q[:, 2]
+        x0, x1, y0, y1 = max(0, int(x.min())), min(w - 1, int(x.max()) + 1), max(0, int(y.min())), min(h - 1, int(y.max()) + 1)
+        if x0 > x1 or y0 > y1:
+            continue
+        gx, gy = np.meshgrid(np.arange(x0, x1 + 1) + .5, np.arange(y0, y1 + 1) + .5)
+        done = np.zeros(gx.shape, bool)
+        for t in ([0, 1, 2], [0, 2, 3]):
+            (xa, xb, xc), (ya, yb, yc), (za, zb, zc) = x[t], y[t], z[t]
+            d = (yb - yc) * (xa - xc) + (xc - xb) * (ya - yc)
+            if abs(d) < 1e-9:
+                continue
+            a = ((yb - yc) * (gx - xc) + (xc - xb) * (gy - yc)) / d
+            b = ((yc - ya) * (gx - xc) + (xa - xc) * (gy - yc)) / d
+            on = (a >= 0) & (b >= 0) & (a + b <= 1) & (a * za + b * zb + (1 - a - b) * zc > depth[y0:y1 + 1, x0:x1 + 1]) & ~done
+            done |= on
+            at = a[on][:, None] * uv[t[0]] + b[on][:, None] * uv[t[1]] + (1 - a - b)[on][:, None] * uv[t[2]]
+            c = texture[np.clip((at[:, 1] * texture.shape[0]).astype(int), 0, texture.shape[0] - 1), np.clip((at[:, 0] * texture.shape[1]).astype(int), 0, texture.shape[1] - 1)]
+            part = out[y0:y1 + 1, x0:x1 + 1]
+            part[on] += (c[:, :3] - part[on]) * c[:, 3:] / 255
+    return Image.fromarray(out.astype('uint8'))
+
+
+def light(image, bare, layers, colours, yaw, pitch, scale, size, centre):
+    """Draws the light over a picture: behind what stands before it, which is read
+    from bare, the picture as render() made it."""
     from PIL import Image, ImageChops, ImageDraw
     w, h = size
-    view, solid = rx(pitch) @ ry(yaw), np.asarray(image).astype(int)
+    view, solid = rx(pitch) @ ry(yaw), np.asarray(bare).astype(int)
     empty = Image.fromarray((np.abs(solid - solid[0, 0]).max(2) == 0).astype('uint8') * 255)
     behind, before = (Image.new('RGB', size) for _ in range(2))
     pens = [ImageDraw.Draw(k) for k in (behind, before)]
@@ -438,14 +557,15 @@ def backed(faces):
 def build():
     parts = {'staff': staff(), 'wing_r': wing(), 'crown': crown(), 'piece': piece(), 'shrine': shrine(), 'motes': motes()}
     parts['wing_l'] = mirrored(parts['wing_r'])
-    for n, tall, x, y in (('tower_big', 6.2, 16.6, 49.4), ('tower_small', 2.9, 14.4, 38.2)):
+    for n, tall, x, y in (('tower_big', 6.2, 16.6, CROWN + 5.4), ('tower_small', 2.9, 14.4, CROWN - 5.8)):
         parts[n + '_r'] = moved(tower(tall), (x, y, 0))
         parts[n + '_l'] = mirrored(parts[n + '_r'])
+    glass = {n: faces for n, m in parts.items() if (faces := glazed(m))}
     groups = [('staff',), ('wing_r',), ('crown',), ('piece',), ('shrine',), ('motes',), ('tower_big_r',), ('tower_small_r',)]
     same = {n[:-1] + 'l': n for n in ('wing_r', 'tower_big_r', 'tower_small_r')}
     print({n: len(m.faces) for n, m in parts.items()}, sum(len(m.faces) for m in parts.values()))
     picture, shown = painted(parts, groups, COLOURS, LIT, DENSITY / FINE, scale=FINE, same=same, spill=SPILL, width=512, gloss=.9, spark=.012)
-    return picture, {n: backed([(p / FINE, *rest) for p, *rest in faces]) for n, faces in shown.items()}
+    return picture, {n: backed([(p / FINE, *rest) for p, *rest in faces]) for n, faces in shown.items()}, glass
 
 
 def person(picture):
@@ -466,7 +586,9 @@ def person(picture):
 def main(out):
     from PIL import Image
     star_circle.CORE = {GOLD: ((255, 248, 214), (255, 196, 92)), GREEN: ((214, 255, 238), (62, 232, 166))}
-    picture, shown = build()
+    picture, shown, glass = build()
+    paint = panes()
+    write_glass(out, glass, paint)
     lights, colours = circles(), star_circle.gradient()
     small = {n: [(p * SIZE, *rest) for p, *rest in faces] for n, faces in shown.items()}
     write_obj(out, 'broken_staff', picture, small, still=tuple(small), by='build_broken_staff.py', lift=LIFT)
@@ -480,9 +602,11 @@ def main(out):
     seen, body = person(picture)
 
     def shot(yaw, pitch, scale, size, centre, back=(8, 16, 40), held=False):
-        image = np.asarray(render(seen, faces + (body if held else []), yaw, pitch, scale, size, np.array(centre, float), False, LIT, LIFT)).copy()
+        image, depth = render(seen, faces + (body if held else []), yaw, pitch, scale, size, np.array(centre, float), False, LIT, LIFT, True)
+        image = np.asarray(image).copy()
         image[(image == image[0, 0]).all(2)] = back
-        return light(Image.fromarray(image), lights, colours, yaw, pitch, scale, size, centre)
+        bare = Image.fromarray(image)
+        return light(glaze(bare, depth, glass, paint, yaw, pitch, scale, size, centre), bare, lights, colours, yaw, pitch, scale, size, centre)
 
     def sheet(file, size, *shots):
         out_ = Image.new('RGB', size)
@@ -490,10 +614,11 @@ def main(out):
             out_.paste(shot(*rest), (x, 0))
         out_.save(out / file)
 
-    sheet('front.png', (1536, 1024), (0, 0, 9, 18, (1000, 1024), (0, 35, 0)), (1000, 0, 9, 9.9, (536, 1024), (0, 11.5, 0)))
-    sheet('round.png', (1800, 1100), (0, -35, 14, 17, (900, 1100), (0, 33, 0)), (900, 145, 14, 17, (900, 1100), (0, 33, 0)))
-    sheet('held.png', (1500, 1000), (0, 0, 6, 8.6, (500, 1000), (6, 6, 0), (112, 146, 176), True), (500, -40, 10, 8.6, (500, 1000), (6, 6, 0), (112, 146, 176), True),
-          (1000, 0, 6, 8.6, (500, 1000), (6, 6, 0), (10, 12, 26), True))
+    sheet('front.png', (1536, 1024), (0, 0, 9, 18, (1000, 1024), (0, 35 + UPPER, 0)), (1000, 0, 9, 8.9, (536, 1024), (0, 13, 0)))
+    sheet('round.png', (1800, 1100), (0, -35, 14, 17, (900, 1100), (0, 33 + UPPER, 0)), (900, 145, 14, 17, (900, 1100), (0, 33 + UPPER, 0)))
+    sheet('held.png', (1500, 1000), (0, 0, 6, 8.2, (500, 1000), (6, 8, 0), (112, 146, 176), True), (500, -40, 10, 8.2, (500, 1000), (6, 8, 0), (112, 146, 176), True),
+          (1000, 0, 6, 8.2, (500, 1000), (6, 8, 0), (10, 12, 26), True))
+    sheet('crystals.png', (1800, 900), (0, -20, 8, 62, (600, 900), (0, WING + 4, 0)), (600, -20, 8, 46, (600, 900), (0, -28 - LOWER, 0)), (1200, -28, 10, 46, (600, 900), (0, CROWN - 1, 0)))
 
 
 def scaled(layer):
