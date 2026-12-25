@@ -157,6 +157,10 @@
 			id: "4E00000000010341"
 			item: {Count:1,id:"farmersdelight:pumpkin_soup",tag:{display:{Name:"{\"text\":\"第 9 天的菜湯\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"炊事推薦。真的不是雜草。\",\"color\":\"gray\",\"italic\":false}","{\"text\":\"要是那排菜能回到門邊就好了。\",\"color\":\"gray\",\"italic\":false}"]}}}
 			type: "item"
+		}, {
+			id: "4E0000000001034F"
+			item: "egsf:shop_coupon"
+			type: "item"
 		}]
 		tasks: [{
 			consume_items: true
@@ -286,6 +290,10 @@
 		}, {
 			id: "4E00000000020341"
 			item: {Count:1,id:"create:goggles",tag:{display:{Name:"{\"text\":\"部長的備用護目鏡\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"鏡片內側用很小的字抄了一串編號。\",\"color\":\"gray\",\"italic\":false}"]}}}
+			type: "item"
+		}, {
+			id: "4E0000000002034F"
+			item: "egsf:shop_coupon"
 			type: "item"
 		}]
 		tasks: [{
@@ -419,6 +427,10 @@
 			id: "4E00000000030341"
 			item: {Count:1,id:"minecraft:bell",tag:{display:{Name:"{\"text\":\"聽得出好壞的鈴\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"老師傅敲一下，就知道是什麼鐵。\",\"color\":\"gray\",\"italic\":false}"]}}}
 			type: "item"
+		}, {
+			id: "4E0000000003034F"
+			item: "egsf:shop_coupon"
+			type: "item"
 		}]
 		tasks: [{
 			consume_items: true
@@ -549,6 +561,10 @@
 			id: "4E00000000040341"
 			item: {Count:1,id:"minecraft:feather",tag:{display:{Name:"{\"text\":\"洗不掉墨水的羽毛筆\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"院長說送你，其實是找到更好寫的了。\",\"color\":\"gray\",\"italic\":false}"]}}}
 			type: "item"
+		}, {
+			id: "4E0000000004034F"
+			item: "egsf:shop_coupon"
+			type: "item"
 		}]
 		tasks: [{
 			disable_toast: true
@@ -630,6 +646,10 @@
 		}, {
 			id: "4E00000000050241"
 			item: {Count:1,id:"minecraft:gold_nugget",tag:{display:{Name:"{\"text\":\"第十二顆\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"有一點點湯的味道。\",\"color\":\"gray\",\"italic\":false}"]}}}
+			type: "item"
+		}, {
+			id: "4E0000000005024F"
+			item: "egsf:shop_coupon"
 			type: "item"
 		}]
 		tasks: [{
@@ -714,6 +734,10 @@
 		}, {
 			id: "4E00000000060241"
 			item: {Count:1,id:"farmersdelight:canvas",tag:{display:{Name:"{\"text\":\"勇敢獎狀\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"茲證明：這真的只是小傷。寫在包紮剩下的布上。\",\"color\":\"gray\",\"italic\":false}"]}}}
+			type: "item"
+		}, {
+			id: "4E0000000006024F"
+			item: "egsf:shop_coupon"
 			type: "item"
 		}]
 		tasks: [{
@@ -853,6 +877,10 @@
 			id: "4E00000000070341"
 			item: {Count:1,id:"minecraft:decorated_pot",tag:{display:{Name:"{\"text\":\"本來就是兩半的花瓶\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"站在對的角度，就看不出來。\",\"color\":\"gray\",\"italic\":false}"]}}}
 			type: "item"
+		}, {
+			id: "4E0000000007034F"
+			item: "egsf:shop_coupon"
+			type: "item"
 		}]
 		tasks: [{
 			consume_items: true
@@ -940,6 +968,10 @@
 		}, {
 			id: "4E00000000080241"
 			item: {Count:1,id:"minecraft:soul_lantern",tag:{display:{Name:"{\"text\":\"值夜班的提燈\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"白天也點著，習慣了。\",\"color\":\"gray\",\"italic\":false}","{\"text\":\"半夜放在公共箱旁邊，火會斜向門口。\",\"color\":\"gray\",\"italic\":false}"]}}}
+			type: "item"
+		}, {
+			id: "4E0000000008024F"
+			item: "egsf:shop_coupon"
 			type: "item"
 		}]
 		tasks: [{
@@ -1030,6 +1062,10 @@
 		}, {
 			id: "4E00000000090241"
 			item: {Count:1,id:"minecraft:tripwire_hook",tag:{display:{Name:"{\"text\":\"第三十二把鑰匙\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"帳上沒有這一把。\",\"color\":\"gray\",\"italic\":false}"]}}}
+			type: "item"
+		}, {
+			id: "4E0000000009024F"
+			item: "egsf:shop_coupon"
 			type: "item"
 		}]
 		tasks: [{
@@ -1159,6 +1195,10 @@
 		}, {
 			id: "4E000000000A0341"
 			item: {Count:1,id:"minecraft:paper",tag:{display:{Name:"{\"text\":\"少一頁的地圖\",\"color\":\"#E8C66A\",\"italic\":false}",Lore:["{\"text\":\"目錄上有第十三頁，裡面沒有。\",\"color\":\"gray\",\"italic\":false}"]}}}
+			type: "item"
+		}, {
+			id: "4E000000000A034F"
+			item: "egsf:shop_coupon"
 			type: "item"
 		}]
 		tasks: [{

@@ -579,13 +579,15 @@ function npcShelfRow(shelf, index) {
   return { tip: shelf.quest ? npcTip(shelf.quest) : '裝備弄丟了、轉職了，還是被苦力怕炸飛了？照那一章的標準配給再發一份，只發你現在的職業。', index: index, name: shelf.quest ? String(shelf.quest.getRawTitle()) : '補發配給', icon: icon[0], tag: icon[1], note: `${shelf.count} 樣`, need: 1, have: 0, done: false, wait: 0, pay: [] }
 }
 
-function npcSaleRow(player, data, quest, index) {
+function npcSaleRow(player, talk, data, quest, index) {
   const task = quest.getTasks().toArray()[0]
   const icon = npcStepIcon(quest)
-  const price = Number(task.getMaxProgress())
+  const full = Number(task.getMaxProgress())
+  const off = cpOff(player, talk, full)      // eg_shop_coupon.js
+  const price = full - off
   return {
     index: index, name: String(quest.getRawTitle()), icon: icon[0], tag: icon[1], buy: 1, need: price, have: npcMoney(player, data, task),
-    tip: npcTip(quest), note: npcChoice(quest) ? '點一下挑款式' : '', done: false, wait: Number(data.getMilliSecondsUntilRepeatable(quest)), pay: [[String(task.getItemStack().getId()), price]]
+    tip: npcTip(quest), note: cpNote(player, data, quest, full, off) || (npcChoice(quest) ? '點一下挑款式' : ''), done: false, wait: Number(data.getMilliSecondsUntilRepeatable(quest)), pay: [[String(task.getItemStack().getId()), price]]
   }
 }
 
@@ -621,7 +623,7 @@ function npcShopRows(player, staff, talk, data) {
   if (talk.pick) return npcPicks(player, npcQuest(talk.pick)).map((reward, index) => npcPickRow(npcQuest(talk.pick), reward, index))
   const shelf = npcShelves(staff, data)[talk.shelf]
   if (!shelf) return npcShelves(staff, data).map(npcShelfRow)
-  if (shelf.quest) return npcSold(shelf.quest, data).map((quest, index) => npcSaleRow(player, data, quest, index))
+  if (shelf.quest) return cpRows(player, talk).concat(npcSold(shelf.quest, data).map((quest, index) => npcSaleRow(player, talk, data, quest, index)))
   return npcReissue(data).map((entry, index) => ({ index: index, name: `${entry[0]}的標準配給`, icon: 'minecraft:barrel', tag: '', note: '點一下挑一份', need: 1, have: 0, done: false, wait: 0, pay: npcIssuePrice(npcQuest(entry[1])) }))
 }
 
@@ -639,6 +641,7 @@ function npcShopClick(player, staff, talk, index) {
   const data = npcData(player)
   if (talk.pick === 'answer') return staff.hello[0]     // a click on what was shown before the answers
   if (talk.pick) return npcPickClick(player, staff, talk, index, data)
+  if (index === CP_ROW) return cpClick(player, talk)
   const shelves = npcShelves(staff, data)
   const shelf = shelves[talk.shelf]
   if (!shelf) {
@@ -650,13 +653,13 @@ function npcShopClick(player, staff, talk, index) {
   }
   const quest = shelf.quest ? npcSold(shelf.quest, data)[index] : npcReissue(data)[index] ? npcQuest(npcReissue(data)[index][1]) : null
   if (!quest) return staff.hello[0]
-  const wrong = shelf.quest ? npcTooDear(player, quest, data) : null
+  const wrong = shelf.quest ? npcTooDear(player, talk, quest, data) : null
   if (wrong) return wrong
   if (!shelf.quest || npcChoice(quest)) {
     talk.pick = String(quest.getCodeString())
     return '「挑一個。只有一個。」'
   }
-  return npcSell(player, staff, quest, data, null)
+  return npcSell(player, staff, talk, quest, data, null)
 }
 
 function npcPickClick(player, staff, talk, index, data) {
@@ -664,7 +667,7 @@ function npcPickClick(player, staff, talk, index, data) {
   const picked = npcPicks(player, quest)[index]
   if (!picked) return staff.hello[0]
   if (NPC_REISSUE.some(entry => entry[1] === talk.pick)) return npcIssue(player, staff, quest, picked, data)
-  const said = npcSell(player, staff, quest, data, picked)
+  const said = npcSell(player, staff, talk, quest, data, picked)
   if (said === staff.thanks) talk.pick = ''
   return said
 }
@@ -682,19 +685,21 @@ function npcIssue(player, staff, quest, picked, data) {
 
 // Why this cannot be sold now, or null. Paid for but not taken home (in the book,
 // before it was hidden there) is as good as bought.
-function npcTooDear(player, quest, data) {
+function npcTooDear(player, talk, quest, data) {
   if (data.isCompleted(quest)) return null
   if (!data.canStartTasks(quest)) return '「這個限購。晚點再來，我會記得你來過。」'
   const task = quest.getTasks().toArray()[0]
-  const short = Number(task.getMaxProgress()) - npcMoney(player, data, task)
+  const full = Number(task.getMaxProgress())
+  const short = full - cpOff(player, talk, full) - npcMoney(player, data, task)
   return short > 0 ? `「還差 ${short} 枚。不賒帳。」` : null
 }
 
 // All of the price or nothing: the quest would keep a part of it. picked: the one
 // chosen where the quest lets the player choose.
-function npcSell(player, staff, quest, data, picked) {
-  const wrong = npcTooDear(player, quest, data)
+function npcSell(player, staff, talk, quest, data, picked) {
+  const wrong = npcTooDear(player, talk, quest, data)
   if (wrong) return wrong
+  cpPay(player, talk, quest, data)      // eg_shop_coupon.js
   if (!data.isCompleted(quest)) quest.getTasks().toArray()[0].submitTask(data, player)
   if (!data.isCompleted(quest)) return '「……數目不對，再算一次。」'
   if (picked) picked.claim(player, true)
@@ -891,7 +896,7 @@ function npcOpen(player, key, kind) {
   const own = staff.steps === 'story' ? npcGuard('hello', () => rhHello(player, Date.now())) : null   // eg_guild_rei_hello.js
   const met = npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => erMeet(player, kind) || hsMeet(player, kind) || cdHello(player, kind))      // eg_hidden_stories.js
   const line = met ? met.text : own ? own.text : idle ? staff.done : staff.hello[Math.floor(Math.random() * staff.hello.length)]
-  const talk = { key: key, kind: kind, turn: 0, book: false, seen: false, chat: false, shelf: -1, pick: '', face: met ? met.face : own ? own.face : '' }
+  const talk = { key: key, kind: kind, turn: 0, book: false, seen: false, chat: false, shelf: -1, pick: '', coupon: false, face: met ? met.face : own ? own.face : '' }
   npcTalks[String(player.getStringUuid())] = talk
   npcSay(player, talk, line, true)
   npcWaitForWindow(player, talk, line, Date.now())
@@ -945,7 +950,10 @@ function npcErrand(player, staff, talk, index) {
 // From the picks to the shelf, from the shelf to all of them.
 function npcStepBack(talk) {
   if (cdBack(talk) || foBack(talk) || adBack(talk)) return
-  if (!talk.pick) talk.shelf = -1
+  if (!talk.pick) {
+    talk.shelf = -1
+    talk.coupon = false
+  }
   talk.pick = ''
 }
 
