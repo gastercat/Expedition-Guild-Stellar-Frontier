@@ -1,0 +1,506 @@
+"""The Arcanist's last staff, 斷杖 · 靜門, after a concept by Rei
+(.claude/art-briefs/broken_staff/rei_staff_concept.webp, 2026-12-26).
+docs/design/11 §13. Needs numpy and Pillow.
+
+    python3 scripts/art/build_broken_staff.py <folder>
+
+Writes broken_staff.obj/.mtl/.png, staff_circles.obj/.mtl/.png and previews.
+
+One unit is ten pixels of the whole staff in the concept; it is 95 units tall
+and y = 0 is where the hand is. The crown does not touch the staff: a flat
+circle of light holds it up, and that is where the staff is broken. Each part
+that moves is a mesh of its own:
+
+- staff:          shaft, star, crystals
+- wing_r, wing_l: hinge at (+-1.6, WING)
+- crown, piece:   the halo and the part of it that is missing, about (0, CROWN)
+- shrine, motes:  float inside the halo and turn round the upright axis
+- tower_*:        four small lanterns beside it
+"""
+import sys
+from math import atan2, cos, degrees, pi, radians, sin
+from pathlib import Path
+
+import numpy as np
+
+import star_circle
+from obj_model import Mesh, painted, render, rx, ry, rz, write_obj
+from star_circle import Layer
+
+UP = rx(-90)                       # stands up what is drawn along z
+WING, CROWN, TRAY, TAIL = 14.6, 44, 28.3, -17.6
+GAP = 34, 58                       # degrees of the halo that are missing
+AWAY = 2.6                         # how far the missing piece has drifted
+SIZE = .03                         # blocks per unit: 2.9 blocks in all
+DENSITY = 5                        # texels per unit
+LIFT = .5                          # ivory has to look white: see obj_model.write_obj
+FINE = 2                           # the paint is worked out at this size: its shade is too coarse for small parts
+
+COLOURS = {'ivory': (246, 228, 204), 'stone': (222, 200, 178), 'gold': (240, 152, 22), 'teal': (14, 70, 74), 'feather': (250, 238, 220),
+           'deep': (14, 150, 108), 'crystal': (40, 214, 148), 'bright': (134, 250, 204), 'core': (214, 255, 238), 'tip': (104, 238, 188), 'tipend': (188, 255, 228)}
+LIT = 'deep', 'crystal', 'bright', 'core', 'tip', 'tipend'
+FACETS = ['crystal', 'deep', 'bright', 'crystal', 'deep', 'core']        # round a crystal, so that its sides show
+SPILL = (16, 74, 50), (0, 0, 0)
+
+
+def turn(m, profile, mat, n=8, at=(0, 0, 0)):
+    """A profile of (radius, height) round an upright axis."""
+    m.lathe(profile, mat, n, at, UP)
+
+
+def beam(m, a, b, w0, w1, z0, z1, mat, more=0):
+    """A bar in the picture's plane from a to b, w0 wide at a and w1 at b."""
+    a, b = np.array(a, float), np.array(b, float)
+    d = (b - a) / np.linalg.norm(b - a)
+    s = np.array([-d[1], d[0]])
+    a, b = a - d * more, b + d * more
+    ends = [a - s * w0 / 2, b - s * w1 / 2, b + s * w1 / 2, a + s * w0 / 2]
+    m.solid([(*p, z0) for p in ends] + [(*p, z1) for p in ends], mat)
+
+
+def wedge(m, centre, a0, a1, r0, r1, z, mat, n=1):
+    """A block of an arch, from a0 to a1 degrees, z deep to both sides."""
+    for k in range(n):
+        s, t = (radians(a0 + (a1 - a0) * (k + j) / n) for j in (0, 1))
+        ends = [(centre[0] + cos(a) * r, centre[1] + sin(a) * r) for a, r in ((s, r0), (t, r0), (t, r1), (s, r1))]
+        m.solid([(*p, -z) for p in ends] + [(*p, z) for p in ends], mat)
+
+
+def star(m, x, y, high, wide, z, thick, mat, both=True, waist=.2):
+    """A four-pointed star with a raised middle, on the front and on the back."""
+    rim = []
+    for k in range(8):
+        a = k * pi / 4
+        r = (wide if k % 4 == 0 else high) if k % 2 == 0 else waist * (wide + high) / 2 * 1.42
+        rim.append((x + cos(a) * r, y + sin(a) * r))
+    for side in (1, -1) if both else (1,):
+        for p, q in zip(rim, rim[1:] + rim[:1]):
+            tri = np.array([(x, y, side * (z + thick)), (*p, side * z), (*q, side * z)])
+            n = np.cross(tri[1] - tri[0], tri[2] - tri[0])
+            n = n / np.linalg.norm(n) * (1 if n[2] * side > 0 else -1)
+            m.quad([*tri, tri[2]], n, mat)
+
+
+def blade(m, root, tip, bend, width, z, mats, thick=.22, n=5):
+    """A feather: a curved leaf with a ridge. mats: (up to which share of it, material)."""
+    root, tip = np.array(root, float), np.array(tip, float)
+    d = tip - root
+    side = np.array([-d[1], d[0]])
+    path = lambda t: root + d * t + side * bend * 4 * t * (1 - t)
+    broad = lambda t: width * (.62 + .9 * t - .55 * t * t) * (1 - max(0, (t - .62) / .38) ** 1.7)
+    for k in range(n):
+        t0, t1 = k / n, (k + 1) / n
+        mat = next(name for share, name in mats if (t0 + t1) / 2 <= share)
+        rows = []
+        for t in (t0, t1):
+            p, q = path(t), path(min(1, t + .02)) - path(max(0, t - .02))
+            s = np.array([-q[1], q[0]]) / np.linalg.norm(q) * broad(t) / 2
+            rows.append((p - s, p, p + s))
+        for face in (1, -1):
+            for e in (0, 2):
+                pts = np.array([(*rows[0][1], z + face * thick), (*rows[0][e], z), (*rows[1][e], z), (*rows[1][1], z + face * thick)])
+                nrm = np.cross(pts[1] - pts[0], pts[3] - pts[0])
+                nrm = nrm / np.linalg.norm(nrm) * (1 if nrm[2] * face > 0 else -1)
+                if np.abs(pts[2] - pts[3]).max() < 1e-6:
+                    pts[2] = pts[3]
+                m.quad(pts, nrm, mat)
+
+
+def mirrored(mesh):
+    """The same part on the other side; the faces stay in order, so it can share the paint."""
+    out, flip = Mesh(), np.array([-1, 1, 1])
+    out.faces = [(p * flip, n * flip, mat) for p, n, mat in mesh.faces]
+    return out
+
+
+def moved(mesh, o):
+    out = Mesh()
+    out.faces = [(p + np.array(o, float), n, mat) for p, n, mat in mesh.faces]
+    return out
+
+
+def band(m, y0, y1, r, mat='gold', n=8):
+    v = min(.22, (y1 - y0) * .25)
+    turn(m, [(0, y0), (r - v, y0), (r, y0 + v), (r, y1 - v), (r - v, y1), (0, y1)], mat, n)
+
+
+def staff():
+    m = Mesh()
+    # from the top: crystal, socket, star, grip
+    turn(m, [(0, 17), (1.05, 17.4), (1.25, 20.4), (0, 23.8)], FACETS, 6)
+    turn(m, [(0, 11.6), (1.55, 11.6), (1.55, 17), (1.3, 17.4), (0, 17.4)], 'ivory')
+    band(m, 16.1, 16.7, 1.8)
+    for k in range(4):
+        x, z = cos(k * pi / 2 + pi / 4) * 1.5, sin(k * pi / 2 + pi / 4) * 1.5
+        turn(m, [(0, 15.6), (.36, 15.6), (.36, 18), (0, 19.2)], 'gold', 4, (x, 0, z))
+    star(m, 0, WING, 3.9, 3.1, 1.75, .75, 'gold')
+    star(m, 0, WING, 2.7, 2.1, 2.2, .75, 'crystal')
+    star(m, 0, WING, 1.3, .8, 2.75, .45, 'core')
+    band(m, 10.7, 11.5, 1.75)
+    band(m, 11.5, 12.1, 1.45, 'ivory')
+    turn(m, [(1.22, 5.2), (1.22, 10.8)], 'teal')
+    for k in range(8):
+        a = (k + .5) * pi / 4
+        turn(m, [(.13, 5.2), (.13, 10.8)], 'gold', 4, (cos(a) * 1.28, 0, sin(a) * 1.28))
+    band(m, 4.9, 5.6, 1.8)
+    band(m, 4.3, 4.9, 1.5, 'ivory')
+    # the shaft: two lengths of ivory with a gold inlay
+    for y0, y1 in ((-4.6, 4.4), (-14.6, -8.2)):
+        turn(m, [(1.12, y0), (1.12, y1)], 'ivory')
+        for k in range(4):
+            m.box((-.3, y0 + 1.1, 1.05), (.3, y1 - 1.1, 1.24), 'gold', ry(k * 90))
+        band(m, y0 + .1, y0 + .6, 1.35)
+        band(m, y1 - .8, y1 - .3, 1.35)
+    band(m, -5.4, -4.6, 1.7)
+    turn(m, [(1.15, -7.5), (1.15, -5.3)], 'teal')
+    band(m, -8.2, -7.4, 1.7)
+    # the foot: a narrow gate with four pointed doors, and a long crystal in it
+    band(m, -15.2, -14.4, 1.75)
+    turn(m, [(1.3, -16.4), (1.3, -15)], 'ivory')
+    turn(m, [(0, -17.4), (2.1, -17.4), (2.1, -16.9), (1.5, -16.2), (0, -16.2)], 'gold', 4)
+    for k in range(4):
+        Q = ry(k * 90)
+        for s in (1, -1):
+            m.solid([Q @ np.array(p) for p in ((0, -16.9, 1.7), (0, -18.3, 1.9), (s * 2.3, -21.7, 2.2), (s * 2.6, -20.3, 2.2),
+                                              (0, -16.9, 2.3), (0, -18.3, 2.5), (s * 2.3, -21.7, 2.85), (s * 2.6, -20.3, 2.85))], 'gold')
+        turn(m, [(0, -29.6), (.42, -27), (.72, -25.6), (.72, -20.4), (0, -19.4)], 'ivory', 4, Q @ np.array([2.15, 0, 2.15]))
+        turn(m, [(0, -25.9), (.9, -25.9), (.9, -25.2), (0, -25.2)], 'gold', 4, Q @ np.array([2.15, 0, 2.15]))
+        turn(m, [(0, -20.7), (.62, -20.3), (.62, -19.6), (0, -17.8)], 'gold', 4, Q @ np.array([2.3, 0, 2.3]))
+    turn(m, [(0, -17.4), (1.35, -18.4), (1.75, -24.5), (0, -36.5)], ['crystal', 'bright', 'core', 'crystal', 'bright', 'core'], 6)
+    return m
+
+
+def wing():
+    """The right one. Everything is measured from the star."""
+    m, y = Mesh(), WING
+    arm = [(1.6, -.6), (4.6, 2), (7.4, 3), (9.2, 4.9), (13, 6.3)]
+    wide = [1.9, 1.7, 1.45, 1.2, .55]
+    for k, (a, b) in enumerate(zip(arm, arm[1:])):
+        beam(m, (a[0], y + a[1]), (b[0], y + b[1]), wide[k], wide[k + 1], -.75 + k * .08, .75 - k * .08, 'gold', .12)
+        beam(m, (a[0], y + a[1] + .1), (b[0], y + b[1] + .1), wide[k] * .45, wide[k + 1] * .45, -.95 + k * .08, .95 - k * .08, 'gold')
+    glass = (.5, 'feather'), (.86, 'tip'), (1, 'tipend')
+    long = [((9.6, 5.2), (18, 9.6)), ((9.2, 4.2), (18.9, 5.4)), ((8.4, 3), (17.7, 1.5)), ((7.2, 2.2), (15, -1.9)), ((5.8, 1.6), (11.8, -4.4))]
+    for k, (a, b) in enumerate(long):
+        blade(m, (a[0], y + a[1]), (b[0], y + b[1]), -.09 + .015 * k, 2.9 - .14 * k, .05 - .1 * (k % 2), glass, .16, 7)
+    for side in (1, -1):                                                     # shorter ones over them, on both faces
+        for k in range(7):
+            t = k / 6
+            root = np.array([3.4 + 6.2 * t, .4 + 4.2 * t])
+            a = radians(-68 + 66 * t)
+            tip = root + np.array([cos(a), sin(a)]) * (5 + 3.2 * t)
+            blade(m, (root[0], y + root[1]), (tip[0], y + tip[1]), -.07, 1.55, side * (.3 + .1 * k), ((1, 'feather'),), .1)
+        for k in range(6):
+            t = k / 5
+            root = np.array([3.2 + 6.4 * t, .9 + 4.2 * t])
+            a = radians(-60 + 58 * t)
+            tip = root + np.array([cos(a), sin(a)]) * (2.7 + 1.1 * t)
+            blade(m, (root[0], y + root[1]), (tip[0], y + tip[1]), -.06, 1.25, side * (.6 + .12 * k), ((1, 'feather'),), .1, 4)
+    return m
+
+
+def halo(m, a0, a1, blocks):
+    """Ivory blocks on a dark core, with a raised course along the middle."""
+    at = 0, CROWN
+    wedge(m, at, a0 + .4, a1 - .4, 7.95, 9.35, .8, 'teal', blocks * 2)
+    step = (a1 - a0) / blocks
+    for k in range(blocks):
+        s, t = a0 + step * k + .45, a0 + step * (k + 1) - .45
+        wedge(m, at, s, t, 7.7, 9.6, 1, 'ivory', 2)
+        wedge(m, at, s + .5, t - .5, 8.25, 9.15, 1.32, 'stone' if k % 3 == 1 else 'ivory', 2)
+
+
+def clamp(m, a, big=1):
+    Q, o = rz(a), (0, CROWN, 0)
+    m.box((7.35, -.62 * big, -1.55), (10 + .3 * big, .62 * big, 1.55), 'gold', Q, o)
+    m.box((7.15, -.9 * big, -1.15), (7.9, .9 * big, 1.15), 'gold', Q, o)
+
+
+def ray(m, a, size=1):
+    """A stepped ivory spike."""
+    Q, o = rz(a), (0, CROWN, 0)
+    for r0, r1, w, z in ((9.3, 10.6, 1.05, .85), (10.5, 11.7, .72, .65), (11.6, 12.9, .4, .45)):
+        m.box((r0, -w * size, -z), (9.3 + (r1 - 9.3) * size, w * size, z), 'ivory', Q, o)
+
+
+def thorn(m, a, length=1.7):
+    Q = rz(a) @ ry(90)                                                       # its axis points away from the middle
+    o = np.array([0, CROWN, 0]) + rz(a) @ np.array([9.4, 0, 0])
+    m.lathe([(0, 0), (.5, 0), (.5, .55), (.34, .7), (.42, .9), (0, .9 + length)], 'gold', 4, o, Q)
+
+
+def crown():
+    m = Mesh()
+    halo(m, GAP[1], 360 + GAP[0], 21)
+    for a, big in ((79, 1.25), (177, 1.1), (355, 1.1), (128, .7), (217, .8), (323, .8), (GAP[1] + 1.4, .38), (GAP[0] - 1.4, .38)):
+        clamp(m, a, big)
+    for a in (199, 177, 155, 139, 15, 355, 335):
+        ray(m, a)
+    for a in (221, 317):
+        ray(m, a, .7)
+    for a in (68, 90, 100, 110, 119, 147, 166, 188, 210, 25, 5, 345, 326):
+        thorn(m, a)
+    thorn(m, 79, 3.6)
+    # the bow under it, and the little door in the middle of the bow
+    y = CROWN
+    for s in (1, -1):
+        for a, b, w, z, mat in (((9.6, -7), (6, -7.6), 1.6, .85, 'ivory'), ((8.8, -8.3), (4.6, -9.7), 1.5, .75, 'ivory'), ((6.4, -10), (1.6, -11.6), 1.3, .65, 'ivory'),
+                                ((8.6, -5.9), (6.6, -8.4), 1.05, 1.35, 'gold'), ((6.8, -8.2), (4, -9.3), 1.05, 1.35, 'gold'), ((4.2, -9), (2.6, -10.9), 1.05, 1.35, 'gold'), ((2.9, -10.6), (.2, -12.2), 1, 1.35, 'gold')):
+            beam(m, (s * a[0], y + a[1]), (s * b[0], y + b[1]), w, w, -z, z, mat, .1)
+    m.box((-1.5, y - 11.4, -1.2), (1.5, y - 7.9, 1.2), 'ivory')
+    for s in (1, -1):
+        for side in (1, -1):
+            beam(m, (s * 1.75, y - 8.3), (0, y - 6.7), .55, .55, side * 1.1, side * 1.65, 'gold', .12)
+        beam(m, (s * 1.45, y - 11.6), (s * 1.45, y - 8.2), .45, .45, -1.5, 1.5, 'gold')
+    m.box((-.7, y - 11, -1.42), (.7, y - 8.4, 1.42), 'crystal')
+    m.box((-.24, y - 10.7, -1.5), (.24, y - 8.8, 1.5), 'core')
+    star(m, 0, y - 12.6, 1.9, 1.3, .9, .7, 'gold', waist=.33)
+    star(m, 0, y - 12.6, 1.05, .7, 1.4, .5, 'crystal', waist=.33)
+    return m
+
+
+def piece():
+    m, a = Mesh(), (GAP[0] + GAP[1]) / 2
+    halo(m, *GAP, 2)
+    clamp(m, a, .5)
+    for e in (GAP[0] + 1.4, GAP[1] - 1.4):
+        clamp(m, e, .32)
+    thorn(m, a - 6)
+    thorn(m, a + 6)
+    return moved(m, (cos(radians(a)) * AWAY, sin(radians(a)) * AWAY, 0))
+
+
+def shrine():
+    m, y = Mesh(), CROWN - .5
+    for w, y0, y1, mat in ((3.1, -4.3, -3.7, 'ivory'), (3.3, -3.7, -3.25, 'gold'), (2.5, -5, -4.3, 'stone'), (1.8, -5.6, -5, 'ivory'), (1, -6.2, -5.6, 'stone'),
+                           (3.1, 2.6, 3.2, 'ivory'), (3.25, 2.2, 2.6, 'gold'), (2.5, 3.2, 4.1, 'stone'), (1.9, 4.1, 5, 'ivory'), (1.3, 5, 5.8, 'stone'), (.75, 5.8, 6.4, 'ivory')):
+        m.box((-w, y + y0, -w), (w, y + y1, w), mat)
+    turn(m, [(0, y + 6.4), (.45, y + 6.4), (0, y + 7.6)], 'gold', 4)
+    for k in range(4):
+        Q = ry(k * 90)
+        at = Q @ np.array([2.45, 0, 2.45])
+        turn(m, [(.46, y - 3.2), (.42, y + 2.3)], 'ivory', 8, at)
+        for y0, y1 in ((-3.3, -2.7), (1.6, 2.2)):
+            turn(m, [(0, y + y0), (.66, y + y0), (.66, y + y1), (0, y + y1)], 'gold', 8, at)
+        for s in (1, -1):                                                    # a pointed arch between the pillars, a gable over it
+            m.solid([Q @ np.array(p) for p in ((0, y + 2.5, 2.3), (0, y + 1.5, 2.3), (s * 2.1, y - .3, 2.3), (s * 2.1, y + 2.5, 2.3),
+                                              (0, y + 2.5, 2.75), (0, y + 1.5, 2.75), (s * 2.1, y - .3, 2.75), (s * 2.1, y + 2.5, 2.75))], 'ivory')
+            m.solid([Q @ np.array(p) for p in ((0, y + 5.1, 2.6), (0, y + 4.4, 2.6), (s * 2.9, y + 2.5, 2.6), (s * 2.9, y + 3.2, 2.6),
+                                              (0, y + 5.1, 3.4), (0, y + 4.4, 3.4), (s * 2.9, y + 2.5, 3.4), (s * 2.9, y + 3.2, 3.4))], 'gold')
+        m.solid([Q @ np.array(p) for p in ((0, y + 4.5, 2.4), (-2.6, y + 2.7, 2.4), (2.6, y + 2.7, 2.4), (.01, y + 4.5, 2.4),
+                                          (0, y + 4.5, 3.1), (-2.6, y + 2.7, 3.1), (2.6, y + 2.7, 3.1), (.01, y + 4.5, 3.1))], 'ivory')
+    turn(m, [(0, y - 3.2), (1.25, y - 2), (1.35, y + .3), (0, y + 2.4)], FACETS, 6)
+    return m
+
+
+def motes():
+    m = Mesh()
+    for k in range(12):
+        a = (k + .5) * pi / 6
+        m.box((-.24, -.24, -.24), (.24, .24, .24), 'gold', rz(45 * (k % 2)), (cos(a) * 6.4, CROWN + sin(a) * 6.4, 0))
+    return m
+
+
+def tower(tall):
+    """A lantern, tall the height of its windows; drawn about (0, 0)."""
+    m, h, s = Mesh(), tall / 2, 1 if tall > 4 else .86
+    m.box((-1.15 * s, -h, -1.15 * s), (1.15 * s, h, 1.15 * s), 'ivory')
+    for k in range(4):
+        Q = ry(k * 90)
+        m.box((-.52 * s, -h + .5, 1.1 * s), (.52 * s, h - .9, 1.27 * s), 'crystal', Q)
+        m.box((-.2 * s, -h + .8, 1.2 * s), (.2 * s, h - 1.3, 1.36 * s), 'core', Q)
+        for e in (1, -1):
+            m.box((e * .55 * s, -h + .3, 1.1 * s), (e * .82 * s, h - .9, 1.45 * s), 'gold', Q)
+            m.solid([Q @ np.array(p) * np.array([s, 1, s]) for p in ((0, h + .1, 1.1), (0, h - .5, 1.1), (e * .95, h - 1.2, 1.1), (e * .95, h - .6, 1.1),
+                                                                     (0, h + .1, 1.5), (0, h - .5, 1.5), (e * .95, h - 1.2, 1.5), (e * .95, h - .6, 1.5))], 'gold')
+        x, z = (Q @ np.array([1.3 * s, 0, 1.3 * s]))[[0, 2]]
+        turn(m, [(0, -h), (.42 * s, -h), (.42 * s, h + .3), (0, h + .3)], 'ivory', 4, (x, 0, z))
+        turn(m, [(0, h + .3), (.52 * s, h + .3), (.52 * s, h + .7), (.3 * s, h + .8), (0, h + 1.9)], 'gold', 4, (x, 0, z))
+    low = [(0, -h - 2.9 - tall * .2), (1.15 * s, -h - 1.3), (1.15 * s, -h - 1), (0, -h - 1)]
+    turn(m, low, 'gold', 8)
+    turn(m, [(0, -h - 1.1), (1.35 * s, -h - 1.1), (1.75 * s, -h - .4), (0, -h - .4)], 'stone', 8)
+    turn(m, [(0, -h - .5), (2.05 * s, -h - .5), (2.05 * s, -h + .1), (0, -h + .1)], 'gold', 8)
+    turn(m, [(0, h - .1), (1.3 * s, h - .1), (1.3 * s, h + 1), (0, h + 1)], 'ivory', 8)
+    turn(m, [(0, h + 1), (1.5 * s, h + 1), (1.5 * s, h + 1.4), (1.05 * s, h + 1.5), (.62 * s, h + 2.4 + tall * .05), (.8 * s, h + 2.6 + tall * .05), (0, h + 3.6 + tall * .22)], 'gold', 8)
+    return m
+
+
+GOLD, GREEN = 0, 1
+
+
+def circles():
+    """Everything drawn with light. back stands behind the halo and turns slowly,
+    signs in front of it the other way; tray and foot lie flat; paths and ribbon stay."""
+    out = {n: Layer() for n in ('back', 'signs', 'paths', 'tray', 'tray_in', 'foot', 'ribbon')}
+    polar = lambda r, a: (cos(a) * r, sin(a) * r)
+    at = lambda layer, o, flat=False: [None for i, (p, uv) in enumerate(layer.faces) if layer.faces.__setitem__(i, ((p @ rx(-90).T if flat else p) + np.array(o, float), uv))]
+
+    b = out['back']
+    b.ring(15, 0.61, GOLD, 96)
+    b.ring(14.2, 0.32, GREEN, 96)
+    for k in range(72):
+        b.line(polar(14.3, k * pi / 36), polar(14.75 if k % 3 else 14.95, k * pi / 36), .14, GOLD)
+    for k in range(4):
+        b.star(*polar(15, k * pi / 2 + pi / 4), 1.7, GOLD, pi / 4)
+        b.star(*polar(15, k * pi / 2), 1.9, GREEN, 0)
+    s = out['signs']
+    for turn_, w in ((0, .4), (pi / 4, .3)):
+        for k in range(4):
+            s.line(polar(14.1, turn_ + k * pi / 2), polar(14.1, turn_ + (k + 1) * pi / 2), w, GREEN)
+    for k in range(8):
+        s.line(polar(11, k * pi / 4 + pi / 8), polar(13.6, k * pi / 4 + pi / 8), .18, GREEN)
+    at(b, (0, CROWN, -2.6))
+    at(s, (0, CROWN, -2.2))
+
+    p = out['paths']                                                         # beside the lanterns
+    for side in (0, pi):
+        for k in range(-13, 14):
+            a = side + k * .055
+            if abs(k) % 13:
+                p.line(polar(21.3, a - .017), polar(21.3, a + .017), .34, GOLD)
+        p.star(*polar(21.3, side), 1.7, GOLD)
+        for e in (.42, -.42):
+            p.star(*polar(21.3, side + e), 1, GREEN)
+    at(p, (0, CROWN + .4, 0))
+
+    t = out['tray']
+    t.ring(13, 0.72, GOLD, 96)
+    t.ring(12, 0.32, GREEN, 96)
+    for k in range(60):
+        t.line(polar(12.1, k * pi / 30), polar(12.7, k * pi / 30), .16, GREEN if k % 5 else GOLD)
+    for k in range(8):
+        t.star(*polar(13, k * pi / 4), 2 if k % 2 else 2.8, GOLD, k * pi / 4)
+    i = out['tray_in']
+    i.ring(9.6, 0.52, GOLD, 72)
+    i.ring(8.9, 0.26, GREEN, 72)
+    for turn_ in (0, pi / 4):
+        for k in range(4):
+            i.line(polar(9.4, turn_ + k * pi / 2), polar(3.6, turn_ + k * pi / 2 + pi / 4), .36, GREEN)
+            i.line(polar(3.6, turn_ + k * pi / 2 + pi / 4), polar(9.4, turn_ + (k + 1) * pi / 2), .36, GREEN)
+    i.star(0, 0, 5, GREEN)
+    i.star(0, 0, 2.6, GOLD, pi / 4)
+    f = out['foot']
+    f.ring(9, 0.61, GOLD, 72)
+    f.ring(8.1, 0.29, GREEN, 72)
+    f.ring(5.6, 0.41, GOLD, 48)
+    for k in range(8):
+        f.line(polar(5.7, k * pi / 4), polar(8, k * pi / 4 + pi / 8), .2, GREEN)
+        f.line(polar(5.7, k * pi / 4), polar(8, k * pi / 4 - pi / 8), .2, GREEN)
+    for k in range(4):
+        f.star(*polar(9, k * pi / 2), 1.6, GOLD, 0)
+    for layer, y in ((t, TRAY), (i, TRAY + .05), (f, TAIL)):
+        at(layer, (0, y, 0), True)
+
+    r = out['ribbon']                                                        # twice round the shaft, facing outwards
+    n, y0, y1 = 72, 12.5, -15.5
+    place = lambda u, up: (cos(u * 4 * pi) * (1.9 + 3.2 * sin(u * pi)), y0 + (y1 - y0) * u + up, sin(u * 4 * pi) * (1.9 + 3.2 * sin(u * pi)))
+    for k in range(n):
+        u, v = k / n, (k + 1) / n
+        w = .5 * min(1, 5 * min(u, 1 - v) + .15)
+        r.quad([place(u, -w / 2), place(v, -w / 2), place(v, w / 2), place(u, w / 2)], (.02, .02, .98, .98), GOLD if .2 < u < .8 else GREEN)
+    return out
+
+
+def light(image, layers, colours, yaw, pitch, scale, size, centre):
+    """Draws the light over a picture made by render(): behind what stands before it."""
+    from PIL import Image, ImageChops, ImageDraw
+    w, h = size
+    view, solid = rx(pitch) @ ry(yaw), np.asarray(image).astype(int)
+    empty = Image.fromarray((np.abs(solid - solid[0, 0]).max(2) == 0).astype('uint8') * 255)
+    behind, before = (Image.new('RGB', size) for _ in range(2))
+    pens = [ImageDraw.Draw(k) for k in (behind, before)]
+    for layer in layers.values():
+        for p, uv in layer.faces:
+            q = (p - np.array(centre)) @ view.T
+            pen = pens[int(q[:, 2].mean() > 0)]
+            for i in range(6):
+                a, b, v = i / 6, (i + 1) / 6, uv[0][1] + (uv[3][1] - uv[0][1]) * (i + .5) / 6
+                r = [q[0] + (q[3] - q[0]) * a, q[1] + (q[2] - q[1]) * a, q[1] + (q[2] - q[1]) * b, q[0] + (q[3] - q[0]) * b]
+                c = colours[min(15, int(v * 16)), int(uv[0][0] * 32)]
+                pen.polygon([(w / 2 + x * scale, h / 2 - y * scale) for x, y, _ in r], fill=tuple(int(k) * int(c[3]) // 255 for k in c[:3]))
+    lit = ImageChops.multiply(behind, Image.merge('RGB', [empty] * 3))
+    return ImageChops.screen(ImageChops.screen(image, lit), before)
+
+
+def backed(faces):
+    """The back wears the paint of the front: every part is the same on both
+    sides, but the painted light comes from the front and leaves the back dull."""
+    key = lambda p: tuple(sorted(tuple(k) for k in (np.round(p, 2) + 0.).tolist()))
+    front = {key(f[0]): f for f in faces if f[1][2] > .02}
+    out = []
+    for p, normal, mat, uv, kind in faces:
+        twin = front.get(key(p * [1, 1, -1])) if normal[2] < -.02 else None
+        if twin:
+            uv = np.array([twin[3][np.abs(twin[0] - k).sum(1).argmin()] for k in p * [1, 1, -1]])
+        out.append((p, normal, mat, uv, kind))
+    return out
+
+
+def build():
+    parts = {'staff': staff(), 'wing_r': wing(), 'crown': crown(), 'piece': piece(), 'shrine': shrine(), 'motes': motes()}
+    parts['wing_l'] = mirrored(parts['wing_r'])
+    for n, tall, x, y in (('tower_big', 6.2, 16.6, 49.4), ('tower_small', 2.9, 14.4, 38.2)):
+        parts[n + '_r'] = moved(tower(tall), (x, y, 0))
+        parts[n + '_l'] = mirrored(parts[n + '_r'])
+    groups = [('staff',), ('wing_r',), ('crown',), ('piece',), ('shrine',), ('motes',), ('tower_big_r',), ('tower_small_r',)]
+    same = {n[:-1] + 'l': n for n in ('wing_r', 'tower_big_r', 'tower_small_r')}
+    print({n: len(m.faces) for n, m in parts.items()}, sum(len(m.faces) for m in parts.values()))
+    picture, shown = painted(parts, groups, COLOURS, LIT, DENSITY / FINE, scale=FINE, same=same, spill=SPILL, width=512, gloss=.9, spark=.012)
+    return picture, {n: backed([(p / FINE, *rest) for p, *rest in faces]) for n, faces in shown.items()}
+
+
+def person(picture):
+    """Someone 1.8 blocks tall who holds it, for the previews: the hand is at (0, 0, 0)."""
+    picture, k = picture.copy(), 1 / 16 * .94 / SIZE
+    out, floor = [], -13.5 * k
+    for n, (low, high, colour) in enumerate((((-4, 0, -2), (4, 12, 2), (70, 78, 110)), ((-4, 12, -2), (4, 24, 2), (112, 92, 150)), ((-4, 24, -4), (4, 32, 4), (206, 164, 140)),
+                                             ((4, 12, -2), (8, 24, 2), (124, 104, 162)), ((-8, 20, -2), (-4, 24, 2), (124, 104, 162)), ((-8, 20, 2), (-4, 24, 10), (206, 164, 140)))):
+        m = Mesh()
+        m.box(np.array(low) * k, np.array(high) * k, 'x')
+        picture[-2 * n - 2:, -2:] = picture[-2 * n - 2:, -2:]
+        picture[-2 * n - 2:picture.shape[0] - 2 * n, -2:] = colour
+        spot = (1 - 1 / picture.shape[1], 1 - (2 * n + 1) / picture.shape[0])
+        out += [(p + np.array([6 * k, floor - 8.5 * k, -9 * k]), normal, 'x', np.array([spot] * 4), 'body') for p, normal, _ in m.faces]
+    return picture, out
+
+
+def main(out):
+    from PIL import Image
+    star_circle.CORE = {GOLD: ((255, 248, 214), (255, 196, 92)), GREEN: ((214, 255, 238), (62, 232, 166))}
+    picture, shown = build()
+    lights, colours = circles(), star_circle.gradient()
+    small = {n: [(p * SIZE, *rest) for p, *rest in faces] for n, faces in shown.items()}
+    write_obj(out, 'broken_staff', picture, small, still=tuple(small), by='build_broken_staff.py', lift=LIFT)
+    text, mtl = star_circle.obj({n: scaled(k) for n, k in lights.items()}, 'staff_circles.png', 'staff_circles', 0, ())
+    (out / 'staff_circles.obj').write_text(text.replace('star_circle.py', 'build_broken_staff.py'))
+    (out / 'staff_circles.mtl').write_text(mtl)
+    Image.fromarray(colours).save(out / 'staff_circles.png')
+
+    faces = [f for part in shown.values() for f in part]
+
+    seen, body = person(picture)
+
+    def shot(yaw, pitch, scale, size, centre, back=(8, 16, 40), held=False):
+        image = np.asarray(render(seen, faces + (body if held else []), yaw, pitch, scale, size, np.array(centre, float), False, LIT, LIFT)).copy()
+        image[(image == image[0, 0]).all(2)] = back
+        return light(Image.fromarray(image), lights, colours, yaw, pitch, scale, size, centre)
+
+    def sheet(file, size, *shots):
+        out_ = Image.new('RGB', size)
+        for x, *rest in shots:
+            out_.paste(shot(*rest), (x, 0))
+        out_.save(out / file)
+
+    sheet('front.png', (1536, 1024), (0, 0, 9, 18, (1000, 1024), (0, 35, 0)), (1000, 0, 9, 9.9, (536, 1024), (0, 11.5, 0)))
+    sheet('round.png', (1800, 1100), (0, -35, 14, 17, (900, 1100), (0, 33, 0)), (900, 145, 14, 17, (900, 1100), (0, 33, 0)))
+    sheet('held.png', (1500, 1000), (0, 0, 6, 8.6, (500, 1000), (6, 6, 0), (112, 146, 176), True), (500, -40, 10, 8.6, (500, 1000), (6, 6, 0), (112, 146, 176), True),
+          (1000, 0, 6, 8.6, (500, 1000), (6, 6, 0), (10, 12, 26), True))
+
+
+def scaled(layer):
+    out = Layer()
+    out.faces = [(p * SIZE, uv) for p, uv in layer.faces]
+    return out
+
+
+if __name__ == '__main__':
+    main(Path(sys.argv[1]))
