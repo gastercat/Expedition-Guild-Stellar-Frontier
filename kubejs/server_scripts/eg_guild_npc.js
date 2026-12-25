@@ -505,7 +505,8 @@ function npcReady(quest, data, found, seen) {
 // The first chapter that is not finished.
 function npcStory(data) {
   const open = NPC_CHAPTERS.filter(chapter => !data.isCompleted(npcQuest(chapter[1])))[0]
-  return open ? npcReady(npcQuest(open[1]), data, [], {}).map(quest => ({ quest: quest, again: false, note: `${open[0]}　點一下翻到這一題` })) : []
+  // signing up is not looked up in the book, it is a row of its own (eg_class_desk.js)
+  return open ? npcReady(npcQuest(open[1]), data, [], {}).filter(quest => String(quest.getCodeString()) !== CD_QUEST).map(quest => ({ quest: quest, again: false, note: `${open[0]}　點一下翻到這一題` })) : []
 }
 
 // What of a list is open to this player: new things first, then what may be
@@ -767,10 +768,12 @@ function npcPages(player, staff, line, talk) {
   const closed = npcClosed(staff, data)
   const head = [npcText(staff.title || staff.name, { bold: true, color: staff.color }), npcText(`\n${closed || line}\n`), npcLink('▶ 聊聊', 'talk', '聽他說兩句')]
   if (closed) return [[''].concat(head)]
+  if (cdPage(talk)) return cdPages(player, head, talk, data)
+  if (talk.pick !== 'answer') cdLinks(cdHead(player, talk, data)).forEach(part => head.push(part))
   erPages(player, talk, data).forEach(part => head.push(part))
   if (talk.pick === 'answer') return [[''].concat(head)]
   if (staff.steps) {
-    return [[''].concat(head, npcSteps(staff, player).slice(0, NPC_STEPS).reduce((all, step, i) => all.concat([npcText('\n\n'), npcLink(`▶ ${npcStepName(staff, step.quest)}`, `give ${i}`, '翻到這一題')]), []))]
+    return [[''].concat(head, npcSteps(staff, player).slice(0, NPC_STEPS).reduce((all, step, i) => all.concat([npcText('\n\n'), npcLink(`▶ ${npcStepName(staff, step.quest)}`, `give ${i}`, '翻到這一題')]), []))].concat(cdTail(player, talk, data).length ? [[''].concat(cdLinks(cdTail(player, talk, data)))] : [])
   }
   const quests = npcContracts(staff, data)
   const pages = [[''].concat(head, npcContractPage(player, data, quests, 0))]
@@ -832,11 +835,12 @@ function npcRow(player, data, quest, index) {
 
 // What the window lists: the head's own errand first, then what the counter is for.
 function npcRows(player, staff, talk, data) {
-  const errand = talk.shelf < 0 ? erRows(player, talk, data) : []      // eg_guild_errands.js
-  if (talk.pick === 'answer') return errand
+  if (cdPage(talk)) return cdRows(player, talk, data)      // eg_class_desk.js
+  const errand = cdHead(player, talk, data).concat(talk.shelf < 0 ? erRows(player, talk, data) : [])      // eg_guild_errands.js
+  if (talk.pick === 'answer') return erRows(player, talk, data)
   if (talk.kind === 'egsf:guild_counter_engineering') ccRows(player, data).forEach(row => errand.push(row))      // eg_clockwork_core.js
   if (staff.shop) return errand.concat(npcShopRows(player, staff, talk, data))
-  if (staff.steps) return errand.concat(npcSteps(staff, player).map((step, index) => npcStepRow(staff, step, index)))
+  if (staff.steps) return errand.concat(npcSteps(staff, player).map((step, index) => npcStepRow(staff, step, index)), cdTail(player, talk, data))
   return errand.concat(npcContracts(staff, data).map((quest, index) => npcRow(player, data, quest, index)))
 }
 
@@ -852,7 +856,7 @@ function npcWindow(player, talk, line, open) {
   player.sendData('egsf_npc_talk', {
     open: open ? 1 : 0, x: place.x, y: place.y, z: place.z, dx: front[0], dz: front[1],
     back: -(away[0] * front[0] + away[1] * front[1]), right: away[0] * front[1] - away[1] * front[0],
-    talk: JSON.stringify({ name: staff.title || staff.name, who: staff.name, face: closed ? '' : talk.face || '', line: closed || line, rows: rows, shelf: talk.pick === 'answer' ? 0 : talk.shelf, pick: talk.pick })
+    talk: JSON.stringify({ name: staff.title || staff.name, who: staff.name, face: closed ? '' : talk.face || '', line: closed || line, rows: rows, shelf: talk.pick === 'answer' || cdPage(talk) ? 0 : talk.shelf, pick: talk.pick })
   })
 }
 
@@ -877,7 +881,7 @@ function npcOpen(player, key, kind) {
   npcUnlock(player)
   const idle = staff.shop ? npcShelves(staff, npcData(player)).length === 0 : staff.steps && npcSteps(staff, player).every(step => step.again)
   const own = staff.steps === 'story' ? npcGuard('hello', () => rhHello(player, Date.now())) : null   // eg_guild_rei_hello.js
-  const met = npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => erMeet(player, kind) || hsMeet(player, kind))      // eg_hidden_stories.js
+  const met = npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => erMeet(player, kind) || hsMeet(player, kind) || cdHello(player, kind))      // eg_hidden_stories.js
   const line = met ? met.text : own ? own.text : idle ? staff.done : staff.hello[Math.floor(Math.random() * staff.hello.length)]
   const talk = { key: key, kind: kind, turn: 0, book: false, seen: false, chat: false, shelf: -1, pick: '', face: met ? met.face : own ? own.face : '' }
   npcTalks[String(player.getStringUuid())] = talk
@@ -906,7 +910,7 @@ function npcTalkOf(player) {
 }
 
 function npcErrand(player, staff, talk, index) {
-  const said = npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => index === CC_ROW ? ccClick(player) : erClick(player, talk, index))
+  const said = npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => index >= CD_ROW ? cdClick(player, talk, index) : index === CC_ROW ? ccClick(player) : erClick(player, talk, index))
   talk.chat = false
   talk.face = said ? said.face : ''
   npcSay(player, talk, said ? said.text : staff.hello[0], false)
@@ -915,6 +919,7 @@ function npcErrand(player, staff, talk, index) {
 
 // From the picks to the shelf, from the shelf to all of them.
 function npcStepBack(talk) {
+  if (cdBack(talk)) return
   if (!talk.pick) talk.shelf = -1
   talk.pick = ''
 }

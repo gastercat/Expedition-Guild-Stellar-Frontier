@@ -200,6 +200,15 @@ tag: {
 - 整章都看不見時，章節也會從側欄消失（`Chapter#isVisible`）。
 - 任務搬到別的章節檔，ID 不變，進度、冷卻與領獎紀錄都會留著（用舊版存檔測過）。
 
+## 獎勵只發給某個職業的人（FTB Quests）
+
+`gamestage` 任務（`StageTask`）只檢查**交任務的人**，任務完成後獎勵是整隊每個人都能領，領的時候不會再檢查。2026-12-25 起職業裝備改由 `eg_class_desk.js` 發：
+
+- 獎勵放在一題看不見、也永遠不會完成的任務（前置是 `NEVER`）。沒完成的任務，任務書和「全部領取」都領不到。
+- script 先檢查賺到它的那題完成了沒、玩家的職業對不對，再呼叫 `TeamData#claimReward(player, reward, true)`。它會標記領過並發獎，不檢查任務有沒有完成；領過的（`isRewardClaimed`）不會再發。
+- 紀錄是「玩家＋獎勵 ID」。獎勵搬到別的任務時 ID 不要變，舊存檔領過的才認得。
+- `gamestage` 任務的 `stage` 讀的是原版 entity tag，所以 `/tag` 加的 tag（例如 `eg.class.registered`）也能當條件。
+
 ## FTB Quests 章節群組
 
 `config/ftbquests/quests/chapter_groups.snbt` 列出群組，章節的 `group` 填群組 ID；`group: ""` 的章節在最上面（主線），群組在下面。群組只有 `id` 與 `title`（jar 內 `quest/ChapterGroup`）。2026-12-02 依 Yoi 回饋把「遺物鑑定所」移進「公會設施」群組；群組的顯示還沒在遊戲內確認。

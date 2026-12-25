@@ -18,6 +18,7 @@ const GT_LEFT = 14
 const GT_WIDE = 176
 const GT_SAY = { top: -112, high: 54 }
 const GT_ROW = { top: -50, high: 27, step: 31, count: 4 }
+const GT_CARD = { top: -50, high: 40, step: 43, count: 3 }   // rows of three lines: the classes at the reception
 const GT_BUTTON = { top: 80, high: 18 }
 const GT_TIP = { left: -188, bottom: 98, wide: 176 }   // what the order under the mouse is about, below the face
 const GT_LINE = 162                     // width of a line of speech
@@ -155,12 +156,22 @@ function gtMouse(mc) {
   return [(mc.mouseHandler.xpos() - window.getScreenWidth() / 2) * scale, (mc.mouseHandler.ypos() - window.getScreenHeight() / 2) * scale]
 }
 
+function gtGrid() {
+  return gtState.talk.rows.length > 0 && gtState.talk.rows[0].card ? GT_CARD : GT_ROW
+}
+
 function gtPages() {
-  return Math.max(1, Math.ceil(gtState.talk.rows.length / GT_ROW.count))
+  return Math.max(1, Math.ceil(gtState.talk.rows.length / gtGrid().count))
+}
+
+// Whether the mouse is on the row that is i-th on this page.
+function gtOnRow(mouse, i) {
+  const grid = gtGrid()
+  return gtInside(mouse, GT_LEFT, grid.top + i * grid.step, GT_WIDE, grid.high)
 }
 
 function gtRows() {
-  return gtState.talk.rows.slice(gtState.page * GT_ROW.count, (gtState.page + 1) * GT_ROW.count)
+  return gtState.talk.rows.slice(gtState.page * gtGrid().count, (gtState.page + 1) * gtGrid().count)
 }
 
 // The buttons below: what they say and do.
@@ -188,7 +199,7 @@ function gtClick(button) {
   if (button !== 0 || !gtState.talk) return
   const mouse = gtMouse(mc)
   gtRows().forEach((row, i) => {
-    if (gtInside(mouse, GT_LEFT, GT_ROW.top + i * GT_ROW.step, GT_WIDE, GT_ROW.high) && gtWait(row) === 0) mc.player.sendData('egsf_npc_do', { action: 'give', index: row.index })
+    if (gtOnRow(mouse, i) && gtWait(row) === 0) mc.player.sendData('egsf_npc_do', { action: 'give', index: row.index })
   })
   const pressed = gtButtons().filter(b => gtInside(mouse, b.x, b.y, b.wide, b.high))[0]
   if (!pressed) return
@@ -252,7 +263,7 @@ function gtDrawSaid(graphics, mc) {
 
 // Grows upwards from the lower edge, so a long text does not reach the face.
 function gtDrawTip(graphics, mc, mouse) {
-  const row = gtRows().filter((r, i) => gtInside(mouse, GT_LEFT, GT_ROW.top + i * GT_ROW.step, GT_WIDE, GT_ROW.high))[0]
+  const row = gtRows().filter((r, i) => gtOnRow(mouse, i))[0]
   if (!row || !row.tip) return
   if (!row.lines) row.lines = gtWrap(graphics, mc, row.tip)
   const high = row.lines.length * 11 + 11
@@ -267,15 +278,17 @@ function gtName(row) {
 }
 
 function gtDrawRow(graphics, mc, row, i, mouse, grown) {
-  const y = GT_ROW.top + i * GT_ROW.step
+  const grid = gtGrid()
+  const y = grid.top + i * grid.step
   const wait = gtWait(row)
-  const here = wait === 0 && gtInside(mouse, GT_LEFT, y, GT_WIDE, GT_ROW.high)
+  const here = wait === 0 && gtOnRow(mouse, i)
   const ready = row.done || row.have >= row.need
   gtMoved(graphics, i + 1, grown, () => {
-    gtPlate(graphics, GT_LEFT, y, GT_WIDE, GT_ROW.high, here ? GT_PLATE_HOVER : row.errand ? GT_PLATE_ERRAND : GT_PLATE, here || row.errand ? GT_EDGE_HOVER : wait > 0 ? GT_EDGE_DIM : GT_EDGE)
-    gtItem(graphics, row.icon, GT_LEFT + 6, y + 5, 1, row.tag)
+    gtPlate(graphics, GT_LEFT, y, GT_WIDE, grid.high, here ? GT_PLATE_HOVER : row.errand ? GT_PLATE_ERRAND : GT_PLATE, here || row.errand ? GT_EDGE_HOVER : wait > 0 ? GT_EDGE_DIM : GT_EDGE)
+    gtItem(graphics, row.icon, GT_LEFT + 6, y + (grid.high - 17) / 2, 1, row.tag)
     gtText(graphics, mc, gtName(row), GT_LEFT + 28, y + 5, wait > 0 ? GT_GRAY : row.errand ? GT_GOLD : GT_WHITE)
-    gtText(graphics, mc, gtRowNote(row, wait, here), GT_LEFT + 28, y + 15, wait > 0 ? GT_GRAY : ready ? GT_GREEN : GT_GRAY)
+    gtText(graphics, mc, gtRowNote(row, wait, here), GT_LEFT + 28, y + 15, wait > 0 ? GT_GRAY : ready && !row.card ? GT_GREEN : GT_GRAY)
+    if (row.card) gtText(graphics, mc, row.more, GT_LEFT + 28, y + 26, ready ? GT_GREEN : GT_GRAY)
     row.pay.forEach((pay, k) => gtDrawPay(graphics, mc, pay, GT_LEFT + GT_WIDE - 40 - k * 36, y + 5))
   })
 }

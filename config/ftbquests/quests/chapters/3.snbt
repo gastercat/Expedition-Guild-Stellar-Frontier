@@ -39,34 +39,9 @@
 		y: 0.0d
 	}, {
 		dependencies: ["3A00000000000001"]
-		description: ["Naga 會衝撞、會纏人。前鋒要站在最前面吸引牠，讓銃士和奧術師有機會出手。鍛造部替完成演習的前鋒換上一整套重甲：幾乎不會被撞退，代價是走得慢一點，反正前鋒本來就不該跑。變形神兵也順便磨利一階，領取時帶在身上。打完 Naga 記得撿鱗片，鍛造部等著用。"]
+		description: ["Naga 會衝撞、會纏人。前鋒要站在最前面吸引牠，讓銃士和奧術師有機會出手。鍛造部替完成演習的前鋒換上一整套重甲：幾乎不會被撞退，代價是走得慢一點，反正前鋒本來就不該跑。變形神兵也順便磨利一階，領取時帶在身上。打完 Naga 記得撿鱗片，鍛造部等著用。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "minecraft:shield"
 		id: "3A00000000000004"
-		rewards: [{
-			auto: "disabled"
-			command: "egsf_form ch3_drill"
-			elevate_perms: true
-			icon: {Count:1,id:"egsf:triform_greatsword",tag:{EgTier:"E"}}
-			id: "3E00000000000001"
-			title: "把變形神兵磨利"
-			type: "command"
-		}, {
-			id: "3E00000000000005"
-			item: "immersive_armors:heavy_helmet"
-			type: "item"
-		}, {
-			id: "3E00000000000014"
-			item: "immersive_armors:heavy_chestplate"
-			type: "item"
-		}, {
-			id: "3E00000000000015"
-			item: "immersive_armors:heavy_leggings"
-			type: "item"
-		}, {
-			id: "3E00000000000016"
-			item: "immersive_armors:heavy_boots"
-			type: "item"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
@@ -85,76 +60,9 @@
 		y: -1.2d
 	}, {
 		dependencies: ["3A00000000000001"]
-		description: ["Naga 很快，身體又長。保持距離，從前鋒的側面開槍，別跟前鋒搶同一條線。帶著你的槍來報到，軍械部讓你挑一把副武器：M870 霰彈槍（一發 9 顆彈丸，Naga 衝過來時近距離轟牠），或 M1911 手槍（一發的傷害快是格洛克的兩倍）。M870 吃 12 鉛徑霰彈（5 銅錠、2 火藥、1 鐵錠做 12 發），M1911 吃 .45 ACP（5 銅錠、1 火藥、1 鐵粒做 30 發），都在工作台手工裝。另外附上 12 鉛徑和 .45 的彈殼樣品各一個，等 Ch4 的子彈線蓋好，放進過濾格就能壓這兩種。再補你兩盒 9mm，和一整套突擊服：穿滿 4 件更耐打，被撞也不太會退。"]
+		description: ["Naga 很快，身體又長。保持距離，從前鋒的側面開槍，別跟前鋒搶同一條線。帶著你的槍來報到，軍械部讓你挑一把副武器：M870 霰彈槍（一發 9 顆彈丸，Naga 衝過來時近距離轟牠），或 M1911 手槍（一發的傷害快是格洛克的兩倍）。M870 吃 12 鉛徑霰彈（5 銅錠、2 火藥、1 鐵錠做 12 發），M1911 吃 .45 ACP（5 銅錠、1 火藥、1 鐵粒做 30 發），都在工作台手工裝。另外附上 12 鉛徑和 .45 的彈殼樣品各一個，等 Ch4 的子彈線蓋好，放進過濾格就能壓這兩種。再補你兩盒 9mm，和一整套突擊服：穿滿 4 件更耐打，被撞也不太會退。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "minecraft:bow"
 		id: "3A00000000000008"
-		rewards: [{
-			id: "3E00000000000011"
-			table_data: {
-				rewards: [{
-					id: "3E00000000000012"
-					item: {
-						Count: 1
-						id: "tacz:modern_kinetic_gun"
-						tag: {
-							GunCurrentAmmoCount: 0
-							GunFireMode: "SEMI"
-							GunId: "tacz:m870"
-						}
-					}
-					type: "item"
-				}, {
-					id: "3E00000000000013"
-					item: {
-						Count: 1
-						id: "tacz:modern_kinetic_gun"
-						tag: {
-							GunCurrentAmmoCount: 0
-							GunFireMode: "SEMI"
-							GunId: "tacz:m1911"
-						}
-					}
-					type: "item"
-				}]
-			}
-			title: "挑一把副武器"
-			type: "choice"
-		}, {
-			count: 60
-			id: "3E00000000000006"
-			item: {
-				Count: 1
-				id: "tacz:ammo"
-				tag: {
-					AmmoId: "tacz:9mm"
-				}
-			}
-			type: "item"
-		}, {
-			id: "3E00000000000017"
-			item: "lrarmor:attacker_helmet"
-			type: "item"
-		}, {
-			id: "3E00000000000018"
-			item: "lrarmor:attacker_chestplate"
-			type: "item"
-		}, {
-			id: "3E00000000000019"
-			item: "lrarmor:attacker_leggings"
-			type: "item"
-		}, {
-			id: "3E0000000000001A"
-			item: "lrarmor:attacker_boots"
-			type: "item"
-		}, {
-			id: "3E0000000000001F"
-			item: "createtaczauto:casing_12g"
-			type: "item"
-		}, {
-			id: "3E00000000000020"
-			item: "createtaczauto:casing_45acp"
-			type: "item"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
@@ -173,30 +81,9 @@
 		y: 0.0d
 	}, {
 		dependencies: ["3A00000000000001"]
-		description: ["Naga 會纏人，也會撞人。奧術師站在前鋒後面，用遲緩拖慢牠，前鋒血少了就補一口。Boss 不吃定身，別白費法力去纏牠。記得把捲軸先裝進書裡，打到一半才翻背包會來不及。奧術院另外送一套祭司袍，治療的時候會更有力。"]
+		description: ["Naga 會纏人，也會撞人。奧術師站在前鋒後面，用遲緩拖慢牠，前鋒血少了就補一口。Boss 不吃定身，別白費法力去纏牠。記得把捲軸先裝進書裡，打到一半才翻背包會來不及。奧術院另外送一套祭司袍，治療的時候會更有力。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "irons_spellbooks:copper_spell_book"
 		id: "3A0000000000000D"
-		rewards: [{
-			id: "3E00000000000008"
-			item: "irons_spellbooks:iron_spell_book"
-			type: "item"
-		}, {
-			id: "3E0000000000001B"
-			item: "irons_spellbooks:priest_helmet"
-			type: "item"
-		}, {
-			id: "3E0000000000001C"
-			item: "irons_spellbooks:priest_chestplate"
-			type: "item"
-		}, {
-			id: "3E0000000000001D"
-			item: "irons_spellbooks:priest_leggings"
-			type: "item"
-		}, {
-			id: "3E0000000000001E"
-			item: "irons_spellbooks:priest_boots"
-			type: "item"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
@@ -654,38 +541,9 @@
 		y: -1.2d
 	}, {
 		dependencies: ["3C00000000000001"]
-		description: ["奧術院開新課了，學費是 Naga 的鱗片，牠的皮聽說特別會導魔力。交出 4 片 Naga 鱗片（Naga Scale），領三張捲軸：火牆術擋路、召喚惱鬼幫你打、治愈之環救隊友。抄進法術書就是你的了。", "", "鐵箍書卷只有 6 格，這下裝不完，所以再送一本學徒法術書：8 格，詠唱快 15%，法力 +50。舊書裡的法術可以在法術抄寫台取出來變回捲軸，再抄進新書，一個都不會少。", "你們從庭院帶回來的那塊鐵片，奧術院也借去拓了一份。學徒拍胸脯說，三個字而已，一個晚上就翻得出來。"]
+		description: ["奧術院開新課了，學費是 Naga 的鱗片，牠的皮聽說特別會導魔力。交出 4 片 Naga 鱗片（Naga Scale），領三張捲軸：火牆術擋路、召喚惱鬼幫你打、治愈之環救隊友。抄進法術書就是你的了。", "", "鐵箍書卷只有 6 格，這下裝不完，所以再送一本學徒法術書：8 格，詠唱快 15%，法力 +50。舊書裡的法術可以在法術抄寫台取出來變回捲軸，再抄進新書，一個都不會少。", "你們從庭院帶回來的那塊鐵片，奧術院也借去拓了一份。學徒拍胸脯說，三個字而已，一個晚上就翻得出來。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "irons_spellbooks:scroll"
 		id: "3A00000000000023"
-		rewards: [{
-			auto: "disabled"
-			command: "createScroll irons_spellbooks:wall_of_fire 1"
-			elevate_perms: true
-			icon: "irons_spellbooks:scroll"
-			id: "6E0000000000032A"
-			title: "捲軸：火牆術"
-			type: "command"
-		}, {
-			auto: "disabled"
-			command: "createScroll irons_spellbooks:summon_vex 1"
-			elevate_perms: true
-			icon: "irons_spellbooks:scroll"
-			id: "6E0000000000032B"
-			title: "捲軸：召喚惱鬼"
-			type: "command"
-		}, {
-			auto: "disabled"
-			command: "createScroll irons_spellbooks:healing_circle 1"
-			elevate_perms: true
-			icon: "irons_spellbooks:scroll"
-			id: "6E0000000000032C"
-			title: "捲軸：治愈之環"
-			type: "command"
-		}, {
-			id: "6E00000000000380"
-			item: "irons_spellbooks:gold_spell_book"
-			type: "item"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
@@ -706,77 +564,9 @@
 		y: 1.2d
 	}, {
 		dependencies: ["3C00000000000001"]
-		description: ["軍械部也開課了，學費一樣是 Naga 的鱗片。交出 4 片 Naga 鱗片（Naga Scale），領一本空尖彈 II，再從淬毒、輕量化、照明挑一本。附魔書要在鐵砧上跟槍合在一起，槍不能直接放上附魔台。寶箱撿到的槍械附魔書會被公會回收，只有這裡發的才算數。"]
+		description: ["軍械部也開課了，學費一樣是 Naga 的鱗片。交出 4 片 Naga 鱗片（Naga Scale），領一本空尖彈 II，再從淬毒、輕量化、照明挑一本。附魔書要在鐵砧上跟槍合在一起，槍不能直接放上附魔台。寶箱撿到的槍械附魔書會被公會回收，只有這裡發的才算數。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "tacz:ammo_box"
 		id: "3A00000000000024"
-		rewards: [{
-			id: "6E00000000000340"
-			item: {
-				Count: 1
-				id: "minecraft:enchanted_book"
-				tag: {
-					StoredEnchantments: [{
-						id: "enchanted_arsenal:hollow_point"
-						lvl: 2s
-					}]
-					egsf_guild_issued: 1b
-				}
-			}
-			title: "附魔書：空尖彈 II"
-			type: "item"
-		}, {
-			id: "6E00000000000341"
-			table_data: {
-				rewards: [{
-					id: "6E00000000000342"
-					item: {
-						Count: 1
-						id: "minecraft:enchanted_book"
-						tag: {
-							StoredEnchantments: [{
-								id: "enchanted_arsenal:poison_tipped"
-								lvl: 1s
-							}]
-							egsf_guild_issued: 1b
-						}
-					}
-					title: "附魔書：淬毒"
-					type: "item"
-				}, {
-					id: "6E00000000000343"
-					item: {
-						Count: 1
-						id: "minecraft:enchanted_book"
-						tag: {
-							StoredEnchantments: [{
-								id: "enchanted_arsenal:lightweight"
-								lvl: 1s
-							}]
-							egsf_guild_issued: 1b
-						}
-					}
-					title: "附魔書：輕量化"
-					type: "item"
-				}, {
-					id: "6E00000000000344"
-					item: {
-						Count: 1
-						id: "minecraft:enchanted_book"
-						tag: {
-							StoredEnchantments: [{
-								id: "enchanted_arsenal:illuminating"
-								lvl: 1s
-							}]
-							egsf_guild_issued: 1b
-						}
-					}
-					title: "附魔書：照明"
-					type: "item"
-				}]
-			}
-			title: "挑一本特色附魔書"
-			type: "choice"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
@@ -885,14 +675,9 @@
 		y: 1.5d
 	}, {
 		dependencies: ["3A00000000000023"]
-		description: ["打完 Naga，奧術院承認你不是只會唸書的學徒了。把長者手杖交回來，換一根匠師之杖：法術強度一樣 +10%，另外詠唱時間和冷卻都 -10%，連發的時候差很多。再交 2 個金錠，杖頭的鑲金不是免費的。"]
+		description: ["打完 Naga，奧術院承認你不是只會唸書的學徒了。把長者手杖交回來，換一根匠師之杖：法術強度一樣 +10%，另外詠唱時間和冷卻都 -10%，連發的時候差很多。再交 2 個金錠，杖頭的鑲金不是免費的。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "irons_spellbooks:artificer_cane"
 		id: "3A00000000000025"
-		rewards: [{
-			id: "6E00000000000547"
-			item: "irons_spellbooks:artificer_cane"
-			type: "item"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
@@ -919,14 +704,9 @@
 		y: 1.2d
 	}, {
 		dependencies: ["3A00000000000023"]
-		description: ["奧術院的進修不用排課：把捲軸和一瓶墨水放上奧術鐵砧，捲軸就升一級。墨水要挑對，升級後那一級是什麼稀有度，就用什麼墨水，查 JEI 最快。", "", "卓越墨水用煉金鍋就煮得出來：普通墨水加銅錠。稀有以上公會管得比較嚴，打完第 4 章，軍需處的墨水櫃才開始賣，後勤部的攪拌器也拌得出來。", "", "院長怕學徒一步登天，所以等級有上限：第 N 章最高 N 級，打完第 6 章就不限。捲軸撰寫台寫出來的也算，超過的話墨水會退給你。這台奧術鐵砧公會先送你。"]
+		description: ["奧術院的進修不用排課：把捲軸和一瓶墨水放上奧術鐵砧，捲軸就升一級。墨水要挑對，升級後那一級是什麼稀有度，就用什麼墨水，查 JEI 最快。", "", "卓越墨水用煉金鍋就煮得出來：普通墨水加銅錠。稀有以上公會管得比較嚴，打完第 4 章，軍需處的墨水櫃才開始賣，後勤部的攪拌器也拌得出來。", "", "院長怕學徒一步登天，所以等級有上限：第 N 章最高 N 級，打完第 6 章就不限。捲軸撰寫台寫出來的也算，超過的話墨水會退給你。這台奧術鐵砧公會先送你。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "irons_spellbooks:arcane_anvil"
 		id: "3A00000000000027"
-		rewards: [{
-			id: "6E00000000000513"
-			item: "irons_spellbooks:arcane_anvil"
-			type: "item"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
