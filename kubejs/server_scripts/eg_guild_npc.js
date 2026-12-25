@@ -47,6 +47,7 @@ const NPC_DEGREES = 57.29578 // in a radian; Math.PI is undefined in this Rhino
 const NPC_UPKEEP = 40
 const NPC_PER_PAGE = 3      // in the book
 const NPC_PATIENCE = 3000   // milliseconds
+const NPC_HASTE = 600       // milliseconds between two clicks that count
 const NPC_STORE = 'egsfGuildCounters'
 const NPC_LOCK = '4F00000000000321'    // scripts/build_contracts.py
 const NPC_BOARD = '4100000000000001'   // the first quest of the hidden contract board
@@ -68,13 +69,10 @@ const NPC_CHAPTERS = [
 ]
 const NPC_STEPS = 4          // at most so many next steps
 
-// What the forge makes, in the order of the chapters: [quest, the class it is
-// for]. All in the quest book; the master only knows which are open to whom.
+// Quests of the forge that are read in the book: [quest, the class it is for]. What
+// the master makes himself is in eg_forge_orders.js.
 const NPC_FORGE = [
-  ['1A00000000000028', 'vanguard'], ['2A0000000000000C', ''], ['3A00000000000020', 'vanguard'], ['4A00000000000020', 'vanguard'],
-  ['5A00000000000025', 'vanguard'], ['5A00000000000021', 'vanguard'], ['5A00000000000037', 'vanguard'], ['5A00000000000036', 'gunner'], ['5A00000000000034', 'arcanist'],
-  ['6D10000000000001', ''], ['6D10000000000004', ''], ['6D1000000000000C', 'vanguard'], ['6D1000000000000D', 'gunner'], ['6D1000000000000E', 'gunner'], ['6D1000000000000F', 'gunner'],
-  ['6D10000000000010', 'arcanist'], ['6D1000000000001D', ''], ['6D1000000000001E', ''], ['6D1000000000001F', ''], ['6D10000000000020', ''], ['6D1000000000001A', '']
+  ['2A0000000000000C', ''], ['5A00000000000025', 'vanguard'], ['6D10000000000001', ''], ['6D10000000000004', '']
 ]
 
 // The guild's supply lines and stores, in the same form, for the warehouse.
@@ -505,7 +503,8 @@ function npcReady(quest, data, found, seen) {
 // The first chapter that is not finished.
 function npcStory(data) {
   const open = NPC_CHAPTERS.filter(chapter => !data.isCompleted(npcQuest(chapter[1])))[0]
-  return open ? npcReady(npcQuest(open[1]), data, [], {}).map(quest => ({ quest: quest, again: false, note: `${open[0]}　點一下翻到這一題` })) : []
+  // signing up is not looked up in the book, it is a row of its own (eg_class_desk.js)
+  return open ? npcReady(npcQuest(open[1]), data, [], {}).filter(quest => String(quest.getCodeString()) !== CD_QUEST).map(quest => ({ quest: quest, again: false, note: `${open[0]}　點一下翻到這一題` })) : []
 }
 
 // What of a list is open to this player: new things first, then what may be
@@ -767,10 +766,14 @@ function npcPages(player, staff, line, talk) {
   const closed = npcClosed(staff, data)
   const head = [npcText(staff.title || staff.name, { bold: true, color: staff.color }), npcText(`\n${closed || line}\n`), npcLink('▶ 聊聊', 'talk', '聽他說兩句')]
   if (closed) return [[''].concat(head)]
+  if (cdPage(talk)) return cdPages(player, head, talk, data, cdRows(player, talk, data))
+  if (foPage(talk)) return foPages(player, head, talk, data)
+  if (adPage(talk)) return cdPages(player, head, talk, data, adRows(player, talk, data))
+  if (talk.pick !== 'answer') cdLinks(npcHeads(player, talk, data)).forEach(part => head.push(part))
   erPages(player, talk, data).forEach(part => head.push(part))
   if (talk.pick === 'answer') return [[''].concat(head)]
   if (staff.steps) {
-    return [[''].concat(head, npcSteps(staff, player).slice(0, NPC_STEPS).reduce((all, step, i) => all.concat([npcText('\n\n'), npcLink(`▶ ${npcStepName(staff, step.quest)}`, `give ${i}`, '翻到這一題')]), []))]
+    return [[''].concat(head, npcSteps(staff, player).slice(0, NPC_STEPS).reduce((all, step, i) => all.concat([npcText('\n\n'), npcLink(`▶ ${npcStepName(staff, step.quest)}`, `give ${i}`, '翻到這一題')]), []))].concat(cdTail(player, talk, data).length ? [[''].concat(cdLinks(cdTail(player, talk, data)))] : [])
   }
   const quests = npcContracts(staff, data)
   const pages = [[''].concat(head, npcContractPage(player, data, quests, 0))]
@@ -830,13 +833,22 @@ function npcRow(player, data, quest, index) {
   }
 }
 
+// What opens a page of its own, above everything: Rei's classes, the master's
+// orders, the stolen arms.
+function npcHeads(player, talk, data) {
+  return cdHead(player, talk, data).concat(foHead(player, talk, data), adHead(talk, data))
+}
+
 // What the window lists: the head's own errand first, then what the counter is for.
 function npcRows(player, staff, talk, data) {
-  const errand = talk.shelf < 0 ? erRows(player, talk, data) : []      // eg_guild_errands.js
-  if (talk.pick === 'answer') return errand
+  if (cdPage(talk)) return cdRows(player, talk, data)      // eg_class_desk.js
+  if (foPage(talk)) return foRows(player, talk, data)      // eg_forge_orders.js
+  if (adPage(talk)) return adRows(player, talk, data)      // eg_arms_desk.js
+  const errand = npcHeads(player, talk, data).concat(talk.shelf < 0 ? erRows(player, talk, data) : [])      // eg_guild_errands.js
+  if (talk.pick === 'answer') return erRows(player, talk, data)
   if (talk.kind === 'egsf:guild_counter_engineering') ccRows(player, data).forEach(row => errand.push(row))      // eg_clockwork_core.js
   if (staff.shop) return errand.concat(npcShopRows(player, staff, talk, data))
-  if (staff.steps) return errand.concat(npcSteps(staff, player).map((step, index) => npcStepRow(staff, step, index)))
+  if (staff.steps) return errand.concat(npcSteps(staff, player).map((step, index) => npcStepRow(staff, step, index)), cdTail(player, talk, data))
   return errand.concat(npcContracts(staff, data).map((quest, index) => npcRow(player, data, quest, index)))
 }
 
@@ -852,7 +864,7 @@ function npcWindow(player, talk, line, open) {
   player.sendData('egsf_npc_talk', {
     open: open ? 1 : 0, x: place.x, y: place.y, z: place.z, dx: front[0], dz: front[1],
     back: -(away[0] * front[0] + away[1] * front[1]), right: away[0] * front[1] - away[1] * front[0],
-    talk: JSON.stringify({ name: staff.title || staff.name, who: staff.name, face: closed ? '' : talk.face || '', line: closed || line, rows: rows, shelf: talk.pick === 'answer' ? 0 : talk.shelf, pick: talk.pick })
+    talk: JSON.stringify({ name: staff.title || staff.name, who: staff.name, face: closed ? '' : talk.face || '', line: closed || line, rows: rows, shelf: talk.pick === 'answer' || cdPage(talk) || foPage(talk) || adPage(talk) ? 0 : talk.shelf, pick: talk.pick })
   })
 }
 
@@ -875,9 +887,9 @@ PlayerEvents.loggedIn(event => event.server.scheduleInTicks(40, () => npcGuard('
 function npcOpen(player, key, kind) {
   const staff = NPC_STAFF[kind]
   npcUnlock(player)
-  const idle = staff.shop ? npcShelves(staff, npcData(player)).length === 0 : staff.steps && npcSteps(staff, player).every(step => step.again)
+  const idle = staff.shop ? npcShelves(staff, npcData(player)).length === 0 : staff.steps && npcSteps(staff, player).every(step => step.again) && foHead(player, { kind: kind }, npcData(player)).length === 0
   const own = staff.steps === 'story' ? npcGuard('hello', () => rhHello(player, Date.now())) : null   // eg_guild_rei_hello.js
-  const met = npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => erMeet(player, kind) || hsMeet(player, kind))      // eg_hidden_stories.js
+  const met = npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => erMeet(player, kind) || hsMeet(player, kind) || cdHello(player, kind))      // eg_hidden_stories.js
   const line = met ? met.text : own ? own.text : idle ? staff.done : staff.hello[Math.floor(Math.random() * staff.hello.length)]
   const talk = { key: key, kind: kind, turn: 0, book: false, seen: false, chat: false, shelf: -1, pick: '', face: met ? met.face : own ? own.face : '' }
   npcTalks[String(player.getStringUuid())] = talk
@@ -905,8 +917,25 @@ function npcTalkOf(player) {
   return String(place.level.getBlock(place.x, place.y, place.z).id) === talk.kind ? talk : null
 }
 
+// A double click must not press what the next page has in the same place: a class,
+// a gun, a piece that takes the materials.
+function npcHasty(talk, index) {
+  const hasty = index >= CD_ROW && Date.now() - (talk.clicked || 0) < NPC_HASTE
+  if (!hasty) talk.clicked = Date.now()
+  return hasty
+}
+
+// Whose row it is: every script counts its rows from a number of its own.
+function npcPage(player, talk, index) {
+  if (index >= AD_ROW) return adClick(player, talk, index)
+  if (index >= FO_ROW) return foClick(player, talk, index)
+  if (index >= CD_ROW) return cdClick(player, talk, index)
+  return index === CC_ROW ? ccClick(player) : erClick(player, talk, index)
+}
+
 function npcErrand(player, staff, talk, index) {
-  const said = npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => index === CC_ROW ? ccClick(player) : erClick(player, talk, index))
+  if (npcHasty(talk, index)) return 1
+  const said = npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => npcPage(player, talk, index))
   talk.chat = false
   talk.face = said ? said.face : ''
   npcSay(player, talk, said ? said.text : staff.hello[0], false)
@@ -915,6 +944,7 @@ function npcErrand(player, staff, talk, index) {
 
 // From the picks to the shelf, from the shelf to all of them.
 function npcStepBack(talk) {
+  if (cdBack(talk) || foBack(talk) || adBack(talk)) return
   if (!talk.pick) talk.shelf = -1
   talk.pick = ''
 }

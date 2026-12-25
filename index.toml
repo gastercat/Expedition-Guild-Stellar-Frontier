@@ -82,7 +82,7 @@ hash = "586b3c8594427a3ab79b79f9988862f390420b6114ce13873abb8a7512c6c0aa"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "02623c2adb90ba94c3b8ed2650641a481718f96bcff299e53e08b10604842f32"
+hash = "90fc04f1b618921f47ab497d2b2a3fc874030640a8c791ee074c2c8c4c2dd6a4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -98,19 +98,19 @@ hash = "8a3d8f815eb9c279c585550cbd089da9fbc87a36ec0ff60e0a9b65f5398ad7e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "f126f09d1141cce763f14400213a21dc0163b0fd0d69cb9de2b01a4abd582ac2"
+hash = "ffa06abe13248380151ad9429a1373eac5e27d14579b03b807eef6611fe96f24"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "9e2526a949d7d76a50baeabe965a5df4f602e8ab8e7bfd9b0598676eef0d514d"
+hash = "898a1db376632bb51793c8f18200e7ed1e106350f70912b7ecde1c4931dfe96d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "7ada2fdb299da56d07e00850f66c592070982aa3b23521fec54558bbe7a617f5"
+hash = "c68f0b68a1072d599c42a080686c8b6327fb1da9de50564187c2fec6dc06a570"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "e4ceb06c87561591d44972a2871e6c648be2477204d0e632a894dcaa938ac9f9"
+hash = "61832f024ddeb0f0ac6a8eaf45b15e5e7ace4d003ca8e3fb64fc32439c31ac81"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -127,6 +127,10 @@ hash = "2616154e042262a9bae71fdf07ca9263cb25b9231a46531fa5c2131b95f9635c"
 [[files]]
 file = "config/ftbquests/quests/chapters/affix_guide.snbt"
 hash = "42c3e139d5f435a58524ad19e546d121a485006b4b7cd72e2a01304d5c93c7e2"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/class_issue.snbt"
+hash = "a2e721b79154ebaeded41fc91910999055e2f4abddf96122c4947c3d1efecdf4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/codex.snbt"
@@ -170,7 +174,7 @@ hash = "ab5edadde42f644e5840f54c43d400ab957bf4130acaa1a8a52638d7793ac618"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/stolen_arms.snbt"
-hash = "87001d2589c757f1cd7d3feda0d57bdf30d8f374d1b8417d55f47b9e0a653c32"
+hash = "dca6aa290f8460765f06c11c88eca26b0cdbd88410de9e41ad003f84fc08b7fb"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -3330,7 +3334,7 @@ hash = "8e526567a9d3757edaed4e3cc397497d31d5dbb8876a111a1e99c044f914a843"
 
 [[files]]
 file = "kubejs/client_scripts/eg_guild_talk_scene.js"
-hash = "80566435d0f357bcbde8ba29d6f0c13b270439a3ef05fa052c6aaf25400b648e"
+hash = "aa1dd4bca10215d8689eb4287818c3cd6025957cf7552dfa6d6e2b3c306132cc"
 
 [[files]]
 file = "kubejs/client_scripts/eg_lc_simplify.js"
@@ -3970,23 +3974,23 @@ hash = "1653a60a0446483eff3cdf94c105962750cd57757345894758648eb789cdf7cc"
 
 [[files]]
 file = "kubejs/data/egsf/functions/class/register/arcanist.mcfunction"
-hash = "9034e31b68d1152590f1eb88192f09cb985afaa874440a78897da7ce599f4dfe"
+hash = "793feca6062e2e313293d7c41783b88e73dce9597eaa4a0955804385024eebe0"
 
 [[files]]
 file = "kubejs/data/egsf/functions/class/register/gunner.mcfunction"
-hash = "8ddbf1affeec75af8f9aca2246dcf8cea8a5e058699b87a5ab690026ac79e694"
+hash = "26b92f66995315b41965b10fa53d3a88903c9d2898845dfa9ac7a562832287bb"
 
 [[files]]
 file = "kubejs/data/egsf/functions/class/register/vanguard.mcfunction"
-hash = "1a3712f6b84de32dc4d7911c93518f2092b92d5228bb5817686eef702ae3c2e5"
+hash = "1e238d32257ace4e25da22464236ff0ef5a81a63338ba1498088797d99cb5f86"
 
 [[files]]
 file = "kubejs/data/egsf/functions/class/switch/arcanist.mcfunction"
-hash = "d555d0f3e11e6590c4ae548ced1a831de5c247a35b0c7954190582294d534ef7"
+hash = "e73043b2ebe7e42d2fb67f0437cfa2a4974d66adda08beb0ba0f40501ffbccb3"
 
 [[files]]
 file = "kubejs/data/egsf/functions/class/switch/gunner.mcfunction"
-hash = "b59e325757a10e0e23eb74d89e4178481c9721da5acbc93a0417508ba04acdd6"
+hash = "e9a2bbce9d8d5a13cd536e9e2c4496868430b83ddf000a0fa31ae546f3f383ec"
 
 [[files]]
 file = "kubejs/data/egsf/functions/class/switch/pay.mcfunction"
@@ -3994,7 +3998,7 @@ hash = "abc09c303404836216515813f9fe1d6c9277d7ba730518a26ec0239edc90858d"
 
 [[files]]
 file = "kubejs/data/egsf/functions/class/switch/vanguard.mcfunction"
-hash = "c96fa82cc878c87597749e424608af8527b03ffa689422cb8b2f90b555efea38"
+hash = "aee887929e7681bbc332d88c8fc7062055c1503d07fd525ac6b91d80d9543e86"
 
 [[files]]
 file = "kubejs/data/egsf/functions/creative/falling_star.mcfunction"
@@ -4809,6 +4813,10 @@ file = "kubejs/server_scripts/eg_armor_gates.js"
 hash = "1988d2310e1be745152f1ebd4ff94ee0aa4eb0178d178e979ecbefbc5906b05a"
 
 [[files]]
+file = "kubejs/server_scripts/eg_arms_desk.js"
+hash = "e7f6117640c6221690e3755c7dec2bbfe5cd28bc954d141a00f45116e8a41a6a"
+
+[[files]]
 file = "kubejs/server_scripts/eg_boss_medals.js"
 hash = "cfc0cd0e95d2bebeb7b8dcd1611c964374c1be2019efe98db3eb8d0e7cfc4cbf"
 
@@ -4827,6 +4835,10 @@ hash = "41d620951cff5536ffa96547620ec8f078e9fc61858bcbf26835bbf6115a215c"
 [[files]]
 file = "kubejs/server_scripts/eg_celestisynth_gates.js"
 hash = "1c49f410c8b2f10c40223953cf14f2a1ddc921194d56349b46d7dd8c6871abea"
+
+[[files]]
+file = "kubejs/server_scripts/eg_class_desk.js"
+hash = "b9ce7dd2cc8c3852941430da716181e7735c8ea1953b33026a486047db57be12"
 
 [[files]]
 file = "kubejs/server_scripts/eg_classes.js"
@@ -4873,6 +4885,10 @@ file = "kubejs/server_scripts/eg_falling_star_mods.js"
 hash = "547b31c9f92aa9a7b049e2ea6998d002aac9e2a4e9737f3b2ef3b01fd595c238"
 
 [[files]]
+file = "kubejs/server_scripts/eg_forge_orders.js"
+hash = "2d30fc4c80a05d228c5a363651c0e825687dfe13ee0f25a28cd76c68741db3ad"
+
+[[files]]
 file = "kubejs/server_scripts/eg_frost_staff.js"
 hash = "7939575052bd3c95c0ffcee559d33da186a9f4c43902a6edf38294a141f7e5cf"
 
@@ -4914,7 +4930,7 @@ hash = "bc066414c00573e716bf3ff348e26bea40b321a389ec9becad8d04adefcaafb4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_npc.js"
-hash = "164fe7f0236c4e60f166a35b546c102e8b2bbc7cfcc9e3d6aeb4432d976189d0"
+hash = "0853c3d822ce43c48f88a3b67cc5de3cc6e9f9c2163f63214863903105ba6c1c"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_rei_hello.js"
@@ -5046,7 +5062,7 @@ hash = "90802924e12cd29063bbdb20fc0429b6df73f27082c49d76be9234b4f1393836"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_quests.js"
-hash = "0c7ab78db1ae9d4701979a00c8db150c47b389bf5f8027f646de09f8af20e035"
+hash = "eaef51cb4bf548535e6885db594c97454452d587816743c4dc5e6489bb17bb3e"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_shoot.js"
@@ -5202,7 +5218,7 @@ hash = "c1f3656bba569b3be861f00553d6bea99fde1f91e910983ec5e4766e30c59daf"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_stolen_arms.js"
-hash = "8717c8fdeab29bae276e69764506fb85ee44aa2bbefa3ce0fea59f72d2b2c1ff"
+hash = "a15da2b5948f84a2588eb978d20514771c49dc3b47a93557d9dfa98419dc906c"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_tacz_mag_items.js"

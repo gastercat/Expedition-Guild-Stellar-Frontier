@@ -170,46 +170,9 @@
 		y: -2.4d
 	}, {
 		dependencies: ["4A00000000000001"]
-		description: ["怪物會從裂隙往你們擠，前鋒就站在牠們跟隊友中間。鍛造部發一整套海晶甲：被圍住的時候，誰打你誰就跟著痛，一群怪擠在門口反而是好事。還有，靴子一定要附上「輕盈」：苦力怕砲兵的爆炸會把人整個炸飛，落地摔的那一下護甲完全擋不住。順便附一本爆炸保護 III，合到胸甲上，砲彈炸起來沒那麼痛，也不會被炸那麼遠。"]
+		description: ["怪物會從裂隙往你們擠，前鋒就站在牠們跟隊友中間。鍛造部發一整套海晶甲：被圍住的時候，誰打你誰就跟著痛，一群怪擠在門口反而是好事。還有，靴子一定要附上「輕盈」：苦力怕砲兵的爆炸會把人整個炸飛，落地摔的那一下護甲完全擋不住。順便附一本爆炸保護 III，合到胸甲上，砲彈炸起來沒那麼痛，也不會被炸那麼遠。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "minecraft:shield"
 		id: "03A37245E774227B"
-		rewards: [{
-			count: 4
-			id: "6E00000000000407"
-			item: "minecraft:iron_ingot"
-			type: "item"
-		}, {
-			id: "6E00000000000457"
-			item: "immersive_armors:prismarine_helmet"
-			type: "item"
-		}, {
-			id: "6E00000000000458"
-			item: "immersive_armors:prismarine_chestplate"
-			type: "item"
-		}, {
-			id: "6E00000000000459"
-			item: "immersive_armors:prismarine_leggings"
-			type: "item"
-		}, {
-			id: "6E0000000000045A"
-			item: "immersive_armors:prismarine_boots"
-			type: "item"
-		}, {
-			id: "6E00000000000473"
-			item: {
-				Count: 1
-				id: "minecraft:enchanted_book"
-				tag: {
-					StoredEnchantments: [{
-						id: "minecraft:blast_protection"
-						lvl: 3s
-					}]
-					egsf_guild_issued: 1b
-				}
-			}
-			title: "附魔書：爆炸保護 III"
-			type: "item"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
@@ -228,49 +191,9 @@
 		y: -1.2d
 	}, {
 		dependencies: ["4A00000000000001", "4A00000000000033"]
-		description: ["守城是銃士最好賺的一天。找個高處站好，怪一出現就打。子彈線驗收過了，軍械部才配你一把 M16A4，三連發，一扣三發剛好清掉擠在牆下的怪。再配一套醫護服：快撐不住的時候會自己打一針，守一整晚也不怕。它吃 5.56 步槍彈，手工裝不出來：把驗收時拿到的 5.56 樣品放進過濾格，六個彈殼加一小撮火藥做十二發。工廠還沒顧好的話，軍需處有少量保底彈可以買，就是貴。另外先補你一盒 9mm。"]
+		description: ["守城是銃士最好賺的一天。找個高處站好，怪一出現就打。子彈線驗收過了，軍械部才配你一把 M16A4，三連發，一扣三發剛好清掉擠在牆下的怪。再配一套醫護服：快撐不住的時候會自己打一針，守一整晚也不怕。它吃 5.56 步槍彈，手工裝不出來：把驗收時拿到的 5.56 樣品放進過濾格，六個彈殼加一小撮火藥做十二發。工廠還沒顧好的話，軍需處有少量保底彈可以買，就是貴。另外先補你一盒 9mm。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "tacz:ammo_box"
 		id: "4E34859F2D912802"
-		rewards: [{
-			id: "6E00000000000456"
-			item: {
-				Count: 1
-				id: "tacz:modern_kinetic_gun"
-				tag: {
-					GunCurrentAmmoCount: 0
-					GunFireMode: "BURST"
-					GunId: "tacz:m16a4"
-				}
-			}
-			type: "item"
-		}, {
-			count: 30
-			id: "6E00000000000409"
-			item: {
-				Count: 1
-				id: "tacz:ammo"
-				tag: {
-					AmmoId: "tacz:9mm"
-				}
-			}
-			type: "item"
-		}, {
-			id: "6E0000000000045B"
-			item: "lrarmor:medical_helmet"
-			type: "item"
-		}, {
-			id: "6E0000000000045C"
-			item: "lrarmor:medical_chestplate"
-			type: "item"
-		}, {
-			id: "6E0000000000045D"
-			item: "lrarmor:medical_leggings"
-			type: "item"
-		}, {
-			id: "6E0000000000045E"
-			item: "lrarmor:medical_boots"
-			type: "item"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
@@ -284,52 +207,9 @@
 		y: 0.0d
 	}, {
 		dependencies: ["4A00000000000001"]
-		description: ["一波接一波的時候，最先倒的通常是前鋒。奧術師站在牆後，遲緩拖住衝最快的怪，治療留給前線。公會另外補兩瓶治療藥水，關鍵時刻再喝。奧術院也讓你挑一套元素法袍：火系、冰系或雷系，穿上之後那一系的法術更強。"]
+		description: ["一波接一波的時候，最先倒的通常是前鋒。奧術師站在牆後，遲緩拖住衝最快的怪，治療留給前線。公會另外補兩瓶治療藥水，關鍵時刻再喝。奧術院也讓你挑一套元素法袍：火系、冰系或雷系，穿上之後那一系的法術更強。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "irons_spellbooks:copper_spell_book"
 		id: "74D4D89529B627C7"
-		rewards: [{
-			count: 2
-			id: "6E0000000000040C"
-			item: {
-				Count: 1
-				id: "minecraft:potion"
-				tag: {
-					Potion: "minecraft:healing"
-				}
-			}
-			type: "item"
-		}, {
-			id: "6E0000000000045F"
-			table_data: {
-				rewards: [{
-					auto: "disabled"
-					command: "function egsf:armor/pyromancer"
-					elevate_perms: true
-					icon: "irons_spellbooks:pyromancer_chestplate"
-					id: "6E00000000000460"
-					title: "火系法袍（整套）"
-					type: "command"
-				}, {
-					auto: "disabled"
-					command: "function egsf:armor/cryomancer"
-					elevate_perms: true
-					icon: "irons_spellbooks:cryomancer_chestplate"
-					id: "6E00000000000461"
-					title: "冰系法袍（整套）"
-					type: "command"
-				}, {
-					auto: "disabled"
-					command: "function egsf:armor/electromancer"
-					elevate_perms: true
-					icon: "irons_spellbooks:electromancer_chestplate"
-					id: "6E00000000000462"
-					title: "雷系法袍（整套）"
-					type: "command"
-				}]
-			}
-			title: "挑一套元素法袍"
-			type: "choice"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
@@ -532,69 +412,26 @@
 		x: 7.5d
 		y: 0.0d
 	}, {
-		can_repeat: true
 		dependencies: ["4D00000000000001"]
-		description: ["死者之王倒下的那一夜，裂隙裡漏出來的東西都被變形神兵喝掉了一點。鍛造部說既然它愛喝，就讓它喝個夠：帶著武器和 4 個裂隙通量過來，傷害直接往上跳一大截。", "", "喝飽的武器還會多一種變法：&l晨昏&r。巨劍從中間分開，右手是金色的晨曦，左手是紫色的暮影，兩把輪流砍，出手是所有型態裡最快的。右鍵往前衝，一路穿過去，碰到的敵人都會中刀；有砍到東西，很快就能再衝一次。蹲下按右鍵是&l晨昏絕響&r：站定原地，金光和紫光左右交叉連砍 16 刀，把充能全部灌進去。龍的吐息，用跑的比較划算。", "暮影只認左手，換型態時自己會收回去，所以副手記得空著。", "東西放在自己背包裡，打勾之後按領取，材料從你身上收。少了哪樣都不會收。隊上每個前鋒都要各自來一趟。"]
+		description: ["死者之王倒下的那一夜，裂隙裡漏出來的東西都被變形神兵喝掉了一點。鍛造部說既然它愛喝，就讓它喝個夠：帶著武器和 4 個裂隙通量過來，傷害直接往上跳一大截。", "", "喝飽的武器還會多一種變法：&l晨昏&r。巨劍從中間分開，右手是金色的晨曦，左手是紫色的暮影，兩把輪流砍，出手是所有型態裡最快的。右鍵往前衝，一路穿過去，碰到的敵人都會中刀；有砍到東西，很快就能再衝一次。蹲下按右鍵是&l晨昏絕響&r：站定原地，金光和紫光左右交叉連砍 16 刀，把充能全部灌進去。龍的吐息，用跑的比較划算。", "暮影只認左手，換型態時自己會收回去，所以副手記得空著。", "&6打造找老師傅：點鍛造部櫃台，選「打造」，他會列出材料還差什麼。&r", "隊上每個前鋒都要各自打一次。"]
 		icon: {Count:1,id:"egsf:triform_twin",tag:{EgTier:"D"}}
 		id: "4A00000000000020"
-		rewards: [{
-			auto: "disabled"
-			command: "egsf_form ch4"
-			elevate_perms: true
-			icon: {Count:1,id:"egsf:triform_twin",tag:{EgTier:"D"}}
-			id: "6E00000000000432"
-			title: "交 4 個裂隙通量給鍛造部"
-			type: "command"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
-			id: "4F00000000000002"
-			stage: "eg.class.vanguard"
-			title: "公會認證：前鋒"
+			id: "4F00000000002502"
+			stage: "eg.forged.ch4"
+			title: "變形神兵：裂隙灌注"
 			type: "gamestage"
-		}, {
-			id: "6E00000000000430"
-			title: "武器和通量都帶在身上了"
-			type: "checkmark"
 		}]
 		title: "鍛造部：裂隙灌注"
 		x: 9.0d
 		y: -1.2d
 	}, {
 		dependencies: ["4D00000000000001"]
-		description: ["奧術院第二堂課，學費改收裂隙通量。交出 4 個裂隙通量，領三張捲軸：雷鳴長槍打遠、刺骨寒風打近、神聖守護保命。抄進法術書，龍來之前多練幾次。", "", "學費裡包一本附魔法術書：10 格，法力 +100，到這一章學的法術剛好裝滿。舊書裡的法術可以在法術抄寫台取出來變回捲軸，再抄進新書，一個都不會少。", "鐵片上的字還在翻。奧術院說進度很好，只是卡在同一個字。"]
+		description: ["奧術院第二堂課，學費改收裂隙通量。交出 4 個裂隙通量，領三張捲軸：雷鳴長槍打遠、刺骨寒風打近、神聖守護保命。抄進法術書，龍來之前多練幾次。", "", "學費裡包一本附魔法術書：10 格，法力 +100，到這一章學的法術剛好裝滿。舊書裡的法術可以在法術抄寫台取出來變回捲軸，再抄進新書，一個都不會少。", "鐵片上的字還在翻。奧術院說進度很好，只是卡在同一個字。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "irons_spellbooks:scroll"
 		id: "4A00000000000023"
-		rewards: [{
-			auto: "disabled"
-			command: "createScroll irons_spellbooks:lightning_lance 1"
-			elevate_perms: true
-			icon: "irons_spellbooks:scroll"
-			id: "6E0000000000043A"
-			title: "捲軸：雷鳴長槍"
-			type: "command"
-		}, {
-			auto: "disabled"
-			command: "createScroll irons_spellbooks:cone_of_cold 1"
-			elevate_perms: true
-			icon: "irons_spellbooks:scroll"
-			id: "6E0000000000043B"
-			title: "捲軸：刺骨寒風"
-			type: "command"
-		}, {
-			auto: "disabled"
-			command: "createScroll irons_spellbooks:fortify 1"
-			elevate_perms: true
-			icon: "irons_spellbooks:scroll"
-			id: "6E0000000000043C"
-			title: "捲軸：神聖守護"
-			type: "command"
-		}, {
-			id: "6E00000000000480"
-			item: "irons_spellbooks:diamond_spell_book"
-			type: "item"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
@@ -615,77 +452,9 @@
 		y: 1.2d
 	}, {
 		dependencies: ["4D00000000000001"]
-		description: ["軍械部第二堂課，學費改收裂隙通量。交出 4 個裂隙通量，領一本穿甲 III，再從燃燒彈、震撼彈、重裝 II 挑一本。穿甲會削掉目標的護甲，打龍之前記得先合到槍上。"]
+		description: ["軍械部第二堂課，學費改收裂隙通量。交出 4 個裂隙通量，領一本穿甲 III，再從燃燒彈、震撼彈、重裝 II 挑一本。穿甲會削掉目標的護甲，打龍之前記得先合到槍上。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "tacz:ammo_box"
 		id: "4A00000000000024"
-		rewards: [{
-			id: "6E00000000000450"
-			item: {
-				Count: 1
-				id: "minecraft:enchanted_book"
-				tag: {
-					StoredEnchantments: [{
-						id: "enchanted_arsenal:armour_piercing"
-						lvl: 3s
-					}]
-					egsf_guild_issued: 1b
-				}
-			}
-			title: "附魔書：穿甲 III"
-			type: "item"
-		}, {
-			id: "6E00000000000451"
-			table_data: {
-				rewards: [{
-					id: "6E00000000000452"
-					item: {
-						Count: 1
-						id: "minecraft:enchanted_book"
-						tag: {
-							StoredEnchantments: [{
-								id: "enchanted_arsenal:enflamed"
-								lvl: 1s
-							}]
-							egsf_guild_issued: 1b
-						}
-					}
-					title: "附魔書：燃燒彈"
-					type: "item"
-				}, {
-					id: "6E00000000000453"
-					item: {
-						Count: 1
-						id: "minecraft:enchanted_book"
-						tag: {
-							StoredEnchantments: [{
-								id: "enchanted_arsenal:shell_shock"
-								lvl: 1s
-							}]
-							egsf_guild_issued: 1b
-						}
-					}
-					title: "附魔書：震撼彈"
-					type: "item"
-				}, {
-					id: "6E00000000000454"
-					item: {
-						Count: 1
-						id: "minecraft:enchanted_book"
-						tag: {
-							StoredEnchantments: [{
-								id: "enchanted_arsenal:juggernaught"
-								lvl: 2s
-							}]
-							egsf_guild_issued: 1b
-						}
-					}
-					title: "附魔書：重裝 II"
-					type: "item"
-				}]
-			}
-			title: "挑一本特色附魔書"
-			type: "choice"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
@@ -875,14 +644,9 @@
 		y: 2.4d
 	}, {
 		dependencies: ["4A00000000000023"]
-		description: ["守城那一夜，匠師之杖也被亡者的魔力燒透了。奧術院照你挑的法袍，替你換一根同系的法杖。火系法袍配熾金魔杖，奧術院說這叫「從頭燒到腳」。火系法術強度 +15%、法術強度 +5%、詠唱時間 -10%，敲人也很痛。帶著火系法袍的胸甲來，再交出匠師之杖和 4 個裂隙通量。只能選一根，挑你穿的那一系。"]
+		description: ["守城那一夜，匠師之杖也被亡者的魔力燒透了。奧術院照你挑的法袍，替你換一根同系的法杖。火系法袍配熾金魔杖，奧術院說這叫「從頭燒到腳」。火系法術強度 +15%、法術強度 +5%、詠唱時間 -10%，敲人也很痛。帶著火系法袍的胸甲來，再交出匠師之杖和 4 個裂隙通量。只能選一根，挑你穿的那一系。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "irons_spellbooks:pyrium_staff"
 		id: "4A00000000000063"
-		rewards: [{
-			id: "6E0000000000054C"
-			item: "irons_spellbooks:pyrium_staff"
-			type: "item"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
@@ -914,14 +678,9 @@
 		y: 0.0d
 	}, {
 		dependencies: ["4A00000000000023"]
-		description: ["守城那一夜，匠師之杖也被亡者的魔力燒透了。奧術院照你挑的法袍，替你換一根同系的法杖。冰系法袍配冰霜魔杖，怪還沒走到牆邊就先凍住了。冰系法術強度 +15%、法術強度 +5%、法力回復 +25%，守整晚也不怕沒魔力。帶著冰系法袍的胸甲來，再交出匠師之杖和 4 個裂隙通量。只能選一根，挑你穿的那一系。"]
+		description: ["守城那一夜，匠師之杖也被亡者的魔力燒透了。奧術院照你挑的法袍，替你換一根同系的法杖。冰系法袍配冰霜魔杖，怪還沒走到牆邊就先凍住了。冰系法術強度 +15%、法術強度 +5%、法力回復 +25%，守整晚也不怕沒魔力。帶著冰系法袍的胸甲來，再交出匠師之杖和 4 個裂隙通量。只能選一根，挑你穿的那一系。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "irons_spellbooks:ice_staff"
 		id: "4A00000000000064"
-		rewards: [{
-			id: "6E00000000000551"
-			item: "irons_spellbooks:ice_staff"
-			type: "item"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
@@ -953,14 +712,9 @@
 		y: 1.2d
 	}, {
 		dependencies: ["4A00000000000023"]
-		description: ["守城那一夜，匠師之杖也被亡者的魔力燒透了。奧術院照你挑的法袍，替你換一根同系的法杖。雷系法袍配雷霆之杖，雷擊一發接一發。雷系法術強度 +15%、法術強度 +5%、冷卻 -10%，打龍之前先練準頭。帶著雷系法袍的胸甲來，再交出匠師之杖和 4 個裂隙通量。只能選一根，挑你穿的那一系。"]
+		description: ["守城那一夜，匠師之杖也被亡者的魔力燒透了。奧術院照你挑的法袍，替你換一根同系的法杖。雷系法袍配雷霆之杖，雷擊一發接一發。雷系法術強度 +15%、法術強度 +5%、冷卻 -10%，打龍之前先練準頭。帶著雷系法袍的胸甲來，再交出匠師之杖和 4 個裂隙通量。只能選一根，挑你穿的那一系。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "irons_spellbooks:lightning_rod"
 		id: "4A00000000000065"
-		rewards: [{
-			id: "6E00000000000556"
-			item: "irons_spellbooks:lightning_rod"
-			type: "item"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{

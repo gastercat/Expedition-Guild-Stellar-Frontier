@@ -366,22 +366,9 @@
 		y: 0.0d
 	}, {
 		dependencies: ["5A00000000000027"]
-		description: ["火龍在天上飛，瞄準很難。奧術院的答案是：不要瞄準。交出 2 瓶卓越墨水，領一張 5 級的雷暴捲軸。施放後以你為中心召來雷暴，28 秒內每 2 秒對 20 格內的每一個敵人各劈一道 12 點的雷，龍也一樣，穿雷系法袍還會更痛。冷卻 2 分鐘，所以先放雷暴、再一邊放元素湧現，兩個可以疊著用。", "", "另外領一本龍鱗法術書：12 格，法力 +200，終界系法術強度 +10%。書皮是庫房翻出來的老龍鱗，奧術院建議不要在火龍面前打開。舊書裡的法術可以在法術抄寫台取出來變回捲軸，再抄進新書，一個都不會少。"]
+		description: ["火龍在天上飛，瞄準很難。奧術院的答案是：不要瞄準。交出 2 瓶卓越墨水，領一張 5 級的雷暴捲軸。施放後以你為中心召來雷暴，28 秒內每 2 秒對 20 格內的每一個敵人各劈一道 12 點的雷，龍也一樣，穿雷系法袍還會更痛。冷卻 2 分鐘，所以先放雷暴、再一邊放元素湧現，兩個可以疊著用。", "", "另外領一本龍鱗法術書：12 格，法力 +200，終界系法術強度 +10%。書皮是庫房翻出來的老龍鱗，奧術院建議不要在火龍面前打開。舊書裡的法術可以在法術抄寫台取出來變回捲軸，再抄進新書，一個都不會少。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "irons_spellbooks:scroll"
 		id: "5A00000000000020"
-		rewards: [{
-			auto: "disabled"
-			command: "createScroll irons_spellbooks:thunderstorm 5"
-			elevate_perms: true
-			icon: "irons_spellbooks:scroll"
-			id: "6E00000000000521"
-			title: "捲軸：雷暴"
-			type: "command"
-		}, {
-			id: "6E00000000000590"
-			item: "irons_spellbooks:dragonskin_spell_book"
-			type: "item"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
@@ -401,96 +388,26 @@
 		x: 0.0d
 		y: 3.6d
 	}, {
-		can_repeat: true
 		dependencies: ["5A00000000000025"]
-		description: ["龍鱗比死者之王的骨頭硬多了，現在這把還敲不太動。鍛造部要把它整把拆開、灌滿裂隙通量再裝回去。帶著武器和 6 個裂隙通量過來。老師傅保證零件一個都不會少，雖然他上次也是這樣說的。", "東西放在自己背包裡，打勾之後按領取，材料從你身上收。少了哪樣都不會收。隊上每個前鋒都要各自來一趟。"]
+		description: ["龍鱗比死者之王的骨頭硬多了，現在這把還敲不太動。鍛造部要把它整把拆開、灌滿裂隙通量再裝回去。帶著武器和 6 個裂隙通量過來。老師傅保證零件一個都不會少，雖然他上次也是這樣說的。", "&6打造找老師傅：點鍛造部櫃台，選「打造」，他會列出材料還差什麼。&r", "隊上每個前鋒都要各自打一次。"]
 		icon: {Count:1,id:"egsf:triform_greatsword",tag:{EgTier:"D"}}
 		id: "5A00000000000021"
-		rewards: [{
-			auto: "disabled"
-			command: "egsf_form ch5"
-			elevate_perms: true
-			icon: {Count:1,id:"egsf:triform_greatsword",tag:{EgTier:"D"}}
-			id: "5F00000000000002"
-			title: "交 6 個裂隙通量給鍛造部"
-			type: "command"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
-			id: "5F00000000000003"
-			stage: "eg.class.vanguard"
-			title: "公會認證：前鋒"
+			id: "4F00000000002503"
+			stage: "eg.forged.ch5"
+			title: "變形神兵：屠龍重鍛"
 			type: "gamestage"
-		}, {
-			id: "5F00000000000004"
-			title: "武器和通量都帶在身上了"
-			type: "checkmark"
 		}]
 		title: "鍛造部：屠龍重鍛"
 		x: -2.5d
 		y: 3.6d
 	}, {
 		dependencies: ["5A00000000000026"]
-		description: ["手槍跟三連發打不穿龍鱗。軍械部開放三把長槍給銃士挑：SVD 狙擊槍（7.62x54，單發最高、最適合對空）、SKS Tactical（7.62x39，射得快、彈匣小）、SCAR Mk 20（.308，介於兩者之間）。三把都是一扣一發，全自動的長槍等公會升級再說。交出 6 個裂隙通量換一把。這三種子彈手工裝不出來，要用 Ch4 的子彈線壓：三種彈殼樣品各附一個，放進工作盆的過濾格就換口徑。工廠來不及的話，軍需處有少量保底彈。"]
+		description: ["手槍跟三連發打不穿龍鱗。軍械部開放三把長槍給銃士挑：SVD 狙擊槍（7.62x54，單發最高、最適合對空）、SKS Tactical（7.62x39，射得快、彈匣小）、SCAR Mk 20（.308，介於兩者之間）。三把都是一扣一發，全自動的長槍等公會升級再說。交出 6 個裂隙通量換一把。這三種子彈手工裝不出來，要用 Ch4 的子彈線壓：三種彈殼樣品各附一個，放進工作盆的過濾格就換口徑。工廠來不及的話，軍需處有少量保底彈。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "tacz:ammo_box"
 		id: "5A00000000000024"
-		rewards: [{
-			id: "5F0000000000000E"
-			table_data: {
-				rewards: [{
-					id: "5F0000000000000F"
-					item: {
-						Count: 1
-						id: "tacz:modern_kinetic_gun"
-						tag: {
-							GunCurrentAmmoCount: 0
-							GunFireMode: "SEMI"
-							GunId: "tacz:svd"
-						}
-					}
-					type: "item"
-				}, {
-					id: "5F00000000000010"
-					item: {
-						Count: 1
-						id: "tacz:modern_kinetic_gun"
-						tag: {
-							GunCurrentAmmoCount: 0
-							GunFireMode: "SEMI"
-							GunId: "tacz:sks_tactical"
-						}
-					}
-					type: "item"
-				}, {
-					id: "5F00000000000011"
-					item: {
-						Count: 1
-						id: "tacz:modern_kinetic_gun"
-						tag: {
-							GunCurrentAmmoCount: 0
-							GunFireMode: "SEMI"
-							GunId: "tacz:scar_mk20"
-						}
-					}
-					type: "item"
-				}]
-			}
-			title: "挑一把屠龍槍械"
-			type: "choice"
-		}, {
-			id: "5F00000000000026"
-			item: "createtaczauto:casing_762x54"
-			type: "item"
-		}, {
-			id: "5F00000000000027"
-			item: "createtaczauto:casing_762x_39mm"
-			type: "item"
-		}, {
-			id: "5F00000000000028"
-			item: "createtaczauto:casing_308"
-			type: "item"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
@@ -511,26 +428,9 @@
 		y: 3.6d
 	}, {
 		dependencies: ["5A00000000000001"]
-		description: ["龍爪一下就能拍掉半條命，前鋒需要一次「這下沒打到」。鍛造部的壓箱寶神聖甲：每分鐘會完整擋下一次攻擊，留給龍撲下來的那一刻。交 4 個裂隙通量。"]
+		description: ["龍爪一下就能拍掉半條命，前鋒需要一次「這下沒打到」。鍛造部的壓箱寶神聖甲：每分鐘會完整擋下一次攻擊，留給龍撲下來的那一刻。交 4 個裂隙通量。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "immersive_armors:divine_chestplate"
 		id: "5A00000000000025"
-		rewards: [{
-			id: "5F00000000000016"
-			item: "immersive_armors:divine_helmet"
-			type: "item"
-		}, {
-			id: "5F00000000000017"
-			item: "immersive_armors:divine_chestplate"
-			type: "item"
-		}, {
-			id: "5F00000000000018"
-			item: "immersive_armors:divine_leggings"
-			type: "item"
-		}, {
-			id: "5F00000000000019"
-			item: "immersive_armors:divine_boots"
-			type: "item"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
@@ -551,26 +451,9 @@
 		y: 2.4d
 	}, {
 		dependencies: ["5A00000000000001"]
-		description: ["對空射擊的時候躲不了龍息，那就穿厚一點。軍械部最硬的一套防禦服，穿滿 4 件受到的傷害再打八五折，只是跑得慢一些。交 4 個裂隙通量。"]
+		description: ["對空射擊的時候躲不了龍息，那就穿厚一點。軍械部最硬的一套防禦服，穿滿 4 件受到的傷害再打八五折，只是跑得慢一些。交 4 個裂隙通量。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "lrarmor:defender_chestplate"
 		id: "5A00000000000026"
-		rewards: [{
-			id: "5F0000000000001C"
-			item: "lrarmor:defender_helmet"
-			type: "item"
-		}, {
-			id: "5F0000000000001D"
-			item: "lrarmor:defender_chestplate"
-			type: "item"
-		}, {
-			id: "5F0000000000001E"
-			item: "lrarmor:defender_leggings"
-			type: "item"
-		}, {
-			id: "5F0000000000001F"
-			item: "lrarmor:defender_boots"
-			type: "item"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
@@ -591,26 +474,9 @@
 		y: 2.4d
 	}, {
 		dependencies: ["5A00000000000001"]
-		description: ["雷暴要配雷系法袍才夠看。奧術院把壓箱的雷系法袍拿出來了，穿上之後雷系法術更強。交 4 個裂隙通量。", "鐵片的事也順便回報一下：還是卡在同一個字。"]
+		description: ["雷暴要配雷系法袍才夠看。奧術院把壓箱的雷系法袍拿出來了，穿上之後雷系法術更強。交 4 個裂隙通量。", "鐵片的事也順便回報一下：還是卡在同一個字。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "irons_spellbooks:electromancer_chestplate"
 		id: "5A00000000000027"
-		rewards: [{
-			id: "5F00000000000022"
-			item: "irons_spellbooks:electromancer_helmet"
-			type: "item"
-		}, {
-			id: "5F00000000000023"
-			item: "irons_spellbooks:electromancer_chestplate"
-			type: "item"
-		}, {
-			id: "5F00000000000024"
-			item: "irons_spellbooks:electromancer_leggings"
-			type: "item"
-		}, {
-			id: "5F00000000000025"
-			item: "irons_spellbooks:electromancer_boots"
-			type: "item"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
@@ -770,93 +636,21 @@
 		x: 3.5d
 		y: 1.2d
 	}, {
-		can_repeat: true
 		dependencies: ["222D5CC7873F2922"]
-		description: ["火龍倒下的那一刻，奧術院的人說杖都在發燙。把你的元素法杖（熾金、冰霜、雷霆哪一根都可以）和 8 根龍骨交給鍛造部，他們會用龍骨做杖身、金冕做杖頭，打出公會自己的法杖：日冕聖裁 · 焚天。法術強度 +12%、火系法術強度 +15%，詠唱時間和冷卻各 -10%。龍心照樣掛在牆上，不用交。", "", "東西放在自己背包裡，打勾之後按領取，鍛造部會收一根法杖和 8 根龍骨。少了哪樣都不會收。杖弄丟了可以再來打一把，材料照收。"]
-		icon: "egsf:corona_judgment"
-		id: "5A00000000000034"
-		rewards: [{
-			command: "function egsf:forge/ch5_corona_judgment"
-			elevate_perms: true
-			icon: "egsf:corona_judgment"
-			id: "6E0000000000055B"
-			title: "交法杖和龍骨給鍛造部"
-			type: "command"
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "6E00000000000557"
-			stage: "eg.class.arcanist"
-			title: "公會認證：奧術師"
-			type: "gamestage"
-		}, {
-			id: "6E00000000000558"
-			title: "法杖和龍骨都帶在身上了"
-			type: "checkmark"
-		}]
-		title: "奧術院：日冕聖裁"
-		x: 5.0d
-		y: 1.2d
-	}, {
-		can_repeat: true
-		dependencies: ["222D5CC7873F2922"]
-		description: ["火龍一倒，鍛造部的爐子就沒熄過。帶一把第 5 章的槍（SVD、SKS Tactical、SCAR Mk 20 哪一把都行）和 8 根龍骨過來，他們拿龍骨做槍托、把熔岩封進槍身的裂縫，打出公會的第一把全自動步槍：日冕軍令 · 貫日。每分鐘 550 發，一發 17 點、無視一半護甲，打中的東西會燒 4 秒。", "", "東西放在自己背包裡，打勾之後按領取，鍛造部會收一把槍和 8 根龍骨。少了哪樣都不會收。槍弄丟了可以再來打一把，材料照收。"]
-		icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunId:"egsf:corona_decree"}}
+		description: ["火龍一倒，鍛造部的爐子就沒熄過。龍骨有了，老師傅要替三個職業各打一件公會自己的神兵，每件 8 根龍骨，再加上你手上那把舊的。", "", "前鋒：變形神兵學會新的變法 &l燎原&r，龍骨串成的鎖鏈刃，砍到什麼，什麼就著火；右鍵甩兩圈，第一圈點燃，第二圈引爆。另外送一台&l變形配置台&r：武器一次只帶得了四種型態，拿著它點配置台，挑要帶哪四個。", "銃士：帶一把第 5 章的槍，換 &l日冕軍令 · 貫日&r，公會的第一把全自動步槍，每分鐘 550 發，打中的東西會燒 4 秒。", "奧術師：帶一根元素法杖（熾金、冰霜、雷霆都可以），換 &l日冕聖裁 · 焚天&r，法術強度 +12%、火系再 +15%。龍心照樣掛在牆上，不用交。", "", "&6打造找老師傅：點鍛造部櫃台，選「打造」，他會列出材料還差什麼。&r", "鎖鏈柄的內側多了一行小字。老師傅說是照七年前的舊圖刻的，沒有解釋是刻給誰的。"]
+		icon: "iceandfire:dragonbone"
 		id: "5A00000000000036"
-		rewards: [{
-			command: "function egsf:forge/ch5_corona_decree"
-			elevate_perms: true
-			icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunId:"egsf:corona_decree"}}
-			id: "6E00000000000580"
-			title: "交槍和龍骨給鍛造部"
-			type: "command"
-		}]
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
-			id: "6E00000000000581"
-			stage: "eg.class.gunner"
-			title: "公會認證：銃士"
+			id: "4F00000000002504"
+			stage: "eg.forged.ch5_dragon"
+			title: "打好一件龍骨神兵"
 			type: "gamestage"
-		}, {
-			id: "6E00000000000582"
-			title: "槍和龍骨都帶在身上了"
-			type: "checkmark"
 		}]
-		title: "鍛造部：日冕軍令"
+		title: "鍛造部：龍骨神兵"
 		x: 5.0d
 		y: -1.2d
-	}, {
-		can_repeat: true
-		dependencies: ["222D5CC7873F2922"]
-		description: ["火龍是前鋒扛下來的，鍛造部記得。帶著變形神兵和 8 根龍骨過來，他們拿龍骨串成鎖鏈，教它一種新的變法。&l燎原&r是鎖鏈刃：砍到什麼，什麼就著火；右鍵甩兩圈，第一圈點燃，第二圈引爆。武器本身也跟著升到 C 級，換上新的光。", "", "另外送你一台&l變形配置台&r。武器一次只帶得了四種型態，而你學到第五種了。拿著它點配置台，挑要帶哪四個。", "東西放在自己背包裡，打勾之後按領取，材料從你身上收。少了哪樣都不會收。隊上每個前鋒都要各自來一趟。", "鎖鏈柄的內側多了一行小字。老師傅說是照七年前的舊圖刻的，沒有解釋是刻給誰的。"]
-		icon: {Count:1,id:"egsf:triform_chain",tag:{EgTier:"C"}}
-		id: "5A00000000000037"
-		rewards: [{
-			auto: "disabled"
-			command: "egsf_form ch5_dragon"
-			elevate_perms: true
-			icon: {Count:1,id:"egsf:triform_chain",tag:{EgTier:"C"}}
-			id: "6E00000000000583"
-			title: "交 8 根龍骨給鍛造部"
-			type: "command"
-		}]
-		shape: "circle"
-		size: 0.9d
-		tasks: [{
-			id: "6E00000000000584"
-			stage: "eg.class.vanguard"
-			title: "公會認證：前鋒"
-			type: "gamestage"
-		}, {
-			id: "6E00000000000585"
-			title: "武器和龍骨都帶在身上了"
-			type: "checkmark"
-		}]
-		title: "鍛造部：燎原"
-		x: 6.5d
-		y: 1.5d
 	}, {
 		can_repeat: true
 		dependencies: ["5A00000000000001"]

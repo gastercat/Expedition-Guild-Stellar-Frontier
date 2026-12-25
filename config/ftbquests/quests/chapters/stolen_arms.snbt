@@ -9,7 +9,7 @@
 	quest_links: [ ]
 	quests: [{
 		dependencies: ["5D00000000000001"]
-		description: ["公會押送中的一批軍械被人搶了，而且鎖是從裡面打開的。值夜班的管理員說，那天晚上有人敲門，敲得很有規律，他就去開了。外面沒有人，他到現在還堅持有。公會後來把他調去白天班。討伐課找到兩條線索：一條通往一個早該死掉的叛徒，一條通往一頭到處吞鐵的機械獸。打贏就能把箱子搬回來，誰搬回來的就歸誰開。", "", "&l公會戰備箱&r：拿在手上按右鍵打開。裡面是哪個職業的裝備要看運氣，三個職業機會一樣，抽到用不到的可以拿去交易所賣。箱子本身也能賣。", "", "&l公會特許券&r：收到 10 張，就能在這一頁照自己的職業直接挑一件。", "", "&l稀有軍械碎片&r：第 6 章的失竊軍械、焰魔和獄髓巨獸偶爾會掉。湊滿 3 枚，拿在手上按右鍵，會拼出一件稀有軍械。三個職業混在一起抽，沒有保底，軍械部概不退換。"]
+		description: ["公會押送中的一批軍械被人搶了，而且鎖是從裡面打開的。值夜班的管理員說，那天晚上有人敲門，敲得很有規律，他就去開了。外面沒有人，他到現在還堅持有。公會後來把他調去白天班。討伐課找到兩條線索：一條通往一個早該死掉的叛徒，一條通往一頭到處吞鐵的機械獸。打贏就能把箱子搬回來，誰搬回來的就歸誰開。", "", "&l公會戰備箱&r：拿在手上按右鍵打開。裡面是哪個職業的裝備要看運氣，三個職業機會一樣，抽到用不到的可以拿去交易所賣。箱子本身也能賣。", "", "&l公會特許券&r：收到 10 張，就能找討伐課長照自己的職業直接挑一件。", "", "&l稀有軍械碎片&r：第 6 章的失竊軍械、焰魔和獄髓巨獸偶爾會掉。湊滿 3 枚，拿在手上按右鍵，會拼出一件稀有軍械。三個職業混在一起抽，沒有保底，軍械部概不退換。", "", "&6討伐令找討伐課長申請，頭目身上的材料找老師傅打成武器。&r"]
 		icon: "egsf:arms_crate_ch5"
 		id: "5B00000000000001"
 		shape: "octagon"
@@ -23,9 +23,42 @@
 		x: 0.0d
 		y: -3.4d
 	}, {
-		can_repeat: true
 		dependencies: ["5B00000000000001"]
-		description: ["前三波是搶匪、弩手，和跟著叛逃的術士。最後出來的是提洛斯，很久以前開門放敵人進來的那位。當年的審問紀錄只有一句話：他說有人在敲門。牠會揮鐮刀、撒一地火焰匕首，還會叫騎士出來幫忙；血掉到一半會放一次大招，離遠一點。", "", "交 10 枚星輝幣領一張，照申請當下、隊伍在線的人數發。打贏固定有一個第 5 章的戰備箱、一張特許券和一枚叛焰魂燼，人多的門給雙份。找平坦的空地開，附近沒人打牠的話，牠等一分多鐘就會自己走掉。"]
+		description: ["前三波是搶匪、弩手，和跟著叛逃的術士。最後出來的是提洛斯，很久以前開門放敵人進來的那位。當年的審問紀錄只有一句話：他說有人在敲門。牠會揮鐮刀、撒一地火焰匕首，還會叫騎士出來幫忙；血掉到一半會放一次大招，離遠一點。", "", "討伐令找討伐課長申請，10 枚星輝幣一張，照申請當下、隊伍在線的人數發。打贏固定有一個第 5 章的戰備箱、一張特許券和一枚叛焰魂燼，人多的門給雙份。找平坦的空地開，附近沒人打牠的話，牠等一分多鐘就會自己走掉。", "", "叛焰魂燼 4 枚，老師傅就能打出一件：前鋒的變形神兵學會 &l殘月&r，一把會留印記、收割回血的鐮刀；銃士拿到一對 &l燼魂雙誓 · 叛焰&r；奧術師拿到 &l長夜守燈 · 歸魂&r，魂會飛過去替隊友擋傷害。", "", "&6討伐令找討伐課長，打造找老師傅。&r"]
+		icon: "egsf:arms_crate_ch5"
+		id: "5B00000000090000"
+		shape: "gear"
+		size: 1.4d
+		tasks: [{
+			id: "5B00000000090001"
+			stage: "eg.forged.arms_ch5"
+			title: "用頭目的材料打好一件武器"
+			type: "gamestage"
+		}]
+		title: "失竊軍械：叛焰"
+		x: -2.4d
+		y: -1.4d
+	}, {
+		dependencies: ["5B00000000000001", "6D10000000000015"]
+		description: ["搶匪把剩下的箱子藏得很好，可惜藏在一頭吃鐵的東西旁邊。徘徊者會用碎肉鋸橫掃，也會掃雷射、放追蹤飛彈。雷射扣的是最大生命的比例，血再厚都會痛，看到牠站定就躲。", "", "討伐令找討伐課長申請，15 枚星輝幣一張。打贏固定有一個第 6 章的戰備箱、一張特許券和一組徘徊者供彈機，四分之一機率多一枚稀有軍械碎片，人多的門給雙份。工程部想知道這東西是誰造的，目前沒有人答得出來。", "", "徘徊者供彈機 4 組，加上動力熔岩電池 8 個（奧術師不用），老師傅就能打出一件：前鋒的 &l落日&r，射爆裂箭的重弩；銃士的 &l熔獄機樞 · 轟鳴&r，一條彈鏈一百發；奧術師的 &l獸鳴哨衛 · 齊鳴&r，放在地上會自己射怪的砲台。", "", "&6討伐令找討伐課長，打造找老師傅。&r"]
+		icon: "egsf:arms_crate_ch6"
+		id: "5B000000000A0000"
+		shape: "gear"
+		size: 1.4d
+		tasks: [{
+			id: "5B000000000A0001"
+			stage: "eg.forged.arms_ch6"
+			title: "用頭目的材料打好一件武器"
+			type: "gamestage"
+		}]
+		title: "失竊軍械：徘徊者"
+		x: 2.4d
+		y: -1.4d
+	}, {
+		dependencies: ["4F00000000000320", "5B00000000000001"]
+		description: ["頭目是提洛斯。一個第 5 章戰備箱、一張特許券和一枚叛焰魂燼，人多的門給雙份。找平坦的空地開。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "egsf:arms_crate_ch5"
 		id: "5B00000000010000"
 		rewards: [{
@@ -33,27 +66,27 @@
 			elevate_perms: true
 			icon: {Count:1,id:"gateways:gate_pearl",tag:{gateway:"egsf:ch5_stolen_arms"}}
 			id: "5B00000000010001"
-			team_reward: true
 			title: "領取討伐令"
 			type: "command"
 		}]
-		shape: "gear"
-		size: 1.4d
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			consume_items: true
 			count: 10L
-			id: "5B00000000010002"
+			id: "5B000000000100F1"
 			item: "egsf:star_coin"
-			title: "交 10 枚星輝幣"
+			title: "10 個星輝幣"
 			type: "item"
 		}]
-		title: "討伐令：失竊軍械 · 叛焰"
+		title: "叛焰討伐令"
 		x: -2.4d
-		y: -1.4d
+		y: 2.0d
 	}, {
-		can_repeat: true
-		dependencies: ["5B00000000000001", "6D10000000000015"]
-		description: ["搶匪把剩下的箱子藏得很好，可惜藏在一頭吃鐵的東西旁邊。徘徊者會用碎肉鋸橫掃，也會掃雷射、放追蹤飛彈。雷射扣的是最大生命的比例，血再厚都會痛，看到牠站定就躲。", "", "交 15 枚星輝幣領一張。打贏固定有一個第 6 章的戰備箱、一張特許券和一組徘徊者供彈機，四分之一機率多一枚稀有軍械碎片，人多的門給雙份。工程部想知道這東西是誰造的，目前沒有人答得出來。"]
+		dependencies: ["4F00000000000320", "5B00000000000001", "6D10000000000015"]
+		description: ["頭目是徘徊者，看到牠站定就躲雷射。一個第 6 章戰備箱、一張特許券和一組供彈機，偶爾多一枚稀有軍械碎片，人多的門給雙份。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: "egsf:arms_crate_ch6"
 		id: "5B00000000020000"
 		rewards: [{
@@ -61,233 +94,164 @@
 			elevate_perms: true
 			icon: {Count:1,id:"gateways:gate_pearl",tag:{gateway:"egsf:ch6_stolen_arms"}}
 			id: "5B00000000020001"
-			team_reward: true
 			title: "領取討伐令"
 			type: "command"
 		}]
-		shape: "gear"
-		size: 1.4d
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
 			consume_items: true
 			count: 15L
-			id: "5B00000000020002"
+			id: "5B000000000200F1"
 			item: "egsf:star_coin"
-			title: "交 15 枚星輝幣"
+			title: "15 個星輝幣"
 			type: "item"
 		}]
-		title: "討伐令：失竊軍械 · 徘徊者"
+		title: "徘徊者討伐令"
 		x: 2.4d
-		y: -1.4d
+		y: 2.0d
 	}, {
-		can_repeat: true
-		dependencies: ["5B00000000000001"]
-		description: ["追回來的軍械裡有一對被火燒過的衝鋒槍，原本要報廢。槍匠說裡面那團火還沒死透，再餵幾次就會認主。帶 4 枚叛焰魂燼過來，一手一把帶走。", "", "它只吃專屬的 .45 子彈，第一疊公會出。之後用子彈線改裝：六個 .45 彈殼、一小撮火藥加一塊靈魂沙（或靈魂土），做十二發。這張單可以重複交，隊上每個銃士都能有一對。銃士的星紋也刻得上去。"]
+		dependencies: ["4F00000000000320", "5B00000000000001"]
+		description: ["一手一把的衝鋒槍。只吃專屬的 .45 子彈，第一疊公會出，之後用子彈線改裝：六個 .45 彈殼、一小撮火藥加一塊靈魂沙，做十二發。刻得上星紋。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:60,GunFireMode:"BURST",GunId:"egsf:dual_mac10",display:{Name:"{\"text\":\"\",\"italic\":false,\"extra\":[{\"text\":\"燼\",\"color\":\"#8B8A96\"},{\"text\":\"魂\",\"color\":\"#749CAA\"},{\"text\":\"雙\",\"color\":\"#5DAEBE\"},{\"text\":\"誓\",\"color\":\"#46C1D2\"},{\"text\":\" \",\"color\":\"#2FD3E6\"},{\"text\":\"·\",\"color\":\"#5DDEEC\"},{\"text\":\" \",\"color\":\"#8AE9F2\"},{\"text\":\"叛\",\"color\":\"#B8F4F9\"},{\"text\":\"焰\",\"color\":\"#E6FFFF\"}]}",Lore:["{\"text\":\"立過兩次誓，背叛過一次。\",\"color\":\"#2FD3E6\",\"italic\":true}","{\"text\":\"提洛斯倒下之後，火變成了青色，\",\"color\":\"gray\",\"italic\":true}","{\"text\":\"公會把它封進槍裡，免得它又去開誰家的門。\",\"color\":\"gray\",\"italic\":true}"]}}}
 		id: "5B00000000030000"
 		rewards: [{
 			id: "5B00000000030001"
 			item: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:60,GunFireMode:"BURST",GunId:"egsf:dual_mac10",display:{Name:"{\"text\":\"\",\"italic\":false,\"extra\":[{\"text\":\"燼\",\"color\":\"#8B8A96\"},{\"text\":\"魂\",\"color\":\"#749CAA\"},{\"text\":\"雙\",\"color\":\"#5DAEBE\"},{\"text\":\"誓\",\"color\":\"#46C1D2\"},{\"text\":\" \",\"color\":\"#2FD3E6\"},{\"text\":\"·\",\"color\":\"#5DDEEC\"},{\"text\":\" \",\"color\":\"#8AE9F2\"},{\"text\":\"叛\",\"color\":\"#B8F4F9\"},{\"text\":\"焰\",\"color\":\"#E6FFFF\"}]}",Lore:["{\"text\":\"立過兩次誓，背叛過一次。\",\"color\":\"#2FD3E6\",\"italic\":true}","{\"text\":\"提洛斯倒下之後，火變成了青色，\",\"color\":\"gray\",\"italic\":true}","{\"text\":\"公會把它封進槍裡，免得它又去開誰家的門。\",\"color\":\"gray\",\"italic\":true}"]}}}
-			team_reward: true
 			type: "item"
 		}, {
 			count: 60
 			id: "5B00000000030002"
 			item: {Count:1,id:"tacz:ammo",tag:{AmmoId:"daffas_arsenal:acp45"}}
-			team_reward: true
 			type: "item"
 		}]
-		shape: "hexagon"
-		size: 1.2d
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
-			id: "5B00000000030003"
+			id: "5B000000000300F0"
 			stage: "eg.class.gunner"
 			title: "公會認證：銃士"
 			type: "gamestage"
 		}, {
 			consume_items: true
 			count: 4L
-			id: "5B00000000030004"
+			id: "5B000000000300F1"
 			item: "egsf:soulfire_ember"
-			title: "交出 4 個叛焰魂燼"
+			title: "4 個叛焰魂燼"
 			type: "item"
 		}]
-		title: "軍械部：燼魂雙誓 · 叛焰"
+		title: "燼魂雙誓 · 叛焰"
 		x: -2.4d
-		y: 0.8d
+		y: 3.6d
 	}, {
-		can_repeat: true
-		dependencies: ["5B00000000000001", "6D10000000000015"]
-		description: ["徘徊者把公會的機槍裝在自己背上用，保養得比我們還好。工程部長把拆下來的零件排了一整桌，越拆越興奮，直到發現上面的編號比公會還老。要裝回人能扛的樣子，得有 4 組供彈機，再加 8 個動力熔岩電池。獄髓巨獸身上的電池，做完胸甲應該還剩一堆。", "", "一條彈鏈一百發，換彈要八秒，換之前先找人擋著。銃士的星紋也刻得上去。這張單可以重複交。"]
+		dependencies: ["4F00000000000320", "5B00000000000001", "6D10000000000015"]
+		description: ["一條彈鏈一百發，換彈要八秒，換之前先找人擋著。編號比公會還老。刻得上星紋。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:100,GunFireMode:"AUTO",GunId:"egsf:mg3",display:{Name:"{\"text\":\"\",\"italic\":false,\"extra\":[{\"text\":\"熔\",\"color\":\"#D9A24A\"},{\"text\":\"獄\",\"color\":\"#E2943F\"},{\"text\":\"機\",\"color\":\"#EC8634\"},{\"text\":\"樞\",\"color\":\"#F6782A\"},{\"text\":\" \",\"color\":\"#FF6A1F\"},{\"text\":\"·\",\"color\":\"#EC591E\"},{\"text\":\" \",\"color\":\"#D9481C\"},{\"text\":\"轟\",\"color\":\"#C6371B\"},{\"text\":\"鳴\",\"color\":\"#B3261A\"}]}",Lore:["{\"text\":\"獄髓的熔岩還在裡面滾。\",\"color\":\"#FF6A1F\",\"italic\":true}","{\"text\":\"徘徊者背著它吞掉半座軍械庫，\",\"color\":\"gray\",\"italic\":true}","{\"text\":\"槍托上那三道爪痕是牠不肯放手時留的。\",\"color\":\"gray\",\"italic\":true}"]}}}
 		id: "5B00000000040000"
 		rewards: [{
 			id: "5B00000000040001"
 			item: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:100,GunFireMode:"AUTO",GunId:"egsf:mg3",display:{Name:"{\"text\":\"\",\"italic\":false,\"extra\":[{\"text\":\"熔\",\"color\":\"#D9A24A\"},{\"text\":\"獄\",\"color\":\"#E2943F\"},{\"text\":\"機\",\"color\":\"#EC8634\"},{\"text\":\"樞\",\"color\":\"#F6782A\"},{\"text\":\" \",\"color\":\"#FF6A1F\"},{\"text\":\"·\",\"color\":\"#EC591E\"},{\"text\":\" \",\"color\":\"#D9481C\"},{\"text\":\"轟\",\"color\":\"#C6371B\"},{\"text\":\"鳴\",\"color\":\"#B3261A\"}]}",Lore:["{\"text\":\"獄髓的熔岩還在裡面滾。\",\"color\":\"#FF6A1F\",\"italic\":true}","{\"text\":\"徘徊者背著它吞掉半座軍械庫，\",\"color\":\"gray\",\"italic\":true}","{\"text\":\"槍托上那三道爪痕是牠不肯放手時留的。\",\"color\":\"gray\",\"italic\":true}"]}}}
-			team_reward: true
 			type: "item"
 		}, {
 			count: 48
 			id: "5B00000000040002"
 			item: {Count:1,id:"tacz:ammo",tag:{AmmoId:"tacz:308"}}
-			team_reward: true
 			type: "item"
 		}]
-		shape: "hexagon"
-		size: 1.2d
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
-			id: "5B00000000040003"
+			id: "5B000000000400F0"
 			stage: "eg.class.gunner"
 			title: "公會認證：銃士"
 			type: "gamestage"
 		}, {
 			consume_items: true
 			count: 4L
-			id: "5B00000000040004"
+			id: "5B000000000400F1"
 			item: "egsf:prowler_feeder"
-			title: "交出 4 個徘徊者供彈機"
+			title: "4 個徘徊者供彈機"
 			type: "item"
 		}, {
 			consume_items: true
 			count: 8L
-			id: "5B00000000040005"
+			id: "5B000000000400F2"
 			item: "cataclysm:lava_power_cell"
-			title: "交出 8 個動力熔岩電池"
+			title: "8 個動力熔岩電池"
 			type: "item"
 		}]
-		title: "軍械部：熔獄機樞 · 轟鳴"
-		x: 2.4d
-		y: 0.8d
+		title: "熔獄機樞 · 轟鳴"
+		x: -0.8d
+		y: 3.6d
 	}, {
-		can_repeat: true
-		dependencies: ["5B00000000000001"]
-		description: ["提洛斯的鐮刀追回來了，上面那團青色的火誰也不敢碰。變形神兵倒是一口就吞了下去，還學會了牠的架式。帶 4 枚叛焰魂燼過來。", "", "&l殘月&r是鐮刀：每砍中一次，就在敵人身上留一個印記，最多五個。右鍵收割，把印記一次引爆，印記越多越痛，還會幫你回血。專門對付血厚的。", "", "材料從領取的人身上收，不夠就什麼都不收。四格滿了的話，到變形配置台把它換上來。"]
+		dependencies: ["4F00000000000320", "5B00000000000001"]
+		description: ["拿著它施法會點亮一縷魂，最多六縷，你或 12 格內的隊友挨打時會飛過去擋。蹲下按右鍵，把魂全部放出去打怪。太久沒施法就會散。"]
 		hide_dependency_lines: true
-		icon: {Count:1,id:"egsf:triform_scythe",tag:{EgTier:"C"}}
-		id: "5B00000000050000"
-		rewards: [{
-			auto: "disabled"
-			command: "egsf_form ch5_scythe"
-			elevate_perms: true
-			icon: {Count:1,id:"egsf:triform_scythe",tag:{EgTier:"C"}}
-			id: "5B00000000050001"
-			title: "交 4 枚叛焰魂燼給鍛造部"
-			type: "command"
-		}]
-		shape: "hexagon"
-		size: 1.2d
-		tasks: [{
-			id: "5B00000000050002"
-			stage: "eg.class.vanguard"
-			title: "公會認證：前鋒"
-			type: "gamestage"
-		}, {
-			id: "5B00000000050003"
-			title: "材料都帶在身上了"
-			type: "checkmark"
-		}]
-		title: "鍛造部：殘月"
-		x: -4.4d
-		y: 0.8d
-	}, {
-		can_repeat: true
-		dependencies: ["5B00000000000001", "6D10000000000015"]
-		description: ["徘徊者背上那排熔岩罐，工程部說拆下來會爆炸，鍛造部說那正好。帶 4 組供彈機和 8 個動力熔岩電池過來，變形神兵就能變成一把重弩。", "", "&l落日&r射的是爆裂箭，落在哪裡，太陽就落在哪裡。右鍵瞄準，R 換彈，不吃子彈。軍需處的「軍械部：落日箭匣」有釘箭、擴充、破甲三種箭匣可以換。", "", "材料從領取的人身上收，不夠就什麼都不收。它沒有耐久，要先變回別的型態才能修。"]
-		hide_dependency_lines: true
-		icon: {Count:1,id:"egsf:triform_crossbow",tag:{EgTier:"C"}}
-		id: "5B00000000060000"
-		rewards: [{
-			auto: "disabled"
-			command: "egsf_form ch6_crossbow"
-			elevate_perms: true
-			icon: {Count:1,id:"egsf:triform_crossbow",tag:{EgTier:"C"}}
-			id: "5B00000000060001"
-			title: "交供彈機和電池給鍛造部"
-			type: "command"
-		}]
-		shape: "hexagon"
-		size: 1.2d
-		tasks: [{
-			id: "5B00000000060002"
-			stage: "eg.class.vanguard"
-			title: "公會認證：前鋒"
-			type: "gamestage"
-		}, {
-			id: "5B00000000060003"
-			title: "材料都帶在身上了"
-			type: "checkmark"
-		}]
-		title: "鍛造部：落日"
-		x: 4.4d
-		y: 0.8d
-	}, {
-		can_repeat: true
-		dependencies: ["5B00000000000001"]
-		description: ["提洛斯開門的那天晚上，有一整班守夜的人沒有回來。後來發現他們沒走遠，只是找不到路。奧術院做了一盞燈，想帶他們回家，結果他們說不急，先幫你擋一下。帶 4 枚叛焰魂燼過來，裡面還有幾位等著上班。", "", "拿著它施法，會點亮一縷魂，最多六縷。你或 12 格內的隊友挨打時，魂會飛過去擋一下，然後熄滅。想主動出擊就&l蹲下按右鍵&r，把魂全部放出去，不用擔心，過一會兒他們會自己回來打卡。", "", "右鍵可以直接施法。燈收起來，或太久沒施法，魂就會散。這張單可以重複交。"]
-		hide_dependency_lines: true
-		icon: "egsf:soul_lantern"
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"egsf:soul_lantern"}
 		id: "5B00000000070000"
 		rewards: [{
 			id: "5B00000000070001"
-			item: "egsf:soul_lantern"
-			team_reward: true
+			item: {Count:1,id:"egsf:soul_lantern"}
 			type: "item"
 		}]
-		shape: "hexagon"
-		size: 1.2d
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
-			id: "5B00000000070002"
+			id: "5B000000000700F0"
 			stage: "eg.class.arcanist"
 			title: "公會認證：奧術師"
 			type: "gamestage"
 		}, {
 			consume_items: true
 			count: 4L
-			id: "5B00000000070003"
+			id: "5B000000000700F1"
 			item: "egsf:soulfire_ember"
-			title: "交出 4 個叛焰魂燼"
+			title: "4 個叛焰魂燼"
 			type: "item"
 		}]
-		title: "奧術院：長夜守燈 · 歸魂"
-		x: -0.8d
-		y: 0.8d
+		title: "長夜守燈 · 歸魂"
+		x: 0.8d
+		y: 3.6d
 	}, {
-		can_repeat: true
-		dependencies: ["5B00000000000001", "6D10000000000015"]
-		description: ["徘徊者背上那門砲，拆下來之後還會自己找東西瞄準。工程部說那是殘留電流，奧術院說那是殘留脾氣，兩邊吵了一個下午，最後決定幫它裝三隻腳。帶 4 組供彈機過來，它現在吃魔力，不吃鐵了，應該吧。", "", "對著平坦的地面按&l右鍵&r放下，它會守一分鐘，自己射附近的怪。在它 12 格內用法術書施法就是裝彈，八格燈全亮就齊射飛彈，隊上其他奧術師也能幫忙裝。&l蹲下按右鍵&r收回。", "", "一個人一座，走太遠它會自己收工。很適合守城。這張單可以重複交。"]
+		dependencies: ["4F00000000000320", "5B00000000000001", "6D10000000000015"]
+		description: ["對平地按右鍵放下，守一分鐘。在它 12 格內用法術書施法就是裝彈，八格燈全亮就齊射飛彈。蹲下按右鍵收回，一人一座。"]
 		hide_dependency_lines: true
-		icon: "egsf:prowler_turret"
+		hide_until_deps_visible: true
+		icon: {Count:1,id:"egsf:prowler_turret"}
 		id: "5B00000000080000"
 		rewards: [{
 			id: "5B00000000080001"
-			item: "egsf:prowler_turret"
-			team_reward: true
+			item: {Count:1,id:"egsf:prowler_turret"}
 			type: "item"
 		}]
-		shape: "hexagon"
-		size: 1.2d
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
-			id: "5B00000000080002"
+			id: "5B000000000800F0"
 			stage: "eg.class.arcanist"
 			title: "公會認證：奧術師"
 			type: "gamestage"
 		}, {
 			consume_items: true
 			count: 4L
-			id: "5B00000000080003"
+			id: "5B000000000800F1"
 			item: "egsf:prowler_feeder"
-			title: "交出 4 個徘徊者供彈機"
+			title: "4 個徘徊者供彈機"
 			type: "item"
 		}]
-		title: "奧術院：獸鳴哨衛 · 齊鳴"
-		x: 0.8d
-		y: 0.8d
+		title: "獸鳴哨衛 · 齊鳴"
+		x: 2.4d
+		y: 3.6d
 	}, {
-		can_repeat: true
-		dependencies: ["5B00000000000001"]
-		description: ["不想賭運氣的，10 張公會特許券換一件第 5 章的前鋒武器，款式自己挑。數值跟箱子開出來的一樣。這張單可以一直交。", "", "券是從隊伍裡按交出的那個人身上收的，所以請要領的人自己交、自己領。"]
+		dependencies: ["4F00000000000320", "5B00000000000001"]
+		description: ["10 張特許券換一件，款式自己挑。數值跟箱子開出來的一樣。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: {Count:1,id:"simplyswords:stormbringer",tag:{AttributeModifiers:[{Amount:18.00d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_stolen_arms_0",Operation:0,Slot:"mainhand",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.40d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_stolen_arms_1",Operation:0,Slot:"mainhand",UUID:[I;770002,88124,-99121,55311]}]}}
 		id: "5B00000005010000"
 		rewards: [{
@@ -331,33 +295,32 @@
 					type: "item"
 				}]
 			}
-			team_reward: true
 			title: "挑一件第 5 章的前鋒武器"
 			type: "choice"
 		}]
-		shape: "hexagon"
-		size: 1.2d
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
-			id: "5B00000005010002"
+			id: "5B000000050100F0"
 			stage: "eg.class.vanguard"
 			title: "公會認證：前鋒"
 			type: "gamestage"
 		}, {
 			consume_items: true
 			count: 10L
-			id: "5B00000005010003"
+			id: "5B000000050100F1"
 			item: "egsf:arms_voucher"
-			title: "交出 10 張公會特許券"
+			title: "10 個公會特許券"
 			type: "item"
 		}]
-		title: "特許券：前鋒（第 5 章）"
-		x: -2.4d
-		y: 3.0d
+		title: "第 5 章的前鋒武器"
+		x: -1.6d
+		y: 5.2d
 	}, {
-		can_repeat: true
-		dependencies: ["5B00000000000001"]
-		description: ["不想賭運氣的，10 張公會特許券換一件第 5 章的銃士武器，款式自己挑。槍裡已經裝滿一個彈匣，備彈請自己準備。這張單可以一直交。", "", "券是從隊伍裡按交出的那個人身上收的，所以請要領的人自己交、自己領。"]
+		dependencies: ["4F00000000000320", "5B00000000000001"]
+		description: ["10 張特許券換一件，款式自己挑。槍裡已經裝滿一個彈匣，備彈請自己準備。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:25,GunFireMode:"AUTO",GunId:"tacz:ump45"}}
 		id: "5B00000005020000"
 		rewards: [{
@@ -393,33 +356,32 @@
 					type: "item"
 				}]
 			}
-			team_reward: true
 			title: "挑一件第 5 章的銃士武器"
 			type: "choice"
 		}]
-		shape: "hexagon"
-		size: 1.2d
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
-			id: "5B00000005020002"
+			id: "5B000000050200F0"
 			stage: "eg.class.gunner"
 			title: "公會認證：銃士"
 			type: "gamestage"
 		}, {
 			consume_items: true
 			count: 10L
-			id: "5B00000005020003"
+			id: "5B000000050200F1"
 			item: "egsf:arms_voucher"
-			title: "交出 10 張公會特許券"
+			title: "10 個公會特許券"
 			type: "item"
 		}]
-		title: "特許券：銃士（第 5 章）"
+		title: "第 5 章的銃士武器"
 		x: 0.0d
-		y: 3.0d
+		y: 5.2d
 	}, {
-		can_repeat: true
-		dependencies: ["5B00000000000001"]
-		description: ["不想賭運氣的，10 張公會特許券換一件第 5 章的奧術師捲軸，款式自己挑。捲軸給的是箱子裡開得到的最高等級。這張單可以一直交。", "", "券是從隊伍裡按交出的那個人身上收的，所以請要領的人自己交、自己領。"]
+		dependencies: ["4F00000000000320", "5B00000000000001"]
+		description: ["10 張特許券換一件，款式自己挑。捲軸給的是箱子裡開得到的最高等級。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: {Count:1,id:"irons_spellbooks:scroll",tag:{"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:fire_arrow",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}
 		id: "5B00000005030000"
 		rewards: [{
@@ -459,33 +421,32 @@
 					type: "item"
 				}]
 			}
-			team_reward: true
 			title: "挑一件第 5 章的奧術師捲軸"
 			type: "choice"
 		}]
-		shape: "hexagon"
-		size: 1.2d
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
-			id: "5B00000005030002"
+			id: "5B000000050300F0"
 			stage: "eg.class.arcanist"
 			title: "公會認證：奧術師"
 			type: "gamestage"
 		}, {
 			consume_items: true
 			count: 10L
-			id: "5B00000005030003"
+			id: "5B000000050300F1"
 			item: "egsf:arms_voucher"
-			title: "交出 10 張公會特許券"
+			title: "10 個公會特許券"
 			type: "item"
 		}]
-		title: "特許券：奧術師（第 5 章）"
-		x: 2.4d
-		y: 3.0d
+		title: "第 5 章的奧術師捲軸"
+		x: 1.6d
+		y: 5.2d
 	}, {
-		can_repeat: true
-		dependencies: ["5B00000000000001", "6D10000000000015"]
-		description: ["不想賭運氣的，10 張公會特許券換一件第 6 章的前鋒武器，款式自己挑。數值跟箱子開出來的一樣。這張單可以一直交。", "", "券是從隊伍裡按交出的那個人身上收的，所以請要領的人自己交、自己領。"]
+		dependencies: ["4F00000000000320", "5B00000000000001", "6D10000000000015"]
+		description: ["10 張特許券換一件，款式自己挑。數值跟箱子開出來的一樣。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: {Count:1,id:"simplyswords:soulrender",tag:{AttributeModifiers:[{Amount:22.00d,AttributeName:"minecraft:generic.attack_damage",Name:"eg_stolen_arms_0",Operation:0,Slot:"mainhand",UUID:[I;770001,88123,-99120,55310]},{Amount:-2.40d,AttributeName:"minecraft:generic.attack_speed",Name:"eg_stolen_arms_1",Operation:0,Slot:"mainhand",UUID:[I;770002,88124,-99121,55311]}]}}
 		id: "5B00000006010000"
 		rewards: [{
@@ -529,33 +490,32 @@
 					type: "item"
 				}]
 			}
-			team_reward: true
 			title: "挑一件第 6 章的前鋒武器"
 			type: "choice"
 		}]
-		shape: "hexagon"
-		size: 1.2d
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
-			id: "5B00000006010002"
+			id: "5B000000060100F0"
 			stage: "eg.class.vanguard"
 			title: "公會認證：前鋒"
 			type: "gamestage"
 		}, {
 			consume_items: true
 			count: 10L
-			id: "5B00000006010003"
+			id: "5B000000060100F1"
 			item: "egsf:arms_voucher"
-			title: "交出 10 張公會特許券"
+			title: "10 個公會特許券"
 			type: "item"
 		}]
-		title: "特許券：前鋒（第 6 章）"
-		x: -2.4d
-		y: 5.0d
+		title: "第 6 章的前鋒武器"
+		x: -1.6d
+		y: 6.8d
 	}, {
-		can_repeat: true
-		dependencies: ["5B00000000000001", "6D10000000000015"]
-		description: ["不想賭運氣的，10 張公會特許券換一件第 6 章的銃士武器，款式自己挑。槍裡已經裝滿一個彈匣，備彈請自己準備。這張單可以一直交。", "", "券是從隊伍裡按交出的那個人身上收的，所以請要領的人自己交、自己領。"]
+		dependencies: ["4F00000000000320", "5B00000000000001", "6D10000000000015"]
+		description: ["10 張特許券換一件，款式自己挑。槍裡已經裝滿一個彈匣，備彈請自己準備。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:30,GunFireMode:"AUTO",GunId:"daffas_arsenal:ak472nd"}}
 		id: "5B00000006020000"
 		rewards: [{
@@ -587,33 +547,32 @@
 					type: "item"
 				}]
 			}
-			team_reward: true
 			title: "挑一件第 6 章的銃士武器"
 			type: "choice"
 		}]
-		shape: "hexagon"
-		size: 1.2d
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
-			id: "5B00000006020002"
+			id: "5B000000060200F0"
 			stage: "eg.class.gunner"
 			title: "公會認證：銃士"
 			type: "gamestage"
 		}, {
 			consume_items: true
 			count: 10L
-			id: "5B00000006020003"
+			id: "5B000000060200F1"
 			item: "egsf:arms_voucher"
-			title: "交出 10 張公會特許券"
+			title: "10 個公會特許券"
 			type: "item"
 		}]
-		title: "特許券：銃士（第 6 章）"
+		title: "第 6 章的銃士武器"
 		x: 0.0d
-		y: 5.0d
+		y: 6.8d
 	}, {
-		can_repeat: true
-		dependencies: ["5B00000000000001", "6D10000000000015"]
-		description: ["不想賭運氣的，10 張公會特許券換一件第 6 章的奧術師捲軸，款式自己挑。捲軸給的是箱子裡開得到的最高等級。這張單可以一直交。", "", "券是從隊伍裡按交出的那個人身上收的，所以請要領的人自己交、自己領。"]
+		dependencies: ["4F00000000000320", "5B00000000000001", "6D10000000000015"]
+		description: ["10 張特許券換一件，款式自己挑。捲軸給的是箱子裡開得到的最高等級。"]
 		hide_dependency_lines: true
+		hide_until_deps_visible: true
 		icon: {Count:1,id:"irons_spellbooks:scroll",tag:{"irons_spellbooks:spell_container":{data:[{id:"irons_spellbooks:fireball",index:0,level:5,locked:1b}],maxSpells:1,mustEquip:0b,spellWheel:0b}}}
 		id: "5B00000006030000"
 		rewards: [{
@@ -657,28 +616,27 @@
 					type: "item"
 				}]
 			}
-			team_reward: true
 			title: "挑一件第 6 章的奧術師捲軸"
 			type: "choice"
 		}]
-		shape: "hexagon"
-		size: 1.2d
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
-			id: "5B00000006030002"
+			id: "5B000000060300F0"
 			stage: "eg.class.arcanist"
 			title: "公會認證：奧術師"
 			type: "gamestage"
 		}, {
 			consume_items: true
 			count: 10L
-			id: "5B00000006030003"
+			id: "5B000000060300F1"
 			item: "egsf:arms_voucher"
-			title: "交出 10 張公會特許券"
+			title: "10 個公會特許券"
 			type: "item"
 		}]
-		title: "特許券：奧術師（第 6 章）"
-		x: 2.4d
-		y: 5.0d
+		title: "第 6 章的奧術師捲軸"
+		x: 1.6d
+		y: 6.8d
 	}]
 	title: "失竊軍械"
 }
