@@ -20,5 +20,5 @@
 
 存在這個資料夾，不要改 Repo 其他檔案：
 
-- `rena_shop_coupon.png`：真正 16×16，透明背景，透明度只有 0 或 255。
-- `rena_shop_coupon_preview.png`：放大 16 倍，256×256，底色 `#404248`。
+- `rena_shop_coupon_32.png`：真正 32×32（第二版，遊戲用這張；第一版 `rena_shop_coupon.png` 是 16×16），透明背景，透明度只有 0 或 255。
+- 各自放大 16 倍的 `_preview.png`，底色 `#404248`。
