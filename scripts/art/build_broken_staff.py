@@ -18,6 +18,10 @@ that moves is a mesh of its own:
 - crown, piece:   the halo and the part of it that is missing, about (0, CROWN)
 - shrine, motes:  float inside the halo and turn round the upright axis
 - tower_*:        four small lanterns beside it
+- vane_up, vane_low: one of four plates round the shaft, above and below the
+                  hand; they fold outwards from what is under them, a rod of light
+- prong:          one of the four pinnacles of the foot
+- gyro, gyro_big: rings that turn round the shaft, drawn about the origin
 
 The crystals are see-through and a mesh of their own (glass), with the same
 parts: a shell whose facets are clear in the middle and bright at the rim,
@@ -40,6 +44,9 @@ UP = rx(-90)                       # stands up what is drawn along z
 UPPER, LOWER = 7, 4                # how much longer the shaft is than in the concept, above and below the hand (Yoi, 2026-12-26)
 WING, CROWN, TRAY, TAIL = 14.6 + UPPER, 44 + UPPER, 28.3 + UPPER, -17.6 - LOWER
 GAP = 34, 58                       # degrees of the halo that are missing
+VANES = (4.6, 10.4), (-17.4, -9.4) # the plates, from and to; the upper ones are hinged below, the lower ones above
+PRONG = -23.4                      # hinge of the pinnacles
+GYROS = (15, 'gyro_big'), (7.6, 'gyro'), (-13.4, 'gyro')     # where the rings float at rest
 AWAY = 2.6                         # how far the missing piece has drifted
 SIZE = .03                         # blocks per unit: 3.2 blocks in all
 DENSITY = 5                        # texels per unit
@@ -158,14 +165,6 @@ def staff():
         turn(m, [(.15, 5.2), (.15, 10.8)], 'gild', 4, (cos(a) * 1.28, 0, sin(a) * 1.28))
     band(m, 4.9, 5.6, 1.8)
     band(m, 4.3, 4.9, 1.5, 'ivory')
-    # the shaft: two lengths of ivory with a gold inlay
-    for y0, y1 in ((-4.6, 4.4), (-14.6, -8.2)):
-        turn(m, [(1.12, y0), (1.12, y1)], 'ivory')
-        for k in range(4):
-            m.box((-.5, y0 + .9, 1), (.5, y1 - 1, 1.2), 'gold', ry(k * 90))
-            m.box((-.28, y0 + 1.2, 1.1), (.28, y1 - 1.3, 1.3), 'gild', ry(k * 90))
-        band(m, y0 + .1, y0 + .6, 1.35)
-        band(m, y1 - .8, y1 - .3, 1.35)
     band(m, -5.4, -4.6, 1.7)
     turn(m, [(1.15, -7.5), (1.15, -5.3)], 'teal')
     band(m, -8.2, -7.4, 1.7)
@@ -178,14 +177,67 @@ def staff():
         for s in (1, -1):
             m.solid([Q @ np.array(p) for p in ((0, -16.9, 1.7), (0, -18.3, 1.9), (s * 2.3, -21.7, 2.2), (s * 2.6, -20.3, 2.2),
                                               (0, -16.9, 2.3), (0, -18.3, 2.5), (s * 2.3, -21.7, 2.85), (s * 2.6, -20.3, 2.85))], 'gold')
-        turn(m, [(0, -29.6), (.42, -27), (.72, -25.6), (.72, -20.4), (0, -19.4)], 'ivory', 4, Q @ np.array([2.15, 0, 2.15]))
-        turn(m, [(0, -25.9), (.9, -25.9), (.9, -25.2), (0, -25.2)], 'gold', 4, Q @ np.array([2.15, 0, 2.15]))
-        turn(m, [(0, -20.7), (.62, -20.3), (.62, -19.6), (0, -17.8)], 'gold', 4, Q @ np.array([2.3, 0, 2.3]))
     turn(m, [(0, -17.4), (1.4, -18.4), (1.85, -24.5), (0, -36.5)], FACETS, 6)
     turn(m, [(0, -18), (.2, -19), (.32, -24.5), (0, -33)], 'core', 4)
     for q, _, _ in m.faces:                                                  # only the two lengths of shaft get longer
         q[:, 1] += np.where(q[:, 1] > 2, UPPER, np.where(q[:, 1] < -11, -LOWER, 0))
+    # the shaft: two lengths of ivory, open where the plates lie: four ribs round a rod of light
+    for (y0, y1), (v0, v1) in (((-4.6, 11.5), VANES[0]), ((-18.7, -8.2), VANES[1])):
+        for a, b in ((y0, v0), (v1, y1)):
+            turn(m, [(0, a), (1.12, a), (1.12, b), (0, b)], 'ivory')
+        for y in (v0 - .5, v1):
+            band(m, y, y + .5, 1.45)
+        turn(m, [(.34, v0), (.34, v1)], 'core', 6)
+        if y0 > -5:                                                          # where the hand is
+            for k in range(4):
+                m.box((-.46, y0 + .6, 1), (.46, v0 - 1, 1.2), 'gold', ry(k * 90))
+                m.box((-.24, y0 + .9, 1.1), (.24, v0 - 1.3, 1.3), 'gild', ry(k * 90))
+        turn(m, [(.8, v0), (.8, v1)], FACETS, 6)
+        for k in range(4):
+            Q = ry(k * 90 + 45)
+            m.box((-.2, v0, .82), (.2, v1, 1.14), 'gold', Q)
+            for y in np.linspace(v0, v1, 5)[1:-1]:
+                m.box((-.32, y - .14, .74), (.32, y + .14, 1.2), 'ivory', Q)
     return m
+
+
+def vane(y0, y1, up):
+    """One plate, on the side of +z. up: its loose end is the upper one."""
+    m = Mesh()
+    m.box((-.74, y0 + .06, .98), (.74, y1 - .06, 1.26), 'ivory')
+    m.box((-.5, y0 + .5, 1.2), (.5, y1 - .5, 1.36), 'gold')
+    m.box((-.26, y0 + .8, 1.3), (.26, y1 - .8, 1.46), 'gild')
+    end = y1 if up else y0
+    s = 1 if up else -1
+    m.solid([(-.74, end - s * .1, .98), (.74, end - s * .1, .98), (.14, end + s * .9, 1.02), (-.14, end + s * .9, 1.02),
+             (-.74, end - s * .1, 1.3), (.74, end - s * .1, 1.3), (.14, end + s * .9, 1.14), (-.14, end + s * .9, 1.14)], 'gold')
+    m.box((-.6, y0 + .1, .9), (.6, y1 - .1, .99), 'teal')                    # its inside
+    return m
+
+
+def prong():
+    m, d = Mesh(), -LOWER
+    turn(m, [(0, -29.6 + d), (.42, -27 + d), (.72, -25.6 + d), (.72, -20.4 + d), (0, -19.4 + d)], 'ivory', 4, (2.15, 0, 2.15))
+    turn(m, [(0, -25.9 + d), (.9, -25.9 + d), (.9, -25.2 + d), (0, -25.2 + d)], 'gold', 4, (2.15, 0, 2.15))
+    turn(m, [(0, -20.7 + d), (.62, -20.3 + d), (.62, -19.6 + d), (0, -17.8 + d)], 'gold', 4, (2.3, 0, 2.3))
+    return m
+
+
+def gyro(r, parts):
+    """A flat ring of ivory arcs, with a crystal set in each gap."""
+    m, step = Mesh(), 360 / parts
+    for k in range(parts):
+        a, gap = k * step, 17 if parts == 3 else 15
+        wedge(m, (0, 0), a + gap, a + step - gap, r, r + .85, .42, 'ivory', 5)
+        wedge(m, (0, 0), a + gap + 6, a + step - gap - 6, r + .2, r + .65, .62, 'gold', 4)
+        wedge(m, (0, 0), a + gap, a + step - gap, r - .22, r + .02, .2, 'teal', 5)
+        for e in (a + gap, a + step - gap):
+            m.box((r - .3, -.3, -.66), (r + 1.2, .3, .66), 'gold', rz(e))
+        m.lathe([(0, 0), (.42, 0), (.3, .5), (0, 1.5)], 'gold', 4, rz(a + step / 2) @ np.array([r + .8, 0, 0]), rz(a + step / 2) @ ry(90))
+        Q, o = rz(a) @ ry(90), rz(a) @ np.array([r + .4, 0, 0])
+        m.lathe([(0, -1.05), (.52, 0), (0, 1.05)], ['g_light', 'g_mid', 'g_deep', 'g_mid'], 4, o, Q)
+        m.lathe([(0, -.6), (.17, 0), (0, .6)], 'core', 4, o, Q)
+    return m.turned(UP)
 
 
 def wing():
@@ -357,7 +409,7 @@ STEPS = 12                         # in how many steps the lanterns write their 
 def circles():
     """Everything drawn with light. back stands behind the halo and turns slowly,
     signs in front of it the other way; tray and foot lie flat; paths and ribbon stay."""
-    out = {n: Layer() for n in ('back', 'signs', 'paths', 'tray', 'tray_in', 'foot', 'ribbon', *(f'draw_{k}' for k in range(STEPS)), 'seal', 'flare', 'pillar')}
+    out = {n: Layer() for n in ('back', 'signs', 'paths', 'tray', 'tray_in', 'foot', 'ribbon', *(f'draw_{k}' for k in range(STEPS)), 'seal', 'flare', 'pillar', 'pulse')}
     polar = lambda r, a: (cos(a) * r, sin(a) * r)
     at = lambda layer, o, flat=False: [None for i, (p, uv) in enumerate(layer.faces) if layer.faces.__setitem__(i, ((p @ rx(-90).T if flat else p) + np.array(o, float), uv))]
 
@@ -462,6 +514,12 @@ def circles():
         glint.star(0, 0, size, colour, 0)
         for Q in (np.eye(3), ry(90)):
             out['flare'].faces += [(p_ @ Q.T, uv) for p_, uv in glint.faces]
+    u = out['pulse']                                                         # runs up the shaft while a spell is cast
+    u.ring(2.6, 1.5, GREEN, 32)
+    u.ring(2.6, .7, GOLD, 32)
+    for k in range(6):
+        u.line(polar(2.8, k * pi / 3), polar(4.1, k * pi / 3), .3, GOLD)
+    at(u, (0, 0, 0), True)
     for k in range(3):                                                       # the light that comes down when the gate shuts
         for w, colour, rim in ((15, GREEN, .02), (9, GOLD, .02), (4, GOLD, .3)):
             x, z = cos(k * pi / 3) * w / 2, sin(k * pi / 3) * w / 2
@@ -595,13 +653,15 @@ def backed(faces):
 
 
 def build():
-    parts = {'staff': staff(), 'wing_r': wing(), 'crown': crown(), 'piece': piece(), 'shrine': shrine(), 'motes': motes()}
+    parts = {'staff': staff(), 'wing_r': wing(), 'crown': crown(), 'piece': piece(), 'shrine': shrine(), 'motes': motes(),
+             'vane_up': vane(*VANES[0], True), 'vane_low': vane(*VANES[1], False), 'prong': prong(), 'gyro': gyro(3, 3), 'gyro_big': gyro(3.9, 4)}
     parts['wing_l'] = mirrored(parts['wing_r'])
     for n, tall, x, y in (('tower_big', 6.2, 16.6, CROWN + 5.4), ('tower_small', 2.9, 14.4, CROWN - 5.8)):
         parts[n + '_r'] = moved(tower(tall), (x, y, 0))
         parts[n + '_l'] = mirrored(parts[n + '_r'])
     glass = {n: faces for n, m in parts.items() if (faces := glazed(m))}
-    groups = [('staff',), ('wing_r',), ('crown',), ('piece',), ('shrine',), ('motes',), ('tower_big_r',), ('tower_small_r',)]
+    groups = [('staff',), ('wing_r',), ('crown',), ('piece',), ('shrine',), ('motes',), ('tower_big_r',), ('tower_small_r',),
+              ('vane_up',), ('vane_low',), ('prong',), ('gyro',), ('gyro_big',)]
     same = {n[:-1] + 'l': n for n in ('wing_r', 'tower_big_r', 'tower_small_r')}
     print({n: len(m.faces) for n, m in parts.items()}, sum(len(m.faces) for m in parts.values()))
     picture, shown = painted(parts, groups, COLOURS, LIT, DENSITY / FINE, scale=FINE, same=same, spill=SPILL, width=512, gloss=.9, spark=.012)
@@ -637,8 +697,15 @@ def main(out):
     (out / 'staff_circles.mtl').write_text(mtl)
     Image.fromarray(colours).save(out / 'staff_circles.png')
 
-    faces = [f for part in shown.values() for f in part]
+    def whole(parts):                                                        # with every copy of what is drawn more than once
+        put_ = {}
+        for n, some in parts.items():
+            places = [(ry(k * 90), 0) for k in range(4)] if n.startswith('vane') or n == 'prong' else [(np.eye(3), y) for y, g in GYROS if g == n] if n.startswith('gyro') else [(np.eye(3), 0)]
+            put_[n] = [(p @ Q.T + np.array([0, y, 0]), Q @ normal, *rest) for Q, y in places for p, normal, *rest in some]
+        return put_
 
+    faces = [f for part in whole(shown).values() for f in part]
+    clear = whole(glass)
     seen, body = person(picture)
 
     def shot(yaw, pitch, scale, size, centre, back=(8, 16, 40), held=False):
@@ -646,8 +713,8 @@ def main(out):
         image = np.asarray(image).copy()
         image[(image == image[0, 0]).all(2)] = back
         bare = Image.fromarray(image)
-        rest = {n: k for n, k in lights.items() if not n.startswith(('draw', 'seal', 'flare', 'pillar'))}
-        return light(glaze(bare, depth, glass, paint, yaw, pitch, scale, size, centre), bare, rest, colours, yaw, pitch, scale, size, centre)
+        rest = {n: k for n, k in lights.items() if not n.startswith(('draw', 'seal', 'flare', 'pillar', 'pulse'))}
+        return light(glaze(bare, depth, clear, paint, yaw, pitch, scale, size, centre), bare, rest, colours, yaw, pitch, scale, size, centre)
 
     def sheet(file, size, *shots):
         out_ = Image.new('RGB', size)
@@ -659,6 +726,7 @@ def main(out):
     sheet('round.png', (1800, 1100), (0, -35, 14, 17, (900, 1100), (0, 33 + UPPER, 0)), (900, 145, 14, 17, (900, 1100), (0, 33 + UPPER, 0)))
     sheet('held.png', (1500, 1000), (0, 0, 6, 8.2, (500, 1000), (6, 8, 0), (112, 146, 176), True), (500, -40, 10, 8.2, (500, 1000), (6, 8, 0), (112, 146, 176), True),
           (1000, 0, 6, 8.2, (500, 1000), (6, 8, 0), (10, 12, 26), True))
+    sheet('shaft.png', (1500, 1000), (0, -20, 12, 40, (750, 1000), (0, 9, 0)), (750, -20, 12, 40, (750, 1000), (0, -20, 0)))
     sheet('crystals.png', (1800, 900), (0, -20, 8, 62, (600, 900), (0, WING + 4, 0)), (600, -20, 8, 46, (600, 900), (0, -28 - LOWER, 0)), (1200, -28, 10, 46, (600, 900), (0, CROWN - 1, 0)))
 
     icon(shot, out / 'broken_staff_icon.png')

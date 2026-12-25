@@ -27,6 +27,10 @@
 // somebody is casting is in Iron's own synced data. A spell without a cast time
 // is told by the server (egsf_staff_spell) and gets a quick version. They do
 // the same while the gate is opened.
+// The shaft (same day) has three rings that turn round it, each its own way.
+// With a spell its plates fold out from the rod of light under them, the rings
+// run up like a gyroscope, light climbs from the foot to the crown, and the
+// four pinnacles of the foot spread.
 //
 // Units are those of scripts/art/build_broken_staff.py, BM_U blocks each; y = 0
 // is in the hand. Everything solid is drawn first, then glass and light, which
@@ -48,6 +52,8 @@ const BM_POSE = Java.loadClass('com.mojang.blaze3d.vertex.PoseStack')
 const BM_SYSTEM = Java.loadClass('com.mojang.blaze3d.systems.RenderSystem')
 const BM_MATRIX = Java.loadClass('org.joml.Matrix3f')
 const BM_QUAT = Java.loadClass('org.joml.Quaternionf')
+const BM_MATRIX4 = Java.loadClass('org.joml.Matrix4f')
+const BM_VECTOR = Java.loadClass('org.joml.Vector3f')
 const BM_LEVEL = Java.loadClass('net.minecraft.client.renderer.LevelRenderer')
 const BM_POS = Java.loadClass('net.minecraft.core.BlockPos')
 const BM_ITEM = 'egsf:broken_staff'
@@ -61,8 +67,6 @@ const BM_RING = { up: 16.5, wide: 9.5, over: 5, small: 0.72 }     // the circle 
 const BM_HOME = [[16.6, 5.4], [-16.6, 5.4], [14.4, -5.8], [-14.4, -5.8]]     // of the lanterns, from the middle of the crown
 // To try out: how it sits in one's own hand. right, up, ahead in blocks, size, and how far it leans.
 const BM_MINE = { x: 0.3, y: -0.4, z: -0.5, size: 0.85, lean: 5, tilt: 6, back: 0.3 }     // back: further away while the lanterns write above it
-
-const BM_UPRIGHT = 28              // degrees: a resting arm holds a staff leaning forwards by as much
 
 const bmStacks = {}
 let bmStates = {}                  // entity id -> { born, last, turn, open }
@@ -145,7 +149,7 @@ NetworkEvents.dataReceived('egsf_staff_spell', event => bmTry(() => {
 function bmPose(entity, clock) {
   const id = entity.getId()
   const now = Date.now()
-  const st = bmStates[id] || { born: now, last: now, turn: 0, open: 0, casting: false, castAt: 0, takes: 900, charge: 0, whirl: 0, burstAt: 0, holdUntil: 0 }
+  const st = bmStates[id] || { born: now, last: now, turn: 0, open: 0, casting: false, castAt: 0, takes: 900, charge: 0, whirl: 0, gyre: 0, burstAt: 0, holdUntil: 0 }
   bmStates[id] = st
   if (now - st.last > 1500) st.born = now                       // it was put away
   const dt = Math.min(0.1, (now - st.last) / 1000)
@@ -154,6 +158,7 @@ function bmPose(entity, clock) {
   st.last = now
   st.open = since >= 0 ? 0 : st.open + (want - st.open) * (1 - Math.exp(-dt / 0.25))
   st.turn += dt * (1 + 4 * st.open)
+  st.gyre += dt * (42 + 330 * Math.max(st.charge, st.open) + (since >= 0 && since < 40 ? 700 * (1 - since / 40) : 0))
   const breath = clock >= 0 && since < 0 ? flSmooth(clock, 640, 16) : 0
   const slam = since >= 0 ? 1 - flSmooth(since, 6, 50) : 0      // 1 at the blow, then it lets go
   const fall = since >= 0 ? flSmooth(since, 0, 3) : 0
@@ -162,6 +167,7 @@ function bmPose(entity, clock) {
   const grown = (now - st.born) / 1000
   return {
     t: t, turn: st.turn, open: st.open, spell: spell,
+    bloom: Math.max(flSmooth(spell.charge, 0, 1), 0.85 * st.open, since >= 0 ? 1.25 * fall * slam : 0), gyre: st.gyre,
     pillar: since >= 0 && since < 26 ? Math.pow(1 - since / 26, 1.4) * (1 + 0.5 * (1 - flSmooth(since, 0, 5))) : 0,
     grown: flSpring(grown, 0.15, 0.7), wide: flSpring(grown, 0.35, 0.8), unfold: 1 - flSmooth(grown, 0, 0.6),
     lift: 0.9 * Math.sin(t * 1.5) * (1 - slam) + 2 * spell.charge + 5 * st.open + 3.5 * breath + (since >= 0 ? 8.5 * (1 - fall) - 5.5 * fall * slam : 0),
@@ -233,6 +239,10 @@ const BM_LIGHT = {
 }
 const BM_SOLID = ['staff', 'wing_r', 'wing_l', 'crown', 'piece', 'shrine', 'motes']
 const BM_TOWERS = ['tower_big_r', 'tower_big_l', 'tower_small_r', 'tower_small_l']
+// [height at rest, model, which way it turns, how far it slides and how much wider it gets while a spell is cast: the small ones clear the plates]
+const BM_GYROS = [[15, 'gyro_big', 1, 0.6, 0.15], [7.6, 'gyro', -1.35, 1, 0.75], [-13.4, 'gyro', 1.2, 1.2, 0.75]]
+const BM_VANES = { vane_up: [4.6, 1], vane_low: [-9.4, -1] }    // hinge, and which end is loose
+const BM_PRONG = -23.4
 const BM_GLASS = ['staff', 'wing_r', 'wing_l', 'crown', 'shrine']
 const BM_LIGHTS = ['back', 'signs', 'paths', 'tray', 'tray_in', 'foot', 'ribbon']
 
@@ -247,12 +257,56 @@ function bmPart(at, part, place, p) {
 function bmStaff(at, p) {
   BM_SOLID.forEach(n => bmPart(at, n, BM_PLACE[n], p))
   BM_TOWERS.forEach(n => bmPart(at, p.out ? n + '_out' : n, BM_PLACE[n], p))
+  for (let k = 0; k < 4; k++) bmShell(at, p, k)
+  BM_GYROS.forEach((g, k) => bmPart(at, g[1], pose => bmGyro(pose, p, g, k), p))
   BM_GLASS.forEach(n => bmPart(at, 'glass_' + n, BM_PLACE[n], p))
+  BM_GYROS.forEach((g, k) => bmPart(at, 'glass_' + g[1], pose => bmGyro(pose, p, g, k), p))
   if (!p.out) BM_TOWERS.forEach(n => bmPart(at, 'glass_' + n, BM_PLACE[n], p))
   BM_LIGHTS.forEach(n => bmPart(at, 'light_' + n, BM_LIGHT[n], p))
   if (p.pillar > 0) bmPart(at, 'light_pillar', pose => bmSized(pose, 0, p.pillar, true), p)
   if (p.spell.charge > 0) bmWritten(at, p)
+  if (p.spell.charge > 0.02) for (let k = 0; k < 4; k++) bmPulse(at, p, k)
   bmGlints(at, p)
+}
+
+// One side of what opens: a plate above the hand, one below it, a pinnacle of the foot.
+function bmShell(at, p, k) {
+  const shake = 1.5 * Math.sin(p.t * 14 + k * 1.6) * p.bloom    // the light under them makes them tremble
+  Object.keys(BM_VANES).forEach(n => {
+    const v = BM_VANES[n]
+    bmPart(at, n, pose => {
+      pose.mulPose(BM_AXIS.YP.rotationDegrees(90 * k))
+      bmMove(pose, 0, v[0], 1.1 + 0.5 * p.bloom)
+      pose.mulPose(BM_AXIS.XP.rotationDegrees(v[1] * (22 * p.bloom + shake)))
+      bmMove(pose, 0, -v[0], -1.1)
+    }, p)
+  })
+  bmPart(at, 'prong', pose => {
+    pose.mulPose(BM_AXIS.YP.rotationDegrees(90 * k + 45))
+    bmMove(pose, 0, BM_PRONG, 3)
+    pose.mulPose(BM_AXIS.XP.rotationDegrees(-26 * p.bloom - 0.6 * shake))
+    bmMove(pose, 0, -BM_PRONG, -3)
+    pose.mulPose(BM_AXIS.YP.rotationDegrees(-45))
+  }, p)
+}
+
+// A ring round the shaft. It leans a little and the lean goes round; with a spell it leans far.
+function bmGyro(pose, p, g, k) {
+  const lean = 5 + 26 * p.bloom
+  const round = p.t * (40 + 60 * k) * g[2]
+  bmMove(pose, 0, g[0] + 0.3 * Math.sin(p.t * 1.4 + k * 2) + g[3] * p.bloom * Math.sin(p.t * 3.2 + k * 2.1), 0)
+  const size = Math.max(0.001, p.wide) * (1 + g[4] * p.bloom)
+  pose.scale(size, size, size)
+  pose.mulPose(BM_AXIS.YP.rotationDegrees(round))
+  pose.mulPose(BM_AXIS.XP.rotationDegrees(lean))
+  pose.mulPose(BM_AXIS.YP.rotationDegrees(p.gyre * g[2] - round))
+}
+
+// Light that climbs the shaft.
+function bmPulse(at, p, k) {
+  const u = (p.t * 0.9 + k / 4) % 1
+  const size = p.spell.charge * (0.55 + 1.05 * Math.sin(u * 3.14159265))
+  if (size > 0.02) bmPart(at, 'light_pulse', pose => { bmMove(pose, 0, -24 + 48 * u * (0.6 + 0.4 * u), 0); pose.scale(size, size, size); pose.mulPose(BM_AXIS.YP.rotationDegrees(200 * u + 40 * k)) }, p)
 }
 
 // The circle above the crown, as far as it is written.
@@ -286,12 +340,6 @@ function bmAt(pose, buffers, light) {
 }
 
 // ---- in somebody's hand
-// How far to lean it back: upright, whatever the arm does, but it goes with a blow.
-function bmUpright(entity, arm, partial) {
-  const blow = Math.sin(entity.getAttackAnim(partial) * 3.14159265)
-  return Math.max(-20, Math.min(110, 88 + arm.xRot * 57.29578)) * (1 - blow) + BM_UPRIGHT * blow
-}
-
 function bmHeld(event) {
   const entity = event.getEntity()
   if (!bmHolds(entity) || entity.isInvisible() || entity.isFallFlying() || entity.isVisuallySwimming() || entity.isSleeping() || !entity.isAlive()) return
@@ -307,6 +355,10 @@ function bmHeld(event) {
   const turned = entity.yBodyRotO + (((entity.yBodyRot - entity.yBodyRotO) % 360 + 540) % 360 - 180) * partial
   pose.pushPose()
   pose.mulPose(BM_AXIS.YP.rotationDegrees(180 - turned))
+  const body = new BM_MATRIX4().set(pose.last().pose())
+  // Only where the hand is comes from the arm. Which way the staff points does
+  // not: Iron's casting animations throw the arm about, even behind the head.
+  pose.pushPose()
   pose.scale(-1, -1, 1)
   if (entity.isPlayer()) pose.scale(0.9375, 0.9375, 0.9375)
   pose.translate(0, -1.501, 0)
@@ -314,8 +366,11 @@ function bmHeld(event) {
   pose.mulPose(BM_AXIS.XP.rotationDegrees(-90))
   pose.mulPose(BM_AXIS.YP.rotationDegrees(180))
   pose.translate((left ? -1 : 1) / 16, 0.125, -0.625)
-  pose.translate(0, 0, 0.078)
-  pose.mulPose(BM_AXIS.XP.rotationDegrees(bmUpright(entity, left ? model.leftArm : model.rightArm, partial)))
+  const hand = body.invert().mul(pose.last().pose()).getTranslation(new BM_VECTOR())
+  pose.popPose()
+  pose.translate(hand.x(), hand.y(), hand.z())
+  if (entity.isPlayer()) pose.scale(0.9375, 0.9375, 0.9375)
+  pose.mulPose(BM_AXIS.XP.rotationDegrees(-3 - 65 * Math.sin(entity.getAttackAnim(partial) * 3.14159265)))      // it goes with a blow
   bmStaff(bmAt(pose, event.getMultiBufferSource(), event.getPackedLight()), p)
   pose.popPose()
 }

@@ -36,6 +36,7 @@
   "draw_11": false,
   "seal": false,
   "flare": false,
-  "pillar": true
+  "pillar": true,
+  "pulse": false
  }
 }

@@ -54,6 +54,7 @@ def looks(args):
     k = np.nonzero(facing @ d > .02)[0]
     s = points[k] @ frame.T
     x, y = ((s[:, :2] - low) * PIXELS).astype(int).T
+    x, y = np.clip(x, 0, size[0] - 1), np.clip(y, 0, size[1] - 1)             # a small part alone can have a texel just outside it
     slope = np.sqrt(1 / np.maximum(facing[k] @ d, .1) ** 2 - 1)
     out[k] = s[:, 2] > depth[y, x] - .02 - np.minimum(slope, 4) / PIXELS
     return out

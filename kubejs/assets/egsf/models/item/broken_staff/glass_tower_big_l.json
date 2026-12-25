@@ -19,6 +19,8 @@
   "wing_r": false,
   "crown": false,
   "shrine": false,
+  "gyro": false,
+  "gyro_big": false,
   "wing_l": false,
   "tower_big_r": false,
   "tower_big_l": true,

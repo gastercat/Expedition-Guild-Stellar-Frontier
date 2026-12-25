@@ -34,7 +34,8 @@ const BSM_PARTS = [
   'light_back', 'light_signs', 'light_paths', 'light_tray', 'light_tray_in', 'light_foot', 'light_ribbon',
   'light_draw_0', 'light_draw_1', 'light_draw_2', 'light_draw_3', 'light_draw_4', 'light_draw_5',
   'light_draw_6', 'light_draw_7', 'light_draw_8', 'light_draw_9', 'light_draw_10', 'light_draw_11',
-  'light_seal', 'light_flare', 'light_pillar'
+  'light_seal', 'light_flare', 'light_pillar',
+  'vane_up', 'vane_low', 'prong', 'gyro', 'gyro_big', 'glass_gyro', 'glass_gyro_big', 'light_pulse'
 ]
 global.EG_BROKEN_STAFF_PARTS = BSM_PARTS
 
