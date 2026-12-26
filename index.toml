@@ -94,7 +94,7 @@ hash = "46996c759015fe863abc8d11543461fc7fce1a0636e354764ff86fc36c54361e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/2.snbt"
-hash = "8a3d8f815eb9c279c585550cbd089da9fbc87a36ec0ff60e0a9b65f5398ad7e4"
+hash = "78a563c9ad50d86adab4aaa79df9cb60fd54ade19a8563277fad460ec03453ba"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
@@ -5666,7 +5666,7 @@ hash = "71d97a5baf83c416ffd76c5dcd3ee4250486e9975581b905f2434d077781a887"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_npc.js"
-hash = "7f1523896e94329806d6a10db2b0e89c05c74988aa38e60ca1567a7cfcf479b9"
+hash = "f7a35b93dd6933d0b1dffeb0fc8ec2ad1b3e4e69e8bdf5c2949b99dc549c1112"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_rei_hello.js"
