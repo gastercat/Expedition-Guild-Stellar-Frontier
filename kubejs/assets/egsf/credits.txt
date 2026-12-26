@@ -24,7 +24,7 @@ licence.
   Changes: redrawn as a guild cook with a ladle, a bowl of rice, a whale apron
   and the guild badge, then rebuilt as a block model.
 
-2. Fan work, licence not known
+2. Fan work, no licence
 
 keeper (warehouse), dean (arcane college), hunt (hunting section),
 appraiser (relic appraisal)
@@ -32,9 +32,12 @@ appraiser (relic appraisal)
   https://space.bilibili.com/4168597
   Changes: new clothes, tools and guild badges for their work in the guild, then
   rebuilt as block models.
-  The author's statement linked above is about the maid only. We know of no
-  licence for these four and pass none on: please do not reuse them. They will be
-  changed or taken out if the author asks.
+  The author's statement linked above is about the maid only. Asked on
+  2026-12-26, the author does not object to non-commercial use, and gives these
+  four no licence on purpose: the rights to the characters are for the companies
+  they belong to to decide. That is not a licence, and we pass none on: please do
+  not reuse them. They will be changed or taken out if the author or one of those
+  companies asks.
 
 These are fan works. Nobody named here, and no company, has endorsed them.
 
