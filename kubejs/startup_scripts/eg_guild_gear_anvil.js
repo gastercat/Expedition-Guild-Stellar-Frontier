@@ -5,7 +5,8 @@
 // repair bench (server_scripts/eg_guild_repair.js), not with XP. At the anvil,
 // with guild gear on the left:
 // - renaming (nothing on the right) works,
-// - an enchanted book on the right works, unless it carries Mending,
+// - an enchanted book on the right works, unless it carries Mending or
+//   Apotheosis' Life Mending (healing into durability; playtest, 2026-12-26),
 // - anything else on the right is refused: repair materials, and a second
 //   item of the same kind (which would repair it, or stack two guns'
 //   enchantments).
@@ -33,7 +34,7 @@
 
 const GA_GUN = 'tacz:modern_kinetic_gun'
 const GA_BOOK = 'minecraft:enchanted_book'
-const GA_MENDING = /id:"minecraft:mending"/
+const GA_MENDING = /id:"(minecraft:mending|apotheosis:life_mending)"/
 
 function gaIsGuildGear(stack) {
   if (!stack || stack.isEmpty()) return false

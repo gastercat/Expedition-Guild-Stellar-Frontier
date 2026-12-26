@@ -16,10 +16,12 @@
 // - Greatsword, hold right click: guard (Project Maintainer, 2026-12-21, after
 //   the multiplayer test). A hit from the front is stopped (skGuardHit), gives
 //   1 charge, and answers with a counter-cut at once: the sweep's damage for
-//   the charge held, which it does not spend, at most every SK_GUARD.again
-//   ticks. Sneak + right click: a sweep in front. Every charge adds damage and
+//   the charge held, which it does not spend. The guard then stays up for
+//   SK_GUARD.hold ticks more and cannot be raised again for SK_GUARD.cooldown
+//   (Project Maintainer, 2026-12-26: held for good it was too strong). Waiting
+//   with it raised costs nothing. Sneak + right click: a sweep in front. Every charge adds damage and
 //   armor break; at full charge it goes all the way round. Its cooldown sits on
-//   egsf:triform_sweep_cooldown, so the guard is never on cooldown.
+//   egsf:triform_sweep_cooldown, so that the guard and the sweep wait apart.
 // - Claw spear, right click: a thrust along the crosshair. It pulls what it
 //   hits to the player, makes it target the player and gives Absorption, plus
 //   1 charge, so bosses whose attacks cannot be blocked still fill it.
@@ -85,9 +87,11 @@ const SK_MAX_WEAR = 5               // weapon durability per blocked hit
 const SK_WINDUP = 10                // from the click to the blow
 const SK_BUSY = { sweep: 13, spin: 16, thrust: 18, whirl: 22, plant: 17, reap: 15, dash: 12, starburst: global.EG_STAR.free }   // no switching until the move is over
 const SK_QUICK = { dash: 3, counter: 3 }   // skills with a shorter wind-up
-// 碎星's guard: blocks from this many ticks after raising it (a shield's 5), and
-// a counter-cut at most this often, so a crowd cannot chain them.
-const SK_GUARD = { delay: 5, again: 30 }
+// 碎星's guard: blocks from this many ticks after raising it (a shield's 5). From
+// the first hit it stops it stays up for hold ticks, so a crowd's blows are one
+// guard, then it waits for cooldown. One counter-cut each time.
+const SK_GUARD = { delay: 5, hold: 20, cooldown: 5 * 20 }
+const SK_GUARD_WAIT = 'egsf:triform_guard_cooldown'     // startup eg_vanguard_forms_model.js
 const SK_BYPASS = Java.loadClass('net.minecraft.tags.DamageTypeTags').BYPASSES_SHIELD
 // 永晝's tower: the shockwave's reach and share of the attack damage, the
 // small war cry (eg_vanguard_war_cry.js's taunt, shorter, and a short
@@ -587,9 +591,20 @@ function skGuarded(player, amount) {
     state.blockAt = now
     skSetCharge(player, skCharge(player) + 1)
   }
-  if (now - (state.counterAt || -SK_GUARD.again) < SK_GUARD.again) return
-  state.counterAt = now
+  const wait = Item.of(SK_GUARD_WAIT).getItem()
+  if (player.getCooldowns().isOnCooldown(wait)) return
+  // from now on, so that letting go early does not get around it
+  player.getCooldowns().addCooldown(wait, SK_GUARD.hold + SK_GUARD.cooldown)
+  bospLater(player, SK_GUARD.hold, () => {
+    if (player.isUsingItem() && String(player.getUseItem().getId()) === 'egsf:triform_greatsword') player.stopUsingItem()
+  })
   skCounter(player)
+}
+
+// A click while the guard waits; the use itself is refused in the startup script.
+function skGuardWaits(player) {
+  const left = vfCooldown(player, Item.of(SK_GUARD_WAIT).getItem()).left
+  if (left > 0) vfShowCharge(player, `格擋還要 ${Math.ceil(left / 20)} 秒`)
 }
 
 // Answers at once (SK_QUICK), with the charge held then, and leaves it.
@@ -1199,7 +1214,10 @@ global.EG_FORM_BLOCKED = (entity, source, amount) => skGuard('block', () => skBl
 // Sneak + right click sweeps; a plain one starts the guard, so the use goes on.
 // cancel() ends the handler by throwing, so it stays outside try/catch.
 function skGreatswordClick(event) {
-  if (!event.player.isShiftKeyDown()) return false
+  if (!event.player.isShiftKeyDown()) {
+    skGuard('guard wait', () => skClicked(event, skGuardWaits))
+    return false
+  }
   skGuard('sweep', () => skClicked(event, skSweep))
   return true
 }

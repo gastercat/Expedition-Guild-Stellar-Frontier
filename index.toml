@@ -82,7 +82,7 @@ hash = "586b3c8594427a3ab79b79f9988862f390420b6114ce13873abb8a7512c6c0aa"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "90fc04f1b618921f47ab497d2b2a3fc874030640a8c791ee074c2c8c4c2dd6a4"
+hash = "f108ea8a11c4919cdc311a525d1d46e564e1f31d665f668467847fe80d46ca5c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -2022,7 +2022,7 @@ hash = "a57f143328c776331386045870b5e0e0633a66c09e7000ee83e4aa33fd8f9c28"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/greatsword_block.json"
-hash = "911c815b5c426e353ea9dd096c551bb5d64b5ae900aa999b241b9604fccd5cf4"
+hash = "20b261a08f3f782e5e1b7711873826ec569c5d1537692f6860ecd4238b7f6441"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/nothing.json"
@@ -4110,7 +4110,7 @@ hash = "303dcfc90db59eb2d77c5b6cf682a475980a63528449f45f31502aa886ec16f8"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_jei.js"
-hash = "92302a3733abd5b2a49508800b4915f8cb8550d76f95f34e94b00b16d2f4c8ac"
+hash = "2c2721c161834e3af3de285db146afe89b7d4258e517896db03971deca15c57d"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_morph.js"
@@ -5658,7 +5658,7 @@ hash = "b63c7f349348bae024e4c3bbc39ed45d2979c54abaffbef05b7ec6ec79fb88e1"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_gear_no_mending.js"
-hash = "bc066414c00573e716bf3ff348e26bea40b321a389ec9becad8d04adefcaafb4"
+hash = "71d97a5baf83c416ffd76c5dcd3ee4250486e9975581b905f2434d077781a887"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_npc.js"
@@ -5810,7 +5810,7 @@ hash = "363c59e67f661380742e985e49ba3ff5855cd9a80b28ca910f31eb44b8fb6903"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_skills.js"
-hash = "a07ca036c2e0a5e4a842613fd0b099f41c5c1581fda8399d0c04665376b111c1"
+hash = "d394ea0d9c9212893c81231843b219a3192cae3a221597cd369a0a2f857bb2aa"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
@@ -5906,7 +5906,7 @@ hash = "ac697e100bcc441b9283bab055fd63d132442c8c1e7b3c39313196142b2ba46f"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_gear_anvil.js"
-hash = "11b532a50a1d434cb043ff77b0d8e757d95d3f72e3c28842fc3d8f6a9e75d1c7"
+hash = "4684696a658dec7ae045ec792ddbe23f4f3a696ade6c6e55514081c565fe3acd"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_gear_sockets.js"
@@ -6006,7 +6006,7 @@ hash = "3d7acc76958a46a64e599fd035776f8a0f4bbcc1d5bbca093d1d3001dc5ac421"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_model.js"
-hash = "d7fc07a9ff26e21c369b06b075861fbba9a8974901c8a66b576fa40bc7330006"
+hash = "e34d05b45ea197891def0da772731c2532fbab1be10da4eac1444c9acf686e3e"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_shoot.js"

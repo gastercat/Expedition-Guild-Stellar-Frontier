@@ -84,6 +84,19 @@ ItemEvents.modelProperties(event => {
   }))
 })
 
+// 碎星's guard after it stopped a hit (skGuarded): not to be raised again until
+// this stand-in is off cooldown. Asked on both sides, or the player's own client
+// would show a guard the server does not count.
+const VF_GUARD_WAIT = 'egsf:triform_guard_cooldown'
+function vfGuardReady(player) {
+  try {
+    return !player.getCooldowns().isOnCooldown(Item.of(VF_GUARD_WAIT).getItem())
+  } catch (e) {
+    console.error('[eg_vanguard_forms] guard ' + e)
+    return true
+  }
+}
+
 // The weapons are plain swords: damage and speed come from the NBT the switch
 // writes, and these defaults (netherite adds 4) are the same for /give.
 // Models are files of the same name, not .parentModel: overrides are not
@@ -117,11 +130,14 @@ StartupEvents.registry('item', event => {
   vfRegisterWeapon(event, 'egsf:triform_greatsword', 21, -3)
     .useAnimation('block')
     .useDuration(stack => 72000)
-    .use((level, player, hand) => true)
+    .use((level, player, hand) => vfGuardReady(player))
   // The sweep's cooldown sits on this item instead of the greatsword: vanilla
   // will not use an item on cooldown, so on the greatsword it would stop the
   // guard too. Nobody ever holds it; the wheel reads it (EG_FORM_COOLDOWN_ITEM).
   event.create('egsf:triform_sweep_cooldown').maxStackSize(1)
+  // The same for the guard's own cooldown: on the greatsword it would stop the
+  // sweep, because KubeJS sends no rightClicked for an item on cooldown.
+  event.create(VF_GUARD_WAIT).maxStackSize(1)
   vfRegisterWeapon(event, 'egsf:triform_spear', 15.92, -2.7)
   vfRegisterWeapon(event, 'egsf:triform_chain', 14.2, -2.7)
   vfRegisterWeapon(event, 'egsf:triform_banner', 15.92, -2.7)
