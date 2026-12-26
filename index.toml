@@ -5581,6 +5581,10 @@ file = "kubejs/server_scripts/eg_clockwork_core.js"
 hash = "f0d1a0c370454650bced5b569d60e9ad130a45145c084f8935af1a1cc871e1e5"
 
 [[files]]
+file = "kubejs/server_scripts/eg_create_electric.js"
+hash = "45f6524de33e0bf216cba86f8aef1c0921be65c47ce7dbbb5c589390e3d4e20a"
+
+[[files]]
 file = "kubejs/server_scripts/eg_create_supply.js"
 hash = "a5252f1c0c42b96e78e925d889bb96647f75cccabfe865cfa31caed5565d523e"
 
