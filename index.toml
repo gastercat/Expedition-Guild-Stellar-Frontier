@@ -10,7 +10,7 @@ hash = "5485ed3f06ae1970be702623b88666cbc03c1cdb776c18ca471ebe9bb68a936d"
 
 [[files]]
 file = "config/apotheosis/enchantments.cfg"
-hash = "e90687bd4197be0207bb4734846bb8453e42910fc0ed5b1cc08704bd9d9d5a92"
+hash = "99beb2fc3950b9469d9ce13998259439925dab87d9e1d3d8befb5288d0d6c29f"
 
 [[files]]
 file = "config/apotheosis_modern_ragnarok-common.toml"
@@ -5539,6 +5539,10 @@ hash = "1988d2310e1be745152f1ebd4ff94ee0aa4eb0178d178e979ecbefbc5906b05a"
 [[files]]
 file = "kubejs/server_scripts/eg_arms_desk.js"
 hash = "e7f6117640c6221690e3755c7dec2bbfe5cd28bc954d141a00f45116e8a41a6a"
+
+[[files]]
+file = "kubejs/server_scripts/eg_banned_enchants.js"
+hash = "1f514415525782b8c815db7555e770e0ccdc3a2df5426f1cd9b7a9083c5eeb41"
 
 [[files]]
 file = "kubejs/server_scripts/eg_boss_medals.js"
