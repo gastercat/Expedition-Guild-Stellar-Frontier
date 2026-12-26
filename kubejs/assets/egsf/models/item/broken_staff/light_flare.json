@@ -1,0 +1,42 @@
+{
+ "loader": "forge:obj",
+ "model": "egsf:models/item/broken_staff/staff_circles.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:translucent",
+ "transform": {
+  "translation": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "textures": {
+  "particle": "egsf:item/broken_staff/staff_circles"
+ },
+ "visibility": {
+  "back": false,
+  "signs": false,
+  "paths": false,
+  "tray": false,
+  "tray_in": false,
+  "foot": false,
+  "ribbon": false,
+  "draw_0": false,
+  "draw_1": false,
+  "draw_2": false,
+  "draw_3": false,
+  "draw_4": false,
+  "draw_5": false,
+  "draw_6": false,
+  "draw_7": false,
+  "draw_8": false,
+  "draw_9": false,
+  "draw_10": false,
+  "draw_11": false,
+  "seal": false,
+  "flare": true,
+  "pillar": false,
+  "pulse": false
+ }
+}

@@ -833,7 +833,7 @@ Project Maintainer 的想法，參考附魔台的懸浮選項。模擬與本機 
 
 ## 13. 奧術師的斷杖：蒼穹聖扉 · 緘默之翼（2026-12-25 提案）
 
-狀態：2026-12-26 做成可以玩的版本，包含模型、動作與音效，只在測試 branch，還沒進 `main`。Project Maintainer 單人試過，關門的份量、名稱與外觀定案；多人、光影、Windows 內顯與左手持杖還沒測，取得任務等 Ch10。Project Maintainer 已定的有五件：借 God Wand 的 Silent Gate 當演出、用玩家自己施法的電影運鏡（`self`）、施法時減傷、補一發收尾重擊、那位安靜的奧術師的故事（2026-12-26）。其他都是 Claude 的提案，數字是起點。
+狀態：2026-12-26 做成可以玩的版本，包含模型、動作與音效，已經放進 pack，只能用指令拿（`/function egsf:creative/broken_staff`），取得任務等 Ch10。Project Maintainer 單人試過，關門的份量、名稱與外觀定案；Windows 內顯過關（2026-12-26）；多人、光影與左手持杖還沒測。Project Maintainer 已定的有五件：借 God Wand 的 Silent Gate 當演出、用玩家自己施法的電影運鏡（`self`）、施法時減傷、補一發收尾重擊、那位安靜的奧術師的故事（2026-12-26）。其他都是 Claude 的提案，數字是起點。
 
 奧術師專屬，Ch10 終局戰後取得，跟銃士的墜星（§9）同一層，等級 S。
 
@@ -969,13 +969,13 @@ Project Maintainer 的想法，參考附魔台的懸浮選項。模擬與本機 
 | 施法狀態 | Iron's 的 `ClientMagicData`；瞬發的用 `ISSEvents.spellOnCast` 再 `sendData` |
 | 開門時的位置 | God Wand 的 `GatePose.wand` 與 `SilentGateRenderer.frame` |
 
-God Wand 只為這一招加進 pack。Windows 內顯跑不動時，先試它的 `liteVfx`；還是不行，就保留斷杖與重擊，門改用自己的魔法陣。God Wand 的設定頁能改伺服器規則，包含把關掉的招式重新打開，所以按鍵一定不能綁。
+God Wand 只為這一招加進 pack。Windows 內顯跑不動時，先試它的 `liteVfx`；還是不行，就保留斷杖與重擊，門改用自己的魔法陣。God Wand 的設定頁能改伺服器規則，包含把關掉的招式重新打開，所以按鍵預設不綁。玩家自己綁了也改不了：server 只接受房主或 4 級 OP 的修改（`GodWandConfigSync.canEditServerConfig`，讀原始碼）。
 
 ### 實作順序
 
 1. ~~用現有的凜冬當替身，做出開門、減傷、重擊與冷卻，先試手感~~：完成（2026-12-26）。
 2. ~~設計圖、模型、名稱、動作與音效~~：完成（2026-12-26）。
-3. Windows 內顯、光影與多人各測一次。內顯過不了，God Wand 就不進 `main`。內顯的測試包已經匯出，附一鍵測試指令，順便測墜星。
+3. Windows 內顯、光影與多人各測一次。內顯完成（2026-12-26）：測試的玩家回報不會卡，平常 60 fps，測試時約 57 fps，所以 God Wand 進 `main`，不開 `liteVfx`。沒有 log，也沒有分開記拿著和開門時的數字。光影與多人還沒測。
 4. 量一次凜冬的輸出，再定傷害。
 5. 取得任務，等 Ch10。在那之前只能用指令拿，跟墜星一樣。
 

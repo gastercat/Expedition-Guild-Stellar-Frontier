@@ -54,6 +54,7 @@ def looks(args):
     k = np.nonzero(facing @ d > .02)[0]
     s = points[k] @ frame.T
     x, y = ((s[:, :2] - low) * PIXELS).astype(int).T
+    x, y = np.clip(x, 0, size[0] - 1), np.clip(y, 0, size[1] - 1)             # a small part alone can have a texel just outside it
     slope = np.sqrt(1 / np.maximum(facing[k] @ d, .1) ** 2 - 1)
     out[k] = s[:, 2] > depth[y, x] - .02 - np.minimum(slope, 4) / PIXELS
     return out
@@ -123,7 +124,7 @@ def mirror(normals, points, middles, reach):
     return ground + (sky - ground) * edge, glare + .34 * np.exp(-((up - .16) / .12) ** 2)
 
 
-def paint(faces, groups, colours, lit, density, warm=(), spill=SPILL, width=1024, gloss=0):
+def paint(faces, groups, colours, lit, density, warm=(), spill=SPILL, width=1024, gloss=0, spark=.06):
     """faces: (corners in blocks, normal, material). groups: lists of face
     numbers that never move against each other. Returns the texture and, for
     each face, None when it is hidden or its corners' (u, v) from 0 to 1, and how
@@ -132,7 +133,8 @@ def paint(faces, groups, colours, lit, density, warm=(), spill=SPILL, width=1024
     beside it. width: of the texture. Colours called gold and white are treated
     as brass, which turns brown in corners, and as enamel, which chips and
 carries a gold inlay. gloss: 0 is worn and matt, 1 is polished: less dirt and
-    grain, and every panel mirrors a sky that is not there (mirror)."""
+    grain, and every panel mirrors a sky that is not there (mirror).
+    spark: how grainy what shines is."""
     faces = [(np.array(q, float), np.array(n, float), m) for q, n, m in faces]
     plan = [layout(q, density) for q, _, _ in faces]
     spots, owner, inside = [], [], []
@@ -224,7 +226,7 @@ carries a gold inlay. gloss: 0 is worn and matt, 1 is polished: less dirt and
         colour = colour + (255 - colour) * np.clip((over - 1) * .9 + (gloss * glare * (.25 + .75 * shade))[:, None], 0, .85)
     colour = colour + glow[:, None] * np.array(spill[0]) + lamp[:, None] * np.array(spill[1])
     hot = np.isin(kind, list(lit))
-    colour = np.where(hot[:, None], base * (1 + .06 * speck[:, None]), colour)
+    colour = np.where(hot[:, None], base * (1 + spark * speck[:, None]), colour)
     colour = np.clip(colour, 0, 255).astype('uint8')
 
     # ---- one picture: like materials side by side, tall ones first

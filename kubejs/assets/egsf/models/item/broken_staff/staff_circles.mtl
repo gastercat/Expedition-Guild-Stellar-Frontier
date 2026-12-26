@@ -1,0 +1,4 @@
+newmtl glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd egsf:item/broken_staff/staff_circles

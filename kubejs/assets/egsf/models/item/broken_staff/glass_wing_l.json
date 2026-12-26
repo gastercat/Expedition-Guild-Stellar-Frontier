@@ -1,0 +1,30 @@
+{
+ "loader": "forge:obj",
+ "model": "egsf:models/item/broken_staff/staff_glass.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:translucent",
+ "transform": {
+  "translation": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "textures": {
+  "particle": "egsf:item/broken_staff/staff_glass"
+ },
+ "visibility": {
+  "staff": false,
+  "wing_r": false,
+  "crown": false,
+  "shrine": false,
+  "gyro": false,
+  "gyro_big": false,
+  "wing_l": true,
+  "tower_big_r": false,
+  "tower_big_l": false,
+  "tower_small_r": false,
+  "tower_small_l": false
+ }
+}

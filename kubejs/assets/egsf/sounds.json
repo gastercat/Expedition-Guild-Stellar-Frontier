@@ -48,5 +48,30 @@
     "sounds": [
       "egsf:falling_star/fade"
     ]
+  },
+  "broken_staff.shut": {
+    "sounds": [
+      "egsf:broken_staff/shut"
+    ]
+  },
+  "broken_staff.draw": {
+    "sounds": [
+      "egsf:broken_staff/draw"
+    ]
+  },
+  "broken_staff.release": {
+    "sounds": [
+      "egsf:broken_staff/release"
+    ]
+  },
+  "broken_staff.wake": {
+    "sounds": [
+      "egsf:broken_staff/wake"
+    ]
+  },
+  "broken_staff.sleep": {
+    "sounds": [
+      "egsf:broken_staff/sleep"
+    ]
   }
 }
