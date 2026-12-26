@@ -59,11 +59,11 @@
 	#The maximum number of columns the Network Terminal is allowed to display
 	#Range: 2 -> 100
 	#Default: 4
-	columnLimit=4
+	columnLimit=2
 	#The maximum number of rows the Network Terminal is allowed to display
 	#Range: 4 -> 100
 	#Default: 16
-	rowLimit=16
+	rowLimit=6
 	#A default search filter that will be automatically added to the search parameters
 	#Default: "ready:true"
 	searchFilter="ready:true"

@@ -42,7 +42,8 @@ const BS_THIRD = { eye: [1.35, 0.8, 1.85], look: [0.3, 0, 0.95] }
 // What differs between benches: where the player stands and how high they look,
 // the two views, and bars. left(player) is called when a scene ends, leaving(player)
 // says that it should. The transform bench has its own in
-// eg_transform_bench_scene.js.
+// eg_transform_bench_scene.js. still: only the camera goes, the player stays
+// where they are and may have a screen open (eg_shop_scene.js).
 const BS_REPAIR = { stand: 0.95, face: 0.7, first: BS_FIRST, third: BS_THIRD, bars: true }
 
 const bsLayers = new BS_WEAK()    // by animation stack: see eg_vanguard_forms_pose.js
@@ -142,7 +143,7 @@ function bsStepUp(player, time) {
 
 function bsLeaving(player, time) {
   if (bsMe.kind.leaving && bsMe.kind.leaving(player)) return true
-  if (!player.isAlive() || player.hurtTime > 0 || BS_MINECRAFT.getInstance().screen) return true
+  if (!player.isAlive() || player.hurtTime > 0 || (BS_MINECRAFT.getInstance().screen && !bsMe.kind.still)) return true
   const x = bsMe.bench.x - player.getX()
   const z = bsMe.bench.z - player.getZ()
   if (x * x + z * z > 25) return true
@@ -157,7 +158,7 @@ function bsTick(player) {
   Object.keys(bsScenes).forEach(id => { if (bsScenes[id] <= time) delete bsScenes[id] })
   if (bsMe.until > time) {
     if (bsLeaving(player, time)) bsStop(player)
-    else bsStepUp(player, time)
+    else if (!bsMe.kind.still) bsStepUp(player, time)
   }
   const busy = bsMe.until > time
   global.EG_BENCH_BUSY = busy
