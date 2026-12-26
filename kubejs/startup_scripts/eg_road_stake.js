@@ -17,6 +17,8 @@ StartupEvents.registry('item', event => {
     .maxStackSize(1)
     .rarity('uncommon')
     .tooltip(Text.of({ text: '副手拿要鋪的方塊，背包裡放夠數量。', color: 'gray' }))
+    .tooltip(Text.of({ text: '快捷欄緊接在樁右邊的方塊會混進路面，最多 4 種。', color: 'gray' }))
+    .tooltip(Text.of({ text: '那裡再放柵欄和燈籠會立路燈，放樹葉或原木會佈置路邊。', color: 'gray' }))
     .tooltip(Text.of({ text: '右鍵地面：插樁。蹲下右鍵地面：開工（按兩次）。', color: 'yellow' }))
     .tooltip(Text.of({ text: '對空右鍵：換路寬。蹲下對空右鍵：拔掉上一根樁。', color: 'yellow' }))
 })

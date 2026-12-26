@@ -5730,7 +5730,7 @@ hash = "cfd240bc1650a09e28203b130732d05c8048b5985a14596a91ab5ac45c597fff"
 
 [[files]]
 file = "kubejs/server_scripts/eg_road_stake.js"
-hash = "332c8a4f8bd16d0f36347118c2e2c724d6819e4834cac806a975f3f97560b9d0"
+hash = "64583cd8a1ba036dee7de8e3a4a7604c80ba5c51a80d85577d857861a94a5cd6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_scroll_training.js"
@@ -5950,7 +5950,7 @@ hash = "8e70294764bbcebea22878423ab9f3c5de11ff26c7043cd7044d8f14d4705a8a"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_road_stake.js"
-hash = "b4cffdc885368053194b5782304da900f013805ef6e30850c2cc37926127d975"
+hash = "146eae8d1a517f2f048dec9a2cd9804ebbf3c6c9efecdddb81779df2a8d15ec0"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_shelf_seals.js"
