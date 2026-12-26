@@ -135,7 +135,7 @@ Enigmatic Legacy 一般不允許玩家自己取下戒指（本檔根據對這個
 
 ## 7. 風險
 
-- 授權：Modrinth 把 Enigmatic Legacy 標示為 `LicenseRef-Custom`，jar 內是「Enigmatic Legacy License, II Edition」，授權允許非商業的原樣再散布，條件包含註明作者與附上官方下載連結。另一段條款要求依賴或延伸其作品的專案部分必須開源，由於本 repo 目前沒有 LICENSE 檔，KubeJS 腳本若依賴這個 mod，會不會落入這一條需要 Project Maintainer 判斷，packwiz 匯出的 `.mrpack` 是否算再散布 jar，也要一併確認。
+- 授權：Modrinth 把 Enigmatic Legacy 標示為 `LicenseRef-Custom`，jar 內是「Enigmatic Legacy License, II Edition」，授權允許非商業的原樣再散布，條件包含註明作者與附上官方下載連結。另一段條款要求依賴或延伸其作品的專案部分必須開源，本 repo 的 KubeJS 腳本採 MIT（2026-12-26），是開源授權；這樣是否已經滿足這一條，需要 Project Maintainer 判斷，packwiz 匯出的 `.mrpack` 是否算再散布 jar，也要一併確認。
 - 範圍膨脹：Enigmatic Legacy 會加入大量遺物、護身符與 Abyssal Artifacts，裝上之後不只是一枚戒指，可能打亂 03 號文件的職業配置與 04 號文件的 rarity presentation。若只想要戒指，要決定其他內容是關掉、保留，還是納入 Forbidden Debt（見第 9 節決策 5）。
 - 機制衝突：獨特遺物要求 99.5% 的配戴時間，強制套上又淨化卸下的玩家永遠達不到，這部分祝福在反噬框架下等於失效，要決定是否接受。
 - 懲罰感：傷害加倍搭配靈魂撕裂可能讓一次死亡就造成永久損失，`MaxSoulCrystalLoss` 若設為 10 甚至會導致永久死亡，朋友測試的體驗很容易變成挫折。
@@ -158,7 +158,7 @@ Enigmatic Legacy 一般不允許玩家自己取下戒指（本檔根據對這個
 4. 淨化任務線的內容與長度，以及卸下後要不要留下永久紀錄（GameStage、稱號）。
 5. Enigmatic Legacy 的其他內容。只用戒指、部分開放，或把其他遺物也納入 Forbidden Debt。
 6. 數值基準。參考實例的溫和數值、mod 預設值，或另外設定，特別是 `CursedRingPainModifier`、`MaxSoulCrystalLoss` 與失眠是否停用。
-7. 授權判斷。確認 `.mrpack` 散布方式與本 repo 沒有 LICENSE 檔，是否符合 Enigmatic Legacy License 的條件，必要時是否詢問作者。
+7. 授權判斷。確認 `.mrpack` 散布方式與本 repo 的 MIT 程式碼授權，是否符合 Enigmatic Legacy License 的條件，必要時是否詢問作者。
 8. 版本目標。這個機制應該跟 Forbidden Debt 一起排在哪個版本，以及是否等 godforging 設計完成後再評估。
 
 ## 10. 證據來源

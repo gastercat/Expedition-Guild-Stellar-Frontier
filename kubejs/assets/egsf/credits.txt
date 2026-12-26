@@ -43,3 +43,12 @@ These are fan works. Nobody named here, and no company, has endorsed them.
 
 The other figures (rei, engineer, smith, gunsmith, quartermaster, guide) are the
 guild's own.
+
+Everything else
+
+The guild's own art, sound, buildings and writing in this pack: copyright (c)
+2026 gastercat, CC BY-NC-SA 4.0, not for commercial use. Its scripts: MIT.
+Lightman's Currency's screens (textures/gui) are recoloured from the mod's own,
+Apache-2.0; the aurora shader is changed from The Twilight Forest's, LGPL-2.1.
+Both licences are next to those files. Which file is under what:
+  https://github.com/gastercat/Expedition-Guild-Stellar-Frontier/blob/main/NOTICE.md
