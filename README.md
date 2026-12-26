@@ -58,6 +58,14 @@ Expedition Guild: Stellar Frontier 是 Minecraft `1.20.1` Forge 的多人戰役�
 
 完整清單與版本鎖定以 `mods/*.pw.toml` 和 [`docs/operations/COMPATIBILITY.md`](docs/operations/COMPATIBILITY.md) 為準。不要自行升級 Create 或 Ad Astra。
 
+## 授權
+
+- **程式碼**（KubeJS script、檢查工具、設定）：[MIT](LICENSE)。
+- **公會自製的內容**（模型、材質、音效、建築、任務文字、故事）：[CC BY-NC-SA 4.0](LICENSE-ASSETS)，要標示出處、不能商用，改作要用同樣的授權。
+- **別人的作品**：照原作者的條件，不在上面兩項裡。
+
+哪些檔案算哪一類，寫在 [`NOTICE.md`](NOTICE.md)。
+
 ## 素材來源
 
 公會櫃台有五位 NPC 改編自他人的角色設計，都**不得用於商業用途**：

@@ -350,7 +350,7 @@ hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
 file = "kubejs/assets/egsf/credits.txt"
-hash = "099a2fbff8713863f4c5fa6468f96eba7dec4424fdafddd9edbc51be74699a8d"
+hash = "6ec8cf1175afb18e8c3dbe25e806c8e50dc4c6f118acfd255e793fc5b45c604e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
@@ -3281,6 +3281,10 @@ file = "kubejs/assets/lightmanscurrency/lang/zh_tw.json"
 hash = "64618ac689b7768236e677bf47fb8992852a5b7088833d471719eeee6614863d"
 
 [[files]]
+file = "kubejs/assets/lightmanscurrency/license_apache_2.0.txt"
+hash = "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+
+[[files]]
 file = "kubejs/assets/lightmanscurrency/lightmanscurrency/item_position_data/auction_stand.json"
 hash = "14032fe656658329bcb2397fc34553b1ae617f6cfa5093a5d959b3619c1ddbae"
 
@@ -3967,6 +3971,10 @@ hash = "2719ddf489cc566771a8c77d70bf7274d54e93efb1988fc2d55aa9114f105382"
 [[files]]
 file = "kubejs/assets/twilightforest/lang/zh_tw.json"
 hash = "f0e302f4aa34cd7d61efc60361ce479e6340376c8bdb9c8bf799a31d86a5ef25"
+
+[[files]]
+file = "kubejs/assets/twilightforest/license_lgpl_2.1.txt"
+hash = "6da7ddf40cfea6f568961825b14478e879875f6ad033fad57889ae5bd52103f4"
 
 [[files]]
 file = "kubejs/assets/twilightforest/shaders/core/aurora/aurora.fsh"

@@ -13,6 +13,9 @@ PROGRESS.md
 README.md
 CHANGELOG.md
 SKILL.md
+/LICENSE
+/LICENSE-ASSETS
+/NOTICE.md
 
 # Python cache files
 __pycache__/
