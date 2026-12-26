@@ -80,7 +80,7 @@ python3 scripts/art/build_triform.py .claude/art-briefs/vanguard_triform_forms.w
 
 - 右鍵用 `ItemEvents.rightClicked`，再交給 `skCast(玩家, 物品, 動作名, 冷卻, 打擊)`。它會上冷卻、通知附近的 client 播動作，並在第 10 tick 確認武器沒換才出手。
 - 新技能要在 `SK_BUSY` 填動作長度，這段時間不能切換型態。數值集中在檔案頂端的常數。
-- **要按住右鍵的型態（碎星的格擋）不能把技能冷卻放在自己身上**：原版不讓冷卻中的物品被使用，連格擋一起擋掉。冷卻改掛在替身物品上（startup 的 `EG_FORM_COOLDOWN_ITEM`），輪盤與切換鎖都讀它；KubeJS 的劍用 `useAnimation('block')` 只拿得到姿勢，擋傷害要自己在 `EntityEvents.hurt` 取消（`skGuardHit`）。
+- **有兩招的型態（碎星的格擋與橫掃）不能把冷卻放在自己身上**：原版不讓冷卻中的物品被使用，連格擋一起擋掉。冷卻改掛在替身物品上（startup 的 `EG_FORM_COOLDOWN_ITEM`），輪盤與切換鎖都讀它；KubeJS 的劍用 `useAnimation('block')` 只拿得到姿勢，擋傷害要自己在 `EntityEvents.hurt` 取消（`skGuardHit`）。格擋自己的冷卻由 startup 的 `use` 回傳 false 擋下，client 與 server 都會問，畫面才不會對不上。
 - 要幫技能加刀光，動作定案後照 [`/slash-effect`](../slash-effect/SKILL.md)。
 - 同一個型態有第二招時（晨昏絕響），冷卻記在玩家狀態裡，不要搶物品冷卻。
 - 假玩家對所有傷害免疫，受傷事件不會觸發；探針直接呼叫判定函式（`zz_guard.js`）。
@@ -89,7 +89,7 @@ python3 scripts/art/build_triform.py .claude/art-briefs/vanguard_triform_forms.w
 | 型態 | 右鍵 | 冷卻 | 充能 |
 | --- | --- | --- | --- |
 | 永晝 | 雙手塔盾，按住格擋，完美格擋震退；擋下時放震波（不擊退）與小戰吼 | 格擋無；震波 8 秒 | +1，完美 +2 |
-| 碎星 | 按住格擋，擋下自動反劈；Shift+右鍵橫掃並破甲，滿 5 格變迴旋 | 橫掃 8 秒（掛在 `egsf:triform_sweep_cooldown`），反劈至少隔 1.5 秒 | 格擋 +1；反劈不花；橫掃全部用掉 |
+| 碎星 | 按住格擋，擋下自動反劈；Shift+右鍵橫掃並破甲，滿 5 格變迴旋 | 擋下第一擊後再舉 1 秒，冷卻 5 秒（`egsf:triform_guard_cooldown`）；橫掃 8 秒（`egsf:triform_sweep_cooldown`） | 格擋 +1；反劈不花；橫掃全部用掉 |
 | 裂空 | 突刺 8 格、抓人、護盾心 | 12 秒 | +1 |
 | 燎原 | 甩鎖兩圈，點燃再引爆 | 10 秒 | 每圈 +1 |
 | 星焰 | 插旗，15 格內隊友增傷、減傷、回復，8 格內的怪被星焰燒 | 20 秒 | 全部用掉 |

@@ -166,9 +166,10 @@ Claude 提案，待確認：擴充型態的面板 DPS 與基本型態相同，�
 
 ### 多人測試後的調整（Project Maintainer 2026-12-21 定）
 
-- **碎星：格擋與反劈（已實作，Project Maintainer 2026-12-21 遊戲內看過，格擋姿勢改了）。** 格擋時握把舉到右上、左手扶劍身，劍從右上斜到左下、劍面朝前（`triform_great_guard.json` 與 `greatsword_block` 模型，第一人稱也是斜過畫面）。 右鍵按住格擋：正面來的攻擊（原版盾牌的判定：從前方、不是穿透盾牌的傷害）整個擋下，Boss 的也算，+1 充能，武器扣耐久。擋下時自動反劈一刀：用當下的充能算橫掃的傷害與破甲（每格 +40%），**不花充能**，至少隔 1.5 秒才會再反劈。Shift+右鍵才是原本的橫掃（花掉全部充能，冷卻 8 秒）。這樣碎星自己就能擋、存、放。
+- **碎星：格擋與反劈（已實作，Project Maintainer 2026-12-21 遊戲內看過，格擋姿勢改了）。** 格擋時握把舉到右上、左手扶劍身，劍從右上斜到左下、劍面朝前（`triform_great_guard.json` 與 `greatsword_block` 模型，第一人稱也是斜過畫面）。 右鍵按住格擋：正面來的攻擊（原版盾牌的判定：從前方、不是穿透盾牌的傷害）整個擋下，Boss 的也算，+1 充能，武器扣耐久。擋下時自動反劈一刀：用當下的充能算橫掃的傷害與破甲（每格 +40%），**不花充能**。擋下第一擊後劍再舉 1 秒，這 1 秒內的攻擊照擋，然後放下、冷卻 5 秒；提早放開也一樣算冷卻，沒擋到東西就不進冷卻（Project Maintainer 2026-12-26 定：一直舉著太強。秒數是草案，在 `SK_GUARD`）。想一直擋就換永晝。Shift+右鍵才是原本的橫掃（花掉全部充能，冷卻 8 秒）。這樣碎星自己就能擋、存、放。
   - 做法：巨劍是 KubeJS 的劍，`useAnimation('block')` 讓它能按住使用、擺出格擋姿勢，但 Forge 的 `isBlocking` 只認 `SHIELD_BLOCK`，所以傷害由 `skGuardHit` 在 `EntityEvents.hurt` 取消。原版不讓冷卻中的物品被使用，橫掃的冷卻因此改掛在看不見的 `egsf:triform_sweep_cooldown`，輪盤與切換鎖都讀它（`EG_FORM_COOLDOWN_ITEM`）。
-  - 第一人稱舉著巨劍格擋時沒有特別的畫面，第三人稱是原版的格擋手勢。看起來不夠清楚再做格擋模型。
+  - 格擋的冷卻掛在 `egsf:triform_guard_cooldown`，startup 的 `use` 回傳 false 就舉不起來。
+  - 第一人稱的劍斜在準心下方（`GREAT_RAISED`）。Project Maintainer 2026-12-26 回報原本太小、又壓在準心上，放大到 0.85 倍並往下移，畫面中央的遮擋從 34% 降到 7%。
 - **晨昏：第二招（Shift+右鍵）。** 第一版「星爆連斬」是 16 刀等速輪流砍。2026-12-23 Project Maintainer 遊戲內回饋後改了三次：身體不再跟著每一刀左右轉（像被刀帶著走）、斬成往中間交叉的 X（原本太平）、不往前踏步（像在地上滑），改完的動作已在遊戲內確認。同一天重做成下面的「晨昏絕響」。
 - **晨昏的數值**：8.17／-2 改成 9／-1.7，見 #337。
 - **永晝：雙手塔盾（已實作，本機 server 探針通過，遊戲內未測）。** 照 `.claude/art-briefs/vanguard_triform/tower_shield.webp` 取樣，高 26 格、寬 16 格，用自己的材質圖（`vanguard_tower_<階級>`，主圖集滿了），水晶的光照規則跟著階級換色（Project Maintainer 2026-12-21 確認預覽圖與換色）。
@@ -656,7 +657,7 @@ Project Maintainer 2026-12-21 定案。2026-12-24 兩件都做成可以玩的版
 
 ## 10. 公會裝備維修（2026-12-17 定）
 
-狀態：修補包與公會維修台 2026-12-18 實作（`eg_guild_repair.js`），只修公會裝備。槍耐久撤掉了（見下）。停用經驗修補與鐵砧修理 2026-12-19 實作：`eg_guild_gear_anvil.js`（startup，`AnvilUpdateEvent`）在左邊是公會裝備或槍時，右邊只接受不帶經驗修補的附魔書，修理材料與兩件合併都不出結果，改名照常；`eg_guild_gear_no_mending.js` 把背包裡公會裝備身上的經驗修補拿掉並提示，不補償（Project Maintainer 定）。Apotheosis 沒改經驗修補，它仍是寶藏附魔，附魔台出不了。
+狀態：修補包與公會維修台 2026-12-18 實作（`eg_guild_repair.js`），只修公會裝備。槍耐久撤掉了（見下）。停用經驗修補與鐵砧修理 2026-12-19 實作：`eg_guild_gear_anvil.js`（startup，`AnvilUpdateEvent`）在左邊是公會裝備或槍時，右邊只接受不帶經驗修補與生命修補（`apotheosis:life_mending`，2026-12-26 補上）的附魔書，修理材料與兩件合併都不出結果，改名照常；`eg_guild_gear_no_mending.js` 把背包裡公會裝備身上的這兩種附魔拿掉並提示，不補償（Project Maintainer 定）。Apotheosis 沒改經驗修補，它仍是寶藏附魔，附魔台出不了。
 
 實作與原設計不同的地方（Project Maintainer 2026-12-18 定）：
 

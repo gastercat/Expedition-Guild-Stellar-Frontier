@@ -917,10 +917,11 @@ TOWER_SHOWN = {'thirdperson_righthand': {'rotation': [-135.84, 25.78, -180.0], '
 TOWER_RAISED = {'thirdperson_righthand': {'rotation': [-152.24, 22.79, 177.47], 'translation': [-3.359, .628, -2.279], 'scale': [1.15] * 3},
                 'firstperson_righthand': {'rotation': [0, 175, 0], 'translation': [-3, 0, -6], 'scale': [.75] * 3}}
 # 碎星 guarding (player_animation/triform_great_guard.json): the hilt up to the
-# right, the blade across to the bottom left, its flat ahead; the same in first
-# person (Project Maintainer, 2026-12-21).
+# right, the blade across to the bottom left, its flat ahead; in first
+# person bigger and across the view under the crosshair (Project Maintainer,
+# 2026-12-26: it was small and right on the crosshair; 7% of the middle now, was 34%).
 GREAT_RAISED = {'thirdperson_righthand': {'rotation': [162.78, -17.78, 50.76], 'translation': [-18.396, -14.693, 8.128], 'scale': [1.3] * 3},
-                'firstperson_righthand': {'rotation': [8.48, -9.31, 132.68], 'translation': [-6.34, 7.64, -6.57], 'scale': [.55] * 3}}
+                'firstperson_righthand': {'rotation': [8.48, -9.31, 120], 'translation': [-10, -2.43, -6.22], 'scale': [.85] * 3}}
 
 
 def draw_tower(b, path):
