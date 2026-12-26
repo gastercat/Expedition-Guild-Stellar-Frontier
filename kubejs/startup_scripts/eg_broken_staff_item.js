@@ -3,7 +3,7 @@
 // The name is the Project Maintainer's (2026-12-26): 蒼穹聖扉 is the crown, 緘默之翼
 // the staff that was broken off under it.
 //
-// docs/design/11 §13. PROTOTYPE, test branch only: nothing hands it out but
+// docs/design/11 §13. The quest that hands it out waits for Ch10; until then only
 //   /function egsf:creative/broken_staff
 // What it does: server_scripts/eg_broken_staff.js.
 //

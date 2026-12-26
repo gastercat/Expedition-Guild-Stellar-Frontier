@@ -1,4 +1,4 @@
-// Expedition Guild: 蒼穹聖扉 · 緘默之翼, the 斷杖 (docs/design/11 §13). PROTOTYPE, test branch only.
+// Expedition Guild: 蒼穹聖扉 · 緘默之翼, the 斷杖 (docs/design/11 §13).
 //
 // The item: startup_scripts/eg_broken_staff_item.js; how it looks and moves:
 // client_scripts/eg_broken_staff_model.js. Sneak and right-click at an enemy: God Wand's

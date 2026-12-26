@@ -3998,15 +3998,15 @@ hash = "dcd18bb0f4a87ef803b1394b72b1f1e22d2db9af5f75131815a89520f264d400"
 
 [[files]]
 file = "kubejs/client_scripts/eg_broken_staff.js"
-hash = "10550020b0676459b6277f2dadf85dde65ad2cd408083290c90c8599c50809ab"
+hash = "c38ef80edd7f8bbdd3a04cd4df732d35b95308727c90be055396da41f2e8ae2a"
 
 [[files]]
 file = "kubejs/client_scripts/eg_broken_staff_jei.js"
-hash = "4c7fb55c071f8e19c286b794881cb9aeb4b8bb877ac19e5102afc5a78a55641d"
+hash = "faf2e5b91c225e89e5743df69fef5c060cedf74bb335b7d19caab4ed849089d1"
 
 [[files]]
 file = "kubejs/client_scripts/eg_broken_staff_model.js"
-hash = "d4adbad183d123ea19215009ad8ff357c131f2a86781488ec8a792e30d699e51"
+hash = "21babdfac19df4eea4e489060f8e8c5b26934d4a9051482ffdf8d1565dd01b0b"
 
 [[files]]
 file = "kubejs/client_scripts/eg_chinese_bridge_enable.js"
@@ -4714,7 +4714,7 @@ hash = "aee887929e7681bbc332d88c8fc7062055c1503d07fd525ac6b91d80d9543e86"
 
 [[files]]
 file = "kubejs/data/egsf/functions/creative/broken_staff.mcfunction"
-hash = "5c43862bb24477c9a13bd3729c492375d2980b8bed46e9aee3fa4d51a38b0626"
+hash = "b32441758019704d249d2fd148453b14f2c8460736e9dec69c9a0f93888de810"
 
 [[files]]
 file = "kubejs/data/egsf/functions/creative/falling_star.mcfunction"
@@ -4727,18 +4727,6 @@ hash = "7ebbb531f42c09a67bd338214d9f3f23b730dfc92178832fd8d8a729864a0a74"
 [[files]]
 file = "kubejs/data/egsf/functions/creative/falling_star_true.mcfunction"
 hash = "50e9a828cb74abad174c0c85f4b257fd676784bb9a05d9b0a9476f19d2ac9114"
-
-[[files]]
-file = "kubejs/data/egsf/functions/creative/hardware_menu.mcfunction"
-hash = "49d3809ef44ff43528febd691c6be06acc212d5f9e9d4aa6784f3855e98eefb3"
-
-[[files]]
-file = "kubejs/data/egsf/functions/creative/hardware_target.mcfunction"
-hash = "964534142694dd0f491d584e16ff86c614e45b929ed658899a3d338508d239a5"
-
-[[files]]
-file = "kubejs/data/egsf/functions/creative/hardware_test.mcfunction"
-hash = "7fa93c293e67b14418ab473f951f33cefd87484f4171989bc9a5c617d0f9d3dd"
 
 [[files]]
 file = "kubejs/data/egsf/functions/death/keep_off.mcfunction"
@@ -5554,7 +5542,7 @@ hash = "953a58b8b437c2dabbf9a13752451a9715640d99480ba9e00a67e1d23e75dad9"
 
 [[files]]
 file = "kubejs/server_scripts/eg_broken_staff.js"
-hash = "a5316154bd2132d26a18eb316867fcb186a9f0fcb83fd9a3b607557333e984ab"
+hash = "59c9824450c03f340f5ae05dad9ed353833f0559808323d347fe937795b2f84a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_cataclysm_gates.js"
@@ -5830,11 +5818,11 @@ hash = "0c99cdf83da6819d276be2af88aeccc33ba9dc38bd8b386df4d21044faedf4f7"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_broken_staff.js"
-hash = "a3f70974cb8e90a4b1131ef8619ddfb474c7a42fd7736c2026ac74fe7083b194"
+hash = "0b51345dc38698bee7fc5468fae404fcad7a45cd91e2780a9cb0182d144ddf32"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_broken_staff_item.js"
-hash = "c99bd1cb0f46ba43a6843f8a19cc2df50231d3ea775ff896966df2656a6a9ffe"
+hash = "94ef9727878ccda855e237caba108033f91d33c4df940f65fd8d4a3032e3987d"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_building_voucher.js"

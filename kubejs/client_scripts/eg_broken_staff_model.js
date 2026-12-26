@@ -1,4 +1,4 @@
-// Expedition Guild: 蒼穹聖扉 · 緘默之翼, the 斷杖, as it is seen (docs/design/11 §13). PROTOTYPE.
+// Expedition Guild: 蒼穹聖扉 · 緘默之翼, the 斷杖, as it is seen (docs/design/11 §13).
 //
 // Its parts are items (egsf:broken_staff_part) drawn here one by one, because
 // each moves on its own. Three places:

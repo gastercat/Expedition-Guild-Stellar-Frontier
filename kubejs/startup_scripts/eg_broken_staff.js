@@ -1,4 +1,4 @@
-// Expedition Guild: hooks of the 斷杖 (docs/design/11 §13). PROTOTYPE, test branch only.
+// Expedition Guild: hooks of the 斷杖 (docs/design/11 §13).
 //
 // Rules and numbers are in server_scripts/eg_broken_staff.js, so /reload is enough
 // to change them. ForgeEvents exist in startup scripts only, so this file hands

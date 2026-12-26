@@ -1,5 +1,5 @@
 // Expedition Guild: what the 斷杖 looks like when its gate falls shut
-// (docs/design/11 §13). PROTOTYPE, test branch only.
+// (docs/design/11 §13).
 //
 // God Wand's camera looks at the doors until they meet, and hides the HUD, so the
 // blow itself was never seen (Project Maintainer, 2026-12-26: not heavy enough).
