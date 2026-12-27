@@ -110,7 +110,7 @@ hash = "8e7c2d182653ef5c61acf4f3f181cec2bfe0aad0ab393e4821aab8d53cfa6434"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "0c0e7a94df315fa3f5d7b89ba5b82c18d9d0941af7d34dcda0a6358e04d1fc81"
+hash = "bb448255aaf66692bf1a0f025c286802d88015d785ed211b2ac753acb01066ab"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -134,7 +134,7 @@ hash = "42c3e139d5f435a58524ad19e546d121a485006b4b7cd72e2a01304d5c93c7e2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/class_issue.snbt"
-hash = "8613faf4b3c2df5bb7b9663e0cefdb0140538ccd3df92fee37020ac4697f72e9"
+hash = "c4525db4b78b1f95a13a1d3ffa2ea1ee76e70cb01a64671b2419a7571d3e8b90"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/codex.snbt"
@@ -2354,7 +2354,7 @@ hash = "8ad35904d3cec03eb296a421e10b3d41add49cb2e163a3811a2020407c9577d4"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/repair_hammer.json"
-hash = "ab6508f240ebf1df5ea60a7a2a480b7e300b31748502a5f7575bfc5bfcf8c03f"
+hash = "01e6593eafbb69aa99afbd2702cbacb7f425f64b7aaa3fe2fab18522a72ccebb"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/thunder_bow_aim.json"
@@ -4973,8 +4973,16 @@ file = "kubejs/data/egsf/functions/quartermaster/ch4/vanguard.mcfunction"
 hash = "76f83a934eebadd513295c6b90ea3556c3583029582dcecf9b8bf8317bfb1b67"
 
 [[files]]
-file = "kubejs/data/egsf/functions/quartermaster/ch5/arcanist.mcfunction"
+file = "kubejs/data/egsf/functions/quartermaster/ch5/arcanist_cryomancer.mcfunction"
+hash = "f295ee4163ca89fd38830dead2f1ed1b3141b2e0538631f2083f03cbbf232f8a"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch5/arcanist_electromancer.mcfunction"
 hash = "3d0ab77b0c4755a6ff9d58392692d06458195a73eca54c953cf5b8818636e53e"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch5/arcanist_pyromancer.mcfunction"
+hash = "dac37fa23409ac778c8ad8eb117ff6b989268f45708771dcf0ef7ca127bd5060"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch5/gunner.mcfunction"
@@ -4986,7 +4994,7 @@ hash = "4846bb9c6ebeb4fb13f4583dadfe4d1c11e647cbbce0bde808bedcb75b56223a"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch6/arcanist.mcfunction"
-hash = "90e4e57093bda68b591cebc7ae76ec85874a1a858aeb2258a50ca91c6c280940"
+hash = "9174f5a40ae9bfa1d3a1e56d227939024f6e9c41162211b9816919dc95eed83b"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch6/gunner.mcfunction"
@@ -5926,7 +5934,7 @@ hash = "d394ea0d9c9212893c81231843b219a3192cae3a221597cd369a0a2f857bb2aa"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
-hash = "36501eba657f5b2ffd7843ec36f09a54ec0f793c7dd3f0b434fca9a8ef3fa647"
+hash = "ad757f1d22f0cca52d75dbfaa66086b37c254daaeb02aed69bc245bddbef9c9f"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_apprentice_codex.js"
@@ -6018,7 +6026,7 @@ hash = "ac697e100bcc441b9283bab055fd63d132442c8c1e7b3c39313196142b2ba46f"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_gear_anvil.js"
-hash = "4684696a658dec7ae045ec792ddbe23f4f3a696ade6c6e55514081c565fe3acd"
+hash = "c00b6179027fdac22ba12a0f944fa9c478a4b3f12d199986f6c6003a3dc01b6e"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_gear_sockets.js"
@@ -6135,6 +6143,10 @@ hash = "c9e70d38d7d60f3f499acb7dd4b8b544548766bfa108a8632c3dba6e844d966b"
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_wheel.js"
 hash = "c3511838adcf14c6bdfc862ded933f50ab70a5adbdc95760f6bd29b83fc74d9d"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_war_cry_hold.js"
+hash = "dd67a95d80cb5cc706caa49d1dfa85eceb08cd9c43952ec4bce91eab69f9a1e9"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weak_point_vulnerability.js"

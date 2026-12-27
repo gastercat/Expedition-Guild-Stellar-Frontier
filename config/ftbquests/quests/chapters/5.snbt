@@ -474,7 +474,7 @@
 		y: 2.4d
 	}, {
 		dependencies: ["5A00000000000001"]
-		description: ["雷暴要配雷系法袍才夠看。奧術院把壓箱的雷系法袍拿出來了，穿上之後雷系法術更強。交 4 個裂隙通量。", "鐵片的事也順便回報一下：還是卡在同一個字。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
+		description: ["奧術院把衣櫃打開了：火系、冰系、雷系，再挑一套。穿哪一系，那一系的法術就更強。接下來要學的雷暴是雷系，想把它打痛就挑雷系；已經有了就換一系，別拿兩件一樣的回家。交 4 個裂隙通量。", "鐵片的事也順便回報一下：還是卡在同一個字。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "irons_spellbooks:electromancer_chestplate"
 		id: "5A00000000000027"
 		shape: "circle"
@@ -492,7 +492,7 @@
 			title: "交出 4 個裂隙通量"
 			type: "item"
 		}]
-		title: "奧術院：雷系法袍"
+		title: "奧術院：第二套法袍"
 		x: 0.0d
 		y: 2.4d
 	}, {
@@ -679,10 +679,26 @@
 					type: "command"
 				}, {
 					auto: "disabled"
-					command: "function egsf:quartermaster/ch5/arcanist"
+					command: "function egsf:quartermaster/ch5/arcanist_pyromancer"
 					elevate_perms: true
 					icon: "egsf:corona_judgment"
 					id: "6E0000000000057D"
+					title: "奧術師：火系法袍與日冕聖裁"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch5/arcanist_cryomancer"
+					elevate_perms: true
+					icon: "egsf:corona_judgment"
+					id: "6E00000000000601"
+					title: "奧術師：冰系法袍與日冕聖裁"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:quartermaster/ch5/arcanist_electromancer"
+					elevate_perms: true
+					icon: "egsf:corona_judgment"
+					id: "6E00000000000602"
 					title: "奧術師：雷系法袍與日冕聖裁"
 					type: "command"
 				}]

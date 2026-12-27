@@ -17,6 +17,12 @@
 // iron golem turned to it and swung back and forth. So every taunted mob is
 // kept in activeTaunts and its target is set back to the Vanguard every tick.
 //
+// That comes after the mob has moved, and some choose anew in the middle of
+// it: Iron's fire boss (Tyros, the stolen arms of Ch5) turns to somebody else
+// again and again while several people hit him (MomentHurtByTargetGoal) and
+// strikes in the same tick (playtest, 2026-12-28). So a change of target is also
+// caught while it happens: startup_scripts/eg_war_cry_hold.js asks EG_TAUNT_HOLD.
+//
 // Sources (kubejs-forge-2001.6.5-build.26, read with javap):
 // - ItemEvents.rightClicked -> item/ItemClickedEventJS (getEntity, getHand,
 //   getItem). Forge's RightClickItem fires after the vanilla cooldown check in
@@ -159,6 +165,14 @@ function holdTaunt(taunt) {
   groundFlyer(taunt.mob)
   pullFlyer(taunt)
   return true
+}
+
+// Who a mob has to go for, or null when it may choose.
+global.EG_TAUNT_HOLD = mob => {
+  if (activeTaunts.length === 0) return null
+  const id = mob.getId()
+  const taunt = activeTaunts.find(t => t.mob.getId() === id)
+  return taunt && taunt.ticksLeft > 0 && taunt.player.isAlive() ? taunt.player : null
 }
 
 function tickTaunts() {

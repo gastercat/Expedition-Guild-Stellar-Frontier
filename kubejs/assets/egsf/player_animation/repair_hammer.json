@@ -1,4 +1,5 @@
 {
+  "version": 3,
   "name": "repair_hammer",
   "author": "Expedition Guild",
   "description": "Made by scripts/art/build_repair_scene.py. The blows land at ticks 12, 19 and 26.",

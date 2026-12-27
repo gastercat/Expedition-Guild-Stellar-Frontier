@@ -856,10 +856,17 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 
 2026-12-10 寫在 `kubejs/client_scripts/eg_thunder_bow_aim.js`，Project Maintainer 遊戲內確認（#217：拉雷弦時第三人稱的手臂姿勢正確，放開就恢復）。來源是 player-animation-lib-forge-1.0.2-rc1+1.20 的 javap。
 
+- **動作檔最上層要寫 `"version": 3`，`torso` 才是軀幹，位移單位是像素。** 沒寫（或小於 3）時 `torso` 會被當成 `body`：整個人一起轉，位移單位是格，`z: -6` 就是往前 6 格（player-animation-lib 1.0.2 `AnimationJson`，2026-12-28 維修台的錘擊動作踩到，本機 client 確認）。變形神兵與雷弦的動作檔沒有寫版本，是照 `body` 的效果調好的，不要只補版本號。
 - 動作檔放在 `kubejs/assets/<ns>/player_animation/<檔名>.json`。id 是 `<ns>:<檔案裡 "name" 的小寫>`，不是檔名。格式是 emote JSON：`emote.moves` 每一格寫 `tick`、`easing`，加上身體部位（`rightArm`、`leftArm`、`torso`、`head`、`rightLeg`、`leftLeg`）的 `pitch`／`yaw`／`roll`／`x`／`y`／`z`。`degrees: false` 時角度用弧度。
 - 播放：`PlayerAnimationAccess.getPlayerAnimLayer(player).addAnimLayer(優先度, new ModifierLayer())`，每個玩家只加一次。要播時 `layer.setAnimation(new KeyframeAnimationPlayer(PlayerAnimationRegistry.getAnimation(id)))`，停的時候 `setAnimation(null)`。
 - 「每個玩家只加一次」要用 `getPlayerAnimLayer(player)` 回傳的 `AnimationStack` 當 `WeakHashMap` 的鑰匙，不要用玩家。`Entity#equals` 只比 ID，重生後的玩家沿用舊 ID（1.20.1 javap），會拿到舊身體上的動作層，動作不見又沒有錯誤訊息。
 - 只在 client 發生，`ClientEvents.tick` 裡把 `player.level.getPlayers()` 每個人都檢查一次，其他玩家的動作才看得到。不要寫 `level.players()`：KubeJS 的 `getPlayers()` 讓 `players` 變成清單，呼叫它會丟 `TypeError`，姿勢不會播（#321 修正，2026-12-20 Project Maintainer 遊戲內確認；CI 的 `check_kubejs_rhino.py` 會檢查）。dedicated server 不載入 client script，本機驗證看不到。
+
+## 讓怪物不能換目標（KubeJS startup script）
+
+2026-12-28 本機 server 確認（`eg_war_cry_hold.js`）：`LivingChangeTargetEvent` 的 `setNewTarget(玩家)` 在怪物換目標的當下就改掉。只在每 tick 結束時 `setTarget` 不夠，有些 Boss 在同一 tick 裡換了目標就出手（Iron's 的提洛斯：三隻鐵巨人圍毆時，打在前鋒身上的比例從 11% 變成 72%）。
+
+- startup script 要呼叫 server script 的函式時，用 `global.<名稱>` 傳。**`global` 裡的值不能設成 `null`**：Rhino 讀到會丟 Java 的 `NullPointerException`，JS 的 `try/catch` 接不住，server 直接 crash。不要用時改成回傳 `null` 的函式。
 
 ## 鏡頭運鏡與取代 HUD 的介面（KubeJS）
 
