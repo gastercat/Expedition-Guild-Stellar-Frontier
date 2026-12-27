@@ -585,9 +585,9 @@ item: {
 - 格子開了，模型也要配合（TaCZ 1.2.0 `BedrockGunModel`，2026-12-09 Yoi 遊戲內發現，日冕軍令）：
   - 配件掛在 `<類型>_pos` 骨骼上（`grip_pos`、`stock_pos` 等），改裝畫面的鏡頭是 `refit_<類型>_view`。
   - 裝上配件時，會藏起名字是 `<類型>_default` 的骨骼（例如 `muzzle_default`、`stock_default`）。原本的零件沒照這個命名，就會跟新配件疊在一起。
-  - 擴充彈匣會把 `mag_standard` 換成 `mag_extended_1`～`3`。模型沒有這些骨骼時，彈匣會消失。複製時要連子骨骼一起：SCAR-H 的 `mag_standard` 是空的，方塊都在子骨骼 `magazine2`，只複製那一根，彈匣一樣會消失（2026-12-10 Yoi 遊戲內發現並確認修好，蒼雷天威 · 霆鳴）。
+  - 擴充彈匣會把 `mag_standard` 換成 `mag_extended_1`～`3`。模型沒有這些骨骼時，彈匣會消失。複製時要連子骨骼一起：SCAR-H 的 `mag_standard` 是空的，方塊都在子骨骼 `magazine2`，只複製那一根，彈匣一樣會消失（2026-12-10 Yoi 遊戲內發現並確認修好，紫電神諭 · 霆鳴）。
   - 狀態機會依擴充等級播 `reload_*_xmag_<等級>`，動畫檔裡沒有這些動畫就換不了彈。Daffa's 的 `ak47_state_machine` 就是這樣。
-  - 別的槍包模型缺了這些，就照 `scripts/art/build_thunder_models.py` 的做法，從 jar 產生公會自己的模型和狀態機。狀態機放在 `assets/<ns>/scripts/<id>.lua`，`display` 用 `"state_machine": "<ns>:<id>"` 指定。
+  - 別的槍包模型缺了這些，就照 `scripts/art/build_stolen_arms_models.py` 的做法，從 jar 產生公會自己的模型和狀態機。狀態機放在 `assets/<ns>/scripts/<id>.lua`，`display` 用 `"state_machine": "<ns>:<id>"` 指定。
 - **材質可以換成更大的尺寸**：UV 的單位是模型 `description` 的 `texture_width`，不是像素。`makten_geo` 宣告 128、原材質 512，重畫成 1024 時每個 UV 單位就是 8 像素，模型不用改。重畫前先看這個值，不要假設 1 單位等於 1 像素（2026-12-14，`scripts/art/build_stolen_arms_guns.py`；**遊戲內還沒確認**）。
 - **display 可以引用別的槍包的資源**（例如 `"model": "daffas_arsenal:gun/aksopmod_geo"`），槍包共用同一個資源命名空間。只換 `texture`、`lod.texture`、`slot` 就能做一把換色的槍，不用複製模型。
 - 子彈的鍵（`BulletData`）：`life`、`bullet_amount`、`damage`、`extra_damage`（`armor_ignore`、`head_shot_multiplier`、`damage_adjust`）、`speed`、`gravity`、`knockback`、`friction`、`pierce`、`ignite`、`ignite_entity_time`、`tracer_count_interval`、`explosion`。`ignite` 可以是布林值，或 `{ "entity": true, "block": false }`。 `ignite_entity_time` 的單位是秒（`EntityKineticBullet` 把它傳給 `Entity#setSecondsOnFire`），沒寫時是 2。
@@ -803,7 +803,7 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 
 ## KubeJS 命中觸發的武器特效（`EntityEvents.hurt`）
 
-2026-12-10 Project Maintainer 遊戲內確認（`kubejs/server_scripts/eg_thunder_guns.js`）：登記成銃士後，蒼雷天威 · 霆鳴的子彈命中會放出連鎖閃電，蒼雷天威 · 雷弦的箭命中會劈下一道雷，雷弦的箭傷害 ×6（`EntityEvents.spawned` 加 `setBaseDamage`，#216）。
+2026-12-10 Project Maintainer 遊戲內確認（`kubejs/server_scripts/eg_thunder_guns.js`）：登記成銃士後，紫電神諭 · 霆鳴的子彈命中會放出連鎖閃電，紫電神諭 · 雷弦的箭命中會劈下一道雷，雷弦的箭傷害 ×6（`EntityEvents.spawned` 加 `setBaseDamage`，#216）。
 
 - 判斷武器打中：`event.getSource().getActual()` 是玩家，`getImmediate()` 是投射物，`String(getImmediate().getType())` 是 `tacz:bullet` 或 `minecraft:arrow`。要求有投射物，法術自己打出的傷害就不會再觸發一次。TaCZ 的子彈傷害來源也是這樣組的（`EntityKineticBullet#createDamageSources`，javap）。
 - 特效延後 1 tick（`server.scheduleInTicks(1, ...)`），並先把目標的 `invulnerableTime` 設成 0，不然剛被子彈或箭打中的無敵時間會吃掉追加的傷害。
@@ -833,6 +833,24 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 模型的 `display` 縮放是以模型中心為準。握的地方不在中心時，放大會讓它離開手，平移要依旋轉後的位置補回去（`build_thunder_bow.py` 的 `keep_grip`）。旋轉的順序照 `ItemTransform`：`rotationXYZ` = Rx·Ry·Rz。
 - 模型方塊的 `from`／`to` 每個座標都要在 -16 到 32 之間，旋轉角度只能是 -45、-22.5、0、22.5、45。超出範圍時整個模型檔會被拒絕（`'from' specifier exceeds the allowed boundaries`），物品變成紫黑方塊；dedicated server 不載入模型，本機驗證看不到。2026-12-10 冰龍鋼法器的杖尾放到 y -17 就是這樣，`build_frost_staff.py` 現在會先檢查。
 - 每個 override 的模型可以有自己的 `display`。拉弓的模型可以換一個手持角度，例如拉弓時把弓打橫（`DISPLAY_DRAWN`，2026-12-10 Project Maintainer 遊戲內確認，#217）。
+
+2026-12-27 本機 client 確認（雷弦重做）：
+
+- override 的模型可以是 Forge 的 OBJ（`"loader": "forge:obj"`），`pull` 可以切成十段以上，每段一個模型。
+- 一個 `.mtl` 裡的材質可以用不同的貼圖，其中一張可以是逐格貼圖。
+
+## 畫在世界裡的箭矢特效與 TaCZ 槍的光澤（KubeJS client script）
+
+2026-12-27 本機 client 確認（`eg_thunder_arrow.js`、`eg_thunder_glint.js`）。
+
+- `RenderType.lightning()` 是相加混色，紫色在草地上變灰、在天空前變白。要看得出顏色，用 `RenderType.debugQuads()` 畫底色，只有中間的亮線用 `lightning()`。兩種要先後畫，拿第二個 buffer 會結束第一個。
+- 不想讓原版的箭被畫出來：每一幀在 `AFTER_SKY` 把它的 `BoundingBox` 設成沒有大小。
+- 拿掉某個音效：`PlaySoundEvent` 的 `setSound(null)`。
+- TaCZ 的骨骼可以掛工作：`BedrockGunModel#setFunctionalRenderer(骨骼, part => { model.delegateRender((pose, buffer, context, light, overlay) => ...); return null })`。直接回傳 JS 函式會轉型失敗，要回傳 `null`，工作交給 `delegateRender`。
+- 花紋的移動方向可以自己定：光澤的 `RenderType` 呼叫 `setupRenderState()` 之後，再用 `RenderSystem.setTextureMatrix(...)` 換成自己的矩陣。`design` 可以指向自己的灰階貼圖（`egsf:textures/glint/<名稱>.png`）（2026-12-28 本機 client 確認）。
+- 讀貼圖用 `NativeImage.read(resource.open())`，它會自己關檔。在 script 裡呼叫那個 stream 的 `close()` 會丟 `IllegalAccessException`（同上）。
+- client script 只在開遊戲時載入，重新載入材質包（F3+T）不會重讀。
+- 實體的上下角度用 `getPitch()`，`getXRot` 在 KubeJS 找不到。
 
 ## playerAnimator 的玩家動作（KubeJS client script）
 

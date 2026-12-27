@@ -9,12 +9,12 @@
 | 槍 | 開的槽 | script |
 | --- | --- | --- |
 | 日冕軍令 · 貫日（骨骼來自 `aksopmod`，模型自己做） | 全開 | `scripts/art/build_corona_gun.py` |
-| 蒼雷天威 · 霆鳴（`scarhahaha`） | 全開 | `scripts/art/build_thunder_models.py` |
-| 蒼雷天威 · 天罰（`wawan2000`） | 瞄具、槍口、擴容彈匣 | 同上 |
-| 熔獄機樞 · 轟鳴（`migraine3`） | 瞄具、槍口、雷射、擴容彈匣 | 同上 |
+| 紫電神諭 · 霆鳴（骨骼來自 `scarhahaha`，模型自己做） | 全開 | `scripts/art/build_thunder_guns.py` |
+| 紫電神諭 · 天罰（骨骼來自 `hk417`，模型自己做） | 瞄具（自帶一支）、槍口、擴容彈匣 | 同上 |
+| 熔獄機樞 · 轟鳴（`migraine3`） | 瞄具、槍口、雷射、擴容彈匣 | `scripts/art/build_stolen_arms_models.py` |
 | 燼魂雙誓 · 叛焰（`makten`，雙持） | 瞄具、雷射、擴容彈匣 | 同上，瞄具和雷射的掛點是新加的（`add`），只掛右手那把 |
 
-新的槍從 `build_thunder_models.py` 開始，在 `GUNS` 加一項。
+新的槍從 `build_stolen_arms_models.py` 開始，在 `GUNS` 加一項。
 
 ## 1. 原槍開了哪些槽
 

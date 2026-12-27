@@ -25,7 +25,7 @@ PACK = ROOT / 'tacz/egsf_armory/assets/egsf'
 ART = ROOT / '.claude/art-briefs/era_guns'
 HANDS = ('lefthand_pos', 'righthand_pos')
 LAST = ('glass', 'fx_pulse', 'sight', 'front_illuminated', 'rear_illuminated', 'night_illuminated', 'fx_tube', 'fx_heart', 'fx_stone', 'fx_ring', 'fx_halo', 'fx_pane', 'fx_charge',
-        'fx_illuminated', 'fx_star', 'fx_flash')      # the order light is drawn in
+        'fx_illuminated', 'fx_coil', 'fx_arc', 'fx_star', 'fx_flash')      # the order light is drawn in
 X, Y, Z = np.eye(3)
 
 
@@ -334,6 +334,10 @@ def attachment(name, kit, origin, parents, far=False):
     """A scope of its own. origin: y and z of the gun's scope_pos, which is the
     zero of an attachment. parents: bone -> (parent, y, z of its pivot)."""
     sheet = kit.g.sheet.pack()
+    if not sheet[0, 0, 3]:                              # TaCZ opens the picture with a disc that has no place on the sheet: it takes the first texel, and nothing opens if that is clear
+        kit.g.sheet.put(np.full((max(p.shape[0] for p, _ in kit.g.sheet.seen.values()) + 1, 1, 4), 255, 'uint8'))
+        sheet = kit.g.sheet.pack()
+        assert sheet[0, 0, 3]
     parts, move = kit.g.cubes(), np.array([0, *origin])
     less = lambda p: [round(float(v), 4) for v in np.array(p) - move]
     bones = []

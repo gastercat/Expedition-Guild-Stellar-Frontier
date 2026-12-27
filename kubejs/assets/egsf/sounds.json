@@ -73,5 +73,34 @@
     "sounds": [
       "egsf:broken_staff/sleep"
     ]
+  },
+  "thunder_bow.shoot": {
+    "sounds": [
+      "egsf:thunder_bow/shoot_0",
+      "egsf:thunder_bow/shoot_1",
+      "egsf:thunder_bow/shoot_2"
+    ]
+  },
+  "thunder_bow.full": {
+    "sounds": [
+      "egsf:thunder_bow/full_0",
+      "egsf:thunder_bow/full_1",
+      "egsf:thunder_bow/full_2"
+    ]
+  },
+  "thunder_bow.draw": {
+    "sounds": [
+      "egsf:thunder_bow/draw"
+    ]
+  },
+  "thunder_bow.ready": {
+    "sounds": [
+      "egsf:thunder_bow/ready"
+    ]
+  },
+  "thunder_bow.hit": {
+    "sounds": [
+      "egsf:thunder_bow/hit"
+    ]
   }
 }

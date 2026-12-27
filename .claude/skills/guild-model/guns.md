@@ -51,6 +51,11 @@ python3 scripts/art/build_era_guns.py <daffas_arsenal jar> <helldivers zip> gale
 
 天衡的鏡是獨立的配件（`equipoise_scope`）。需要的骨骼：`scope_body`、`ocular_ring`、`ocular`（鏡內畫面的範圍）、`division`（刻度，放在眼睛前方很遠的地方）、`scope_view`（眼睛的位置）。槍的 data 用 `builtin_attachments` 登記，配件標籤也要加。**發槍時要直接裝在 NBT 的 `AttachmentSCOPE`**，只靠內建的話倍率切不動，因為 TaCZ 把倍率記在裝上去的配件裡。
 
+瞄準時鏡面一片黑，先檢查兩件事：
+
+- **貼圖最左上角的那一點要不透明。** TaCZ 用一個沒有貼圖座標的圓打開鏡面，取到的就是那一點，透明就打不開。`era_gun.attachment` 會自動補。
+- 鏡筒裡不能有零件穿過中間，`slab` 要加 `low`，大於鏡筒半徑。
+
 ## 5. 聲音與火光
 
 - 純合成的槍聲像玩具。用授權允許改作的真實槍聲當底，再疊自己的聲音。TaCZ 預設槍包是 CC BY-NC-ND，**不能改**。
@@ -62,3 +67,13 @@ python3 scripts/art/build_era_guns.py <daffas_arsenal jar> <helldivers zip> gale
 ## 6. 進遊戲要看的
 
 除了 `SKILL.md` 第 3 節，再加上：三級擴容彈匣、裝滿配件、裝上別支瞄具時原本的準星有沒有藏起來、換彈時彈匣跟著手走、側面（用 `item_display` 放在面前）。
+
+## 7. 光澤（Glint & Glamour）
+
+TaCZ 自己畫槍，不看物品的光澤，NBT 寫 `customglint` 沒有用。霆鳴與天罰用 [`eg_thunder_glint.js`](../../../kubejs/client_scripts/eg_thunder_glint.js) 把槍身用光澤的畫法再畫一次。只畫槍管和深色槍身，光從槍口往槍托流；水晶、金邊、龍、握把、彈匣和槍托都不加，整把都有會像包了一層膜（Yoi 2026-12-28 決定）。要幫別的槍加：
+
+1. 產生器在槍身底下加一個空的骨骼 `egsf_glint`（`build_thunder_guns.py` 的 `finish`），並把要發光的零件放進 `egsf_body`（同一支的 `Thunder.carries`）。
+2. 把槍的 id 加進 `TG_GUNS`。
+3. 花紋由 `currents()` 產生，左邊是槍口、可以左右上下接續；長度與速度在 `TG_FLOW`。
+
+花紋照位置貼上去，不照槍的貼圖座標，不然每個小面各自一塊，花紋會碎掉。小面是方形，斜邊以外是透明的貼圖，光澤不知道哪裡透明，所以要先照貼圖裁成一條一條，否則光會浮在槍外面。舊的槍也會有，不用重發。

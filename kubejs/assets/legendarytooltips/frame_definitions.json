@@ -21,9 +21,9 @@
 		{
 			"image": "egsf:textures/gui/tooltip_frames_forged.png",
 			"index": 1,
-			"startColor": "4_#7A4DFF_#F2FBFF",
-			"endColor": "4_#5CE1FF_#7A4DFF",
-			"bgColor": "#F00A0C1E",
+			"startColor": "4_#8E45FF_#FAF0FF",
+			"endColor": "4_#FFC568_#8E45FF",
+			"bgColor": "#F0100A1E",
 			"priority": 5,
 			"selectors": ["&GunId=egsf:thunder_assault", "&GunId=egsf:thunder_marksman", "&EgGear=thunder_bow"]
 		},
