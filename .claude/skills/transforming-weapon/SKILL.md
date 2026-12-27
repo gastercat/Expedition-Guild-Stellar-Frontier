@@ -5,7 +5,7 @@ description: 新增或修改 EG:SF 前鋒的「變形神兵」（永晝、碎星
 
 # /transforming-weapon
 
-一把會變形的武器，所有型態共用同一組零件。規則以 [`AGENTS.md`](../../../AGENTS.md) 為準，設計決定以 [`11`](../../../docs/design/11_EGSF_Guild_Arsenal.md) §2 為準，KubeJS 寫法照 [`/kubejs`](../kubejs/SKILL.md)。一般的單一武器外觀用 [`/weapon-model`](../weapon-model/SKILL.md)，不用這份。
+一把會變形的武器，所有型態共用同一組零件。規則以 [`AGENTS.md`](../../../AGENTS.md) 為準，設計決定以 [`11`](../../../docs/design/11_EGSF_Guild_Arsenal.md) §2 為準，KubeJS 寫法照 [`/kubejs`](../kubejs/SKILL.md)。一般的單一武器外觀用 [`/guild-model`](../guild-model/SKILL.md)，不用這份。配色與分量照 [`ART_STYLE.md`](../../../docs/design/ART_STYLE.md)。
 
 **目前狀態**：武器、配置台與技能都已實作，進度與測試狀態以 [`PROGRESS.md`](../../../PROGRESS.md) 和 `11` §2 為準。測試可以用 `/egsf_vanguard step <1-8>` 直接跳，或用 `/egsf_form <工作>` 照任務的規則走；兩個都只能由玩家（OP）在遊戲裡打，不能從 RCON 送。
 
@@ -81,7 +81,7 @@ python3 scripts/art/build_triform.py .claude/art-briefs/vanguard_triform_forms.w
 - 右鍵用 `ItemEvents.rightClicked`，再交給 `skCast(玩家, 物品, 動作名, 冷卻, 打擊)`。它會上冷卻、通知附近的 client 播動作，並在第 10 tick 確認武器沒換才出手。
 - 新技能要在 `SK_BUSY` 填動作長度，這段時間不能切換型態。數值集中在檔案頂端的常數。
 - **有兩招的型態（碎星的格擋與橫掃）不能把冷卻放在自己身上**：原版不讓冷卻中的物品被使用，連格擋一起擋掉。冷卻改掛在替身物品上（startup 的 `EG_FORM_COOLDOWN_ITEM`），輪盤與切換鎖都讀它；KubeJS 的劍用 `useAnimation('block')` 只拿得到姿勢，擋傷害要自己在 `EntityEvents.hurt` 取消（`skGuardHit`）。格擋自己的冷卻由 startup 的 `use` 回傳 false 擋下，client 與 server 都會問，畫面才不會對不上。
-- 要幫技能加刀光，動作定案後照 [`/slash-effect`](../slash-effect/SKILL.md)。
+- 要幫技能加刀光，動作定案後照 `/guild-fx` 的 [`slash.md`](../guild-fx/slash.md)。
 - 同一個型態有第二招時（晨昏絕響），冷卻記在玩家狀態裡，不要搶物品冷卻。
 - 假玩家對所有傷害免疫，受傷事件不會觸發；探針直接呼叫判定函式（`zz_guard.js`）。
 - 每一招要在「存充能、花充能、控場」裡有明確的位置，不要跟現有的重複：

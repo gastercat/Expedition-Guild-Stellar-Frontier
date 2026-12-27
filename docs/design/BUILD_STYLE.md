@@ -6,7 +6,7 @@ Project Maintainer 2026-12-22 決定：新建築都以下面兩張預覽圖為�
 
 ![公會聚落分區與名稱](references/guild_settlement_labeled.webp)
 
-這些規則只約束 pack 提供的藍圖，玩家自己蓋的建築不受限制。
+武器、方塊、介面與特效的外觀照 [`ART_STYLE.md`](ART_STYLE.md)。這些規則只約束 pack 提供的藍圖，玩家自己蓋的建築不受限制。
 
 ## 1. 共同語言
 

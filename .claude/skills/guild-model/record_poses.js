@@ -1,6 +1,6 @@
 // Runs the real client script of 墜星 with a fake game, and writes where each
 // part is in every frame: [[[part, 4x4 matrix by rows], ...], ...]. From the
-// root of the repo:  node .claude/skills/obj-model/record_poses.js poses.json
+// root of the repo:  node .claude/skills/guild-model/record_poses.js poses.json
 // Blocks, muzzle at +z; the half turn that flPart gives the model is in them.
 // For another model change the paths, the parts and go().
 const fs=require('fs'),vm=require('vm');

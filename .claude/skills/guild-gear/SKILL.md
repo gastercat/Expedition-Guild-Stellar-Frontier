@@ -14,7 +14,7 @@ description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色
 | 裝備 | 做法 | 檔案 |
 | --- | --- | --- |
 | 日冕聖裁 · 焚天（奧術師 Ch5 法杖，`egsf:corona_judgment`） | KubeJS 註冊的物品，自己的 3D 模型 | `kubejs/startup_scripts/eg_corona_staff.js`、`scripts/art/build_corona_staff.py` |
-| 霜淵聖諭 · 凜冬（奧術師 Ch6 法杖，`egsf:ice_dragonsteel_staff`） | 同上。**外觀的標準**，新武器照它做（[`/weapon-model`](../weapon-model/SKILL.md)） | `kubejs/startup_scripts/eg_frost_staff.js`、`scripts/art/build_frost_staff.py` |
+| 霜淵聖諭 · 凜冬（奧術師 Ch6 法杖，`egsf:ice_dragonsteel_staff`） | 同上。**方塊模型的標準**，用方塊做的新武器照它（`/guild-model` 的 [`boxes.md`](../guild-model/boxes.md)） | `kubejs/startup_scripts/eg_frost_staff.js`、`scripts/art/build_frost_staff.py` |
 | 日冕軍令 · 貫日（銃士 Ch5 步槍，`egsf:corona_decree`） | EGSF 自己的 TaCZ 槍包，引用 Daffa's Arsenal 的模型，只換材質和子彈 | `tacz/egsf_armory/`、`scripts/art/build_corona_decree.py`、`scripts/art/tacz_geo.py` |
 | 蒼雷天威 · 霆鳴、天罰（銃士 Ch6，`egsf:thunder_assault`、`egsf:thunder_marksman`） | 同一個槍包，自己的模型與狀態機（多開配件槽），特效寫在 KubeJS | `scripts/art/build_thunder_guns.py`、`scripts/art/build_thunder_models.py`、`kubejs/server_scripts/eg_thunder_guns.js` |
 | 燼魂雙誓 · 叛焰、熔獄機樞 · 轟鳴（銃士，失竊軍械打造，`egsf:dual_mac10`、`egsf:mg3`） | 同上，材質從設計圖投影到模型上。不是神裝，沒有特效，用可重複的任務收材料打造 | `scripts/art/build_stolen_arms_guns.py`、`scripts/art/build_thunder_models.py`、`scripts/build_stolen_arms.py` |
@@ -38,14 +38,14 @@ description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色
 
 ## 3. 美術
 
-法杖、劍、弓的模型照 [`/weapon-model`](../weapon-model/SKILL.md) 做，統一用凜冬的解析度。下面是共通的流程和槍的部分。
+外觀照 [`ART_STYLE.md`](../../../docs/design/ART_STYLE.md)，模型照 [`/guild-model`](../guild-model/SKILL.md) 做。下面只補槍包換材質的部分。
 
 1. Yoi 用 GPT 畫概念圖。Claude 先寫一份需求單給 GPT：主題、色票（hex）、哪些部分被模型固定不能改（例如槍的輪廓）、要避免的元素。
 2. Claude 寫 `scripts/art/build_<id>.py` 產生所有圖檔（模型、材質、物品欄圖示），預覽輸出到 scratchpad。**不要手改產生出來的檔案**，要改就改 script 再跑一次。
 3. 一次給 Yoi 兩三個版本並排比較，Yoi 挑完把參數定在 script 裡，再確認輸出和挑中的版本一樣。
 4. TaCZ 的模型是幾百個小方塊，UV 碎成上千塊，所以花紋要用「立體材質」：把每個 texel 換回它在模型上的 3D 位置，在那裡算花紋，相鄰的面才會接得起來。讀模型、旋轉方向的陷阱都寫在 `scripts/art/tacz_geo.py` 的 docstring。
 
-要跟一般附魔的物品分得出來時，照 [`/glint`](../glint/SKILL.md) 加自訂光澤。槍要多開配件槽時，照 [`/gun-attachments`](../gun-attachments/SKILL.md)。
+要跟一般附魔的物品分得出來時，照 `/guild-fx` 的 [`glint.md`](../guild-fx/glint.md) 加自訂光澤。槍要多開配件槽時，照 `/guild-model` 的 [`attachments.md`](../guild-model/attachments.md)。
 
 名稱用烈陽金到熾焰紅這類漸層時，每個字一個顏色：一般 KubeJS 物品用 `formattedDisplayName`，法杖類型加進 `global.EG_STAFF_NAMES`，TaCZ 的槍在發槍指令的 `display.Name` 裡寫 JSON。lang 檔的名稱只能是單色。
 

@@ -1,12 +1,6 @@
----
-name: slash-effect
-description: 幫 EG:SF 的武器技能加「刀光」（沿著刀刃掃過、碎成絲消失的斬擊弧面）時使用：確認動作定案、從動作檔算出弧面、產生逐格貼圖、用離線預覽給 Project Maintainer 挑顏色、用 KubeJS 在世界裡畫出來，最後檢查並整理遊戲內測試步驟。也適用於調整晨昏絕響現有刀光的顏色、亮度、長短。
-argument-hint: [技能，例如 碎星橫掃；或要調整的地方]
----
+# 刀光
 
-# /slash-effect
-
-幫武器技能加刀光的操作步驟。規則以 [`AGENTS.md`](../../../AGENTS.md) 為準；在世界裡畫東西的寫法以 [`VERIFIED_FORMATS.md`](../../../docs/collaboration/VERIFIED_FORMATS.md) 的「在世界裡畫貼圖面（KubeJS）」為準；動作、技能與冷卻照 [`/transforming-weapon`](../transforming-weapon/SKILL.md)，script 陷阱照 [`/kubejs`](../kubejs/SKILL.md)。
+`/guild-fx` 的附檔，幫武器技能加刀光。在世界裡畫東西的寫法以 [`VERIFIED_FORMATS.md`](../../../docs/collaboration/VERIFIED_FORMATS.md) 的「在世界裡畫貼圖面（KubeJS）」為準；動作、技能與冷卻照 [`/transforming-weapon`](../transforming-weapon/SKILL.md)，script 陷阱照 [`/kubejs`](../kubejs/SKILL.md)。
 
 第一個實例是晨昏絕響（設計在 [`11`](../../../docs/design/11_EGSF_Guild_Arsenal.md) 的「晨昏絕響」，2026-12-23 單人遊戲內確認）。
 
@@ -28,7 +22,7 @@ argument-hint: [技能，例如 碎星橫掃；或要調整的地方]
 刀光從動作檔算出來，動作一改就要重做，所以**先請 Yoi 在遊戲裡確認動作，再做刀光**。刀光會放大動作的缺點：每刀都在同一個平面，加了刀光會更單調。先用預覽看：
 
 ```bash
-python3 .claude/skills/slash-effect/preview_slash.py <scratchpad>/a.png --move sweep --sheet 9 10 11 12
+python3 .claude/skills/guild-fx/preview_slash.py <scratchpad>/a.png --move sweep --sheet 9 10 11 12
 ```
 
 `--side` 改看側面，檢查腳步和劍尖有沒有插進地面。
@@ -73,8 +67,8 @@ python3 scripts/art/build_star_slash.py
 不用開遊戲就能挑顏色和手感，先做這步再碰 client：
 
 ```bash
-python3 .claude/skills/slash-effect/preview_slash.py <scratchpad>/real.gif --gif 1 66
-python3 .claude/skills/slash-effect/preview_slash.py <scratchpad>/slow.gif --gif 30 60 --slow 3
+python3 .claude/skills/guild-fx/preview_slash.py <scratchpad>/real.gif --gif 1 66
+python3 .claude/skills/guild-fx/preview_slash.py <scratchpad>/slow.gif --gif 30 60 --slow 3
 ```
 
 - 先用 `--sheet` 挑幾個 tick 自己看過，再畫 GIF。整招的 GIF 大約要一分鐘。

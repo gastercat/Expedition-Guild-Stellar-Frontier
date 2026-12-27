@@ -2,7 +2,7 @@
 
 Project Maintainer, 2026-12-13: every staff and custom weapon from now on uses
 the standard and resolution of 霜淵聖諭 · 凜冬. The steps around this file are
-in .claude/skills/weapon-model/SKILL.md; build_frost_staff.py is the example.
+in .claude/skills/guild-model/boxes.md; build_frost_staff.py is the example.
 
 The standard, kept by the code here:
 - D = 4 texels per model unit, so a 16-unit weapon part is 64 texels.
