@@ -794,7 +794,7 @@ Project Maintainer 的想法，參考附魔台的懸浮選項。模擬與本機 
 
 - **只存 `GunDisplayId`。** 花紋的 seed 與稀有度寫在產生 script 的清單，用外觀 ID 去查。同一件事不在 NBT 再記一次，才不會對不上。
 - 已經發出去的外觀 ID 不改、不重複使用。舊的淬火沒有這個欄位，維持原本的外觀。
-- 新增外觀只換 `texture`、`lod.texture` 與 `slot`，模型、動畫、狀態機照用現在的 [`corona_decree_tempered_display.json`](../../tacz/egsf_armory/assets/egsf/display/guns/corona_decree_tempered_display.json)。花紋由 [`build_corona_decree_tempered.py`](../../scripts/art/build_corona_decree_tempered.py) 換 seed 產生。
+- 新增外觀只換 `texture`、`lod.texture` 與 `slot`，模型、動畫、狀態機照用現在的 [`corona_decree_tempered_display.json`](../../tacz/egsf_armory/assets/egsf/display/guns/corona_decree_tempered_display.json)。貫日與淬火共用一個模型，兩張材質的排版相同，配色寫在 [`build_corona_gun.py`](../../scripts/art/build_corona_gun.py) 的 `LOOKS`，新外觀要照同樣的排版產生。
 
 已知與未知（2026-12-23 用 `javap` 查 pack 鎖定的 `tacz-forge-1.20.1-1.2.0-hotfix.jar`）：
 

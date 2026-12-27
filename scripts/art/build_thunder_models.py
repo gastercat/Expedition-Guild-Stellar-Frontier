@@ -4,7 +4,7 @@
 蒼雷天威 · 天罰 (egsf:thunder_marksman) uses `wawan2000` (CC BY-NC 4.0, by
 DaffaTheOne). The shipped guns only allow some slots. The Project Maintainer
 (2026-12-10) wanted every slot on the SCAR-H, as on 日冕軍令, and a muzzle and
-extended mag on the WA2000. The same fixes as build_corona_decree_model.py:
+extended mag on the WA2000. The same fixes 日冕軍令 · 貫日 needed while it borrowed a model:
 
 - extended mag: TaCZ swaps `mag_standard` for `mag_extended_<level>`, which
   neither model has, so the magazine would vanish. Three copies of
