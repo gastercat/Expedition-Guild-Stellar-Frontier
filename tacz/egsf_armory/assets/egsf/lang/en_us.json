@@ -1,5 +1,15 @@
 {
   "egsf.armory.name": "Expedition Guild Armory",
+  "egsf.gun.setting_out.name": "Setting Out",
+  "egsf.gun.setting_out.desc": "The first gun every recruit is handed. The barrel is bigger than their courage, which helps.",
+  "egsf.gun.gale.name": "Gale",
+  "egsf.gun.gale.desc": "The engineers put a small bottle of light in its side. The copper pipe gets hot; do not touch it.",
+  "egsf.gun.resound.name": "Resound",
+  "egsf.gun.resound.desc": "Pump it, fire it, and the whole corridor hears about it. The stone in the middle is not decoration, though the engineers cannot quite say what it does.",
+  "egsf.gun.vigil.name": "Vigil",
+  "egsf.gun.vigil.desc": "The guild's issue rifle, fired in bursts of three. The blue crystal on top glows all night; sentries say it keeps them awake.",
+  "egsf.gun.equipoise.name": "Equipoise",
+  "egsf.gun.equipoise.desc": "Issued to those who are about to face a dragon. Seen through its crystal, nothing is far away, only waiting.",
   "egsf.gun.corona_decree.name": "Corona Decree · Sunpiercer",
   "egsf.gun.corona_decree.desc": "An assault rifle the guild reforged with fire dragon bone. The lava in its cracks never cooled, and it does not stop once the trigger is held.",
   "egsf.gun.corona_decree_tempered.name": "Corona Decree · Tempered",
@@ -31,6 +41,7 @@
   "egsf.ammo.star_core.name": "Orbital Star Core",
   "egsf.attachment.supernova_prism.name": "Supernova Scatter Prism",
   "egsf.attachment.supernova_prism.desc": "Muzzle: splits the beam into a 50-block fan that sweeps whole crowds, weaker with distance.",
+  "egsf.attachment.equipoise_scope.name": "Equipoise Star-Crystal Scope",
   "egsf.attachment.recoil_wings.name": "Recoil-Vector Wings",
   "egsf.attachment.recoil_wings.desc": "Stock: firing downwards pushes you the other way, and the landing does not hurt.",
   "tacz.type.egsf_wonder.name": "§dAstral §bEngineering §eWonder"

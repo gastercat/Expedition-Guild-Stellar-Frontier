@@ -1,0 +1,113 @@
+{
+  "model": "egsf:gun/vigil_geo",
+  "texture": "egsf:gun/uv/vigil",
+  "lod": {
+    "model": "egsf:gun/vigil_lod_geo",
+    "texture": "egsf:gun/uv/vigil_lod"
+  },
+  "hud": "egsf:gun/hud/vigil",
+  "slot": "egsf:gun/slot/vigil",
+  "animation": "egsf:vigil",
+  "use_default_animation": "rifle",
+  "third_person_animation": "default",
+  "state_machine": "egsf:vigil_state_machine",
+  "default_animation": "daffas_arsenal:daffas_default_2",
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.59,
+        0.59,
+        0.59
+      ],
+      "ground": [
+        0.59,
+        0.59,
+        0.59
+      ],
+      "fixed": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "muzzle_flash": {
+    "texture": "egsf:flash/vigil",
+    "scale": 2.5
+  },
+  "iron_zoom": 1.5,
+  "zoom_model_fov": 60,
+  "shell": {
+    "initial_velocity": [
+      12,
+      6,
+      3
+    ],
+    "random_velocity": [
+      2,
+      2,
+      0.5
+    ],
+    "acceleration": [
+      0.0,
+      -20,
+      0.0
+    ],
+    "angular_velocity": [
+      720,
+      -2400,
+      180
+    ],
+    "living_time": 0.25
+  },
+  "sounds": {
+    "shoot": "egsf:vigil/shoot",
+    "shoot_3p": "egsf:vigil/shoot_3p",
+    "silence": "egsf:vigil/silence",
+    "silence_3p": "egsf:vigil/silence_3p",
+    "dry_fire": "tacz:dry_fire",
+    "fire_select": "tacz:fire_select",
+    "head_hit": "tacz:head_hit",
+    "flesh_hit": "tacz:flesh_hit",
+    "kill": "tacz:kill",
+    "melee_push": "tacz:melee_stock/melee_stock_01",
+    "melee_stock": "tacz:melee_stock/melee_stock_03"
+  },
+  "offhand_show": {
+    "pos": [
+      0,
+      19,
+      4
+    ],
+    "rotate": [
+      0,
+      0,
+      60
+    ],
+    "scale": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "hotbar_show": {
+    "0": {
+      "pos": [
+        0,
+        19,
+        3
+      ],
+      "rotate": [
+        -180,
+        0,
+        120
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "enable_transparency": true
+}

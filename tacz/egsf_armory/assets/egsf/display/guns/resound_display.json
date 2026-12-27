@@ -1,0 +1,111 @@
+{
+  "lod": {
+    "model": "egsf:gun/resound_lod_geo",
+    "texture": "egsf:gun/uv/resound_lod"
+  },
+  "model": "egsf:gun/resound_geo",
+  "texture": "egsf:gun/uv/resound",
+  "hud": "egsf:gun/hud/resound",
+  "slot": "egsf:gun/slot/resound",
+  "animation": "egsf:resound",
+  "use_default_animation": "rifle",
+  "third_person_animation": "default",
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.75,
+        0.75,
+        0.75
+      ],
+      "ground": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "fixed": [
+        1.2,
+        1.2,
+        1.2
+      ]
+    }
+  },
+  "state_machine": "egsf:resound_state_machine",
+  "state_machine_param": {
+    "bolt_shell_ejecting_time": 0.17,
+    "intro_shell_ejecting_time": 0.4
+  },
+  "muzzle_flash": {
+    "texture": "egsf:flash/resound",
+    "scale": 3.0
+  },
+  "sounds": {
+    "shoot": "egsf:resound/shoot",
+    "shoot_3p": "egsf:resound/shoot_3p",
+    "silence": "egsf:resound/silence",
+    "silence_3p": "egsf:resound/silence_3p",
+    "draw": "tacz:m4a1/m4a1_draw",
+    "put_away": "tacz:m4a1/m4a1_put_away",
+    "melee_push": "tacz:melee_stock/melee_stock_01",
+    "melee_stock": "tacz:melee_stock/melee_stock_02"
+  },
+  "shell": {
+    "initial_velocity": [
+      5,
+      2,
+      1
+    ],
+    "random_velocity": [
+      1,
+      1,
+      0.25
+    ],
+    "acceleration": [
+      0.0,
+      -10,
+      0.0
+    ],
+    "angular_velocity": [
+      360,
+      -1200,
+      90
+    ],
+    "living_time": 1.0
+  },
+  "offhand_show": {
+    "pos": [
+      -5,
+      13,
+      2
+    ],
+    "rotate": [
+      -90,
+      120,
+      -90
+    ],
+    "scale": [
+      0.65,
+      0.65,
+      0.65
+    ]
+  },
+  "hotbar_show": {
+    "0": {
+      "pos": [
+        -5,
+        13,
+        2
+      ],
+      "rotate": [
+        -90,
+        120,
+        -90
+      ],
+      "scale": [
+        0.65,
+        0.65,
+        0.65
+      ]
+    }
+  },
+  "enable_transparency": true
+}
