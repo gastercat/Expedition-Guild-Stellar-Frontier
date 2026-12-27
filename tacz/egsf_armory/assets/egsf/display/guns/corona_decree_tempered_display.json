@@ -2,12 +2,12 @@
   "model": "egsf:gun/corona_decree_geo",
   "texture": "egsf:gun/uv/corona_decree_tempered",
   "lod": {
-    "model": "egsf:gun/corona_decree_geo",
-    "texture": "egsf:gun/uv/corona_decree_tempered"
+    "model": "egsf:gun/corona_decree_lod_geo",
+    "texture": "egsf:gun/uv/corona_decree_tempered_lod"
   },
-  "hud": "daffas_arsenal:gun/hud/aksopmod",
+  "hud": "egsf:gun/hud/corona_decree_tempered",
   "slot": "egsf:gun/slot/corona_decree_tempered",
-  "animation": "daffas_arsenal:akas",
+  "animation": "egsf:corona_decree",
   "state_machine": "egsf:corona_decree_state_machine",
   "use_default_animation": "rifle",
   "default_animation": "daffas_arsenal:daffas_default_2",
@@ -33,7 +33,7 @@
   },
   "muzzle_flash": {
     "texture": "daffas_arsenal:flash/daffas_muzzle_flash_fire_old",
-    "scale": 2.5
+    "scale": 1.5
   },
   "iron_zoom": 1.5,
   "zoom_model_fov": 60,
@@ -108,5 +108,6 @@
         0.5
       ]
     }
-  }
+  },
+  "enable_transparency": true
 }

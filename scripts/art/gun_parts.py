@@ -14,7 +14,7 @@ from scipy import ndimage as nd
 
 from gun_mesh import NAMES, RAMPS, fill, flat, turned
 
-LEVEL = {'gold': .58, 'bronze': .55, 'silver': .56, 'copper': .55, 'wood': .6, 'navy': .47, 'steel': .56, 'glow': .5, 'iron': .5, 'dark': .35, 'amber': .5, 'cyan': .5, 'violet': .5}      # the tone of a face that looks sideways
+LEVEL = {'gold': .58, 'bronze': .55, 'silver': .56, 'copper': .55, 'wood': .6, 'navy': .47, 'steel': .56, 'glow': .5, 'iron': .5, 'dark': .35, 'amber': .5, 'cyan': .5, 'violet': .5, 'coal': .45, 'gem': .5}      # the tone of a face that looks sideways
 
 
 def tone(name, t):
@@ -69,7 +69,8 @@ def let_down(top, bottom, dx, dy):
 class Finish:
     """The surface of one part: what gun_mesh.Gun asks while it is .solid."""
 
-    def __init__(self, name, shade, grain):
+    def __init__(self, name, shade, grain, dye):
+        self.dye = dye                                  # (tone, x, y) -> colours
         self.name, self.shade, self.grain, self.level = name, shade, nd.uniform_filter1d(grain, 46, axis=1) * 9 if name == 'wood' else grain, LEVEL[name]
 
     def at(self, of, x, y):
@@ -81,16 +82,16 @@ class Finish:
         thick = nd.binary_opening(np.pad(on, ((4, 4), (0, 0))), np.ones((5, 1)))[4:-4]
         up, down = thick & ~np.roll(on, 1, 0), thick & ~np.roll(on, -1, 0)
         t = self.level + self.at(self.grain, x, y) + .2 * up - .14 * down
-        return tone(self.name, t) * self.at(self.shade, x, y)[..., None]
+        return self.dye(t, x, y) * self.at(self.shade, x, y)[..., None]
 
     def slant(self, x, y, normal, r):
         """r: 0 at the rim, 1 at the flat side."""
         up = normal[1] / np.linalg.norm(normal)
         t = self.level + .36 * up + self.at(self.grain, x, y) + (.12 if up > .2 else .03) * (r < 1 / max(2, r.shape[0]))
-        return tone(self.name, t) * self.at(self.shade, x, y)[..., None]
+        return self.dye(t, x, y) * self.at(self.shade, x, y)[..., None]
 
-    def wall(self, normal, n):
-        return tone(self.name, np.full((1, n), self.level + .4 * normal[1]))
+    def wall(self, normal, at):
+        return self.dye(np.full((1, len(at)), self.level + .4 * normal[1]), at[None, :, 0], at[None, :, 1])
 
 
 class Parts:
@@ -100,14 +101,19 @@ class Parts:
     def __init__(self, kit):
         self.kit, self.g, self.fine, self.list = kit, kit.g, kit.fine, []
 
-    def slab(self, material, half, slant, *outline, bone=None, low=0, holes=(), small=False, steps=1):
+    def slab(self, material, half, slant, *outline, bone=None, low=0, holes=(), small=False, steps=1, fade=None, fold=None):
         """slant: (pixels wide, units deep). Wider than the part: it becomes a
-        roof. low: only from there out, on both sides. small: not seen from afar."""
+        roof. low: only from there out, on both sides. small: not seen from afar.
+        fade: for dye(). fold: see gun_mesh.Gun."""
         outline = outline[0] if len(outline) == 1 else outline
         many = isinstance(outline, list)
         if self.fine or not small:
-            self.list.append(dict(material=material, half=half, slant=slant, low=low, bone=bone or self.kit.body, steps=steps if self.fine else 1,
+            self.list.append(dict(material=material, half=half, slant=slant, low=low, bone=bone or self.kit.body, fade=fade, fold=fold, steps=steps if self.fine else 1,
                                   shape=[np.array(p, float) for p in (outline if many else [outline])] + [np.array(h, float) for h in holes]))
+
+    def dye(self, material, t, x, y, fade=None):
+        """The colour of a tone at a place of the drawing; a gun may have its own."""
+        return tone(material, t)
 
     def band(self, material, half, slant, *points, **more):
         """A slab along a curve, see ribbon()."""
@@ -145,6 +151,10 @@ class Parts:
             return tone(material, LEVEL[material] + .36 * np.cos(up) + .14 * (edge < .05) * (up < 1.7))
         turned(self.g, bone or self.kit.body, self.g.point(0, y)[0], [(self.g.point(x, y)[1], r) for x, r in rings], sides if self.fine else max(6, sides // 3), paint, alpha)
 
+    def shadow(self, over, f):
+        """What stands higher throws it down on the rest."""
+        return nd.shift(nd.gaussian_filter(over, 4 * f), (3 * f, 0))
+
     def build(self):
         g = self.g
         h, w = g.d.gun.shape
@@ -157,8 +167,9 @@ class Parts:
         f = g.unit / 40
         for p in self.list:
             over = np.clip((high - p['half'] - .01) / .09, 0, 1)
-            shade = 1 - .5 * np.clip(1.5 * nd.shift(nd.gaussian_filter(over, 4 * f), (3 * f, 0)), 0, 1)
-            g.solid = Finish(p['material'], shade, grain)
+            shade = 1 - .5 * np.clip(1.5 * self.shadow(over, f), 0, 1)
+            g.solid = Finish(p['material'], shade, grain, lambda t, x, y, p=p: self.dye(p['material'], t, x, y, p['fade']))
+            g.fold = p['fold']
             wide, deep = p['slant']
             g.shape(p['bone'], p['shape'], p['half'], p['low'], wide * f, deep, steps=p['steps'])
-        g.solid = None
+        g.solid = g.fold = None

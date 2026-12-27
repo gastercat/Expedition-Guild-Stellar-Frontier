@@ -6,7 +6,7 @@ dragonsteel guns:
 
 Both models are Daffa's Arsenal by DaffaTheOne (CC BY-NC 4.0). This repaints
 their textures and writes them into our own TaCZ gun pack, tacz/egsf_armory.
-Patterns are solid textures, as in build_corona_decree.py: each texel is
+Patterns are solid textures, as in gun_repaint.py: each texel is
 mapped back to the 3D point it covers, so neighbouring UV islands match.
 
 Style (Project Maintainer, 2026-12-10, concept art by Gemini): storm-navy
@@ -25,7 +25,7 @@ import numpy as np
 from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tacz_geo as geo
-from build_corona_decree import hexc, ramp, fbm, surface_uv, side_view, slot_icon
+from gun_repaint import hexc, ramp, fbm, surface_uv, side_view, slot_icon
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / 'tacz/egsf_armory/assets/egsf/textures/gun'

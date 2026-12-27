@@ -187,10 +187,37 @@ class Sheet:
             at.update(x=x, y=y)
             x, row = x + w, max(row, h)
         height = 2 ** math.ceil(math.log2(y + row))
-        art = np.zeros((height, self.width, 4), 'uint8')
+        art = np.zeros((height, self.width, next(iter(self.seen.values()))[0].shape[2]), 'uint8')
         for patch, x, y in spots:
             art[y:y + patch.shape[0], x:x + patch.shape[1]] = patch
         return art
+
+
+class Twins(Sheet):
+    """Two looks of one model on sheets with the same layout. Build the gun in its
+    second look too, and give pack() the .list of that one's sheet: it returns the
+    first look and leaves the second in .twin."""
+
+    def __init__(self):
+        super().__init__()
+        self.list, self.spots, self.others, self.twin = [], [], (), None
+
+    def put(self, patch):
+        self.list.append(patch)
+        self.spots.append({})
+        return self.spots[-1]
+
+    def pack(self):
+        assert len(self.list) == len(self.others), 'the two looks differ in shape'
+        found = []
+        for patch, other in zip(self.list, self.others):
+            assert (other[..., 3] == patch[..., 3]).all(), 'the two looks differ in shape'
+            found.append(self.seen.setdefault((patch.shape, patch.tobytes(), other.tobytes()), (np.dstack([patch, other]), {}))[1])
+        art = super().pack()
+        for spot, at in zip(self.spots, found):
+            spot.update(at)
+        self.twin = art[..., 4:]
+        return art[..., :4]
 
 
 class Gun:
@@ -205,6 +232,7 @@ class Gun:
         self.skin = drawing.art[near[0], near[1]]              # gun colours only, also past its edge
         self.left = drawing.gun.copy()
         self.turn = None                                # (matrix, pivot): turns whatever is built while it is set
+        self.fold = None                                # (degrees, x, y): leans both sides outwards round a line along the gun
         self.solid = None                               # a gun_parts.Finish: colours that do not come from the drawing
         self.metal = materials(self.skin, drawing.gun, has, unit * .2, over, only)
 
@@ -228,6 +256,11 @@ class Gun:
         o, u, v = (np.array(k, float) for k in (o, u, v))
         if self.turn:
             m, p = self.turn
+            o, u, v, normal = m @ (o - p) + p, m @ u, m @ v, m @ np.array(normal, float)
+        if self.fold:
+            side = np.sign((o + (u + v) / 2)[0]) or 1
+            a = -math.radians(self.fold[0]) * side
+            m, p = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]), np.array([self.fold[1] * side, self.fold[2], 0])
             o, u, v, normal = m @ (o - p) + p, m @ u, m @ v, m @ np.array(normal, float)
         wide, tall = np.linalg.norm(u), np.linalg.norm(v)
         if wide < 1e-3 or tall < 1e-3 or not patch[..., 3].any():
@@ -265,11 +298,12 @@ class Gun:
         on = cover >= .4                            # no crumbs along the outline: they would hang in the air
         cover = np.where(nd.binary_dilation(nd.binary_opening(on, np.ones((3, 3))), np.ones((3, 3))) & on, cover, 0)
         gx, gy = np.meshgrid(x0 + (np.arange(w) + .5) * t, y0 + (np.arange(h) + .5) * t)
-        art = nd.uniform_filter(self.skin, (t, t, 1))[np.clip(gy, 0, self.skin.shape[0] - 1).astype(int), np.clip(gx, 0, self.skin.shape[1] - 1).astype(int)]
-        if paint:
-            art = paint(art)
-        elif self.solid:
+        if self.solid and not paint:
             art = self.solid.side(gx, gy, cover >= .4)
+        else:
+            art = nd.uniform_filter(self.skin, (t, t, 1))[np.clip(gy, 0, self.skin.shape[0] - 1).astype(int), np.clip(gx, 0, self.skin.shape[1] - 1).astype(int)]
+            if paint:
+                art = paint(art)
         patch = np.dstack([art.clip(0, 255), np.where(cover >= .4, alpha, 0)])
         o = self.there((x0, y0), x)
         self.both(bone, o, self.there((x0 + w * t, y0), x) - o, self.there((x0, y0 + h * t), x) - o, (1, 0, 0), patch)
@@ -285,7 +319,6 @@ class Gun:
             return polygons
         h, w = self.d.gun.shape
         inside = fill(polygons, 0, 0, w, h, 1, 1) > .5
-        room = nd.distance_transform_edt(inside)
         strips = []
         for p in polygons:
             n = len(p)
@@ -332,7 +365,7 @@ class Gun:
         if paint:
             patch = np.dstack([paint(self.colour(at[:, 0], at[:, 1])[None]).clip(0, 255), np.full((1, n), alpha)])
         elif self.solid:
-            patch = np.dstack([self.solid.wall((0, inward[1], -inward[0]), n).clip(0, 255), np.full((1, n), alpha)])
+            patch = np.dstack([self.solid.wall((0, inward[1], -inward[0]), at).clip(0, 255), np.full((1, n), alpha)])
         else:                                       # polished: a soft light along the middle
             lean = np.abs((np.arange(6) + .5) / 3 - 1)[:, None] * .25
             art = polish(self.colour(at[:, 0], at[:, 1], self.metal)[None].repeat(6, 0), lean.repeat(n, 1))

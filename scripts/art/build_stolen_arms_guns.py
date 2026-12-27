@@ -28,7 +28,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tacz_geo as geo
-from build_corona_decree import ramp
+from gun_repaint import ramp
 
 ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / 'tacz/egsf_armory/assets/egsf/textures/gun'
@@ -170,7 +170,7 @@ def view(g, bones, tex, k, scale, mirror):
 
 
 def icon(im, pair):
-    """slot_icon of build_corona_decree.py, from a finished side view."""
+    """slot_icon of gun_repaint.py, from a finished side view."""
     im = im.rotate(-28, resample=Image.NEAREST, expand=True)
     im = im.crop(im.getbbox())
     r = 120 / max(im.size)

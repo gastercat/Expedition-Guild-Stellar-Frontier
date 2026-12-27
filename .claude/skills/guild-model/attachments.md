@@ -8,7 +8,7 @@
 
 | 槍 | 開的槽 | script |
 | --- | --- | --- |
-| 日冕軍令 · 貫日（`aksopmod`） | 全開 | `scripts/art/build_corona_decree_model.py` |
+| 日冕軍令 · 貫日（骨骼來自 `aksopmod`，模型自己做） | 全開 | `scripts/art/build_corona_gun.py` |
 | 蒼雷天威 · 霆鳴（`scarhahaha`） | 全開 | `scripts/art/build_thunder_models.py` |
 | 蒼雷天威 · 天罰（`wawan2000`） | 瞄具、槍口、擴容彈匣 | 同上 |
 | 熔獄機樞 · 轟鳴（`migraine3`） | 瞄具、槍口、雷射、擴容彈匣 | 同上 |
