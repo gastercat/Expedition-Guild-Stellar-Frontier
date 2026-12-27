@@ -896,27 +896,42 @@
 		y: 4.5d
 	}, {
 		dependencies: ["4F00000000000320", "5A00000000000027"]
-		description: ["雷系法袍四件。"]
+		description: ["火系、冰系、雷系法袍再挑一套。"]
 		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: "irons_spellbooks:electromancer_chestplate"
 		id: "4F00000000000415"
 		rewards: [{
-			id: "5F00000000000022"
-			item: "irons_spellbooks:electromancer_helmet"
-			type: "item"
-		}, {
-			id: "5F00000000000023"
-			item: "irons_spellbooks:electromancer_chestplate"
-			type: "item"
-		}, {
-			id: "5F00000000000024"
-			item: "irons_spellbooks:electromancer_leggings"
-			type: "item"
-		}, {
-			id: "5F00000000000025"
-			item: "irons_spellbooks:electromancer_boots"
-			type: "item"
+			id: "6E00000000000603"
+			table_data: {
+				rewards: [{
+					auto: "disabled"
+					command: "function egsf:armor/pyromancer"
+					elevate_perms: true
+					icon: "irons_spellbooks:pyromancer_chestplate"
+					id: "6E00000000000604"
+					title: "火系法袍（整套）"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:armor/cryomancer"
+					elevate_perms: true
+					icon: "irons_spellbooks:cryomancer_chestplate"
+					id: "6E00000000000605"
+					title: "冰系法袍（整套）"
+					type: "command"
+				}, {
+					auto: "disabled"
+					command: "function egsf:armor/electromancer"
+					elevate_perms: true
+					icon: "irons_spellbooks:electromancer_chestplate"
+					id: "6E00000000000606"
+					title: "雷系法袍（整套）"
+					type: "command"
+				}]
+			}
+			title: "再挑一套元素法袍"
+			type: "choice"
 		}]
 		shape: "circle"
 		size: 0.9d
@@ -925,7 +940,7 @@
 			title: "由 Rei 發"
 			type: "checkmark"
 		}]
-		title: "雷系法袍"
+		title: "第二套法袍"
 		x: 3.0d
 		y: 4.5d
 	}, {

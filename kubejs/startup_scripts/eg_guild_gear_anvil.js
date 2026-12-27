@@ -7,6 +7,8 @@
 // - renaming (nothing on the right) works,
 // - an enchanted book on the right works, unless it carries Mending or
 //   Apotheosis' Life Mending (healing into durability; playtest, 2026-12-26),
+// - Apotheosis' Tome of Extraction works: it takes the enchantments off into a
+//   book and hands the item back (playtest, 2026-12-28),
 // - anything else on the right is refused: repair materials, and a second
 //   item of the same kind (which would repair it, or stack two guns'
 //   enchantments).
@@ -34,6 +36,7 @@
 
 const GA_GUN = 'tacz:modern_kinetic_gun'
 const GA_BOOK = 'minecraft:enchanted_book'
+const GA_EXTRACTION = 'apotheosis:extraction_tome'
 const GA_MENDING = /id:"(minecraft:mending|apotheosis:life_mending)"/
 
 function gaIsGuildGear(stack) {
@@ -46,6 +49,7 @@ function gaIsGuildGear(stack) {
 // True when the anvil must not combine left and right.
 function gaRefuse(left, right) {
   if (!gaIsGuildGear(left) || !right || right.isEmpty()) return false
+  if (String(right.getId()) === GA_EXTRACTION) return false
   if (String(right.getId()) !== GA_BOOK) return true
   return GA_MENDING.test(String(right.nbt))
 }

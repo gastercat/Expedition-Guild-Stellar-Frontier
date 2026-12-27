@@ -116,7 +116,8 @@ def build():
     with open(ITEM, 'w') as f:
         json.dump(hammer(), f, indent=2); f.write('\n')
     with open(OUT, 'w') as f:
-        json.dump({'name': 'repair_hammer', 'author': 'Expedition Guild', 'description': 'Made by scripts/art/build_repair_scene.py. The blows land at ticks 12, 19 and 26.',
+        # 3: up to 2 a torso means the whole body, in blocks (AnimationJson in player-animation-lib 1.0.2)
+        json.dump({'version': 3, 'name': 'repair_hammer', 'author': 'Expedition Guild', 'description': 'Made by scripts/art/build_repair_scene.py. The blows land at ticks 12, 19 and 26.',
                    'emote': {'isLoop': 'false', 'returnTick': 0, 'beginTick': 6, 'endTick': END, 'stopTick': STOP, 'degrees': False, 'moves': moves}}, f, indent=2); f.write('\n')
     return frames
 
