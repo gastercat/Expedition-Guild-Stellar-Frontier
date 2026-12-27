@@ -70,9 +70,10 @@ python3 scripts/art/build_era_guns.py <daffas_arsenal jar> <helldivers zip> gale
 
 ## 7. 光澤（Glint & Glamour）
 
-TaCZ 自己畫槍，不看物品的光澤，NBT 寫 `customglint` 沒有用。霆鳴與天罰用 [`eg_thunder_glint.js`](../../../kubejs/client_scripts/eg_thunder_glint.js) 把模型用光澤的畫法再畫一次。要幫別的槍加：
+TaCZ 自己畫槍，不看物品的光澤，NBT 寫 `customglint` 沒有用。霆鳴與天罰用 [`eg_thunder_glint.js`](../../../kubejs/client_scripts/eg_thunder_glint.js) 把槍身用光澤的畫法再畫一次。只畫槍管和深色槍身，光從槍口往槍托流；水晶、金邊、龍、握把、彈匣和槍托都不加，整把都有會像包了一層膜（Yoi 2026-12-28 決定）。要幫別的槍加：
 
-1. 產生器在槍身底下加一個空的骨骼 `egsf_glint`（`build_thunder_guns.py` 的 `finish`）。
-2. 把槍的 id 加進 `TG_GUNS`，骨骼名稱加進 `TG_BONES`。
+1. 產生器在槍身底下加一個空的骨骼 `egsf_glint`（`build_thunder_guns.py` 的 `finish`），並把要發光的零件放進 `egsf_body`（同一支的 `Thunder.carries`）。
+2. 把槍的 id 加進 `TG_GUNS`。
+3. 花紋由 `currents()` 產生，左邊是槍口、可以左右上下接續；長度與速度在 `TG_FLOW`。
 
-花紋照位置貼上去，不照槍的貼圖座標，不然每個小面各自一塊，花紋會碎掉。舊的槍也會有，不用重發。
+花紋照位置貼上去，不照槍的貼圖座標，不然每個小面各自一塊，花紋會碎掉。小面是方形，斜邊以外是透明的貼圖，光澤不知道哪裡透明，所以要先照貼圖裁成一條一條，否則光會浮在槍外面。舊的槍也會有，不用重發。

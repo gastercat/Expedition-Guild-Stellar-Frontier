@@ -2621,6 +2621,14 @@ file = "kubejs/assets/egsf/textures/effect/star_slash_dusk.png"
 hash = "917ca6e1fff9db917b330a170a9b901d189444816b5767bede5b4dd074e3556e"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/glint/thunder_current.png"
+hash = "c2ce1846b35bded8c22600005d3646dbd91196df7999aaf1fafb056fcaaffc90"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/glint/thunder_surge.png"
+hash = "c76b6134c0d89c69bd2ffde5f225ef376168f83c9d00aa46f61c40f57c6d8f41"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/gui/form_discs.png"
 hash = "fd877ed8ed1f078927c7bd262c3f34d8e05e2ef396d3de96dd5d001bd60319a6"
 
@@ -4186,7 +4194,7 @@ hash = "124239dfe752dfdf85b6393ffe586d718828263c57529dc0601b5e46d4d6bee9"
 
 [[files]]
 file = "kubejs/client_scripts/eg_thunder_glint.js"
-hash = "b5e73834d5ccfbee33f22af14b3c8094c0ab4ca32511054290210590b08c8d14"
+hash = "3683d4f5c5065343d28531ca5865c77beaec7323f2728718a2fa4604680500d3"
 
 [[files]]
 file = "kubejs/client_scripts/eg_tier_slots.js"
@@ -7087,7 +7095,7 @@ hash = "ac066401e882d7864169c886bb0097fb618e2fd0294be93cca98e54c2099f36a"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/gun/thunder_assault_geo.json"
-hash = "2e0acd74f4a053c16ad2516d5a672dfba52299c07964242d762bce9ed885a770"
+hash = "c4f240dd08e3471f71b5dbed067e496cdf32f6412e85a7999ed09c6d868d9895"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/gun/thunder_assault_lod_geo.json"
@@ -7095,7 +7103,7 @@ hash = "6ea5151204d1a156d328ee53f7274c66fd052828ade8aebaafdf81510b34c709"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/gun/thunder_marksman_geo.json"
-hash = "6816c2587d1684de09d65614a91280ae94f92bb0f8997ca0876859f8ff19ff32"
+hash = "48a884590c66563b718cd7232a6a063195a2baa019f4b53a8192e615b8b98322"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/gun/thunder_marksman_lod_geo.json"

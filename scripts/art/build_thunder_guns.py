@@ -44,12 +44,38 @@ LOOKS['thunder'] = {
 ARC, SPARK = (176, 96, 255), (255, 206, 120)
 
 
+CURRENT = 'egsf_body'
+
+
 class Thunder(Corona):
     """Adds blades of crystal with a ridge, and dragon hide."""
+    grip = 400                  # what reaches further down, in pixels, is no body
 
     def __init__(self, kit):
         super().__init__(kit, 'thunder')
         self.crack = self.crack * 0
+        if kit.fine:
+            for bone in (CURRENT, CURRENT + '_illuminated'):
+                self.g.bones.setdefault(bone, [])
+
+    def carries(self, material, bone, lowest=0):
+        """The bone for a part: barrel and dark body, which the current runs along, get
+        one of their own (kubejs/client_scripts/eg_thunder_glint.js). Not the grip."""
+        body = self.kit.body
+        if self.fine and lowest < self.grip:
+            if material in ('coal', 'dusk') and bone in (None, body):
+                return CURRENT
+            if material == 'gem' and bone == body + '_illuminated':
+                return CURRENT + '_illuminated'
+        return bone
+
+    def slab(self, material, half, slant, *outline, bone=None, **more):
+        points = outline[0] if len(outline) == 1 else outline
+        points = np.concatenate([np.array(p, float) for p in points]) if isinstance(points, list) else np.array(points, float)
+        super().slab(material, half, slant, *outline, bone=self.carries(material, bone, points[:, 1].max()), **more)
+
+    def tube(self, material, y, *rings, bone=None, **more):
+        super().tube(material, y, *rings, bone=self.carries(material, bone, y), **more)
 
     def dye(self, material, t, x, y, fade=None):
         if material in ('hide', 'ice', 'dusk'):
@@ -102,7 +128,7 @@ class Thunder(Corona):
                 flat(g, bone or self.kit.body, p, v, lambda e, s, t, c=.6 + .5 * v[1] + (.2 if n % 2 else -.05): mix(GOLD, np.full(e.shape, c)), 26)
 
     def lit(self, polygon, half, tone, bone=None):
-        self.slab('gem', half, (1, .02), *polygon, low=half - .12, bone=(bone or self.kit.body) + '_illuminated')
+        super().slab('gem', half, (1, .02), *polygon, low=half - .12, bone=(bone or self.kit.body) + '_illuminated')
 
 
 def four(x, y, wide, high, waist=.22):
@@ -292,6 +318,7 @@ def marksman(fine):
     k = Kit(plan(), 36, (1150 + PAD, 838, 4.4, 9.6), 'hk416d', fine)
     k.mags = 'magazine'
     g, m = k.g, Thunder(k)
+    m.grip = 815
     slab, band, shard = m.slab, m.band, m.shard
     muzzle, stock = dict(bone='muzzle_default'), dict(bone='stock_default')
     at = lambda x, y: g.point(x + PAD, y)
@@ -584,6 +611,37 @@ def loops(count, coil, star):
     return {'animation_length': length, 'loop': True, 'bones': bones}, shot
 
 
+# ---- the current along the body
+
+def current(seed, lines, wave):
+    """A pattern for eg_thunder_glint.js, grey, that repeats both ways: left is the
+    muzzle. Threads that jump up and down like lightning; wave: they swell towards a
+    bright head on the right and break off behind it."""
+    w, h = 512, 128
+    rng = np.random.default_rng(seed)
+    x, art = np.arange(w), np.zeros((h, w))
+    rows = np.arange(h)[:, None]
+    for n in range(lines):
+        steps = rng.choice([16, 32])
+        knots = rng.normal(0, 1, w // steps) * rng.uniform(.6, 2.4)
+        y = np.interp(x, np.arange(w // steps + 1) * steps, np.append(knots, knots[0])) + (n + rng.uniform(.1, .9)) * h / lines
+        away = np.abs((rows - y + h / 2) % h - h / 2)
+        on = .35 + .65 * (np.sin(2 * np.pi * (x / w * rng.integers(1, 4) + rng.random())) > -.2)
+        art = np.maximum(art, (np.exp(-(away / 1.1) ** 2) + .3 * np.exp(-(away / 5) ** 2)) * on * rng.uniform(.6, 1))
+    if wave:
+        t = x / w
+        swell = np.where(t < .86, np.clip((t - .12) / .74, 0, 1) ** 2.2, np.clip(1 - (t - .86) / .05, 0, 1))
+        art = swell * (.62 + .8 * art)
+    return Image.fromarray((np.clip(art, 0, 1) * 255).astype('uint8')).convert('RGB')
+
+
+def currents():
+    to = PACK.parents[3] / 'kubejs/assets/egsf/textures/glint'
+    to.mkdir(parents=True, exist_ok=True)
+    current(5, 9, False).save(to / 'thunder_current.png', optimize=True)
+    current(8, 7, True).save(to / 'thunder_surge.png', optimize=True)
+
+
 # ---- files
 
 def finish(name, body, current):
@@ -655,6 +713,7 @@ GUNS = {
 def main():
     jar = zipfile.ZipFile(sys.argv[1])
     read = lambda p: jar.read(DAFFA + p).decode('utf-8-sig')
+    currents()
     for name in sys.argv[2:] or GUNS:
         gun = GUNS[name]
         bare = json.loads(read(f"geo_models/gun/{gun['from']}_geo.json"))

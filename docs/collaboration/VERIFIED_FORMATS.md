@@ -847,6 +847,8 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 不想讓原版的箭被畫出來：每一幀在 `AFTER_SKY` 把它的 `BoundingBox` 設成沒有大小。
 - 拿掉某個音效：`PlaySoundEvent` 的 `setSound(null)`。
 - TaCZ 的骨骼可以掛工作：`BedrockGunModel#setFunctionalRenderer(骨骼, part => { model.delegateRender((pose, buffer, context, light, overlay) => ...); return null })`。直接回傳 JS 函式會轉型失敗，要回傳 `null`，工作交給 `delegateRender`。
+- 花紋的移動方向可以自己定：光澤的 `RenderType` 呼叫 `setupRenderState()` 之後，再用 `RenderSystem.setTextureMatrix(...)` 換成自己的矩陣。`design` 可以指向自己的灰階貼圖（`egsf:textures/glint/<名稱>.png`）（2026-12-28 本機 client 確認）。
+- 讀貼圖用 `NativeImage.read(resource.open())`，它會自己關檔。在 script 裡呼叫那個 stream 的 `close()` 會丟 `IllegalAccessException`（同上）。
 - client script 只在開遊戲時載入，重新載入材質包（F3+T）不會重讀。
 - 實體的上下角度用 `getPitch()`，`getXRot` 在 KubeJS 找不到。
 
