@@ -2,12 +2,12 @@
   "model": "egsf:gun/thunder_assault_geo",
   "texture": "egsf:gun/uv/thunder_assault",
   "lod": {
-    "model": "egsf:gun/thunder_assault_geo",
-    "texture": "egsf:gun/uv/thunder_assault"
+    "model": "egsf:gun/thunder_assault_lod_geo",
+    "texture": "egsf:gun/uv/thunder_assault_lod"
   },
-  "hud": "daffas_arsenal:gun/hud/scarhahaha",
+  "hud": "egsf:gun/hud/thunder_assault",
   "slot": "egsf:gun/slot/thunder_assault",
-  "animation": "daffas_arsenal:scarhahaha",
+  "animation": "egsf:thunder_assault",
   "state_machine": "egsf:thunder_assault_state_machine",
   "default_animation": "daffas_arsenal:daffas_default_2",
   "use_default_animation": "rifle",
@@ -32,8 +32,8 @@
     }
   },
   "muzzle_flash": {
-    "texture": "daffas_arsenal:flash/daffas_muzzle_flash_fire_old",
-    "scale": 3
+    "texture": "egsf:flash/thunder",
+    "scale": 1.5
   },
   "iron_zoom": 1.5,
   "zoom_model_fov": 60,
@@ -61,10 +61,10 @@
     "living_time": 0.25
   },
   "sounds": {
-    "shoot": "daffas_arsenal:scarhahaha/daffas_scar_hahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahaahahahahahhaahaha",
-    "shoot_3p": "daffas_arsenal:scarhahaha/daffas_scar_hahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahaahahahahahhaahaha",
-    "silence": "daffas_arsenal:supressor/daffas_rifle",
-    "silence_3p": "daffas_arsenal:supressor/daffas_rifle",
+    "shoot": "egsf:thunder_assault/shoot",
+    "shoot_3p": "egsf:thunder_assault/shoot_3p",
+    "silence": "egsf:thunder_assault/silence",
+    "silence_3p": "egsf:thunder_assault/silence_3p",
     "dry_fire": "tacz:dry_fire",
     "fire_select": "tacz:fire_select",
     "head_hit": "tacz:head_hit",
@@ -108,5 +108,6 @@
         0.5
       ]
     }
-  }
+  },
+  "enable_transparency": true
 }

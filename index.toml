@@ -1241,20 +1241,100 @@ file = "kubejs/assets/egsf/models/item/soul_lantern_model.json"
 hash = "f5d2cb1c3d143f47897daf4155476b54d3cb3ff66e0fd7c1e0a46496e6518b64"
 
 [[files]]
-file = "kubejs/assets/egsf/models/item/thunder_bow.json"
-hash = "42c0e06f9ce6edd26e4c1f420cac4bd3bd682b23be63909ca6d263c5a5e00129"
+file = "kubejs/assets/egsf/models/item/thunder_bow/0.json"
+hash = "8bb1f5c528ee30677b356a461211081f79ca65c2e00d5d47635288d9eeb37856"
 
 [[files]]
-file = "kubejs/assets/egsf/models/item/thunder_bow_pulling_0.json"
-hash = "c2559649c62ed02d30b037dcc756b4b1f9defbd5744b1b10f37076e0d99d5c33"
+file = "kubejs/assets/egsf/models/item/thunder_bow/0.obj"
+hash = "ff0acc4df6f74a2299f2d663098bc496a9d4280aa68725ff2e6bc943349275f0"
 
 [[files]]
-file = "kubejs/assets/egsf/models/item/thunder_bow_pulling_1.json"
-hash = "926c25d1dcb9e7d7304b57b36c0c66b2a50e145bcc681172612ead796297e03a"
+file = "kubejs/assets/egsf/models/item/thunder_bow/1.json"
+hash = "376505f7ab549bb6f138ae4b02caded696565d348ed0be801cf4c963779cf9c1"
 
 [[files]]
-file = "kubejs/assets/egsf/models/item/thunder_bow_pulling_2.json"
-hash = "55d47a63dda070aba1b8318c8571da8ab841ed9358b4c30ed7a1724f84940782"
+file = "kubejs/assets/egsf/models/item/thunder_bow/1.obj"
+hash = "e95ca89f2e9eed9f8447730b93ad9ae14c952299d602e25d0e24622898208e14"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow/10.json"
+hash = "f3dfccea3c521dd2c6ddfbb12a423c610655cdb4210195785252edcaff64e5c7"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow/10.obj"
+hash = "69587142de599ced8b07e8cf80fbb56d3bdd09e0026aca3d3f5426347f27382f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow/2.json"
+hash = "16cae3bade58e27e90383c9f205c5553164628b6604b6e03fb37d5157b35c0c5"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow/2.obj"
+hash = "e95ca89f2e9eed9f8447730b93ad9ae14c952299d602e25d0e24622898208e14"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow/3.json"
+hash = "28cb91dc0d3e0cadad04cc55207155db21e69a4f91afcfe4ea3f2c492b1a2c1a"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow/3.obj"
+hash = "5628223b550f5c4f7b4dc940013dcf1c2c1da90efb3d4ebc3b9b9f22cd9cb062"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow/4.json"
+hash = "8e7440543510d7fdea261089eaccaea8af197865091a354a9c967ec82cbf4877"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow/4.obj"
+hash = "c7c725d2b93749fd54670b20154c0331b6ded7c851524ff64cf1eca35aa19af2"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow/5.json"
+hash = "d0fc069ef04cce01f2df770b4a589c53aba4296c9d00516cce8cfd56383b2d3c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow/5.obj"
+hash = "facc42e227eed7b533e5a1e669479bd6ec3bf4215833a74fd1bd95800e05336e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow/6.json"
+hash = "b9c08ae8334b1419895c5f9a07d2fd4006fe654b94a4b26b0211873d4667adc4"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow/6.obj"
+hash = "d3c896d243e2922f9b67fdebef0b7394393ab22d55aeae110272ffc940d22b43"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow/7.json"
+hash = "d5d19ddcc8a9aa4cc03fa9d28cb849b8e0c1a9b3e8f6ac7bd4f2e06f3a2c1c4d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow/7.obj"
+hash = "b00a862721933b3b76b1995fe1fe85cd4dc3e4ba615b88edf32286e681dce46d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow/8.json"
+hash = "d1a0e79cb3423d8d20ec00613e58402830391eb086e864890fcc962ad69ae110"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow/8.obj"
+hash = "d297449eaa4f9637ee89ffe6cb2ec56033cca0e1620d06f28802c1dad99b0c43"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow/9.json"
+hash = "6ec1e1c600531a03a847f07acaa106c39097ead7dbe59176dddc3fdacdc7d1f2"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow/9.obj"
+hash = "013a10d10927012bc40db1787d655f5afb9cdcd68b05808f58fc2d7764ed70b6"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow/thunder_bow.mtl"
+hash = "482c1c84c011ff9aa6c15d72abbb11481b352a220904438260e0d01c913ef9c9"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_bow/thunder_bow_full.mtl"
+hash = "6615038418bce8346304b98e86f92fa7314e1c802ec16bae1162f7ad9e0b4bed"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/banner_spear.json"
@@ -2270,7 +2350,7 @@ hash = "ab6508f240ebf1df5ea60a7a2a480b7e300b31748502a5f7575bfc5bfcf8c03f"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/thunder_bow_aim.json"
-hash = "58cf03336dced666b778e2f7373279b25e0948cae03addd4fd5c696952198585"
+hash = "0f55a58f0da05c7adf4886cac644a555e2e657a338774641e190b30f0c42eba8"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/triform_block.json"
@@ -2366,7 +2446,7 @@ hash = "370dbc5d6fee890ca1464c5d9c1c9f4f5edf193c7dc4ad8a230b03d187709886"
 
 [[files]]
 file = "kubejs/assets/egsf/sounds.json"
-hash = "e857a1e82a3431b76437226f0f0c110e69b2b74b8694061f4e903e4a693da99e"
+hash = "15a66cb4ab7787d5a61f428b00714c3d71a5eaa3e156b273656967aa91258e6a"
 
 [[files]]
 file = "kubejs/assets/egsf/sounds/broken_staff/draw.ogg"
@@ -2427,6 +2507,42 @@ hash = "f62f10829ff90bd5419be2f51d6a5c1c5c63721c522c4dc8089a2bc41813c1a3"
 [[files]]
 file = "kubejs/assets/egsf/sounds/falling_star/wings.ogg"
 hash = "d64c65803d097f6d632fbd5449b17ff701e41d2de9c93dc2b8afc0cb6d40dd8d"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/thunder_bow/draw.ogg"
+hash = "e443886733d24bf069183d66890586711a8cc032d7a7cd9e044fea146e9c9242"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/thunder_bow/full_0.ogg"
+hash = "591ce7517877cc4ce7497e1ed3f4362b2854dfd2d3605b13776530af6faa768a"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/thunder_bow/full_1.ogg"
+hash = "c519804a565dc58f0a1211237ee7053b3c0e94225090bb930c0e9bd9ac9ab9e6"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/thunder_bow/full_2.ogg"
+hash = "db8c04952e41cfd92a039898b7c87f1c5bdeb725fab72ff16cb7fe2fa20f7136"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/thunder_bow/hit.ogg"
+hash = "7b3ec33b76ef6d0d2570a1faa4ae08de1f8cc6b721fff7aa1715e125433333e1"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/thunder_bow/ready.ogg"
+hash = "cf4e67b0f0917578db04091f22fb7c6f96f1e67e3cf9dc1a384d9b4793829599"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/thunder_bow/shoot_0.ogg"
+hash = "b5aab6a73ef8231e1ed63a5d6ac613c907dfb75d93e68ca67605763ca25368fd"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/thunder_bow/shoot_1.ogg"
+hash = "adde61e9954c8c5b7b783c69f685e35ab450ab39267472bd263c40a8d13e3b6c"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/thunder_bow/shoot_2.ogg"
+hash = "a8928a5d92cb42b0cf5adb6b4d55dd0bd92983c0dc8c4a6cc4a478636b7353ab"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/block/guild_repair_bench.png"
@@ -2562,7 +2678,7 @@ hash = "f22084c7a9e52a054077f3894bb30610dba8345372a35bdd4db991df50014a5a"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/tooltip_frames_forged.png"
-hash = "64cef89a3d8a166f87e800026757f0098be6cd4a23b048dcf495059cf8aa20a7"
+hash = "d5935057473c23865e5546a8fa932013e415bd05cb8d8fa5818706ecffbd26f3"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/triform_wheel_2.png"
@@ -2990,51 +3106,19 @@ hash = "b3af361dbb70d6671e3c2f4fe5195c23cb93ba75731ae92df8b979a3432105bd"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/thunder_bow.png"
-hash = "3326eeba156db48f994f9a31aa4c5eac46cc53d90768a2e3a1f5e96a8abfde41"
+hash = "a2e0d2d6566e94aae80ced6bdc6c79d7020109355e1968dab53f4e131aa55969"
 
 [[files]]
-file = "kubejs/assets/egsf/textures/item/thunder_bow_core.png"
-hash = "0baf0509e420cb35aa5deef1113469ce6881992080c210a8a48961770502f89f"
+file = "kubejs/assets/egsf/textures/item/thunder_bow_arc.png"
+hash = "bc7639d8e4b92b40f4abe9a4984cc7d8d50fb6f1e0f9f112ca7d39a20b3a0d8d"
 
 [[files]]
-file = "kubejs/assets/egsf/textures/item/thunder_bow_core.png.mcmeta"
-hash = "7466ce9a43d76fe371ba3150ac8330b94c67fed01e355db1ae3ab96f519f54f1"
+file = "kubejs/assets/egsf/textures/item/thunder_bow_arc.png.mcmeta"
+hash = "2390e51189a6ab8bf619d7db5e1add3893aa82259070c460bfe823e9702dfaab"
 
 [[files]]
-file = "kubejs/assets/egsf/textures/item/thunder_bow_pulling_0.png"
-hash = "b6554e1dca7818a59b27101bda6192a905326c10aaca54dbacc7b98a9b0ec894"
-
-[[files]]
-file = "kubejs/assets/egsf/textures/item/thunder_bow_pulling_0_core.png"
-hash = "3d19c3966723f0812cfec5166d9989acbf179104e1a448fca9dab57341927c9e"
-
-[[files]]
-file = "kubejs/assets/egsf/textures/item/thunder_bow_pulling_0_core.png.mcmeta"
-hash = "7466ce9a43d76fe371ba3150ac8330b94c67fed01e355db1ae3ab96f519f54f1"
-
-[[files]]
-file = "kubejs/assets/egsf/textures/item/thunder_bow_pulling_1.png"
-hash = "28a024c7ccf8e1d24a586b6172a461c88805586e12aaecd34b7cc96fb68d257b"
-
-[[files]]
-file = "kubejs/assets/egsf/textures/item/thunder_bow_pulling_1_core.png"
-hash = "469bcb9c2bb1d7e5e022ca1163d7941a40588e9bc79bce6e707b7b549fb76e04"
-
-[[files]]
-file = "kubejs/assets/egsf/textures/item/thunder_bow_pulling_1_core.png.mcmeta"
-hash = "7466ce9a43d76fe371ba3150ac8330b94c67fed01e355db1ae3ab96f519f54f1"
-
-[[files]]
-file = "kubejs/assets/egsf/textures/item/thunder_bow_pulling_2.png"
-hash = "d490dcb053efa3edf2dc1f9a5ab11978968d03c816853ca5a827a47c0cd18661"
-
-[[files]]
-file = "kubejs/assets/egsf/textures/item/thunder_bow_pulling_2_core.png"
-hash = "ef0fdcb7773a22be4ff61b19bb1b5a82742e8ac1b097403cc696aaf916086238"
-
-[[files]]
-file = "kubejs/assets/egsf/textures/item/thunder_bow_pulling_2_core.png.mcmeta"
-hash = "3f03bc3c7581277ee6a85d91276cc795c189e73ee234148eaf4bedcd96588c30"
+file = "kubejs/assets/egsf/textures/item/thunder_bow_full.png"
+hash = "a2f908a175d79e7dc5d483afc4410b4ecdb68556c95b67d81f4b32690a97fb4f"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/vanguard_tower_c.png"
@@ -3238,7 +3322,7 @@ hash = "3c0721f2c953edb936a33db6390e426234ef15d2a279158cc8bb19f0501301b4"
 
 [[files]]
 file = "kubejs/assets/iceandfire/models/item/dragonbone_bow.json"
-hash = "e6133a0d6faa04d065ee291762e7a6a2cc59bbe9819b982e04292afce7cf1121"
+hash = "bd0be39775994854baa23e31e78d94c555d96a13613307a76d4fd54c9c4b7ed3"
 
 [[files]]
 file = "kubejs/assets/invmod/lang/zh_tw.json"
@@ -3274,7 +3358,7 @@ hash = "eaa17f1e8bebd4a1a3fd91a841ddbfdc1fd88ecfed1d42892cf8348970ee6dca"
 
 [[files]]
 file = "kubejs/assets/legendarytooltips/frame_definitions.json"
-hash = "4a7522bbbf83fa9d448dda9cc24175c59a756208a189b184c02509a230e2f852"
+hash = "defc55b37e4152b3573d42e4a222a071a7b28346b9db9cb9f0112384a05c2083"
 
 [[files]]
 file = "kubejs/assets/lightmanscurrency/lang/zh_tw.json"
@@ -4093,8 +4177,16 @@ file = "kubejs/client_scripts/eg_story_tooltip.js"
 hash = "ae09daa3924fb84b131b1a3fe66903075d2c691f22cdc765d47d07ebefa6700f"
 
 [[files]]
+file = "kubejs/client_scripts/eg_thunder_arrow.js"
+hash = "e3a3915c2360378215dcbc1319514b19933390d61722a21bc5ae2f5f69febcc7"
+
+[[files]]
 file = "kubejs/client_scripts/eg_thunder_bow_aim.js"
-hash = "db7dbfcd5a86a50b48b77cd03c1d120c7956c7152836e2b9b2152e1cbc7f82c7"
+hash = "124239dfe752dfdf85b6393ffe586d718828263c57529dc0601b5e46d4d6bee9"
+
+[[files]]
+file = "kubejs/client_scripts/eg_thunder_glint.js"
+hash = "b5e73834d5ccfbee33f22af14b3c8094c0ab4ca32511054290210590b08c8d14"
 
 [[files]]
 file = "kubejs/client_scripts/eg_tier_slots.js"
@@ -4774,15 +4866,15 @@ hash = "c8773d9917bcde4c2f33b63c0c6b6eebf1988ba7aeebf379b23320dc2428aeea"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_assault.mcfunction"
-hash = "1ec3b75d0160d5f0b6fa9cfa9ac3d7f59edb13f70ff670405d429da90d47901f"
+hash = "d833062a7bb88b89e1e8ae65caa910a911e9c6d43cadbe5d5c12f5b565d50dea"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_bow.mcfunction"
-hash = "668c7d44bede3b259b9e3ae5bb835f105ba618b4035e4326eeeceb32d13582e7"
+hash = "77a90276c7e629c8ddecd9c29d141aa154c2b9e0c45c04b34bd477fa8ea099b4"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_marksman.mcfunction"
-hash = "c1199dd9e70ed6017633b343f5118464390fb2e0841caa689f9a282074484d70"
+hash = "dac618de572a7e66d1cb0089716500aecd494f0e19db0c5b063e1bb949a0bdc0"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/engraving_exchange.mcfunction"
@@ -5774,7 +5866,7 @@ hash = "2a099bc05e8c7b7adf1a41aab5a857b048301f9962683208be6201cfccd8b447"
 
 [[files]]
 file = "kubejs/server_scripts/eg_thunder_guns.js"
-hash = "cda659ad8495fb4e24c2488d411b661ddca64ad0b87df64cdd03405c24dd06f6"
+hash = "a05371afe24848239d4a89b49b6d37eb85f74eb799e86ac4f785ef646f936648"
 
 [[files]]
 file = "kubejs/server_scripts/eg_toms_storage.js"
@@ -5973,8 +6065,12 @@ file = "kubejs/startup_scripts/eg_tacz_mag_items.js"
 hash = "f14f044a40d14eda1a5bccda6ecaf77b63a50751fd7cb0750794c51306f569a0"
 
 [[files]]
+file = "kubejs/startup_scripts/eg_thunder_light.js"
+hash = "6a74ab62abfb3eb3d7e89b56f1c6b0b6ff27f91c616ee6734a3d1e68f47025b0"
+
+[[files]]
 file = "kubejs/startup_scripts/eg_thunder_marksman.js"
-hash = "267ca2a3b16ac0a776b2a560bb16157defa22f22b850020ec31aad9ec9561335"
+hash = "b0bee0a34ebbdbe39fb7be131023afe14554cadfe139f5be05f86a81a0ed6cdc"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_transform_bench_scene.js"
@@ -6806,6 +6902,14 @@ file = "tacz/egsf_armory/assets/egsf/animations/setting_out.animation.json"
 hash = "1f170ac6352e361219397dff6b152c1a54de77c51813653f26a036ffa60c9ccd"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/animations/thunder_assault.animation.json"
+hash = "df30d6b235e823e3c7bc349dc86ffb982eb8db5a1de7cd4954aba32fe6e58a60"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/animations/thunder_marksman.animation.json"
+hash = "c43fbd2072d36b3449be0d18424bcecd957007622d0c602d481303d0bb666234"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/animations/vigil.animation.json"
 hash = "dc597e481f14090b5c3d15c2e5565af896f2a07c19fc57769c223f03592562b1"
 
@@ -6844,6 +6948,10 @@ hash = "6a1c3b5fe82dfcb024fa0528ea758e20961ff2ab63e87e3b52ac6c9d9775460d"
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/attachments/supernova_prism_display.json"
 hash = "f5a5c6ad5944ec52ce8b1d42f49a1d94ba6e0651be86ffb84165606f32d14609"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/display/attachments/thunder_marksman_scope_display.json"
+hash = "fe066bc2f93181a14b8a943e90f27069e133e502068d3a23357611c5ed7caf3c"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/corona_decree_display.json"
@@ -6887,11 +6995,11 @@ hash = "73ca476ceabc907b515a980686aa8d503ade819760d2f1c3526228c043446bb5"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/thunder_assault_display.json"
-hash = "b82fb2821f01ac9bd8bd9c740d455eb942a7b8ae811342d269810304f29b853f"
+hash = "d4d2b9bbf64c757cfbb514c092dfb692f2c2d71c92b59688c8917f44c4c13cde"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/thunder_marksman_display.json"
-hash = "816bb568b2bb7b4b26e674dfc0dad6a45e95a3a6d5007d204cfdf518adb7a1bf"
+hash = "7bf352afd9235e39ac280ea08289d3b0efb7607ab042cb63e0f2fc0b2c579456"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/vigil_display.json"
@@ -6912,6 +7020,14 @@ hash = "45b1a07500ce9c06323c46905ebb37be2438bf0c0a5c03fab0619a6d43d27bc7"
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/attachment/nothing_geo.json"
 hash = "b2641b30169938962474d696a9212578c8aa6a60552b3d4ef81d4d5b9a4cbf81"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/geo_models/attachment/thunder_marksman_scope_geo.json"
+hash = "96b47a842277de3da51a474a994cc4f26ca5808e106a435ddd0ef16e7dec844a"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/geo_models/attachment/thunder_marksman_scope_lod_geo.json"
+hash = "38f464b6d4b85989b2e6709e962942abeca04411ddb1ec64709f69de0694c9b2"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/gun/corona_decree_geo.json"
@@ -6971,11 +7087,19 @@ hash = "ac066401e882d7864169c886bb0097fb618e2fd0294be93cca98e54c2099f36a"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/gun/thunder_assault_geo.json"
-hash = "9f10147332c30dee8e62fbeeccfa6f1f1d9d90ed4acb903b88e52ff91dd1cc83"
+hash = "2e0acd74f4a053c16ad2516d5a672dfba52299c07964242d762bce9ed885a770"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/geo_models/gun/thunder_assault_lod_geo.json"
+hash = "6ea5151204d1a156d328ee53f7274c66fd052828ade8aebaafdf81510b34c709"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/gun/thunder_marksman_geo.json"
-hash = "435b4a07be1e45f06f954c23cd7387c775dfc3b4e82d7a485ba10d48fcfffc31"
+hash = "6816c2587d1684de09d65614a91280ae94f92bb0f8997ca0876859f8ff19ff32"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/geo_models/gun/thunder_marksman_lod_geo.json"
+hash = "ec33be92c65916c50b757a9cb1214c4cd524ae12dd74577f5942959771c3f018"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/gun/vigil_geo.json"
@@ -6987,11 +7111,11 @@ hash = "a2bdd36d4665c937bbe25eac452f0ae98deaa15285d691e9483402479a10b724"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/en_us.json"
-hash = "0ec102d0d25357ba091993f8f668d570b98dda3741886707ac006a5efab7f2b5"
+hash = "9d8a502534b2a649c5b105a58be49e360cb74b0c0bbdfbe2fa7641fee9cb2548"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/zh_tw.json"
-hash = "646f9130da25203703b2e14300f092e20a04bc14ef463926bff670188d2569f7"
+hash = "bba8626518e7a3d6173569059df19f90888935372a230ab92c4b9173593dc35c"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/player_animator/falling_star.player_animation.json"
@@ -7003,7 +7127,7 @@ hash = "e2c5410b4d165c810a0d2df8e1d4f9f32494a7e7963040180ce484bddd056107"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/dual_mac10_state_machine.lua"
-hash = "be129c19fe6359e1b72138bae30392124692ca41380ee5932b4db3fc6c7e3578"
+hash = "5325e182bb92578ba717be1dafd4f3a4bfa7f53dbf98b7fc08a3dbb9c8a4bdeb"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/equipoise_state_machine.lua"
@@ -7023,11 +7147,11 @@ hash = "f7b0235a307c53aba63ab7e208637aa409146f7a6847c4ff90a31bc430974a98"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/thunder_assault_state_machine.lua"
-hash = "626ae106b5c9fa92481eab7bed1c15c31c6f57c3f72af90da4bff3ab5c6efa3a"
+hash = "eceba5336dad76cb76657db696ef1beceaca5c4f9cd42042bde50d450941f1e7"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/thunder_marksman_state_machine.lua"
-hash = "df80384a082caf5dd88eccce8818664cd7e7cd3e000cb082ed3c33cbde647fa1"
+hash = "eceba5336dad76cb76657db696ef1beceaca5c4f9cd42042bde50d450941f1e7"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/vigil_state_machine.lua"
@@ -7098,6 +7222,54 @@ file = "tacz/egsf_armory/assets/egsf/tacz_sounds/setting_out/silence_3p.ogg"
 hash = "789d11d262819a9adcefe1b14096cc997da79df0e5a5e75a3a55574a052c94b1"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/thunder/bolt.ogg"
+hash = "a73f2f2f0e636e7093180c5b002d47bdcce328a6d4063c9248fc8a9f7bd3cd35"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/thunder/mag_in.ogg"
+hash = "1ef3402c7667fdf61b6d966cdfdf5b9205a1dd60b64de55c2a8a824f0632b5d7"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/thunder/mag_out.ogg"
+hash = "659d1e4f8afcc5b454e63507fa45309b429175e8516c4c600e9be789cfed6116"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/thunder/wake.ogg"
+hash = "13b31bab7a3427628251653d245c322a3dda5c104ac4ab1b32b59f829966e1e4"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/thunder_assault/shoot.ogg"
+hash = "df7364e8d12686fdf9dc2335dc6377facc13f74430bb9dba07d770a8e11b5e85"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/thunder_assault/shoot_3p.ogg"
+hash = "43cd27e0feda0b5c7051b1d1f52dda0a12bc047fbc6d3114b895eeefe7246ce1"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/thunder_assault/silence.ogg"
+hash = "f749d7b8f23b4aae27280fe75d88e61970a769d24437cef9237d2f086c359e99"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/thunder_assault/silence_3p.ogg"
+hash = "455346439341069c5a8802851dd5f43ae59a64785161883472f5d5adfbee7358"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/thunder_marksman/shoot.ogg"
+hash = "4edca8108deb5d70dd542c21f5d7ea3436aec0f4dfaf3b1de28776fadd81d60d"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/thunder_marksman/shoot_3p.ogg"
+hash = "000c4f147d9b03102b0008b763964577e1a4b4a4e05dbf1dbcc9407a149c366d"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/thunder_marksman/silence.ogg"
+hash = "c558f2ff41a24e1347e04134a2ba13a3ae0912b4b863fd4c74468e06b7fdd254"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/thunder_marksman/silence_3p.ogg"
+hash = "2966d27678c1e2a71a6e97c7f57d8f4fbdd1c93ff811126ed96044e5ef34cafd"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/tacz_sounds/vigil/shoot.ogg"
 hash = "aadd0da7aafc7fed3cccce7e760ccbb03e92997fbe9aa7c6315af166de5d0ffc"
 
@@ -7154,12 +7326,24 @@ file = "tacz/egsf_armory/assets/egsf/textures/attachment/slot/supernova_prism.pn
 hash = "d815b8f2025c849f8553482b4332f4146840320de6520647d1b75899a11616ea"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/attachment/slot/thunder_marksman_scope.png"
+hash = "2487af39bc95ab21e9067ae1aa743f02ec70988c4cac5374e70c900edf045ede"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/attachment/uv/equipoise_scope.png"
 hash = "3afb999cd28820a157ff71cdd5823db72256cd0eb1636fa903f5d622932ce46c"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/attachment/uv/equipoise_scope_lod.png"
 hash = "62e5156d99aa1162979958a45889246d04f686fcdd765655324f5ea98c7ac377"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/attachment/uv/thunder_marksman_scope.png"
+hash = "e907327bef556c9d9a5075135eab8aed98d466ae34ecc7813415d55f08f278d3"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/attachment/uv/thunder_marksman_scope_lod.png"
+hash = "73125a66000f6f42610454817c4ee5a206088aa17183be36505debced133f981"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/flash/equipoise.png"
@@ -7176,6 +7360,10 @@ hash = "70811be8c293225bdad1130738aabcdc1944a3ad8a88082f213b2b62fe3b4552"
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/flash/setting_out.png"
 hash = "230614d904823a2c874782572f9a5df8a45bc0a625aa1f0bf4e706754242f78a"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/flash/thunder.png"
+hash = "61463d544cf282e556f1a2c80a3710885c60fc4530abd8bf1d3687eb5cdd8d1f"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/flash/vigil.png"
@@ -7212,6 +7400,14 @@ hash = "af5cbc6cc9b3adde8587da6f94cdfaff872707a53c021be1bf68dae195d0ad0e"
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/hud/setting_sun.png"
 hash = "1645fba944281d2341c5176210782f75107956b9a9c9d5d88aefc5ab8b541a88"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/hud/thunder_assault.png"
+hash = "90ea6f2c370e046c9d192fa240569ddb537aba06004cd3669d54b8b92f8bab31"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/hud/thunder_marksman.png"
+hash = "9464ac380c9aedad7ceeceb94d43a58c07b2efce84fbc34e8469784ec9b9048a"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/hud/vigil.png"
@@ -7259,11 +7455,11 @@ hash = "04d174b093674af5ceca67aeb29ce02f794dcba1896f74c9ba33bb610b3cd4d0"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/thunder_assault.png"
-hash = "61810756d5098daf0c9e44c3f139bf72b32125e6aeee524fe26a803f136259bf"
+hash = "a4b4135b469baa8fb09ce815a80928fbf6dc3560e2494ace19d3cdd30d46f87b"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/thunder_marksman.png"
-hash = "e124a9c31ce6ec24bec3a4fbe51934eee036771dcfca83f73011f32a9917f1ab"
+hash = "6d3e0327543181fa197c4f683a2c99ab99956fa3849ae69c94a42af134f7c7da"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/vigil.png"
@@ -7335,11 +7531,19 @@ hash = "377e59e1974849531eac2234188e899aad0291d0623d64f6b34e9998e1f92a79"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/thunder_assault.png"
-hash = "d98a35da6a549380518ca83f72f3cdc00fa54b24c67c5e66d0ed6f41c6c3090c"
+hash = "e9f9c7bf2c857a9142bb5eda72b49fb950fca04ffb8e55c06e4155d6102ad678"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/thunder_assault_lod.png"
+hash = "944bcc527990849223736c5f9ce7904c57a60cdc83ccf608a0e2afc9fa52b052"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/thunder_marksman.png"
-hash = "ffdb7b516583ff1f7f4a35cf0ac958b85a8faca4ac3d92c6694cffa4f9043a47"
+hash = "db15e7dac99e69a277c2313777495dd8cfae4efa5183a169c62d28a8013c4fee"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/thunder_marksman_lod.png"
+hash = "c39ee714568444be49712acc3dfc210963008ad22d0e737e9f459027b53d81ec"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/vigil.png"
@@ -7351,7 +7555,7 @@ hash = "4e2dd7c15398d8ad2b74f27c563beeb126f13c45d998a7db2df1d562a1ee9e05"
 
 [[files]]
 file = "tacz/egsf_armory/credits.txt"
-hash = "f512cd49db09ce0ae7fbdefc5c9fa5cd4aacd042afd94a3b9e11a9baf3d7e112"
+hash = "dfd6c7eb0350c44052ded325420e78fe108fcc9016e3176bee268ee6b7467a4e"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/attachments/equipoise_scope_data.json"
@@ -7384,6 +7588,10 @@ hash = "e8dd66233cc0631706247d532f4a68ca398cba1fbb2f482d4216e0a4b1401ce7"
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/attachments/supernova_prism_data.json"
 hash = "e8dd66233cc0631706247d532f4a68ca398cba1fbb2f482d4216e0a4b1401ce7"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/data/attachments/thunder_marksman_scope_data.json"
+hash = "dda58b3fdab28f19851bf3a7c48c52472acb781cfa2f1e23c33c589d7a720457"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/corona_decree_data.json"
@@ -7423,11 +7631,11 @@ hash = "42da730b16e40f907460161183d069ac5e4c3fe34e85c75bee45abcc9e55f316"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/thunder_assault_data.json"
-hash = "64e53ec2a0a9dda794bdc04a3448a27f54efaf3c0f35ef17b8718272a9444f1a"
+hash = "521eb3ca68ecfce0d7721610b89195fedc820e78d514daa9de8d738d4c64e784"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/thunder_marksman_data.json"
-hash = "5346f8e7c35d73d0cf41d7c4f0074c9f841890a4a08bb8e9a8c7859039863a13"
+hash = "f97e89a9472bba3df122e8f0766c4f0a33b42602623dec2f1fd843a5a4a9799f"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/vigil_data.json"
@@ -7468,6 +7676,10 @@ hash = "2c6f4e1bc7ebdcf15af8bb19515cebbff7f7f53ca6cc438c80033384479b48bb"
 [[files]]
 file = "tacz/egsf_armory/data/egsf/index/attachments/supernova_prism.json"
 hash = "b4b03f0a0952b688cbe4578b7a833987be6cc78b281ea7861c26b0deafe4fefd"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/index/attachments/thunder_marksman_scope.json"
+hash = "6f3dced471d96c0ef6cec7b42d66601f51181986a59b7c7b75b69c560e38d8d5"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/index/guns/corona_decree.json"
@@ -7571,7 +7783,7 @@ hash = "ae899b98cf72cdcb8d9f4a71a44a260efc3e6de2f54a13d4b372aefb867bae6a"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/thunder_marksman.json"
-hash = "c0d9592fc91c9a9bcacb15edee33fe11ca7e573b43d3fa541a569a5406e0abc7"
+hash = "339d48df86a87244c34fc91e076479c8c405186c592c88d71e3de1f70182309d"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/vigil.json"

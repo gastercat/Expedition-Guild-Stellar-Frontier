@@ -1,0 +1,9 @@
+{
+  "hidden": true,
+  "builtin_attachment": true,
+  "name": "egsf.attachment.thunder_marksman_scope.name",
+  "display": "egsf:thunder_marksman_scope_display",
+  "data": "egsf:thunder_marksman_scope_data",
+  "type": "scope",
+  "sort": 901
+}

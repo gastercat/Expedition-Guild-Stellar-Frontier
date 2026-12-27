@@ -700,6 +700,42 @@ def equipoise(fine):
     return k, dict(moved=moved, fx=fx), era.moves(36, pulses, len(stars))
 
 
+def reticle(g, y, back, r, fine, light, dark):
+    """What the eye sees in a scope at height y, whose eyepiece ends at back and is r
+    wide: the bones ocular and division. Returns where the eye and the marks are."""
+    # the picture: bars across the middle make a disc without holes
+    n = 24 if fine else 6
+    a = np.pi / n / 2
+    for turn in np.arange(n) * np.pi / n:
+        u, v = np.array([np.cos(turn), np.sin(turn), 0]), np.array([-np.sin(turn), np.cos(turn), 0])
+        o = np.array([0, y, back]) - u * r * np.cos(a) - v * r * np.sin(a)
+        g.facet('ocular', o, u * 2 * r * np.cos(a), v * 2 * r * np.sin(a), (0, 0, 1), np.full((1, 1, 4), 255) * np.array([.04, .05, .1, 1]))
+    eye = back + 4.5
+    far = eye - 60                                      # the marks stay on the target when the gun sways
+    wide = 60 * r / 4.5
+
+    def bar(bone, x0, y0, x1, y1, tone, near=0):
+        g.facet(bone, (x0, y + y0, far + near), (x1 - x0, 0, 0), (0, y1 - y0, 0), (0, 0, 1), np.array([[[*tone, 255]]]))
+    if fine:
+        for s in (1, -1):
+            bar('division', *sorted((s * 1.3, s * wide))[:1], -.03, max(s * 1.3, s * wide), .03, dark)
+            bar('division', min(s * 7, s * wide), -.16, max(s * 7, s * wide), .16, dark)
+            for m in range(2, 7):                       # one mark for every unit to the side
+                bar('division', s * m - .03, -(.36 if m % 2 else .2), s * m + .03, .36 if m % 2 else .2, dark)
+        bar('division', -.03, -wide, .03, -1.3, dark)
+        bar('division', -.16, -wide, .16, -7, dark)
+        bar('division', -.03, 1.3, .03, wide, dark)
+        for m in range(2, 7):                           # and for far shots that drop
+            bar('division', -(1.1 - .13 * m), -m - .03, 1.1 - .13 * m, -m + .03, dark)
+        tips = [(0, .8), (.13, .13), (.8, 0), (.13, -.13), (0, -.8), (-.13, -.13), (-.8, 0), (-.13, .13)]
+        for scale, bone, tone, near in ((1.28, 'division', dark, .02), (1., 'division_illuminated', light, .05)):      # the guild's star, hollow in the middle
+            for p, q in zip(tips, tips[1:] + tips[:1]):
+                a_, b_ = np.array(p) * scale, np.array(q) * scale
+                inner = [(b_ * .55), (a_ * .55)] if scale == 1. else [(b_ * .5), (a_ * .5)]
+                flat(g, bone, [(x_, y + y_, far + near) for x_, y_ in (a_, b_, *inner)], (0, 0, 1), lambda e, s_, t_, tone=tone: np.ones(e.shape + (3,)) * tone, 40)
+    return eye, far
+
+
 def equipoise_scope(fine):
     """The tube of 天衡: a crystal ground into a scope. Everything is turned round
     one axis, so it is crystal from above as well. What the eye sees: a dark tube
@@ -778,38 +814,8 @@ def equipoise_scope(fine):
         g.plain(body, (-.24, low + .3, z - .26), (.24, y - .5, z + .26), (150, 128, 114))
         g.plain(body, (-.46, low - .16, z - .42), (.46, low + .32, z + .42), (188, 166, 150))
 
-    # the picture: bars across the middle make a disc without holes
-    back, r = at(1232), .9
-    n = 24 if fine else 6
-    a = np.pi / n / 2
-    for turn in np.arange(n) * np.pi / n:
-        u, v = np.array([np.cos(turn), np.sin(turn), 0]), np.array([-np.sin(turn), np.cos(turn), 0])
-        o = np.array([0, y, back]) - u * r * np.cos(a) - v * r * np.sin(a)
-        g.facet('ocular', o, u * 2 * r * np.cos(a), v * 2 * r * np.sin(a), (0, 0, 1), np.full((1, 1, 4), 255) * np.array([.04, .05, .1, 1]))
-    eye = back + 4.5
-    far = eye - 60                                      # the marks stay on the target when the gun sways
-    wide = 60 * r / 4.5
-
-    def bar(bone, x0, y0, x1, y1, tone, near=0):
-        g.facet(bone, (x0, y + y0, far + near), (x1 - x0, 0, 0), (0, y1 - y0, 0), (0, 0, 1), np.array([[[*tone, 255]]]))
-    dark, light = (10, 12, 26), (150, 226, 255)
-    if fine:
-        for s in (1, -1):
-            bar('division', *sorted((s * 1.3, s * wide))[:1], -.03, max(s * 1.3, s * wide), .03, dark)
-            bar('division', min(s * 7, s * wide), -.16, max(s * 7, s * wide), .16, dark)
-            for m in range(2, 7):                       # one mark for every unit to the side
-                bar('division', s * m - .03, -(.36 if m % 2 else .2), s * m + .03, .36 if m % 2 else .2, dark)
-        bar('division', -.03, -wide, .03, -1.3, dark)
-        bar('division', -.16, -wide, .16, -7, dark)
-        bar('division', -.03, 1.3, .03, wide, dark)
-        for m in range(2, 7):                           # and for far shots that drop
-            bar('division', -(1.1 - .13 * m), -m - .03, 1.1 - .13 * m, -m + .03, dark)
-        tips = [(0, .8), (.13, .13), (.8, 0), (.13, -.13), (0, -.8), (-.13, -.13), (-.8, 0), (-.13, .13)]
-        for scale, bone, tone, near in ((1.28, 'division', dark, .02), (1., 'division_illuminated', light, .05)):      # the guild's star, hollow in the middle
-            for p, q in zip(tips, tips[1:] + tips[:1]):
-                a_, b_ = np.array(p) * scale, np.array(q) * scale
-                inner = [(b_ * .55), (a_ * .55)] if scale == 1. else [(b_ * .5), (a_ * .5)]
-                flat(g, bone, [(x_, y + y_, far + near) for x_, y_ in (a_, b_, *inner)], (0, 0, 1), lambda e, s_, t_, tone=tone: np.ones(e.shape + (3,)) * tone, 40)
+    back = at(1232)
+    eye, far = reticle(g, y, back, .9, fine, (150, 226, 255), (10, 12, 26))
     middle = at(1000)
     bones = {'scope_body': (None, y, middle), 'crystal_illuminated': ('scope_body', y, middle), 'ocular_ring': (None, y, back), 'ocular': (None, y, back),
              'division': (None, y, far), 'division_illuminated': ('division', y, far), 'scope_view': (None, y, eye)}

@@ -14,7 +14,7 @@ from scipy import ndimage as nd
 
 from gun_mesh import NAMES, RAMPS, fill, flat, turned
 
-LEVEL = {'gold': .58, 'bronze': .55, 'silver': .56, 'copper': .55, 'wood': .6, 'navy': .47, 'steel': .56, 'glow': .5, 'iron': .5, 'dark': .35, 'amber': .5, 'cyan': .5, 'violet': .5, 'coal': .45, 'gem': .5}      # the tone of a face that looks sideways
+LEVEL = {'gold': .58, 'bronze': .55, 'silver': .56, 'copper': .55, 'wood': .6, 'navy': .47, 'steel': .56, 'glow': .5, 'iron': .5, 'dark': .35, 'amber': .5, 'cyan': .5, 'violet': .5, 'coal': .45, 'gem': .5, 'hide': .5, 'ice': .5, 'dusk': .4, 'dragon': .55}      # the tone of a face that looks sideways
 
 
 def tone(name, t):

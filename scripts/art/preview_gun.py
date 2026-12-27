@@ -42,7 +42,10 @@ def at(keys, time, rest):
 class Gun:
     def __init__(self, shape, skin, clips, hide=('mag_extended', 'sight_folded')):
         self.g = json.load(open(shape))['minecraft:geometry'][0]
-        self.bones = {b['name']: b for b in self.g['bones'] if not b['name'].startswith(hide)}
+        self.bones = {}
+        for b in self.g['bones']:                       # what hangs on a hidden bone is hidden with it; parents come first
+            if not b['name'].startswith(hide) and (not b.get('parent') or b['parent'] in self.bones):
+                self.bones[b['name']] = b
         self.skin = np.array(Image.open(skin).convert('RGBA'))
         self.clips = json.load(open(clips))['animations'] if clips else {}
 
@@ -65,7 +68,7 @@ class Gun:
             return found[name]
 
         children = {}
-        for b in self.g['bones']:
+        for b in self.bones.values():
             children.setdefault(b.get('parent'), []).append(b['name'])
         order = []
         stack = children.get(None, [])[::-1]

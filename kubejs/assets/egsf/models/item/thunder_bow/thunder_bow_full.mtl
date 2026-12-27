@@ -1,0 +1,16 @@
+newmtl body
+Ka 0.34 0.34 0.34
+Kd 1 1 1
+map_Kd egsf:item/thunder_bow_full
+newmtl near
+Ka 0.6 0.6 0.6
+Kd 1 1 1
+map_Kd egsf:item/thunder_bow_full
+newmtl glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd egsf:item/thunder_bow_full
+newmtl arc
+Ka 1 1 1
+Kd 1 1 1
+map_Kd egsf:item/thunder_bow_arc

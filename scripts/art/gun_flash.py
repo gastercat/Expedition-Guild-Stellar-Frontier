@@ -8,7 +8,7 @@ is behind it. The second ignores transparency, so whatever is not lit has to be
 black, not just clear.
 
 The colour is the gun's own: powder is gold, steam amber, the stone teal, the
-spark blue, the ray violet. Always the guild's star in the middle.
+spark blue, the ray violet, and so is the lightning of 霆鳴 and 天罰. Always the guild's star in the middle.
 """
 import sys
 from pathlib import Path
@@ -70,12 +70,16 @@ def fire(name):
         return ball(.72, 1) * smoke(3, 7) * .85 + np.max([ray(k * 45 + 8, .98 if k % 2 == 0 else .72, .1) for k in range(8)], 0) + ring(.8, .035, 4, 1) * .55 + sparks(22, 3, size=.024), ball(.38) + star(.72, .07, 8)
     if name == 'vigil':                                     # a spark: a clean star
         return star(.98, .075) + star(.5, .05, 45) * .8 + ball(.42, 1.3) * .7 + ring(.52, .018, 4) * .45, ball(.22) + star(.66, .035)
+    if name == 'thunder':                                   # lightning: crooked arms, each its own length
+        crooked = lambda at, long, seed: np.max([ray(at + 9 * np.sin(k * 2.4 + seed), long * (1 - .16 * k), .05) for k in range(4)], 0)
+        return np.max([crooked(k * 60 + 14 * np.sin(k * 5.1), (.98, .7, .88, .62, .94, .76)[k], k) for k in range(6)], 0) * 1.1 + ball(.46, 1.2) * smoke(5, 6) * .8 + sparks(12, 6, size=.016), ball(.26) + star(.6, .04, 20)
     return star(1.0, .06) + star(.74, .05, 45) + star(.5, .03, 22.5, 8) * .7 + ring(.6, .016, 8) * .5 + ring(.42, .014, 4, 2) * .5 + ball(.4, 1.3) * .6, ball(.24) + star(.76, .028)
 
 
 COLOURS = {      # rim, body, core
     'setting_out': ((214, 84, 18), (255, 176, 64), (255, 246, 214)), 'gale': ((196, 74, 14), (255, 158, 54), (255, 240, 204)), 'resound': ((14, 132, 138), (74, 232, 218), (246, 255, 244)),
-    'vigil': ((24, 84, 214), (96, 190, 255), (240, 251, 255)), 'equipoise': ((84, 30, 200), (176, 112, 255), (246, 238, 255))}
+    'vigil': ((24, 84, 214), (96, 190, 255), (240, 251, 255)), 'equipoise': ((84, 30, 200), (176, 112, 255), (246, 238, 255)),
+    'thunder': ((96, 26, 214), (184, 104, 255), (250, 238, 255))}
 
 
 def picture(name):
@@ -92,8 +96,8 @@ def picture(name):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    sheet = Image.new('RGB', (SIZE * 10, SIZE * 2), (120, 160, 200))
-    sheet.paste((30, 34, 44), (0, SIZE, SIZE * 10, SIZE * 2))
+    sheet = Image.new('RGB', (SIZE * 12, SIZE * 2), (120, 160, 200))
+    sheet.paste((30, 34, 44), (0, SIZE, SIZE * 12, SIZE * 2))
     for i, name in enumerate(COLOURS):
         p = picture(name)
         p.save(OUT / f'{name}.png', optimize=True)

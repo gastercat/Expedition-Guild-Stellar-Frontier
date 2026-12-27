@@ -1,0 +1,156 @@
+{
+  "loader": "forge:obj",
+  "model": "egsf:models/item/thunder_bow/4.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "gui_light": "front",
+  "render_type": "minecraft:cutout",
+  "transform": {
+    "translation": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "textures": {
+    "particle": "egsf:item/thunder_bow"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        173.455,
+        -48.978,
+        177.608
+      ],
+      "translation": [
+        0.125,
+        -1.6,
+        0.275
+      ],
+      "scale": [
+        1.29,
+        1.29,
+        1.29
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        -6.545,
+        -48.978,
+        -2.392
+      ],
+      "translation": [
+        0.125,
+        -1.6,
+        0.275
+      ],
+      "scale": [
+        1.29,
+        1.29,
+        1.29
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        8.205,
+        -47.523,
+        -9.129
+      ],
+      "translation": [
+        1.56,
+        5.277,
+        -10.53
+      ],
+      "scale": [
+        0.87,
+        0.87,
+        0.87
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        -171.795,
+        -47.523,
+        170.871
+      ],
+      "translation": [
+        1.56,
+        5.277,
+        -10.53
+      ],
+      "scale": [
+        0.87,
+        0.87,
+        0.87
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        -45
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ],
+      "scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        180,
+        -45
+      ],
+      "translation": [
+        0,
+        13,
+        7
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        -45
+      ],
+      "translation": [
+        -2,
+        -1.5,
+        0
+      ],
+      "scale": [
+        0.85,
+        0.85,
+        0.85
+      ]
+    },
+    "gui": {
+      "rotation": [
+        0,
+        0,
+        -45
+      ],
+      "translation": [
+        -2.2,
+        -1.6,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    }
+  }
+}

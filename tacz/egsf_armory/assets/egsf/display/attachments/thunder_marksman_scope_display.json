@@ -1,0 +1,18 @@
+{
+  "slot": "egsf:attachment/slot/thunder_marksman_scope",
+  "model": "egsf:attachment/thunder_marksman_scope_geo",
+  "texture": "egsf:attachment/uv/thunder_marksman_scope",
+  "lod": {
+    "model": "egsf:attachment/thunder_marksman_scope_lod_geo",
+    "texture": "egsf:attachment/uv/thunder_marksman_scope_lod"
+  },
+  "zoom": [3.0, 6.0],
+  "views": [1, 1],
+  "views_fov": [30.0, 30.0],
+  "show_mount": false,
+  "scope": true,
+  "sounds": {
+    "install": "tacz:attachments/scope_general_d",
+    "uninstall": "tacz:attachments/scope_general_d"
+  }
+}

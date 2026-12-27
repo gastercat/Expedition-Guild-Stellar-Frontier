@@ -98,30 +98,86 @@
       "predicate": {
         "custom_model_data": 1
       },
-      "model": "egsf:item/thunder_bow"
+      "model": "egsf:item/thunder_bow/0"
     },
     {
       "predicate": {
         "custom_model_data": 1,
         "pulling": 1
       },
-      "model": "egsf:item/thunder_bow_pulling_0"
+      "model": "egsf:item/thunder_bow/1"
     },
     {
       "predicate": {
         "custom_model_data": 1,
         "pulling": 1,
-        "pull": 0.65
+        "pull": 0.08
       },
-      "model": "egsf:item/thunder_bow_pulling_1"
+      "model": "egsf:item/thunder_bow/2"
     },
     {
       "predicate": {
         "custom_model_data": 1,
         "pulling": 1,
-        "pull": 0.9
+        "pull": 0.13
       },
-      "model": "egsf:item/thunder_bow_pulling_2"
+      "model": "egsf:item/thunder_bow/3"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1,
+        "pulling": 1,
+        "pull": 0.18
+      },
+      "model": "egsf:item/thunder_bow/4"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1,
+        "pulling": 1,
+        "pull": 0.28
+      },
+      "model": "egsf:item/thunder_bow/5"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1,
+        "pulling": 1,
+        "pull": 0.38
+      },
+      "model": "egsf:item/thunder_bow/6"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1,
+        "pulling": 1,
+        "pull": 0.53
+      },
+      "model": "egsf:item/thunder_bow/7"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1,
+        "pulling": 1,
+        "pull": 0.68
+      },
+      "model": "egsf:item/thunder_bow/8"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1,
+        "pulling": 1,
+        "pull": 0.83
+      },
+      "model": "egsf:item/thunder_bow/9"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1,
+        "pulling": 1,
+        "pull": 0.98
+      },
+      "model": "egsf:item/thunder_bow/10"
     }
   ]
 }

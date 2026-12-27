@@ -38,7 +38,7 @@
 - 2026-12-23 Project Maintainer 單人試玩確認沒問題：建築兌換（#352）、Tom's Simple Storage（#353）、測路樁（#354）、晨昏連斬改成原地的 X 斬（#360）。
 - 2026-12-23 Project Maintainer 單人試玩確認沒問題：公會總部改由建築兌換發（#361）、晨昏絕響的四段節奏與刀光（#362，[`11`](docs/design/11_EGSF_Guild_Arsenal.md) §2）。多人還沒測：隊友看不看得到刀光、總部的兌換券是不是整隊只發一次。
 - 已做完、待多人測試：失竊軍械（[`11`](docs/design/11_EGSF_Guild_Arsenal.md) §5）、變形神兵與 Ch1–6 任務（`11` §2）、前期章節改善（`12` §1：Ch0 日誌、Ch3 討伐便當、五個舊任務），都由 Project Maintainer 單人試玩過。
-- 之後再說：S 級武器的取得任務（等 Ch10）、日冕軍令 · 貫日的重畫、霆鳴的重做、槍耐久 mod 重選、晨昏的彩蛋技能與延伸光劍型態（只有構想）。
+- 之後再說：S 級武器的取得任務（等 Ch10）、槍耐久 mod 重選、晨昏的彩蛋技能與延伸光劍型態（只有構想）。
 - 還沒定案：紫討伐獎章除了 Ch6 終章之外由哪些 Boss 發；先驅者死後要不要留下可以重打的重生方塊（`12` §3，Claude 建議關掉）。
 
 ## `v1.3.0` 發佈前
@@ -120,10 +120,11 @@
 - 2026-12-10 Ch6 終章「龍族的回應」（Project Maintainer 決定）：不加收尾 Boss，打倒焰魔和獄髓巨獸後發 `eg.chapter.6.mid_gear`（C★ · 曜星），只發 stage 和標題（2026-12-12 起另外每人發一枚紫討伐獎章，見上一條）。Ch6 內容到此完成，2026-12-12 開放，隨 `v1.1.0` 發佈。
 - 2026-12-13 Ch6 全職業防具「曜星龍魂鎧甲」（Project Maintainer 定名，並同意門檻與數值）：四件各對應一隻 Ch6 Boss，不收 Ch5 防具。本機 server 用假玩家驗證過收料、數值與套裝效果；2026-12-13 Project Maintainer 在遊戲內單人測過，PASS；多人還沒測。
 - 2026-12-10 銃士 Ch6 分三條線（Project Maintainer 決定）：突擊、精準、弓，各交前面的武器＋2 錠雷龍鋼；換線交另外兩條線的 Ch6 武器＋1 錠。日冕軍令不收，留著當紀念。
-  - 突擊「蒼雷天威 · 霆鳴」（`egsf:thunder_assault`）：交 Ch4 M16A4。Daffa's SCAR-H 重畫材質，18 傷害／600 射速／25 發，命中觸發 Iron's 連鎖閃電 5 級，冷卻 8 秒（`eg_thunder_guns.js`）。
-  - 精準「蒼雷天威 · 天罰」（`egsf:thunder_marksman`）：交 Ch5 SVD／SKS／SCAR Mk 20。Daffa's WA2000 重畫材質，32 傷害／175 射速／6 發，打空中目標 ×1.5（`eg_thunder_marksman.js`）。
-  - 弓「蒼雷天威 · 雷弦」（`iceandfire:dragonbone_bow` 帶 `EgGear:"thunder_bow"`）：交普通的弓或十字弓。力量 IV、無限、耐久 III、Glint & Glamour 雷光光澤；射中時劈一道只有特效的雷，加 8 點魔法傷害，冷卻 6 秒。弓線之後接 Celestisynth 的 Rainfall Serenity（Ch7，任務文案先埋伏筆）。
+  - 突擊「紫電神諭 · 霆鳴」（`egsf:thunder_assault`）：交 Ch4 M16A4。Daffa's SCAR-H 重畫材質，18 傷害／600 射速／25 發，命中觸發 Iron's 連鎖閃電 5 級，冷卻 8 秒（`eg_thunder_guns.js`）。
+  - 精準「紫電神諭 · 天罰」（`egsf:thunder_marksman`）：交 Ch5 SVD／SKS／SCAR Mk 20。Daffa's WA2000 重畫材質，32 傷害／175 射速／6 發，打空中目標 ×1.5（`eg_thunder_marksman.js`）。
+  - 弓「紫電神諭 · 雷弦」（`iceandfire:dragonbone_bow` 帶 `EgGear:"thunder_bow"`）：交普通的弓或十字弓。力量 IV、無限、耐久 III、Glint & Glamour 雷光光澤；射中時劈一道只有特效的雷，加 8 點魔法傷害，冷卻 6 秒。弓線之後接 Celestisynth 的 Rainfall Serenity（Ch7，任務文案先埋伏筆）。
   - 概念圖：Gemini（GPT 被安全機制擋下），材質由 `scripts/art/build_thunder_guns.py` 產生。
+  - 2026-12-27 三把照新設計圖重做，系列名從「蒼雷天威」改成「紫電神諭」，顏色改成雷龍鋼的紫（Project Maintainer 決定）。數值不變；天罰改用 `hk417` 的骨骼與動作，並自帶瞄準鏡。雷弦是會動的複合弓，拉弓十段，弓直立拿。三把都有光澤、自己的聲音與特效。本機單人進遊戲看過，光影與多人還沒測。
   - 2026-12-10 雷弦的立體模型（概念圖 GPT）：`CustomModelData:1` 換成 `scripts/art/build_thunder_bow.py` 產生的模型，拉弓分四段（Project Maintainer 要求，參考 Rainfall Serenity 的段落感）。模型改薄、手持放大 2 倍。改成重弓（Project Maintainer 決定）：箭的基礎傷害 ×6（拉滿約 80，原本約 13.5），主手移動速度 -15%，接 Ch7 的 Rainfall Serenity 時可以表現星界工藝的進步。2026-12-10 平拿拉弓：拉弓的三個模型把弓沿著箭的方向轉 90 度，client script 用 playerAnimator 播自己寫的手臂動作（`eg_thunder_bow_aim.js`）。
 - 2026-12-10 Cataclysm 升階 Boss 討伐令（Project Maintainer 決定）：焰魔焚城（`egsf:ch6_ignis`）、獄髓巨獸（`egsf:ch6_netherite_monstrosity`），兩張都要先完成冰龍鋼與雷龍鋼任務，各三波（護衛兩波＋Boss），重新申請 24 綠寶石（2026-12-10 改成 15 枚星輝幣）。兩隻的傷害上限 ×2、血量 ×6（遊戲內試打後）、不拆方塊（`config/cataclysm-common.toml`、`eg_cataclysm_griefing.js`），掉落照常。會飛的（先驅者、咒翼靈骸）與水中的（利維坦、斯庫拉）不適合放進門，和終界守衛者、遠古遺骸一起留給 Ch7。
 - 2026-12-10 奧術師的「霜淵聖諭 · 凜冬」（`egsf:ice_dragonsteel_staff`，Project Maintainer 同意的名稱）：交日冕聖裁 + 2 錠冰龍鋼。數值全面約 +20%（Project Maintainer 決定）：法術強度 +18%、冰系 +20%（火系 +15% 不保留）、詠唱與冷卻各 -12%、攻擊 9。用法術書施法時放 Iron's 冰霜波 8 級，冷卻 8 秒，捲軸不算；冰霜波原本只上寒冷，另外對同樣的目標補冰系法術傷害 8 × 法術強度（Project Maintainer 決定，只拿這把杖約 11）（Project Maintainer 決定，`eg_frost_staff.js` 用 `ISSEvents.spellOnCast`）。模型由 `scripts/art/build_frost_staff.py` 照 GPT 概念圖產生（A 版，Project Maintainer 挑選）。不是軍需處補發的標準武器，跟銃士的升級一樣弄丟了再換。

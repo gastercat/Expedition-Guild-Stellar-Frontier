@@ -20,7 +20,7 @@ Project Maintainer 2026-12-13 決定：方塊做的自訂武器都照 霜淵聖�
 
 **槍不適用。** TaCZ 的槍是另一種模型格式，照 `/guild-gear` 的槍包做法，配件槽照 [`attachments.md`](attachments.md)。小圖示類的物品（獎章、星紋）也不適用。
 
-已照標準做的：凜冬、日冕聖裁 · 焚天（發光材質 64×64）、蒼雷天威 · 雷弦（兩張材質都是 256×256，4 個拉弓模型）。重做舊武器時不要順便改數值。
+已照標準做的：凜冬、日冕聖裁 · 焚天（發光材質 64×64）。重做舊武器時不要順便改數值。
 
 ## 2. 設計圖
 
@@ -78,7 +78,7 @@ python3 -I scripts/art/preview_weapon.py <scratchpad>/preview.png kubejs/assets/
 | --- | --- | --- |
 | 法杖 | `event.create('<id>', 'irons_spells_js:staff')` | 直立拿，右鍵施放選中的法術（2026-12-13 遊戲內確認） |
 | 劍 | 還沒做過。先查 KubeJS 的 `sword` 類型，第一次用要在 PR 註明來源 | 一般揮劍 |
-| 弓 | 沿用原本的弓物品，用 `CustomModelData` 換模型；靜止加三段拉弓共 4 個模型（`build_thunder_bow.py`）。模型直立、照手上的實際大小做，`display` 由 script 換算 | 原本弓的姿勢 |
+| 弓 | 沿用原本的弓物品，用 `CustomModelData` 換模型；拉弓每一段一個模型，用 `pull` 切換。雷弦是 OBJ 網格，靜止加十段（`build_thunder_bow.py`，見 [`mesh.md`](mesh.md) 第 8 節）。`display` 由 script 換算 | 原本弓的姿勢 |
 
 - 模型檔叫 `<id>_model.json`，物品用 `.parentModel('egsf:item/<id>_model')` 指過去，不能跟物品同名。
 - 法杖的 `display` 從凜冬抄，長度和握的位置差不多就不用改。其他武器的模型是沿著 Y 軸直立的，跟原版斜放的圖不同，`display` 要自己調，只能在遊戲裡確認。

@@ -1,15 +1,15 @@
 // Expedition Guild: the Gunner's Ch6 lightning dragonsteel weapons strike back
 //
 // Two of the three Ch6 lines (Project Maintainer, 2026-12-10) have an on-hit
-// effect; the third, 蒼雷天威 · 天罰, has its anti-air bonus in
+// effect; the third, 紫電神諭 · 天罰, has its anti-air bonus in
 // kubejs/startup_scripts/eg_thunder_marksman.js.
-// - 蒼雷天威 · 霆鳴 (egsf:thunder_assault): a bullet that hits casts Iron's Chain
+// - 紫電神諭 · 霆鳴 (egsf:thunder_assault): a bullet that hits casts Iron's Chain
 //   Lightning at level 5 from the target, every 8 s. "Siege chain" in 12 §2.
-// - 蒼雷天威 · 雷弦 (iceandfire:dragonbone_bow with EgGear:"thunder_bow"): an
+// - 紫電神諭 · 雷弦 (iceandfire:dragonbone_bow with EgGear:"thunder_bow"): an
 //   arrow that hits calls down a lightning strike on the target, every 6 s:
 //   a visual-only bolt (no fire, no damage to anyone else) plus 8 magic
 //   damage to the target.
-// - 蒼雷天威 · 雷弦 is a heavy bow (Project Maintainer, 2026-12-10): its arrows
+// - 紫電神諭 · 雷弦 is a heavy bow (Project Maintainer, 2026-12-10): its arrows
 //   leave with x6 base damage, so a full draw hits for about 80 (Power IV,
 //   13.5 before), and a half-drawn shot stays weak, since vanilla scales
 //   arrow damage by speed. The price, -15% movement speed in the main hand,
@@ -178,6 +178,16 @@ function thunderHeavyArrow(arrow) {
   if (thunderMatch(owner.getMainHandItem(), THUNDER_GEAR_TAG) !== THUNDER_BOW.gear &&
       thunderMatch(owner.getOffHandItem(), THUNDER_GEAR_TAG) !== THUNDER_BOW.gear) return
   arrow.setBaseDamage(arrow.getBaseDamage() * THUNDER_BOW.arrowMultiplier)
+  thunderSeen(arrow)
+}
+
+// Tells everybody near what they will see and hear: client_scripts/
+// eg_thunder_arrow.js. Vanilla marks an arrow of a full draw as critical.
+function thunderSeen(arrow) {
+  const way = arrow.getDeltaMovement()
+  const long = Math.max(0.001, way.length())
+  const data = { id: arrow.getId(), full: arrow.isCritArrow(), x: arrow.getX(), y: arrow.getY(), z: arrow.getZ(), dx: way.x() / long, dy: way.y() / long, dz: way.z() / long }
+  arrow.level.getPlayers().forEach(player => { if (player.distanceToSqr(arrow) < 96 * 96) player.sendData('egsf_thunder_arrow', data) })
 }
 
 THUNDER_ARROWS.forEach(type => {
