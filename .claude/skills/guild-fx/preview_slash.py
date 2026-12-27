@@ -1,9 +1,9 @@
 """Shows a move of the transforming weapon with its slashes, without the game.
 From the repo root, needs numpy and Pillow:
 
-  python3 .claude/skills/slash-effect/preview_slash.py <out> --sheet 6.4 9.6 20.5     a picture of these ticks
-  python3 .claude/skills/slash-effect/preview_slash.py <out> --gif 1 66               real speed
-  python3 .claude/skills/slash-effect/preview_slash.py <out> --gif 30 60 --slow 3     three times slower
+  python3 .claude/skills/guild-fx/preview_slash.py <out> --sheet 6.4 9.6 20.5     a picture of these ticks
+  python3 .claude/skills/guild-fx/preview_slash.py <out> --gif 1 66               real speed
+  python3 .claude/skills/guild-fx/preview_slash.py <out> --gif 30 60 --slow 3     three times slower
 
   --move sweep   another move of build_triform_poses.py (no slashes yet: only starburst has them)
   --side         from the player's right instead of first person: feet and blades against the ground

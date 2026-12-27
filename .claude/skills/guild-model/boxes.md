@@ -1,15 +1,10 @@
----
-name: weapon-model
-description: 做 EG:SF 公會自製武器的 3D 模型與材質（法杖、劍、弓，或把舊模型重做成新標準）時使用：統一用「霜淵聖諭 · 凜冬」的解析度和做法，從寫給 GPT 的設計圖需求單、用共用工具產生模型，到不開遊戲就能看的預覽圖，再讓物品用對的類型直立拿，最後整理遊戲內測試步驟。
----
+# 方塊模型：法杖、劍、弓
 
-# /weapon-model
-
-公會武器的外觀製作步驟。規則以 [`AGENTS.md`](../../../AGENTS.md) 為準，物品註冊的格式以 [`VERIFIED_FORMATS.md`](../../../docs/collaboration/VERIFIED_FORMATS.md) 的「KubeJS 註冊自訂法杖」為準。數值、掛鉤清單和換裝任務照 [`/guild-gear`](../guild-gear/SKILL.md)，本 skill 只管「看起來怎樣、拿起來怎樣」。
+`/guild-model` 的附檔。用在拿在手上、不需要真正斜面的武器。物品註冊的格式以 [`VERIFIED_FORMATS.md`](../../../docs/collaboration/VERIFIED_FORMATS.md) 的「KubeJS 註冊自訂法杖」為準。外觀好不好看照 [`ART_STYLE.md`](../../../docs/design/ART_STYLE.md)，數值、掛鉤清單和換裝任務照 [`/guild-gear`](../guild-gear/SKILL.md)。
 
 ## 1. 標準：凜冬
 
-Project Maintainer 2026-12-13 決定：法杖和之後的自訂武器都照 霜淵聖諭 · 凜冬（`egsf:ice_dragonsteel_staff`）的標準和解析度做。
+Project Maintainer 2026-12-13 決定：方塊做的自訂武器都照 霜淵聖諭 · 凜冬（`egsf:ice_dragonsteel_staff`）的標準和解析度做。2026-12-27 起這只管方塊模型，要斜面、弧面或很多會動的零件時改用 [`mesh.md`](mesh.md)。
 
 | 項目 | 標準 |
 | --- | --- |
@@ -23,7 +18,7 @@ Project Maintainer 2026-12-13 決定：法杖和之後的自訂武器都照 霜�
 
 這些都寫在 [`scripts/art/weapon_model.py`](../../../scripts/art/weapon_model.py)，用它的工具做就會符合，超出範圍會直接報錯。
 
-**槍不適用。** TaCZ 的槍是另一種模型格式，照 `/guild-gear` 的槍包做法。小圖示類的物品（獎章、星紋）也不適用。
+**槍不適用。** TaCZ 的槍是另一種模型格式，照 `/guild-gear` 的槍包做法，配件槽照 [`attachments.md`](attachments.md)。小圖示類的物品（獎章、星紋）也不適用。
 
 已照標準做的：凜冬、日冕聖裁 · 焚天（發光材質 64×64）、蒼雷天威 · 雷弦（兩張材質都是 256×256，4 個拉弓模型）。重做舊武器時不要順便改數值。
 
@@ -38,14 +33,7 @@ Yoi 用 GPT 畫。Claude 先寫一份需求單，把下面幾項填好給 Yoi �
 - 標出哪些部分會發光。火焰和金飾顏色太接近時，script 只能用位置分（`build_corona_staff.py` 的 `polygon`）。
 - 整把的長寬比。凜冬是長 41 單位，杖頭寬 11、高 16。
 
-需求單裡的外觀方向照 Project Maintainer 2026-12-11 的喜好寫：
-
-- 深色本體配發光的元素色，對比要高。日冕聖裁 · 焚天的象牙白是看過設計圖後同意的例外，之後要做亮色本體先問。
-- 零件多、輪廓豐富，但要有一個視覺核心（寶石、龍心、水晶），其他零件圍著它。
-- 只有核心和發光的部分會動，本體靜止。
-- 科技類物品（火箭零件、雷射槍這類）走工業風：黃銅、管線、螺絲，接近 Create。元素色只放在能量部位，不要用寶石或聖物外殼包起來。
-- 不放公會徽章，靠名稱、配色和稀有度顏色認。
-- 名稱用「系列名四字 · 兩字稱號」，例如「霜淵聖諭 · 凜冬」。
+外觀方向照 `ART_STYLE.md` 第 9 節的檢查表逐項寫進需求單。給 GPT 的槍械需求單不寫真實槍名，寫成遊戲用的虛構機關道具。
 
 拿到圖後先看再動手：有沒有左右缺一塊、浮在旁邊的碎片要不要留、哪些細節小到 4 texel 放不下。有問題先跟 Yoi 說。script 會讀的設計圖 commit 進 `.claude/art-briefs/`（不會進 pack），之後才重跑得出來；在 script 的 docstring 寫日期和來源。舊武器的設計圖大多不在 repo，缺的跟 Yoi 要。
 

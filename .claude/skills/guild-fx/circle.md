@@ -1,12 +1,6 @@
----
-name: magic-circle
-description: 幫 EG:SF 做魔法陣（法術、Boss 技能、軌道打擊的落點、武器背後的法陣）時使用：用細長發光的網格畫圓環、刻度、符號與星形，分層各自轉動，立在空中或貼在地面，用離線預覽給 Project Maintainer 看，再用測試資源包在遊戲裡確認。也適用於調整墜星背後的魔法陣。
-argument-hint: [用在哪裡，例如 天穹裁決的落點；或要調整的地方]
----
+# 魔法陣
 
-# /magic-circle
-
-做魔法陣的操作步驟。規則以 [`AGENTS.md`](../../../AGENTS.md) 為準。載入、測試包、動作和踩過的坑照 [`/obj-model`](../obj-model/SKILL.md)，這裡只寫魔法陣特有的部分。
+`/guild-fx` 的附檔。載入、測試包和踩過的坑照 `/guild-model` 的 [`mesh.md`](../guild-model/mesh.md)，動作照 [`motion.md`](../guild-model/motion.md)，這裡只寫魔法陣特有的部分。誰可以用魔法陣，照 [`ART_STYLE.md`](../../../docs/design/ART_STYLE.md) 第 5 節。
 
 第一個實例是墜星背後的魔法陣（2026-12-24，Project Maintainer 確認）。不使用 Mahou Tsukai：它的裝飾魔法陣是固定的方塊，不能跟著東西動，圖案也沒有授權可以拿出來用。
 
@@ -20,7 +14,7 @@ argument-hint: [用在哪裡，例如 天穹裁決的落點；或要調整的地
 | [`example_ground.py`](example_ground.py) | 貼在地面的小範例，從這裡複製 |
 
 ```bash
-python3 .claude/skills/magic-circle/example_ground.py <scratchpad>/ground
+python3 .claude/skills/guild-fx/example_ground.py <scratchpad>/ground
 ```
 
 ## 2. 先決定
@@ -72,7 +66,7 @@ star_circle.look(layers, 'circle.png')
 
 ## 6. 確認與回報
 
-照 `/obj-model` 第 7 節進遊戲，看這幾項：
+照 [`mesh.md`](../guild-model/mesh.md) 第 6 節進遊戲，看這幾項：
 
 1. 白天和半夜都要看。白天的天空很亮，細線容易看不見。
 2. 正面、側面、背面。側面看不該整個消失。

@@ -1,11 +1,6 @@
----
-name: glint
-description: 幫 EG:SF 的公會裝備加 Glint & Glamour 的自訂光澤（物品 NBT 的 customglint）時使用：挑花紋和顏色、在測試世界用暫時的資料包並排比較、把選中的版本寫進發裝備的 mcfunction，最後交給 Project Maintainer 在遊戲裡看。
----
+# 物品光澤（Glint & Glamour）
 
-# /glint
-
-幫公會裝備加自訂光澤的操作步驟。規則以 [`AGENTS.md`](../../../AGENTS.md) 為準，NBT 格式與已確認的行為以 [`VERIFIED_FORMATS.md`](../../../docs/collaboration/VERIFIED_FORMATS.md) 的「公會神裝的自訂光澤」為準。整件裝備的流程照 [`/guild-gear`](../guild-gear/SKILL.md)，本 skill 只補光澤的部分。
+`/guild-fx` 的附檔。NBT 格式與已確認的行為以 [`VERIFIED_FORMATS.md`](../../../docs/collaboration/VERIFIED_FORMATS.md) 的「公會神裝的自訂光澤」為準，整件裝備的流程照 [`/guild-gear`](../guild-gear/SKILL.md)。
 
 版本基線：`Glint-and-Glamour-1.9.0-1.20.1`（mod id `customglint`）。
 
@@ -33,7 +28,7 @@ unzip -l <scratchpad>/glintapi/META-INF/jarjar/glint-and-glamour-api-1.9.0.jar |
 | 餘燼終誓 · 星焰（2026-12-20 由變形神兵取代，寫法留著參考） | `ember`、`stars`、`sheen`、`glow` 四層，紅到白 |
 | 蒼雷天威 · 雷弦（`ch6_thunder_bow`） | `lightning`、`sparkle` 兩層，紫、青、白 |
 
-顏色跟那件裝備的名稱漸層用同一組色票，看起來才是同一件東西。
+顏色照 [`ART_STYLE.md`](../../../docs/design/ART_STYLE.md) 第 3 節，跟那件裝備的名稱漸層用同一組色票。
 
 ## 3. 並排比較
 

@@ -1,5 +1,5 @@
 """A small magic circle to start from, meant to lie on the ground.
-    python3 .claude/skills/magic-circle/example_ground.py <folder>
+    python3 .claude/skills/guild-fx/example_ground.py <folder>
 Writes ground.obj/.mtl/.png, a picture of it, and probe.zip for the game. The
 large upright one, with signs and leaning rings, is scripts/art/star_circle.py."""
 import sys

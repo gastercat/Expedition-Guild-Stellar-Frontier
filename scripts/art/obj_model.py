@@ -1,6 +1,6 @@
 """Tools for models too large or too slanted for boxes: a mesh drawn in plain
 colours becomes an OBJ with one baked texture that the game loads. Needs numpy,
-and Pillow. How to use it: .claude/skills/obj-model/SKILL.md. The first model
+and Pillow. How to use it: .claude/skills/guild-model/mesh.md. The first model
 made with it is build_falling_star.py.
 
     mesh = Mesh(); mesh.box((0, 0, 0), (2, 1, 1), 'steel')
