@@ -406,7 +406,7 @@ hash = "3307083cce2bdc4740348049a2cc80d6a8f6439433d84cbb5d7e0e0e2fcfe293"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_counter_reception_model.json"
-hash = "030006ddac499e89797137bb23787fe02e633aa487330a89eaba86fceb54d352"
+hash = "c19fdde82112e430063b02b10c5feb5ecf1308db4047bb97d806e9f5e50b1152"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_counter_warehouse_model.json"
@@ -5770,7 +5770,7 @@ hash = "71d97a5baf83c416ffd76c5dcd3ee4250486e9975581b905f2434d077781a887"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_npc.js"
-hash = "f7a35b93dd6933d0b1dffeb0fc8ec2ad1b3e4e69e8bdf5c2949b99dc549c1112"
+hash = "484553145efe5ac6ef5b18438221149fb310c8e2a1af70c942a9719eda2fe282"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_rei_hello.js"
@@ -5779,6 +5779,10 @@ hash = "eeb2292476c7451440db40ece552858cfa30bafc608baee7f1802f4920da88f4"
 [[files]]
 file = "kubejs/server_scripts/eg_guild_repair.js"
 hash = "8b42a95ecc03113cb06f5a3536dac1449094e62efb79ef56a0e4d742518aa208"
+
+[[files]]
+file = "kubejs/server_scripts/eg_guild_teapot.js"
+hash = "e3027dbb7bde596875d1676001e713059658a6da7200d48ad711ad6b21088b00"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_tier.js"
