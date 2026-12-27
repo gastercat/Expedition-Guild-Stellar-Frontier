@@ -3,7 +3,7 @@
 A normal .mrpack lists most mods under `files` with download URLs, so the
 launcher has to fetch them. This script finds each of those jars on this
 machine, checks it against the sha512 in modrinth.index.json, copies it into
-overrides/<same path> (mods/ for jars, tacz/ for TaCZ gun pack zips) and
+overrides/<same path> (mods/ for jars, tacz/ for TaCZ gun pack zips, resourcepacks/) and
 empties `files`. The result imports without downloading any mod. Only for local testing: it bundles third-party jars, so never share it.
 
 Usage:
@@ -102,9 +102,10 @@ def main():
 
     wanted, urls, dest_path = {}, {}, {}
     for f in index["files"]:
-        # mods/ for jars; tacz/ for TaCZ gun pack zips (packwiz --meta-folder tacz)
-        if not f["path"].startswith(("mods/", "tacz/")):
-            sys.exit(f"unexpected download outside mods/ and tacz/: {f['path']}")
+        # mods/ for jars; tacz/ for TaCZ gun pack zips (packwiz --meta-folder tacz);
+        # resourcepacks/ for resource packs
+        if not f["path"].startswith(("mods/", "tacz/", "resourcepacks/")):
+            sys.exit(f"unexpected download outside mods/, tacz/ and resourcepacks/: {f['path']}")
         name = os.path.basename(f["path"])
         wanted[name] = f["hashes"]["sha512"]
         urls[name] = f["downloads"][0]

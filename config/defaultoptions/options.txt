@@ -1,0 +1,2 @@
+resourcePacks:["vanilla","mod_resources","file/Create+Simple+Storage+2.1.zip"]
+incompatibleResourcePacks:["file/Create+Simple+Storage+2.1.zip"]

@@ -41,6 +41,10 @@ file = "config/defaultoptions/keybindings.txt"
 hash = "a82f7a505084c7b755ff6b57673bab8931b1190012f9edcafd5d63962832ba0e"
 
 [[files]]
+file = "config/defaultoptions/options.txt"
+hash = "5fb4d1d76e2361dc09b27105c81a4dd2aca3d20592bc591ed311ada46894469d"
+
+[[files]]
 file = "config/enigmaticlegacy-common.omniconf"
 hash = "67efa242ff4abe76fccb57d09c301dc4db0adc7171486571acbb30965ef5456c"
 
@@ -327,6 +331,10 @@ hash = "47507b7d6467c4218b3faa94ff4be8323832190cba87dd942eafc8ab79b0ceab"
 [[files]]
 file = "kubejs/assets/create/lang/zh_tw.json"
 hash = "df3db28c9ad515189877a1c63d13074d36c46088721365ecb94a1d74dd3f697c"
+
+[[files]]
+file = "kubejs/assets/create/textures/block/display_link_side_powered.png"
+hash = "0f3c567a2d3cbc63876dc9f7cd26b44815d333d7fb42cfb93961b008076ab0c1"
 
 [[files]]
 file = "kubejs/assets/create_connected/lang/zh_tw.json"
@@ -2629,6 +2637,10 @@ file = "kubejs/assets/egsf/textures/glint/thunder_surge.png"
 hash = "c76b6134c0d89c69bd2ffde5f225ef376168f83c9d00aa46f61c40f57c6d8f41"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/gui/crafting_terminal.png"
+hash = "86be043eb9f50457588e6d7ed75df84ceb7a9403069ea09ce1b5f4fbc35551a0"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/gui/form_discs.png"
 hash = "fd877ed8ed1f078927c7bd262c3f34d8e05e2ef396d3de96dd5d001bd60319a6"
 
@@ -2651,6 +2663,10 @@ hash = "dee4ca77a0c365f23f34cdd9865119de6a354cddc9fa0c514d23c4d044f04157"
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/spell_icons/hell_quake.png"
 hash = "50c4c3a3eeb6035858f42c5a7f4d7dc99fe199f14e590053e02d60d882ccedd7"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/gui/storage_terminal.png"
+hash = "e211c1ede6f1d7cb56ebabbbd844e84ae3678373d2757cec4583f77093f64389"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/tier_slot_a.png"
@@ -4166,7 +4182,7 @@ hash = "53020bfeff978fc16202845e6e8ebd54c37b26d535c362557d26dd3c9a8fbeb2"
 
 [[files]]
 file = "kubejs/client_scripts/eg_shop_scene.js"
-hash = "383f806dd59a8bedd35018e0d155122b474dca20aabede2fa048b8ae39904b1d"
+hash = "d3399ad24f540b63d8f0ba73f7316addb5efd7364e58b7c35444c2de237ed8d3"
 
 [[files]]
 file = "kubejs/client_scripts/eg_soul_lantern.js"
@@ -6727,6 +6743,11 @@ metafile = true
 [[files]]
 file = "mods/xaeros-world-map.pw.toml"
 hash = "5290b1a5c4624ba20a080385052eb55cfdc42170dfc5cd5aeecd570115d5f947"
+metafile = true
+
+[[files]]
+file = "resourcepacks/toms-create-storage.pw.toml"
+hash = "cb07cd8b668029d940550ab404fa49e55df84b0f0be5bd377efaf462dbc6b9cb"
 metafile = true
 
 [[files]]
