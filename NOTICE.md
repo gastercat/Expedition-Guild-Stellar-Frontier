@@ -17,14 +17,16 @@
 | `tacz/egsf_armory/` 裡的 `resound*`（狀態機與滅音槍聲除外） | Helldivers: Escalation of freedom（zeta1918） | CC BY-NC-SA 4.0 |
 | `tacz/egsf_armory/` 裡的 `setting_sun*` | Helldivers: Escalation of freedom（zeta1918） | CC BY-NC-SA 4.0 |
 | `kubejs/assets/lightmanscurrency/textures/gui/` | Lightman's Currency 的介面材質，由 `scripts/art/build_lc_gui.py` 改色 | Apache-2.0，[全文](kubejs/assets/lightmanscurrency/license_apache_2.0.txt) |
+| `kubejs/assets/egsf/textures/gui/` 的 `storage_terminal.png`、`crafting_terminal.png` | Tom's Simple Storage（tom5454）的介面材質，由 `scripts/art/build_toms_gui.py` 改色 | MIT，[全文](https://github.com/tom5454/Toms-Storage/blob/master/LICENSE) |
 | `kubejs/assets/twilightforest/shaders/` | The Twilight Forest，只改 `grad()` | LGPL-2.1，[全文](kubejs/assets/twilightforest/license_lgpl_2.1.txt) |
 | `kubejs/assets/minecraft/shaders/` | Minecraft 1.20.1 的文字 shader，加了一個顏色判斷 | Minecraft EULA |
 | `kubejs/assets/` 與 `kubejs/data/` 裡，`egsf` 以外的其他資料夾 | 覆寫各個 mod 的翻譯、模型、掉落表與數值 | 原本的部分照各 mod 的授權 |
-| `mods/*.pw.toml`、`tacz/*.pw.toml` 指到的 mod 與槍包，以及匯出檔裡的 jar | 各自的作者 | 各自的授權，見 [`COMPATIBILITY.md`](docs/operations/COMPATIBILITY.md) |
+| `mods/*.pw.toml`、`tacz/*.pw.toml`、`resourcepacks/*.pw.toml` 指到的 mod、槍包與材質包，以及匯出檔裡的 jar | 各自的作者 | 各自的授權，見 [`COMPATIBILITY.md`](docs/operations/COMPATIBILITY.md) |
 
-「`egsf` 以外的其他資料夾」有兩個例外，是公會自製的，屬於第 2 節：
+「`egsf` 以外的其他資料夾」有三個例外，是公會自製的，屬於第 2 節：
 
 - `kubejs/assets/lrarmor/` 裡的 `dragon_soul*`
+- `kubejs/assets/create/textures/block/display_link_side_powered.png`
 - `kubejs/assets/lightmanscurrency/` 的 `models/`、`textures/block/`、`textures/item/`
 
 NPC 與槍的作者、網址、改了什麼，寫在 [`kubejs/assets/egsf/credits.txt`](kubejs/assets/egsf/credits.txt) 與 [`tacz/egsf_armory/credits.txt`](tacz/egsf_armory/credits.txt)。

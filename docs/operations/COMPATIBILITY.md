@@ -133,6 +133,11 @@
 - Sophisticated Backpacks、Sophisticated Core 與 Sophisticated Storage 均存在於目前 metadata。
 - 測試狀態：v0.8.1 RC smoke-test 紀錄將 Sophisticated Storage／Backpacks 標記為 `TESTED`。
 - Tom's Simple Storage（`toms_storage-1.20-1.7.1.jar`，MIT，Modrinth `XZNI4Cpy`／`XELeoPjZ`，2025-04）為 `CURRENTLY_INSTALLED`（2026-12-22）。只需要 Forge `[46,)` 與 Minecraft `[1.20,)`，沒有必要前置，`side = "both"`。用物品連接器把相鄰的箱子串起來，一台終端搜尋全部、直接合成（[`04`](../design/04_EGSF_System_Integration.md) §3）。無線終端與進階無線終端的配方由 `eg_toms_storage.js` 移除，JEI 裡也藏起來；其他配方與 config 用預設值。 2026-12-25 起 `config/toms_storage-common.toml` 覆寫 `blockedBlocks`（預設是空的），把 `sophisticatedstorage:controller` 列進去，避免同一批箱子被數兩次。
+- Tom's 的 Create 風格材質包 Tom's Create Storage（2026-12-28，`resourcepacks/`，`Create+Simple+Storage+2.1.zip`，作者 End_Rage，保留所有權利，Modrinth `xGCng9FL`／`xZXjTODa`，2023-06，`side = "client"`）：
+  - 只指向 Modrinth 的下載連結，不要把檔案放進 repo，也不要改它的圖。
+  - 它是給 Create 0.5 做的，引用的 `create:block/display_link_side_powered` 在 Create 6 已經沒有，存儲終端會出現紫黑格，所以我們在 `kubejs/assets/create/` 補一張自己畫的同名貼圖。
+  - 預設開啟靠 Default Options 的 `config/defaultoptions/options.txt`，只在玩家還沒有 `options.txt` 時套用。舊玩家要自己在「資源包」打開。材質包換檔名時，這個檔案要一起改。
+- 存儲終端與合成終端的介面是我們自己的（2026-12-28，Project Maintainer 覺得材質包的金框和亮格子對比太強）：`scripts/art/build_toms_gui.py` 從 mod 的原圖（MIT）改色，`eg_shop_scene.js` 讓它和交易所一樣懸浮，並在開啟時蓋過材質包的那兩張。沒裝材質包也一樣。篩選、標籤、庫存連結與信號發射器的介面維持原樣。
 - Refined Storage、Applied Energistics 2 與 Storage Drawers 不存在於目前 metadata。
 
 ### 食物／農業

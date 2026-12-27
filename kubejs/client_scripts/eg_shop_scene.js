@@ -1,4 +1,5 @@
-// Expedition Guild: Lightman's Currency screens that float beside their block
+// Expedition Guild: Lightman's Currency screens that float beside their block, and
+// the terminals of Tom's Simple Storage
 //
 // Project Maintainer, 2026-12-26: the shops should feel like talking to a
 // department head (eg_guild_talk_scene.js). The camera leans in to the block and
@@ -33,6 +34,14 @@
 // - Text and icon buttons are drawn from the game's own widgets.png, which every
 //   screen shares. While a shop is open the three rows of its button are
 //   overwritten on the graphics card, and put back when it closes.
+//
+// - Tom's terminals (Project Maintainer, 2026-12-28) stay in the middle: JEI needs the
+//   right side, the recipe book the left, and the block is seen left of them. They are
+//   up to 256 high, so the GUI scale goes down where they would not fit.
+//   Their sheets come from scripts/art/build_toms_gui.py and are laid over those a
+//   resource pack brings (exSheet), because the pack that dresses the blocks has its
+//   own and lies above ours.
+//   toms_storage 1.7.1: StorageTerminalScreen, CraftingTerminalScreen, blockstates.
 //
 // Without its block (the portable ATM) a screen floats and the camera stays.
 // Client scripts share one scope: bs* is eg_repair_bench_scene.js, gt* and GT_*
@@ -72,6 +81,14 @@ const EX_VIEWS = {
   'lightmanscurrency:terminal': { view: exView([1.9, 0.1, 1.3], [0, 0.95, 0.62]) }
 }
 
+// Tom's terminals are thin plates on a wall, the floor or the ceiling.
+const EX_WALL = exView([2.3, 1.1, 0.8], [0, 1.95, 0.55])
+const EX_FLOOR = exView([1.7, 1.0, 1.6], [0, 1.75, 0.3])
+const EX_CEILING = exView([1.9, 1.0, 0.0], [0, 1.75, 0.7]);
+['toms_storage:ts.storage_terminal', 'toms_storage:ts.crafting_terminal'].forEach(id => {
+  EX_VIEWS[id] = { view: EX_WALL, down: EX_FLOOR, up: EX_CEILING, thin: true }
+})
+
 // By screen. tabs: the class of the tab -> its words and its picture in EX_ICONS;
 // a tab that is not listed shows its own name and picture. actions: the words
 // for the right edge's buttons, in the order the screen adds them;
@@ -102,6 +119,10 @@ EX_KINDS[EX_SCREENS + 'TraderStorageScreen'] = {
 EX_KINDS[EX_SCREENS.replace('inventory.', '') + 'NetworkTerminalScreen'] = { wide: 322, tabs: {} }
 EX_KINDS[EX_SCREENS + 'PlayerTradeScreen'] = { wide: 176, tabs: {}, actions: [['放入錢', 2], ['聊天', 19]] }
 
+const EX_TOMS = 'com.tom.storagemod.gui.'
+EX_KINDS[EX_TOMS + 'StorageTerminalScreen'] = { wide: 194, tabs: {}, middle: true, high: 262, sheet: 'storage_terminal' }
+EX_KINDS[EX_TOMS + 'CraftingTerminalScreen'] = { wide: 194, tabs: {}, middle: true, high: 262, sheet: 'crafting_terminal' }
+
 // Dark plates and light text only. The rest of the mod's screens keep parchment.
 const EX_DARK = ['inventory.WalletScreen', 'inventory.WalletBankScreen', 'ATMCardScreen', 'NotificationScreen', 'TeamManagerScreen']
   .map(name => EX_SCREENS.replace('inventory.', '') + name)
@@ -116,6 +137,7 @@ const EX_SUB_ICONS = {
 }
 
 const EX_FRONT = { north: [0, 1], south: [0, -1], west: [1, 0], east: [-1, 0] }   // the way from the block to who placed it
+const EX_FACE = { north: [0, -1], south: [0, 1], west: [-1, 0], east: [1, 0] }     // out of the side that is looked at
 const exState = { screen: null, kind: null, wide: 0, since: 0, left: 0, slid: 0, buttons: false, menu: [], all: [], sub: [], subOf: null, later: null, children: -1, subWide: 0, broken: false }
 global.EG_SHOP_OPEN = false
 
@@ -147,9 +169,10 @@ function exInit(screen, before) {
     exFindTabs(screen, kind)
     return
   }
-  exLarger(screen)
+  exLarger(screen, kind)
+  if (kind.sheet) exSheet(kind.sheet)
   exState.wide = screen.width
-  const shift = Math.max(0, Math.floor((screen.width - kind.wide) / 2) - EX_RIGHT)
+  const shift = kind.middle ? 0 : Math.max(0, Math.floor((screen.width - kind.wide) / 2) - EX_RIGHT)
   screen.width = screen.width + shift * 2
   if (exState.screen === screen) return     // only a new window size
   exState.screen = screen
@@ -165,15 +188,32 @@ function exScale(mc) {
   return mc.getWindow().calculateScale(mc.options.guiScale().get(), mc.isEnforceUnicode())
 }
 
-// Whole steps only, so pixels stay square; never smaller than the player's own.
-function exLarger(screen) {
+// Whole steps only, so pixels stay square; never smaller than the player's own,
+// unless the screen would not fit (high).
+function exLarger(screen, kind) {
   const mc = EX_MINECRAFT.getInstance()
   const window = mc.getWindow()
   const own = exScale(mc)
-  const scale = Math.max(own, Math.floor(window.getHeight() * EX_SHARE / EX_TALLEST))
+  const scale = kind.high ? Math.max(1, Math.min(own, Math.floor(window.getHeight() / kind.high)))
+    : Math.max(own, Math.floor(window.getHeight() * EX_SHARE / EX_TALLEST))
   window.setGuiScale(scale)
   screen.width = window.getGuiScaledWidth()
   screen.height = window.getGuiScaledHeight()
+}
+
+// Ours over the mod's or a resource pack's, on the graphics card, every time: a reload
+// brings theirs back. Only these screens use the sheet, so nothing has to be undone.
+function exSheet(name) {
+  const mc = EX_MINECRAFT.getInstance()
+  const place = new EX_RL('toms_storage', 'textures/gui/' + name + '.png')
+  const theirs = EX_IMAGE.read(mc.getResourceManager().open(place))
+  const fits = theirs.getWidth() === 256 && theirs.getHeight() === 256
+  theirs.close()
+  if (!fits) return
+  const ours = EX_IMAGE.read(mc.getResourceManager().open(new EX_RL('egsf', 'textures/gui/' + name + '.png')))
+  mc.getTextureManager().getTexture(place).bind()
+  ours.upload(0, 0, 0, 0, 0, 256, 256, false, false)
+  ours.close()
 }
 
 // Leans in to the block the player looks at, if it is one of ours.
@@ -184,14 +224,14 @@ function exLook() {
   const block = mc.player.level.getBlock(hit.getBlockPos())
   const place = EX_VIEWS[String(block.id)]
   if (!place) return
-  const front = EX_FRONT[String(block.properties.get('facing'))] || exSide(mc.player, block)
+  const front = (place.thin ? EX_FACE[String(hit.getDirection())] : EX_FRONT[String(block.properties.get('facing'))]) || exSide(mc.player, block)
   const aside = place.wide ? (String(block.properties.get('attached')) === 'true' ? 0.5 : -0.5) : 0
   // to the player's right is (dz, -dx), as in bsPoint
   const data = {
     x: block.x + front[1] * aside, z: block.z - front[0] * aside, dx: front[0], dz: front[1],
     y: block.y - (String(block.properties.get('bottom')) === 'false' ? 1 : 0)
   }
-  bsEnter(mc.player, place.view, { getInt: key => data[key] }, 1000000)
+  bsEnter(mc.player, place[String(block.properties.get('pos'))] || place.view, { getInt: key => data[key] }, 1000000)
 }
 
 // Blocks without a front: the side the player stands on.
@@ -375,7 +415,7 @@ function exButtons(on) {
 
 // ---- drawing
 function exDraw(screen, graphics, step) {
-  if (step === 'before' && (screen === exState.screen || exIsDark(screen))) exButtons(true)
+  if (step === 'before' && (screen === exState.screen ? !exState.kind.middle : exIsDark(screen))) exButtons(true)
   if (screen !== exState.screen) return exDress(screen, step)
   if (step === 'before') {
     const k = 1 - Math.min(1, (Date.now() - exState.since) / EX_SLIDE_MS)
@@ -386,6 +426,7 @@ function exDraw(screen, graphics, step) {
     EX_RENDER.setShaderFogColor(EX_MARK[0], EX_MARK[1], EX_MARK[2])
   } else if (step === 'panel') {
     screen.width = exState.wide
+    if (exState.kind.middle) exBehindItems(screen, graphics)
     EX_RENDER.enableBlend()
     EX_RENDER.defaultBlendFunc()
   } else {
@@ -394,6 +435,14 @@ function exDraw(screen, graphics, step) {
     graphics.pose().popPose()
     EX_RENDER.setShaderFogColor(0, 0, 0)
   }
+}
+
+// JEI's list right of a terminal: without the dark sheet its items would lie on the
+// landscape. jei 15 (javap): Internal.getJeiRuntime, IIngredientListOverlay.isListDisplayed.
+const EX_JEI = Java.loadClass('mezz.jei.common.Internal')
+function exBehindItems(screen, graphics) {
+  if (!EX_JEI.getJeiRuntime().getIngredientListOverlay().isListDisplayed()) return
+  graphics.fill(screen.getGuiLeft() + exState.kind.wide + 5, 0, screen.width + EX_SLIDE, screen.height, 0x90101018 | 0)
 }
 
 function exIsDark(screen) {
