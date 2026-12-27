@@ -33,7 +33,9 @@ function foGun(gun) {
 // What is needed: { any: [[id, tag]], count, name }. Without a name the client
 // writes the item's own. weapon: the transforming weapon, in whatever form.
 const FO_WEAPON = { weapon: true, any: [['egsf:triform_sword', '']], count: 1, name: '變形神兵' }
-const FO_CH5_GUN = { any: [foGun('tacz:svd'), foGun('tacz:sks_tactical'), foGun('tacz:scar_mk20')], count: 1, name: 'SVD、SKS 或 SCAR Mk 20' }
+// The guns the guild hands out since 2026-12-27 first, then those it gave before: old saves still hold them.
+const FO_CH4_GUN = { any: [foGun('egsf:vigil'), foGun('tacz:m16a4')], count: 1, name: '守望（舊的 M16A4 也收）' }
+const FO_CH5_GUN = { any: [foGun('egsf:equipoise'), foGun('tacz:svd'), foGun('tacz:sks_tactical'), foGun('tacz:scar_mk20')], count: 1, name: '天衡（舊的 SVD、SKS、SCAR 也收）' }
 const FO_ASSAULT = { any: [foGun('egsf:thunder_assault')], count: 1, name: '霆鳴（換線）' }
 const FO_MARKSMAN = { any: [foGun('egsf:thunder_marksman')], count: 1, name: '天罰（換線）' }
 const FO_BOW = { any: [['iceandfire:dragonbone_bow', '{CustomModelData:1,EgGear:"thunder_bow"}']], count: 1, name: '雷弦（換線）' }
@@ -72,7 +74,7 @@ const FO_ORDERS = [
     tip: '戰旗槍。插旗後 15 格內的隊友傷害更高、受傷更少，還會慢慢回血。打好之後就刻得上前鋒的星紋。', ways: [[FO_WEAPON, foOf(FO_FIRE, 2)]] },
   { key: 'ch6', chapter: '第 6 章', of: 'gunner', name: '突擊線：霆鳴', icon: foGun('egsf:thunder_assault'), after: '6D1000000000000B', run: 'ch6_thunder_assault',
     tip: '全自動，傷害 18、射速 600、彈匣 25 發，每 8 秒放一道連鎖閃電。日冕軍令不收。從另外兩條線換過來只要 1 錠。',
-    ways: [[{ any: [foGun('tacz:m16a4')], count: 1, name: '第 4 章的 M16A4' }, foOf(FO_THUNDER, 2)], [FO_MARKSMAN, foOf(FO_THUNDER, 1)], [FO_BOW, foOf(FO_THUNDER, 1)]] },
+    ways: [[FO_CH4_GUN, foOf(FO_THUNDER, 2)], [FO_MARKSMAN, foOf(FO_THUNDER, 1)], [FO_BOW, foOf(FO_THUNDER, 1)]] },
   { key: 'ch6', chapter: '第 6 章', of: 'gunner', name: '精準線：天罰', icon: foGun('egsf:thunder_marksman'), after: '6D1000000000000B', run: 'ch6_thunder_marksman',
     tip: '半自動狙擊，一發 32 傷害、彈匣 6 發，打天上飛的傷害再 ×1.5。從另外兩條線換過來只要 1 錠。',
     ways: [[FO_CH5_GUN, foOf(FO_THUNDER, 2)], [FO_ASSAULT, foOf(FO_THUNDER, 1)], [FO_BOW, foOf(FO_THUNDER, 1)]] },

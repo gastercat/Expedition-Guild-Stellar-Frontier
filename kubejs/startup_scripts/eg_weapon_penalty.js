@@ -85,6 +85,9 @@ const WP_CHAPTER_STAGES = [
 
 // The chapter whose quest hands the weapon out.
 const WP_GUN_CHAPTER = {
+  // the guild's issue guns (Project Maintainer, 2026-12-27)
+  'egsf:setting_out': 1, 'egsf:gale': 2, 'egsf:resound': 3, 'egsf:vigil': 4, 'egsf:equipoise': 5,
+  // what it handed out before them: still in the bags of old saves
   'tacz:glock_17': 1,
   'tacz:hk_mp5a5': 2,
   'tacz:m1911': 3, 'tacz:m870': 3,

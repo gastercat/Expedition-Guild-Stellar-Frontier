@@ -504,11 +504,11 @@ Project Maintainer 2026-12-21 定案。2026-12-24 兩件都做成可以玩的版
 
 | 彈殼（`createtaczauto:`） | 使用的槍 |
 | --- | --- |
-| `casing_9mm` | 格洛克 17、MP5，給弄丟樣品的人補 |
-| `casing_12g`、`casing_45acp` | M870；M1911、UMP45、Vector |
-| `casing_556x_45mm` | M16A4、G36K、HK416D、SPR-15 |
-| `casing_762x_39mm`、`casing_762x54` | SKS、RPK、AK-47 2nd、貫日；SVD、PKM |
-| `casing_308` | SCAR Mk 20、HK417、Mk14、霆鳴、天罰、轟鳴 |
+| `casing_9mm` | 啟程、疾風（舊的格洛克 17、MP5），給弄丟樣品的人補 |
+| `casing_12g`、`casing_45acp` | 震鳴（舊的 M870）；UMP45、Vector、舊的 M1911 |
+| `casing_556x_45mm` | 守望（舊的 M16A4）、G36K、HK416D、SPR-15 |
+| `casing_762x_39mm`、`casing_762x54` | RPK、AK-47 2nd、貫日、舊的 SKS；PKM、舊的 SVD |
+| `casing_308` | 天衡（舊的 SCAR Mk 20）、HK417、Mk14、霆鳴、天罰、轟鳴 |
 | `casing_57x28`、`casing_30_06` | P90；HCAR |
 | `casing_338_lapua`、`casing_50_bmg` | AWP；M107、M95 |
 
@@ -742,6 +742,22 @@ Project Maintainer 的想法，參考附魔台的懸浮選項。模擬與本機 
 - TaCZ 預設槍包是 CC BY-NC-ND，不能改材質，所以重畫要換成 Daffa's Arsenal、edsMCJE（CC BY-NC）的模型或自己建模，Ch1–5 的槍會變成 `tacz/egsf_armory` 裡的公會槍。給 GPT 的設計圖需求單不寫真實槍名。
 - 要一起改：Ch1–5 的槍械獎勵、軍需處補發、§7 的口徑樣品表。
 - 待定：各章用哪個時代、舊存檔手上的現代槍保留還是換掉。
+
+**2026-12-27 做完**，設計圖由 Project Maintainer 提供，模型、材質、槍聲、火光與三級擴容彈匣都是自己做的（`scripts/art/build_era_guns.py`，做法見 `/guild-model` 的 `guns.md`）：
+
+| 章節 | 槍 | ID | 數值照 | 能量 |
+| --- | --- | --- | --- | --- |
+| Ch1 | 啟程（手槍） | `egsf:setting_out` | Glock 17 | 火藥 |
+| Ch2 | 疾風（衝鋒槍） | `egsf:gale` | MP5A5 | 蒸汽 |
+| Ch3 | 震鳴（霰彈槍） | `egsf:resound` | M870 | 會轉的石頭 |
+| Ch4 | 守望（步槍，三連發） | `egsf:vigil` | M16A4 | 藍色火花 |
+| Ch5 | 天衡（精準步槍） | `egsf:equipoise` | SCAR Mk 20 | 水晶裡的光 |
+
+- 每章只發一把（Project Maintainer 定）：Ch3 不再發 M1911，Ch5 不再發 SVD 與 SKS。
+- 跟對照的槍不同的地方：拿槍慢 0.1–0.25 秒，震鳴拉泵慢 0.05 秒；啟程、疾風、天衡裝擴容彈匣後換彈不會變慢；天衡自帶 3／6 倍的水晶鏡。
+- 舊存檔的舊槍保留：照樣能用、章節限制不變，也能拿去打日冕軍令與 Ch6 的兩條線。想換新槍，找軍需官付費補發。
+- 口徑樣品照發，因為 Ch4、Ch5 選修的子彈線要交 .45 與兩種 7.62 的彈殼。
+- 貫日的重畫與霆鳴的重做還沒開始。
 
 ### 槍台（待評估）
 

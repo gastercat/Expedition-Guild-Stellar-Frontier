@@ -106,6 +106,22 @@ def shot(name, body, soft):
     return x
 
 
+def checksum(page):
+    """Of an OGG page: CRC-32, not mirrored, starting at 0."""
+    c = 0
+    for b in page:
+        c = (c << 8 & 0xffffffff) ^ CRC[c >> 24 ^ b]
+    return c
+
+
+CRC = [0] * 256
+for n in range(256):
+    c = n << 24
+    for _ in range(8):
+        c = (c << 1 ^ (0x04c11db7 if c & 0x80000000 else 0)) & 0xffffffff
+    CRC[n] = c
+
+
 class Info(ctypes.Structure):
     _fields_ = [('frames', ctypes.c_int64), ('samplerate', ctypes.c_int), ('channels', ctypes.c_int), ('format', ctypes.c_int), ('sections', ctypes.c_int), ('seekable', ctypes.c_int)]
 
@@ -123,6 +139,15 @@ def write(path, x):
         part = np.ascontiguousarray(x[i:i + 2048], '<f4')
         assert lib.sf_writef_float(f, part.ctypes.data, len(part)) == len(part)
     lib.sf_close(f)
+    pages = path.read_bytes()                               # every OGG stream gets a number at random: a fixed one, so that the same input gives the same file
+    out, i = b'', 0
+    while i < len(pages):
+        n = 27 + pages[i + 26]
+        n += sum(pages[i + 27:i + n])
+        page = pages[i:i + 14] + b'EGSF' + pages[i + 18:i + 22] + bytes(4) + pages[i + 26:i + n]
+        out += page[:22] + checksum(page).to_bytes(4, 'little') + page[26:]
+        i += n
+    path.write_bytes(out)
 
 
 def main():

@@ -45,7 +45,7 @@ const CD_CLASSES = [
     kit: '起始裝備：鐵胸甲、戰號角、試驗假人，登記完再從「職業配給」領武器。', tip: '吹戰號角會讓附近的怪全部轉頭找你，還能幫隊友回點血。公會階級越高，你越耐打。' },
   { id: 'gunner', name: '銃士', icon: 'minecraft:crossbow', bring: [['minecraft:bow', 1], ['minecraft:arrow', 16]], asks: '一把弓和 16 支箭',
     role: '保持距離，打得又遠又準', gift: '跑得快，箭也比較痛',
-    kit: '起始裝備：格洛克 17、9mm 子彈 60 發、十字弓、32 支箭、弱點觀測鏡、試驗假人。', tip: '用弱點觀測鏡掃過的怪，全隊打起來都更痛。' },
+    kit: '起始裝備：手槍「啟程」、9mm 子彈 60 發、十字弓、32 支箭、弱點觀測鏡、試驗假人。', tip: '用弱點觀測鏡掃過的怪，全隊打起來都更痛。' },
   { id: 'arcanist', name: '奧術師', icon: 'irons_spellbooks:copper_spell_book', bring: [['minecraft:book', 1], ['minecraft:lapis_lazuli', 4]], asks: '一本書和 4 個青金石',
     role: '施法、治療、拖慢敵人', gift: '法力多，回得也快',
     kit: '起始裝備：初學者日誌，治療、遲緩、魔法飛彈捲軸各一張，試驗假人。', tip: '捲軸要自己在法術抄寫台裝進書裡。讓大家活著回來，就靠你了。' }

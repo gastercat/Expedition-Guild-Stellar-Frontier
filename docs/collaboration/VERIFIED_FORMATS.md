@@ -596,6 +596,10 @@ item: {
 - 不想讓槍出現在創造模式分頁：index 的 `type` 設成 TaCZ 七種分頁（`pistol`、`sniper`、`rifle`、`shotgun`、`smg`、`rpg`、`mg`）以外的值。`AbstractGunItem#fillItemCategory` 只放 `type` 等於分頁名稱的槍。tooltip 的類型那一行會讀 `tacz.type.<type>.name`，要補 lang。多把槍可以共用同一個 `data`，數值就不會分岔。TaCZ 1.2.0 javap 確認，**還沒在遊戲內確認**，JEI 會不會顯示也還沒看（日冕軍令 · 淬火，2026-12-09）。
 - 換彈不吃子彈：data 檔的 `"reload"` 加 `"infinite": true`（`GunReloadData#isInfinite`）。骨骼名稱結尾是 `_illuminated` 就會全亮（`BedrockModel`）。兩者 2026-12-20 由 javap 與本機 server 確認讀得到，**遊戲內還沒看過**。
 - 自己的配件：`data/<ns>/index/attachments/`、`data/<ns>/data/attachments/`、`assets/<ns>/display/attachments/` 各一個檔，`type` 寫 `extended_mag`，`extended_mag_level` 決定用 `extended_mag_ammo_amount` 的第幾個彈量。2026-12-20 本機 server 確認。
+- 槍自帶瞄具（2026-12-27 遊戲內確認，`egsf:equipoise`；寫法照 TaCZ 預設槍包的 AUG）：data 檔寫 `"builtin_attachments": {"scope": {"attachments": ["<ns>:<id>"], "display_attachment": "<ns>:<id>"}}`，配件的 index 加 `"hidden": true` 與 `"builtin_attachment": true`，`allow_attachments` 也要列。沒裝別的瞄具時會顯示並用它瞄準。倍率切換只對**裝在 NBT 上**的瞄具有效（`LivingEntityAim#zoom` 讀 `getAttachmentId`），所以發槍時要寫 `AttachmentSCOPE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"<ns>:<id>"}}`。
+- 瞄具模型的骨骼（同日確認）：`scope_body`、`ocular_ring`、`ocular`（鏡內畫面的遮罩，用不透明的面）、`division`（刻度）、`scope_view`（眼睛）。配件模型的原點就是槍的 `scope_pos`。display 的 `zoom` 可以寫多段，`views` 對應每一段。
+- 自己的槍聲（同日確認能載入、不報錯）：`assets/<ns>/tacz_sounds/<路徑>.ogg`，display 的 `sounds` 寫 `"shoot": "<ns>:<路徑>"`，另有 `shoot_3p`、`silence`、`silence_3p`。
+- 槍口火光（同日確認）：display 的 `"muzzle_flash": {"texture": "<ns>:flash/<名稱>", "scale": 2}`，貼圖在 `textures/flash/`。TaCZ 畫兩次，第二次用相加而且不看透明度，沒亮的像素 RGB 要是 0。
 - 任務的 item task 比對不了 NBT 的一部分，收特定的槍改用 command reward 呼叫 mcfunction，寫法見下一節。
 
 ## KubeJS 右鍵用掉物品、同時給新物品（`ItemEvents.rightClicked`）
