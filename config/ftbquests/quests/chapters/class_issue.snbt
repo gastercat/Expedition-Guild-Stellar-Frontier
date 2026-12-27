@@ -103,42 +103,23 @@
 		y: 0.0d
 	}, {
 		dependencies: ["4F00000000000320", "3A00000000000008"]
-		description: ["M870 霰彈槍或 M1911 手槍挑一把，加上突擊服四件、9mm 子彈 60 發，還有 12 鉛徑與 .45 的彈殼樣品。"]
+		description: ["霰彈槍「震鳴」一把，加上突擊服四件、9mm 子彈 60 發，還有 12 鉛徑與 .45 的彈殼樣品。"]
 		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: "minecraft:bow"
 		id: "4F00000000000403"
 		rewards: [{
 			id: "3E00000000000011"
-			table_data: {
-				rewards: [{
-					id: "3E00000000000012"
-					item: {
-						Count: 1
-						id: "tacz:modern_kinetic_gun"
-						tag: {
-							GunCurrentAmmoCount: 0
-							GunFireMode: "SEMI"
-							GunId: "tacz:m870"
-						}
-					}
-					type: "item"
-				}, {
-					id: "3E00000000000013"
-					item: {
-						Count: 1
-						id: "tacz:modern_kinetic_gun"
-						tag: {
-							GunCurrentAmmoCount: 0
-							GunFireMode: "SEMI"
-							GunId: "tacz:m1911"
-						}
-					}
-					type: "item"
-				}]
+			item: {
+				Count: 1
+				id: "tacz:modern_kinetic_gun"
+				tag: {
+					GunCurrentAmmoCount: 0
+					GunFireMode: "SEMI"
+					GunId: "egsf:resound"
+				}
 			}
-			title: "挑一把副武器"
-			type: "choice"
+			type: "item"
 		}, {
 			count: 60
 			id: "3E00000000000006"
@@ -182,7 +163,7 @@
 			title: "由 Rei 發"
 			type: "checkmark"
 		}]
-		title: "副武器與突擊服"
+		title: "震鳴與突擊服"
 		x: 3.0d
 		y: 0.0d
 	}, {
@@ -454,7 +435,7 @@
 		y: 1.5d
 	}, {
 		dependencies: ["4F00000000000320", "4E34859F2D912802"]
-		description: ["M16A4 一把、醫護服四件，加上 9mm 子彈 30 發。"]
+		description: ["步槍「守望」一把、醫護服四件，加上 9mm 子彈 30 發。"]
 		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: "tacz:ammo_box"
@@ -467,7 +448,7 @@
 				tag: {
 					GunCurrentAmmoCount: 0
 					GunFireMode: "BURST"
-					GunId: "tacz:m16a4"
+					GunId: "egsf:vigil"
 				}
 			}
 			type: "item"
@@ -506,7 +487,7 @@
 			title: "由 Rei 發"
 			type: "checkmark"
 		}]
-		title: "M16A4 與醫護服"
+		title: "守望與醫護服"
 		x: 4.5d
 		y: 1.5d
 	}, {
@@ -798,54 +779,30 @@
 		y: 3.0d
 	}, {
 		dependencies: ["4F00000000000320", "5A00000000000024"]
-		description: ["SVD、SKS Tactical、SCAR Mk 20 挑一把，加上三種彈殼樣品各一個。"]
+		description: ["精準步槍「天衡」一把，自帶水晶鏡，加上三種彈殼樣品各一個。"]
 		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: "tacz:ammo_box"
 		id: "4F00000000000412"
 		rewards: [{
 			id: "5F0000000000000E"
-			table_data: {
-				rewards: [{
-					id: "5F0000000000000F"
-					item: {
-						Count: 1
-						id: "tacz:modern_kinetic_gun"
+			item: {
+				Count: 1
+				id: "tacz:modern_kinetic_gun"
+				tag: {
+					AttachmentSCOPE: {
+						Count: 1b
+						id: "tacz:attachment"
 						tag: {
-							GunCurrentAmmoCount: 0
-							GunFireMode: "SEMI"
-							GunId: "tacz:svd"
+							AttachmentId: "egsf:equipoise_scope"
 						}
 					}
-					type: "item"
-				}, {
-					id: "5F00000000000010"
-					item: {
-						Count: 1
-						id: "tacz:modern_kinetic_gun"
-						tag: {
-							GunCurrentAmmoCount: 0
-							GunFireMode: "SEMI"
-							GunId: "tacz:sks_tactical"
-						}
-					}
-					type: "item"
-				}, {
-					id: "5F00000000000011"
-					item: {
-						Count: 1
-						id: "tacz:modern_kinetic_gun"
-						tag: {
-							GunCurrentAmmoCount: 0
-							GunFireMode: "SEMI"
-							GunId: "tacz:scar_mk20"
-						}
-					}
-					type: "item"
-				}]
+					GunCurrentAmmoCount: 0
+					GunFireMode: "SEMI"
+					GunId: "egsf:equipoise"
+				}
 			}
-			title: "挑一把屠龍槍械"
-			type: "choice"
+			type: "item"
 		}, {
 			id: "5F00000000000026"
 			item: "createtaczauto:casing_762x54"

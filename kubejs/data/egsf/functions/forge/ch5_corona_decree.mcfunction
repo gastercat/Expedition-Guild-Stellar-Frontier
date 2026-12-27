@@ -2,22 +2,26 @@
 # 由 Ch5「鍛造部：日冕軍令」的 command reward 呼叫（elevate_perms）。
 # 槍是同一個 item（tacz:modern_kinetic_gun）靠 NBT 的 GunId 區分，任務的 item task 比不了 NBT 的一部分，
 # 所以照 quartermaster/pay 的寫法用指令收：「clear ... 0」只數不扣，數夠了才扣。
-# 收槍的順序：SVD、SKS Tactical、SCAR Mk 20，身上有好幾把時只收第一把找到的。
-# eg_qm_ok：0 = 不收；1/2/3 = 收 SVD/SKS/SCAR。
+# 收槍的順序：SVD、SKS Tactical、SCAR Mk 20、天衡，身上有好幾把時只收第一把找到的。
+# 2026-12-27 起發的是天衡；前三把是以前發的，舊存檔手上還有，所以先收舊的。
+# eg_qm_ok：0 = 不收；1/2/3/4 = 收 SVD/SKS/SCAR/天衡。
 # 寶石（Project Maintainer 2026-12-11）：每次 clear 裝備前先 egsf_refund_gems 同一個條件，舊裝備上鑲的寶石退回背包（eg_guild_gear_gem_refund.js）。
 scoreboard players set @s eg_qm_ok 0
 execute store result score @s eg_qm run clear @s iceandfire:dragonbone 0
 execute if score @s eg_qm matches 8.. if entity @s[nbt={Inventory:[{id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:svd"}}]}] run scoreboard players set @s eg_qm_ok 1
 execute if score @s eg_qm matches 8.. if score @s eg_qm_ok matches 0 if entity @s[nbt={Inventory:[{id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:sks_tactical"}}]}] run scoreboard players set @s eg_qm_ok 2
 execute if score @s eg_qm matches 8.. if score @s eg_qm_ok matches 0 if entity @s[nbt={Inventory:[{id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:scar_mk20"}}]}] run scoreboard players set @s eg_qm_ok 3
+execute if score @s eg_qm matches 8.. if score @s eg_qm_ok matches 0 if entity @s[nbt={Inventory:[{id:"tacz:modern_kinetic_gun",tag:{GunId:"egsf:equipoise"}}]}] run scoreboard players set @s eg_qm_ok 4
 execute if score @s eg_qm matches ..7 run tellraw @s {"text":"[鍛造部] 龍骨要 8 根，你身上不夠，什麼都沒收。","color":"red"}
-execute if score @s eg_qm matches 8.. if score @s eg_qm_ok matches 0 run tellraw @s {"text":"[鍛造部] 你身上沒有 SVD、SKS Tactical 或 SCAR Mk 20，什麼都沒收。","color":"red"}
+execute if score @s eg_qm matches 8.. if score @s eg_qm_ok matches 0 run tellraw @s {"text":"[鍛造部] 你身上沒有天衡，什麼都沒收。舊的 SVD、SKS 或 SCAR 也可以。","color":"red"}
 execute if score @s eg_qm_ok matches 1 run egsf_refund_gems tacz:modern_kinetic_gun{GunId:"tacz:svd"}
 execute if score @s eg_qm_ok matches 1 run clear @s tacz:modern_kinetic_gun{GunId:"tacz:svd"} 1
 execute if score @s eg_qm_ok matches 2 run egsf_refund_gems tacz:modern_kinetic_gun{GunId:"tacz:sks_tactical"}
 execute if score @s eg_qm_ok matches 2 run clear @s tacz:modern_kinetic_gun{GunId:"tacz:sks_tactical"} 1
 execute if score @s eg_qm_ok matches 3 run egsf_refund_gems tacz:modern_kinetic_gun{GunId:"tacz:scar_mk20"}
 execute if score @s eg_qm_ok matches 3 run clear @s tacz:modern_kinetic_gun{GunId:"tacz:scar_mk20"} 1
+execute if score @s eg_qm_ok matches 4 run egsf_refund_gems tacz:modern_kinetic_gun{GunId:"egsf:equipoise"}
+execute if score @s eg_qm_ok matches 4 run clear @s tacz:modern_kinetic_gun{GunId:"egsf:equipoise"} 1
 execute if score @s eg_qm_ok matches 1.. run clear @s iceandfire:dragonbone 8
 # 彩蛋（Project Maintainer, 2026-12-09）：5% 拿到「日冕軍令 · 淬火」，數值和配件跟貫日一樣（index 共用
 # corona_decree_data），只有外觀不同。機率在 predicates/forge/tempered_chance.json；1.20.1 沒有 /random，所以用 predicate。

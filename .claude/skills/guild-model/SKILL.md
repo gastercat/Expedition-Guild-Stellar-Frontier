@@ -14,6 +14,7 @@ argument-hint: [東西的名稱，例如 Ch8 的衛星；或要調整的地方]
 | --- | --- | --- |
 | 法杖、劍、弓，造型以直線和小階梯為主 | 方塊模型，凜冬的標準 | [`boxes.md`](boxes.md) |
 | 真正的斜面或弧面、很多會動的零件，或超過 48 單位 | OBJ 網格，手持的也可以 | [`mesh.md`](mesh.md) |
+| TaCZ 的槍，照設計圖自己建模 | 零件組成的槍 | [`guns.md`](guns.md) |
 | TaCZ 的槍，沿用別人的模型 | 槍包換材質 | `/guild-gear` 第 2、3 節 |
 | TaCZ 的槍，要多開配件槽 | 改骨骼與掛點 | [`attachments.md`](attachments.md) |
 | 會動的部分 | 看它跟著什麼動 | [`motion.md`](motion.md) |

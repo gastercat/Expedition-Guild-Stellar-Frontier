@@ -1,0 +1,8 @@
+{
+  "name": "egsf.gun.vigil.name",
+  "display": "egsf:vigil_display",
+  "data": "egsf:vigil_data",
+  "tooltip": "egsf.gun.vigil.desc",
+  "type": "rifle",
+  "sort": 204
+}

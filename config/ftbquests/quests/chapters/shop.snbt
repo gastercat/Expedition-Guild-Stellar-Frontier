@@ -1537,7 +1537,7 @@
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000052", "4D00000000000001", "4F00000000000321"]
-		description: ["M16A4 一匣多一點。價格 4 枚星輝幣。買完要等 20 分鐘才能再買。（Ch4 完成後開放）"]
+		description: ["守望一匣多一點，舊的 M16A4 也吃這個。價格 4 枚星輝幣。買完要等 20 分鐘才能再買。（Ch4 完成後開放）"]
 		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: "createtaczauto:casing_556x_45mm"
@@ -1571,7 +1571,7 @@
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000052", "5D00000000000001", "4F00000000000321"]
-		description: ["SVD 用的。價格 5 枚星輝幣。買完要等 20 分鐘才能再買。（Ch5 完成後開放）"]
+		description: ["PKM 和舊的 SVD 用的。價格 5 枚星輝幣。買完要等 20 分鐘才能再買。（Ch5 完成後開放）"]
 		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: "createtaczauto:casing_762x54"
@@ -1605,7 +1605,7 @@
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000052", "5D00000000000001", "4F00000000000321"]
-		description: ["SKS Tactical 用的。價格 5 枚星輝幣。買完要等 20 分鐘才能再買。（Ch5 完成後開放）"]
+		description: ["AK-47、RPK 和舊的 SKS 用的。價格 5 枚星輝幣。買完要等 20 分鐘才能再買。（Ch5 完成後開放）"]
 		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: "createtaczauto:casing_762x_39mm"
@@ -1639,7 +1639,7 @@
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000052", "5D00000000000001", "4F00000000000321"]
-		description: ["SCAR Mk 20 用的。價格 5 枚星輝幣。買完要等 20 分鐘才能再買。（Ch5 完成後開放）"]
+		description: ["天衡用的，舊的 SCAR Mk 20 也吃這個。價格 5 枚星輝幣。買完要等 20 分鐘才能再買。（Ch5 完成後開放）"]
 		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: "createtaczauto:casing_308"
@@ -1690,7 +1690,7 @@
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000057", "4D00000000000001", "4F00000000000321"]
-		description: ["格洛克、MP5、M1911 用的。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		description: ["啟程、疾風用的，舊的格洛克、MP5、M1911 也裝得上。價格 3 枚星輝幣。（Ch4 完成後開放）"]
 		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:light_extended_mag_1"}}
@@ -1722,7 +1722,7 @@
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000057", "4D00000000000001", "4F00000000000321"]
-		description: ["M870 用的。價格 4 枚星輝幣。（Ch4 完成後開放）"]
+		description: ["震鳴用的，舊的 M870 也裝得上。價格 4 枚星輝幣。（Ch4 完成後開放）"]
 		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:shotgun_extended_mag_1"}}
@@ -1754,7 +1754,7 @@
 	}, {
 		can_repeat: true
 		dependencies: ["4100000000000057", "4D00000000000001", "4F00000000000321"]
-		description: ["M16A4、SKS Tactical、SCAR 用的。價格 5 枚星輝幣。（Ch4 完成後開放）"]
+		description: ["守望、天衡用的，舊的 M16A4、SKS、SCAR 也裝得上。價格 5 枚星輝幣。（Ch4 完成後開放）"]
 		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:extended_mag_1"}}
@@ -1835,7 +1835,7 @@
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000005C", "4D00000000000001", "4F00000000000321"]
-		description: ["格洛克用得上全部，M1911 只裝得上消音器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		description: ["啟程用得上全部，舊的格洛克也是，M1911 只裝得上消音器。價格 3 枚星輝幣。（Ch4 完成後開放）"]
 		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_rmr_dot"}}
@@ -1884,7 +1884,7 @@
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000005C", "4D00000000000001", "4F00000000000321"]
-		description: ["MP5 用的，戰備箱開到的 UMP、P90 也大多裝得上。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		description: ["疾風用的，戰備箱開到的 UMP、P90 也大多裝得上。價格 3 枚星輝幣。（Ch4 完成後開放）"]
 		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:grip_vertical_military"}}
@@ -1953,7 +1953,7 @@
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000005C", "4D00000000000001", "4F00000000000321"]
-		description: ["M16A4、SKS Tactical、SCAR 用的。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		description: ["守望、天衡用的，舊的 M16A4、SKS、SCAR 也裝得上。價格 3 枚星輝幣。（Ch4 完成後開放）"]
 		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:sight_exp3"}}
@@ -2026,7 +2026,7 @@
 	}, {
 		can_repeat: true
 		dependencies: ["410000000000005C", "4D00000000000001", "4F00000000000321"]
-		description: ["M870 只有槍口一格：喉縮讓彈著集中，消音器小聲一點，制退器壓後座。價格 3 枚星輝幣。（Ch4 完成後開放）"]
+		description: ["震鳴用的，舊的 M870 也裝得上。只有槍口一格：喉縮讓彈著集中，消音器小聲一點，制退器壓後座。價格 3 枚星輝幣。（Ch4 完成後開放）"]
 		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: {Count:1,id:"tacz:attachment",tag:{AttachmentId:"tacz:muzzle_choke_sg"}}

@@ -82,7 +82,7 @@ hash = "586b3c8594427a3ab79b79f9988862f390420b6114ce13873abb8a7512c6c0aa"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "f108ea8a11c4919cdc311a525d1d46e564e1f31d665f668467847fe80d46ca5c"
+hash = "60c22675b54a68cae5575a3983d7864cd9bc5b54a51d66086010f8041eaea205"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -94,19 +94,19 @@ hash = "46996c759015fe863abc8d11543461fc7fce1a0636e354764ff86fc36c54361e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/2.snbt"
-hash = "78a563c9ad50d86adab4aaa79df9cb60fd54ade19a8563277fad460ec03453ba"
+hash = "79a6ef16aacd7bce3fe45a92487d681c831123aa366d43f35149cbd109dd7c5e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "ffa06abe13248380151ad9429a1373eac5e27d14579b03b807eef6611fe96f24"
+hash = "73fe48f731cfc565151e423260d44511d114bf6ae8c0abe9b013b3ee82d90e36"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "ab84a1815917fab4eb16fe82028c5d1cd903524041fe3fed3cbb822d4faca6cd"
+hash = "8e7c2d182653ef5c61acf4f3f181cec2bfe0aad0ab393e4821aab8d53cfa6434"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "c68f0b68a1072d599c42a080686c8b6327fb1da9de50564187c2fec6dc06a570"
+hash = "0c0e7a94df315fa3f5d7b89ba5b82c18d9d0941af7d34dcda0a6358e04d1fc81"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
@@ -130,7 +130,7 @@ hash = "42c3e139d5f435a58524ad19e546d121a485006b4b7cd72e2a01304d5c93c7e2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/class_issue.snbt"
-hash = "a2e721b79154ebaeded41fc91910999055e2f4abddf96122c4947c3d1efecdf4"
+hash = "8613faf4b3c2df5bb7b9663e0cefdb0140538ccd3df92fee37020ac4697f72e9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/codex.snbt"
@@ -170,7 +170,7 @@ hash = "1c47684d4aac68f36671caaad663155bf7fdf33227a0bb8f0642dea5d83955de"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop.snbt"
-hash = "ab5edadde42f644e5840f54c43d400ab957bf4130acaa1a8a52638d7793ac618"
+hash = "74e2f5bbfa2a4ca1d3a5e44159c3a0d353d33bd7d2292b4da6e68c20eec2ad22"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/stolen_arms.snbt"
@@ -4686,7 +4686,7 @@ hash = "cafe02f25d1507b415b081e4ca5c99702215927e98121655046eb972ab11faac"
 
 [[files]]
 file = "kubejs/data/egsf/functions/class/grant/gunner.mcfunction"
-hash = "8fe6e10be5f5d32fbf4032ffcd58f7dabf19747349f7fea4a6befe34bc0a882c"
+hash = "33b70b4f701efdef24a8adb5ab465215216df8d191dfa733de259f061a916e8b"
 
 [[files]]
 file = "kubejs/data/egsf/functions/class/grant/vanguard.mcfunction"
@@ -4746,7 +4746,7 @@ hash = "43d600061485c7f7344d6d25b6983c71f5e4fb17d6abb89bd2742dca39e24fd2"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch5_corona_decree.mcfunction"
-hash = "c13d1fde1e5a4196cfa86db0df8a14e199a6d00390b6c2e64efe354da753f342"
+hash = "5113476f816493bc9e7f3572d6cf995d3870cc8dbfa8fc223ba4c6d34f5c4be6"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch5_corona_judgment.mcfunction"
@@ -4774,7 +4774,7 @@ hash = "c8773d9917bcde4c2f33b63c0c6b6eebf1988ba7aeebf379b23320dc2428aeea"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_assault.mcfunction"
-hash = "af44d9f9566961f1251aa0bc930fa329bfd6e433952ac7d9f016aa7982b7302b"
+hash = "1ec3b75d0160d5f0b6fa9cfa9ac3d7f59edb13f70ff670405d429da90d47901f"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_bow.mcfunction"
@@ -4782,7 +4782,7 @@ hash = "668c7d44bede3b259b9e3ae5bb835f105ba618b4035e4326eeeceb32d13582e7"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_marksman.mcfunction"
-hash = "dafa12d49dfcb6359af68d7787ac3299c3452fb783d220896155ffd7867ae0d9"
+hash = "c1199dd9e70ed6017633b343f5118464390fb2e0841caa689f9a282074484d70"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/engraving_exchange.mcfunction"
@@ -4806,7 +4806,7 @@ hash = "bbdfa52930b16507560a8cff8646c7a515da5d617435abc7f8d6fe6dee2c996b"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch1/gunner.mcfunction"
-hash = "6b209cb3bfba82ca3626c959dbf59ed190ac019b87cedb5822f57ef55d2acddd"
+hash = "0f9af86156767e4c07fa635f28340c06a2e25bbedf010e250d66daca41a798c1"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch1/vanguard.mcfunction"
@@ -4818,7 +4818,7 @@ hash = "ed10820507e621629cecd9c1b534cd4e4a42067d6b19ebb4a701cc859285bfbb"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch2/gunner.mcfunction"
-hash = "71d665e93aad13236a791c4078c6fd361aa82bf79e2e4360191e34409755df56"
+hash = "613604e9c491d2b5fce7f3ac4243d237dcaad9736020abb4015a57f5e10caa5d"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch2/vanguard.mcfunction"
@@ -4829,12 +4829,8 @@ file = "kubejs/data/egsf/functions/quartermaster/ch3/arcanist.mcfunction"
 hash = "4292fb4a5950e35f4c68bc34d5bb64fc49b608dcf3d3731f9f42de94eca40d22"
 
 [[files]]
-file = "kubejs/data/egsf/functions/quartermaster/ch3/gunner_m1911.mcfunction"
-hash = "5d961542be31593b46916c20b69f87f4ce551dfea43e3ae119bdd07883e0c37c"
-
-[[files]]
-file = "kubejs/data/egsf/functions/quartermaster/ch3/gunner_m870.mcfunction"
-hash = "df07e5ff0b9a4fcf750e83836118cb33fe8bdb96a76a731b526f5f277607d6a3"
+file = "kubejs/data/egsf/functions/quartermaster/ch3/gunner.mcfunction"
+hash = "3f42df8106d84de071339f3faaf8f1623ee0ed4f5ff455c3cd57830ee257f777"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch3/vanguard.mcfunction"
@@ -4854,7 +4850,7 @@ hash = "1cd20a02d4e9bfe6780cd375f79f14d22334805e83cf59467eaee6ee1a7fc2aa"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch4/gunner.mcfunction"
-hash = "2ef9f8fa3fc6b9ad9c3bf5ab1e62afe948361e8ee3be7c3c6a119aed69a0b60f"
+hash = "3e78f4e653837df719963159c7e3bbb2b26d77b702e59ead025bb308bbe3e3e0"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch4/vanguard.mcfunction"
@@ -4865,16 +4861,8 @@ file = "kubejs/data/egsf/functions/quartermaster/ch5/arcanist.mcfunction"
 hash = "3d0ab77b0c4755a6ff9d58392692d06458195a73eca54c953cf5b8818636e53e"
 
 [[files]]
-file = "kubejs/data/egsf/functions/quartermaster/ch5/gunner_scar_mk20.mcfunction"
-hash = "4c2f4fd5e37d91ebbbd4618c59a03221822c52bf224d649398c359d067ba6bb0"
-
-[[files]]
-file = "kubejs/data/egsf/functions/quartermaster/ch5/gunner_sks_tactical.mcfunction"
-hash = "8e895dcdb7840e131f2b169e28382e45f6aa7f7bf25ab5edbaeede3c64496fed"
-
-[[files]]
-file = "kubejs/data/egsf/functions/quartermaster/ch5/gunner_svd.mcfunction"
-hash = "794158612188a484090db741fd26d4d066d01e9538eb5c93b217a9d4c4f5fdc0"
+file = "kubejs/data/egsf/functions/quartermaster/ch5/gunner.mcfunction"
+hash = "3b4d2ffe008d9269eb27ee4c5b36b117695c29ee96bc74c3d5e023b40c9d0b74"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch5/vanguard.mcfunction"
@@ -4898,7 +4886,7 @@ hash = "de3f435be82d4081b3cdc7ea51d10f6f5678f18a6f17526810ed479e7802713a"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/kit/ch2/gunner.mcfunction"
-hash = "8750f345c4df7d0830bdf8f362bc0c5bb2333394e3028330b9ac4cf8a7820157"
+hash = "d1144b522da314ece7e7b7899989108e66c630770d9413cda3a1c3757df0a22f"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/kit/ch2/vanguard.mcfunction"
@@ -4930,7 +4918,7 @@ hash = "d7bfeaa705186851c6657b77d7210cca76ab8baa022e33adcdd2b520cfe50d4c"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ration/ch2.mcfunction"
-hash = "12cc0c7ecc55b7a8ca03431c7e5c63a12f95354c2cd99051ab3e199f864522ed"
+hash = "2e58c38f8e65c72f199c2a095a638a9fd8673eb22404673a0f5dd1195271af33"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch4_dead_king.json"
@@ -5570,7 +5558,7 @@ hash = "1c49f410c8b2f10c40223953cf14f2a1ddc921194d56349b46d7dd8c6871abea"
 
 [[files]]
 file = "kubejs/server_scripts/eg_class_desk.js"
-hash = "b9ce7dd2cc8c3852941430da716181e7735c8ea1953b33026a486047db57be12"
+hash = "ebf71345b2e3874203c9dee0c24e714e80a2eb46cde75d5af855b6bcaa2c35d6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_classes.js"
@@ -5622,7 +5610,7 @@ hash = "547b31c9f92aa9a7b049e2ea6998d002aac9e2a4e9737f3b2ef3b01fd595c238"
 
 [[files]]
 file = "kubejs/server_scripts/eg_forge_orders.js"
-hash = "2d30fc4c80a05d228c5a363651c0e825687dfe13ee0f25a28cd76c68741db3ad"
+hash = "6a6d06b47c42dcdf58952ebf8d3cbd468cfbb54066b6980cb02cd1c95140b370"
 
 [[files]]
 file = "kubejs/server_scripts/eg_frost_staff.js"
@@ -6030,7 +6018,7 @@ hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "9813972e4d2b8c9e4bccc52233fdc44ccd5ce08b24951cda7e77e61dc430ed5d"
+hash = "3a74e897231bc3b9921007beebf195daec2612e04f2e80669a1bb16dc651e81d"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"
@@ -6794,12 +6782,36 @@ file = "schematics/uploaded/egsf/eg_workshop.nbt"
 hash = "063d71f0a7aee0101b1e58626dc656a6a885baa544f3fe5f7e9a01882858d5fb"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/animations/equipoise.animation.json"
+hash = "f8f5fbfeb9d09ceb2452a4b5d3513ac91531c841559fdf1fd39de80499a72f52"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/animations/falling_star.animation.json"
 hash = "a9ad0017a0b0c6f157abecc400e8cf2cff97d5728666cee011bf10d0be3a5cc7"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/animations/gale.animation.json"
+hash = "e43f1b2b1d2aa95745d858fa51bd1f89c3be6e172ab400c20ce4c26f7e5babbf"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/animations/resound.animation.json"
+hash = "c24e174da51bdf2187cd8c3769a2fa2cb54ba4ca51f12b110f9a6ece277a2c93"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/animations/setting_out.animation.json"
+hash = "1f170ac6352e361219397dff6b152c1a54de77c51813653f26a036ffa60c9ccd"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/animations/vigil.animation.json"
+hash = "dc597e481f14090b5c3d15c2e5565af896f2a07c19fc57769c223f03592562b1"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/display/ammo/star_core_display.json"
 hash = "8a0a2b48d44972022d0a058cc603e89302014a667ed3ac585d20a3af150375a5"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/display/attachments/equipoise_scope_display.json"
+hash = "4dd03123ad2cb2595ddd24e4686b341c0a72add4bff4461e5493378cfdb061df"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/attachments/large_bolt_case_2_display.json"
@@ -6842,12 +6854,28 @@ file = "tacz/egsf_armory/assets/egsf/display/guns/dual_mac10_display.json"
 hash = "dd4b590d16e699b2acdfd2572efde41279b7f1075f1dad415e1e67615a615401"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/display/guns/equipoise_display.json"
+hash = "d37399358ad33a4e0e7f450578de41e0f9f09b8785fffeb1f3905c7741ab56a6"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/falling_star_display.json"
 hash = "b69aa396cdb73bd648b7392a52609a4bf8eb33e47ae8ff7b809d4dda0e6c8f73"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/display/guns/gale_display.json"
+hash = "f60f17e125f0c50ae1f384dd35260ec040737a3eacc44c8fe2179d15bcea68ab"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/mg3_display.json"
 hash = "ad0be9f4e79dd18fc0b8a350bdb42e853adb7a0c22cbfd3959eee7372c5e2cf9"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/display/guns/resound_display.json"
+hash = "240cffc537c4bd8a7426eed5d24662894784d9f55dd3a2d641d83f991679db75"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/display/guns/setting_out_display.json"
+hash = "21cee94ff29444291a289ef70ea04a33a5e66b0801f55369a255b029c1efe431"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/display/guns/setting_sun_display.json"
@@ -6862,8 +6890,20 @@ file = "tacz/egsf_armory/assets/egsf/display/guns/thunder_marksman_display.json"
 hash = "816bb568b2bb7b4b26e674dfc0dad6a45e95a3a6d5007d204cfdf518adb7a1bf"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/display/guns/vigil_display.json"
+hash = "b8c83912eaa985484f4dcfa2987e5b52e4ee11da3bf7b10b68feeed13953616f"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/ammo/star_core.json"
 hash = "e3f3fb045bfe2c58f86bf64fd153179694c26f04785c3ec542d62b767d9aa547"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/geo_models/attachment/equipoise_scope_geo.json"
+hash = "224008eba0628d111f271424be7326504c61476c939cf12048ae28d266f559f3"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/geo_models/attachment/equipoise_scope_lod_geo.json"
+hash = "45b1a07500ce9c06323c46905ebb37be2438bf0c0a5c03fab0619a6d43d27bc7"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/attachment/nothing_geo.json"
@@ -6878,12 +6918,44 @@ file = "tacz/egsf_armory/assets/egsf/geo_models/gun/dual_mac10_geo.json"
 hash = "7b135904c268052b4e3cbfc7b4157961749e431caa87c116ec50e398cfe097db"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/geo_models/gun/equipoise_geo.json"
+hash = "44588e17e44ddf4472a9e4ce9f35d87e6c653af87ca841081c2b7b3f22aa0ec9"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/geo_models/gun/equipoise_lod_geo.json"
+hash = "33ac85ab948ee7377cccb548e8e7e170f68ea97b183e05dbd50026bff124773b"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/gun/falling_star_geo.json"
 hash = "d6c504f6818f01922b0ea8c0254e92edcc18cc9a419b49e2207aeff8682128b4"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/geo_models/gun/gale_geo.json"
+hash = "9ea9dad9d2991b12fc76d23026a8de1f233354c861731719fa6d9a00d38e6e4a"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/geo_models/gun/gale_lod_geo.json"
+hash = "a198e0173c4cda44799c7cd2b44fe7d487c440ac6759c353b05983ada1781ddd"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/gun/mg3_geo.json"
 hash = "7babed48cbc53e148364c8018dbb9b05a5a610aa733f6edc6480ee5fd369a3bc"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/geo_models/gun/resound_geo.json"
+hash = "c11de3ea6f79329c6357c7d855f756a542bb83a94af6e18a10a7105c8c12d7ad"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/geo_models/gun/resound_lod_geo.json"
+hash = "622c7afb7022d28d4bbbe9b4eb71276b172739926e480ea8da754ceb1728c5da"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/geo_models/gun/setting_out_geo.json"
+hash = "bd98657791b7e64b849c25ae7ae99d488d627cd43869238e7d3291338bad2c22"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/geo_models/gun/setting_out_lod_geo.json"
+hash = "41e5267ce605b7bf91cb8ca2efba1ee3a74676b76fe17f5df223b704c2cb95d2"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/geo_models/gun/setting_sun_geo.json"
@@ -6898,12 +6970,20 @@ file = "tacz/egsf_armory/assets/egsf/geo_models/gun/thunder_marksman_geo.json"
 hash = "435b4a07be1e45f06f954c23cd7387c775dfc3b4e82d7a485ba10d48fcfffc31"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/geo_models/gun/vigil_geo.json"
+hash = "2137ebc3ffae01db50dc97044d6bf1694e1bd286a2d58766b4a051a28e62a0ba"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/geo_models/gun/vigil_lod_geo.json"
+hash = "a2bdd36d4665c937bbe25eac452f0ae98deaa15285d691e9483402479a10b724"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/en_us.json"
-hash = "6cd2c8e2e14b04e3d6eea3bc87748fa26c86e998a49b40d4239773863d0ce3d1"
+hash = "0ec102d0d25357ba091993f8f668d570b98dda3741886707ac006a5efab7f2b5"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/zh_tw.json"
-hash = "1d31ec4e79a75e19167c72f929fd29dc82dce6b2e583c661cdbbbbeb1c1debfb"
+hash = "646f9130da25203703b2e14300f092e20a04bc14ef463926bff670188d2569f7"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/player_animator/falling_star.player_animation.json"
@@ -6918,6 +6998,22 @@ file = "tacz/egsf_armory/assets/egsf/scripts/dual_mac10_state_machine.lua"
 hash = "be129c19fe6359e1b72138bae30392124692ca41380ee5932b4db3fc6c7e3578"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/scripts/equipoise_state_machine.lua"
+hash = "eceba5336dad76cb76657db696ef1beceaca5c4f9cd42042bde50d450941f1e7"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/scripts/gale_state_machine.lua"
+hash = "c69857ee96389ef7373e4153555349022756e137f96b4ffc6ca70dfc466137fa"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/scripts/resound_state_machine.lua"
+hash = "ef31d144c0dd790f16b92c75901a6f37b8d9f5ed5ae0df5b192846f5ac722a1f"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/scripts/setting_out_state_machine.lua"
+hash = "f7b0235a307c53aba63ab7e208637aa409146f7a6847c4ff90a31bc430974a98"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/thunder_assault_state_machine.lua"
 hash = "626ae106b5c9fa92481eab7bed1c15c31c6f57c3f72af90da4bff3ab5c6efa3a"
 
@@ -6926,12 +7022,100 @@ file = "tacz/egsf_armory/assets/egsf/scripts/thunder_marksman_state_machine.lua"
 hash = "df80384a082caf5dd88eccce8818664cd7e7cd3e000cb082ed3c33cbde647fa1"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/scripts/vigil_state_machine.lua"
+hash = "eceba5336dad76cb76657db696ef1beceaca5c4f9cd42042bde50d450941f1e7"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/equipoise/shoot.ogg"
+hash = "dacfc88d85dc0e16ad1ceb958fbca086412659a2d6ae4492589aa5bd1af8e72d"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/equipoise/shoot_3p.ogg"
+hash = "e64139d70f974f96f5f0b9c37097c4203c6534f18c112feef21ac094eba09e12"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/equipoise/silence.ogg"
+hash = "a8360113c99696f9cff620fcd0c382014b53f383fda93b95318a710cf976948c"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/equipoise/silence_3p.ogg"
+hash = "d2f9e8557ef65c7fb477d1c1d1cb7d5d55d22ebacc6b774b3c612138ae5e1800"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/gale/shoot.ogg"
+hash = "f2cad2298cdf42f5ef882ed906cafe4d5f6ad40b875b6241cfdcb1296908a9e5"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/gale/shoot_3p.ogg"
+hash = "ce231333216b221720d9e8ac445113cb9c7cf5e644e02476d0474f864c75f7c8"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/gale/silence.ogg"
+hash = "181f0e920b992028455f6f12934f008282fc5c59336de11a6d3fbe44df0401c4"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/gale/silence_3p.ogg"
+hash = "f9c5a40d8541dcb23a50dabb23a074bfa1da1d04983520e2b1aebf61efe538c4"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/resound/shoot.ogg"
+hash = "e59a8c3e31390048295e6dbbd6c1eaed50a5e24c9b1aa7519fc5802e14a3342b"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/resound/shoot_3p.ogg"
+hash = "110b4fd26ad74b0e21645ce6c823f68499ed3271615d5e8e8d2586facc78e202"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/resound/silence.ogg"
+hash = "fe0b9bb42944229071506e4070cfc7cf02832118dae2ecc4327ac6cf0cc16918"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/resound/silence_3p.ogg"
+hash = "bc45b6720a18af201466d839c016f5e4ed87a45c22cba1634266e0d6bc9a806e"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/setting_out/shoot.ogg"
+hash = "23482973cd5f95a5f1faeb92b0728332c814d7f96cbfee2fd401adc986d1b88c"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/setting_out/shoot_3p.ogg"
+hash = "cd30e5634e8e86dca6312be62d4a1203b79cf21a1f338c5acbdfc305a77ce532"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/setting_out/silence.ogg"
+hash = "778e3621b1e5346188c3bb248de7df3fc9829f5d7bbd9aa8e20e17a79ae3357d"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/setting_out/silence_3p.ogg"
+hash = "789d11d262819a9adcefe1b14096cc997da79df0e5a5e75a3a55574a052c94b1"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/vigil/shoot.ogg"
+hash = "aadd0da7aafc7fed3cccce7e760ccbb03e92997fbe9aa7c6315af166de5d0ffc"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/vigil/shoot_3p.ogg"
+hash = "89e01e2c3bd3847694bee3526d66279c8099b70326d1151472c8c5ec55a26aad"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/vigil/silence.ogg"
+hash = "457d43f1b17778c74f50b6f279da9ebfe3f415134eec4468707226ce3e3f7c5c"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/tacz_sounds/vigil/silence_3p.ogg"
+hash = "9771fd2f551ebc105d815f241113c6800f708b3f72d7e0b378ebaa294e59403f"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/ammo/slot/star_core.png"
 hash = "c0804b6b26cb07befecbfbc9095777762f7bfa375d9d1f33b0eeff96aff7a04a"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/ammo/uv/star_core.png"
 hash = "9a5d564c0e5352aebdbeb6259ae0f21d6cf515369fae78049b09d2a450b89673"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/attachment/slot/equipoise_scope.png"
+hash = "3e487f1e66fba9285f49612fe9e204a3b69034d5cc1345cc996ceba4fdee068a"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/attachment/slot/large_bolt_case.png"
@@ -6962,12 +7146,60 @@ file = "tacz/egsf_armory/assets/egsf/textures/attachment/slot/supernova_prism.pn
 hash = "d815b8f2025c849f8553482b4332f4146840320de6520647d1b75899a11616ea"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/attachment/uv/equipoise_scope.png"
+hash = "3afb999cd28820a157ff71cdd5823db72256cd0eb1636fa903f5d622932ce46c"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/attachment/uv/equipoise_scope_lod.png"
+hash = "62e5156d99aa1162979958a45889246d04f686fcdd765655324f5ea98c7ac377"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/flash/equipoise.png"
+hash = "c1df7581e55beaf6ba138d2f796ce4840b4abd23ab31a3e14729ae1693841336"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/flash/gale.png"
+hash = "84d4d3d0a070ac527ce59687642a26b080ee9a07c4cce433c645da782f5e9882"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/flash/resound.png"
+hash = "70811be8c293225bdad1130738aabcdc1944a3ad8a88082f213b2b62fe3b4552"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/flash/setting_out.png"
+hash = "230614d904823a2c874782572f9a5df8a45bc0a625aa1f0bf4e706754242f78a"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/flash/vigil.png"
+hash = "1620387076161068be7a6cd56400d7acde38c3930a0fa43f4ca85061d42fcb98"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/hud/equipoise.png"
+hash = "84d4ea54402d5900a4f7e270e92ca269f0adbec457b180db47b35bb3cc4fe195"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/hud/falling_star.png"
 hash = "7ef248fe00db5a3f4c3aa38fc33246212a0194c0f4c9fe06645f04a71084ae79"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/hud/gale.png"
+hash = "04306144d3da7239b42bfcdd76495705e986ed7b87c5820e6315ebadd430ab15"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/hud/resound.png"
+hash = "f824eeac06173836dbd327987ebe3501b0da1766791497ab16658f47c9485c09"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/hud/setting_out.png"
+hash = "af5cbc6cc9b3adde8587da6f94cdfaff872707a53c021be1bf68dae195d0ad0e"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/hud/setting_sun.png"
 hash = "1645fba944281d2341c5176210782f75107956b9a9c9d5d88aefc5ab8b541a88"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/hud/vigil.png"
+hash = "e4838fc204a3639faa44372f7a92345edf4fdbd78d9717c54a1d1ae0dcf9f817"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/corona_decree.png"
@@ -6982,12 +7214,28 @@ file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/dual_mac10.png"
 hash = "4b518df98cef3c60ff4010db7c8ea1377d69945f22460e7f9480cb04b4717a23"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/equipoise.png"
+hash = "f6db58f2abd295d3555d360acc62837d6a5b61c25f88a3d82630c8484bb98e18"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/falling_star.png"
 hash = "819b6d15f11ea00ab5f9a56e42c8f6f032be676ab503f0201a2ed19a226c363b"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/gale.png"
+hash = "3723d8333f4ea8abe502437b47f4f3e675ce77e3f025d0b04893cd8ff196bb5d"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/mg3.png"
 hash = "27158783d38b50e0321e440c8901e845109692705531c4c7eea170b850ac5399"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/resound.png"
+hash = "1d5e054307b584043922366a17ae8466879416dce91b8ab25d906ce7b7b6f712"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/setting_out.png"
+hash = "3e30f995ad5a0ed10c8a3dd31ee53300620136adadc3109906656e34b5dd65da"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/setting_sun.png"
@@ -7002,6 +7250,10 @@ file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/thunder_marksman.png"
 hash = "e124a9c31ce6ec24bec3a4fbe51934eee036771dcfca83f73011f32a9917f1ab"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/slot/vigil.png"
+hash = "c5557ab9893042bbcfda4cccfa7923212f7037ac3b674296c123a5447946202d"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/corona_decree.png"
 hash = "b5552e9a86652c76c50ff264808e4ace216f3715744324a6b9f9bc4ae46cb9cc"
 
@@ -7014,12 +7266,44 @@ file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/dual_mac10.png"
 hash = "471ebde69a7e09368427ec989ea82d9a5ad01f273ae8a85f9204cec1340b79bf"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/equipoise.png"
+hash = "e6267351ada3572b04dcbb65b9a4edb154a35668660a8a341d0db6b4a7d9cac9"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/equipoise_lod.png"
+hash = "b2603ec12992b508ce076d2f5af67ae45befb1bab33687480f25b5ca6e6c98a3"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/falling_star.png"
 hash = "a901afae7bdb66678f08a39b32f8a46da9864c8a64fabc0e77a7f12b93df12ba"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/gale.png"
+hash = "cf210e966a249065aed4da420fa0a5594d52b2f3f279a957798ebba4ae6c92a2"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/gale_lod.png"
+hash = "64109b9b3120b5f65991974c7e4d8a01fc519550dac9afbd8b844a5ebce4aa9f"
+
+[[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/mg3.png"
 hash = "a210f63cf273d87e73820ccee8a53384334f3ee1c589738329aaf63097045378"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/resound.png"
+hash = "89a772fcd4e6e794abe3ddcb37413e184d9110bcd8e772861777a95bcd131927"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/resound_lod.png"
+hash = "ce59589440fc5560f1ca8295528464350d8610023b4aed13128c93b0371d8473"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/setting_out.png"
+hash = "aef12a98a153c2f8ebd74cebba8fca3a1dab4a3d6d2d7dffb49347520f403813"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/setting_out_lod.png"
+hash = "2292cd4156db7790b9e717e013c8e584f36a38f3dcd43ae36c9081aedc348518"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/setting_sun.png"
@@ -7034,8 +7318,20 @@ file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/thunder_marksman.png"
 hash = "ffdb7b516583ff1f7f4a35cf0ac958b85a8faca4ac3d92c6694cffa4f9043a47"
 
 [[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/vigil.png"
+hash = "da70ec075284cf168fce1653a703317d9fb7a35b2650cd082e1af8a2d53b3d82"
+
+[[files]]
+file = "tacz/egsf_armory/assets/egsf/textures/gun/uv/vigil_lod.png"
+hash = "4e2dd7c15398d8ad2b74f27c563beeb126f13c45d998a7db2df1d562a1ee9e05"
+
+[[files]]
 file = "tacz/egsf_armory/credits.txt"
-hash = "ce733e936012514561d5b887a2d21845694697ec7e55cda2df48ad7b76bb19fe"
+hash = "59cc87acceb8c5feb9c3f827fa7bfcc5fe73fe17efef40277757da34cadb77fa"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/data/attachments/equipoise_scope_data.json"
+hash = "dda58b3fdab28f19851bf3a7c48c52472acb781cfa2f1e23c33c589d7a720457"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/attachments/large_bolt_case_2_data.json"
@@ -7074,12 +7370,28 @@ file = "tacz/egsf_armory/data/egsf/data/guns/dual_mac10_data.json"
 hash = "069a3a146d9b46107f192a43c00c5b0e2b42906106009f5fa95c199a4d0abe3c"
 
 [[files]]
+file = "tacz/egsf_armory/data/egsf/data/guns/equipoise_data.json"
+hash = "183cd5749cbaa53dd5dbb37cc95ec85dbfc205da669d1c42ed3c5dec2eaa5aec"
+
+[[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/falling_star_data.json"
 hash = "33604284d6b832db03ea4e575b5a0be6d8bfb6d26576c24223e1b6fd536dd4dc"
 
 [[files]]
+file = "tacz/egsf_armory/data/egsf/data/guns/gale_data.json"
+hash = "2d8390c7c40f1abd734ca3c0fef33f76c428d18b76a48ec0145b112ddafaada1"
+
+[[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/mg3_data.json"
 hash = "44a5471a6b8bad72419b65e4bd00dc9d0d58e264546e8e131b781d45392dea5f"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/data/guns/resound_data.json"
+hash = "32b0ce0d5b7e1abee932950bc827b0f9fc319f86f65ca00895521eb8e24f3c29"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/data/guns/setting_out_data.json"
+hash = "34ed66b85b1e16a98163e020bc16094b4d222d39c5a600578f9438e5b8a69eee"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/data/guns/setting_sun_data.json"
@@ -7094,8 +7406,16 @@ file = "tacz/egsf_armory/data/egsf/data/guns/thunder_marksman_data.json"
 hash = "5346f8e7c35d73d0cf41d7c4f0074c9f841890a4a08bb8e9a8c7859039863a13"
 
 [[files]]
+file = "tacz/egsf_armory/data/egsf/data/guns/vigil_data.json"
+hash = "dbb4215b1e093efb2d626c5ab45a880137ad4c1392b8d2c02458525d9b3dd896"
+
+[[files]]
 file = "tacz/egsf_armory/data/egsf/index/ammo/star_core.json"
 hash = "3f1b86889404a52ea01910e8329167fd06f12233992f8394bb89251eb1725b5f"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/index/attachments/equipoise_scope.json"
+hash = "1c7e179f37cd40a2aa8519f152622362ecd50577886af89a94afc8304af822b2"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/index/attachments/large_bolt_case.json"
@@ -7138,12 +7458,28 @@ file = "tacz/egsf_armory/data/egsf/index/guns/dual_mac10.json"
 hash = "d62710f1ac9d352a8689be8614197cb3c5184155ce422f5795352c1636d15690"
 
 [[files]]
+file = "tacz/egsf_armory/data/egsf/index/guns/equipoise.json"
+hash = "11e9d2349212d634c30b3e6862787de3d502b14fc9a66f6055f877ad935973a2"
+
+[[files]]
 file = "tacz/egsf_armory/data/egsf/index/guns/falling_star.json"
 hash = "694d6870d1fab0e60b2c58505e705dc4cd4ae0e2ecb6daa8ce455452023a3db3"
 
 [[files]]
+file = "tacz/egsf_armory/data/egsf/index/guns/gale.json"
+hash = "725d0cda7acb33a6aca46afa2a90eeececa129c3d02b3b2c594c4751dc99e181"
+
+[[files]]
 file = "tacz/egsf_armory/data/egsf/index/guns/mg3.json"
 hash = "95b552a51b933117e128ce45e2457c947f6b64bbe0f29bfe78685374c9cfd982"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/index/guns/resound.json"
+hash = "feae373c0325e6d459e3390c5a1a92fdf6bc1f5247f33d0546ed8e08c17ebfff"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/index/guns/setting_out.json"
+hash = "381e0d5a559b1306638a8346e9ab3efe58f76d97139b2d309f9b21ef42507482"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/index/guns/setting_sun.json"
@@ -7156,6 +7492,10 @@ hash = "135506e1e34309ac792b649b5c37bc15f2ba1725e692b492a2ff50a6ed181d2d"
 [[files]]
 file = "tacz/egsf_armory/data/egsf/index/guns/thunder_marksman.json"
 hash = "08a7cc8d2dcacdfd9bd2bce963a474db7282dec728ad4534685e3d642b4891d6"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/index/guns/vigil.json"
+hash = "6e90cfc1a452a131bc88d62916cb259c15cd31c3b139a1ca14e71bce6118b8ca"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/scripts/falling_star_logic.lua"
@@ -7174,12 +7514,28 @@ file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/dual_
 hash = "f2ab4fa5d7327b6a6cd83d206276ab126f82ab582d3eead48a7c6fc5c3d17d63"
 
 [[files]]
+file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/equipoise.json"
+hash = "bd8aa9d85c17f8e7627926f90cd4d4f3079cc16b322482730bd6bd0851ea2509"
+
+[[files]]
 file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/falling_star.json"
 hash = "f0409f7146737be498cd60613a2e030549e9e4e6dc783c0ff2e5a3c3927c99a8"
 
 [[files]]
+file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/gale.json"
+hash = "328648e5f94e79fb3d989e696e7cb2c4a11b5b7fd25203db2aed3ca7a21712a9"
+
+[[files]]
 file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/mg3.json"
 hash = "3b4950fe90ee6433d4a73ffb31216ecbd4498a0fc445a3fbb5292b143668cbae"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/resound.json"
+hash = "c127d98c7983989d7a922de5f713be7d1efeb4a5b22d553add67a459482d908b"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/setting_out.json"
+hash = "07f9592df520ea33c13ce40976ca8baaaca728695de4c3c6ea471c951e91d3e1"
 
 [[files]]
 file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/setting_sun.json"
@@ -7192,6 +7548,10 @@ hash = "ae899b98cf72cdcb8d9f4a71a44a260efc3e6de2f54a13d4b372aefb867bae6a"
 [[files]]
 file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/thunder_marksman.json"
 hash = "c0d9592fc91c9a9bcacb15edee33fe11ca7e573b43d3fa541a569a5406e0abc7"
+
+[[files]]
+file = "tacz/egsf_armory/data/egsf/tacz_tags/attachments/allow_attachments/vigil.json"
+hash = "ae899b98cf72cdcb8d9f4a71a44a260efc3e6de2f54a13d4b372aefb867bae6a"
 
 [[files]]
 file = "tacz/egsf_armory/gunpack.meta.json"

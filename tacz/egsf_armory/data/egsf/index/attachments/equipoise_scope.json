@@ -1,0 +1,9 @@
+{
+  "hidden": true,
+  "builtin_attachment": true,
+  "name": "egsf.attachment.equipoise_scope.name",
+  "display": "egsf:equipoise_scope_display",
+  "data": "egsf:equipoise_scope_data",
+  "type": "scope",
+  "sort": 900
+}

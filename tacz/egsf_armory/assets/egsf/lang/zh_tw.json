@@ -1,5 +1,15 @@
 {
   "egsf.armory.name": "遠征公會軍械庫",
+  "egsf.gun.setting_out.name": "啟程",
+  "egsf.gun.setting_out.desc": "公會發給每個新人的第一把槍。槍管比膽子大，剛好拿來壯膽。",
+  "egsf.gun.gale.name": "疾風",
+  "egsf.gun.gale.desc": "工程部把一小瓶光塞進槍身，子彈跑得比報帳還快。銅管會燙，別摸。",
+  "egsf.gun.resound.name": "震鳴",
+  "egsf.gun.resound.desc": "拉一下前握把，再開一槍，整條走廊都聽得見。中間那顆水晶不是裝飾，但工程部也說不清楚它在幹嘛。",
+  "egsf.gun.vigil.name": "守望",
+  "egsf.gun.vigil.desc": "公會配發的步槍，三發點放。冠頂的藍晶石整晚亮著，站哨的人說看著它比較不會打瞌睡。",
+  "egsf.gun.equipoise.name": "天衡",
+  "egsf.gun.equipoise.desc": "要去屠龍的人才領得到。透過水晶看出去，再遠的東西也只是在等你扣扳機。",
   "egsf.gun.corona_decree.name": "日冕軍令 · 貫日",
   "egsf.gun.corona_decree.desc": "公會用火龍骨重鑄的突擊步槍。裂縫裡的熔岩一直沒冷，扳機扣到底就停不下來。",
   "egsf.gun.corona_decree_tempered.name": "日冕軍令 · 淬火",
@@ -31,6 +41,7 @@
   "egsf.ammo.star_core.name": "軌道星核",
   "egsf.attachment.supernova_prism.name": "超新星擴散稜鏡",
   "egsf.attachment.supernova_prism.desc": "槍口：光束散成 50 格的扇形，一次掃過整群怪，越遠越弱。",
+  "egsf.attachment.equipoise_scope.name": "天衡星晶鏡",
   "egsf.attachment.recoil_wings.name": "反衝向量噴射翼",
   "egsf.attachment.recoil_wings.desc": "槍托：槍口朝下照射時，把你往反方向一路推出去，落地不會受傷。",
   "tacz.type.egsf_wonder.name": "§d星界§b工程§e奇蹟"

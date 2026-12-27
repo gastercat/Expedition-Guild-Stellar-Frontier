@@ -60,7 +60,7 @@
 		y: -1.2d
 	}, {
 		dependencies: ["3A00000000000001"]
-		description: ["Naga 很快，身體又長。保持距離，從前鋒的側面開槍，別跟前鋒搶同一條線。帶著你的槍來報到，軍械部讓你挑一把副武器：M870 霰彈槍（一發 9 顆彈丸，Naga 衝過來時近距離轟牠），或 M1911 手槍（一發的傷害快是格洛克的兩倍）。M870 吃 12 鉛徑霰彈（5 銅錠、2 火藥、1 鐵錠做 12 發），M1911 吃 .45 ACP（5 銅錠、1 火藥、1 鐵粒做 30 發），都在工作台手工裝。另外附上 12 鉛徑和 .45 的彈殼樣品各一個，等 Ch4 的子彈線蓋好，放進過濾格就能壓這兩種。再補你兩盒 9mm，和一整套突擊服：穿滿 4 件更耐打，被撞也不太會退。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
+		description: ["Naga 很快，身體又長。保持距離，從前鋒的側面開槍，別跟前鋒搶同一條線。帶著你的槍來報到，軍械部配你一把霰彈槍「震鳴」：一發 9 顆彈丸，Naga 衝過來時近距離轟牠。機匣前面那顆會轉的石頭是用來蓄力的，不是裝飾，別摳。它吃 12 鉛徑霰彈，在工作台手工裝：5 銅錠、2 火藥、1 鐵錠做 12 發。另外附上 12 鉛徑和 .45 的彈殼樣品各一個，等 Ch4 的子彈線蓋好，放進過濾格就能壓這兩種；.45 先收著，以後撿到別人的槍會用到。再補你兩盒 9mm，和一整套突擊服：穿滿 4 件更耐打，被撞也不太會退。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
 		icon: "minecraft:bow"
 		id: "3A00000000000008"
 		shape: "circle"
@@ -411,7 +411,7 @@
 							AmmoId: "tacz:9mm"
 						}
 					}
-					title: "銃士：9mm 60 發"
+					title: "銃士：9mm 60 發（啟程、疾風）"
 					type: "item"
 				}, {
 					count: 18
@@ -423,7 +423,7 @@
 							AmmoId: "tacz:12g"
 						}
 					}
-					title: "銃士：12 鉛徑 18 發"
+					title: "銃士：12 鉛徑 18 發（震鳴）"
 					type: "item"
 				}, {
 					count: 45
@@ -435,7 +435,7 @@
 							AmmoId: "tacz:45acp"
 						}
 					}
-					title: "銃士：.45 ACP 45 發"
+					title: "銃士：.45 ACP 45 發（舊的 M1911）"
 					type: "item"
 				}, {
 					count: 4
@@ -724,19 +724,11 @@
 					type: "command"
 				}, {
 					auto: "disabled"
-					command: "function egsf:quartermaster/ch3/gunner_m870"
+					command: "function egsf:quartermaster/ch3/gunner"
 					elevate_perms: true
-					icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:m870"}}
+					icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunId:"egsf:resound"}}
 					id: "6E00000000000569"
-					title: "銃士：突擊服與 M870"
-					type: "command"
-				}, {
-					auto: "disabled"
-					command: "function egsf:quartermaster/ch3/gunner_m1911"
-					elevate_perms: true
-					icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunId:"tacz:m1911"}}
-					id: "6E0000000000056A"
-					title: "銃士：突擊服與 M1911"
+					title: "銃士：突擊服與震鳴"
 					type: "command"
 				}, {
 					auto: "disabled"

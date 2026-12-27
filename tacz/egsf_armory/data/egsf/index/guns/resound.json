@@ -1,0 +1,8 @@
+{
+  "name": "egsf.gun.resound.name",
+  "display": "egsf:resound_display",
+  "data": "egsf:resound_data",
+  "tooltip": "egsf.gun.resound.desc",
+  "type": "shotgun",
+  "sort": 203
+}

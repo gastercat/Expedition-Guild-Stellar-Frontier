@@ -1,0 +1,8 @@
+{
+  "name": "egsf.gun.gale.name",
+  "display": "egsf:gale_display",
+  "data": "egsf:gale_data",
+  "tooltip": "egsf.gun.gale.desc",
+  "type": "smg",
+  "sort": 202
+}

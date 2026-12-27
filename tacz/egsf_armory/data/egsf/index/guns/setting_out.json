@@ -1,0 +1,8 @@
+{
+  "name": "egsf.gun.setting_out.name",
+  "display": "egsf:setting_out_display",
+  "data": "egsf:setting_out_data",
+  "tooltip": "egsf.gun.setting_out.desc",
+  "type": "pistol",
+  "sort": 201
+}
