@@ -447,4 +447,5 @@ def picture(name, d, area):
 def save(path, text):
     p = PACK / path
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(text, encoding='utf-8')
+    # borrowed files can carry CRLF; git stores LF, and packwiz hashes the bytes on disk
+    p.write_text(text.replace('\r\n', '\n'), encoding='utf-8', newline='\n')

@@ -6999,19 +6999,19 @@ hash = "be129c19fe6359e1b72138bae30392124692ca41380ee5932b4db3fc6c7e3578"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/equipoise_state_machine.lua"
-hash = "a2bba6362ff0c8791b7934a05dbe8ee1d961a2b1e7c0403190089763a4a65b87"
+hash = "eceba5336dad76cb76657db696ef1beceaca5c4f9cd42042bde50d450941f1e7"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/gale_state_machine.lua"
-hash = "45b3aba9b10ad9fa3ec97e774357e74745525ca42c973efdc091f417eb328e16"
+hash = "c69857ee96389ef7373e4153555349022756e137f96b4ffc6ca70dfc466137fa"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/resound_state_machine.lua"
-hash = "5774af264bd0235da6143b3fbb8e7110325b9ffbf6b4a37790b1e28aa9684e9e"
+hash = "ef31d144c0dd790f16b92c75901a6f37b8d9f5ed5ae0df5b192846f5ac722a1f"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/setting_out_state_machine.lua"
-hash = "8ce82c1fe714ceaeb4fa3ae50fbc4a41362d160cc6b624b41694e16465a7956d"
+hash = "f7b0235a307c53aba63ab7e208637aa409146f7a6847c4ff90a31bc430974a98"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/thunder_assault_state_machine.lua"
@@ -7023,7 +7023,7 @@ hash = "df80384a082caf5dd88eccce8818664cd7e7cd3e000cb082ed3c33cbde647fa1"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/scripts/vigil_state_machine.lua"
-hash = "a2bba6362ff0c8791b7934a05dbe8ee1d961a2b1e7c0403190089763a4a65b87"
+hash = "eceba5336dad76cb76657db696ef1beceaca5c4f9cd42042bde50d450941f1e7"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/tacz_sounds/equipoise/shoot.ogg"
