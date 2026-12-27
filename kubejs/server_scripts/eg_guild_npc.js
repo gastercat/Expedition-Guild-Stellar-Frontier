@@ -879,6 +879,7 @@ function npcWindow(player, talk, line, open) {
 }
 
 function npcSay(player, talk, line, open) {
+  talk.says = (talk.says || 0) + 1
   if (talk.book) npcShow(player, open || !talk.chat ? npcPages(player, NPC_STAFF[talk.kind], line, talk) : npcTalkPage(NPC_STAFF[talk.kind], line))
   else npcWindow(player, talk, line, open)
 }
@@ -898,13 +899,15 @@ function npcOpen(player, key, kind) {
   const staff = NPC_STAFF[kind]
   npcUnlock(player)
   const idle = staff.shop ? npcShelves(staff, npcData(player)).length === 0 : staff.steps && npcSteps(staff, player).every(step => step.again) && foHead(player, { kind: kind }, npcData(player)).length === 0
-  const own = staff.steps === 'story' ? npcGuard('hello', () => rhHello(player, Date.now())) : null   // eg_guild_rei_hello.js
-  const met = npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => erMeet(player, kind) || hsMeet(player, kind) || cdHello(player, kind))      // eg_hidden_stories.js
-  const line = met ? met.text : own ? own.text : idle ? staff.done : staff.hello[Math.floor(Math.random() * staff.hello.length)]
+  const tea = staff.steps === 'story' && npcGuard('teapot', () => tpHolds(player))      // eg_guild_teapot.js
+  const own = !tea && staff.steps === 'story' ? npcGuard('hello', () => rhHello(player, Date.now())) : null   // eg_guild_rei_hello.js
+  const met = tea || npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => erMeet(player, kind) || hsMeet(player, kind) || cdHello(player, kind))      // eg_hidden_stories.js
+  const line = tea ? TP_LINES[0] : met ? met.text : own ? own.text : idle ? staff.done : staff.hello[Math.floor(Math.random() * staff.hello.length)]
   const talk = { key: key, kind: kind, turn: 0, book: false, seen: false, chat: false, shelf: -1, pick: '', coupon: false, face: met ? met.face : own ? own.face : '' }
   npcTalks[String(player.getStringUuid())] = talk
   npcSay(player, talk, line, true)
-  npcWaitForWindow(player, talk, line, Date.now())
+  if (tea) npcGuard('teapot', () => tpRefuse(player, talk))
+  npcWaitForWindow(player, talk, tea ? TP_LINES.join('') : line, Date.now())
 }
 
 // By the clock, not in ticks: a server that catches up runs many at once, before
