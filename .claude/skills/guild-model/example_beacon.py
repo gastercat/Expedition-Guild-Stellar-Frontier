@@ -1,5 +1,5 @@
 """A small model to start from: a beacon with a crystal head that can turn.
-    python3 .claude/skills/obj-model/example_beacon.py <folder>
+    python3 .claude/skills/guild-model/example_beacon.py <folder>
 Writes beacon.obj/.mtl/.png, a picture of it by day and by night, and probe.zip
 for the game. Copy it to scripts/art/build_<name>.py and replace the shapes."""
 import sys

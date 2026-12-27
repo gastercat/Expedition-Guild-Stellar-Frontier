@@ -1,26 +1,12 @@
----
-name: obj-model
-description: 幫 EG:SF 做方塊模型做不到的大型或斜面模型（軌道砲、衛星、大型機械、Boss 場景裝置）時使用：用 Python 畫網格、烘焙陰影與磨損材質、輸出 Forge 讀得到的 OBJ，用離線預覽給 Project Maintainer 看，再用測試資源包和 item_display 在遊戲裡確認，包含發光、亮面金屬、拆件、展開與動態結構。也適用於調整墜星的外觀。手持的法杖、劍、弓照 /weapon-model。
-argument-hint: [模型，例如 Ch8 的衛星；或要調整的地方]
----
+# 網格模型：斜面、弧面與大型結構
 
-# /obj-model
+`/guild-model` 的附檔。用 OBJ 網格做模型，材質、陰影和刪面都由程式算。外觀好不好看照 [`ART_STYLE.md`](../../../docs/design/ART_STYLE.md)，會動的零件照 [`motion.md`](motion.md)，魔法陣照 [`/guild-fx`](../guild-fx/SKILL.md)。
 
-用 OBJ 網格做大型模型的操作步驟。規則以 [`AGENTS.md`](../../../AGENTS.md) 為準。魔法陣照 [`/magic-circle`](../magic-circle/SKILL.md)。
+第一個實例是軌道砲「墜星」（2026-12-24 遊戲內確認），決定與量測都在 [`falling_star_brief.md`](../../art-briefs/falling_star/falling_star_brief.md)。拿在手上的例子是「緘默之翼」（[`build_broken_staff.py`](../../../scripts/art/build_broken_staff.py)、[`eg_broken_staff_model.js`](../../../kubejs/client_scripts/eg_broken_staff_model.js)）。
 
-第一個實例是軌道砲「墜星」（2026-12-24 遊戲內確認），決定與量測都在 [`falling_star_brief.md`](../../art-briefs/falling_star/falling_star_brief.md)。
+不需要 Blender，改了形狀重跑一次就好。要手雕破損或有機曲面時才考慮，並先問 Project Maintainer。
 
-## 1. 先確認該不該用 OBJ
-
-| 情況 | 做法 |
-| --- | --- |
-| 手持武器、法杖 | [`/weapon-model`](../weapon-model/SKILL.md)，統一凜冬的方塊標準 |
-| NPC | [`/guild-npc`](../guild-npc/SKILL.md) |
-| 要真正的斜面、弧面，或大到 48 單位的方塊模型放不下 | OBJ，用這個 skill |
-
-不需要 Blender。這裡的陰影、磨損和刪面都由程式算，改了形狀重跑一次就好。要手雕破損或有機曲面時才考慮，並先問 Project Maintainer。
-
-## 2. 工具
+## 1. 工具
 
 需要 `numpy` 和 `Pillow`，沒有就在 scratchpad 建 venv。
 
@@ -32,12 +18,12 @@ argument-hint: [模型，例如 Ch8 的衛星；或要調整的地方]
 | [`scripts/art/build_falling_star.py`](../../../scripts/art/build_falling_star.py) | 完整的例子：拆件、特效、動作、音效 |
 
 ```bash
-python3 .claude/skills/obj-model/example_beacon.py <scratchpad>/beacon
+python3 .claude/skills/guild-model/example_beacon.py <scratchpad>/beacon
 ```
 
 產生的 OBJ、MTL、PNG 不要手改，改程式再重跑。同一份程式每次的輸出都要一樣，不要用沒有固定種子的亂數。
 
-## 3. 畫形狀
+## 2. 畫形狀
 
 - 先看設計圖，定下大小（幾格）、主色和輪廓。造型由 Project Maintainer 決定。
 - `Mesh` 的圓形零件（`ring`、`lathe`）沿 z 軸。直立的東西先躺著畫，最後 `.turned(rx(-90))` 立起來。
@@ -46,7 +32,7 @@ python3 .claude/skills/obj-model/example_beacon.py <scratchpad>/beacon
 - 面數花在輪廓和倒角。金線、刮痕、小接縫交給材質。圓環最吃面數，墜星大半的面都在推進器和電容。
 - 兩個面不要剛好在同一平面，會閃爍。
 
-## 4. 上材質
+## 3. 上材質
 
 `painted(parts, groups, colours, lit, density, warm, scale, same, spill, width)`：
 
@@ -69,21 +55,21 @@ python3 .claude/skills/obj-model/example_beacon.py <scratchpad>/beacon
 - 反光畫死在貼圖上，轉視角時不會移動。會流動的反射要靠光影包。
 - 一定要在遊戲裡**貼近看**，扛在身上的東西離鏡頭很近，離線預覽看不出碎斑。
 
-**能量不要做成大塊外露的水晶**，用一小段一小段的發光細線（Project Maintainer 2026-12-24）。
+**科技類的能量不要做成大塊外露的水晶**，用一小段一小段的發光細線（Project Maintainer 2026-12-24，墜星）。魔法類的武器可以有一顆半透明水晶當核心，規則在 `ART_STYLE.md` 第 6 節。
 
-## 5. 發光
+## 4. 發光
 
 - `.mtl` 的 `Ka` 是自己的亮度，由 `NIGHT` 決定：機身 0.2（夜裡不會全黑）、燈旁邊 0.55、發光處 1。
 - 遊戲仍會把背光的面壓暗，所以發光面要指定法線。`write_obj` 的 `still` 填**不會動，或只繞直立軸轉**的零件，它們永遠全亮。繞水平軸（z）轉的零件不要填，亮度固定在約 74%，轉動時才不會忽明忽暗。
 - 原版沒有 bloom，光不會暈開。
 
-## 6. 給 Project Maintainer 看預覽
+## 5. 給 Project Maintainer 看預覽
 
 `views` 畫白天和夜晚，打光方式跟遊戲一樣。先自己看：輪廓、能量線、接縫，還有面有沒有被誤刪。用 `SendUserFile` 傳，並說明是離線畫的。
 
 外形認可之後再進遊戲，不要先調幀數或貼圖大小。
 
-## 7. 遊戲內探針
+## 6. 遊戲內探針
 
 `test_pack` 產生獨立的資源包，模型掛在原版 `structure_void` 的 `CustomModelData` 上，不註冊物品、不動 pack。
 
@@ -106,54 +92,7 @@ python3 .claude/skills/obj-model/example_beacon.py <scratchpad>/beacon
 | 走遠就整個消失 | 離實體超過 160 格就看不到，調 `view_range` 沒有用 |
 | 剛進世界時截圖沒出來、幀數偏低 | 還在載入。等 30 秒再拍，幀數等穩定再量 |
 
-## 8. 動作
-
-例子是 [`charge_motion.py`](../../../scripts/art/charge_motion.py)。
-
-- 一個零件一個 `item_display`，用同一個 OBJ，`model(..., show=(零件,), every=全部零件)` 只顯示自己。
-- 用 `data merge` 給下一個姿勢，加上 `start_interpolation:0` 和 `interpolation_duration`，中間由玩家端補。
-- 遊戲把位置和旋轉分開補。有鉸鏈的零件每 3 tick 給一次算好的姿勢，不要只給頭尾兩個。
-- 循環時每個零件都要剛好轉整數圈，否則接回開頭會倒轉一下。用程式檢查頭尾姿勢相同。
-- 測試包也可以同時是資料包，把 `data/...` 的檔案加進 `test_pack` 的 `files`，放進世界的 `datapacks` 再 `/reload`。
-
-## 9. 用 script 畫的動態結構
-
-會跟著玩家、要對操作有反應的模型，不用 `item_display`，改由 client script 每一幀畫。例子是 [`eg_falling_star.js`](../../../kubejs/client_scripts/eg_falling_star.js)：一個零件一個 `CustomModelData`，`flPart` 放好位置再畫。
-
-**先拆件**
-
-- 會動的部位各自一個 `Mesh`，各自一組烘焙，記下轉軸。重複的零件用 `same` 共用材質，省下來的貼圖正好給原本被蓋住的面。
-- 分開後會露出來的斷面要有封口。
-- 動作結束就不再動的零件，另外輸出一個合起來的模型（`barrel_1`），伸完換成它，少畫很多次。
-
-**展開**
-
-- 收起來就把同一張表倒著跑、跑快一點，不用另外做。拿的人已經換了武器，所以狀態要另外留著畫完，人死了或離開就丟掉。
-- 時間寫成一張表（`FL_FOLD`：開始、長度），不要散在各個函式。
-- 伸縮：每一截還在裡面時縮成八成寬，才不會跟外層重疊閃爍，出來再撐滿並鎖上。音效的上鎖時間要對到同一張表。
-- 大零件翻轉前，先確認掃過的範圍不會插進地面或擋住鏡頭。
-- **第一人稱另外檢查。** 扛在身上的東西會自己擋住自己的動作。墜星展開時先移到前方側著看（`FL_FEEL.show`），再落到肩上。
-
-**讓它看起來是活的**
-
-- 平常就要有小動作：轉（齒輪、環）、滑（活塞、瞄具）、呼吸（翼）。每個零件的週期錯開，不要一起動。
-- 同一組零件跟著狀態變快或變慢：待機、蓄力、開火、過熱、裝填。角度要累加，不要用「時間 × 速度」，速度一變會跳。
-- 狀態之間用平滑值過渡，不要直接切換。
-- 動作要說得通。墜星過熱時讓砲管張開，看起來像壞掉，後來拿掉了。
-
-**不開遊戲先看動作**
-
-[`record_poses.js`](record_poses.js) 用 node 直接跑真正的 client script，攔下每個零件每一幀的矩陣，存成 JSON，再用 `obj_model.render` 畫成分格。不要另外寫一份 Python 版的動作，兩份遲早不一樣。
-
-```bash
-node .claude/skills/obj-model/record_poses.js <scratchpad>/poses.json
-```
-
-它寫死了墜星的函式名稱，換別的模型時改 `go` 那一段和零件表。
-
-**進遊戲看**：用測試存檔的複本，不要動 Project Maintainer 的存檔。旁邊有女僕也拿著同一件裝備時，畫面會有兩座，先清掉再判斷。
-
-## 10. 放進 pack 之前
+## 7. 放進 pack 之前
 
 - **貼圖集**：從 `latest.log` 找 `Created: ...blocks.png-atlas`，比較加入前後的大小。墜星的 1024×1024 會把它從 4096×4096 撐成 8192×4096，512×1024 不會。直接調低 `density` 重新烘，比把大圖縮小清楚。
 - **面數與幀數**：同一個位置比較「有」和「沒有」，量的時候不要同時跑別的工作。

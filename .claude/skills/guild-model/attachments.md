@@ -1,11 +1,6 @@
----
-name: gun-attachments
-description: 幫 EG:SF 槍包 `tacz/egsf_armory` 的槍多開配件槽（握把、槍托、槍口、雷射、擴容彈匣）時使用：檢查引用的模型有沒有配件需要的骨骼和動畫，用 script 從 jar 產生公會自己的模型和狀態機，修正掛點，開 data 的槽和 allow_attachments tag，最後在本機 server 和遊戲內驗證。
----
+# TaCZ 槍的模型與配件槽
 
-# /gun-attachments
-
-幫公會的槍開配件槽的操作步驟。規則以 [`AGENTS.md`](../../../AGENTS.md) 為準，TaCZ 的格式與已知的坑以 [`VERIFIED_FORMATS.md`](../../../docs/collaboration/VERIFIED_FORMATS.md) 的「TaCZ 自訂槍包」為準。整把槍的流程照 [`/guild-gear`](../guild-gear/SKILL.md)，本 skill 只補配件的部分。
+`/guild-model` 的附檔，用來幫公會的槍開配件槽。TaCZ 的格式與已知的坑以 [`VERIFIED_FORMATS.md`](../../../docs/collaboration/VERIFIED_FORMATS.md) 的「TaCZ 自訂槍包」為準，整把槍的流程照 [`/guild-gear`](../guild-gear/SKILL.md)。
 
 版本基線：TaCZ `1.2.0-hotfix`、Daffa's Arsenal `3.8.0.2`。
 

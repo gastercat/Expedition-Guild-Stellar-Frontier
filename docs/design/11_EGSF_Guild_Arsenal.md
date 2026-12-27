@@ -459,7 +459,7 @@ Project Maintainer 2026-12-14 決定。已實作，清單、數值、戰利品�
 - 定位是副武器，強度跟叛焰、轟鳴同層，基礎傷害不超過同章的公會主線武器（前鋒 Ch5 是 23、Ch6 是 28）。實際數值等攻速決定後再算。
 - 材料暫定每把 4 份。三個職業各打一把 Ch5 武器共要 12 枚魂燼，單人門一場 1 枚、人多的門一場 2 枚，多人測試後再調整。
 - 前鋒的兩把已由殘月與落日取代（§2）。奧術師的兩件 2026-12-24 完成，三個職業的兩種頭目材料都有用處了。
-- 外觀照 [`/weapon-model`](../../.claude/skills/weapon-model/SKILL.md)，掛鉤清單照 [`/guild-gear`](../../.claude/skills/guild-gear/SKILL.md)。
+- 外觀照 [`ART_STYLE.md`](ART_STYLE.md) 與 [`/guild-model`](../../.claude/skills/guild-model/SKILL.md)，掛鉤清單照 [`/guild-gear`](../../.claude/skills/guild-gear/SKILL.md)。
 
 ### 奧術師：燈與砲台（2026-12-21 定）
 
@@ -965,7 +965,7 @@ Project Maintainer 的想法，參考附魔台的懸浮選項。模擬與本機 
 | 按鍵 | God Wand 的設定頁（K）與技能輪盤（V）預設不綁，會撞到我們的切換視角、Iron's 施法與 TaCZ 近戰 |
 | 重擊 | 開門後 662 ticks 由 server script 結算。改了 `gateBarrageTicks` 要一起改 |
 | 原版魔杖 | 配方已移除，JEI 也要隱藏，其他 12 招關閉 |
-| 模型 | OBJ，不是凜冬那種方塊模型：斜面太多，會動的零件也多。照 `/obj-model`，每個會動的零件各自一塊 |
+| 模型 | OBJ，不是凜冬那種方塊模型：斜面太多，會動的零件也多。照 `/guild-model` 的 `mesh.md`，每個會動的零件各自一塊 |
 | 畫在手上 | 物品在手上的模型是空的，由 client script 逐個零件畫：`RenderHandEvent`、`RenderLivingEvent$Post`、`RenderLevelStageEvent` |
 | 施法狀態 | Iron's 的 `ClientMagicData`；瞬發的用 `ISSEvents.spellOnCast` 再 `sendData` |
 | 開門時的位置 | God Wand 的 `GatePose.wand` 與 `SilentGateRenderer.frame` |
