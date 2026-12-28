@@ -1,0 +1,12 @@
+{
+ "credit": "Expedition Guild, scripts/art/build_guild_benches.py",
+ "parent": "minecraft:block/block",
+ "loader": "forge:obj",
+ "model": "egsf:models/block/guild_upgrade_altar.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:solid",
+ "textures": {
+  "particle": "egsf:block/guild_upgrade_altar"
+ }
+}

@@ -115,7 +115,7 @@ function rbKitNeeded(chapter) {
 function rbFinish(player, block, text) {
   player.setStatusMessage(Text.green(text))
   player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run playsound minecraft:block.smithing_table.use block @s ~ ~ ~ 0.8 1.0`)
-  // a burst around the floating star
+  // a burst over the table
   player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run particle minecraft:end_rod ${block.x + 0.5} ${block.y + 1.1} ${block.z + 0.5} 0.2 0.2 0.2 0.05 14`)
 }
 

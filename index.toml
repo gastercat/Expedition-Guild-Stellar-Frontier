@@ -362,11 +362,11 @@ hash = "6ec8cf1175afb18e8c3dbe25e806c8e50dc4c6f118acfd255e793fc5b45c604e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "1161c56e414489e48c8da06a285ba92d6e3eb86f2d69d89bd9d2c68a82714bc9"
+hash = "78dee35a0b171b4e8495f90183b29fcf01b74f1e1b481bba481395c485ed7fe1"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "a6fce992af728f5e95055cbfe17ad8c9dff91dde0face037a2179fe1ae95e297"
+hash = "4fa1503c430cddce61006696f0dc195cf71b57d7e8265035312b60a19bab6d16"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_counter_appraisal_model.json"
@@ -413,8 +413,28 @@ file = "kubejs/assets/egsf/models/block/guild_counter_warehouse_model.json"
 hash = "e149cc0c5121cabd5066c831d435c9c531ba66e80105d4eafccc40eb19899fbd"
 
 [[files]]
+file = "kubejs/assets/egsf/models/block/guild_repair_bench.mtl"
+hash = "4d7b223278f909310e412fe77d87d780fe13ee2d6416547dcf1e23cfa418be0a"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/guild_repair_bench.obj"
+hash = "6438d750a8d767553221be01fc1bba2afa4cd84a3fdf065069e853bc1f46276c"
+
+[[files]]
 file = "kubejs/assets/egsf/models/block/guild_repair_bench_model.json"
-hash = "50850096fa86e3e916a89888d7f2a0d45506e616234c153ba53e16e12494910b"
+hash = "f56c76d40e411c693d6637f3595a5fc545dee61b606df52fea98825c66178213"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/guild_upgrade_altar.mtl"
+hash = "f9a9d567954b290f982bd214976f8c7bdd568d89e7dc5f7637049266bc6aee58"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/guild_upgrade_altar.obj"
+hash = "a37196fe2fb93460c2903279ec9d307ee5fa7557454a52e9ec5ca89a31cbcda5"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/guild_upgrade_altar_model.json"
+hash = "260d9ab42cce93e2f14e472140c408f31477b3c026b96ee500624b0652220d2c"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/transform_bench_model.json"
@@ -3222,39 +3242,11 @@ hash = "a8928a5d92cb42b0cf5adb6b4d55dd0bd92983c0dc8c4a6cc4a478636b7353ab"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/block/guild_repair_bench.png"
-hash = "765279af898b27f0e9b5c0fd888c08552e0403454b4cfbda2277c51e07b5759f"
+hash = "77821845c90b3c6cd7ecb8103ae0b8e3cd42c5df517642eae93b957b6cd5a071"
 
 [[files]]
-file = "kubejs/assets/egsf/textures/block/guild_repair_bench_chart.png"
-hash = "62763e53ceaf5d5d25f9db79fedeed56d425782e52ddf28fe51351c3e191a134"
-
-[[files]]
-file = "kubejs/assets/egsf/textures/block/guild_repair_bench_chart.png.mcmeta"
-hash = "af915735740bd046c85e66fc03c47bb31517ef64f1721726151ea5de8cf121e3"
-
-[[files]]
-file = "kubejs/assets/egsf/textures/block/guild_repair_bench_panel.png"
-hash = "a8688f9e09d527ea6e2a26e60eea09e3b26b2567c3ac049c686f58c01cf93bde"
-
-[[files]]
-file = "kubejs/assets/egsf/textures/block/guild_repair_bench_panel.png.mcmeta"
-hash = "af915735740bd046c85e66fc03c47bb31517ef64f1721726151ea5de8cf121e3"
-
-[[files]]
-file = "kubejs/assets/egsf/textures/block/guild_repair_bench_ring.png"
-hash = "772c74ee4829401cbee1043599880f8f55055b7c23fa8ef4e882487baa9876eb"
-
-[[files]]
-file = "kubejs/assets/egsf/textures/block/guild_repair_bench_ring.png.mcmeta"
-hash = "af915735740bd046c85e66fc03c47bb31517ef64f1721726151ea5de8cf121e3"
-
-[[files]]
-file = "kubejs/assets/egsf/textures/block/guild_repair_bench_star.png"
-hash = "14f30e4d256da97e5e0d3c1410c77513a208985af59e8e0e232fe03b86dc45eb"
-
-[[files]]
-file = "kubejs/assets/egsf/textures/block/guild_repair_bench_star.png.mcmeta"
-hash = "af915735740bd046c85e66fc03c47bb31517ef64f1721726151ea5de8cf121e3"
+file = "kubejs/assets/egsf/textures/block/guild_upgrade_altar.png"
+hash = "d6b0b41bbad061f2a71a7bf924ee89860f42b4efa57ef5bb3b4e13a700097c1c"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/block/transform_bench.png"
@@ -3367,6 +3359,10 @@ hash = "a0139723d046f2ec787e01d236797e0853482391342a5daa1a6b20f79debd005"
 [[files]]
 file = "kubejs/assets/egsf/textures/effect/starmark/star_blue.png"
 hash = "7d4e5eed1cbf8b50ac8b3b4605a02cbe511d03cd98bc1bb2270eefffdda018a0"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/upgrade_altar.png"
+hash = "2ce462141e37659e3d20c6b3e70163b50f120b13fe5ea6cd9534f61522342a69"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/glint/thunder_current.png"
@@ -5097,10 +5093,6 @@ file = "kubejs/client_scripts/eg_repair_bench_scene.js"
 hash = "82b9ca42f69ca6269a64e7dac1e6a565fa4032b61dc1232f7d454dd83ee488a7"
 
 [[files]]
-file = "kubejs/client_scripts/eg_repair_bench_sparkle.js"
-hash = "53020bfeff978fc16202845e6e8ebd54c37b26d535c362557d26dd3c9a8fbeb2"
-
-[[files]]
 file = "kubejs/client_scripts/eg_shop_scene.js"
 hash = "d3399ad24f540b63d8f0ba73f7316addb5efd7364e58b7c35444c2de237ed8d3"
 
@@ -5153,6 +5145,10 @@ file = "kubejs/client_scripts/eg_transform_bench_scene.js"
 hash = "303dcfc90db59eb2d77c5b6cf682a475980a63528449f45f31502aa886ec16f8"
 
 [[files]]
+file = "kubejs/client_scripts/eg_upgrade_altar.js"
+hash = "748d923dc04de84bf8dafd265a0f152e0a2961a7e0ef4e0c390bc9fc927186c3"
+
+[[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_jei.js"
 hash = "2c2721c161834e3af3de285db146afe89b7d4258e517896db03971deca15c57d"
 
@@ -5166,7 +5162,7 @@ hash = "0c6d62baad1781ca1a158205efab9dc5e5dcd696c1d63fc0f17642b34ef2ae4c"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_slash.js"
-hash = "9949c45cb928e2120179188858ac9cceb5cbfe5d7d27091d6ebcddb4fea6101a"
+hash = "26c798960c397c0aa6930ce094a57d6e84bcdf25dd1274f64a75e37120172df4"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_slash_arcs.js"
@@ -6790,7 +6786,7 @@ hash = "eeb2292476c7451440db40ece552858cfa30bafc608baee7f1802f4920da88f4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_repair.js"
-hash = "8b42a95ecc03113cb06f5a3536dac1449094e62efb79ef56a0e4d742518aa208"
+hash = "b266c0d6c7b62871c23d0179d71c2146686792b8fd888ed323fbca3bc9de3f1e"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_teapot.js"
@@ -6922,7 +6918,7 @@ hash = "d39a101644e028b6a7c5a486f67aaa909830616315d62d24d9d1870c23ae07eb"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms.js"
-hash = "367d6c97229921aa41f8fd0d862f20a0be0cbbed00be46ad3309679b7fc3110d"
+hash = "bd7c53edbbd8e8e234e2ee6ffeb9d1cf18446b8ad397e1a613a7e56921e2c04c"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_bench.js"
@@ -7050,7 +7046,7 @@ hash = "40c59cc68b13b3db4108b12b02a305e92f11cf5597b1df73351bf1431699dabf"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_repair_items.js"
-hash = "ca2ba74a4f551ad7ed3bb59d16436dc987add130c4bcdb4eb0b4784e128a54c3"
+hash = "75010985be575aa5b53b551b38e0a20f3bda1589b4718be35f2805e800c48831"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_talk_scene.js"
@@ -7131,6 +7127,10 @@ hash = "b0bee0a34ebbdbe39fb7be131023afe14554cadfe139f5be05f86a81a0ed6cdc"
 [[files]]
 file = "kubejs/startup_scripts/eg_transform_bench_scene.js"
 hash = "258c7413ede3aab692c8b434f6f7f21f0850006ea3fb5140d02b9d059f7a3699"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_upgrade_altar.js"
+hash = "19d6819b703f2183e1dafaba7d576cd4a67579f9bec15eaf82d19301a84a14f7"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_banner.js"

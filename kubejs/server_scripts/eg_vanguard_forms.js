@@ -132,7 +132,7 @@ function vfLockLeft(player, held) {
 }
 
 // Small sparks and a sound in front of the chest. Not end_rod: up close it is a
-// big white square (eg_repair_bench_sparkle.js).
+// big white square.
 function vfClick(player, form, back) {
   const server = player.getServer()
   const at = `execute as ${player.getStringUuid()} at @s`

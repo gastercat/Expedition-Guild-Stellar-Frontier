@@ -1,7 +1,8 @@
-"""Builds the guild repair bench: a 3D block model with animated textures.
+"""The guild repair bench of 2026-12-19: a 3D block model with animated textures.
 
-Usage, from the repo root (needs Pillow and numpy):
-  python3 -I scripts/art/build_repair_bench.py <sheet.png> [preview.png [preview.gif]]
+Replaced on 2026-12-28 by build_guild_benches.py, so it no longer runs by itself:
+it would overwrite the new bench. build_transform_bench.py still uses its Bench,
+colours and helpers.
 
 Design: the GPT sheet of 2026-12-19 (not in the repo, the one
 build_repair_art.py cuts the repair kits from). The Project Maintainer asked for
@@ -566,6 +567,4 @@ def main():
 
 
 if __name__ == '__main__':
-    if len(sys.argv) < 2:
-        sys.exit(__doc__)
-    main()
+    sys.exit(__doc__)

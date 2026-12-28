@@ -9,10 +9,11 @@
 //   the chapter of the gear (Ch1-3 / Ch4 / Ch5-6). A higher kit also fixes
 //   lower gear.
 // Names come from kubejs/assets/egsf/lang. The kit textures are cut from a GPT
-// sheet by scripts/art/build_repair_art.py. The bench is a 3D model with
-// animated textures, made from the same sheet by scripts/art/
-// build_repair_bench.py (Project Maintainer, 2026-12-19: an enchanting-table
-// feel). Its particles are in client_scripts/eg_repair_bench_sparkle.js.
+// sheet by scripts/art/build_repair_art.py. The bench is an OBJ model made by
+// scripts/art/build_guild_benches.py (Project Maintainer, 2026-12-28: it should
+// look like something you hammer on; the magic went to its twin,
+// eg_upgrade_altar.js). 'cardinal' since then: a bench placed before that has no
+// facing saved and gets the default one, north.
 //
 // Sources: StartupEvents.registry('item') as in eg_dragonsteel_items.js.
 // StartupEvents.registry('block') with textureAll / texture / hardness /
@@ -31,7 +32,7 @@ StartupEvents.registry('item', event => {
 })
 
 StartupEvents.registry('block', event => {
-  event.create('egsf:guild_repair_bench')
+  event.create('egsf:guild_repair_bench', 'cardinal')
     .soundType('metal')
     .hardness(3.5)
     .resistance(6)
@@ -39,8 +40,7 @@ StartupEvents.registry('block', event => {
     .tagBlock('minecraft:mineable/pickaxe')
     // The file is not called guild_repair_bench: KubeJS generates that one.
     .model('egsf:block/guild_repair_bench_model')
-    .textureAll('egsf:block/guild_repair_bench')
-    .renderType('cutout')
+    .renderType('solid')
     // 11.5 high: an enchanting table is 12. notSolid, or the ground under the
     // open legs would not be drawn.
     .box(0, 0, 0, 16, 11.5, 16)
