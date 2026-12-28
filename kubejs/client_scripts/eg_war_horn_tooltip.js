@@ -17,8 +17,9 @@ ItemEvents.tooltip(event => {
   event.add('minecraft:goat_horn', [
     Text.darkGray('公會配給的戰號角。吹得越響，怪越討厭你。').italic(),
     Text.gold('前鋒專用：戰吼'),
+    Text.gray('不用拿在手上，按職業技能鍵（預設 X）就會吼'),
     Text.gray('12 格內的敵人鎖定你 6 秒，你獲得抗性 I'),
     Text.gray('20 格內的隊友（含自己）獲得回復 II 5 秒'),
-    Text.gray('冷卻 12 秒')
+    Text.gray('冷卻 12 秒，吹號角跟按鍵共用')
   ])
 })

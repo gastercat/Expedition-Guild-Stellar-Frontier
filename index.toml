@@ -86,7 +86,7 @@ hash = "586b3c8594427a3ab79b79f9988862f390420b6114ce13873abb8a7512c6c0aa"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "60c22675b54a68cae5575a3983d7864cd9bc5b54a51d66086010f8041eaea205"
+hash = "a1907ec748e457ae9415bf29b7fe1889ac3904bda289b78e4bc3fad0b88c99d7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -102,19 +102,19 @@ hash = "1baa96451ad955b4a69c739abfd3bf96eb943c4712b83bdd099853326209a9c2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "37704f30959afc8681cc432c1862650d90f71a314bd1f716f8b043fde05b54b3"
+hash = "a2842740d0c36f84876b6a8758fcded139f0564ccfdf4e3e63b20567cf01023e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "1ca746060bd96fb7983be2b3a609248eed04bccb64f3869eb6a2bd403baa8ae0"
+hash = "294cff5c3aabd5864ae546521f6fd81804dcf5096b4480454f9cff05b4bffb3a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "9ab24a226accb3605907f39b2f386102f0fcb2e266bc22a6095e5ebb227e6362"
+hash = "076a27a46ae1260fab286c9443fb3caa39d6c05b94b5357ad6d1decd977fda0e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "226662949d2576a1e4d3880f17f6524d1d7c8ec5b3ef3fa777987b7d8ecdf848"
+hash = "0c7a1ab357db48bdee575daa83eb0afc4e899b4590088a2cd3a86ff3fd3f915a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -362,11 +362,11 @@ hash = "6ec8cf1175afb18e8c3dbe25e806c8e50dc4c6f118acfd255e793fc5b45c604e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "78dee35a0b171b4e8495f90183b29fcf01b74f1e1b481bba481395c485ed7fe1"
+hash = "d23c865d165c72f26aab83c317e202465ed123272baa8a23d98466441e0f4399"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "4fa1503c430cddce61006696f0dc195cf71b57d7e8265035312b60a19bab6d16"
+hash = "cb1901f4012a59a025072164524e7323457b1d82905949baeb95682545620f2f"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_counter_appraisal_model.json"
@@ -5045,6 +5045,10 @@ file = "kubejs/client_scripts/eg_chinese_bridge_enable.js"
 hash = "3e68be2c1422be22c5248e0a74d11a6eccdd123ae2df7c8d7c4e47d4b4533284"
 
 [[files]]
+file = "kubejs/client_scripts/eg_class_skill.js"
+hash = "1e014797e8c4b6392442285ae2bb11e479ff1169858b0500abf380f20656cd33"
+
+[[files]]
 file = "kubejs/client_scripts/eg_clockwork_core_jei.js"
 hash = "b1fdf603f67c8a73445be14da0b654fcb1c1b19724af74b9fb7044a251e79a4b"
 
@@ -5102,7 +5106,7 @@ hash = "27a5f260523bd378eb1eafe6e21b93a46cb069cc972f96cbd8fcb3ad47f51d39"
 
 [[files]]
 file = "kubejs/client_scripts/eg_spyglass_tooltip.js"
-hash = "725b37852c530f9089637daa82f6193f51a46189790c338eaa793ac0cccfe3a0"
+hash = "40d91cc099a72285f29a2f70b2a002d5a11f6b5b9b9ca917fdadfffc4124526b"
 
 [[files]]
 file = "kubejs/client_scripts/eg_staff_names.js"
@@ -5174,7 +5178,7 @@ hash = "9d0495e4e4818cd3b14c160d110e1dfdc9e273d8475ba49b93831df78a455ee2"
 
 [[files]]
 file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
-hash = "fbc75b96b07d0601c0e0e7f4efcbbd0eb21bd9cb6e1630d4c9c28b679c7c165d"
+hash = "da6fb0c722489c12e4dd83779a375d16070472d32d3d632a017f96e96db133a6"
 
 [[files]]
 file = "kubejs/data/apotheosis/affixes/ranged/attribute/agile.json"
@@ -5726,7 +5730,7 @@ hash = "20d44724d09b6411716836f8afc3af5c9439be4afb0e9bce55cb7f56a40e0ddb"
 
 [[files]]
 file = "kubejs/data/egsf/functions/class/grant/gunner.mcfunction"
-hash = "33b70b4f701efdef24a8adb5ab465215216df8d191dfa733de259f061a916e8b"
+hash = "3eb0162111687ac89829e932e036a5c6d8874c1d4871619398334458cfc9724a"
 
 [[files]]
 file = "kubejs/data/egsf/functions/class/grant/vanguard.mcfunction"
@@ -5878,7 +5882,7 @@ hash = "e8d1fac1b1e6f8eda3309adb3a7a922fb44ccfdd7e3e46e5e47c3b8c6733bfef"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch1/gunner.mcfunction"
-hash = "0f9af86156767e4c07fa635f28340c06a2e25bbedf010e250d66daca41a798c1"
+hash = "272c9440c82e0ab543edd66cf615ed4ad47af2c458ddf29b2d87313b2ca1dffb"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch1/vanguard.mcfunction"
@@ -6698,7 +6702,7 @@ hash = "45a7471ca294d8c8319c350a2b20038fadd3f690385886a7aa123c25561ab88e"
 
 [[files]]
 file = "kubejs/server_scripts/eg_class_desk.js"
-hash = "07983f13d112989efb28114860d8adc05beeed721deb2ab3c310f7652914de13"
+hash = "70c3373c8aabad1445fcef3d48de91d2962b8e4b31eee89ba710757bd0939f38"
 
 [[files]]
 file = "kubejs/server_scripts/eg_classes.js"
@@ -6826,7 +6830,7 @@ hash = "39c0b1d2fdb61066928bb8c1a036653cb5382a6caa9ad0447f48239539d78fd9"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gunner_weak_point.js"
-hash = "4ea30ddbc7e1618a90f8d255f3696e71e834feb50f128334ba99a166f04f23a8"
+hash = "13f302062af1700aa6c9bb725323f5eb11784ca7c1e25a99e34ce95cb80a4c4f"
 
 [[files]]
 file = "kubejs/server_scripts/eg_hidden_stories.js"
@@ -6962,7 +6966,7 @@ hash = "d394ea0d9c9212893c81231843b219a3192cae3a221597cd369a0a2f857bb2aa"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
-hash = "ad757f1d22f0cca52d75dbfaa66086b37c254daaeb02aed69bc245bddbef9c9f"
+hash = "a3b9bdd557c4c6f50ef5927e8bc2e15924bfa1f101829738dd774192076ea5d7"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_apprentice_codex.js"
@@ -6999,6 +7003,10 @@ hash = "ed8ee58d9b1f853ec050b90323f1ca78d50c0812293c248086df6b9922d4a323"
 [[files]]
 file = "kubejs/startup_scripts/eg_class_item_rarity.js"
 hash = "332a520a25f0df191993169c1cc67b9bc30ad22e6a39f2f17adec0313299dd0b"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_class_skill.js"
+hash = "b6fbdd5960cca20581093ebc9a1f78ae5881f54cca47d7fe14e8fa0dd9ab9522"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_clockwork_core.js"
