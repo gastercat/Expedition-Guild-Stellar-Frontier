@@ -37,7 +37,7 @@
 - 銃士 Ch1–5 改發公會自己的五把槍（2026-12-27，[`11`](docs/design/11_EGSF_Guild_Arsenal.md) §11）：外觀由 Project Maintainer 看過定案，單人連本機 server 測過手持、開火、換彈、擴容彈匣與天衡的開鏡；光影、多人，以及真人從任務領槍都還沒測。
 - 奧術師 Ch1–6 改發公會自己的十二把法杖，加上星痕、引星與元素刃（2026-12-28，[`11`](docs/design/11_EGSF_Guild_Arsenal.md) §14）：外觀與手感 Project Maintainer 在遊戲內確認；Boss、多人與光影還沒測。星殞的「星墜」與月祈的「接力星」已做，待試玩。
 - 前鋒戰吼改成按鍵、銃士弱點標記改成瞄準觸發（2026-12-28，[`03`](docs/design/03_EGSF_Class_Progression_Calamity_Layer.md) §11.5）。Agent 在雲端 client 單人測過觸發、冷卻與數值；多人、對 Boss 與實際手感還沒測，標記的數值是起始值。
-- **下一個要做**：討伐競技場藍圖。Project Maintainer 2026-12-28 選定 rena 的 B「封印鬥場」，還沒動工。
+- 封印鬥場藍圖（2026-12-28，[`BUILD_STYLE.md`](docs/design/BUILD_STYLE.md) §5）：放進「建築兌換」，第 4 章起可換。Agent 在雲端 client 走過一遍，開死者之王的門約 30 秒沒有怪離開場地；完整打一場、會飛的龍、多人與光影還沒測。
 - 公會維修台換新外觀，並加入升級儀式台（2026-12-28，[`11`](docs/design/11_EGSF_Guild_Arsenal.md) §10）：第 3 章起交舊換新都在儀式台做，有升級演出。Agent 在雲端 client 單人測過三個職業、材料不足、跳過、舊存檔；任務書領台子、Windows、光影與多人（兩人同時用同一台、隊友看不看得到演出）還沒測。
 - 2026-12-23 Project Maintainer 單人試玩確認沒問題：建築兌換（#352）、Tom's Simple Storage（#353）、測路樁（#354）、晨昏連斬改成原地的 X 斬（#360）。
 - 2026-12-23 Project Maintainer 單人試玩確認沒問題：公會總部改由建築兌換發（#361）、晨昏絕響的四段節奏與刀光（#362，[`11`](docs/design/11_EGSF_Guild_Arsenal.md) §2）。多人還沒測：隊友看不看得到刀光、總部的兌換券是不是整隊只發一次。

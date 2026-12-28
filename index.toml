@@ -106,7 +106,7 @@ hash = "a2842740d0c36f84876b6a8758fcded139f0564ccfdf4e3e63b20567cf01023e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "294cff5c3aabd5864ae546521f6fd81804dcf5096b4480454f9cff05b4bffb3a"
+hash = "d7c8d0e20da3afca84487983111451ffc80cf87855b796f918c589ec9ed49543"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
@@ -150,7 +150,7 @@ hash = "2c5ad893abe13b005c1fa96a8114b1e8ca09957dc1445a4eae55578286369799"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/exchange.snbt"
-hash = "9289c150aa0ba8c97fb7b42f0607e74ee19289ffc29abe2e16ee423f6fb15765"
+hash = "02fe0ded020bf1126d19627d24eb8dafa5352145adc1931d7e580d2b4cd28c32"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/facilities.snbt"
@@ -7815,6 +7815,10 @@ hash = "cb07cd8b668029d940550ab404fa49e55df84b0f0be5bd377efaf462dbc6b9cb"
 metafile = true
 
 [[files]]
+file = "schematics/eg_arena.nbt"
+hash = "4380e3e1f68c2edc2ba6ac74e8f842e2aad8d1bf8ac5c0bfae3f5c6857597c95"
+
+[[files]]
 file = "schematics/eg_armory.nbt"
 hash = "70ffe2c61328d7bc3bfaa2aee4faf30009b0f5604b2e3d60db4ba54f83be3cf2"
 
@@ -7893,6 +7897,10 @@ hash = "66ade039b543756e4d67260d3fab701af5eb7868aefce05c5934d8d40d30da83"
 [[files]]
 file = "schematics/eg_workshop.nbt"
 hash = "063d71f0a7aee0101b1e58626dc656a6a885baa544f3fe5f7e9a01882858d5fb"
+
+[[files]]
+file = "schematics/uploaded/egsf/eg_arena.nbt"
+hash = "4380e3e1f68c2edc2ba6ac74e8f842e2aad8d1bf8ac5c0bfae3f5c6857597c95"
 
 [[files]]
 file = "schematics/uploaded/egsf/eg_armory.nbt"

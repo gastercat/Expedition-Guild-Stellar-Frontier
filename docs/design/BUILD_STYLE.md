@@ -37,6 +37,7 @@ Project Maintainer 2026-12-22 決定：新建築都以下面兩張預覽圖為�
 | 戰利品殿堂 | 紅橘 | 屋簷上的三顆龍頭 | 戰利品殿堂 |
 | 遺物鑑定所 | 紫 | 屋頂紫水晶 | 遺物鑑定所 |
 | 酒館 | 紅橘 | 啤酒杯招牌、門口公告板 | 合約板 |
+| 封印鬥場 | 深色橡木、城垛 | 四座塔之間的鐵鍊、鐵閘門 | 公會討伐令（Gateways 的門） |
 | 火箭發射場、火車站 | 深藍（車站） | 火箭與發射塔、火車 | Ch7（[`12`](12_EGSF_Chapter_Content.md) §3） |
 | 小屋、兩層住宅 | 紅橘 | 窗台花 | 聚落 |
 | 農莊、風車 | 紅橘、木 | 麥田、風車葉片 | 聚落 |
@@ -59,6 +60,7 @@ Project Maintainer 2026-12-22 決定：新建築都以下面兩張預覽圖為�
 - 種好花的盆栽不要放進藍圖，藍圖加農炮會略過它，只放空花盆。帶圖案的旗幟與點著的營火可以放（2026-12-22 在本機 dedicated server 蓋過）；旗幟的材料要給素色的。
 - 樓梯要接得到上層地板，屋頂不能有開口，門口與塔樓出入口不能被欄杆擋住。
 - 燈籠、按鈕、梯子、告示牌後面要有整塊的方塊，不然一放就掉。`schematic_lib.py` 存檔時會檢查，掛空就不產生檔案。
+- 鐵閘門用 Macaw's 的 `mcwdoors:iron_portcullis`，只放最上面一排、`part=top,open=true`。關門時它會自己往下長，開門時收掉；把整片都放進藍圖，一開門就會掉出物品（2026-12-28 雲端 client 確認）。
 - 產生後看圖：`node scripts/render_schematic/render.mjs <藍圖.nbt> <輸出資料夾>` 會用遊戲材質畫出正面、斜角、俯視、玩家視角與剖面（安裝方式寫在 script 開頭）。圖裡沒有光影，走起來的感覺還是要在遊戲內確認。
 
 ## 4. 還沒做
@@ -78,6 +80,7 @@ Project Maintainer 2026-12-22 決定：新建築都以下面兩張預覽圖為�
 
 | `schematics/eg_warehouse.nbt` | 公會倉庫。整間全空，門口右邊的木平台留給青蛙港 | `scripts/build_warehouse.py` |
 | `schematics/eg_trophy_hall.nbt` | 戰利品殿堂。後牆整面不開窗、不立柱，留給玩家掛頭；屋頂三顆羊毛龍頭 | `scripts/build_trophy_hall.py` |
+| `schematics/eg_arena.nbt` | 封印鬥場，照 rena 的 B 圖（Project Maintainer 2026-12-28 選定），由「建築兌換」發放。場地 41 格寬、全平、上方淨空，配合討伐令的生成範圍 8 與拉回範圍 24；牆是中空的，裡面是準備走廊，牆頂是看台。圖上的金塊改成打蠟的切製銅，不然建材箱等於發錢。建材剛好 5 盒，再加東西會超過加農炮放得下的數量 | `scripts/build_arena.py` |
 | `schematics/eg_relic_house.nbt` | 遺物鑑定所。屋脊上的紫水晶塊 | `scripts/build_relic_house.py` |
 | `schematics/eg_tavern.nbt` | 酒館，兩層樓高的單一大廳。公告板上的告示牌是空白的 | `scripts/build_tavern.py` |
 | `schematics/eg_cottage.nbt`、`eg_townhouse.nbt` | 小屋、兩層住宅，傢俱由玩家擺 | `scripts/build_cottage.py`、`scripts/build_townhouse.py` |
