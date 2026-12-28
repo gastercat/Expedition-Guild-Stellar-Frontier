@@ -52,15 +52,21 @@ function vgKnown(player) {
 
 // ---- learning
 // Returns false if the player knew it already.
-function vgLearn(player, key) {
+// wait: ticks until it is said, for the show on the upgrade altar.
+function vgLearn(player, key, wait) {
   const form = vgFormOf(key)
   if (!form || vgStages.has(player, VG_PREFIX + key)) return false
   vgStages.add(player, VG_PREFIX + key)
+  if (wait) bospLater(player, wait, () => vgTell(player, form))      // eg_boss_spells.js
+  else vgTell(player, form)
+  return true
+}
+
+function vgTell(player, form) {
   const who = `execute as ${player.getStringUuid()} at @s run`
   player.getServer().runCommandSilent(`${who} title @s subtitle {"text":"${form.note}","color":"gray"}`)
   player.getServer().runCommandSilent(`${who} title @s title {"text":"學會新型態：${form.name}","color":"gold"}`)
   player.getServer().runCommandSilent(`${who} playsound minecraft:ui.toast.challenge_complete player @s ~ ~ ~ 0.7 1.2`)
-  return true
 }
 
 function vgForget(player, key) {

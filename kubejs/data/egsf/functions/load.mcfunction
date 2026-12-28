@@ -9,3 +9,5 @@ scoreboard objectives add eg_qm dummy
 scoreboard objectives add eg_qm_ok dummy
 # eg_qm2: a second scratch count, for a forge trade that checks two items (forge/ch5_corona_judgment).
 scoreboard objectives add eg_qm2 dummy
+# eg_qm3: a third, for the robe a staff of Chapter 4 asks for (forge/ch4_fire_law).
+scoreboard objectives add eg_qm3 dummy

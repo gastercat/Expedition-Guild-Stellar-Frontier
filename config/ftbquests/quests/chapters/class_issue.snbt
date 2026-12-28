@@ -1017,6 +1017,145 @@
 		title: "遠古法典"
 		x: 7.5d
 		y: 4.5d
+	}, {
+		dependencies: ["4F00000000000320", "3A00000000000023"]
+		description: ["2026-12-28 以前在書上交的舊任務，留著給交過的人向 Rei 領。現在在升級儀式台做。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "egsf:star_law_staff"
+		id: "3A00000000000025"
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "6E00000000000544"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			consume_items: true
+			id: "6E00000000000545"
+			item: "egsf:daystar_staff"
+			title: "交出啟明"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 2
+			id: "6E00000000000546"
+			item: "minecraft:gold_ingot"
+			title: "交出 2 個金錠"
+			type: "item"
+		}]
+		title: "奧術院：星律"
+		x: 0.0d
+		y: 9.0d
+	}, {
+		dependencies: ["4F00000000000320", "4A00000000000023"]
+		description: ["2026-12-28 以前在書上交的舊任務，留著給交過的人向 Rei 領。現在在升級儀式台做。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "egsf:fire_law_staff"
+		id: "4A00000000000063"
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "6E00000000000548"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			id: "6E00000000000549"
+			item: "irons_spellbooks:pyromancer_chestplate"
+			title: "帶著火系法袍的胸甲"
+			type: "item"
+		}, {
+			consume_items: true
+			id: "6E0000000000054A"
+			item: "egsf:star_law_staff"
+			title: "交出星律"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 4
+			id: "6E0000000000054B"
+			item: "invmod:rift_flux"
+			title: "交出 4 個裂隙通量"
+			type: "item"
+		}]
+		title: "奧術院：炎律"
+		x: 1.5d
+		y: 9.0d
+	}, {
+		dependencies: ["4F00000000000320", "4A00000000000023"]
+		description: ["2026-12-28 以前在書上交的舊任務，留著給交過的人向 Rei 領。現在在升級儀式台做。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "egsf:ice_law_staff"
+		id: "4A00000000000064"
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "6E0000000000054D"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			id: "6E0000000000054E"
+			item: "irons_spellbooks:cryomancer_chestplate"
+			title: "帶著冰系法袍的胸甲"
+			type: "item"
+		}, {
+			consume_items: true
+			id: "6E0000000000054F"
+			item: "egsf:star_law_staff"
+			title: "交出星律"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 4
+			id: "6E00000000000550"
+			item: "invmod:rift_flux"
+			title: "交出 4 個裂隙通量"
+			type: "item"
+		}]
+		title: "奧術院：霜律"
+		x: 3.0d
+		y: 9.0d
+	}, {
+		dependencies: ["4F00000000000320", "4A00000000000023"]
+		description: ["2026-12-28 以前在書上交的舊任務，留著給交過的人向 Rei 領。現在在升級儀式台做。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "egsf:thunder_law_staff"
+		id: "4A00000000000065"
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "6E00000000000552"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			id: "6E00000000000553"
+			item: "irons_spellbooks:electromancer_chestplate"
+			title: "帶著雷系法袍的胸甲"
+			type: "item"
+		}, {
+			consume_items: true
+			id: "6E00000000000554"
+			item: "egsf:star_law_staff"
+			title: "交出星律"
+			type: "item"
+		}, {
+			consume_items: true
+			count: 4
+			id: "6E00000000000555"
+			item: "invmod:rift_flux"
+			title: "交出 4 個裂隙通量"
+			type: "item"
+		}]
+		title: "奧術院：雷律"
+		x: 4.5d
+		y: 9.0d
 	}]
 	title: "職業配給"
 }

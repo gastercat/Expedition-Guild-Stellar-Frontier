@@ -102,19 +102,19 @@ hash = "1baa96451ad955b4a69c739abfd3bf96eb943c4712b83bdd099853326209a9c2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "c95190b18eea3a047a030ba1df9f925df9b410b0042fe09af39b139e4b0e76a8"
+hash = "37704f30959afc8681cc432c1862650d90f71a314bd1f716f8b043fde05b54b3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "33ca9fde2f340e96005a6a9eead658ef1ab7402114d4e8866e2c90901bdb7c7c"
+hash = "1ca746060bd96fb7983be2b3a609248eed04bccb64f3869eb6a2bd403baa8ae0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "c97fed9c1245c511bc7f91213774a521a74a8379ac035ecf595e5aaa02b2a3b0"
+hash = "9ab24a226accb3605907f39b2f386102f0fcb2e266bc22a6095e5ebb227e6362"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "191e05d6538f3ad9f94dd0dac90ec5c36d0e9857b856b16ef8f4f6b123ad5f3e"
+hash = "226662949d2576a1e4d3880f17f6524d1d7c8ec5b3ef3fa777987b7d8ecdf848"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -134,7 +134,7 @@ hash = "42c3e139d5f435a58524ad19e546d121a485006b4b7cd72e2a01304d5c93c7e2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/class_issue.snbt"
-hash = "a16729cb7470716ff4ae443315a9c05f36f2d4860e1baef3659ed7824b2440f5"
+hash = "93099d252f4100bb6d45ed9d0a5aab3fb37178bced95d682cd8915c9c8ce3806"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/codex.snbt"
@@ -3362,7 +3362,7 @@ hash = "7d4e5eed1cbf8b50ac8b3b4605a02cbe511d03cd98bc1bb2270eefffdda018a0"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/effect/upgrade_altar.png"
-hash = "2ce462141e37659e3d20c6b3e70163b50f120b13fe5ea6cd9534f61522342a69"
+hash = "e32d64e259d612b4aba504b04c2018162937db9ee0f95140d8f013dffa44cc36"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/glint/thunder_current.png"
@@ -5074,7 +5074,7 @@ hash = "8e526567a9d3757edaed4e3cc397497d31d5dbb8876a111a1e99c044f914a843"
 
 [[files]]
 file = "kubejs/client_scripts/eg_guild_talk_scene.js"
-hash = "aa1dd4bca10215d8689eb4287818c3cd6025957cf7552dfa6d6e2b3c306132cc"
+hash = "066bcf1faff097b5e8c0840c98617bcc3c49bfb51accfe56b6cce2ad8e798488"
 
 [[files]]
 file = "kubejs/client_scripts/eg_lc_simplify.js"
@@ -5146,7 +5146,7 @@ hash = "303dcfc90db59eb2d77c5b6cf682a475980a63528449f45f31502aa886ec16f8"
 
 [[files]]
 file = "kubejs/client_scripts/eg_upgrade_altar.js"
-hash = "748d923dc04de84bf8dafd265a0f152e0a2961a7e0ef4e0c390bc9fc927186c3"
+hash = "a6f718e1487f4ff2bad7739f894b61ec2866f2f53f8ed8cff9e1c20e013d0ff1"
 
 [[files]]
 file = "kubejs/client_scripts/eg_vanguard_forms_jei.js"
@@ -5785,6 +5785,22 @@ file = "kubejs/data/egsf/functions/death/keep_on.mcfunction"
 hash = "43d600061485c7f7344d6d25b6983c71f5e4fb17d6abb89bd2742dca39e24fd2"
 
 [[files]]
+file = "kubejs/data/egsf/functions/forge/ch3_star_law.mcfunction"
+hash = "bd5023ffa0fae3cb1106d183e62507a103ca42b16b3cbe9656782467330206dd"
+
+[[files]]
+file = "kubejs/data/egsf/functions/forge/ch4_fire_law.mcfunction"
+hash = "3c7d57609a280567a7c837443ccf6d46c4d6863933f1b35d6fe0d43874d310f9"
+
+[[files]]
+file = "kubejs/data/egsf/functions/forge/ch4_ice_law.mcfunction"
+hash = "420b5f0ca6eb83aafa79dc48fc9302ef5b0c9b75d13c3c3379c2f62029de3730"
+
+[[files]]
+file = "kubejs/data/egsf/functions/forge/ch4_thunder_law.mcfunction"
+hash = "05eb67f5d2598e5a80ea0b77c52396e27bf820032e3002da9245acd104bac63f"
+
+[[files]]
 file = "kubejs/data/egsf/functions/forge/ch5_corona_decree.mcfunction"
 hash = "5113476f816493bc9e7f3572d6cf995d3870cc8dbfa8fc223ba4c6d34f5c4be6"
 
@@ -5846,7 +5862,7 @@ hash = "05fddbf26e703902fb29aa3d147a9e9bca330cff0e310258fa86cceaae44e31e"
 
 [[files]]
 file = "kubejs/data/egsf/functions/load.mcfunction"
-hash = "4e0b1517f3b0d65195d31d32eea1bf33ace65657f963d3c7f2da3cf394d36b8e"
+hash = "513a011b651c151455033bcf5103a1035d6aa608f1edfe60c564000157169a20"
 
 [[files]]
 file = "kubejs/data/egsf/functions/pvp/off.mcfunction"
@@ -6734,7 +6750,7 @@ hash = "547b31c9f92aa9a7b049e2ea6998d002aac9e2a4e9737f3b2ef3b01fd595c238"
 
 [[files]]
 file = "kubejs/server_scripts/eg_forge_orders.js"
-hash = "df4a7f723aa75a19f46fc18dfa7e8c1b684d51ece44f6a85e61e5fd79c4bcc45"
+hash = "6913799709b659103127e39e32eb9c88d1cb07aa88023b4e85f91065225d5a8a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_frost_staff.js"
@@ -6778,7 +6794,7 @@ hash = "71d97a5baf83c416ffd76c5dcd3ee4250486e9975581b905f2434d077781a887"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_npc.js"
-hash = "484553145efe5ac6ef5b18438221149fb310c8e2a1af70c942a9719eda2fe282"
+hash = "dd99d2079098f1818539e37e0da5e999c7c74963df9bf616dc1e75e9a4d99ef2"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_rei_hello.js"
@@ -6917,6 +6933,10 @@ file = "kubejs/server_scripts/eg_toms_storage.js"
 hash = "d39a101644e028b6a7c5a486f67aaa909830616315d62d24d9d1870c23ae07eb"
 
 [[files]]
+file = "kubejs/server_scripts/eg_upgrade_altar.js"
+hash = "26cc376a7fd945f541428630134219ca7bd8753648b6e792e1f48acd84072196"
+
+[[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms.js"
 hash = "bd7c53edbbd8e8e234e2ee6ffeb9d1cf18446b8ad397e1a613a7e56921e2c04c"
 
@@ -6926,11 +6946,11 @@ hash = "d889ad2fd4bb2dfc70bd1bf292b9a1f2183c77580f0152f9c9a0920275936512"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_growth.js"
-hash = "90802924e12cd29063bbdb20fc0429b6df73f27082c49d76be9234b4f1393836"
+hash = "0d4c716992ee34f65bb44b98e9beaaef5c3b44b7315e8b85ce1b6cf45b538e4c"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_quests.js"
-hash = "eaef51cb4bf548535e6885db594c97454452d587816743c4dc5e6489bb17bb3e"
+hash = "36acc3df1ef656286428a47c8051ceea5adf5af961cc332f8e4e4a229986f7d6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_shoot.js"
@@ -7074,7 +7094,7 @@ hash = "e829a3118013bbb0207e4c5e417c9c37dd24352fa06d2dcf37b779f62074c4b1"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_repair_bench_scene.js"
-hash = "8e70294764bbcebea22878423ab9f3c5de11ff26c7043cd7044d8f14d4705a8a"
+hash = "755a30b651285c9252cfb97cc0472101de6e0f0f1df0f7638a0ae19b495d2ba4"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_road_stake.js"
@@ -7130,7 +7150,7 @@ hash = "258c7413ede3aab692c8b434f6f7f21f0850006ea3fb5140d02b9d059f7a3699"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_upgrade_altar.js"
-hash = "19d6819b703f2183e1dafaba7d576cd4a67579f9bec15eaf82d19301a84a14f7"
+hash = "63d53177637782c0daf114a2b5badcb42d8327507b30c9b4b292f5f32883f29b"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_vanguard_forms_banner.js"
