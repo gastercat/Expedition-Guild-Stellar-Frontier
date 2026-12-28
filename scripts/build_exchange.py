@@ -187,14 +187,19 @@ def materials(structure: dict) -> Counter:
     return need
 
 
-def pack_boxes(need: Counter) -> list[list[tuple[str, int]]]:
+def pack_boxes(need: Counter, cells: int) -> list[list[tuple[str, int]]]:
     stacks = []
     for item, count in sorted(need.items(), key=lambda kv: (-kv[1], kv[0])):
         size = 16 if item in STACK_16 else 64
         while count > 0:
             stacks.append((item, min(size, count)))
             count -= size
-    stacks.append(("minecraft:gunpowder", sum(need.values()) // SHOTS_PER_GUNPOWDER + 2))
+    # 火藥照外框的格數算，不照建材數：玩家選「連空氣也取代」時，清掉一格地面或山坡也是一發。
+    # 2026-12-28 封印鬥場只照建材數給 20 個，蓋到 7214／7564 塊就用完了。
+    powder = cells // SHOTS_PER_GUNPOWDER + 2
+    while powder > 0:
+        stacks.append(("minecraft:gunpowder", min(64, powder)))
+        powder -= 64
     return [stacks[i:i + SLOTS] for i in range(0, len(stacks), SLOTS)]
 
 
@@ -287,15 +292,16 @@ def building_quests(out, building, deps, x, y) -> list[str]:
     """兌換與補領兩個任務；藍圖順便放進 out。"""
     number, name, files, gate, icon, desc = building
     files = (files,) if isinstance(files, str) else files
-    need, blueprints = Counter(), []
+    need, blueprints, cells = Counter(), [], 0
     for file in files:
         source = SCHEMATICS / file
         structure = read_structure(source)
         need += materials(structure)
+        cells += structure["size"][0] * structure["size"][1] * structure["size"][2]
         out[UPLOADED / file] = source.read_bytes()
         label = PART_NAMES.get(file, name)
         blueprints.append(schematic_stack(label, file, structure["size"]))
-    boxes = pack_boxes(need)
+    boxes = pack_boxes(need, cells)
     if len(boxes) > MAX_BOXES:
         raise SystemExit(f"{name}要 {len(boxes)} 盒，超過加農炮一次放得下的 {MAX_BOXES} 盒")
     width, height, depth = structure["size"]
