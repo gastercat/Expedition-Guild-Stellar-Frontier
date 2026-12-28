@@ -1,9 +1,9 @@
 // Expedition Guild: the upgrade altar (升級儀式台)
 //
 // The twin of the guild repair bench: one is hammered on, the other is magic
-// (Project Maintainer, 2026-12-28). Where the old smith is to upgrade guild
-// gear. For now it is only the block and its look: nothing happens on a click,
-// and no recipe or quest gives it.
+// (Project Maintainer, 2026-12-28). From Chapter 3 on, an old piece of
+// guild gear is changed for a better one here: the list is in
+// server_scripts/eg_forge_orders.js, the show in server_scripts/eg_upgrade_altar.js.
 //
 // Model and textures: scripts/art/build_guild_benches.py. The star, the ring,
 // the panels and the sparks over the table are drawn by

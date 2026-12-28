@@ -511,7 +511,28 @@
 		y: 0.0d
 	}, {
 		dependencies: ["3C00000000000001"]
-		description: ["Naga 的鱗片磨成粉，抹進變形神兵的接縫裡，變形時就不會再卡住，砍起來也重得多。帶著武器和 4 片 Naga 鱗片（Naga Scale）找老師傅，他當場處理。", "&6打造找老師傅：點鍛造部櫃台，選「打造」，他會列出材料還差什麼。&r", "隊上每個前鋒都要各自打一次。"]
+		description: ["公會的裝備不是舊了就丟，是舊的換新的。老師傅說他一雙手敲不完這麼多人，所以把這台借你們擺在本部：&l升級儀式台&r。舊的放上去，材料擺旁邊，它自己會浮起來、轉幾圈、變成新的。", "從這一章開始，前鋒強化變形神兵、奧術師換法杖都在這裡做，銃士第 5 章也用得到。從頭打的東西還是找老師傅。", "每隊送一台。弄丟的話可以自己再做：3 個磨製深板岩、2 個金錠、2 個紫水晶碎片、1 個青金石方塊、1 個鍛造台。", "&7按住蹲下再按「升級」，會跳過中間那些亮的。&r"]
+		icon: "egsf:guild_upgrade_altar"
+		id: "4F00000000000426"
+		rewards: [{
+			id: "4F00000000010426"
+			item: "egsf:guild_upgrade_altar"
+			team_reward: true
+			type: "item"
+		}]
+		shape: "hexagon"
+		size: 1.0d
+		tasks: [{
+			id: "4F00000000020426"
+			title: "看完老師傅的紙條"
+			type: "checkmark"
+		}]
+		title: "鍛造部：升級儀式台"
+		x: 10.5d
+		y: 0.0d
+	}, {
+		dependencies: ["4F00000000000426"]
+		description: ["Naga 的鱗片磨成粉，抹進變形神兵的接縫裡，變形時就不會再卡住，砍起來也重得多。帶著武器和 4 片 Naga 鱗片（Naga Scale），放上升級儀式台就行。", "&6交舊換新在儀式台：點升級儀式台，挑一件，它會列出材料還差什麼。東西帶在自己身上。&r", "隊上每個前鋒都要各自打一次。"]
 		icon: {Count:1,id:"egsf:triform_greatsword",tag:{EgTier:"D"}}
 		id: "3A00000000000020"
 		shape: "circle"
@@ -660,30 +681,17 @@
 		x: 3.0d
 		y: 1.5d
 	}, {
-		dependencies: ["3A00000000000023"]
-		description: ["打完 Naga，奧術院承認你不是只會唸書的學徒了。把啟明交回來，換一根 &l星律&r：法術強度一樣 +10%，另外詠唱時間和冷卻都 -10%，連發的時候差很多。再交 2 個金錠，杖頭那兩圈金環不是免費的。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
+		dependencies: ["3A00000000000023", "4F00000000000426"]
+		description: ["打完 Naga，奧術院承認你不是只會唸書的學徒了。把啟明放上升級儀式台，換一根 &l星律&r：法術強度一樣 +10%，另外詠唱時間和冷卻都 -10%，連發的時候差很多。再放 2 個金錠，杖頭那兩圈金環不是免費的。", "", "&6交舊換新在儀式台：點升級儀式台，挑一件，它會列出材料還差什麼。東西帶在自己身上。&r", "隊上每個奧術師都要各自換一次。"]
 		icon: "egsf:star_law_staff"
-		id: "3A00000000000025"
+		id: "4F00000000000427"
 		shape: "circle"
 		size: 0.9d
 		tasks: [{
-			id: "6E00000000000544"
-			stage: "eg.class.arcanist"
-			title: "公會認證：奧術師"
+			id: "4F00000000010427"
+			stage: "eg.forged.staff_ch3"
+			title: "星律"
 			type: "gamestage"
-		}, {
-			consume_items: true
-			id: "6E00000000000545"
-			item: "egsf:daystar_staff"
-			title: "交出啟明"
-			type: "item"
-		}, {
-			consume_items: true
-			count: 2
-			id: "6E00000000000546"
-			item: "minecraft:gold_ingot"
-			title: "交出 2 個金錠"
-			type: "item"
 		}]
 		title: "奧術院：星律"
 		x: 12.0d

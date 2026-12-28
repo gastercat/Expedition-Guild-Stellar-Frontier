@@ -66,6 +66,11 @@ function gtOpen(player, data) {
   const right = Number(data.getDouble('right'))
   gtView.look = [-back, right + 0.78, 1.38]
   gtView.eye = [1.05, right + 0.1, 1.62]
+  // the upgrade altar has nobody behind it: it is what stands on the left itself
+  if (Number(data.getInt('nobody')) === 1) {
+    gtView.look = [0, 0.95, 1.2]
+    gtView.eye = [2, 0.6, 1.75]
+  }
   bsEnter(player, GT_KIND, data, 1000000)
   gtState.talk = null
   gtState.page = 0
@@ -179,7 +184,7 @@ function gtRows() {
 // The buttons below: what they say and do.
 function gtButtons() {
   // in front of a shelf of the shop the first button goes back to all of them
-  const buttons = [gtState.talk.shelf >= 0 ? { text: '返回', action: 'home' } : { text: '聊聊', action: 'talk' }]
+  const buttons = [gtState.talk.shelf >= 0 ? { text: '返回', action: 'home' } : { text: gtState.talk.ask || '聊聊', action: 'talk' }]
   if (gtPages() > 1) buttons.push({ text: `下一頁 ${gtState.page + 1}/${gtPages()}`, action: 'page' })
   buttons.push({ text: '離開', action: 'leave' })
   const wide = (GT_WIDE - 4 * (buttons.length - 1)) / buttons.length

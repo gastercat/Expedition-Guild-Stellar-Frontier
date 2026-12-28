@@ -98,7 +98,7 @@ function vqNo(player, text) {
   return 0
 }
 
-function vqDo(player, name) {
+function vqDo(player, name, wait) {
   const job = VQ_JOBS[name]
   const learn = job.learn || []
   const cost = job.cost || []
@@ -112,7 +112,7 @@ function vqDo(player, name) {
   if (missing) return vqNo(player, `材料不夠：${missing}。什麼都沒收。`)
   cost.forEach(entry => vqTake(player, entry[0], entry[1]))
   if (job.step) vqStrengthen(player, stack, job.step)
-  fresh.forEach(key => vgLearn(player, key))
+  fresh.forEach(key => vgLearn(player, key, wait || 0))
   if (job.step) vqTeachBasics(player, job.step)
   if (job.bench && fresh.length > 0) vqBench(player)
   return 1

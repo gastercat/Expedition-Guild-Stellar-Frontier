@@ -40,6 +40,12 @@ if (Platform.isClientEnvironment()) {
   ForgeEvents.onEvent('net.minecraftforge.client.event.RenderHandEvent', event => {
     if (global.EG_BENCH_BUSY) event.setCanceled(true)
   })
+  // TaCZ draws a gun before that event is ours. It tells before the hands are drawn
+  // at all, with their pose, which is put back after: off behind the eye with it
+  // (ItemInHandRendererMixin, BeforeRenderHandEvent, tacz 1.2.0-hotfix, javap).
+  ForgeEvents.onEvent('com.tacz.guns.api.client.event.BeforeRenderHandEvent', event => {
+    if (global.EG_BENCH_BUSY) event.getPoseStack().translate(0, 0, 1000)
+  })
   // no swing of the weapon that lies on the bench
   ForgeEvents.onEvent('net.minecraftforge.client.event.InputEvent$InteractionKeyMappingTriggered', event => {
     if (!global.EG_BENCH_BUSY || !event.isAttack()) return

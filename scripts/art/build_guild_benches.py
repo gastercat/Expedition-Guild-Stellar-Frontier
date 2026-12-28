@@ -345,7 +345,7 @@ FLOAT = 256
 STAR_AT = 20.2
 
 
-def float_paint():
+def float_paint(preview=False):
     im = np.zeros((FLOAT, FLOAT, 4))
     y, x = np.mgrid[:FLOAT, :FLOAT] + .5
     r, a = np.hypot(x - 64, y - 64) / 64, np.arctan2(y - 64, x - 64)         # top left: the ring from above
@@ -379,6 +379,19 @@ def float_paint():
     on = (dx < 1) & (dy < 1)
     s = np.clip(np.exp(-(dx * dy * 40)) * (1 - np.maximum(dx, dy)) * 1.6 + np.exp(-(np.hypot(dx, dy) / .12) ** 2), 0, 1)
     im[on] = np.dstack([np.full_like(s, 255), 216 + 39 * s, 130 + 120 * s, 255 * s])[on]
+    d = np.hypot(x - 224, y - 160) / 32                                      # white, tinted when drawn: a soft glow
+    on = (x >= 192) & (y >= 128) & (y < 192)
+    im[on] = np.dstack([np.full((FLOAT, FLOAT, 3), 255.), 255 * np.clip(1 - d, 0, 1) ** 3])[on]
+    across, up = np.abs(x - 224) / 32, (y - 192) / 64                        # and a column of light, its foot below
+    on = (x >= 192) & (y >= 192)
+    im[on] = np.dstack([np.full((FLOAT, FLOAT, 3), 255.), 255 * (np.clip(1 - across, 0, 1) ** 1.6 * .8 + .2 * (across < .2)) * np.clip(up, 0, 1) ** .7])[on]
+    r, a = np.hypot(x - 160, y - 224) / 32, np.arctan2(y - 224, x - 160)     # a white ring, for any colour
+    line = np.exp(-((r - .92) / .05) ** 2) + .6 * np.exp(-((r - .74) / .03) ** 2)
+    line += .7 * ((r > .74) & (r < .9) & (np.abs((a / (2 * pi) * 24) % 1 - .5) * r < .12))
+    on = (x >= 128) & (x < 192) & (y >= 192)
+    im[on] = np.dstack([np.full((FLOAT, FLOAT, 3), 255.), 245 * line.clip(0, 1) * (r < 1)])[on]
+    if not preview:
+        return im.clip(0, 255).astype('uint8')
     for k, tint in enumerate(((70, 232, 190), (232, 110, 240), (96, 170, 255), (255, 190, 70), (20, 10, 34), (176, 96, 255))):
         im[208:224, 128 + 16 * k:144 + 16 * k] = (*tint, 235 if k < 4 else 255)    # materials, a silhouette and its rim
     return im.clip(0, 255).astype('uint8')
@@ -454,7 +467,7 @@ def upgrading():
 def picture_of(made, floating=None):
     picture, shown = made
     faces = [f for part in shown.values() for f in part]
-    paint = float_paint()
+    paint = float_paint(True)
 
     def shot(yaw, pitch, scale, size, centre, back=(24, 24, 52), night=False):
         centre = np.array(centre, float)

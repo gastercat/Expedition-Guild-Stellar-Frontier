@@ -86,7 +86,7 @@ const NPC_TRAILS = [
   ['0E00000000000030', ''], ['63CCDEBF567E4DB9', ''], ['2A00000000000018', ''], ['6E00000000000306', ''], ['3E0000000000000B', ''], ['3E0000000000000E', ''],
   ['3B00000000000001', ''], ['3B00000000000002', ''], ['3B00000000000003', ''], ['4A00000000000044', ''], ['4A00000000000060', '']
 ]
-const NPC_LISTS = { forge: NPC_FORGE, stores: NPC_STORES, trails: NPC_TRAILS }
+const NPC_LISTS = { altar: [], forge: NPC_FORGE, stores: NPC_STORES, trails: NPC_TRAILS }
 
 // The shelf of the shop that sells the standard issue again: [chapter, quest].
 const NPC_REISSUE = [
@@ -99,6 +99,7 @@ const NPC_REISSUE = [
 // shows quests instead, 'story' or one of NPC_LISTS. shop: sells; the first quest
 // of the shop's chapter. A line of talk may be
 // { text, face }: the face is for the figure (client_scripts/eg_guild_figures.js).
+// nobody: no person stands there. ask: what the button for a talk says.
 const NPC_STAFF = {
   // docs/design/13_EGSF_Story.md §3. The pencil line belongs to Ch0 and is not
   // said again here. The villager's name picks the figure. quest: only once that one is done.
@@ -281,6 +282,17 @@ const NPC_STAFF = {
       { stage: 'eg.chapter.6.mid_gear', lines: [{ text: '「地圖畫到邊了。再過去是……上面。上面我還沒去過，先說好。」', face: 'oops' }] }
     ]
   }
+}
+
+// The upgrade altar: the same window, but nobody behind it. Its rows are in
+// eg_forge_orders.js.
+NPC_STAFF['egsf:guild_upgrade_altar'] = {
+  name: '升級儀式台', color: '#7A3FC8', steps: 'altar', nobody: true, ask: '說明',
+  hello: ['星盤慢慢轉過來，停在你手上那件裝備的方向。', '台邊夾著老師傅的紙條：「舊的放上來，材料擺旁邊。剩下的它自己會做。」'],
+  done: '星盤轉了一圈，沒有停下來。現在沒有能升級的東西。',
+  talk: [{ lines: ['老師傅的紙條：「這裡只收舊的，換新的。從頭打的東西，還是來找我。」',
+    '老師傅的紙條：「變形神兵上面的附魔、詞綴、寶石都會留著。法杖和槍是換一把新的，寶石會退給你，附魔不會跟過去。」',
+    '老師傅的紙條：「急著走，就按住蹲下再按升級。它會省掉那些亮的。」'] }]
 }
 
 const npcSeen = {}           // counter key -> the villager's uuid
@@ -873,8 +885,8 @@ function npcWindow(player, talk, line, open) {
   const away = [spot.x - place.x - 0.5, spot.z - place.z - 0.5]
   player.sendData('egsf_npc_talk', {
     open: open ? 1 : 0, x: place.x, y: place.y, z: place.z, dx: front[0], dz: front[1],
-    back: -(away[0] * front[0] + away[1] * front[1]), right: away[0] * front[1] - away[1] * front[0],
-    talk: JSON.stringify({ name: staff.title || staff.name, who: staff.name, face: closed ? '' : talk.face || '', line: closed || line, rows: rows, shelf: talk.pick === 'answer' || cdPage(talk) || foPage(talk) || adPage(talk) ? 0 : talk.shelf, pick: talk.pick })
+    nobody: staff.nobody ? 1 : 0, back: -(away[0] * front[0] + away[1] * front[1]), right: away[0] * front[1] - away[1] * front[0],
+    talk: JSON.stringify({ name: staff.title || staff.name, who: staff.name, ask: staff.ask || '', face: closed ? '' : talk.face || '', line: closed || line, rows: rows, shelf: talk.pick === 'answer' || cdPage(talk) || (foPage(talk) && !foFirst(talk)) || adPage(talk) ? 0 : talk.shelf, pick: talk.pick })
   })
 }
 
@@ -1005,7 +1017,7 @@ ServerEvents.commandRegistry(event => {
 
 // ---- the clicks
 Object.keys(NPC_STAFF).forEach(kind => {
-  BlockEvents.placed(kind, event => npcGuard('placed', () => {
+  if (!NPC_STAFF[kind].nobody) BlockEvents.placed(kind, event => npcGuard('placed', () => {
     const block = event.block
     const server = event.level.getServer()
     const key = npcKey(event.level, block.x, block.y, block.z)
@@ -1019,7 +1031,8 @@ Object.keys(NPC_STAFF).forEach(kind => {
     if (event.hand !== 'MAIN_HAND' || event.player.isShiftKeyDown()) return
     npcGuard('counter', () => {
       const key = npcKey(event.level, event.block.x, event.block.y, event.block.z)
-      npcStore(event.server).putString(key, kind)   // a counter from a blueprint was never placed by hand
+      if (NPC_STAFF[kind].nobody) rbClickTick[String(event.player.getStringUuid())] = event.server.getTickCount()   // the weapon in hand must not go off: eg_guild_repair.js
+      else npcStore(event.server).putString(key, kind)   // a counter from a blueprint was never placed by hand
       npcOpen(event.player, key, kind)
     })
     event.cancel()
