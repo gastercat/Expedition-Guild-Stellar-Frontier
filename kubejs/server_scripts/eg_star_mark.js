@@ -27,7 +27,7 @@ const ST_MANA = Java.loadClass('io.redspace.ironsspellbooks.network.SyncManaPack
 const ST_HOSTILE = ['iceandfire:fire_dragon', 'iceandfire:ice_dragon', 'iceandfire:lightning_dragon']
 const ST_VIEW = 64 * 64
 const stMarks = {}      // '<player uuid> <mob id>' -> { player, mob, stars, full, at, last }
-const stThreads = {}    // player uuid -> { player, mob, who, key, heard, seen, ticks, hot }
+const stThreads = {}    // player uuid -> { player, mob, who, key, heard, seen, ticks, hot, ate }
 const stNimble = {}     // player uuid -> entity id that has the walking bonus
 let stTicks = 0
 
@@ -63,6 +63,7 @@ function stIsPrey(mob) {
 // ---- laying
 function stLay(player, mob) {
   if (!mob || !mob.isLiving() || !stIsPrey(mob) || !stStaff(player)) return
+  c6Take(player, mob)                                     // eg_ch6_staff_skills.js
   const uuid = String(player.getStringUuid())
   const key = uuid + ' ' + mob.getId()
   const thread = stThreads[uuid]
@@ -74,7 +75,7 @@ function stLay(player, mob) {
   mark.player = player
   mark.at = now
   mark.last = now
-  if (mark.stars >= ST.max) return
+  if (mark.stars >= ST.max) return c6Full(player, mob)
   mark.stars++
   stSound(mob, 'minecraft:block.amethyst_block.chime', 0.8, (0.9 + mark.stars * 0.15).toFixed(2))
   if (mark.stars === ST.max) {
@@ -82,6 +83,7 @@ function stLay(player, mob) {
     player.setStatusMessage(Text.of('星痕已滿：對準目標，按住左鍵引星').gold())
   }
   stShow(mark)
+  if (mark.stars === ST.max) c6Full(player, mob)
 }
 
 global.EG_STARMARK_HIT = (player, mob) => stTry('lay', () => stLay(player, mob))
@@ -160,6 +162,8 @@ function stPulse(uuid, thread, chapter) {
     thread.hot = true
     stShow(mark)
     stSound(thread.mob, 'minecraft:block.amethyst_block.hit', 0.9, 1.5)
+    if (!thread.ate) c6Eaten(thread.player, thread.mob)
+    thread.ate = true
   }
   const lit = second || thread.hot
   if (mark) mark.last = Date.now()

@@ -195,7 +195,7 @@ def moon_halo():
         a = radians(45 * k + 22.5)
         x, y, r = cos(a) * 12.7, sin(a) * 12.7, 1.25 - .13 * min(k, 8 - k)
         m.lathe([(0, -.45), (r, -.3), (r, .3), (0, .45)], 'silver', 10, (x, y, 0))
-        m.lathe([(0, -.62), (r * .62, -.5), (r * .62, .5), (0, .62)], 'core', 8, (x, y, 0))
+        m.lathe([(0, -.62), (r * .62, -.5), (r * .62, .5), (0, .62)], 'pale', 8, (x, y, 0))     # the script lights them: dsBeads
     return m
 
 

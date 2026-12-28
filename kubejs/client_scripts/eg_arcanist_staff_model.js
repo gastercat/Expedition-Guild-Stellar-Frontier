@@ -41,13 +41,18 @@ function dsWarm(look) {
   return { crystal: look.crystal, floats: look.floats, sways: look.sways, glint: [look.glint[0], look.glint[1], 'star'], mine: look.mine, moves: look.moves }
 }
 
+// The same with beads on its outer ring: how far out, how large the light on one is.
+function dsMoon(look) {
+  return { crystal: look.crystal, floats: look.floats, glint: look.glint, mine: look.mine, moves: look.moves, beads: [12.7, 2.4] }
+}
+
 const DS_LOOKS = {
   first_light: { crystal: 48.4, floats: 0.45, glint: [3.4, 3.4, 'star_blue'], moves: {}, mine: { x: 0.24, y: -0.16, z: -0.46, size: 0.8, lean: 5, tilt: 6 } },
   daystar: { crystal: 62.6, floats: 0, sways: 0, glint: [4, 3.3, 'star_blue'], mine: { x: 0.24, y: -0.36, z: -0.52, size: 0.8, lean: 5, tilt: 6 },
     moves: { ring_a: [62.6, 0, -50, 71, 'z', 26, 5], ring_b: [62.6, 0, 22, 74, 'z', -45, 4] } },
   star_law: DS_LAW, fire_law: dsWarm(DS_LAW), ice_law: DS_LAW, thunder_law: DS_LAW,
   corona_fire: dsWarm(DS_CORONA), corona_ice: DS_CORONA, corona_thunder: DS_CORONA,
-  winter: DS_WINTER, starfall: DS_WINTER, moonprayer: DS_WINTER
+  winter: DS_WINTER, starfall: DS_WINTER, moonprayer: dsMoon(DS_WINTER)
 }
 const dsNames = {}                      // item id -> name; filled when first asked for
 const dsStacks = {}
@@ -118,7 +123,8 @@ function dsInCrystal(pose, look, st, size, turn) {
 
 // The whole staff, upright, with the hand at the origin of at.pose. at: bmAt.
 // First what is solid, then glass, then light, and last the star in the crystal.
-function dsStaff(at, name, st) {
+// lit: how many beads of 月祈 shine, 0 to 8.
+function dsStaff(at, name, st, lit) {
   const look = DS_LOOKS[name]
   const beat = 0.92 + 0.1 * Math.sin(Date.now() * 0.0021) + 0.7 * st.fast
   const turn = look.sways === undefined ? 14 * st.angle : look.sways * Math.sin(st.angle * 0.8)
@@ -134,6 +140,7 @@ function dsStaff(at, name, st) {
     else dsPart(at, name, part, move ? pose => dsMoved(pose, move, st, k) : null)
   }))
   dsGlint(at, look, st, beat)
+  if (look.beads) dsBeads(at, look, st, lit)
 }
 
 // The star is in the middle, but glass before it would dim it: it is drawn after the
@@ -144,18 +151,38 @@ function dsGlint(at, look, st, beat) {
   at.buffers.endBatch()
   at.pose.pushPose()
   at.pose.translate(0, (look.crystal + look.floats * Math.sin(st.angle * 1.3)) * DS_U, 0)
-  const spot = at.pose.last().pose().getTranslation(new BM_VECTOR())
-  const scale = at.pose.last().pose().getScale(new BM_VECTOR()).y()
+  dsShine(at, look.glint[2], look.glint[0] * beat, look.glint[1])
   at.pose.popPose()
+}
+
+// A picture where the pose is now, that faces the eye. size: half of it, near: how far
+// towards the eye, both in units.
+function dsShine(at, picture, size, near) {
+  const spot = at.pose.last().pose().getTranslation(new BM_VECTOR())
+  const scale = at.pose.last().pose().getScale(new BM_VECTOR()).y() * DS_U
   const far = Math.max(0.01, Math.sqrt(spot.x() * spot.x() + spot.y() * spot.y() + spot.z() * spot.z()))
-  const near = Math.max(0.3, 1 - look.glint[1] * DS_U * scale / far)
-  const size = look.glint[0] * DS_U * scale * beat * near
-  const buffer = at.buffers.getBuffer(svPicture(look.glint[2]))
+  const k = Math.max(0.3, 1 - near * scale / far)
+  const half = size * scale * k
+  const buffer = at.buffers.getBuffer(svPicture(picture))
   const corners = [[-1, -1, 0, 1], [1, -1, 1, 1], [1, 1, 1, 0], [-1, 1, 0, 0]]
   corners.concat(corners.slice().reverse()).forEach(c => {
-    buffer.vertex(spot.x() * near + c[0] * size, spot.y() * near + c[1] * size, spot.z() * near).color(1, 1, 1, 1).uv(c[2], c[3]).uv2(15728880).normal(0, 1, 0).endVertex()
+    buffer.vertex(spot.x() * k + c[0] * half, spot.y() * k + c[1] * half, spot.z() * k).color(1, 1, 1, 1).uv(c[2], c[3]).uv2(15728880).normal(0, 1, 0).endVertex()
   })
-  at.buffers.endBatch(svPicture(look.glint[2]))
+  at.buffers.endBatch(svPicture(picture))
+}
+
+// The eight beads of 月祈 fill one after the other while its skill rests, clockwise
+// from the top; they turn with the ring they sit on.
+function dsBeads(at, look, st, lit) {
+  if (!at.buffers.endBatch) return
+  for (let k = 0; k < lit; k++) {
+    let a = (67.5 - 45 * k) * 0.0174533
+    at.pose.pushPose()
+    dsMoved(at.pose, look.moves.halo, st, 0)
+    at.pose.translate(Math.cos(a) * look.beads[0] * DS_U, Math.sin(a) * look.beads[0] * DS_U, 0)
+    dsShine(at, 'star_blue', look.beads[1] * (lit === 8 ? 1.25 : 1), 1.2)
+    at.pose.popPose()
+  }
 }
 
 // ---- in a hand
@@ -174,7 +201,7 @@ function dsHeld(event) {
   pose.pushPose()
   const hand = bmGrip(event, entity, partial)
   if (out) sxHandIs(entity, hand, 180 - bmTurned(entity, partial))
-  else dsStaff(bmAt(pose, event.getMultiBufferSource(), event.getPackedLight()), name, dsPose(entity.getId(), bmIsCasting(entity) ? 0.6 : 0))
+  else dsStaff(bmAt(pose, event.getMultiBufferSource(), event.getPackedLight()), name, dsPose(entity.getId(), bmIsCasting(entity) ? 0.6 : 0), c6Beads(entity.getId()))
   pose.popPose()
 }
 
@@ -184,7 +211,7 @@ function dsMine(pose, buffers, light, stack, swing, equip) {
   if (!name) return
   pose.pushPose()
   bmOwnGrip(pose, player, DS_LOOKS[name].mine, 0, swing, equip)
-  dsStaff(bmAt(pose, buffers, light), name, dsPose(player.getId(), bmIsCasting(player) ? 0.6 : 0))
+  dsStaff(bmAt(pose, buffers, light), name, dsPose(player.getId(), bmIsCasting(player) ? 0.6 : 0), c6Beads(player.getId()))
   pose.popPose()
 }
 

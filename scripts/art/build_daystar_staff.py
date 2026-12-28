@@ -110,20 +110,21 @@ def ring(r, w, z, tilt, n=26):
     return m, rz(tilt[0]) @ rx(tilt[1])
 
 
-def blue(picture):
-    """The gold star by rena in the colours of the blade: warm white becomes ice, amber azure."""
+def blue(picture, edge=(128, 140, 255), heart=(246, 246, 255)):
+    """A gold picture by rena in other colours, those of the blade: warm white becomes ice, amber azure."""
     warm, amber = np.array([255, 246, 216.]), np.array([255, 184, 41.])
     k = np.clip((picture[..., :3] - amber) @ (warm - amber) / ((warm - amber) ** 2).sum(), 0, 1)[..., None]
-    return np.dstack([np.array([128, 140, 255]) * (1 - k) + np.array([246, 246, 255]) * k, picture[..., 3]]).astype('uint8')
+    return np.dstack([np.array(edge) * (1 - k) + np.array(heart) * k, picture[..., 3]]).astype('uint8')
 
 
 def paints():
     """What the scripts draw light with: four pictures by rena (2026-12-28), one of
-    them in blue as well, and the blade."""
+    them in blue as well, two in white for the scripts to tint, and the blade."""
     from PIL import Image
     home = Path(__file__).parents[2] / '.claude/art-briefs/arcanist_staff/light_fx'
     out = {n: np.asarray(Image.open(home / f'{n}.png').convert('RGBA')) for n in ('star', 'flare', 'ring', 'circle')}
-    return {**out, 'star_blue': blue(out['star']), 'blade': pane(SHAPE)}
+    white = {f'{n}_white': blue(out[n], (214, 214, 214), (255, 255, 255)) for n in ('ring', 'flare')}
+    return {**out, 'star_blue': blue(out['star']), **white, 'blade': pane(SHAPE)}
 
 
 def main(out):

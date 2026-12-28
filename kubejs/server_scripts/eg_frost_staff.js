@@ -64,7 +64,8 @@ const FROST_SPELLS = Java.loadClass('io.redspace.ironsspellbooks.api.registry.Sp
 const FROST_MAGIC = Java.loadClass('io.redspace.ironsspellbooks.api.magic.MagicData')
 const FROST_SOURCE = Java.loadClass('io.redspace.ironsspellbooks.api.spells.CastSource')
 
-// player uuid -> Date.now() of the last Frostwave
+// player uuid -> Date.now() of the last Frostwave, or of the last skill of the two
+// other staffs of Ch6 (eg_ch6_staff_skills.js): they share it
 const frostLastCast = {}
 
 // Which of the player's casts set off a Frostwave. The player is already
@@ -115,6 +116,7 @@ function frostOnCast(event) {
   const now = Date.now()
   if (frostLastCast[key] && now - frostLastCast[key] < FROST_COOLDOWN_MS) return
   frostLastCast[key] = now
+  stTell(player, { op: 'cool', ms: FROST_COOLDOWN_MS })      // eg_star_mark.js; 月祈 shows it
   player.getServer().scheduleInTicks(1, () => {
     try {
       if (player.isAlive()) frostCast(player, 1)

@@ -19,6 +19,11 @@ const AT_SAYS = {
   'egsf:starfall_staff': '摘了一顆星下來，碎片還跟著它。',
   'egsf:moonprayer_staff': '外圈八顆珠子，剛好是月亮走完一圈。'
 }
+// what a staff of Ch6 does of itself (server_scripts/eg_ch6_staff_skills.js)
+const AT_SKILLS = {
+  'egsf:starfall_staff': ['星墜：', '星痕滿五顆，天上會砸下一顆隕星'],
+  'egsf:moonprayer_staff': ['接力星：', '引星吃到第一顆，怪身上留一顆銀星，下一個打中的人接走']
+}
 const AT_CASTS = [
   Text.gold('按住左鍵：').append(Text.gray('引星，吃掉怪身上的星痕，回魔')),
   Text.gold('蹲下按住左鍵：').append(Text.gray('元素刃，最多燒掉一半魔力'))
@@ -26,6 +31,7 @@ const AT_CASTS = [
 
 ItemEvents.tooltip(event => {
   Object.keys(AT_SAYS).forEach(id => event.add(id, Text.darkGray(AT_SAYS[id]).italic()))
+  Object.keys(AT_SKILLS).forEach(id => event.add(id, Text.gold(AT_SKILLS[id][0]).append(Text.gray(AT_SKILLS[id][1]))))
   const items = global.EG_GEAR.items
   Object.keys(items).filter(id => items[id].cls === 'arcanist' && !items[id].armor && items[id].chapter >= global.EG_STARMARK.first && id !== 'egsf:broken_staff')
     .forEach(id => event.add(id, AT_CASTS))

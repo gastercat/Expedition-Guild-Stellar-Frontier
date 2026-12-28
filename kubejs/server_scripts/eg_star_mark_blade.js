@@ -107,7 +107,10 @@ function sbCut(blade, last) {
   if (caught.length === 0) return
   stSound(caught[0], 'egsf:element_blade.hit', 1, last ? 0.85 : 1)
   stTell(player, { op: 'struck', ids: caught.map(mob => mob.getId()).join(',') })
-  caught.forEach(mob => stHurt(player, mob, power * SB.cut))
+  caught.forEach(mob => {
+    stHurt(player, mob, power * SB.cut)
+    c6Take(player, mob)
+  })
   if (last) sbPlant(blade, caught, power)
 }
 
