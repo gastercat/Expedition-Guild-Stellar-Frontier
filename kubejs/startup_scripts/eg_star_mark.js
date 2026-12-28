@@ -8,7 +8,7 @@
 // button all the time is the worst way to play.
 //
 // The other way to spend them is 元素刃 (server_scripts/eg_star_mark_blade.js):
-// sneak and hold the button, and the staff becomes a blade that burns half of
+// hold the key of the class skill, and the staff becomes a blade that burns half of
 // all mana for two wide cuts. The thread is for far away and gives mana back,
 // the blade is for close by and takes it.
 //

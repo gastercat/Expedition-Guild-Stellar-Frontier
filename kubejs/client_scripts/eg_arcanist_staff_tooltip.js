@@ -26,7 +26,7 @@ const AT_SKILLS = {
 }
 const AT_CASTS = [
   Text.gold('按住左鍵：').append(Text.gray('引星，吃掉怪身上的星痕，回魔')),
-  Text.gold('蹲下按住左鍵：').append(Text.gray('元素刃，最多燒掉一半魔力'))
+  Text.gold('按住職業技能鍵（預設 X）：').append(Text.gray('元素刃，最多燒掉一半魔力'))
 ]
 
 ItemEvents.tooltip(event => {
