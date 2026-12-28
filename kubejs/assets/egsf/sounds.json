@@ -102,5 +102,25 @@
     "sounds": [
       "egsf:thunder_bow/hit"
     ]
+  },
+  "element_blade.open": {
+    "sounds": [
+      "egsf:element_blade/open"
+    ]
+  },
+  "element_blade.cut": {
+    "sounds": [
+      "egsf:element_blade/cut"
+    ]
+  },
+  "element_blade.back": {
+    "sounds": [
+      "egsf:element_blade/back"
+    ]
+  },
+  "element_blade.hit": {
+    "sounds": [
+      "egsf:element_blade/hit"
+    ]
   }
 }

@@ -1,0 +1,21 @@
+{
+ "loader": "forge:obj",
+ "model": "egsf:models/item/corona_fire_staff/corona_fire_glass.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:translucent",
+ "transform": {
+  "translation": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "textures": {
+  "particle": "egsf:item/corona_fire_staff/corona_fire_glass"
+ },
+ "visibility": {
+  "staff": false,
+  "crystal": true
+ }
+}

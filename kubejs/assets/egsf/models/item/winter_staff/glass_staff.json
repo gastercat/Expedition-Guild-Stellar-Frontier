@@ -1,0 +1,23 @@
+{
+ "loader": "forge:obj",
+ "model": "egsf:models/item/winter_staff/winter_glass.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:translucent",
+ "transform": {
+  "translation": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "textures": {
+  "particle": "egsf:item/winter_staff/winter_glass"
+ },
+ "visibility": {
+  "staff": true,
+  "crystal": false,
+  "halo": false,
+  "shards": false
+ }
+}

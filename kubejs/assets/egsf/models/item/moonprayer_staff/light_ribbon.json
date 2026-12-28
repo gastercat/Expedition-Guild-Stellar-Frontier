@@ -1,0 +1,22 @@
+{
+ "loader": "forge:obj",
+ "model": "egsf:models/item/moonprayer_staff/moonprayer_light.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:translucent",
+ "transform": {
+  "translation": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "textures": {
+  "particle": "egsf:item/moonprayer_staff/moonprayer_light"
+ },
+ "visibility": {
+  "gleam": false,
+  "orbit": false,
+  "ribbon": true
+ }
+}

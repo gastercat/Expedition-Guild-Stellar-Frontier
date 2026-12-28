@@ -1,0 +1,23 @@
+{
+ "loader": "forge:obj",
+ "model": "egsf:models/item/ice_law_staff/ice_law.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:solid",
+ "transform": {
+  "translation": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "textures": {
+  "particle": "egsf:item/ice_law_staff/ice_law"
+ },
+ "visibility": {
+  "staff": false,
+  "crystal": true,
+  "ring_a": false,
+  "ring_b": false
+ }
+}

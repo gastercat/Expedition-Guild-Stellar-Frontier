@@ -1,0 +1,20 @@
+{
+ "loader": "forge:obj",
+ "model": "egsf:models/item/daystar_staff/daystar_glass.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:translucent",
+ "transform": {
+  "translation": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "textures": {
+  "particle": "egsf:item/daystar_staff/daystar_glass"
+ },
+ "visibility": {
+  "crystal": true
+ }
+}

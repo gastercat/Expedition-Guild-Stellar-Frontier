@@ -1,0 +1,32 @@
+// Expedition Guild: what is written on the Arcanist's staffs
+//
+// One line of flavour under each, and from 啟明 on what the staff can do besides
+// casting (startup_scripts/eg_star_mark.js). 焚天 and 凜冬 have their own lines from
+// eg_corona_staff.js and eg_frost_staff.js. The arcanist's other weapons of the
+// guild can do it as well and get the same lines.
+//
+// Source: ItemEvents.tooltip and event.add as in eg_story_tooltip.js.
+
+const AT_SAYS = {
+  'egsf:first_light_staff': '第一天上班就發的。院長說它最大的優點是不會炸。',
+  'egsf:daystar_staff': '天亮以前，最早亮起來的那一顆。',
+  'egsf:star_law_staff': '星星照規矩走，法術也是。',
+  'egsf:fire_law_staff': '火的規矩很簡單：先燒遠的，再燒近的。',
+  'egsf:ice_law_staff': '兩片冰翼合起來，剛好擋得住一陣風。',
+  'egsf:thunder_law_staff': '打雷以前會先亮一下，那是禮貌。',
+  'egsf:corona_ice_staff': '龍骨之間結了一層冰，怎麼曬都不化。',
+  'egsf:corona_thunder_staff': '四根矛尖，雷自己會挑一根。',
+  'egsf:starfall_staff': '摘了一顆星下來，碎片還跟著它。',
+  'egsf:moonprayer_staff': '外圈八顆珠子，剛好是月亮走完一圈。'
+}
+const AT_CASTS = [
+  Text.gold('按住左鍵：').append(Text.gray('引星，吃掉怪身上的星痕，回魔')),
+  Text.gold('蹲下按住左鍵：').append(Text.gray('元素刃，最多燒掉一半魔力'))
+]
+
+ItemEvents.tooltip(event => {
+  Object.keys(AT_SAYS).forEach(id => event.add(id, Text.darkGray(AT_SAYS[id]).italic()))
+  const items = global.EG_GEAR.items
+  Object.keys(items).filter(id => items[id].cls === 'arcanist' && !items[id].armor && items[id].chapter >= global.EG_STARMARK.first && id !== 'egsf:broken_staff')
+    .forEach(id => event.add(id, AT_CASTS))
+})

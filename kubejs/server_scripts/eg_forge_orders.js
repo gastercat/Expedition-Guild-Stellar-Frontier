@@ -39,7 +39,6 @@ const FO_CH5_GUN = { any: [foGun('egsf:equipoise'), foGun('tacz:svd'), foGun('ta
 const FO_ASSAULT = { any: [foGun('egsf:thunder_assault')], count: 1, name: '霆鳴（換線）' }
 const FO_MARKSMAN = { any: [foGun('egsf:thunder_marksman')], count: 1, name: '天罰（換線）' }
 const FO_BOW = { any: [['iceandfire:dragonbone_bow', '{CustomModelData:1,EgGear:"thunder_bow"}']], count: 1, name: '雷弦（換線）' }
-const FO_STAFF = { any: [['irons_spellbooks:pyrium_staff', ''], ['irons_spellbooks:ice_staff', ''], ['irons_spellbooks:lightning_rod', '']], count: 1, name: '第 4 章的元素法杖' }
 
 function foOf(id, count) {
   return { any: [[id, '']], count: count, name: '' }
@@ -65,7 +64,11 @@ const FO_ORDERS = [
   { key: 'ch5_dragon', chapter: '第 5 章', of: 'gunner', name: '日冕軍令 · 貫日', icon: foGun('egsf:corona_decree'), after: '222D5CC7873F2922', run: 'ch5_corona_decree',
     tip: '公會的第一把全自動步槍。每分鐘 550 發，一發 17 點、無視一半護甲，打中的東西會燒 4 秒。槍上的寶石會退回來。', ways: [[FO_CH5_GUN, foOf(FO_BONE, 8)]] },
   { key: 'ch5_dragon', chapter: '第 5 章', of: 'arcanist', name: '日冕聖裁 · 焚天', icon: ['egsf:corona_judgment', ''], after: '222D5CC7873F2922', run: 'ch5_corona_judgment',
-    tip: '法術強度 +12%、火系法術強度 +15%，詠唱時間和冷卻各 -10%。', ways: [[FO_STAFF, foOf(FO_BONE, 8)]] },
+    tip: '火線。法術強度 +12%、火系法術強度 +15%，詠唱時間和冷卻各 -10%。走別條線想換過來，先去軍需處補一根炎律。', ways: [[foOf('egsf:fire_law_staff', 1), foOf(FO_BONE, 8)]] },
+  { key: 'ch5_dragon', chapter: '第 5 章', of: 'arcanist', name: '凝天', icon: ['egsf:corona_ice_staff', ''], after: '222D5CC7873F2922', run: 'ch5_corona_ice',
+    tip: '冰線。法術強度 +12%、冰系法術強度 +15%，詠唱時間和冷卻各 -10%。走別條線想換過來，先去軍需處補一根霜律。', ways: [[foOf('egsf:ice_law_staff', 1), foOf(FO_BONE, 8)]] },
+  { key: 'ch5_dragon', chapter: '第 5 章', of: 'arcanist', name: '裂天', icon: ['egsf:corona_thunder_staff', ''], after: '222D5CC7873F2922', run: 'ch5_corona_thunder',
+    tip: '雷線。法術強度 +12%、雷系法術強度 +15%，詠唱時間和冷卻各 -10%。走別條線想換過來，先去軍需處補一根雷律。', ways: [[foOf('egsf:thunder_law_staff', 1), foOf(FO_BONE, 8)]] },
   { key: 'arms_ch5', chapter: '失竊軍械', of: 'vanguard', name: '殘月', icon: ['egsf:triform_scythe', '{EgTier:"C"}'], after: '5D00000000000001', job: 'ch5_scythe',
     tip: '鐮刀。每砍中一次就留一個印記，最多五個，右鍵收割一次引爆，還會幫你回血。專門對付血厚的。', ways: [[foOf('egsf:soulfire_ember', 4)]] },
   { key: 'arms_ch5', chapter: '失竊軍械', of: 'gunner', after: '5D00000000000001', quest: '5B00000000030000' },
@@ -81,8 +84,12 @@ const FO_ORDERS = [
   { key: 'ch6', chapter: '第 6 章', of: 'gunner', name: '弓線：雷弦', icon: FO_BOW.any[0], after: '6D1000000000000B', run: 'ch6_thunder_bow',
     tip: '重弓，力量 IV、無限，拉滿的傷害是普通弓的 6 倍，拿著走路慢 15%。會收走背包裡第一把弓或十字弓，附魔過的先收好。換線只要 1 錠。',
     ways: [[{ any: [['minecraft:bow', ''], ['minecraft:crossbow', '']], count: 1, name: '弓或十字弓' }, foOf(FO_THUNDER, 2)], [FO_ASSAULT, foOf(FO_THUNDER, 1)], [FO_MARKSMAN, foOf(FO_THUNDER, 1)]] },
+  { key: 'ch6', chapter: '第 6 章', of: 'arcanist', name: '霜冠秘典 · 星殞', icon: ['egsf:starfall_staff', ''], after: '6D10000000000008', run: 'ch6_starfall',
+    tip: '火線。法術強度 +18%、火系法術強度 +20%，詠唱和冷卻各 -12%。', ways: [[foOf('egsf:corona_judgment', 1), foOf(FO_ICE, 2)]] },
   { key: 'ch6', chapter: '第 6 章', of: 'arcanist', name: '霜淵聖諭 · 凜冬', icon: ['egsf:ice_dragonsteel_staff', ''], after: '6D10000000000008', run: 'ch6_ice_staff',
-    tip: '法術強度 +18%、冰系法術強度 +20%、詠唱和冷卻各 -12%。用法術書施法時會炸開一圈冰霜波。火系的加成就沒了。', ways: [[foOf('egsf:corona_judgment', 1), foOf(FO_ICE, 2)]] },
+    tip: '冰線。法術強度 +18%、冰系法術強度 +20%，詠唱和冷卻各 -12%。用法術書施法時會炸開一圈冰霜波。', ways: [[foOf('egsf:corona_ice_staff', 1), foOf(FO_ICE, 2)]] },
+  { key: 'ch6', chapter: '第 6 章', of: 'arcanist', name: '霜冠秘典 · 月祈', icon: ['egsf:moonprayer_staff', ''], after: '6D10000000000008', run: 'ch6_moonprayer',
+    tip: '雷線，也顧隊友。法術強度 +18%，雷系和神聖系法術強度各 +10%，詠唱和冷卻各 -12%。', ways: [[foOf('egsf:corona_thunder_staff', 1), foOf(FO_ICE, 2)]] },
   { key: 'arms_ch6', chapter: '失竊軍械', of: 'vanguard', name: '落日', icon: ['egsf:triform_crossbow', '{EgTier:"C"}'], after: '6D10000000000015', job: 'ch6_crossbow',
     tip: '重弩，射爆裂箭。右鍵瞄準，R 換彈，不吃子彈。箭匣在軍需處換。它沒有耐久，要先變回別的型態才能修。', ways: [[foOf('egsf:prowler_feeder', 4), foOf('cataclysm:lava_power_cell', 8)]] },
   { key: 'arms_ch6', chapter: '失竊軍械', of: 'gunner', after: '6D10000000000015', quest: '5B00000000040000' },

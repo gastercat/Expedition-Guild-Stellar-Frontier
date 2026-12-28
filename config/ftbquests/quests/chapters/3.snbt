@@ -661,8 +661,8 @@
 		y: 1.5d
 	}, {
 		dependencies: ["3A00000000000023"]
-		description: ["打完 Naga，奧術院承認你不是只會唸書的學徒了。把長者手杖交回來，換一根匠師之杖：法術強度一樣 +10%，另外詠唱時間和冷卻都 -10%，連發的時候差很多。再交 2 個金錠，杖頭的鑲金不是免費的。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
-		icon: "irons_spellbooks:artificer_cane"
+		description: ["打完 Naga，奧術院承認你不是只會唸書的學徒了。把啟明交回來，換一根 &l星律&r：法術強度一樣 +10%，另外詠唱時間和冷卻都 -10%，連發的時候差很多。再交 2 個金錠，杖頭那兩圈金環不是免費的。", "", "&6東西在 Rei 那裡：做完去總部櫃台，從「職業配給」領。只發給這個職業的人，每人一份。&r"]
+		icon: "egsf:star_law_staff"
 		id: "3A00000000000025"
 		shape: "circle"
 		size: 0.9d
@@ -674,8 +674,8 @@
 		}, {
 			consume_items: true
 			id: "6E00000000000545"
-			item: "irons_spellbooks:graybeard_staff"
-			title: "交出長者手杖"
+			item: "egsf:daystar_staff"
+			title: "交出啟明"
 			type: "item"
 		}, {
 			consume_items: true
@@ -685,7 +685,7 @@
 			title: "交出 2 個金錠"
 			type: "item"
 		}]
-		title: "奧術院：匠師之杖"
+		title: "奧術院：星律"
 		x: 12.0d
 		y: 1.2d
 	}, {
@@ -734,9 +734,9 @@
 					auto: "disabled"
 					command: "function egsf:quartermaster/ch3/arcanist"
 					elevate_perms: true
-					icon: "irons_spellbooks:artificer_cane"
+					icon: "egsf:star_law_staff"
 					id: "6E0000000000056B"
-					title: "奧術師：祭司袍、匠師之杖與捲軸"
+					title: "奧術師：祭司袍、星律與捲軸"
 					type: "command"
 				}]
 			}

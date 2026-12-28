@@ -52,7 +52,7 @@ const EN_GUN_TAG = /GunId:"([^"]+)"/
 const EN_WEAPONS = {
   gear: { thunder_bow: 'gunner' },
   gun: { 'egsf:thunder_assault': 'gunner', 'egsf:thunder_marksman': 'gunner', 'egsf:mg3': 'gunner', 'egsf:dual_mac10': 'gunner' },
-  item: { 'egsf:ice_dragonsteel_staff': 'arcanist' }
+  item: { 'egsf:ice_dragonsteel_staff': 'arcanist', 'egsf:starfall_staff': 'arcanist', 'egsf:moonprayer_staff': 'arcanist' }
 }
 // The Vanguard's transforming weapon takes one once its step is in Chapter 6
 // (docs/design/11 §4). The engraving stays through every change of form and adds

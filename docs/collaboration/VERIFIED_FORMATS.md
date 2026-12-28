@@ -513,6 +513,18 @@ PlayerEvents.inventoryChanged(event => {
 - 修改附魔書：`item.copy()` 後用 `nbt.getList('StoredEnchantments', 10)` 取得清單，從後往前 `remove(i)`。
 - `player.tell('...')` 可以送訊息給單一玩家（`§7` 顏色碼有效）。
 
+## KubeJS 接管滑鼠左鍵、在世界裡畫發光的圖
+
+2026-12-28 遊戲內確認（`eg_star_mark.js`、`eg_star_mark_blade.js`、`eg_arcanist_staff_model.js`，單人連本機 server）：
+
+- **接管攻擊鍵**：startup script 監聽 `net.minecraftforge.client.event.InputEvent$MouseButton$Pre`，`event.setCanceled(true)` 之後遊戲完全不知道按過，不會挖方塊，Better Combat 也不會揮。`getAction()`：1 按下、0 放開。放開也要攔，不然按鍵狀態會對不上。
+- **server 端用編號找實體**：`level.getEntity(<數字>)` 在 server 會被當成 UUID 版本而回傳 null，要用 `level.getEntity(uuid 字串)`；client 端用數字沒問題。
+- **不受明暗影響的半透明圖片**：`RenderType.beaconBeam(new ResourceLocation('egsf:textures/….png'), true)`，頂點要給齊 `.vertex().color().uv().uv2(15728880).normal().endVertex()`。材質不用進圖集。會跟後面混色、不寫深度。
+- `renderBuffers().bufferSource()` 裡不是固定的 render type 共用一個 builder：兩種交錯畫會丟錯，一種畫完先 `endBatch(type)`。
+- 物品的半透明零件會依遠近排序，畫在玻璃「裡面」的光會被前面的玻璃蓋暗。要亮的東西等玻璃 `endBatch()` 之後再畫，並往鏡頭拉到玻璃外面。
+- Better Combat 的 `weapon_attributes` 可以用 `"parent": "irons_spellbooks:graybeard_staff"` 沿用別的 mod 的揮法。
+- `global.<名稱>` 跨檔案撞名，`check_kubejs_rhino.py` 抓不到。取名前先 `grep`。
+
 ## FTB Quests 任務發的附魔書
 
 2026-12-02 遊戲內確認：用「帶 NBT 的物品獎勵」發 `minecraft:enchanted_book`，附魔寫在 `StoredEnchantments`，等級用 short（`2s`）。可以另外加自訂鍵當標記（這裡是 `egsf_guild_issued: 1b`），讓 KubeJS 分辨「任務發的」與「其他來源」；FTB Quests 存檔時會保留自訂鍵，鐵砧把書合到槍上也正常。

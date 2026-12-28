@@ -340,21 +340,17 @@ function bmAt(pose, buffers, light) {
 }
 
 // ---- in somebody's hand
-function bmHeld(event) {
-  const entity = event.getEntity()
-  if (!bmHolds(entity) || entity.isInvisible() || entity.isFallFlying() || entity.isVisuallySwimming() || entity.isSleeping() || !entity.isAlive()) return
-  const mc = BM_MC.getInstance()
-  const partial = event.getPartialTick()
-  const clock = bmClock(entity.getId(), partial)
-  if (clock >= 0 && clock < BM_SHUT) return                     // it floats, see bmFloats
-  if (entity === mc.player && !mc.screen && mc.options.getCameraType().isFirstPerson()) { bmBody = true; return }
-  const p = bmPose(entity, clock)
+function bmHides(entity) { return entity.isInvisible() || entity.isFallFlying() || entity.isVisuallySwimming() || entity.isSleeping() || !entity.isAlive() }
+
+function bmTurned(entity, partial) { return entity.yBodyRotO + (((entity.yBodyRot - entity.yBodyRotO) % 360 + 540) % 360 - 180) * partial }
+
+// Moves the pose of the event into the hand, upright. Returns where that is, as
+// the body sees it. Also for eg_arcanist_staff_model.js.
+function bmGrip(event, entity, partial) {
   const pose = event.getPoseStack()
   const model = event.getRenderer().getModel()
   const left = String(entity.getMainArm()) === 'LEFT'
-  const turned = entity.yBodyRotO + (((entity.yBodyRot - entity.yBodyRotO) % 360 + 540) % 360 - 180) * partial
-  pose.pushPose()
-  pose.mulPose(BM_AXIS.YP.rotationDegrees(180 - turned))
+  pose.mulPose(BM_AXIS.YP.rotationDegrees(180 - bmTurned(entity, partial)))
   const body = new BM_MATRIX4().set(pose.last().pose())
   // Only where the hand is comes from the arm. Which way the staff points does
   // not: Iron's casting animations throw the arm about, even behind the head.
@@ -371,6 +367,21 @@ function bmHeld(event) {
   pose.translate(hand.x(), hand.y(), hand.z())
   if (entity.isPlayer()) pose.scale(0.9375, 0.9375, 0.9375)
   pose.mulPose(BM_AXIS.XP.rotationDegrees(-3 - 65 * Math.sin(entity.getAttackAnim(partial) * 3.14159265)))      // it goes with a blow
+  return hand
+}
+
+function bmHeld(event) {
+  const entity = event.getEntity()
+  if (!bmHolds(entity) || bmHides(entity)) return
+  const mc = BM_MC.getInstance()
+  const partial = event.getPartialTick()
+  const clock = bmClock(entity.getId(), partial)
+  if (clock >= 0 && clock < BM_SHUT) return                     // it floats, see bmFloats
+  if (entity === mc.player && !mc.screen && mc.options.getCameraType().isFirstPerson()) { bmBody = true; return }
+  const p = bmPose(entity, clock)
+  const pose = event.getPoseStack()
+  pose.pushPose()
+  bmGrip(event, entity, partial)
   bmStaff(bmAt(pose, event.getMultiBufferSource(), event.getPackedLight()), p)
   pose.popPose()
 }
@@ -387,18 +398,22 @@ function bmMine(pose, buffers, light, partial, swing, equip) {
   const clock = bmClock(player.getId(), partial)
   if (clock >= 0 && clock < BM_SHUT) return
   const p = bmPose(player, clock)
+  pose.pushPose()
+  bmOwnGrip(pose, player, BM_MINE, BM_MINE.back * flSmooth(p.spell.charge, 0, 1), swing, equip)
+  bmStaff(bmAt(pose, buffers, light), p)
+  pose.popPose()
+}
+
+// Moves a pose from the eye into one's own hand. mine: as BM_MINE.
+function bmOwnGrip(pose, player, mine, back, swing, equip) {
   const side = String(player.getMainArm()) === 'LEFT' ? -1 : 1
   const root = Math.sqrt(swing)
   const pi = 3.14159265
-  const back = BM_MINE.back * flSmooth(p.spell.charge, 0, 1)
-  pose.pushPose()
-  pose.translate(side * (0.56 + BM_MINE.x - 0.4 * Math.sin(root * pi)), -0.52 + BM_MINE.y - 0.6 * equip + 0.2 * Math.sin(root * 2 * pi), -0.72 + BM_MINE.z - back - 0.2 * Math.sin(swing * pi))
+  pose.translate(side * (0.56 + mine.x - 0.4 * Math.sin(root * pi)), -0.52 + mine.y - 0.6 * equip + 0.2 * Math.sin(root * 2 * pi), -0.72 + mine.z - back - 0.2 * Math.sin(swing * pi))
   pose.mulPose(BM_AXIS.YP.rotationDegrees(side * -20 * Math.sin(swing * swing * pi)))
-  pose.mulPose(BM_AXIS.ZP.rotationDegrees(side * (-BM_MINE.lean - 20 * Math.sin(root * pi))))
-  pose.mulPose(BM_AXIS.XP.rotationDegrees(-BM_MINE.tilt - 50 * Math.sin(root * pi)))
-  pose.scale(BM_MINE.size, BM_MINE.size, BM_MINE.size)
-  bmStaff(bmAt(pose, buffers, light), p)
-  pose.popPose()
+  pose.mulPose(BM_AXIS.ZP.rotationDegrees(side * (-mine.lean - 20 * Math.sin(root * pi))))
+  pose.mulPose(BM_AXIS.XP.rotationDegrees(-mine.tilt - 50 * Math.sin(root * pi)))
+  pose.scale(mine.size, mine.size, mine.size)
 }
 
 // After the level, where vanilla would draw the hand next, and over everything as that is.

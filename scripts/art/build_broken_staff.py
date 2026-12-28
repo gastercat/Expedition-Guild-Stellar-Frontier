@@ -531,56 +531,56 @@ def circles():
 TILE = 32
 
 
-def panes():
+def panes(glass=GLASS, rim_=1, white=(236, 255, 248)):
     """The paint of the glass, RGBA, one tile per colour and kind. A facet is
     clear in the middle and bright at its rim, with a slanting glint. A leaf is
     bright on one long side only, or the feathers would look like ladders."""
-    out = np.zeros((2 * TILE, len(GLASS) * TILE, 4), 'uint8')
+    out = np.zeros((2 * TILE, len(glass) * TILE, 4), 'uint8')
     y, x = (np.mgrid[:TILE, :TILE] + .5) / TILE
-    for k, rgb in enumerate(GLASS.values()):
+    for k, rgb in enumerate(glass.values()):
         for leaf in (0, 1):
             rim = 1 - (y if leaf else np.minimum(np.minimum(x, 1 - x), np.minimum(y, 1 - y)) * 2)
-            edge = np.clip((rim - .8) / .14, 0, 1)
+            edge = np.clip((rim - .8) / .14, 0, 1) * rim_
             across = (x + y * .8) % 1.8
             glint = np.exp(-((across - .72) / .07) ** 2) * .55 + np.exp(-((across - .92) / .025) ** 2) * .4
             pale = np.clip(edge * .95 + glint * (0 if leaf else 1) + .12 * rim ** 3, 0, 1)[..., None]
             alpha = np.clip(.3 + .3 * rim ** 3 + .6 * edge + .5 * glint * (1 - leaf) + .16 * leaf, 0, 1)
-            out[leaf * TILE:(leaf + 1) * TILE, k * TILE:(k + 1) * TILE] = np.dstack([np.array(rgb) * (1 - pale) + np.array([236, 255, 248]) * pale, alpha[..., None] * 255])
+            out[leaf * TILE:(leaf + 1) * TILE, k * TILE:(k + 1) * TILE] = np.dstack([np.array(rgb) * (1 - pale) + np.array(white) * pale, alpha[..., None] * 255])
     return out
 
 
-def glazed(mesh):
+def glazed(mesh, glass=GLASS):
     """Takes the glass out of a mesh: (corners, normal, uv, inside). Every pane is
     there twice, the second time as seen from within, which is what shows the
     facets on the far side."""
-    out, names = [], list(GLASS)
-    for p, normal, mat in [f for f in mesh.faces if f[2] in GLASS]:
+    out, names = [], list(glass)
+    for p, normal, mat in [f for f in mesh.faces if f[2] in glass]:
         k, leaf = names.index(mat), mat == 'g_tip'
         spot = [(.03, .97), (.03, .03), (.97, .03), (.97, .97)] if leaf else [(.03, .97), (.97, .97), (.97, .03), (.03, .03)]
         if np.abs(p[2] - p[3]).max() < 1e-6 and not leaf:
             spot = [(.03, .97), (.97, .97), (.5, .03), (.5, .03)]
         uv = np.array([((k + u) / len(names), (leaf + v) / 2) for u, v in spot])
         out += [(p, normal, uv, False), (p, -normal, uv, True)]
-    mesh.faces = [f for f in mesh.faces if f[2] not in GLASS]
+    mesh.faces = [f for f in mesh.faces if f[2] not in glass]
     return out
 
 
-def write_glass(folder, parts, picture):
+def write_glass(folder, parts, picture, file='staff_glass', size=SIZE, by='build_broken_staff.py'):
     from PIL import Image
-    lines, n = ['# Written by scripts/art/build_broken_staff.py. Do not edit.', 'mtllib staff_glass.mtl', 'vn 0 1 0'], 0
+    lines, n = [f'# Written by scripts/art/{by}. Do not edit.', f'mtllib {file}.mtl', 'vn 0 1 0'], 0
     for name, faces in parts.items():
         lines += [f'o {name}', 'usemtl glass']
         for p, normal, uv, _ in sorted(faces, key=lambda f: not f[3]):       # the far side first
-            for (x, y, z), (u, v) in zip(p * SIZE, uv):
+            for (x, y, z), (u, v) in zip(p * size, uv):
                 lines += [f'v {x:.4f} {y:.4f} {z:.4f}', f'vt {u:.4f} {1 - v:.4f}']
             ids = [n + 1, n + 2, n + 3] + ([n + 4] if np.abs(p[2] - p[3]).max() > 1e-6 else [])
             n += 4
             if np.cross(p[1] - p[0], p[2] - p[0]) @ normal < 0:
                 ids = ids[::-1]
             lines.append('f ' + ' '.join(f'{k}/{k}/1' for k in ids))
-    (folder / 'staff_glass.obj').write_text('\n'.join(lines) + '\n')
-    (folder / 'staff_glass.mtl').write_text('newmtl glass\nKa 1 1 1\nKd 1 1 1\nmap_Kd staff_glass.png\n')
-    Image.fromarray(picture).save(folder / 'staff_glass.png')
+    (folder / f'{file}.obj').write_text('\n'.join(lines) + '\n')
+    (folder / f'{file}.mtl').write_text(f'newmtl glass\nKa 1 1 1\nKd 1 1 1\nmap_Kd {file}.png\n')
+    Image.fromarray(picture).save(folder / f'{file}.png')
 
 
 def glaze(image, depth, parts, picture, yaw, pitch, scale, size, centre):

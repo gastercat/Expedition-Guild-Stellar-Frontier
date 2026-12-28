@@ -2,7 +2,7 @@
 
 `/guild-model` 的附檔。用 OBJ 網格做模型，材質、陰影和刪面都由程式算。外觀好不好看照 [`ART_STYLE.md`](../../../docs/design/ART_STYLE.md)，會動的零件照 [`motion.md`](motion.md)，魔法陣照 [`/guild-fx`](../guild-fx/SKILL.md)。
 
-第一個實例是軌道砲「墜星」（2026-12-24 遊戲內確認），決定與量測都在 [`falling_star_brief.md`](../../art-briefs/falling_star/falling_star_brief.md)。拿在手上的例子是「緘默之翼」（[`build_broken_staff.py`](../../../scripts/art/build_broken_staff.py)、[`eg_broken_staff_model.js`](../../../kubejs/client_scripts/eg_broken_staff_model.js)）。
+第一個實例是軌道砲「墜星」（2026-12-24 遊戲內確認），決定與量測都在 [`falling_star_brief.md`](../../art-briefs/falling_star/falling_star_brief.md)。拿在手上的例子是「緘默之翼」（[`build_broken_staff.py`](../../../scripts/art/build_broken_staff.py)、[`eg_broken_staff_model.js`](../../../kubejs/client_scripts/eg_broken_staff_model.js)）。奧術師的法杖共用 [`arcanist_staff.py`](../../../scripts/art/arcanist_staff.py)：形狀工具、上材質、玻璃、刀刃、圖示與輸出都在裡面，一把新法杖只要寫零件。
 
 不需要 Blender，改了形狀重跑一次就好。要手雕破損或有機曲面時才考慮，並先問 Project Maintainer。
 
