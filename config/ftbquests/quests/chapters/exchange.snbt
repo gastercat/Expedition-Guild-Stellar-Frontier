@@ -449,7 +449,7 @@
 			type: "item"
 		}]
 		title: "兌換：公會倉庫"
-		x: -3.6d
+		x: -4.8d
 		y: 3.2d
 	}, {
 		can_repeat: true
@@ -471,7 +471,7 @@
 			type: "checkmark"
 		}]
 		title: "補領藍圖：公會倉庫"
-		x: -3.6d
+		x: -4.8d
 		y: 4.6d
 	}, {
 		dependencies: ["2A0000000000001D"]
@@ -505,7 +505,7 @@
 			type: "item"
 		}]
 		title: "兌換：戰利品殿堂"
-		x: -1.2d
+		x: -2.4d
 		y: 3.2d
 	}, {
 		can_repeat: true
@@ -527,7 +527,7 @@
 			type: "checkmark"
 		}]
 		title: "補領藍圖：戰利品殿堂"
-		x: -1.2d
+		x: -2.4d
 		y: 4.6d
 	}, {
 		dependencies: ["2A0000000000001D"]
@@ -561,7 +561,7 @@
 			type: "item"
 		}]
 		title: "兌換：遺物鑑定所"
-		x: 1.2d
+		x: 0.0d
 		y: 3.2d
 	}, {
 		can_repeat: true
@@ -583,7 +583,7 @@
 			type: "checkmark"
 		}]
 		title: "補領藍圖：遺物鑑定所"
-		x: 1.2d
+		x: 0.0d
 		y: 4.6d
 	}, {
 		dependencies: ["1A0000000000001B"]
@@ -617,7 +617,7 @@
 			type: "item"
 		}]
 		title: "兌換：酒館"
-		x: 3.6d
+		x: 2.4d
 		y: 3.2d
 	}, {
 		can_repeat: true
@@ -639,7 +639,78 @@
 			type: "checkmark"
 		}]
 		title: "補領藍圖：酒館"
-		x: 3.6d
+		x: 2.4d
+		y: 4.6d
+	}, {
+		dependencies: ["4A00000000000001"]
+		description: ["討伐課專門用來開門的地方，八角形，四座鐵鍊塔盯著。把討伐令開在正中央的銅框裡：怪從深色那一圈裡冒出來，場地整片都是平的，牆頂往內多一圈簷，爬牆的也翻不出來。鐵閘門一開始是升起來的，對最上面那排按右鍵就會放下，再按一次升起。左右兩條走廊有樓梯通到牆頂，觀戰、放冷箭都行。門口那塊空地留給箱子和公會維修台。這是公會最大的一棟，先找一塊夠平的空地。占地 51×55、高 21 格，建材裝成 5 盒。"]
+		icon: "gateways:gate_pearl"
+		id: "0200000000010000"
+		rewards: [{
+			id: "0700000000010000"
+			item: {Count:1,id:"create:schematic",tag:{Anchor:{X:0,Y:0,Z:0},Bounds:[51,21,55],Deployed:0b,File:"eg_arena.nbt",Mirror:"NONE",Owner:"egsf",Rotation:"NONE",display:{Name:"{\"text\":\"藍圖：封印鬥場\",\"color\":\"aqua\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}, {
+			id: "0700000000010001"
+			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:64b,Slot:0b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:1b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:2b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:3b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:4b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:5b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:6b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:7b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:8b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:9b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:10b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:11b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:12b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:13b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:14b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:15b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:16b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:17b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:18b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:19b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:20b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:21b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:22b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:23b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:24b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:25b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:26b,id:"minecraft:deepslate_bricks"}]},display:{Name:"{\"text\":\"建材箱：封印鬥場（1／5）\",\"color\":\"gold\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}, {
+			id: "0700000000010002"
+			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:36b,Slot:0b,id:"minecraft:deepslate_bricks"},{Count:64b,Slot:1b,id:"minecraft:stone_bricks"},{Count:64b,Slot:2b,id:"minecraft:stone_bricks"},{Count:64b,Slot:3b,id:"minecraft:stone_bricks"},{Count:64b,Slot:4b,id:"minecraft:stone_bricks"},{Count:64b,Slot:5b,id:"minecraft:stone_bricks"},{Count:64b,Slot:6b,id:"minecraft:stone_bricks"},{Count:64b,Slot:7b,id:"minecraft:stone_bricks"},{Count:64b,Slot:8b,id:"minecraft:stone_bricks"},{Count:64b,Slot:9b,id:"minecraft:stone_bricks"},{Count:64b,Slot:10b,id:"minecraft:stone_bricks"},{Count:64b,Slot:11b,id:"minecraft:stone_bricks"},{Count:64b,Slot:12b,id:"minecraft:stone_bricks"},{Count:64b,Slot:13b,id:"minecraft:stone_bricks"},{Count:64b,Slot:14b,id:"minecraft:stone_bricks"},{Count:64b,Slot:15b,id:"minecraft:stone_bricks"},{Count:64b,Slot:16b,id:"minecraft:stone_bricks"},{Count:64b,Slot:17b,id:"minecraft:stone_bricks"},{Count:64b,Slot:18b,id:"minecraft:stone_bricks"},{Count:64b,Slot:19b,id:"minecraft:stone_bricks"},{Count:64b,Slot:20b,id:"minecraft:stone_bricks"},{Count:64b,Slot:21b,id:"minecraft:stone_bricks"},{Count:64b,Slot:22b,id:"minecraft:stone_bricks"},{Count:64b,Slot:23b,id:"minecraft:stone_bricks"},{Count:64b,Slot:24b,id:"minecraft:stone_bricks"},{Count:64b,Slot:25b,id:"minecraft:stone_bricks"},{Count:64b,Slot:26b,id:"minecraft:stone_bricks"}]},display:{Name:"{\"text\":\"建材箱：封印鬥場（2／5）\",\"color\":\"gold\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}, {
+			id: "0700000000010003"
+			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:64b,Slot:0b,id:"minecraft:stone_bricks"},{Count:14b,Slot:1b,id:"minecraft:stone_bricks"},{Count:64b,Slot:2b,id:"minecraft:polished_deepslate"},{Count:64b,Slot:3b,id:"minecraft:polished_deepslate"},{Count:64b,Slot:4b,id:"minecraft:polished_deepslate"},{Count:64b,Slot:5b,id:"minecraft:polished_deepslate"},{Count:64b,Slot:6b,id:"minecraft:polished_deepslate"},{Count:64b,Slot:7b,id:"minecraft:polished_deepslate"},{Count:64b,Slot:8b,id:"minecraft:polished_deepslate"},{Count:64b,Slot:9b,id:"minecraft:polished_deepslate"},{Count:64b,Slot:10b,id:"minecraft:polished_deepslate"},{Count:64b,Slot:11b,id:"minecraft:polished_deepslate"},{Count:64b,Slot:12b,id:"minecraft:polished_deepslate"},{Count:64b,Slot:13b,id:"minecraft:polished_deepslate"},{Count:64b,Slot:14b,id:"minecraft:polished_deepslate"},{Count:64b,Slot:15b,id:"minecraft:polished_deepslate"},{Count:12b,Slot:16b,id:"minecraft:polished_deepslate"},{Count:64b,Slot:17b,id:"minecraft:deepslate_tiles"},{Count:64b,Slot:18b,id:"minecraft:deepslate_tiles"},{Count:64b,Slot:19b,id:"minecraft:deepslate_tiles"},{Count:64b,Slot:20b,id:"minecraft:deepslate_tiles"},{Count:64b,Slot:21b,id:"minecraft:deepslate_tiles"},{Count:64b,Slot:22b,id:"minecraft:deepslate_tiles"},{Count:64b,Slot:23b,id:"minecraft:deepslate_tiles"},{Count:64b,Slot:24b,id:"minecraft:deepslate_tiles"},{Count:64b,Slot:25b,id:"minecraft:deepslate_tiles"},{Count:64b,Slot:26b,id:"minecraft:deepslate_tiles"}]},display:{Name:"{\"text\":\"建材箱：封印鬥場（3／5）\",\"color\":\"gold\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}, {
+			id: "0700000000010004"
+			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:64b,Slot:0b,id:"minecraft:deepslate_tiles"},{Count:64b,Slot:1b,id:"minecraft:deepslate_tiles"},{Count:64b,Slot:2b,id:"minecraft:deepslate_tiles"},{Count:64b,Slot:3b,id:"minecraft:deepslate_tiles"},{Count:5b,Slot:4b,id:"minecraft:deepslate_tiles"},{Count:64b,Slot:5b,id:"minecraft:waxed_cut_copper"},{Count:64b,Slot:6b,id:"minecraft:waxed_cut_copper"},{Count:64b,Slot:7b,id:"minecraft:waxed_cut_copper"},{Count:64b,Slot:8b,id:"minecraft:waxed_cut_copper"},{Count:64b,Slot:9b,id:"minecraft:waxed_cut_copper"},{Count:64b,Slot:10b,id:"minecraft:waxed_cut_copper"},{Count:64b,Slot:11b,id:"minecraft:waxed_cut_copper"},{Count:54b,Slot:12b,id:"minecraft:waxed_cut_copper"},{Count:64b,Slot:13b,id:"minecraft:dark_oak_stairs"},{Count:64b,Slot:14b,id:"minecraft:dark_oak_stairs"},{Count:64b,Slot:15b,id:"minecraft:dark_oak_stairs"},{Count:64b,Slot:16b,id:"minecraft:dark_oak_stairs"},{Count:64b,Slot:17b,id:"minecraft:dark_oak_stairs"},{Count:64b,Slot:18b,id:"minecraft:dark_oak_stairs"},{Count:8b,Slot:19b,id:"minecraft:dark_oak_stairs"},{Count:64b,Slot:20b,id:"minecraft:dark_oak_log"},{Count:64b,Slot:21b,id:"minecraft:dark_oak_log"},{Count:64b,Slot:22b,id:"minecraft:dark_oak_log"},{Count:64b,Slot:23b,id:"minecraft:dark_oak_log"},{Count:64b,Slot:24b,id:"minecraft:dark_oak_log"},{Count:64b,Slot:25b,id:"minecraft:dark_oak_log"},{Count:64b,Slot:26b,id:"minecraft:dark_oak_planks"}]},display:{Name:"{\"text\":\"建材箱：封印鬥場（4／5）\",\"color\":\"gold\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}, {
+			id: "0700000000010005"
+			item: {Count:1,id:"minecraft:blue_shulker_box",tag:{BlockEntityTag:{Items:[{Count:64b,Slot:0b,id:"minecraft:dark_oak_planks"},{Count:44b,Slot:1b,id:"minecraft:dark_oak_planks"},{Count:64b,Slot:2b,id:"minecraft:deepslate_tile_wall"},{Count:64b,Slot:3b,id:"minecraft:deepslate_tile_wall"},{Count:37b,Slot:4b,id:"minecraft:deepslate_tile_wall"},{Count:64b,Slot:5b,id:"minecraft:deepslate_tile_slab"},{Count:64b,Slot:6b,id:"minecraft:deepslate_tile_slab"},{Count:26b,Slot:7b,id:"minecraft:deepslate_tile_slab"},{Count:64b,Slot:8b,id:"minecraft:polished_deepslate_wall"},{Count:41b,Slot:9b,id:"minecraft:polished_deepslate_wall"},{Count:64b,Slot:10b,id:"minecraft:polished_andesite"},{Count:32b,Slot:11b,id:"minecraft:polished_andesite"},{Count:64b,Slot:12b,id:"minecraft:glowstone"},{Count:20b,Slot:13b,id:"minecraft:glowstone"},{Count:58b,Slot:14b,id:"minecraft:lantern"},{Count:32b,Slot:15b,id:"minecraft:iron_bars"},{Count:30b,Slot:16b,id:"minecraft:stripped_dark_oak_log"},{Count:26b,Slot:17b,id:"minecraft:stone_brick_stairs"},{Count:16b,Slot:18b,id:"minecraft:blue_banner"},{Count:4b,Slot:19b,id:"minecraft:blue_banner"},{Count:16b,Slot:20b,id:"minecraft:dark_oak_fence"},{Count:6b,Slot:21b,id:"minecraft:waxed_cut_copper_slab"},{Count:4b,Slot:22b,id:"minecraft:lightning_rod"},{Count:3b,Slot:23b,id:"mcwdoors:iron_portcullis"},{Count:20b,Slot:24b,id:"minecraft:gunpowder"}]},display:{Name:"{\"text\":\"建材箱：封印鬥場（5／5）\",\"color\":\"gold\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			consume_items: true
+			count: 5L
+			id: "0600000000010000"
+			item: "egsf:building_voucher"
+			title: "交 5 張建築兌換券"
+			type: "item"
+		}]
+		title: "兌換：封印鬥場"
+		x: 4.8d
+		y: 3.2d
+	}, {
+		can_repeat: true
+		dependencies: ["0200000000010000"]
+		description: ["藍圖蓋完就變回白紙了。房子被苦力怕咬了一口想補，想多蓋一棟，或是藍圖弄丟了，再來領一張。不收錢，建材自備。"]
+		icon: "create:schematic"
+		id: "0200000000010100"
+		rewards: [{
+			id: "0700000000010100"
+			item: {Count:1,id:"create:schematic",tag:{Anchor:{X:0,Y:0,Z:0},Bounds:[51,21,55],Deployed:0b,File:"eg_arena.nbt",Mirror:"NONE",Owner:"egsf",Rotation:"NONE",display:{Name:"{\"text\":\"藍圖：封印鬥場\",\"color\":\"aqua\",\"italic\":false}"}}}
+			team_reward: true
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.8d
+		tasks: [{
+			id: "0600000000010100"
+			title: "再領一張藍圖"
+			type: "checkmark"
+		}]
+		title: "補領藍圖：封印鬥場"
+		x: 4.8d
 		y: 4.6d
 	}, {
 		dependencies: ["1A0000000000001B"]
