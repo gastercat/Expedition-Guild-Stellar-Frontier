@@ -229,7 +229,7 @@ function sxDrawStaff(at, buffers, player, axes, blade, out) {
   pose.pushPose()
   pose.translate(axes.at[0] - at.x, axes.at[1] - at.y, axes.at[2] - at.z)
   pose.mulPose(new BM_QUAT().setFromNormalized(new BM_MATRIX(axes.side[0], axes.side[1], axes.side[2], axes.up[0], axes.up[1], axes.up[2], axes.thin[0], axes.thin[1], axes.thin[2])))
-  dsStaff(bmAt(pose, buffers, BM_LEVEL.getLightColor(at.level, BM_POS.containing(axes.at[0], axes.at[1], axes.at[2]))), name, dsPose(player.getId(), blade.gone >= 0 ? 0 : 0.5 + 0.5 * out.filled))
+  dsStaff(bmAt(pose, buffers, BM_LEVEL.getLightColor(at.level, BM_POS.containing(axes.at[0], axes.at[1], axes.at[2]))), name, dsPose(player.getId(), blade.gone >= 0 ? 0 : 0.5 + 0.5 * out.filled), c6Beads(player.getId()))
   pose.popPose()
   buffers.endBatch()
 }

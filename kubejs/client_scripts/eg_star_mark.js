@@ -183,7 +183,7 @@ function svFlush(at, buffers) {
   if (svGlows.length === 0) return
   const all = svGlows
   svGlows = []
-  ;['ring', 'flare', 'star_blue', 'star'].forEach(name => {
+  ;['ring', 'ring_white', 'flare', 'flare_white', 'star_blue', 'star'].forEach(name => {
     const mine = all.filter(g => g[0] === name)
     if (mine.length === 0) return
     const buffer = buffers.getBuffer(svPicture(name))

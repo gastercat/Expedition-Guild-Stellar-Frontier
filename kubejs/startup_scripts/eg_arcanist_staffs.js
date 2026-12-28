@@ -23,7 +23,7 @@
 // Iron's Spells (StaffTier GRAYBEARD, ARTIFICER, PYRIUM_STAFF, ICE_STAFF,
 // LIGHTNING_ROD; 3.16.4, javap), Ch5 焚天, Ch6 凜冬, each with the school of its
 // line. 月祈 is for support: lightning and holy share what the others have in one.
-// 星殞 and 月祈 have no skill of their own yet, 凜冬 has its frostwave.
+// Their skills: server_scripts/eg_ch6_staff_skills.js; 凜冬 has its frostwave.
 //
 // In a hand they are drawn by client_scripts/eg_arcanist_staff_model.js, because
 // parts of them float. egsf:<name>_part only carries the models, one for each

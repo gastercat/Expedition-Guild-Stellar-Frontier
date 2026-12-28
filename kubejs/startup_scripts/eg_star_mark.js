@@ -39,6 +39,17 @@ global.EG_STARMARK = {
   manaTrickle: 3,
   heal: 4,             // health points, by the burst
   castSpeed: 0.9,      // Iron's walks at 0.2 + this while casting: 1.1
+  // the skills of 星殞 and 月祈 (server_scripts/eg_ch6_staff_skills.js); the
+  // frostwave of 凜冬 to compare: about 11 to all around, and it slows
+  staffs: {
+    meteor: 16,        // times spell power, on the one it falls on
+    splash: 0.5,       // of that, around it
+    reach: 4,          // blocks
+    fall: 12,          // ticks
+    silver: 80,        // ticks the silver star waits
+    relay: 10,         // to the monster, when it is taken
+    heal: 2            // to who takes it
+  },
   // 元素刃. Ticks unless it says otherwise; damage in seconds of thread, as burst.
   blade: {
     mana: 0.5,         // of the most the player can have, burnt bit by bit
@@ -88,6 +99,7 @@ if (Platform.isClientEnvironment()) {
   ForgeEvents.onEvent('net.minecraftforge.client.event.RenderLevelStageEvent', event => {
     if (global.EG_STARMARK_DRAW) global.EG_STARMARK_DRAW(event)
     if (global.EG_BLADE_DRAW) global.EG_BLADE_DRAW(event)
+    if (global.EG_CH6_DRAW) global.EG_CH6_DRAW(event)
   })
 
   // the staff is the blade now

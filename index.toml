@@ -114,7 +114,7 @@ hash = "c97fed9c1245c511bc7f91213774a521a74a8379ac035ecf595e5aaa02b2a3b0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "dfa414a80e586bd09a955cb678c9c5bac850c76920860ab12f0aaf1d4bdcfc35"
+hash = "191e05d6538f3ad9f94dd0dac90ec5c36d0e9857b856b16ef8f4f6b123ad5f3e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -1294,7 +1294,7 @@ hash = "2aa8122c5ac6d936cac4d7fdb6797c24dfb42fe6f79120eb0867847d7cc23b04"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/moonprayer_staff/moonprayer.obj"
-hash = "5114a26bfb88416be2662c73bcdd7f66bd05b618e419fced1c65506482238c2c"
+hash = "cefe33d676888fbf4cf557fe9cb2c3f4ee972d9bcf479144cc3916830982d668"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/moonprayer_staff/moonprayer_glass.mtl"
@@ -3349,8 +3349,16 @@ file = "kubejs/assets/egsf/textures/effect/starmark/flare.png"
 hash = "9d34e34cd549dfb8407326f1b3b4c30f19cb642de904c08bab76fa4972295d7b"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/effect/starmark/flare_white.png"
+hash = "6aef24484231144e603bad8e27f8c8c56637e2a970b4554db4f7bf484da88485"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/effect/starmark/ring.png"
 hash = "1be70cd7937e97f534d40d3666b9af722e3eb9720e203d2a4e8efe51f10e2446"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/starmark/ring_white.png"
+hash = "b9d5ed8bb1916198bb55069b7acd8df0834b293941b256934612d5305606f9b7"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/effect/starmark/star.png"
@@ -3738,11 +3746,11 @@ hash = "d200813001939d66a19d2953698b66c7d7b461fdcb1331d7b4ceff48f882b1b1"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/moonprayer_staff/icon.png"
-hash = "03110dbf920188d9cc98148efbf3f1b6f50a09afdbf5fa8020592daac40078d2"
+hash = "cff8fd904f044226bd1006487a21c24a05addb0ad01590c01d6aaa42e238cfa2"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/moonprayer_staff/moonprayer.png"
-hash = "159f9d0694a7d335eb2763f8925d5e0a5029c7cd848e661ebc39f18c86e2cccc"
+hash = "cf0421ff6011e189a99aa854cead138d5db9cc764b89711e72684a4d94d15f2c"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/moonprayer_staff/moonprayer_glass.png"
@@ -5014,11 +5022,11 @@ hash = "dcd18bb0f4a87ef803b1394b72b1f1e22d2db9af5f75131815a89520f264d400"
 
 [[files]]
 file = "kubejs/client_scripts/eg_arcanist_staff_model.js"
-hash = "602f68a626f928ce71c48cdae1406bba537063b97f144e48d4ff79ee4e2bbbbb"
+hash = "c4c64df6bf41f7162d43af0a14af8476bded4fe8162912089e4e7e94575ce27f"
 
 [[files]]
 file = "kubejs/client_scripts/eg_arcanist_staff_tooltip.js"
-hash = "d12642937a6e1446309738b41470df772c4b0480fd79c806d446fd51ccb71b55"
+hash = "b6efad36e46e864336f88259736d6d7b38b955fc8001a3c5835eed54dfd7f1eb"
 
 [[files]]
 file = "kubejs/client_scripts/eg_broken_staff.js"
@@ -5031,6 +5039,10 @@ hash = "faf2e5b91c225e89e5743df69fef5c060cedf74bb335b7d19caab4ed849089d1"
 [[files]]
 file = "kubejs/client_scripts/eg_broken_staff_model.js"
 hash = "f58b5bc907de198e5602785cd88d1aa191a23109293f8db4575ae3320e148df7"
+
+[[files]]
+file = "kubejs/client_scripts/eg_ch6_staff_skills.js"
+hash = "48c3e923f6e9bdd7a7b794232a09f867954c9bfe48800281bacf812bc0d7a731"
 
 [[files]]
 file = "kubejs/client_scripts/eg_chinese_bridge_enable.js"
@@ -5106,11 +5118,11 @@ hash = "4f44c0ad3a7e9cf1543767a62964bcae97a1616e0b549bc33a36fe9bec82cfd6"
 
 [[files]]
 file = "kubejs/client_scripts/eg_star_mark.js"
-hash = "88aa1f44ca3accdefbe0e61aeee9b191d7d58cfcd5122642a0e2ce1629907822"
+hash = "2341d78b48c5a805832c4abf04e42554f23138285680cc548b59ec3b9920121c"
 
 [[files]]
 file = "kubejs/client_scripts/eg_star_mark_blade.js"
-hash = "d6fe2c2452dd2a4ac7ce9a220e12222ea6044439bb8eebcedec9ec697c0ae73a"
+hash = "6f01d145799307e4caa54b5a63dcfe6f49580dac0f02388434a75acfa2365ab9"
 
 [[files]]
 file = "kubejs/client_scripts/eg_story_tooltip.js"
@@ -6669,6 +6681,10 @@ file = "kubejs/server_scripts/eg_celestisynth_gates.js"
 hash = "1c49f410c8b2f10c40223953cf14f2a1ddc921194d56349b46d7dd8c6871abea"
 
 [[files]]
+file = "kubejs/server_scripts/eg_ch6_staff_skills.js"
+hash = "45a7471ca294d8c8319c350a2b20038fadd3f690385886a7aa123c25561ab88e"
+
+[[files]]
 file = "kubejs/server_scripts/eg_class_desk.js"
 hash = "07983f13d112989efb28114860d8adc05beeed721deb2ab3c310f7652914de13"
 
@@ -6726,7 +6742,7 @@ hash = "df4a7f723aa75a19f46fc18dfa7e8c1b684d51ece44f6a85e61e5fd79c4bcc45"
 
 [[files]]
 file = "kubejs/server_scripts/eg_frost_staff.js"
-hash = "7939575052bd3c95c0ffcee559d33da186a9f4c43902a6edf38294a141f7e5cf"
+hash = "1e7eb7d6a2d7dc9ff41506f773ef146f795c4c7acc2e54b7a48d8101068a9076"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gateways.js"
@@ -6870,11 +6886,11 @@ hash = "8efcc759157a083778110ded867a79a7eecbab7f149f7bf9b15820fd7e772d95"
 
 [[files]]
 file = "kubejs/server_scripts/eg_star_mark.js"
-hash = "d324abba49c3e718df7d7d11cf87ac614880df6a14eda0fefc11991072acae53"
+hash = "5d26ca732b5d170ab6498abd1678526b7f9541af1befb5ff1ad2036f20f4dfd9"
 
 [[files]]
 file = "kubejs/server_scripts/eg_star_mark_blade.js"
-hash = "6c8739fa3616c8524c41b5a22dcea18570285737db3e21bb4bb922a21d07baaf"
+hash = "c24bce747c1072694fd7f0447219a44f6b1a3f5a9422c79b46cbdf8e1e5e3b10"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stolen_arms.js"
@@ -6938,7 +6954,7 @@ hash = "b794ae9aec735a127fab54c3a904694c9e7cbee4dfdaec2d98b55b2123133954"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_arcanist_staffs.js"
-hash = "a00a9e920bb929152274a4e950af5538a8a44b5c2047c485947991fce1bc167b"
+hash = "9de558fb068c281076124fbe8fed5f28620708860620c214573e1955debc868e"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_boss_medals.js"
@@ -7094,7 +7110,7 @@ hash = "c1f3656bba569b3be861f00553d6bea99fde1f91e910983ec5e4766e30c59daf"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_star_mark.js"
-hash = "e4c240f1484d6e6556c70d19c07cc4fb94e741063812ba51c15a4e261f2169b1"
+hash = "028f1a82094d0555c33457f30ae9219952187f325ccc18a7b8cca151f9630ac2"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_stolen_arms.js"
