@@ -100,8 +100,7 @@ function svLetGo(mc) {
 function svButton(button, action) {
   const mc = SV_MC.getInstance()
   if (!mc.options.keyAttack.matchesMouse(button)) return false
-  const blade = sxButton(mc, action)          // eg_star_mark_blade.js
-  if (blade !== null) return blade
+  if (action === 1 && sxIsOut(mc)) return true          // eg_star_mark_blade.js
   if (action === 0) {
     if (!svHeld) return false
     svLetGo(mc)

@@ -1,4 +1,4 @@
-// Expedition Guild: the button and the looks of 元素刃
+// Expedition Guild: the key and the looks of 元素刃
 //
 // What it is: startup_scripts/eg_star_mark.js. Rules:
 // server_scripts/eg_star_mark_blade.js. Drawing helpers (sv...):
@@ -22,7 +22,14 @@
 // eg_arcanist_staffs.js has its own blade (SX_BLADES). The others the guild hands
 // out have that of 啟明, and in first person are not to be seen while it is out.
 //
-// Sources: playerAnimator layers as in eg_vanguard_forms_pose.js;
+// The arms follow the blade (Project Maintainer, 2026-12-28: they did not, with
+// poses of their own). sxArms works them out of the same angles the blade is
+// drawn from, in every frame: the hand that holds it points along it, the other
+// reaches for the shaft, the shoulders turn. The animation file only holds the
+// arms still under that.
+//
+// Sources: playerAnimator layers as in eg_vanguard_forms_pose.js, turned on top
+// of the animation as in eg_thunder_bow_aim.js (AdjustmentModifier);
 // ViewportEvent$ComputeCameraAngles as in eg_repair_bench_scene.js,
 // getRoll / setRoll / getPitch / setPitch (forge 47.4.10).
 
@@ -31,6 +38,10 @@ const SX_ACCESS = Java.loadClass('dev.kosmx.playerAnim.minecraftApi.PlayerAnimat
 const SX_REGISTRY = Java.loadClass('dev.kosmx.playerAnim.minecraftApi.PlayerAnimationRegistry')
 const SX_LAYER = Java.loadClass('dev.kosmx.playerAnim.api.layered.ModifierLayer')
 const SX_PLAYER = Java.loadClass('dev.kosmx.playerAnim.api.layered.KeyframeAnimationPlayer')
+const SX_ADJUST = Java.loadClass('dev.kosmx.playerAnim.api.layered.modifier.AdjustmentModifier')
+const SX_PART = Java.loadClass('dev.kosmx.playerAnim.api.layered.modifier.AdjustmentModifier$PartModifier')
+const SX_VEC = Java.loadClass('dev.kosmx.playerAnim.core.util.Vec3f')
+const SX_OPTIONAL = Java.loadClass('java.util.Optional')
 const SX_RL = Java.loadClass('net.minecraft.resources.ResourceLocation')
 const SX_WEAK = Java.loadClass('java.util.WeakHashMap')
 const SX_PRIORITY = 2060
@@ -79,6 +90,13 @@ const SX_TURN = { up: [44, 60], before: 104, low: [-112, 32], back: [118, -20] }
 // In one's own eyes it stays in front, or it would unfold out of sight, and its
 // lower end would swing across the crosshair.
 const SX_OWN = { up: [34, 80], before: 62, low: [-66, 24], back: [70, -16] }
+const SX_REST = [90, 90]                // upright again, as it is held without the blade
+const SX_AWAY = 5                       // ticks from the last of the blade until the staff is back in the hand
+// How the arms go with it. The wrist does the last quarter of a swing, or the arm
+// would go through the chest. raised: right, up and ahead of the arm while it
+// fills. hand, second: from the shoulder to the hand, from there to the other one
+// on the shaft, in sixteenths of a block.
+const SX_ARM = { follow: 0.76, off: 3, lift: 0.5, raised: [0.25, 0.88, 0.4], down: 1.5, up: 5, twist: 0.45, most: 0.8, hand: 9, second: 4 }
 const SX_CUT = 3                        // ticks a cut takes
 const SX_ARC = 11                       // ticks its light stays
 const SX_BOOM = 22                      // ticks the dust stays
@@ -96,37 +114,110 @@ let sxBooms = []                        // { p, born, stars, wide, dust, streaks
 let sxShake = 0
 let sxHeld = false
 
-// ---- the button. null: not for the blade
+// ---- the key, from eg_class_skill.js in every tick. pressed: since the last one
 function sxAsk(mc, down) {
   sxHeld = down
   if (mc.player) mc.player.sendData('egsf_blade', { down: down })
 }
 
-function sxButton(mc, action) {
-  if (action === 0) {
-    if (!sxHeld) return null
-    sxAsk(mc, false)
-    return true
-  }
-  if (action !== 1 || !mc.player || mc.screen) return null
-  if (sxBlades[mc.player.getId()]) return true
-  if (!mc.options.keyShift.isDown() || !svReady(mc)) return null
-  sxAsk(mc, true)
-  return true
+// Not from the back of something: the same key takes a dragon down.
+function sxKey(mc, pressed, down) {
+  if (pressed && !sxHeld && !sxBlades[mc.player.getId()] && !mc.player.isPassenger() && svReady(mc)) sxAsk(mc, true)
+  if (sxHeld && !down) sxAsk(mc, false)
 }
 
+function sxIsOut(mc) { return !!mc.player && !!sxBlades[mc.player.getId()] }
+
 // ---- the arms
+function sxLayer(id) {
+  const layer = new SX_LAYER()
+  layer.addModifierLast(new SX_ADJUST(part => sxPart(id, String(part))))
+  return layer
+}
+
 function sxPose(player, name) {
   const stack = SX_ACCESS.getPlayerAnimLayer(player)
   let layer = sxLayers.get(stack)
   if (!layer) {
     if (!name) return
-    layer = new SX_LAYER()
+    layer = sxLayer(player.getId())
     stack.addAnimLayer(SX_PRIORITY, layer)
     sxLayers.put(stack, layer)
   }
   const animation = name ? SX_REGISTRY.getAnimation(new SX_RL('egsf:' + name)) : null
   layer.setAnimation(animation ? new SX_PLAYER(animation) : null)
+}
+
+// ---- the arms with the blade
+// Pitch and yaw that point a hanging arm along v (scripts/art/build_thunder_bow.py).
+function sxReach(v) {
+  const size = Math.max(0.00001, Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]))
+  return [-Math.acos(Math.max(-1, Math.min(1, v[1] / size))), Math.atan2(-v[0], -v[2])]
+}
+
+// From right, up, ahead of the look to the model: x to its left, y down, z back.
+function sxToModel(frame, turned, v) {
+  const a = turned * 0.0174533
+  const w = [0, 1, 2].map(i => frame.right[i] * v[0] + frame.up[i] * v[1] + frame.ahead[i] * v[2])
+  return [w[0] * Math.cos(a) + w[2] * Math.sin(a), -w[1], w[0] * Math.sin(a) - w[2] * Math.cos(a)]
+}
+
+function sxAlong(turn) {
+  const a = turn[0] * 0.0174533
+  const b = turn[1] * 0.0174533
+  return [Math.sin(a) * Math.cos(b), Math.sin(a) * Math.sin(b), Math.cos(a)]
+}
+
+// Every part that moves, as [rotation, offset], at this moment.
+function sxArms(player, blade, partial) {
+  const now = svClock + partial
+  const frame = sxFrame(player, partial)
+  const turned = bmTurned(player, partial)
+  const left = String(player.getMainArm()) === 'LEFT'
+  const turn = sxTurn(blade, now, SX_TURN)
+  const swung = sxAlong([turn[0] * SX_ARM.follow + SX_ARM.off, turn[1]])
+  swung[1] *= SX_ARM.lift                                // or it is before the face
+  const high = blade.cut < 0 ? 1 : Math.max(0, 1 - (now - blade.cut) / SX_ARM.down)
+  const arm = sxUnit(sxToModel(frame, turned, sxUnit([0, 1, 2].map(i => swung[i] * (1 - high) + SX_ARM.raised[i] * high))))
+  const staff = sxToModel(frame, turned, sxAlong(turn))
+  const main = sxReach(arm)
+  const twist = Math.max(-SX_ARM.most, Math.min(SX_ARM.most, main[1] * SX_ARM.twist))
+  const c = Math.cos(twist) * 5
+  const s = Math.sin(twist) * 5
+  const rightAt = [-c, s]
+  const leftAt = [c, -s]
+  const from = left ? leftAt : rightAt
+  const to = left ? rightAt : leftAt
+  const shaft = [from[0] + arm[0] * SX_ARM.hand + staff[0] * SX_ARM.second - to[0], arm[1] * SX_ARM.hand + staff[1] * SX_ARM.second, from[1] + arm[2] * SX_ARM.hand + staff[2] * SX_ARM.second - to[1]]
+  shaft[2] = Math.min(shaft[2], -3)                     // before the chest, not through it
+  const other = sxReach(shaft)
+  const k = flSmooth(now - blade.born, 0, SX_ARM.up) * (blade.gone < 0 ? 1 : Math.max(0, 1 - (now - blade.gone) / SX_AWAY))
+  const right = left ? other : main
+  const second = left ? main : other
+  return {
+    torso: [[0, twist * k, 0], [0, 0, 0]],
+    rightArm: [[right[0] * k, right[1] * k, 0], [(rightAt[0] + 5) * k, 0, rightAt[1] * k]],
+    leftArm: [[second[0] * k, second[1] * k, 0], [(leftAt[0] - 5) * k, 0, leftAt[1] * k]]
+  }
+}
+
+function sxFind(id, blade, part) {
+  const mc = SV_MC.getInstance()
+  const partial = mc.getFrameTime()
+  const player = mc.level.getEntity(id)
+  if (!player) return null
+  if (!blade.arms || blade.armsAt !== svClock + partial) {          // asked many times a frame
+    blade.arms = sxArms(player, blade, partial)
+    blade.armsAt = svClock + partial
+  }
+  return blade.arms[part]
+}
+
+function sxPart(id, part) {
+  const blade = sxBlades[id]
+  let p = null
+  if (blade && (part === 'torso' || part === 'rightArm' || part === 'leftArm')) svTry(() => { p = sxFind(id, blade, part) })
+  return p ? SX_OPTIONAL.of(new SX_PART(new SX_VEC(p[0][0], p[0][1], p[0][2]), new SX_VEC(p[1][0], p[1][1], p[1][2]))) : SX_OPTIONAL.empty()
 }
 
 // ---- where the blade is
@@ -178,10 +269,16 @@ function sxSwing(t, w) {
   return sxMix([w.low[0] - 10, w.back[1]], w.back, (t - second) / SX_CUT)
 }
 
+// The same for all its time, from being raised to being put away.
+function sxTurn(blade, now, w) {
+  const turn = blade.cut >= 0 ? sxSwing(now - blade.cut, w) : [w.up[0] + Math.sin(now * 2.3) * 0.35, w.up[1]]
+  return blade.gone < 0 ? turn : sxMix(turn, SX_REST, flSmooth(now - blade.gone, 0, SX_AWAY))
+}
+
 // How far everything is out, 0 to 1: the circle, the length, the width.
 function sxOut(blade, now) {
   const age = now - blade.born
-  const fold = blade.gone >= 0 ? (now - blade.gone) / 5 : blade.cut >= 0 ? (now - blade.cut - SX.over + SX_UNFOLD.fold) / SX_UNFOLD.fold : 0
+  const fold = blade.cut >= 0 ? (now - blade.cut - SX.over + SX_UNFOLD.fold) / SX_UNFOLD.fold : blade.gone >= 0 ? (now - blade.gone) / SX_AWAY : 0
   const left = 1 - Math.max(0, Math.min(1, fold))
   const filled = Math.min(1, age / SX.charge)
   return {
@@ -204,8 +301,7 @@ function sxCross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] *
 // Where the blade points, its broad side and its thin side. While it is raised it
 // shows its face to the camera; a cut turns the edge into the cut.
 function sxAxes(at, frame, blade, now) {
-  const w = frame.own ? SX_OWN : SX_TURN
-  const turn = blade.cut >= 0 ? sxSwing(now - blade.cut, w) : [w.up[0] + Math.sin(now * 2.3) * 0.35, w.up[1]]
+  const turn = sxTurn(blade, now, frame.own ? SX_OWN : SX_TURN)
   const tip = sxAt(frame, turn[0], turn[1], 1)
   const on = sxAt(frame, turn[0] + 1, turn[1], 1)
   const up = sxUnit([0, 1, 2].map(i => tip[i] - frame.at[i]))
@@ -586,16 +682,10 @@ function sxNews(mc, data) {
   const player = mc.level.getEntity(from)
   if (op === 'blade') {
     sxBlades[from] = { born: svClock, cut: -1, gone: -1 }
-    if (player) sxPose(player, 'element_blade_charge')
+    if (player) sxPose(player, 'element_blade')
   }
-  if (op === 'cut' && sxBlades[from]) {
-    sxBlades[from].cut = svClock
-    if (player) sxPose(player, 'element_blade_cut')
-  }
-  if (op === 'sheathe' && sxBlades[from]) {
-    sxBlades[from].gone = svClock
-    if (sxBlades[from].cut < 0 && player) sxPose(player, '')
-  }
+  if (op === 'cut' && sxBlades[from]) sxBlades[from].cut = svClock
+  if (op === 'sheathe' && sxBlades[from]) sxBlades[from].gone = svClock
   if (op === 'struck') {
     sxStruck(String(data.getString('ids')).split(',').map(n => Number(n)))
     if (mine) sxShake = 2.6
@@ -608,7 +698,10 @@ function sxTickBlade(id) {
   const blade = sxBlades[id]
   const age = svClock - blade.cut
   if (blade.cut >= 0) SX.cuts.forEach((tick, k) => { if (age === tick - 1) sxCutAt(id, k) })
-  if (blade.gone >= 0 ? svClock - blade.gone > 5 : svClock - blade.born > 200) delete sxBlades[id]
+  if (blade.gone >= 0 ? svClock - blade.gone <= SX_AWAY : svClock - blade.born <= 200) return
+  delete sxBlades[id]
+  const player = SV_MC.getInstance().level.getEntity(Number(id))
+  if (player) sxPose(player, '')
 }
 
 function sxTick(mc) {

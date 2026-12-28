@@ -12,6 +12,7 @@
 // - Changing the item, dying or casting ends it; the mana is gone.
 
 const SB = global.EG_STARMARK.blade
+const SB_CLOCK = Java.loadClass('net.minecraft.world.item.Items').AMETHYST_SHARD     // the picture of eg_class_skill.js; its grey is the wait
 const sbBlades = {}     // player uuid -> { player, chapter, ticks, free, cut, spent, budget }
 const sbBlooms = []     // { player, mob, level, x, y, z, at, damage, stars }
 const sbRest = {}       // player uuid -> tick from which it can be drawn again
@@ -20,7 +21,7 @@ let sbTicks = 0
 function sbStart(player) {
   const uuid = String(player.getStringUuid())
   const chapter = stStaff(player)
-  if (!chapter || sbBlades[uuid] || !player.isAlive()) return
+  if (!chapter || sbBlades[uuid] || !player.isAlive() || player.isPassenger()) return
   const magic = ST_MAGIC.getPlayerMagicData(player)
   if (magic.isCasting()) return
   if (sbRest[uuid] && sbTicks < sbRest[uuid]) {
@@ -119,6 +120,7 @@ function sbEnd(uuid) {
   if (blade.cut < 0) sbHush(blade.player)
   delete sbBlades[uuid]
   sbRest[uuid] = sbTicks + SB.rest
+  blade.player.getCooldowns().addCooldown(SB_CLOCK, SB.rest)
   stTell(blade.player, { op: 'sheathe' })
 }
 

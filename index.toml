@@ -98,7 +98,7 @@ hash = "46996c759015fe863abc8d11543461fc7fce1a0636e354764ff86fc36c54361e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/2.snbt"
-hash = "1baa96451ad955b4a69c739abfd3bf96eb943c4712b83bdd099853326209a9c2"
+hash = "b2f3a450cb5fd210a12344fffcefeaaa19170c59da6538c232ad11253374da14"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
@@ -362,11 +362,11 @@ hash = "6ec8cf1175afb18e8c3dbe25e806c8e50dc4c6f118acfd255e793fc5b45c604e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "d23c865d165c72f26aab83c317e202465ed123272baa8a23d98466441e0f4399"
+hash = "d5f0135158cc93fe2e17b81371c1e08706bcc7bf2645f7b06780d875c8afa498"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "cb1901f4012a59a025072164524e7323457b1d82905949baeb95682545620f2f"
+hash = "9d77206ee3b98fa59def6486edec03a65836fbb23f8b1a9f6d8dfd2ec6ebd3f5"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_counter_appraisal_model.json"
@@ -3017,12 +3017,8 @@ file = "kubejs/assets/egsf/models/item/winter_staff/winter_light.obj"
 hash = "ca5f4991201b6dad8e04c58639a1292cb0f2f2bca9aa3c146da98ccfba7f5784"
 
 [[files]]
-file = "kubejs/assets/egsf/player_animation/element_blade_charge.json"
-hash = "579122ab355fb92bc787b2d923140f7f548875cb85acb44cde7e1dc1613a489f"
-
-[[files]]
-file = "kubejs/assets/egsf/player_animation/element_blade_cut.json"
-hash = "1cf9827e59c706b9481f2bf25ae49aedb3770fccbed6b69da639c674fbf0e6b5"
+file = "kubejs/assets/egsf/player_animation/element_blade.json"
+hash = "161583d42b22f6ed7edda0341c49290c99da2e176602ce2278786044bf36e55d"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/repair_hammer.json"
@@ -5022,7 +5018,7 @@ hash = "c4c64df6bf41f7162d43af0a14af8476bded4fe8162912089e4e7e94575ce27f"
 
 [[files]]
 file = "kubejs/client_scripts/eg_arcanist_staff_tooltip.js"
-hash = "b6efad36e46e864336f88259736d6d7b38b955fc8001a3c5835eed54dfd7f1eb"
+hash = "4cd70044eb7a9d5c9cee05bcd6fb5bd569f76d3a78f5d8cf66aa25931e2334fb"
 
 [[files]]
 file = "kubejs/client_scripts/eg_broken_staff.js"
@@ -5046,7 +5042,7 @@ hash = "3e68be2c1422be22c5248e0a74d11a6eccdd123ae2df7c8d7c4e47d4b4533284"
 
 [[files]]
 file = "kubejs/client_scripts/eg_class_skill.js"
-hash = "1e014797e8c4b6392442285ae2bb11e479ff1169858b0500abf380f20656cd33"
+hash = "f80c8291de71bf11a9633d740ff5121fe5073f38f380e4eb312bee4c05826aad"
 
 [[files]]
 file = "kubejs/client_scripts/eg_clockwork_core_jei.js"
@@ -5114,11 +5110,11 @@ hash = "4f44c0ad3a7e9cf1543767a62964bcae97a1616e0b549bc33a36fe9bec82cfd6"
 
 [[files]]
 file = "kubejs/client_scripts/eg_star_mark.js"
-hash = "2341d78b48c5a805832c4abf04e42554f23138285680cc548b59ec3b9920121c"
+hash = "93f7d2aa56c94b1ddd61b262a9cb42f30e3d1e3fade0d2529abf4449fabd838d"
 
 [[files]]
 file = "kubejs/client_scripts/eg_star_mark_blade.js"
-hash = "6f01d145799307e4caa54b5a63dcfe6f49580dac0f02388434a75acfa2365ab9"
+hash = "4be7b6d98246a46af7200b7272843c9b1f61e1aa61c17e3a60733e51a24aea55"
 
 [[files]]
 file = "kubejs/client_scripts/eg_story_tooltip.js"
@@ -6906,7 +6902,7 @@ hash = "5d26ca732b5d170ab6498abd1678526b7f9541af1befb5ff1ad2036f20f4dfd9"
 
 [[files]]
 file = "kubejs/server_scripts/eg_star_mark_blade.js"
-hash = "c24bce747c1072694fd7f0447219a44f6b1a3f5a9422c79b46cbdf8e1e5e3b10"
+hash = "85a5c6cb3d3be4618cabf9490f6af157e21bf4dbddaef283b7079564cea3525d"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stolen_arms.js"
@@ -7134,7 +7130,7 @@ hash = "c1f3656bba569b3be861f00553d6bea99fde1f91e910983ec5e4766e30c59daf"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_star_mark.js"
-hash = "028f1a82094d0555c33457f30ae9219952187f325ccc18a7b8cca151f9630ac2"
+hash = "a658cefbf85cdd421df3e2434ce011ca3c530992c00942d276cd36f62a513844"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_stolen_arms.js"
