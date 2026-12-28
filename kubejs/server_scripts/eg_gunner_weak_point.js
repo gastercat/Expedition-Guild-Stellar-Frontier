@@ -1,5 +1,12 @@
 // Expedition Guild: Gunner weak point mark
 //
+// Aiming (Project Maintainer, 2026-12-28, after the playtest: nobody changes to
+// a spyglass in the middle of a fight): a Gunner who aims a gun, or draws a bow,
+// at the same mob for AIM_TICKS marks it. It is weaker than the sweep below, about
+// four tenths of what a sweep used without a pause gives a team against 20 armor,
+// because it will be on all the time. Both share the cooldown of the spyglass.
+// The spyglass is no longer handed out, but still works.
+//
 // A Gunner (eg.class.gunner) who looks through a spyglass sweeps it over the
 // mobs they want to mark, up to MARK_RANGE blocks away. Each mob the
 // crosshair passes over is marked: it glows for the whole team, loses
@@ -56,8 +63,23 @@ const MARK_MODIFIER_ID = 'eg_gunner_weak_point'
 const SWEEP_TICKS = 3 * 20        // from the first mob marked
 const SWEEP_BASE_TARGETS = 3      // +1 per guild tier
 const SWEEP_CHECK_TICKS = 2       // ray trace every 2 ticks while sweeping
+const AIM = {
+  ticks: 16,                      // on the same mob
+  slip: 6,                        // may be off it for this long
+  range: 64,
+  seconds: 8,
+  cooldown: 16 * 20,
+  cut: 0.2,                       // -20% armor
+  base: 0.06,                     // +6% damage taken, +2% per guild tier
+  perTier: 0.02
+}
+// IGunOperator: fromLivingEntity, getSynIsAiming (tacz 1.2.0-hotfix, javap).
+const MARK_OPERATOR = Java.loadClass('com.tacz.guns.api.entity.IGunOperator')
+const MARK_GUN = 'tacz:modern_kinetic_gun'
+const markAims = {}               // player UUID -> { mob, ticks, slip }
 
-// Mob UUID -> mark number, so an older mark's timer does not end a newer one.
+// Mob UUID -> { number, bonus }, so an older mark's timer does not end a newer one
+// and a weak mark does not take the place of a strong one.
 const markTokens = {}
 let markCounter = 0
 let markLogged = false
@@ -66,8 +88,8 @@ let markLogged = false
 // { item, tier, max, marked: { mobUuid: true }, count, names: [], firstTick }
 const markSweeps = {}
 
-function markTargetOf(player) {
-  const hit = player.rayTrace(MARK_RANGE, false)
+function markTargetOf(player, range) {
+  const hit = player.rayTrace(range, false)
   const entity = hit ? hit.entity : null
   if (!entity || !entity.isLiving() || !entity.isAlive() || entity.isPlayer()) return null
   return entity
@@ -78,18 +100,18 @@ function markActionbar(player, text, color) {
   player.getServer().runCommand(`title ${name} actionbar ${JSON.stringify({ text: text, color: color })}`)
 }
 
-function applyMark(mob, bonus) {
+function applyMark(mob, bonus, cut, seconds) {
   const server = mob.getServer()
   const mobUuid = String(mob.getStringUuid())
   markCounter++
   const token = markCounter
-  markTokens[mobUuid] = token
+  markTokens[mobUuid] = { number: token, bonus: bonus }
   mob.removeAttribute('minecraft:generic.armor', MARK_MODIFIER_ID)
-  mob.modifyAttribute('minecraft:generic.armor', MARK_MODIFIER_ID, -MARK_ARMOR_CUT, 'multiply_total')
+  mob.modifyAttribute('minecraft:generic.armor', MARK_MODIFIER_ID, -cut, 'multiply_total')
   if (global.EG_WEAK_POINT) global.EG_WEAK_POINT.put(mob, bonus)
-  server.runCommand(`effect give ${mobUuid} minecraft:glowing ${MARK_SECONDS} 0 true`)
-  server.scheduleInTicks(MARK_SECONDS * 20, () => {
-    if (markTokens[mobUuid] !== token) return
+  server.runCommand(`effect give ${mobUuid} minecraft:glowing ${seconds} 0 true`)
+  server.scheduleInTicks(seconds * 20, () => {
+    if (!markTokens[mobUuid] || markTokens[mobUuid].number !== token) return
     delete markTokens[mobUuid]
     if (global.EG_WEAK_POINT) global.EG_WEAK_POINT.remove(mob)
     if (mob.isAlive()) mob.removeAttribute('minecraft:generic.armor', MARK_MODIFIER_ID)
@@ -134,17 +156,63 @@ function sweepTick(player) {
     return
   }
   if (now % SWEEP_CHECK_TICKS !== 0) return
-  const mob = markTargetOf(player)
+  const mob = markTargetOf(player, MARK_RANGE)
   if (!mob) return
   const mobUuid = String(mob.getStringUuid())
   if (sweep.marked[mobUuid]) return
   sweep.marked[mobUuid] = true
   sweep.count++
   if (sweep.firstTick < 0) sweep.firstTick = now
-  applyMark(mob, MARK_VULN_BASE + MARK_VULN_PER_TIER * sweep.tier)
+  applyMark(mob, MARK_VULN_BASE + MARK_VULN_PER_TIER * sweep.tier, MARK_ARMOR_CUT, MARK_SECONDS)
   const name = player.getProfile().getName()
   markActionbar(player, `弱點標記 ${sweep.count}/${sweep.max}：${mob.getName().getString()}`, 'aqua')
   player.getServer().runCommand(`execute at ${name} run playsound minecraft:entity.arrow.hit_player player ${name} ~ ~ ~ 1 ${(1.2 + 0.1 * sweep.count).toFixed(1)}`)
+}
+
+// ---- by aiming
+function markAiming(player) {
+  const held = player.getMainHandItem()
+  if (String(held.getId()) === MARK_GUN) return MARK_OPERATOR.fromLivingEntity(player).getSynIsAiming()
+  return player.isUsingItem() && String(player.getUseItem().getUseAnimation()) === 'BOW'
+}
+
+function markReady(player) {
+  return player.stages.has(MARK_STAGE) && !player.isSpectator() && !player.getCooldowns().isOnCooldown(Item.of(MARK_ITEM).getItem())
+}
+
+// Cheap questions first: this is asked for everybody, ten times a second.
+function aimTick(player) {
+  const key = String(player.getStringUuid())
+  if (player.getServer().getTickCount() % SWEEP_CHECK_TICKS !== 0) return
+  if (!markAiming(player) || !markReady(player)) {
+    delete markAims[key]
+    return
+  }
+  const mob = markTargetOf(player, AIM.range)
+  const aim = markAims[key]
+  if (!mob) {
+    if (aim && (aim.slip += SWEEP_CHECK_TICKS) > AIM.slip) delete markAims[key]
+    return
+  }
+  const uuid = String(mob.getStringUuid())
+  if (!aim || aim.mob !== uuid) {
+    markAims[key] = { mob: uuid, ticks: 0, slip: 0 }
+    return
+  }
+  aim.slip = 0
+  aim.ticks += SWEEP_CHECK_TICKS
+  if (aim.ticks >= AIM.ticks) aimMark(player, key, mob, uuid)
+}
+
+function aimMark(player, key, mob, uuid) {
+  const bonus = AIM.base + AIM.perTier * Math.min(diffPlayerTier(player), 5)
+  delete markAims[key]
+  // somebody else's mark is on it, as good or better: keep one's own for later
+  if (markTokens[uuid] && markTokens[uuid].bonus >= bonus) return
+  applyMark(mob, bonus, AIM.cut, AIM.seconds)
+  player.getCooldowns().addCooldown(Item.of(MARK_ITEM).getItem(), AIM.cooldown)
+  markActionbar(player, `弱點標記：護甲 -${Math.round(AIM.cut * 100)}%、受到傷害 +${Math.round(bonus * 100)}%，${AIM.seconds} 秒`, 'aqua')
+  player.getServer().runCommandSilent(`execute as ${key} at @s run playsound minecraft:entity.arrow.hit_player player @s ~ ~ ~ 0.8 1.6`)
 }
 
 function handleSpyglass(event) {
@@ -167,6 +235,7 @@ ItemEvents.rightClicked(MARK_ITEM, event => {
 PlayerEvents.tick(event => {
   try {
     sweepTick(event.player)
+    aimTick(event.player)
   } catch (e) {
     console.error(`[Expedition Guild] Gunner weak point sweep error: ${e}`)
   }

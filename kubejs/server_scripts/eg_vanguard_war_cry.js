@@ -5,6 +5,14 @@
 // Taunted mobs glow for the same time so the whole team can see them. Players
 // within RALLY_RADIUS, the Vanguard included, get Regeneration II for
 // RALLY_SECONDS (decided 2026-12-05 with the 12-block taunt and 12 s cooldown).
+//
+// Since 2026-12-28 it belongs to the class and not to the horn: a key does it with
+// the weapon in hand (Project Maintainer, after the playtest: nobody puts the
+// weapon away in the middle of a fight). startup_scripts/eg_class_skill.js has
+// the key, client_scripts/eg_class_skill.js sends egsf_war_cry. Blowing the horn
+// still works. Both share the cooldown of the horn, which the client knows by
+// itself, so the picture beside the hotbar needs nothing from here.
+//
 // The goat horn is the Vanguard's war horn from the Ch1 registration quest; any
 // goat horn works, but only a Vanguard taunts with it. Its name, rarity and
 // tooltip come from kubejs/startup_scripts/eg_class_item_rarity.js,
@@ -265,6 +273,24 @@ function onServerTick() {
     console.error(`[Expedition Guild] War cry hold failed, taunts cleared: ${e}`)
   }
 }
+
+// The key. All is asked again here: the client may send what it likes.
+function warCryByKey(player) {
+  const horn = Item.of(WAR_CRY_ITEM).getItem()
+  if (!player.isAlive() || player.isSpectator() || !player.stages.has(WAR_CRY_STAGE) || player.getCooldowns().isOnCooldown(horn)) return
+  player.getCooldowns().addCooldown(horn, COOLDOWN_TICKS)
+  // the horn the class hands out: minecraft:yell_goat_horn
+  player.getServer().runCommandSilent(`execute as ${player.getStringUuid()} at @s run playsound minecraft:item.goat_horn.sound.6 player @a[distance=..48] ~ ~ ~ 3 1`)
+  warCry(player, horn)
+}
+
+NetworkEvents.dataReceived('egsf_war_cry', event => {
+  try {
+    warCryByKey(event.player)
+  } catch (e) {
+    console.error(`[Expedition Guild] War cry by key failed: ${e}`)
+  }
+})
 
 ItemEvents.rightClicked(WAR_CRY_ITEM, event => onWarHorn(event))
 ServerEvents.tick(event => onServerTick())

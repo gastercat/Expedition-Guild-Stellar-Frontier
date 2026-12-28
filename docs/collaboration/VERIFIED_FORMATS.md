@@ -944,6 +944,7 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 方塊可以用 Forge 的 OBJ（2026-12-28 雲端 client 確認，`guild_repair_bench_model.json`）：模型 json 同時寫 `"parent": "minecraft:block/block"` 與 `"loader": "forge:obj"`，物品圖示就有原版方塊的角度。`.mtl` 的 `Ka` 在方塊上一樣是自己的亮度。
 - 在 client 找附近的某種方塊：`LevelChunkSection.maybeHas` 先篩，`getStates().count` 數有幾個，數量變了才逐格讀。Rhino 逐格讀一個 section 要十幾毫秒，每秒一次會頓。
 - 鏡頭移走時要藏起 TaCZ 的槍：取消 `RenderHandEvent` 沒用，在 `com.tacz.guns.api.client.event.BeforeRenderHandEvent` 把 `getPoseStack()` 推到鏡頭後面（2026-12-28 雲端 client 確認，`eg_repair_bench_scene.js`）。
+- 在 HUD 顯示物品冷卻：`graphics.renderItem(stack, x, y)` 之後 `graphics.renderItemDecorations(mc.font, stack, x, y)`，會自動畫出玩家自己那個物品的冷卻灰底，不用 server 另外送（2026-12-28 雲端 client 確認，`eg_class_skill.js`）。TaCZ 有沒有在瞄準：server 端 `IGunOperator.fromLivingEntity(player).getSynIsAiming()`。
 - 一行以 `[` 開頭時，上一行要有分號，不然會接成同一句（`push(...)[...]`），錯誤訊息是 `Cannot call method "forEach" of undefined`。
 - 動態貼圖直向排列影格，旁邊放 `.png.mcmeta`。單格邊長用 16 的倍數，否則整個方塊圖集的 mipmap 等級會被拉低。
 - client 粒子：`level.spawnParticles(options, false, x, y, z, vx, vy, vz, 0, 1)`，數量寫 0 會放一顆帶速度的粒子。自訂顏色用 `DustParticleOptions`、`DustColorTransitionOptions` 加 `org.joml.Vector3f`。`end_rod` 近看是很大的白色方塊，不適合放在小模型旁邊。
