@@ -1,16 +1,23 @@
 """Builds the guild repair bench and the upgrade altar: one frame, two tops.
-    python3 scripts/art/build_guild_benches.py <folder>
+    python3 scripts/art/build_guild_benches.py <folder> [--ship]
 Writes <name>.obj/.mtl/.png of both and the pictures bench_view.png,
-altar_view.png and pair_view.png. Needs numpy and Pillow.
+altar_view.png and pair_view.png. --ship puts the files of the game into
+kubejs/assets/egsf. Needs numpy and Pillow.
+
+The blocks are Forge OBJ models. What floats over the altar moves, so it is not
+in its model: kubejs/client_scripts/eg_upgrade_altar.js draws it, with the
+picture float_paint() makes (textures/effect/upgrade_altar.png). idle() shows
+the same thing for the preview; keep the two in step.
 
 Designs: .claude/art-briefs/upgrade_altar (rena, 2026-12-28): altar E, bench B.
 The waist is not theirs: the Project Maintainer asked for a sloped one, broad at
 the foot, as on Iron's Spells' scroll forge. Only that idea is taken from it.
 
 Units are a sixteenth of a block, the middle of the block at x = z = 0, the
-floor at y = 0, the front at +z. The table is TOP high: the weapon lies there
+floor at y = 0, the front at +z (turned to north, -z, in the game's files). The table is TOP high: the weapon lies there
 when it is repaired (kubejs/server_scripts/eg_guild_repair.js, RB_SCENE).
 """
+import json
 import sys
 from math import atan2, cos, degrees, pi, radians, sin
 from pathlib import Path
@@ -348,7 +355,7 @@ def float_paint():
     im = np.zeros((FLOAT, FLOAT, 4))
     y, x = np.mgrid[:FLOAT, :FLOAT] + .5
     r, a = np.hypot(x - 64, y - 64) / 64, np.arctan2(y - 64, x - 64)         # top left: the ring from above
-    line = np.exp(-((r - .93) / .022) ** 2) + .7 * np.exp(-((r - .8) / .01) ** 2)
+    line = np.exp(-((r - .93) / .036) ** 2) + .7 * np.exp(-((r - .8) / .01) ** 2)
     step = (a / (2 * pi) * 60) % 1 - .5
     line += .8 * ((r > .8) & (r < (np.where(np.floor(a / (2 * pi) * 60) % 5 == 0, .92, .86))) & (np.abs(step) * r < .1))
     ring = (r < 1) & (x < 128) & (y < 128)
@@ -406,7 +413,7 @@ def crystal(tips, dip, box=(1, 129, 126, 126), o=(0, 0, 0)):
                     p = np.array([mid, e[i], side, side])
                     n = np.cross(p[1] - p[0], p[2] - p[0])
                     n = n / np.linalg.norm(n) * (1 if n @ p.mean(0) > 0 else -1)
-                    deep = ((sx > 0) + (sz > 0) + (sy > 0) + (i > j)) % 2 * w * .5
+                    deep = ((sx > 0) + (sz > 0) + (sy > 0) + (j == (i + 1) % 3)) % 2 * w * .5
                     uv = np.array([(x + deep + w * .25, y), (x + deep + w * .03, y + h), (x + deep + w * .47, y + h * .1), (x + deep + w * .47, y + h * .1)]) / FLOAT
                     out.append((p + o, n, uv, False))
     return out
@@ -479,6 +486,23 @@ def sheet(path, shot, busy=None):
     out.save(path)
 
 
+def block_model(name):
+    return {'credit': 'Expedition Guild, scripts/art/build_guild_benches.py', 'parent': 'minecraft:block/block', 'loader': 'forge:obj',
+            'model': f'egsf:models/block/{name}.obj', 'flip_v': True, 'automatic_culling': False, 'render_type': 'minecraft:solid',
+            'textures': {'particle': f'egsf:block/{name}'}}
+
+
+def ship(out, names):
+    from PIL import Image
+    home = Path(__file__).parents[2] / 'kubejs/assets/egsf'
+    for name in names:
+        (home / f'models/block/{name}.obj').write_text((out / f'{name}.obj').read_text())
+        (home / f'models/block/{name}.mtl').write_text((out / f'{name}.mtl').read_text().replace(f'map_Kd {name}.png', f'map_Kd egsf:block/{name}'))
+        (home / f'models/block/{name}_model.json').write_text(json.dumps(block_model(name), indent=1) + '\n')
+        (home / f'textures/block/{name}.png').write_bytes((out / f'{name}.png').read_bytes())
+    Image.fromarray(float_paint()).save(home / 'textures/effect/upgrade_altar.png', optimize=True)
+
+
 if __name__ == '__main__':
     from PIL import Image
     out = Path(sys.argv[1])
@@ -489,7 +513,9 @@ if __name__ == '__main__':
         m.faces += top().faces
         picture, shown = painted({'body': m}, [('body',)], COLOURS, LIT, DENSITY, spill=SPILL, width=512, gloss=.55, spark=.02)
         made[name] = decorate(picture, shown), shown
-        write_obj(out, name, made[name][0], {'body': [(p / 16 + (.5, 0, .5), *rest) for p, *rest in shown['body']]}, still=('body',), by='build_guild_benches.py')
+        write_obj(out, name, made[name][0], {'body': [(p @ ry(180).T / 16 + (.5, 0, .5), ry(180) @ n, *rest) for p, n, *rest in shown['body']]}, still=('body',), by='build_guild_benches.py')
+    if '--ship' in sys.argv:
+        ship(out, made)
     work, magic, busy = picture_of(made['guild_repair_bench']), picture_of(made['guild_upgrade_altar'], idle()), picture_of(made['guild_upgrade_altar'], upgrading())
     sheet(out / 'bench_view.png', work)
     sheet(out / 'altar_view.png', magic, busy)

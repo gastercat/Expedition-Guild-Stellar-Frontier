@@ -20,7 +20,7 @@
 // startup_scripts/eg_vanguard_forms_star.js). RenderType.eyes, vertex(x, y, z,
 // r, g, b, a, u, v, overlay, light, nx, ny, nz), renderBuffers().bufferSource()
 // and endBatch are vanilla 1.20.1 (javap on the client jar). Seen in game,
-// 2026-12-23. Particles: eg_repair_bench_sparkle.js.
+// 2026-12-23. Particles: eg_upgrade_altar.js.
 // An error switches the slashes off for the session, the move goes on.
 
 const SL_MINECRAFT = Java.loadClass('net.minecraft.client.Minecraft')
