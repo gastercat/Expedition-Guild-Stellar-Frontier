@@ -3242,7 +3242,7 @@ hash = "a8928a5d92cb42b0cf5adb6b4d55dd0bd92983c0dc8c4a6cc4a478636b7353ab"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/block/guild_repair_bench.png"
-hash = "7f3bb14e5c76c31bd55416c5e1972c256686058dc0e09cfbc908db73d9b77c10"
+hash = "77821845c90b3c6cd7ecb8103ae0b8e3cd42c5df517642eae93b957b6cd5a071"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/block/guild_upgrade_altar.png"

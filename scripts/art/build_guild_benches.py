@@ -243,8 +243,6 @@ def altar():
 
 
 # ---- what cannot be modelled: painted on the texels
-MARKS = [(-.4, .3, .62, 1), (.9, -.5, .5, 1.2), (-1.6, -.7, .42, .8), (.5, 1.5, .46, 1.3), (1.9, .8, .34, 1), (-.7, -1.7, .38, .9), (-2.3, .9, .3, 1.2),
-         (1.7, -1.8, .3, 1), (-1.1, 2.1, .32, 1), (2.8, -.6, .24, 1), (.3, -2.7, .24, 1.1), (3.2, 2, .22, 1), (-3.3, -1.6, .24, .9)]
 def ridge(d, width):
     return np.exp(-(d / width) ** 2)[:, None]
 
@@ -257,10 +255,6 @@ def on_anvil(p, n, c):
     c = c * (.97 + .06 * noise(np.stack([x * .5 + z * 2.4, z * 0, x * .2], 1), 12) + .05 * noise(p * .5, 13))[:, None]
     c = c + 34 * np.exp(-(r / 2.6) ** 2)[:, None]                           # beaten bright in the middle
     c = c + 30 * (np.maximum(np.abs(x), np.abs(z)) > 6.75)[:, None]          # and on the rim
-    for x0, z0, size, long in MARKS:                                         # hammer marks: a shallow hollow, a bright far edge
-        dx, dz = x - x0, z - z0
-        d = np.hypot(dx, dz * long) / size
-        c = c - 30 * np.exp(-d ** 4)[:, None] + 40 * (np.exp(-((d - 1.12) / .22) ** 2) * np.clip((dx + dz) / size, 0, 1))[:, None]
     for k in range(15):                                                      # scratches
         a, t = k * 1.7, .35 + .9 * ((k * 5) % 7) / 7
         x0, z0 = 6.2 * sin(k * 2.1), 6.2 * cos(k * 3.7)
