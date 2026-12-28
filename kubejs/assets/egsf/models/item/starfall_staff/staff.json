@@ -1,0 +1,24 @@
+{
+ "loader": "forge:obj",
+ "model": "egsf:models/item/starfall_staff/starfall.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:solid",
+ "transform": {
+  "translation": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "textures": {
+  "particle": "egsf:item/starfall_staff/starfall"
+ },
+ "visibility": {
+  "staff": true,
+  "crystal": false,
+  "halo": false,
+  "collar": false,
+  "shards": false
+ }
+}

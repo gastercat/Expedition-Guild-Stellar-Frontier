@@ -1,6 +1,6 @@
 # Progress
 
-最後更新：2026-12-27
+最後更新：2026-12-28
 
 ## 目前版本
 
@@ -35,6 +35,7 @@
   12. **S 級武器**（[`11`](docs/design/11_EGSF_Guild_Arsenal.md) §9、§13）：銃士的墜星（#377 起）與奧術師的「蒼穹聖扉 · 緘默之翼」（#402，新增 mod God Wand）都已放進 pack，只能用指令拿，取得任務等 Ch10。斷杖在 Windows 內顯回報不會卡（60 fps 掉到約 57）；兩把的光影與多人都還沒測。
 - 2026-12-26 repo 有授權了（#404）：程式碼 MIT，自製內容 CC BY-NC-SA 4.0，別人的作品照原本的條件，分類寫在 [`NOTICE.md`](NOTICE.md)。加入別人的素材時要一起更新。
 - 銃士 Ch1–5 改發公會自己的五把槍（2026-12-27，[`11`](docs/design/11_EGSF_Guild_Arsenal.md) §11）：外觀由 Project Maintainer 看過定案，單人連本機 server 測過手持、開火、換彈、擴容彈匣與天衡的開鏡；光影、多人，以及真人從任務領槍都還沒測。
+- 奧術師 Ch1–6 改發公會自己的十二把法杖，加上星痕、引星與元素刃（2026-12-28，[`11`](docs/design/11_EGSF_Guild_Arsenal.md) §14）：外觀與手感 Project Maintainer 在遊戲內確認；Boss、多人與光影還沒測，星殞與月祈還沒有自己的技能。
 - 2026-12-23 Project Maintainer 單人試玩確認沒問題：建築兌換（#352）、Tom's Simple Storage（#353）、測路樁（#354）、晨昏連斬改成原地的 X 斬（#360）。
 - 2026-12-23 Project Maintainer 單人試玩確認沒問題：公會總部改由建築兌換發（#361）、晨昏絕響的四段節奏與刀光（#362，[`11`](docs/design/11_EGSF_Guild_Arsenal.md) §2）。多人還沒測：隊友看不看得到刀光、總部的兌換券是不是整隊只發一次。
 - 已做完、待多人測試：失竊軍械（[`11`](docs/design/11_EGSF_Guild_Arsenal.md) §5）、變形神兵與 Ch1–6 任務（`11` §2）、前期章節改善（`12` §1：Ch0 日誌、Ch3 討伐便當、五個舊任務），都由 Project Maintainer 單人試玩過。

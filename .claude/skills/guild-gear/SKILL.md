@@ -13,8 +13,8 @@ description: 新增或修改 EG:SF 公會自製的裝備（公會神裝、換色
 
 | 裝備 | 做法 | 檔案 |
 | --- | --- | --- |
-| 日冕聖裁 · 焚天（奧術師 Ch5 法杖，`egsf:corona_judgment`） | KubeJS 註冊的物品，自己的 3D 模型 | `kubejs/startup_scripts/eg_corona_staff.js`、`scripts/art/build_corona_staff.py` |
-| 霜淵聖諭 · 凜冬（奧術師 Ch6 法杖，`egsf:ice_dragonsteel_staff`） | 同上。**方塊模型的標準**，用方塊做的新武器照它（`/guild-model` 的 [`boxes.md`](../guild-model/boxes.md)） | `kubejs/startup_scripts/eg_frost_staff.js`、`scripts/art/build_frost_staff.py` |
+| 奧術師 Ch1–6 的十二把法杖（初光到星殞、凜冬、月祈） | KubeJS 註冊的物品，網格模型，零件在手上會動，每把有自己的元素刃 | `kubejs/startup_scripts/eg_arcanist_staffs.js`（一張表，新法杖加一筆）、`kubejs/client_scripts/eg_arcanist_staff_model.js`、`eg_star_mark_blade.js` 的 `SX_BLADES`、`scripts/art/arcanist_staff.py` |
+| 其中焚天（`egsf:corona_judgment`）與凜冬（`egsf:ice_dragonsteel_staff`） | 物品與數值沿用原本的檔案，只有外觀在上面那張表 | `kubejs/startup_scripts/eg_corona_staff.js`、`eg_frost_staff.js` |
 | 日冕軍令 · 貫日（銃士 Ch5 步槍，`egsf:corona_decree`） | EGSF 自己的 TaCZ 槍包，模型照設計圖自己做，借 Daffa's Arsenal 的骨骼與動作，子彈是自己的 | `tacz/egsf_armory/`、`scripts/art/build_corona_gun.py` |
 | 紫電神諭 · 霆鳴、天罰（銃士 Ch6，`egsf:thunder_assault`、`egsf:thunder_marksman`） | 同一個槍包，自己的模型與狀態機（多開配件槽），特效寫在 KubeJS | `scripts/art/build_thunder_guns.py`、`scripts/art/thunder_sounds.py`、`kubejs/server_scripts/eg_thunder_guns.js` |
 | 燼魂雙誓 · 叛焰、熔獄機樞 · 轟鳴（銃士，失竊軍械打造，`egsf:dual_mac10`、`egsf:mg3`） | 同上，材質從設計圖投影到模型上。不是神裝，沒有特效，用可重複的任務收材料打造 | `scripts/art/build_stolen_arms_guns.py`、`scripts/art/build_stolen_arms_models.py`、`scripts/build_stolen_arms.py` |

@@ -141,12 +141,16 @@ const WP_SWORD_CHAPTER = {
   'simplyswords:tempest': 6, 'simplyswords:caelestis': 6
 }
 const WP_STAFF_CHAPTER = {
+  'egsf:first_light_staff': 1,
   'irons_spellbooks:graybeard_staff': 2,
+  'egsf:daystar_staff': 2,
   'irons_spellbooks:artificer_cane': 3,
+  'egsf:star_law_staff': 3,
+  'egsf:fire_law_staff': 4, 'egsf:ice_law_staff': 4, 'egsf:thunder_law_staff': 4,
   'irons_spellbooks:pyrium_staff': 4, 'irons_spellbooks:ice_staff': 4, 'irons_spellbooks:lightning_rod': 4,
-  'egsf:corona_judgment': 5,
+  'egsf:corona_judgment': 5, 'egsf:corona_ice_staff': 5, 'egsf:corona_thunder_staff': 5,
   'egsf:soul_lantern': 5,  // the Arcanist's boss weapon (docs/design/11 §6)
-  'egsf:ice_dragonsteel_staff': 6,
+  'egsf:ice_dragonsteel_staff': 6, 'egsf:starfall_staff': 6, 'egsf:moonprayer_staff': 6,
   'egsf:prowler_turret': 6,  // the Arcanist's Ch6 boss weapon (docs/design/11 §6)
   'egsf:broken_staff': 11,  // S (docs/design/11 §13): after the last battle of Ch10
   'irons_spellbooks:blood_staff': 6  // stolen arms rare pool

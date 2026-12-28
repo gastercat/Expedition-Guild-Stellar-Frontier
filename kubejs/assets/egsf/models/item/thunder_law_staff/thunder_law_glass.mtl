@@ -1,0 +1,4 @@
+newmtl glass
+Ka 1 1 1
+Kd 1 1 1
+map_Kd egsf:item/thunder_law_staff/thunder_law_glass

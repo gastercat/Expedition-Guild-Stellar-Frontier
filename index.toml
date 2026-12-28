@@ -98,23 +98,23 @@ hash = "46996c759015fe863abc8d11543461fc7fce1a0636e354764ff86fc36c54361e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/2.snbt"
-hash = "79a6ef16aacd7bce3fe45a92487d681c831123aa366d43f35149cbd109dd7c5e"
+hash = "1baa96451ad955b4a69c739abfd3bf96eb943c4712b83bdd099853326209a9c2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "73fe48f731cfc565151e423260d44511d114bf6ae8c0abe9b013b3ee82d90e36"
+hash = "c95190b18eea3a047a030ba1df9f925df9b410b0042fe09af39b139e4b0e76a8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "8e7c2d182653ef5c61acf4f3f181cec2bfe0aad0ab393e4821aab8d53cfa6434"
+hash = "33ca9fde2f340e96005a6a9eead658ef1ab7402114d4e8866e2c90901bdb7c7c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "bb448255aaf66692bf1a0f025c286802d88015d785ed211b2ac753acb01066ab"
+hash = "c97fed9c1245c511bc7f91213774a521a74a8379ac035ecf595e5aaa02b2a3b0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "61832f024ddeb0f0ac6a8eaf45b15e5e7ace4d003ca8e3fb64fc32439c31ac81"
+hash = "dfa414a80e586bd09a955cb678c9c5bac850c76920860ab12f0aaf1d4bdcfc35"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
@@ -134,7 +134,7 @@ hash = "42c3e139d5f435a58524ad19e546d121a485006b4b7cd72e2a01304d5c93c7e2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/class_issue.snbt"
-hash = "c4525db4b78b1f95a13a1d3ffa2ea1ee76e70cb01a64671b2419a7571d3e8b90"
+hash = "a16729cb7470716ff4ae443315a9c05f36f2d4860e1baef3659ed7824b2440f5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/codex.snbt"
@@ -246,7 +246,7 @@ hash = "8cc4e22e686bb0dff9f03c309d599b72b3d53fdb5bd47052fc5a143505039e3b"
 
 [[files]]
 file = "config/lootbeams/custom_config.toml"
-hash = "caf04efbd37b9f61df448d0d3a2262046543d93e5d5db9b688d67eb706e6cdbc"
+hash = "2aee37acfa1e462c0927ff334364461325f5bb9465d251f06b7b7a8517430397"
 
 [[files]]
 file = "config/lootbeams/light_config.toml"
@@ -362,11 +362,11 @@ hash = "6ec8cf1175afb18e8c3dbe25e806c8e50dc4c6f118acfd255e793fc5b45c604e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "b2d04d56e9c34c5d33974a61c9bb21778ce34ca76e120468f34b0bf8b27735fe"
+hash = "1161c56e414489e48c8da06a285ba92d6e3eb86f2d69d89bd9d2c68a82714bc9"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "764ced19e6e5c86add38418a2f0874a90b4e865f42247cb8108a5e823b8437a7"
+hash = "a6fce992af728f5e95055cbfe17ad8c9dff91dde0face037a2179fe1ae95e297"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_counter_appraisal_model.json"
@@ -661,8 +661,208 @@ file = "kubejs/assets/egsf/models/item/broken_staff/wing_r.json"
 hash = "03fc46c267391be74280ba36dfce974f365421d04d4c12f7c62e2be179b7948d"
 
 [[files]]
-file = "kubejs/assets/egsf/models/item/corona_judgment_model.json"
-hash = "125a0e148e6e345bff289fb3a537632c0fdea69a33a5c348806fb865aadd823a"
+file = "kubejs/assets/egsf/models/item/corona_fire_staff/corona_fire.mtl"
+hash = "f4dd58ebff41df3081c81d43951c957eea37607b658cb5c365aaee5e5bd7010d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_fire_staff/corona_fire.obj"
+hash = "71b445a5941d864bfcfc3fe589dcc29d9939bd147882bd6408de3cf5fb968387"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_fire_staff/corona_fire_glass.mtl"
+hash = "985ec74dec2c57d533a3aff75999ba8c59a05c243f5d431f56b1d2d02450e174"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_fire_staff/corona_fire_glass.obj"
+hash = "59f47f5f2882929f9edd23c9e9c21cadf396634d5000b08c7844eabd50ae88d5"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_fire_staff/corona_fire_light.mtl"
+hash = "1b81bf94af5e3dff649686e479f640e1c53fb90e1ffa1ad7e1bbc8efd93215a1"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_fire_staff/corona_fire_light.obj"
+hash = "44cae483fc91ab26a666d2bd92b2b8e9aa3271894b65b118a71280d404df0192"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_fire_staff/crescents.json"
+hash = "d1d5a897df772477ca0804ce1ffa1fa4ec3fbc927659141824e1cd2cc37bc1b3"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_fire_staff/crystal.json"
+hash = "473e25431464a1fe3ad57fb6bdbf92b2ca183a79e7fb9c0be70f218368f717db"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_fire_staff/glass_crystal.json"
+hash = "1a5e0eb9c547e3cbe4efe677cd043d7a60dd902a74c76c5e35b6f164787b5789"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_fire_staff/glass_staff.json"
+hash = "e88a57db81fcb959f378291651af11e68d3df8e70968951a1298a61ffc0051ae"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_fire_staff/light_gleam.json"
+hash = "9076649501cdf2214c19eea9bd426f88c03d44c32337291e63cd35faba40acf8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_fire_staff/ring_a.json"
+hash = "14b6f4b2a45f0cb230fd0494a88a1a6458e091929d17b3b61e88fa61b6b92ed3"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_fire_staff/staff.json"
+hash = "98376e784539cda3865c492d4a10cdfe10354c6a298b0c866946da2106df7cd8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_ice_staff/corona_ice.mtl"
+hash = "cbcd443d9f03e08d6ec2ad92e031a05aabf1da0c142f0660285463b6f9cda513"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_ice_staff/corona_ice.obj"
+hash = "35688922ac12c66e865fcbe7621362f1d1a718b69f1c800a02d755a1f013eaac"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_ice_staff/corona_ice_glass.mtl"
+hash = "c760ff672a69417a60cd04ac74841baf91f70c29c19b59276213a27af3387334"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_ice_staff/corona_ice_glass.obj"
+hash = "31b4840717614077cefaf7efbbb2283a15249b39cb9a64551f5edbbaa8fc1474"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_ice_staff/corona_ice_light.mtl"
+hash = "8bfa0dea933909288d2b77c4d4d8afdc45cd33f4aa9a1f927cbbdc0023e16061"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_ice_staff/corona_ice_light.obj"
+hash = "b111752b4e79648e55109ad1bf7f26de06f6d88f772e245c9e5fa6f0fc1e5cb7"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_ice_staff/crystal.json"
+hash = "da6d957ce15f6208282ab8d1dc1adc3ae010d1034855145ac201efce5117c42f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_ice_staff/glass_crystal.json"
+hash = "becd274314844b977e871989734670a5c9ece517c12bd36dac174ea6947a271b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_ice_staff/glass_staff.json"
+hash = "c8efc84ce080a6cc90b53c26ba12c7e1621d68e2be6e627251c5d83776fc22c9"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_ice_staff/light_gleam.json"
+hash = "3042374d9d673d8fe9044b352274a20cfd0311f12ed29e529e20924de8a7dd2b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_ice_staff/ring_a.json"
+hash = "ab77f6fbb13d9405d4d96e6b29fb3d0beae025eca127215c868aea39e7694420"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_ice_staff/staff.json"
+hash = "3fd434539c63781d6dbe5374547ef476eeb9bb223870d8a570a9b7ea0b023c85"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_thunder_staff/corona_thunder.mtl"
+hash = "7eaa95c209afe18e4511b0f6c4008a19ad61064f614b62dc3aea5f43a77a8253"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_thunder_staff/corona_thunder.obj"
+hash = "ce1787d3a82c02c433f0344ecd44e03f33cbba89d470ebc34c07eb31a24b8144"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_thunder_staff/corona_thunder_glass.mtl"
+hash = "965a5c25ed60df37baa4e5a760e428ae1986846cb3555755d3c7213b66cd2c79"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_thunder_staff/corona_thunder_glass.obj"
+hash = "25ce764e8a7b7fd1004dcfa4f3027d949ee4924678ea9633b73333c7d29a7d8b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_thunder_staff/corona_thunder_light.mtl"
+hash = "a1826a08adf385db5887c93474fb3f016bd9223748963ed54646c0704f73aa0b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_thunder_staff/corona_thunder_light.obj"
+hash = "669fe60c85328c10647921df8b3050cb753fe1314287847c51194b6d100a1448"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_thunder_staff/crescents.json"
+hash = "298fed906b36473c3b2d056fc2e1176b12dbec0cb794a21ad54baa8e9bc72de6"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_thunder_staff/crystal.json"
+hash = "6644e40b4d7614a6858fe2301174c5071fa92b143d3370f168676e141583551e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_thunder_staff/glass_crystal.json"
+hash = "8c1f3e93b1a61c14e7c1ba48093df54d6d42c93a60ebc0480b1786ad7abfed31"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_thunder_staff/glass_staff.json"
+hash = "f61b220659292bd5daa45008ad8600d837782cebba4df883e27fcbe49f34079a"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_thunder_staff/light_gleam.json"
+hash = "81c7508d5e9c05a92a4b64c4cc224d4e1fc2856e24fe2e88b4fd61aaf63fb754"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_thunder_staff/ring_a.json"
+hash = "0f90a992072fe06f0e8d93a93386e2bfe84fc06baefdd75ac37d9df0dd9d9bee"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/corona_thunder_staff/staff.json"
+hash = "a109df4d13e9a174ea566760429037c1109b8d222b97876f367b066c6bfac74e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/daystar_staff/crystal.json"
+hash = "66d867de1e46b2bc58058c531b396648d4838193e3736bc323a76ffad2c485ad"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/daystar_staff/daystar.mtl"
+hash = "48125513a5826117425d4763072b6facbbf587b9993de055a1cd43fafa859f4d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/daystar_staff/daystar.obj"
+hash = "727e2f32e9f343db587d1825bd04114a0aa17a16cb4a218270cb96ebd021aef8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/daystar_staff/daystar_glass.mtl"
+hash = "d42f1a3f66a49013579b45abe6bbaf37f14e96865d6b46eefa3707b4910b1f1f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/daystar_staff/daystar_glass.obj"
+hash = "c9206ee1a7aecd9dd7294e60baa774310134740991c3ee6f5d24b734280b02f8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/daystar_staff/daystar_light.mtl"
+hash = "d6d364d4a1c4f36793746eefac91c73a97ca1d267b0d6d60482a11655be0dc32"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/daystar_staff/daystar_light.obj"
+hash = "76bf59eb80a7aaa1f557e2b7b6567da0828b9f6b7821e2e0c9ab4c7ee06d713c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/daystar_staff/glass_crystal.json"
+hash = "1d0e2c6cab198d687ebec8ff1eb1415046823822746cbfe6a538b4d9a084be97"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/daystar_staff/guard.json"
+hash = "d81115ab721208c4d238fb4c63f1509a8efbd9840670df0fbf04ad843788631a"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/daystar_staff/light_gleam.json"
+hash = "97776cbc4420181624dc6f154537efdd9e7e8d8ff4cbe2060e2134248d11addd"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/daystar_staff/ring_a.json"
+hash = "dd5776ab9725ad1bcc2902f6f98dc225d3c4df7e289bcd45c0434beb13d15f93"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/daystar_staff/ring_b.json"
+hash = "e47e93368d578c5e3b1d5246d71aac214d0e1cd806a56e9f6a6a0e3a81427140"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/daystar_staff/shaft.json"
+hash = "2efa3f67e9e5f560bdaa722bab998f8ed99cedc67201869a4926a39cd57409f4"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/dragon_soul_boots.json"
@@ -913,8 +1113,212 @@ file = "kubejs/assets/egsf/models/item/falling_star/wing_6.json"
 hash = "94986701d18a709147ebc16cf1a6eec5387a2fc5ba98833fa0ba8c06ed9deddd"
 
 [[files]]
-file = "kubejs/assets/egsf/models/item/ice_dragonsteel_staff_model.json"
-hash = "dce6069b182544ca0b0cf062d8e65e28786b7bbceeb1346c597c1add9ab20eac"
+file = "kubejs/assets/egsf/models/item/fire_law_staff/crystal.json"
+hash = "330054e002b1bf1954af93aa57a6de34a9db22038a705add78300463719ab6ca"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/fire_law_staff/fire_law.mtl"
+hash = "093afd6e49e2c01cd93b86d953fbc99cd8895430644dd9a91522a1aa89571fbb"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/fire_law_staff/fire_law.obj"
+hash = "d82e90ecaaa5bce95b982d76e8376c70f0af004ff331522f64b4f6ef5f22b737"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/fire_law_staff/fire_law_glass.mtl"
+hash = "b2196f856dcfc5332b65c8da4116426c49443066b071a4b3ed12a2ebb08f1548"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/fire_law_staff/fire_law_glass.obj"
+hash = "6b1d08c899c03c0e098b6008eab1f9faa5af865fc788f6cb1a22a7ad1e57c3b1"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/fire_law_staff/fire_law_light.mtl"
+hash = "758dfc7dfce90d9775f556b586d835cb99544e8e857d7d4668ee51c360972bf4"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/fire_law_staff/fire_law_light.obj"
+hash = "0aac7a01f57352fa4f3eb6c8c30d4216fb6a70555d86607efd4ec41bc2c0f26c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/fire_law_staff/glass_crystal.json"
+hash = "cf274bb48e1d2ad81ee900db8d93c9308a3f83461f18321129e8ce30b337d544"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/fire_law_staff/light_gleam.json"
+hash = "66c501b24c51552a9c2b4493650f690ee969e1641dc55a44ce4eac2d81ebe420"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/fire_law_staff/ring_a.json"
+hash = "a06f813a4741450ea5851925a857afc0fdab295722bf99fdbe21e548aff34762"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/fire_law_staff/ring_b.json"
+hash = "72348738208363fc56e29f07cb2fbed56e18d22c64e5e8fc4dbe19238735630f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/fire_law_staff/staff.json"
+hash = "7d0e91914584f18c6d484cf2b7ccd99ab404afaf7ee113b201e821a45c5a6b4e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/first_light_staff/crystal.json"
+hash = "27edb338a2caaaf7773557490442d44e47947b5f945edecaf861164710e92ee9"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/first_light_staff/first_light.mtl"
+hash = "5be1f80d6a5b6854268597d263070ba5e333d51cb0925a67fab6b85324a198b7"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/first_light_staff/first_light.obj"
+hash = "8152742d85d4f2d67cf19ec2e455c3f3a6ed5a30f8c23126c45c7ded2d38c7da"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/first_light_staff/first_light_glass.mtl"
+hash = "d9527b78d82817bda912dde832d45e4916aec2217c22b3bf3fbefc9aef72c055"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/first_light_staff/first_light_glass.obj"
+hash = "db37f996049a562aa3be27fcf01804de452c833d0b9c33e4d0067007171076d9"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/first_light_staff/first_light_light.mtl"
+hash = "fda03a2705de59902d19cd7c6ebec5173d28e02376b4f0642ab5ca13c56b0fe6"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/first_light_staff/first_light_light.obj"
+hash = "9073ecb0322014dde0c4f6b0d620ae325838a886611f8aa354c98e1d2be0c236"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/first_light_staff/glass_crystal.json"
+hash = "af79f4a7124d5efd87e8d3e242cbd3ff8a8f81370cae27f735179484a51b03ed"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/first_light_staff/light_gleam.json"
+hash = "d16b1b094c254e5eedbda46c62935d9559767996f8aaeb38c95d9a86b6d0e407"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/first_light_staff/staff.json"
+hash = "8d9bcd82cb74710c4a3fed2e2d8c650b8c9971cbb54d23e8d7777a51b609b91e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/ice_law_staff/crystal.json"
+hash = "ebd712ca81f14d396981d4017372c37b79403053ed028d41f2cdfa37be9a5797"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/ice_law_staff/glass_crystal.json"
+hash = "386ab96ceb12aa1419d84f18660a191e88c80a1bce78d74f8cfd232e0723031d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/ice_law_staff/glass_staff.json"
+hash = "7b1eb996817aa6286e6eb6da57e7fc259273b46c8a62fe09922201453a920f79"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/ice_law_staff/ice_law.mtl"
+hash = "d217f3ca2ea2f82f9c243eb4473b3284833add29455663d7974d725558647369"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/ice_law_staff/ice_law.obj"
+hash = "99c6a4718f708661b9360d008c4405e6dc640dba45572ad2d17bf36b2f91ec13"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/ice_law_staff/ice_law_glass.mtl"
+hash = "642397a15a5671c99c2f52e156fe2615a24555534578c6040eafc6906339d7c1"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/ice_law_staff/ice_law_glass.obj"
+hash = "ac088fc768f778cc96a7b89c0b448ba198684b1b1696ab57005c05fc81b22cc7"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/ice_law_staff/ice_law_light.mtl"
+hash = "57f09bcb44bab853872147e1805c2404ae6cbd259ece0ebbea35d15b630d1e57"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/ice_law_staff/ice_law_light.obj"
+hash = "be2296f3f3518ca8eb554226c94504e58e6b48a94355dafdf99e9b79566b2ee1"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/ice_law_staff/light_gleam.json"
+hash = "c2e090cb852e27eeaa9fb142ef26b5e67218d3f011431be4d3c6423a7fad6225"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/ice_law_staff/ring_a.json"
+hash = "89d46c26078c2dc7df438e1289730f79f2b1f0db138b79755c458ad79ed421f0"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/ice_law_staff/ring_b.json"
+hash = "9dcd617b8ae19d68bec7492f4a4571d7e7993fcb59be7a86af69c39ef1192a68"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/ice_law_staff/staff.json"
+hash = "840b66aa5eb23071b7ff843ab1bc6e482d8ebf5f6daa51a2113a640237bb160b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/moonprayer_staff/collar.json"
+hash = "7b8dc240b76723c3453a563ccb1806e3b1cfddca60f86f5d6754b86a0f316597"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/moonprayer_staff/crystal.json"
+hash = "8fba2a62a5e703a73e552e35f82d85df7559252cfa777d54586a88d6990e700f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/moonprayer_staff/glass_crystal.json"
+hash = "cc8b22886b989fb7353b5cf79e15342822273857e660c3bf69e7b5af07786a6b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/moonprayer_staff/glass_shards.json"
+hash = "16cc28b9c71b68b1d81845a19becd535d7a51203466a1a41bd4a2b3e448b2b2f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/moonprayer_staff/glass_staff.json"
+hash = "48178e6c7271c0e00bf760b9304d1542e8d6cf89cc754ae5564e771c798b5821"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/moonprayer_staff/halo.json"
+hash = "fe52f599f1388d3728ff40b761b9d6845c9bbab2a335d1d472c9f84d9f8eaa92"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/moonprayer_staff/light_gleam.json"
+hash = "a7a766c26a56be88c8b943315826c3a95609d6209861127f7a17ad034c823e57"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/moonprayer_staff/light_orbit.json"
+hash = "8e44e047191fdf1729b3230d9d57cc7759b33099bd03958fb2430ce5bf587eb0"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/moonprayer_staff/light_ribbon.json"
+hash = "81dcb046cd84cbcdf3b8cfccd55214c048c64fe69e2ece0072eac17acbf05490"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/moonprayer_staff/moonprayer.mtl"
+hash = "2aa8122c5ac6d936cac4d7fdb6797c24dfb42fe6f79120eb0867847d7cc23b04"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/moonprayer_staff/moonprayer.obj"
+hash = "5114a26bfb88416be2662c73bcdd7f66bd05b618e419fced1c65506482238c2c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/moonprayer_staff/moonprayer_glass.mtl"
+hash = "6f6435fd09edb736d60af637a1f2696f0bacb68df4b6cc5fd4bf90be28b0fbf7"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/moonprayer_staff/moonprayer_glass.obj"
+hash = "6f54bf5a39fa0589c9a2e07e7ba92a817f126dff0531bec0e4a20323f19e1474"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/moonprayer_staff/moonprayer_light.mtl"
+hash = "44ef0b2e88fd86eab422e46052ab55d7d6508fe7bce3b47bd4973e784d1d7eda"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/moonprayer_staff/moonprayer_light.obj"
+hash = "c942acdf0507de3cfe47835beba847708830f9be8e057cfb4440c586f2ce1a53"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/moonprayer_staff/shards.json"
+hash = "9d3db22340316a82a75475d7c562f2e5290e5fa2813f5ad7f0bee3ab1af505cf"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/moonprayer_staff/staff.json"
+hash = "41702bb16ac7f9fc047279e5647cf50ce1b65a177ea1cc10a04ac57ede42f85e"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/npc/appraiser_arm_left.json"
@@ -1249,6 +1653,126 @@ file = "kubejs/assets/egsf/models/item/soul_lantern_model.json"
 hash = "f5d2cb1c3d143f47897daf4155476b54d3cb3ff66e0fd7c1e0a46496e6518b64"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/star_law_staff/crystal.json"
+hash = "5d23ee267232fa36da4efc66dc71c9c1a16ce45495f25b5eefbdb178d9c8546b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/star_law_staff/glass_crystal.json"
+hash = "8967484f5849f883a7101c8b308e367e6dfdec7060e24073331f489deaa3582f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/star_law_staff/light_gleam.json"
+hash = "70f97f5eb6bbecf7dc5f6acf2ceb44a9b195509186ae7381ee175acd86220a4f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/star_law_staff/ring_a.json"
+hash = "bd374c0c37d38b682a4987bbab35e32ea317b6a9d9743462237c2ddc9ab6622f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/star_law_staff/ring_b.json"
+hash = "bf2eadb0f09d8bf580c8e86c854d463ab91528ab79e099576ee7fb32f1bf16dd"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/star_law_staff/staff.json"
+hash = "0d2e93b8034bd793b20148125708a34a1988d5c4dadca3eb629f0aec49459502"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/star_law_staff/star_law.mtl"
+hash = "ca7f31d60755598d41a50f6bda1fa88332711449e4b580dfc2d1613123912baf"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/star_law_staff/star_law.obj"
+hash = "d9c173344b7f1e7e6d731fc86c1b3b2eb8882419479200f3a00978ca8341ccf5"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/star_law_staff/star_law_glass.mtl"
+hash = "38eb94ca483752f68b04ecc5c617ea09d0a283ece6d8e487f458edbae003e88d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/star_law_staff/star_law_glass.obj"
+hash = "460910e6584c52958e2c2adc05925cab9ae348496d60dcb403abef6c38d4f9c6"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/star_law_staff/star_law_light.mtl"
+hash = "43a41f9c080b6fad84f9ce414ce193b5932b49d0e153450813de0bfd22a72d98"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/star_law_staff/star_law_light.obj"
+hash = "54077019573e7cbf3017cf1c981c777cf8a72718e2e3e5e86d1bd848e6cb5202"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/starfall_staff/collar.json"
+hash = "fce3bd87ed5c941cbe00385f2030bdb69adb98aa26ae25a1846eacb9936d958c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/starfall_staff/crystal.json"
+hash = "462660cd2c6d3da60efabb28f14fe1987519ae58a1b4ce16a1b4a488bbb03e17"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/starfall_staff/glass_crystal.json"
+hash = "ee7fb98c5f61bc643887df728c7b0ed36a3b920ec471954424770147ed83b527"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/starfall_staff/glass_halo.json"
+hash = "9f6ee470cb3f09a26d1ef088ad7922a8a1b4f03691d70a746fd7813705811d0e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/starfall_staff/glass_shards.json"
+hash = "7024acc296bb14ff6c458e07100660ab24f5a732ac9772de73c23225ff94e4b3"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/starfall_staff/glass_staff.json"
+hash = "0ef2a46693fc3d03ac8e05788fabdb76f581fd926030d629e22684749221fd6c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/starfall_staff/halo.json"
+hash = "8a94c552874818b4dbfc6ae8b6e70e026af79f4f1d5f5422bf959c0a34f4c0ac"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/starfall_staff/light_gleam.json"
+hash = "08cafccbac599af457dc10dbaaff2136a82d17e41ecd64bc035f2b5380abc645"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/starfall_staff/light_orbit.json"
+hash = "a969b550453016bbf1587b79725638608e2b24602f61f1e6802d4594e4418128"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/starfall_staff/light_ribbon.json"
+hash = "8b8ad4c6d8d19f0eee4081ecbdfa743920cd46280e806b9c60b365dc7e738a88"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/starfall_staff/shards.json"
+hash = "42cf16d38f425758cc86de3829a6d6ae1d930ba085204d546dd9f54523976780"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/starfall_staff/staff.json"
+hash = "b55d3478fae28a499c0d7daba9691ec85c142f583d3709616d68f92b62d23519"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/starfall_staff/starfall.mtl"
+hash = "2918f5cde4b30517884cfe44304b62214796172ff497fa70e5b4b3d8e492211a"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/starfall_staff/starfall.obj"
+hash = "f2ad4267fdf4f8e123833319f8b57dc4dd7f31397a9aa6b4d1a9541501f64b82"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/starfall_staff/starfall_glass.mtl"
+hash = "e5f3b5ab0986d07b6208f808dd0cb98038fb44acef914f768f118c5e02433ca9"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/starfall_staff/starfall_glass.obj"
+hash = "750e79ba758ad81618a579af3175acf7e57d0b45707cada4063ca2b359e55fe3"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/starfall_staff/starfall_light.mtl"
+hash = "467bf07474e39230f61ea9f61baf9025b9350c531cb91b317d93945c754dd6a5"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/starfall_staff/starfall_light.obj"
+hash = "61c0cc61ea56746378d6ba0c77c6f10b5637b78177b65a152e32d22a90e49aa1"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/thunder_bow/0.json"
 hash = "8bb1f5c528ee30677b356a461211081f79ca65c2e00d5d47635288d9eeb37856"
 
@@ -1343,6 +1867,54 @@ hash = "482c1c84c011ff9aa6c15d72abbb11481b352a220904438260e0d01c913ef9c9"
 [[files]]
 file = "kubejs/assets/egsf/models/item/thunder_bow/thunder_bow_full.mtl"
 hash = "6615038418bce8346304b98e86f92fa7314e1c802ec16bae1162f7ad9e0b4bed"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_law_staff/crystal.json"
+hash = "3230fe947705dbbd9c8412681c07069ccbaf83806253c626d6ad3cf794a20756"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_law_staff/glass_crystal.json"
+hash = "9f2fade0ed1f00fb8fe31470613ae77689d9a7200fc9fdf5843c5c383ed316a1"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_law_staff/light_gleam.json"
+hash = "70edbf269d0118818d8fe0353b7a14390eecf0a7f3d948b031cb2bda0392fba7"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_law_staff/ring_a.json"
+hash = "4a45a8b09d08ad21eae9dd0da99297bcc2c6610783ae35a72ccc340ada0e06a5"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_law_staff/ring_b.json"
+hash = "23ac241d2b4a08b09c9cc18a32acb98e1194b8f6181963c28ca193e497de65a8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_law_staff/staff.json"
+hash = "39a3cb9b6630d65389024166ca7fba4062f52b3d7c15ab771c6a4e48cd849994"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_law_staff/thunder_law.mtl"
+hash = "da9a026525e6dcb25916dd07751a893f2f291a229879274b510f90b3d091ce0f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_law_staff/thunder_law.obj"
+hash = "0e5db9dc83b197dc8bcd21e2c4311b8fed5f72c4a4fa94a564f595eaa714f8ee"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_law_staff/thunder_law_glass.mtl"
+hash = "052b449445a7b427ec2ed5fdc1bedb3e14b134e572e001b60bc7dbcd10141c90"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_law_staff/thunder_law_glass.obj"
+hash = "ef647f84a112b8c364a643d64cf79dfcdfcf59de0f38fa6c4c6bc5235d1ea1c3"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_law_staff/thunder_law_light.mtl"
+hash = "f93d020e438ba8c654c270e7fa0042bae5911d965331439e7cc4ba73c6f2e84b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/thunder_law_staff/thunder_law_light.obj"
+hash = "3034cc8bd223846b34f17fd1f5d383dbb62f87f7c8213ab0ec7a9b9725730cb4"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/triform/banner_spear.json"
@@ -2353,6 +2925,86 @@ file = "kubejs/assets/egsf/models/item/triform_twin.json"
 hash = "8ad35904d3cec03eb296a421e10b3d41add49cb2e163a3811a2020407c9577d4"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/winter_staff/collar.json"
+hash = "a40ce8827f10b7c8529ddb81cebfc086527118e6ed75fbe703e99c46a5a7ce35"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/winter_staff/crystal.json"
+hash = "f9a3ade5fad7cc87243a09f9ce68a12bc216d3e9977907dd23a6bbf8f26e9e42"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/winter_staff/glass_crystal.json"
+hash = "6b44ce066c54ed83b360c8fbd93ece1e3fc063b248546f5179d9a3ba8765b2ae"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/winter_staff/glass_halo.json"
+hash = "6098bf1580fcd9e0793a5e97bb1faf527120d48c53b011d6a3f6561c5061409c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/winter_staff/glass_shards.json"
+hash = "c0df99e6b235a173cb12eae02bcfee4f07d5d1622037af62bdab048a94c4db0d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/winter_staff/glass_staff.json"
+hash = "7e3db103e6e31b9cbdfffee2fdf45dfdb3449f86efcad8ed0f257c84904746b4"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/winter_staff/halo.json"
+hash = "7094cf0a02b02959cf72bd9ec60755327919b1e2044dc5880daaaf748c19b5d2"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/winter_staff/light_gleam.json"
+hash = "d6bb67bc83176b716ad0734e06fb58e3c30ffff4c5a12cc77a3f66443dba2e58"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/winter_staff/light_orbit.json"
+hash = "9b0dfbc136bdc440ac934867b98b69622150dfb00ddd946904928f4d7858f959"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/winter_staff/light_ribbon.json"
+hash = "a4d3921d04a2c0aad2d979efe2d828d4d61a67ef6174dbd93895b61f766c92bc"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/winter_staff/shards.json"
+hash = "fcfb59d7caeacc693eaea7596b543cff85285060ac1fb13011f87139e796426e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/winter_staff/staff.json"
+hash = "b85423b486122a09546381b78a807e1854d46ecd245aa75785e44e1509ab8f33"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/winter_staff/winter.mtl"
+hash = "dee98f62cd34cda72fa4218d0c5eab2abe358e80bb54ebdfe8c981b516d3bd9f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/winter_staff/winter.obj"
+hash = "2034cb86b07defc230661c23f9d10ef6d1a474098838977b703d5a5950f20879"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/winter_staff/winter_glass.mtl"
+hash = "735ed8191c83863803a4db3e904bc113454c5c236d1d3d719c76c992a75c4860"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/winter_staff/winter_glass.obj"
+hash = "520055764d84ae068a1f90ea95991fb3a3088f245ab27df2e5e3a7808f2b05d6"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/winter_staff/winter_light.mtl"
+hash = "86a668bc588231c9e1241bb07ade223f5e48ca550e755d0d1f1777ba4c9194a3"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/winter_staff/winter_light.obj"
+hash = "ca5f4991201b6dad8e04c58639a1292cb0f2f2bca9aa3c146da98ccfba7f5784"
+
+[[files]]
+file = "kubejs/assets/egsf/player_animation/element_blade_charge.json"
+hash = "579122ab355fb92bc787b2d923140f7f548875cb85acb44cde7e1dc1613a489f"
+
+[[files]]
+file = "kubejs/assets/egsf/player_animation/element_blade_cut.json"
+hash = "1cf9827e59c706b9481f2bf25ae49aedb3770fccbed6b69da639c674fbf0e6b5"
+
+[[files]]
 file = "kubejs/assets/egsf/player_animation/repair_hammer.json"
 hash = "01e6593eafbb69aa99afbd2702cbacb7f425f64b7aaa3fe2fab18522a72ccebb"
 
@@ -2454,7 +3106,7 @@ hash = "370dbc5d6fee890ca1464c5d9c1c9f4f5edf193c7dc4ad8a230b03d187709886"
 
 [[files]]
 file = "kubejs/assets/egsf/sounds.json"
-hash = "15a66cb4ab7787d5a61f428b00714c3d71a5eaa3e156b273656967aa91258e6a"
+hash = "7865e5a9df7e9cb595bc521fafc38e6537ad82443395dcab701d345613320e06"
 
 [[files]]
 file = "kubejs/assets/egsf/sounds/broken_staff/draw.ogg"
@@ -2475,6 +3127,22 @@ hash = "d674783b08c1ecc2c7b60cb02fb4a2e0480039103858154ed92cb96d463d1012"
 [[files]]
 file = "kubejs/assets/egsf/sounds/broken_staff/wake.ogg"
 hash = "581104832064d330da1f193d950b6098a30cf1c74ad99b3b2c58b6e763832962"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/element_blade/back.ogg"
+hash = "9084fb71cf09a44b46d4346162f33d913b282569b35740c12c90bae9accb030b"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/element_blade/cut.ogg"
+hash = "679e4f0b632c3e80f1ea65cfe0e655b04d06bfd6520831b8d48be44b1f3b587d"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/element_blade/hit.ogg"
+hash = "8b991b2df58899f9c7dbc2114eddbd02effe9265a06c89442990bd6fc795b941"
+
+[[files]]
+file = "kubejs/assets/egsf/sounds/element_blade/open.ogg"
+hash = "0e9bd1c52f5f3b7cfbe1abc97f463c5bdddda7eccfe43d78450100bdba634c9c"
 
 [[files]]
 file = "kubejs/assets/egsf/sounds/falling_star/burn.ogg"
@@ -2629,6 +3297,70 @@ file = "kubejs/assets/egsf/textures/effect/star_slash_dusk.png"
 hash = "917ca6e1fff9db917b330a170a9b901d189444816b5767bede5b4dd074e3556e"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/effect/starmark/blade.png"
+hash = "07d19ccd5394f9d535e352a83042fcda1a4418dbe9f4816f6b98bd7933726628"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/starmark/blade_corona_fire.png"
+hash = "7fae17c34bab2b6dca5e6ae691ac3d0a5192ea73a97730e679370c7c1963ad1e"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/starmark/blade_corona_ice.png"
+hash = "0718129f8499ddfa9d962ad19de286dbdda458e67b7e677a2dcb62e92b1ccd7b"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/starmark/blade_corona_thunder.png"
+hash = "e3e3eec6288e81a6054bbeac1be46e54488467e8e96deaf2378cc7f260a71f97"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/starmark/blade_fire_law.png"
+hash = "4bf68de9ca2c42a20e357396eb142d6a1fe8eca6ef1ed2c9daf0c648670f65e9"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/starmark/blade_ice_law.png"
+hash = "7675b1b46c16c9c772034814b4e2a8b98ae7878e3f833f9c7a987d5571b28ef6"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/starmark/blade_moonprayer.png"
+hash = "7c88177a45e21c9512b7beb371332826f1668ed1fc2c1d5c26bdf74c1b691642"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/starmark/blade_star_law.png"
+hash = "873d8c2daddaddcd1677b9b07ba8412a3390b0dfa91d23ec872c64953ffdf1e2"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/starmark/blade_starfall.png"
+hash = "4a52349a272b3287a49d9d65a192c6c028c24674486eb2ae3c4a1acc56d2f136"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/starmark/blade_thunder_law.png"
+hash = "60f1b020a09e5f89c9ca7023a1d7efb0ce42b2e4f993c910449f46f80c25ddb5"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/starmark/blade_winter.png"
+hash = "958d56a38fa85030ba080869f4ffe04032afd229bbb218f83a416fe2ee55e8d9"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/starmark/circle.png"
+hash = "4c60d46a31be748fa0f29c5084f3219e9d5be1f414b1669ad2bcb51503f58d44"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/starmark/flare.png"
+hash = "9d34e34cd549dfb8407326f1b3b4c30f19cb642de904c08bab76fa4972295d7b"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/starmark/ring.png"
+hash = "1be70cd7937e97f534d40d3666b9af722e3eb9720e203d2a4e8efe51f10e2446"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/starmark/star.png"
+hash = "a0139723d046f2ec787e01d236797e0853482391342a5daa1a6b20f79debd005"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/starmark/star_blue.png"
+hash = "7d4e5eed1cbf8b50ac8b3b4605a02cbe511d03cd98bc1bb2270eefffdda018a0"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/glint/thunder_current.png"
 hash = "c2ce1846b35bded8c22600005d3646dbd91196df7999aaf1fafb056fcaaffc90"
 
@@ -2777,16 +3509,68 @@ file = "kubejs/assets/egsf/textures/item/clockwork_core_ticking.png"
 hash = "c0fed6a0eeb72bb0b5210618c9cd062ad205ceb1f3c0f1f86873e28a4f462592"
 
 [[files]]
-file = "kubejs/assets/egsf/textures/item/corona_judgment.png"
-hash = "d42a0fe90abf2f2307dbeb3be8d94a4a8272682b5bad0c88d7354c202cc3d7b0"
+file = "kubejs/assets/egsf/textures/item/corona_fire_staff/corona_fire.png"
+hash = "309b14d47a3745217b9c34e8f3baf431ea2c00afa44a19636b5eac1cd469a77c"
 
 [[files]]
-file = "kubejs/assets/egsf/textures/item/corona_judgment_core.png"
-hash = "eae6d4d3ba58626b95210297c5e8e69e181b24d89365618cf554a59c9d4fdc22"
+file = "kubejs/assets/egsf/textures/item/corona_fire_staff/corona_fire_glass.png"
+hash = "b73b3a88a9ba3c757b63cfa9c7e2f13073f3bc409dceeeedec9b64c9dc8e7fda"
 
 [[files]]
-file = "kubejs/assets/egsf/textures/item/corona_judgment_core.png.mcmeta"
-hash = "a13695c99e26d22baef4caa3fa7283578b579f861f346c153499ca66a99aa0f1"
+file = "kubejs/assets/egsf/textures/item/corona_fire_staff/corona_fire_light.png"
+hash = "b224158d876306e204d695f29070315459d3c9399949952de041f2d280c56f99"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/corona_fire_staff/icon.png"
+hash = "447a0a63d1057adf996e4488ca9d774d5df9676ccbdfbb7561b9887fff882b2f"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/corona_ice_staff/corona_ice.png"
+hash = "b3f43d51d1832f04776618c170d4b2ce5c57785b089f34bbdbc3db49b730fbe3"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/corona_ice_staff/corona_ice_glass.png"
+hash = "364371402d8595de8cc78217da662c2e654d89cfe372288fb30b5809cee9633e"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/corona_ice_staff/corona_ice_light.png"
+hash = "be3c09d4ada70173d08dcc48c8d90b3db6dd90ba543e2f37a209134fba619cd6"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/corona_ice_staff/icon.png"
+hash = "b77922a164b245db05ba087d674c00c255673b449bffa07fff5716656eaaeeea"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/corona_thunder_staff/corona_thunder.png"
+hash = "1a7c2c8725b80c82070e8007a51dff7b7718e08f31f550057606a298ca71e6d5"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/corona_thunder_staff/corona_thunder_glass.png"
+hash = "8b7afbf4f6f6ee709e2a506746096612b75de50db0daed957ac76d49c353e751"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/corona_thunder_staff/corona_thunder_light.png"
+hash = "1d25b38d821c2282715a5067439ebdad6baa6b4a25576c9fc283c09b88f06094"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/corona_thunder_staff/icon.png"
+hash = "6f65acafe25e3623187e82daa00c037bde331e73f8fedf6bd5fcbe874db4c0a8"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/daystar_staff/daystar.png"
+hash = "c7b44863ac7c932139358cf97e869b581cda59424d79509958c23fc4841d71ff"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/daystar_staff/daystar_glass.png"
+hash = "82093698f5f0094fccb698196b078446a9b93b9c9e453555d915ec9e18d9eca8"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/daystar_staff/daystar_light.png"
+hash = "58fb4fc1f3702a691fc5992da0526c2f337ff1fc3d65e1a32de78eee3c4fd132"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/daystar_staff/icon.png"
+hash = "b6f32723483be00038be02df8485ab8ff38b3361a72d420d4e07128fc0c7a23d"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/dragon_hunt_bento.png"
@@ -2885,16 +3669,52 @@ file = "kubejs/assets/egsf/textures/item/falling_star/star_circle.png"
 hash = "abf6f653f1716e01f3ec96ed2cd80e4132462457811a30b09ccb6d3655bd71cb"
 
 [[files]]
-file = "kubejs/assets/egsf/textures/item/ice_dragonsteel_staff.png"
-hash = "72f717069dc5e3060de713dbbd79185eac4eadddef0060c8a4e6f13e59406cc7"
+file = "kubejs/assets/egsf/textures/item/fire_law_staff/fire_law.png"
+hash = "d6a1bbe1acd1fec76eb49f916d57987c44142d104ef5cf2e6152173836b6bfd1"
 
 [[files]]
-file = "kubejs/assets/egsf/textures/item/ice_dragonsteel_staff_core.png"
-hash = "5796a6e81b18d1dbc8d57d4e6f8e133cf6c946ef5fcef35cd81b57f5e50dd780"
+file = "kubejs/assets/egsf/textures/item/fire_law_staff/fire_law_glass.png"
+hash = "5cd23fd617b64a36b2c4f62b0946257e9e54519d85e67d156a1a51926f5eb24d"
 
 [[files]]
-file = "kubejs/assets/egsf/textures/item/ice_dragonsteel_staff_core.png.mcmeta"
-hash = "a13695c99e26d22baef4caa3fa7283578b579f861f346c153499ca66a99aa0f1"
+file = "kubejs/assets/egsf/textures/item/fire_law_staff/fire_law_light.png"
+hash = "c769da760fcb58b854bae0447dccafc60ee71e24ec0538382f5faa8e3b3221cc"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/fire_law_staff/icon.png"
+hash = "711651cf0f51a724efdbd40d0732b6eea1c657cb482e5ff81720ab5d8cfa6173"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/first_light_staff/first_light.png"
+hash = "c5982be85a2eda3549721af748bdc7fdb6dce2d4806e641d11ed97ea8b1220df"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/first_light_staff/first_light_glass.png"
+hash = "57db6b24f099c3da547de5b9bc17f3b41ef2c2e1e097ccba71f81fcfe8f6b81c"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/first_light_staff/first_light_light.png"
+hash = "62050cbd1a7f6d3c4520b89569a45817f59a329a5d8490e7ed917b12edaaea49"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/first_light_staff/icon.png"
+hash = "f0e8ae5f1cdf71ef897c7615220cbe301d48a78fefaec3e48339ff491dc783f5"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/ice_law_staff/ice_law.png"
+hash = "0ffb5e438587c6266bcec262bab492bda396e7ab3a21c23723d8cb5cc550426c"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/ice_law_staff/ice_law_glass.png"
+hash = "0cbae448df11b2e9f52ab556fa36a48dcd6583e2de027dc73c8881c96875bdca"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/ice_law_staff/ice_law_light.png"
+hash = "627cba86bb0de2aba1f9157d89bafb47ad42d1d388ce895e4ec08a4887ec0d7f"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/ice_law_staff/icon.png"
+hash = "03252afb1eb81b89fa8ffc6658d6a7651377a7bf1e45961185fb5bea14e0664d"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/incomplete_dragonsteel_blank_fire.png"
@@ -2915,6 +3735,22 @@ hash = "d79e2e50ab520347a5233dcf84703d1def91fe2ef38d09d4020acf59067cdea3"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/iron_shard.png"
 hash = "d200813001939d66a19d2953698b66c7d7b461fdcb1331d7b4ceff48f882b1b1"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/moonprayer_staff/icon.png"
+hash = "03110dbf920188d9cc98148efbf3f1b6f50a09afdbf5fa8020592daac40078d2"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/moonprayer_staff/moonprayer.png"
+hash = "159f9d0694a7d335eb2763f8925d5e0a5029c7cd848e661ebc39f18c86e2cccc"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/moonprayer_staff/moonprayer_glass.png"
+hash = "3203e062f0b1f71ff456a839312fde678c3c28e2c4788617f884eca31542461b"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/moonprayer_staff/moonprayer_light.png"
+hash = "0a6b894240112881eb9dfb62a051bfa36b8571666738efa2e36eaefa06b37cdd"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/npc/appraiser.png"
@@ -3129,6 +3965,38 @@ file = "kubejs/assets/egsf/textures/item/star_coin_platinum.png"
 hash = "b3af361dbb70d6671e3c2f4fe5195c23cb93ba75731ae92df8b979a3432105bd"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/star_law_staff/icon.png"
+hash = "7bcc055dc9596db5d798a28a79cdf944e7490393d94a2e3397ee029db170ea18"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/star_law_staff/star_law.png"
+hash = "a6aa739ac3036815d07c806ee743ad356aca4d77e3c6e68256320bb5e7abff36"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/star_law_staff/star_law_glass.png"
+hash = "dbc9877d531334cd0190b3b988b9ee51290d68641b41cb607216c4e219e0ecb3"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/star_law_staff/star_law_light.png"
+hash = "58fb4fc1f3702a691fc5992da0526c2f337ff1fc3d65e1a32de78eee3c4fd132"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/starfall_staff/icon.png"
+hash = "932649dfc8f1ae7ef3e3a8a9bd75a2c5131d1601df6f26c911b4e3c909742461"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/starfall_staff/starfall.png"
+hash = "5fb21f13bfde03e6c61f5779b4951d5d66b106351d2cdcf791c32a1ebf4dcdd2"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/starfall_staff/starfall_glass.png"
+hash = "54e931179d62c50cb86cd02b6dc43be3a12eda3ac654722b01b17983d849e04f"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/starfall_staff/starfall_light.png"
+hash = "0d415ad09229583f91b5fb8a786de9d4786a593170e00fa4c9650a175aa49b34"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/thunder_bow.png"
 hash = "a2e0d2d6566e94aae80ced6bdc6c79d7020109355e1968dab53f4e131aa55969"
 
@@ -3143,6 +4011,22 @@ hash = "2390e51189a6ab8bf619d7db5e1add3893aa82259070c460bfe823e9702dfaab"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/thunder_bow_full.png"
 hash = "a2f908a175d79e7dc5d483afc4410b4ecdb68556c95b67d81f4b32690a97fb4f"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/thunder_law_staff/icon.png"
+hash = "23e3fbbc3c1d26b452e0c0ed12c6f46c5ba7cc175f3998b3431b06647461bcf9"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/thunder_law_staff/thunder_law.png"
+hash = "447df1a60e84d5618f3234317278db33d5f88c7e0d38b7ef93bbdbcbc281d1d5"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/thunder_law_staff/thunder_law_glass.png"
+hash = "86da5a115292ec90f419d08453fcf303467a424d8b1fe8aaaa56821de8a2e7b3"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/thunder_law_staff/thunder_law_light.png"
+hash = "58fb4fc1f3702a691fc5992da0526c2f337ff1fc3d65e1a32de78eee3c4fd132"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/vanguard_tower_c.png"
@@ -3289,6 +4173,22 @@ file = "kubejs/assets/egsf/textures/item/vanguard_twin_d_light.png.mcmeta"
 hash = "eff87e20a6480b66c71dc368b31cd02737f04b8e3bc46e909077eee2e7934c60"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/winter_staff/icon.png"
+hash = "46db079efa044ca707cfa7c93097f10d502b4dadcd051949d4c488d46c35d10f"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/winter_staff/winter.png"
+hash = "fe5ab9adecd7f78b237ae17ff0756d05c82ea537c3affd12579f1fc9cfbfd076"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/winter_staff/winter_glass.png"
+hash = "3eed767872f51a467b4bb710bb9fa3d2b3d93286ee50e3fedf0caf108deb5981"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/winter_staff/winter_light.png"
+hash = "68ece2ab92fd17c046e1830bb7577388574a75cac4bd1259b74e2cd6ef1576f8"
+
+[[files]]
 file = "kubejs/assets/embeddium/lang/zh_tw.json"
 hash = "dc979e35948208fed661ca936134e4cecb3016d04d2380986f8b0ed657664d34"
 
@@ -3382,7 +4282,7 @@ hash = "eaa17f1e8bebd4a1a3fd91a841ddbfdc1fd88ecfed1d42892cf8348970ee6dca"
 
 [[files]]
 file = "kubejs/assets/legendarytooltips/frame_definitions.json"
-hash = "defc55b37e4152b3573d42e4a222a071a7b28346b9db9cb9f0112384a05c2083"
+hash = "eef8d2dd06174f5dcb5554ab349eda14d01d465f3e48cd44abc96d5797706f2a"
 
 [[files]]
 file = "kubejs/assets/lightmanscurrency/lang/zh_tw.json"
@@ -4113,6 +5013,14 @@ file = "kubejs/client_scripts/eg_apprentice_codex_jei.js"
 hash = "dcd18bb0f4a87ef803b1394b72b1f1e22d2db9af5f75131815a89520f264d400"
 
 [[files]]
+file = "kubejs/client_scripts/eg_arcanist_staff_model.js"
+hash = "602f68a626f928ce71c48cdae1406bba537063b97f144e48d4ff79ee4e2bbbbb"
+
+[[files]]
+file = "kubejs/client_scripts/eg_arcanist_staff_tooltip.js"
+hash = "d12642937a6e1446309738b41470df772c4b0480fd79c806d446fd51ccb71b55"
+
+[[files]]
 file = "kubejs/client_scripts/eg_broken_staff.js"
 hash = "c38ef80edd7f8bbdd3a04cd4df732d35b95308727c90be055396da41f2e8ae2a"
 
@@ -4122,7 +5030,7 @@ hash = "faf2e5b91c225e89e5743df69fef5c060cedf74bb335b7d19caab4ed849089d1"
 
 [[files]]
 file = "kubejs/client_scripts/eg_broken_staff_model.js"
-hash = "21babdfac19df4eea4e489060f8e8c5b26934d4a9051482ffdf8d1565dd01b0b"
+hash = "f58b5bc907de198e5602785cd88d1aa191a23109293f8db4575ae3320e148df7"
 
 [[files]]
 file = "kubejs/client_scripts/eg_chinese_bridge_enable.js"
@@ -4138,7 +5046,7 @@ hash = "31c662bc068568e69036e817854ef0f0b4bf74424be9ad99e9841413d466778e"
 
 [[files]]
 file = "kubejs/client_scripts/eg_engraving_tooltip.js"
-hash = "11ba45ce068439ecc0ad1f40d1bb04e40632e658b57a914337b65008b200c888"
+hash = "bd6ff8a40c7531cd4b6c7e41e86aff1e12880e2a883aa901c4e69401a8a99f82"
 
 [[files]]
 file = "kubejs/client_scripts/eg_falling_star.js"
@@ -4195,6 +5103,14 @@ hash = "725b37852c530f9089637daa82f6193f51a46189790c338eaa793ac0cccfe3a0"
 [[files]]
 file = "kubejs/client_scripts/eg_staff_names.js"
 hash = "4f44c0ad3a7e9cf1543767a62964bcae97a1616e0b549bc33a36fe9bec82cfd6"
+
+[[files]]
+file = "kubejs/client_scripts/eg_star_mark.js"
+hash = "88aa1f44ca3accdefbe0e61aeee9b191d7d58cfcd5122642a0e2ce1629907822"
+
+[[files]]
+file = "kubejs/client_scripts/eg_star_mark_blade.js"
+hash = "d6fe2c2452dd2a4ac7ce9a220e12222ea6044439bb8eebcedec9ec697c0ae73a"
 
 [[files]]
 file = "kubejs/client_scripts/eg_story_tooltip.js"
@@ -4798,7 +5714,7 @@ hash = "f8a50977e47752e5d51435f4c6e7757a026aed3c1009876e25af983ea90fc916"
 
 [[files]]
 file = "kubejs/data/egsf/functions/class/grant/arcanist.mcfunction"
-hash = "cafe02f25d1507b415b081e4ca5c99702215927e98121655046eb972ab11faac"
+hash = "20d44724d09b6411716836f8afc3af5c9439be4afb0e9bce55cb7f56a40e0ddb"
 
 [[files]]
 file = "kubejs/data/egsf/functions/class/grant/gunner.mcfunction"
@@ -4865,8 +5781,16 @@ file = "kubejs/data/egsf/functions/forge/ch5_corona_decree.mcfunction"
 hash = "5113476f816493bc9e7f3572d6cf995d3870cc8dbfa8fc223ba4c6d34f5c4be6"
 
 [[files]]
+file = "kubejs/data/egsf/functions/forge/ch5_corona_ice.mcfunction"
+hash = "d58d7a7f1bfec4782c0d35f4eb4d326dacb9c6d181da4403f959af1a9fa89ec3"
+
+[[files]]
 file = "kubejs/data/egsf/functions/forge/ch5_corona_judgment.mcfunction"
-hash = "0f921864b064e2702f4c5b9663ae231e12463e3e3a8183100c5767f3366006f2"
+hash = "2a64dc7772d98693a367153ba1956c2b2f83b7b839e81e0aeedf47bd2240f13f"
+
+[[files]]
+file = "kubejs/data/egsf/functions/forge/ch5_corona_thunder.mcfunction"
+hash = "05ba6bcee2672c4860936e76889588d07eff2b24ac054d9c2b0770cb5152314e"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_dragon_soul_boots.mcfunction"
@@ -4886,7 +5810,15 @@ hash = "ae817c729d8336278244ecb85a29f6f591bfdfb8260c732bae288d5dc34bd902"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_ice_staff.mcfunction"
-hash = "c8773d9917bcde4c2f33b63c0c6b6eebf1988ba7aeebf379b23320dc2428aeea"
+hash = "6a518684a08d5619810f84cb402c88ae0d08217abaf982195074e123f32831e2"
+
+[[files]]
+file = "kubejs/data/egsf/functions/forge/ch6_moonprayer.mcfunction"
+hash = "e94785e2dbfd549acd53467fb27df67f47adbedc33a279c26f840373eeba3725"
+
+[[files]]
+file = "kubejs/data/egsf/functions/forge/ch6_starfall.mcfunction"
+hash = "97d79bf27d3a13116a3bd618bf7877e6079f970c124ac7c7edba129ec878fbbf"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_assault.mcfunction"
@@ -4918,7 +5850,7 @@ hash = "a4fc595ea08718ae340a6b80c92b76bbab1e454f5e254af0e14f4f7ea60272fb"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch1/arcanist.mcfunction"
-hash = "bbdfa52930b16507560a8cff8646c7a515da5d617435abc7f8d6fe6dee2c996b"
+hash = "e8d1fac1b1e6f8eda3309adb3a7a922fb44ccfdd7e3e46e5e47c3b8c6733bfef"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch1/gunner.mcfunction"
@@ -4930,7 +5862,7 @@ hash = "ce35584c2c41e609365766f0e2075d910660b02efdabf82d49072a99bc1255d6"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch2/arcanist.mcfunction"
-hash = "ed10820507e621629cecd9c1b534cd4e4a42067d6b19ebb4a701cc859285bfbb"
+hash = "6a37af0837f3a0803833e99f3fd7c7f4aec930cb1bf5b2dadea8449117444372"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch2/gunner.mcfunction"
@@ -4942,7 +5874,7 @@ hash = "7bddd57b600c6df1be069aa838bab3bec4903ebd652adca593622eeeafa77540"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch3/arcanist.mcfunction"
-hash = "4292fb4a5950e35f4c68bc34d5bb64fc49b608dcf3d3731f9f42de94eca40d22"
+hash = "8c2ce51e4dc1173ed29587b33f419056c55ed4b8bbda2cc8d13cddffaaa27063"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch3/gunner.mcfunction"
@@ -4954,15 +5886,15 @@ hash = "5342ad11e5f39cafb3b99e4d762975a116f1f7818b69deaace846b5f64e874a2"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch4/arcanist_cryomancer.mcfunction"
-hash = "539a0110ddf840108718147b0a61c2e4b8eeff295a0af33b5168b599fce47892"
+hash = "df92d8319b4b44adc55f0867e50dc0fb91b63b46d0ecdddd5ad1cef5377b1527"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch4/arcanist_electromancer.mcfunction"
-hash = "12a3b59bfc9cad6c97b02e5181792e9a9bd9b5b97e582287be24c7f13fb12f00"
+hash = "1049ca618786dba06f9cae3d03f465e5951d1a82a0683630ef184cbd5cccf297"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch4/arcanist_pyromancer.mcfunction"
-hash = "1cd20a02d4e9bfe6780cd375f79f14d22334805e83cf59467eaee6ee1a7fc2aa"
+hash = "78f6b05cab70b4453b1e1417639d5e5188efe7f23217375ac0bdc162e04b4c18"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch4/gunner.mcfunction"
@@ -4974,11 +5906,11 @@ hash = "76f83a934eebadd513295c6b90ea3556c3583029582dcecf9b8bf8317bfb1b67"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch5/arcanist_cryomancer.mcfunction"
-hash = "f295ee4163ca89fd38830dead2f1ed1b3141b2e0538631f2083f03cbbf232f8a"
+hash = "6e8f5d8ce698d4ac4c19e5d58d2c7a0f4a9dab2111e6803c6db0987066475413"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch5/arcanist_electromancer.mcfunction"
-hash = "3d0ab77b0c4755a6ff9d58392692d06458195a73eca54c953cf5b8818636e53e"
+hash = "d85432c6c303bb3f91b42a00dfbbdb30d30dbe1adb1dd8afb560a13a8a2f8380"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch5/arcanist_pyromancer.mcfunction"
@@ -4997,6 +5929,14 @@ file = "kubejs/data/egsf/functions/quartermaster/ch6/arcanist.mcfunction"
 hash = "9174f5a40ae9bfa1d3a1e56d227939024f6e9c41162211b9816919dc95eed83b"
 
 [[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch6/arcanist_ice.mcfunction"
+hash = "38d2be03761e2f7f1b5bd12e8419c62bbab3446b235fcacb2873f6fc8f9374e3"
+
+[[files]]
+file = "kubejs/data/egsf/functions/quartermaster/ch6/arcanist_thunder.mcfunction"
+hash = "15ad286f73387d8652db861cd7286328d4a7899ec1d47a92edb03595b7c20bac"
+
+[[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch6/gunner.mcfunction"
 hash = "6ac3feffc3fa1f6e4e550cea960bc1dcfe9022b6b7e047d51d2faf8dc55dd9c5"
 
@@ -5006,7 +5946,7 @@ hash = "8402f285bddd4f4d603d1af94ac57d123fbf2e7983aa7f432fa7e759c0283fea"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/kit/ch2/arcanist.mcfunction"
-hash = "de3f435be82d4081b3cdc7ea51d10f6f5678f18a6f17526810ed479e7802713a"
+hash = "faf21300610a214a226d2d3657bfab9b3e68cd8ecb90f35799b136a44453a6dc"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/kit/ch2/gunner.mcfunction"
@@ -5373,6 +6313,50 @@ file = "kubejs/data/egsf/tags/blocks/road/plants.json"
 hash = "c82928a9a4d8885188f3c92a637f6e6601c0f74de8fa84e3960f4874f18f38ee"
 
 [[files]]
+file = "kubejs/data/egsf/weapon_attributes/corona_ice_staff.json"
+hash = "c48d7f57698a42cb27b0d08d4e0660442a59c82fced7b59dd1681ad70bf37256"
+
+[[files]]
+file = "kubejs/data/egsf/weapon_attributes/corona_judgment.json"
+hash = "c48d7f57698a42cb27b0d08d4e0660442a59c82fced7b59dd1681ad70bf37256"
+
+[[files]]
+file = "kubejs/data/egsf/weapon_attributes/corona_thunder_staff.json"
+hash = "c48d7f57698a42cb27b0d08d4e0660442a59c82fced7b59dd1681ad70bf37256"
+
+[[files]]
+file = "kubejs/data/egsf/weapon_attributes/daystar_staff.json"
+hash = "c48d7f57698a42cb27b0d08d4e0660442a59c82fced7b59dd1681ad70bf37256"
+
+[[files]]
+file = "kubejs/data/egsf/weapon_attributes/fire_law_staff.json"
+hash = "c48d7f57698a42cb27b0d08d4e0660442a59c82fced7b59dd1681ad70bf37256"
+
+[[files]]
+file = "kubejs/data/egsf/weapon_attributes/first_light_staff.json"
+hash = "c48d7f57698a42cb27b0d08d4e0660442a59c82fced7b59dd1681ad70bf37256"
+
+[[files]]
+file = "kubejs/data/egsf/weapon_attributes/ice_law_staff.json"
+hash = "c48d7f57698a42cb27b0d08d4e0660442a59c82fced7b59dd1681ad70bf37256"
+
+[[files]]
+file = "kubejs/data/egsf/weapon_attributes/moonprayer_staff.json"
+hash = "c48d7f57698a42cb27b0d08d4e0660442a59c82fced7b59dd1681ad70bf37256"
+
+[[files]]
+file = "kubejs/data/egsf/weapon_attributes/star_law_staff.json"
+hash = "c48d7f57698a42cb27b0d08d4e0660442a59c82fced7b59dd1681ad70bf37256"
+
+[[files]]
+file = "kubejs/data/egsf/weapon_attributes/starfall_staff.json"
+hash = "c48d7f57698a42cb27b0d08d4e0660442a59c82fced7b59dd1681ad70bf37256"
+
+[[files]]
+file = "kubejs/data/egsf/weapon_attributes/thunder_law_staff.json"
+hash = "c48d7f57698a42cb27b0d08d4e0660442a59c82fced7b59dd1681ad70bf37256"
+
+[[files]]
 file = "kubejs/data/egsf/weapon_attributes/triform_banner.json"
 hash = "7fefde3a3bee27e3188f070582b7eb0f504ebac5552e936e828c718a4289b6e6"
 
@@ -5645,6 +6629,10 @@ file = "kubejs/server_scripts/eg_apprentice_codex_gates.js"
 hash = "953ab379ccc5a3ed1325e7e4cdbdc1e558360a501f36e6e536596fec208e63c1"
 
 [[files]]
+file = "kubejs/server_scripts/eg_arcanist_staff_swap.js"
+hash = "d3d85c1f8fe117353ea947110ad7ac6bc41f7298a3b640fd52fad3b94c3f1cf2"
+
+[[files]]
 file = "kubejs/server_scripts/eg_armor_gates.js"
 hash = "1988d2310e1be745152f1ebd4ff94ee0aa4eb0178d178e979ecbefbc5906b05a"
 
@@ -5682,7 +6670,7 @@ hash = "1c49f410c8b2f10c40223953cf14f2a1ddc921194d56349b46d7dd8c6871abea"
 
 [[files]]
 file = "kubejs/server_scripts/eg_class_desk.js"
-hash = "ebf71345b2e3874203c9dee0c24e714e80a2eb46cde75d5af855b6bcaa2c35d6"
+hash = "07983f13d112989efb28114860d8adc05beeed721deb2ab3c310f7652914de13"
 
 [[files]]
 file = "kubejs/server_scripts/eg_classes.js"
@@ -5734,7 +6722,7 @@ hash = "547b31c9f92aa9a7b049e2ea6998d002aac9e2a4e9737f3b2ef3b01fd595c238"
 
 [[files]]
 file = "kubejs/server_scripts/eg_forge_orders.js"
-hash = "6a6d06b47c42dcdf58952ebf8d3cbd468cfbb54066b6980cb02cd1c95140b370"
+hash = "df4a7f723aa75a19f46fc18dfa7e8c1b684d51ece44f6a85e61e5fd79c4bcc45"
 
 [[files]]
 file = "kubejs/server_scripts/eg_frost_staff.js"
@@ -5822,7 +6810,7 @@ hash = "e5ed995ea7cec30026553b15889c7fd65edf4052bac9337635c0615aafb57fde"
 
 [[files]]
 file = "kubejs/server_scripts/eg_iss_gates.js"
-hash = "aabd70baa6d62aa9123293076093b761f4f749672856d6639217f7426567c56c"
+hash = "968c97f4de432231e5d37781f7050391e79026d4b1f80aa1518e9401622533bb"
 
 [[files]]
 file = "kubejs/server_scripts/eg_lc_simplify.js"
@@ -5879,6 +6867,14 @@ hash = "ba1c147221d8e1fbea561cc9954030226ec718f07f3c9aa0ceec4f1e13621f51"
 [[files]]
 file = "kubejs/server_scripts/eg_stages.js"
 hash = "8efcc759157a083778110ded867a79a7eecbab7f149f7bf9b15820fd7e772d95"
+
+[[files]]
+file = "kubejs/server_scripts/eg_star_mark.js"
+hash = "d324abba49c3e718df7d7d11cf87ac614880df6a14eda0fefc11991072acae53"
+
+[[files]]
+file = "kubejs/server_scripts/eg_star_mark_blade.js"
+hash = "6c8739fa3616c8524c41b5a22dcea18570285737db3e21bb4bb922a21d07baaf"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stolen_arms.js"
@@ -5941,6 +6937,10 @@ file = "kubejs/startup_scripts/eg_apprentice_codex.js"
 hash = "b794ae9aec735a127fab54c3a904694c9e7cbee4dfdaec2d98b55b2123133954"
 
 [[files]]
+file = "kubejs/startup_scripts/eg_arcanist_staffs.js"
+hash = "a00a9e920bb929152274a4e950af5538a8a44b5c2047c485947991fce1bc167b"
+
+[[files]]
 file = "kubejs/startup_scripts/eg_boss_medals.js"
 hash = "be069259984f2a01e1f6badd72a0e3cf85de127a7f903ba6e36097f2b569ff0b"
 
@@ -5974,7 +6974,7 @@ hash = "dd78e9fd67dc846ec44e244d1bd092c9536274ce9e2982a89d41ebda30b9ca78"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_corona_staff.js"
-hash = "81fab017cc86a09d04ffed7754483a528f367e937ae83069060588785c43572b"
+hash = "9172080ce9b37a92716736d1a3dc65c12c10facd8eb7699946b10e75d9866889"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dimension_gates.js"
@@ -5998,7 +6998,7 @@ hash = "9806f893246d5e8967fdcff80c0166f7a3ed4f1acb273557c67e676e6d7c8369"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_engravings.js"
-hash = "022034bdde2d2f81f04181beada913b74bc93ccbfe282b1ba645737d8476d888"
+hash = "a638de64051dd6cbe370b95e8ba78dd57b79b635ba44ad623ef993bc66787410"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_falling_star.js"
@@ -6006,7 +7006,7 @@ hash = "4b93b64a974bbcfc42b5fd616df9df615e0adccaa7532739d16bede654e48a69"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_frost_staff.js"
-hash = "49241a5ad1c61da1c6f427b01b41801281ab396a144c064144cda9bf3e69fab2"
+hash = "2583e04f0073c9be5f5c4a214d1dc81bc895224523b16b548edb523eb2bc0e90"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_armor_durability.js"
@@ -6093,6 +7093,10 @@ file = "kubejs/startup_scripts/eg_star_coin.js"
 hash = "c1f3656bba569b3be861f00553d6bea99fde1f91e910983ec5e4766e30c59daf"
 
 [[files]]
+file = "kubejs/startup_scripts/eg_star_mark.js"
+hash = "e4c240f1484d6e6556c70d19c07cc4fb94e741063812ba51c15a4e261f2169b1"
+
+[[files]]
 file = "kubejs/startup_scripts/eg_stolen_arms.js"
 hash = "a15da2b5948f84a2588eb978d20514771c49dc3b47a93557d9dfa98419dc906c"
 
@@ -6154,7 +7158,7 @@ hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "3a74e897231bc3b9921007beebf195daec2612e04f2e80669a1bb16dc651e81d"
+hash = "48b2605c1f057a1de20f787d9c3377386256903eed247f5518ecb8f56b27c011"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"

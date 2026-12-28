@@ -48,7 +48,7 @@ const CD_CLASSES = [
     kit: '起始裝備：手槍「啟程」、9mm 子彈 60 發、十字弓、32 支箭、弱點觀測鏡、試驗假人。', tip: '用弱點觀測鏡掃過的怪，全隊打起來都更痛。' },
   { id: 'arcanist', name: '奧術師', icon: 'irons_spellbooks:copper_spell_book', bring: [['minecraft:book', 1], ['minecraft:lapis_lazuli', 4]], asks: '一本書和 4 個青金石',
     role: '施法、治療、拖慢敵人', gift: '法力多，回得也快',
-    kit: '起始裝備：初學者日誌，治療、遲緩、魔法飛彈捲軸各一張，試驗假人。', tip: '捲軸要自己在法術抄寫台裝進書裡。讓大家活著回來，就靠你了。' }
+    kit: '起始裝備：法杖「初光」、初學者日誌，治療、遲緩、魔法飛彈捲軸各一張，試驗假人。', tip: '捲軸要自己在法術抄寫台裝進書裡。讓大家活著回來，就靠你了。' }
 ]
 
 function cdNow(player) {

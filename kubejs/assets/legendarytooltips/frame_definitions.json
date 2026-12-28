@@ -37,6 +37,42 @@
 			"selectors": [ "egsf:ice_dragonsteel_staff" ]
 		},
 		{
+			"image": "egsf:textures/gui/tooltip_frames_forged.png",
+			"index": 0,
+			"startColor": "4_#E2BEFF_#963CF0",
+			"endColor": "4_#963CF0_#E2BEFF",
+			"bgColor": "#F0140622",
+			"priority": 5,
+			"selectors": [ "egsf:starfall_staff" ]
+		},
+		{
+			"image": "egsf:textures/gui/tooltip_frames_forged.png",
+			"index": 0,
+			"startColor": "4_#FFFFFF_#9CBAE8",
+			"endColor": "4_#9CBAE8_#FFFFFF",
+			"bgColor": "#F00C1018",
+			"priority": 5,
+			"selectors": [ "egsf:moonprayer_staff" ]
+		},
+		{
+			"image": "egsf:textures/gui/tooltip_frames.png",
+			"index": 3,
+			"startColor": "4_#AAF0FF_#40A0F0",
+			"endColor": "4_#40A0F0_#AAF0FF",
+			"bgColor": "#F0061622",
+			"priority": 5,
+			"selectors": [ "egsf:corona_ice_staff" ]
+		},
+		{
+			"image": "egsf:textures/gui/tooltip_frames.png",
+			"index": 3,
+			"startColor": "4_#96D6FF_#9C54FF",
+			"endColor": "4_#9C54FF_#96D6FF",
+			"bgColor": "#F00E0822",
+			"priority": 5,
+			"selectors": [ "egsf:corona_thunder_staff" ]
+		},
+		{
 			"image": "egsf:textures/gui/tooltip_frames.png",
 			"index": 3,
 			"startColor": "4_#FFD54A_#E83A1E",

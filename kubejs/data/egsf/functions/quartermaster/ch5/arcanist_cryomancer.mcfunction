@@ -1,4 +1,4 @@
-# 軍需處第 5 章補發：奧術師：冰系法袍與日冕聖裁
+# 軍需處第 5 章補發：奧術師：冰系法袍與凝天
 # 由各章「軍需處：補發配給」的選擇獎勵呼叫（command reward，elevate_perms）。
 # 只發給目前是這個職業的人；付不起或職業不對，什麼都不扣、不發。
 # 武器的 NBT 照抄該章任務獎勵的數值（2026-12-08），改任務的武器數值時這裡要一起改。
@@ -10,6 +10,6 @@ execute if score @s eg_qm_ok matches 1 run give @s irons_spellbooks:cryomancer_c
 execute if score @s eg_qm_ok matches 1 run give @s irons_spellbooks:cryomancer_leggings
 execute if score @s eg_qm_ok matches 1 run give @s irons_spellbooks:cryomancer_boots
 execute if score @s eg_qm_ok matches 1 run give @s irons_spellbooks:dragonskin_spell_book
-execute if score @s eg_qm_ok matches 1 run give @s egsf:corona_judgment
+execute if score @s eg_qm_ok matches 1 run give @s egsf:corona_ice_staff
 execute if score @s eg_qm_ok matches 1 run createScroll irons_spellbooks:thunderstorm 5
-execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：奧術師：冰系法袍與日冕聖裁。","color":"gold"}
+execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：奧術師：冰系法袍與凝天。","color":"gold"}

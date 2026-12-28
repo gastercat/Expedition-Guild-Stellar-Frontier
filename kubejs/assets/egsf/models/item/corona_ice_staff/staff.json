@@ -1,0 +1,22 @@
+{
+ "loader": "forge:obj",
+ "model": "egsf:models/item/corona_ice_staff/corona_ice.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:solid",
+ "transform": {
+  "translation": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "textures": {
+  "particle": "egsf:item/corona_ice_staff/corona_ice"
+ },
+ "visibility": {
+  "staff": true,
+  "crystal": false,
+  "ring_a": false
+ }
+}

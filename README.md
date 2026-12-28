@@ -43,7 +43,7 @@ Expedition Guild: Stellar Frontier 是 Minecraft `1.20.1` Forge 的多人戰役�
 | --- | --- | --- |
 | Vanguard（前鋒） | 近戰前排、Boss 承壓 | 一把會換形狀的「變形神兵」，從 Ch1 用到最後，只強化、不換新（`main` 上，下一版發佈）；戰號角的戰吼會把附近的怪（包括龍）拉過來 |
 | Gunner（銃士） | 遠程、守城、清怪 | TaCZ 槍械階梯（Ch1 手槍 → Ch5 半自動步槍 → Ch6 突擊、精準、弓三條線）、Create 子彈線、弱點觀測鏡、低仇恨被動 |
-| Arcanist（奧術師） | AOE、控場、治療 | Iron's Spells 'n Spellbooks，每章發新的法術捲軸；Ch2–6 法杖階梯（Ch5 焚天、Ch6 凜冬）；元素湧現 |
+| Arcanist（奧術師） | AOE、控場、治療 | Iron's Spells 'n Spellbooks，每章發新的法術捲軸；Ch1–6 公會法杖階梯，Ch4 起分火、冰、雷三線；星痕、引星與元素刃；元素湧現 |
 
 三個職業都有自己的防具線，每章換一整套；Ch5 屠龍之後各有一件公會神裝，Ch6 全職業共用曜星龍魂鎧甲。拿別職業或還沒解到那一章的裝備，威力只剩 25%。
 

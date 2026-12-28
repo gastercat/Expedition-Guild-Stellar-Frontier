@@ -1,0 +1,12 @@
+newmtl body
+Ka 0.6 0.6 0.6
+Kd 1 1 1
+map_Kd egsf:item/corona_fire_staff/corona_fire
+newmtl near
+Ka 0.8 0.8 0.8
+Kd 1 1 1
+map_Kd egsf:item/corona_fire_staff/corona_fire
+newmtl glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd egsf:item/corona_fire_staff/corona_fire
