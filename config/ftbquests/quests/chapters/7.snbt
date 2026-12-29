@@ -8,280 +8,487 @@
 	order_index: 7
 	quest_links: [ ]
 	quests: [{
-		description: ["星界局公告：本章是公會星界遠征準備，不是普通大型科技線。Create 在這裡負責火箭後勤與材料加工；本輪不會送火箭本體、太空服整套或氧氣設備成品。KubeJS / GameStages Gate、完整前哨站評級、太空電梯與星界兵站網尚未實作。"]
-		icon: "minecraft:paper"
-		id: "7A00000000000001"
+		dependencies: ["4F00000000000230"]
+		description: ["櫃台把鑰匙收回去的第二天，星界局的天線收到一段訊號。它從月球來，拍子跟牆上那三顆龍心一模一樣。", "星界局目前有三張椅子、一支天線，還有從那間房間搬出來的圖。圖上的算式是對的，只差有人把它做完。", "", "煉鋼、燃料、零件可以&6同時進行&r，不用排隊，誰有空誰做。三職業的武器照帶，前鋒先去搬鐵，銃士去找油，奧術師去問院長電路板的事。", "", "桌上那顆陀螺儀還會轉。工程部擦乾淨交給你們，第一架火箭就用它。整隊只有這一顆，別拿來當鎮紙。"]
+		icon: "egsf:nav_gyro"
+		id: "7710000000000001"
 		rewards: [{
-			count: 4
-			id: "7A00000000000002"
-			item: "minecraft:paper"
+			id: "7730000000000001"
+			item: "egsf:nav_gyro"
+			team_reward: true
 			type: "item"
 		}]
+		shape: "octagon"
+		size: 1.4d
 		tasks: [{
-			id: "7A00000000000003"
-			title: "閱讀火箭工程簡報"
+			id: "7720000000000001"
+			title: "收下桌上的陀螺儀"
 			type: "checkmark"
 		}]
-		title: "星界局：火箭工程簡報"
+		title: "星界局：月球在回話"
 		x: 0.0d
 		y: 0.0d
 	}, {
-		dependencies: ["7A00000000000001"]
-		description: ["星界遠征材料要分艙管理。把工業材料、燃料線材料、建材與遠征補給分開存放，避免發射準備被個人背包打散。"]
-		icon: "minecraft:chest"
-		id: "619C4E38D665793A"
+		dependencies: ["7710000000000001"]
+		description: ["上太空的東西幾乎都要鋼，鐵在那裡會變得跟餅乾一樣脆。", "", "一台燃煤發電機（Coal Generator）緊貼一台電力高爐（Etrionic Blast Furnace），高爐放鐵錠和煤炭，就會煉出鋼錠。鋼錠丟給機械衝壓機就是鋼板，不用另外做 Ad Astra 的壓縮機。", "", "先告訴你總數，免得煉到一半想哭：第一個人從太空裝、發射台到尾翼大約要 &650 塊鋼&r，之後每多一個人再加 30 塊。所以爐子別關。"]
+		icon: "ad_astra:steel_ingot"
+		id: "7710000000000002"
 		rewards: [{
 			count: 8
-			id: "22EC7691552D4E05"
-			item: "minecraft:torch"
+			id: "7730000000000002"
+			item: "minecraft:coal_block"
 			type: "item"
 		}, {
-			count: 1
-			id: "7A00000000000004"
-			item: "minecraft:chest"
+			count: 16
+			id: "7730000000000003"
+			item: "minecraft:redstone"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
-			count: 4
-			id: "242E83CFE73E23CD"
-			item: "minecraft:chest"
-			title: "準備星界材料分艙"
+			id: "7720000000000002"
+			item: "ad_astra:coal_generator"
+			title: "做出燃煤發電機"
+			type: "item"
+		}, {
+			id: "7720000000000003"
+			item: "ad_astra:etrionic_blast_furnace"
+			title: "做出電力高爐"
+			type: "item"
+		}, {
+			count: 16L
+			id: "7720000000000004"
+			item: "ad_astra:steel_ingot"
+			title: "煉出 16 塊鋼錠"
 			type: "item"
 		}]
-		title: "星界材料與補給分艙"
-		x: 1.5d
-		y: -0.8d
+		title: "工程部：第一爐鋼"
+		x: 2.0d
+		y: 0.0d
 	}, {
-		dependencies: ["619C4E38D665793A"]
-		description: ["工程部任務：擴大 Create 工業區，讓銅、鐵、合金、傳動軸與齒輪能支撐 Ad Astra 發射工程。Create 是火箭後勤骨架，不是獨立大型科技包。"]
-		icon: "create:cogwheel"
-		id: "05F83F8F306E1027"
+		dependencies: ["7710000000000001"]
+		description: ["油跟田，兩條路選一條就好。這條是找油。", "", "拿著原油探測器（Oil Scanner）按右鍵，會告訴你腳下這個區塊有沒有油，大概十塊有一塊有。平原、沙漠、莽原、惡地和海洋才找得到。太高的地方測不準，先下山。", "", "找到就蓋抽油泵。滑鼠移到物品上按住 W，Create 的「思索」會演一遍給你看。思索沒講清楚的三件事，工程部幫你補上：", "・流體管要從抽油泵孔底下&6一路接到基岩&r，少一格都抽不到。", "・泵頭、橫樑和軸承要用強力膠框成一整塊。", "・後面那顆軸承，&6先拿扳手右鍵點一下&r，讓它變成鉸鏈。沒點的話只會一直跟你說少了後軸承。", "", "抽油泵曲柄要用機械合成器做。原油進蒸餾塔，底下點燃燒室，出來的就是柴油和汽油。"]
+		icon: "createdieselgenerators:oil_scanner"
+		id: "7710000000000003"
+		rewards: [{
+			count: 16
+			id: "7730000000000004"
+			item: "create:fluid_pipe"
+			type: "item"
+		}, {
+			id: "7730000000000005"
+			item: "create:super_glue"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "7720000000000005"
+			item: "createdieselgenerators:diesel_bucket"
+			title: "帶回一桶柴油"
+			type: "item"
+		}]
+		title: "探險部：地底下有油"
+		x: 2.0d
+		y: -5.6d
+	}, {
+		dependencies: ["7710000000000001"]
+		description: ["附近沒有油，或是不想挖地，就用種的。深雪借你們一塊田，條件是別把她的蔥也拿去發酵。", "", "種子丟進工作盆，用機械衝壓機壓出植物油。作物加骨粉，蓋上發酵桶蓋或放進大型發酵塔，會變成乙醇。兩種各一半，用動力攪拌器拌在一起，就是生質柴油。", "", "跟石油做的一樣能用，只是比較香。"]
+		icon: "createdieselgenerators:biodiesel_bucket"
+		id: "7710000000000004"
+		rewards: [{
+			count: 32
+			id: "7730000000000006"
+			item: "minecraft:bone_meal"
+			type: "item"
+		}, {
+			count: 8
+			id: "7730000000000007"
+			item: "create:fluid_pipe"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "7720000000000006"
+			item: "createdieselgenerators:biodiesel_bucket"
+			title: "帶回一桶生質柴油"
+			type: "item"
+		}]
+		title: "炊事部：用種的也行"
+		x: 2.0d
+		y: -3.4d
+	}, {
+		dependencies: ["7710000000000003", "7710000000000004"]
+		dependency_requirement: "one_completed"
+		description: ["工程部長聽到有人想直接灌柴油，手上的扳手掉了。柴油會在引擎的冷卻管裡結焦，堵住，然後「砰」。", "", "把柴油或生質柴油再送進蒸餾塔一次，出來的就是火箭煤油 RP-1。兩座塔接在一起最省事，第一座的柴油直接餵給第二座。", "", "一架火箭要 &64 桶&r：點火測試 1 桶，發射 3 桶。這只夠去，不夠回來，所以塔先別拆。"]
+		icon: "egsf:rp1_bucket"
+		id: "7710000000000005"
 		rewards: [{
 			count: 4
-			id: "7A00000000000005"
-			item: "minecraft:copper_ingot"
+			id: "7730000000000008"
+			item: "create:blaze_cake"
 			type: "item"
 		}, {
 			count: 4
-			id: "7A00000000000006"
-			item: "minecraft:iron_ingot"
-			type: "item"
-		}, {
-			count: 4
-			id: "7A00000000000007"
-			item: "create:shaft"
-			type: "item"
-		}, {
-			count: 2
-			id: "7A00000000000008"
-			item: "create:cogwheel"
+			id: "7730000000000009"
+			item: "minecraft:bucket"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
-			id: "7875E4E0BDE41CF8"
-			title: "完成燃料與材料加工線規劃"
+			count: 4L
+			id: "7720000000000007"
+			item: "egsf:rp1_bucket"
+			title: "煉出 4 桶 RP-1"
+			type: "item"
+		}]
+		title: "工程部：火箭不喝柴油"
+		x: 4.0d
+		y: -4.5d
+	}, {
+		dependencies: ["7710000000000002"]
+		description: ["月球上沒有空氣，要呼吸就自己帶。氧氣裝載機（Oxygen Loader）吃水和電，吐出氧氣。", "", "水要接管子進去，25 桶水才換得到 1 桶氧氣，用手倒會倒到明天。電也吃得比高爐兇，發電機多擺幾台。", "", "順便做幾個 Ad Astra 的氣瓶（Gas Tank），等一下太空裝和液氧都要用。"]
+		icon: "ad_astra:oxygen_loader"
+		id: "7710000000000006"
+		rewards: [{
+			count: 2
+			id: "773000000000000A"
+			item: "create:mechanical_pump"
+			type: "item"
+		}, {
+			count: 8
+			id: "773000000000000B"
+			item: "minecraft:coal_block"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "7720000000000008"
+			item: "ad_astra:oxygen_loader"
+			title: "做出氧氣裝載機"
+			type: "item"
+		}, {
+			count: 3L
+			id: "7720000000000009"
+			item: "ad_astra:gas_tank"
+			title: "準備 3 個氣瓶"
+			type: "item"
+		}]
+		title: "工程部：把水變成空氣"
+		x: 4.0d
+		y: -1.5d
+	}, {
+		dependencies: ["7710000000000005", "7710000000000006"]
+		description: ["煤油要有氧氣才燒得起來，太空裡沒有，所以連氧氣一起帶上去。", "", "用管子把裝載機的氧氣接進工作盆，放進 1 個氣瓶和 2 塊浮冰，動力攪拌器攪一攪，就是一瓶液氧。", "", "一架要 &62 瓶&r：一瓶點火測試，一瓶發射。發射的那瓶放在駕駛自己的背包裡，忘了帶倒數會自己停下來，燃料會還你。", "", "不要舔瓶身。去年有人舔過。"]
+		icon: "egsf:lox_canister"
+		id: "7710000000000007"
+		rewards: [{
+			count: 8
+			id: "773000000000000C"
+			item: "minecraft:packed_ice"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			count: 2L
+			id: "772000000000000A"
+			item: "egsf:lox_canister"
+			title: "裝好 2 瓶液氧"
+			type: "item"
+		}]
+		title: "工程部：會冒煙的保溫罐"
+		x: 6.0d
+		y: -1.5d
+	}, {
+		dependencies: ["7710000000000006"]
+		description: ["龍魂甲擋得住龍，擋不住沒有空氣。這一趟要換衣服，頭盔、上衣、褲子、靴子&6四件都穿上才算數&r，少一件一樣會窒息又凍傷。", "", "上衣要另外灌氧氣：先讓氧氣裝載機存到 1000 mB 以上，再把上衣放進右邊那格，不然只會灌到當下有的量。灌滿一次撐 &610 分鐘&r，背包裡多帶兩瓶灌好的氣瓶，拿在手上按住右鍵就能補。", "", "軍需官說尺寸只有一種，不合身請自己長大。"]
+		icon: "ad_astra:space_helmet"
+		id: "7710000000000008"
+		rewards: [{
+			count: 16
+			id: "773000000000000D"
+			item: "minecraft:golden_carrot"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "772000000000000B"
+			item: "ad_astra:space_helmet"
+			title: "太空頭盔"
+			type: "item"
+		}, {
+			id: "772000000000000C"
+			item: "ad_astra:space_suit"
+			title: "太空裝上衣"
+			type: "item"
+		}, {
+			id: "772000000000000D"
+			item: "ad_astra:space_pants"
+			title: "太空褲"
+			type: "item"
+		}, {
+			id: "772000000000000E"
+			item: "ad_astra:space_boots"
+			title: "太空靴"
+			type: "item"
+		}, {
+			id: "772000000000000F"
+			title: "上衣灌滿氧氣，備用氣瓶也灌好了"
 			type: "checkmark"
 		}]
-		title: "工程部：燃料與材料加工線"
-		x: 3.0d
-		y: -0.8d
+		title: "軍需處：太空裝試穿"
+		x: 6.0d
+		y: -3.0d
 	}, {
-		dependencies: ["7A00000000000001"]
-		description: ["補給部任務：先準備食物、照明、玻璃與臨時營地物資。氧氣設備本體不在本輪獎勵中；本任務只處理發射前補給與建材準備。"]
-		icon: "minecraft:cooked_beef"
-		id: "7A00000000000009"
+		dependencies: ["7710000000000001"]
+		description: ["火箭有三個零件你們做不來，要找部門。站到櫃台前就看得到，每個人的火箭都要自己一份：", "", "・&6陀螺儀&r：找工程部長。第一顆是桌上那顆，之後照著仿，一顆 1 個精密構件。", "・&6符文電路板&r：找奧術院院長，1 個精密構件加 2 瓶普通墨水。", "・&6龍鋼隔熱瓦&r：找鍛造部老師傅，1 塊龍鋼錠，火、冰、雷都收。", "", "三位都說「放著，馬上好」。這次是真的馬上好。"]
+		icon: "egsf:rune_circuit"
+		id: "7710000000000009"
 		rewards: [{
-			count: 4
-			id: "7A0000000000000A"
-			item: "minecraft:cooked_beef"
+			count: 16
+			id: "773000000000000E"
+			item: "minecraft:lapis_lazuli"
 			type: "item"
 		}, {
-			count: 8
-			id: "7A0000000000000B"
-			item: "minecraft:glass"
-			type: "item"
-		}, {
-			count: 4
-			id: "7A0000000000000C"
-			item: "minecraft:coal"
-			type: "item"
+			id: "773000000000000F"
+			type: "xp_levels"
+			xp_levels: 3
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
-			count: 6
-			id: "7A0000000000000D"
-			item: "minecraft:bread"
-			title: "準備升空前食物"
+			id: "7720000000000010"
+			item: "egsf:nav_gyro"
+			title: "導航陀螺儀"
 			type: "item"
 		}, {
-			count: 16
-			id: "7A0000000000000E"
-			item: "minecraft:torch"
-			title: "準備發射場照明"
+			id: "7720000000000011"
+			item: "egsf:rune_circuit"
+			title: "符文電路板"
 			type: "item"
 		}, {
-			count: 8
-			id: "7A0000000000000F"
-			item: "minecraft:glass"
-			title: "準備觀測與建材玻璃"
-			type: "item"
-		}, {
-			id: "7A00000000000010"
-			item: "minecraft:campfire"
-			title: "準備臨時補給營火"
+			id: "7720000000000012"
+			item: "egsf:heat_tile"
+			title: "龍鋼隔熱瓦"
 			type: "item"
 		}]
-		title: "補給部：氧氣 / 食物 / 建材準備"
-		x: 3.0d
-		y: 1.0d
+		title: "部門會簽：另外三個零件"
+		x: 2.0d
+		y: 1.5d
 	}, {
-		dependencies: ["05F83F8F306E1027", "7A00000000000009"]
-		description: ["探險部任務：選定發射場並完成安全標記。發射場應遠離主倉庫，標記返航路線，清空安全區域，並建立隊友集合點。"]
-		icon: "minecraft:white_banner"
-		id: "4DDBB0F7CDCB8E53"
+		dependencies: ["7710000000000001"]
+		description: ["跟做龍鋼胚料同一條線，換材料就好。輸送帶上放一片鐵板，機械手依序裝上空的烈焰人燃燒室、銅板、動力熔岩電池，最後壓一下。", "", "銅板就是冷卻管，煤油先從裡面流過去再燒，所以才不能用會結焦的柴油。"]
+		icon: "egsf:rocket_engine"
+		id: "771000000000000A"
 		rewards: [{
 			count: 16
-			id: "030B0C94A9CF7BD7"
+			id: "7730000000000010"
+			item: "minecraft:copper_ingot"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "7720000000000013"
+			item: "egsf:rocket_engine"
+			title: "做出推進器"
+			type: "item"
+		}]
+		title: "工程部：會噴火的那一頭"
+		x: 2.0d
+		y: 3.0d
+	}, {
+		dependencies: ["771000000000000A"]
+		description: ["一樣從鐵板開始：安山合金、黃銅板、壓一下，跑兩圈就是一段。一架要四段。", "", "&6這條線只留兩台機械手&r。第三台手上沒東西的時候，半成品會停在它底下等，等到你以為機器壞了。"]
+		icon: "egsf:rocket_hull"
+		id: "771000000000000B"
+		rewards: [{
+			count: 16
+			id: "7730000000000011"
+			item: "create:andesite_alloy"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			count: 4L
+			id: "7720000000000014"
+			item: "egsf:rocket_hull"
+			title: "做出 4 段機身"
+			type: "item"
+		}]
+		title: "工程部：四段機身"
+		x: 4.0d
+		y: 3.0d
+	}, {
+		dependencies: ["771000000000000B"]
+		description: ["底材是 Create 的流體儲罐，依序裝上流體管、動力幫浦和鐵板。一架要兩艙，一艙裝煤油，一艙裝液氧。", "", "分開放。工程部長說這句話的時候沒有在笑。"]
+		icon: "egsf:propellant_bay"
+		id: "771000000000000C"
+		rewards: [{
+			count: 16
+			id: "7730000000000012"
+			item: "minecraft:iron_ingot"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			count: 2L
+			id: "7720000000000015"
+			item: "egsf:propellant_bay"
+			title: "做出 2 個推進劑艙"
+			type: "item"
+		}]
+		title: "工程部：油跟氧分開放"
+		x: 6.0d
+		y: 3.0d
+	}, {
+		dependencies: ["7710000000000002"]
+		description: ["找一塊空地，頭上要看得到天空。發射台左右各留 5 格，上面留 11 格，離倉庫遠一點，離廚房更遠一點。", "", "發射控制台放在發射台旁邊 8 格以內。尾翼用鋼板在工作台做，一次四片剛好一架。", "", "發射台&6多做一座帶在身上&r。火箭在月球上一樣要從發射台起飛，那裡沒有人賣。"]
+		icon: "egsf:rocket_console"
+		id: "771000000000000D"
+		rewards: [{
+			count: 64
+			id: "7730000000000013"
 			item: "minecraft:stone_bricks"
 			type: "item"
 		}, {
-			count: 1
-			id: "7A00000000000011"
-			item: "minecraft:white_banner"
+			count: 8
+			id: "7730000000000014"
+			item: "create:rose_quartz_lamp"
 			type: "item"
 		}]
+		shape: "circle"
+		size: 0.9d
 		tasks: [{
-			id: "25F960C2B74E55D0"
-			title: "完成發射場選址與安全標記"
-			type: "checkmark"
+			count: 2L
+			id: "7720000000000016"
+			item: "ad_astra:launch_pad"
+			title: "做出 2 座發射台"
+			type: "item"
+		}, {
+			id: "7720000000000017"
+			item: "egsf:rocket_console"
+			title: "做出發射控制台"
+			type: "item"
+		}, {
+			count: 4L
+			id: "7720000000000018"
+			item: "ad_astra:rocket_fin"
+			title: "做出 4 片尾翼"
+			type: "item"
 		}]
 		title: "探險部：發射場選址"
-		x: 4.5d
+		x: 4.0d
 		y: 0.0d
 	}, {
-		dependencies: ["4DDBB0F7CDCB8E53"]
-		description: ["寫下首次星界遠征目標。可以是月球降落點、火星準備、補齊發射場建材，或檢查 Create 後勤缺口。"]
-		icon: "minecraft:paper"
-		id: "5EB09C0E3C5C152F"
+		dependencies: ["7710000000000007", "7710000000000009", "771000000000000C", "771000000000000D"]
+		description: ["拿著零件對控制台按右鍵，一個一個裝上去，隊友可以一起裝。控制台上面會浮出下一個要裝的東西，照著給就好。", "", "十四個都裝完，再給它一桶 RP-1 和一瓶液氧，它會自己做一次靜態點火。這時候請站遠一點，帽子抓好。", "", "中途想搬家也沒關係，控制台拆掉，零件會全部還你。一座發射台一次站一架，下一個人的火箭等這架飛走或收起來再組。"]
+		icon: "ad_astra:tier_1_rocket"
+		id: "771000000000000E"
 		rewards: [{
-			count: 4
-			id: "7A00000000000012"
-			item: "minecraft:bread"
-			type: "item"
-		}]
-		tasks: [{
-			id: "5247D29887689F36"
-			title: "寫下星界遠征目標"
-			type: "checkmark"
-		}]
-		title: "星界遠征目標"
-		x: 6.0d
-		y: 0.0d
-	}, {
-		dependencies: ["5EB09C0E3C5C152F"]
-		description: ["星界遠征許可：預備核准。工程、補給、發射場與遠征目標已完成任務層占位。真正的 Gate 會等 KubeJS、GameStages 與 Ad Astra 進度鎖加入後實作。星界局聲望 +1 目前只是文字占位，尚未連接完整聲望商店。"]
-		icon: "minecraft:item_frame"
-		id: "313FC74C6A35EF4A"
-		rewards: [{
-			count: 1
-			id: "7A00000000000013"
-			item: "minecraft:item_frame"
-			type: "item"
-		}, {
-			count: 1
-			id: "7A00000000000014"
-			item: "minecraft:emerald"
-			type: "item"
-		}]
-		tasks: [{
-			id: "78F5F5D4A6BDB23A"
-			title: "取得星界遠征預備許可"
-			type: "checkmark"
-		}]
-		title: "公會：星界遠征許可"
-		x: 7.5d
-		y: 0.0d
-	}, {
-		dependencies: ["313FC74C6A35EF4A"]
-		description: ["星界執照預核准 MVP：提交公會文件、生命維持補給、發射場標記與 Create 後勤材料，並確認 Vanguard / Gunner / Arcanist 遠征分工。這是 FTB Quests inventory-first 星界執照 gate，不代表實際火箭發射、登月、氧氣系統自動化、Ad Astra progression lock 或 KubeJS 偵測已實作。"]
-		icon: "minecraft:compass"
-		id: "7D00000000000001"
-		rewards: [{
-			auto: "enabled"
-			command: "gamestage add @s eg.chapter.7.astral_prep"
-			id: "7C00000000000001"
-			type: "command"
-		}]
-		tasks: [{
-			count: 4
-			id: "7D00000000000002"
-			item: "minecraft:paper"
-			title: "提交星界執照申請文件"
-			type: "item"
-		}, {
-			id: "7D00000000000003"
-			item: "minecraft:compass"
-			title: "提交返航定位羅盤"
-			type: "item"
-		}, {
-			count: 6
-			id: "7D00000000000004"
-			item: "minecraft:bread"
-			title: "提交遠征口糧"
-			type: "item"
+			id: "7730000000000015"
+			type: "xp_levels"
+			xp_levels: 10
 		}, {
 			count: 16
-			id: "7D00000000000005"
-			item: "minecraft:torch"
-			title: "提交發射場與前哨照明"
+			id: "7730000000000016"
+			item: "minecraft:firework_rocket"
+			type: "item"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "7720000000000019"
+			stage: "eg.built.rocket"
+			title: "靜態點火通過"
+			type: "gamestage"
+		}]
+		title: "組裝日：退後，再退後"
+		x: 8.0d
+		y: 0.0d
+	}, {
+		dependencies: ["7710000000000008", "771000000000000E"]
+		description: ["星界局把執照推過來，上面已經蓋好月球的章。放行令那一欄還空著。櫃台把筆拿起來，又放下，再拿起來。", "「回來的時候，自己來跟我說一聲。」簽完才推給你。", "", "出發前唸一遍，每個人都要唸：", "・沒有空氣，也沒有溫度。太空裝一件都不能脫，氧氣只有 10 分鐘，記得帶備用的。", "・重力很小，跳一下會飛很高，慢慢來。", "・火把會熄，水會結冰。", "・油箱只夠單程。&6回程的 3 桶 RP-1、1 瓶液氧和第二座發射台，現在就放進背包&r。", "・降落時&6按住空白鍵&r減速，不要等看得到地面才按。", "", "每個人都要自己來領這張執照，沒蓋章的人，火箭不會點火。"]
+		icon: "egsf:astral_license"
+		id: "771000000000000F"
+		rewards: [{
+			id: "7730000000000017"
+			item: "egsf:astral_license"
 			type: "item"
 		}, {
-			count: 8
-			id: "7D00000000000006"
-			item: "minecraft:glass"
-			title: "提交觀測與生命維持玻璃"
-			type: "item"
-		}, {
-			id: "7D00000000000007"
-			item: "minecraft:chest"
-			title: "提交遠征補給箱"
-			type: "item"
-		}, {
-			id: "7D00000000000008"
-			item: "minecraft:white_banner"
-			title: "提交發射場安全標記"
-			type: "item"
-		}, {
-			count: 4
-			id: "7D00000000000009"
-			item: "minecraft:copper_ingot"
-			title: "提交星界工程銅材"
-			type: "item"
-		}, {
-			count: 4
-			id: "7D0000000000000A"
-			item: "minecraft:iron_ingot"
-			title: "提交星界工程鐵材"
-			type: "item"
-		}, {
-			count: 4
-			id: "7D0000000000000B"
-			item: "create:shaft"
-			title: "提交 Create 後勤傳動軸"
-			type: "item"
-		}, {
-			count: 2
-			id: "7D0000000000000C"
-			item: "create:cogwheel"
-			title: "提交 Create 後勤齒輪"
-			type: "item"
-		}, {
-			id: "7D0000000000000D"
-			title: "確認 Vanguard / Gunner / Arcanist 星界遠征分工"
+			auto: "enabled"
+			command: "gamestage add @s eg.gate.astral_license_preapproved"
+			elevate_perms: true
+			icon: "egsf:astral_license"
+			id: "7730000000000018"
+			title: "星界執照：蓋上月球的章"
+			type: "command"
+		}]
+		shape: "diamond"
+		size: 1.1d
+		tasks: [{
+			id: "772000000000001A"
+			title: "行李檢查過了"
 			type: "checkmark"
 		}]
-		title: "公會：星界執照預核准完成確認"
-		x: 9.0d
+		title: "櫃台：放行令"
+		x: 10.0d
+		y: 0.0d
+	}, {
+		dependencies: ["771000000000000F"]
+		description: ["坐上火箭，按空白鍵倒數。飛到最上面會跳出星圖，選月球，按登陸。", "", "落地以後先看氧氣，再看風景。火箭收在登陸艙裡，記得拿出來。", "", "從這裡開始，星界局換了一套量測儀，你們打出來的數字後面會多一顆星。東西沒有變強，是尺變了。", "", "抬頭看一下。藍色的那顆就是家。"]
+		icon: "ad_astra:moon_stone"
+		id: "7710000000000010"
+		rewards: [{
+			id: "7730000000000019"
+			type: "xp_levels"
+			xp_levels: 10
+		}, {
+			count: 8
+			id: "773000000000001A"
+			item: "minecraft:golden_carrot"
+			type: "item"
+		}]
+		shape: "octagon"
+		size: 1.4d
+		tasks: [{
+			dimension: "ad_astra:moon"
+			id: "772000000000001B"
+			title: "站上月球"
+			type: "dimension"
+		}]
+		title: "踏上月球"
+		x: 12.0d
+		y: 0.0d
+	}, {
+		dependencies: ["7710000000000010"]
+		description: ["落地以後照規定檢查火箭。第一架用的是桌上那顆陀螺儀，拆開外殼，內側刻著一行字。字很小，刻得很用力。", "", "「如果它真的飛起來了，替我跟隊長說一聲，這次我沒有遲到。」", "", "無線電裡，工程部長安靜了很久，才說：「……把外殼裝回去吧。轉得很好，不用修。」"]
+		hide_until_deps_complete: true
+		icon: "minecraft:writable_book"
+		id: "7710000000000011"
+		rewards: [{
+			id: "773000000000001B"
+			type: "xp_levels"
+			xp_levels: 5
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "772000000000001C"
+			title: "把外殼裝回去"
+			type: "checkmark"
+		}]
+		title: "火箭夾層裡的字"
+		x: 14.0d
 		y: 0.0d
 	}]
-	title: "【預告】第 7 章：星界遠征準備"
+	title: "第 7 章：月球上有人在回話"
 }
