@@ -23,7 +23,8 @@ const FG_PARTS = [
   'appraiser_head', 'appraiser_head_blink', 'appraiser_head_careful', 'appraiser_hair', 'appraiser_body', 'appraiser_arm_right', 'appraiser_arm_left',
   'gunsmith_head', 'gunsmith_head_blink', 'gunsmith_head_aim', 'gunsmith_body', 'gunsmith_arm_right', 'gunsmith_arm_left',
   'quartermaster_head', 'quartermaster_head_blink', 'quartermaster_head_worry', 'quartermaster_top', 'quartermaster_body', 'quartermaster_arm_right', 'quartermaster_arm_left',
-  'guide_head', 'guide_head_blink', 'guide_head_oops', 'guide_body', 'guide_arm_right', 'guide_arm_left'
+  'guide_head', 'guide_head_blink', 'guide_head_oops', 'guide_body', 'guide_arm_right', 'guide_arm_left',
+  'listener_head', 'listener_head_blink', 'listener_head_heard', 'listener_head_smile', 'listener_hair', 'listener_body', 'listener_arm_right', 'listener_arm_left'
 ]
 global.EG_FIGURE_PARTS = FG_PARTS
 

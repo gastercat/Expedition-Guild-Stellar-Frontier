@@ -4,7 +4,8 @@
 // (server_scripts/eg_guild_npc.js). Engineering came first, then the reception of
 // the guild hall, the kitchen and the forge (Project Maintainer, 2026-12-23), then
 // the arcane college, the hunting section, the appraiser, the warehouse, the
-// armory, the quartermaster and the exploration section.
+// armory, the quartermaster and the exploration section, and for Ch7 the astral
+// bureau (2026-12-29).
 //
 // Models: kubejs/assets/egsf/models/block/guild_counter_<name>_model.json, vanilla
 // textures only. Their front is north: 'cardinal' turns it to the player.
@@ -37,4 +38,5 @@ StartupEvents.registry('block', event => {
   counter('armory', 0)
   counter('quartermaster', 0)
   counter('exploration', 0.4)
+  counter('astral', 0.4)
 })

@@ -8,7 +8,7 @@ argument-hint: [NPC 或部門，例如 槍匠；或要調整的地方]
 
 公會 NPC 的操作步驟。規則以 [`AGENTS.md`](../../../AGENTS.md) 為準；程式格式以 [`VERIFIED_FORMATS.md`](../../../docs/collaboration/VERIFIED_FORMATS.md) 的「KubeJS 用書本當對話畫面、代收 FTB Quests 的任務」和「把一隻生物換成自己的 3D 模型（KubeJS）」為準。script 陷阱照 [`/kubejs`](../kubejs/SKILL.md)，改任務照 [`/quest`](../quest/SKILL.md)。
 
-已經做好的十一位：Rei（總部）、工程部長、深雪（炊事部）、老師傅（鍛造部）、奧術院院長、討伐課長、遺物鑑定師、倉庫管理員、槍匠、軍需官、嚮導。新的 NPC 從最像的那一位複製。
+已經做好的十二位：Rei（總部）、工程部長、深雪（炊事部）、老師傅（鍛造部）、奧術院院長、討伐課長、遺物鑑定師、倉庫管理員、槍匠、軍需官、嚮導、星音（星界局）。新的 NPC 從最像的那一位複製。
 
 ## 1. 整體怎麼運作
 
@@ -85,7 +85,7 @@ python3 .claude/skills/guild-npc/preview_faces.py <scratchpad>/faces.png <id> re
 ## 4. 做櫃台
 
 - 複製一個 `guild_counter_*_model.json` 改材質和桌上的東西。**模型正面（客人那邊）朝北**，桌面高度 15。
-- 材質只用原版的。正面掛一個看得懂的招牌，桌上放兩三樣工作用的東西。NPC 手上已經拿著的，不要在桌上再放一個。
+- 材質只用原版的。寫完先確認每個材質名稱都在原版的 `textures/block/` 裡，寫錯會顯示紫黑格，log 不一定看得到（星音的錶盤，2026-12-29）。正面掛一個看得懂的招牌，桌上放兩三樣工作用的東西。NPC 手上已經拿著的，不要在桌上再放一個。
 - 桌上的東西不要擋到 NPC 的臉和手：客人站在正面，鏡頭高度大約是 1.6 格。高的東西（燈、包裹）放在沒有拿東西的那隻手前面，靠客人這一側。
 - `eg_guild_counter.js` 加一行 `counter('<部門>', 亮度)`；`lang/zh_tw.json` 和 `en_us.json` 各加 `block.egsf.guild_counter_<部門>`。
 - 模型檔名要有 `_model`，沒有 `_model` 的那個名字會被 KubeJS 自己產生的檔案占走。
