@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from obj_model import Mesh, painted, rx, ry, rz, views, write_obj  # noqa: E402
+from obj_model import Mesh, model, obj_files, painted, rx, rz, test_pack, views, write_obj  # noqa: E402
 
 BASE = {'steel': (84, 86, 108), 'dark': (46, 48, 62), 'gold': (226, 166, 66), 'copper': (196, 108, 62), 'tube': (150, 76, 44),
         'frost': (214, 228, 238), 'kero': (150, 112, 60), 'tile': (52, 50, 60), 'tile2': (66, 62, 72), 'cap': (96, 34, 30), 'soot': (30, 28, 34), 'lamp': (255, 209, 102)}
@@ -225,3 +225,5 @@ if __name__ == '__main__':
         views(picture, shown, out / f'{look}.png', [(0, 0, 760, 800, 205, 14, 62, c, 0), (760, 0, 700, 800, 25, 8, 62, c, 0)], LIT, width=1460)
         views(picture, bones, out / f'{look}_open.png', [(0, 0, 700, 700, 205, 14, 62, (0, 4, 0), 0)], LIT, width=700)
         views(picture, shown, out / f'{look}_tail.png', [(0, 0, 700, 700, 205, -30, 95, (0, 1.6, 0), 0)], LIT, width=700)
+        models = {k + 1: (f'ship_{n}', model('ship_' + look, show=(n,), every=parts, gui=.05)) for k, n in enumerate(parts)}
+        test_pack(out / f'probe_{look}.zip', models, obj_files(out, 'ship_' + look))

@@ -1,13 +1,12 @@
-const ZR_PARTS = ['engine', 'hull_1', 'bay_rp1', 'hull_2', 'bay_lox', 'hull_3', 'hull_4', 'tiles', 'nose', 'fin_1', 'fin_2', 'fin_3', 'fin_4']
-// part: [start, ticks, how it comes, colour of its flash]
+const ZR_PARTS = ['engine', 'hull_1', 'bay_rp1', 'bay_lox', 'hull_2', 'hull_3', 'hull_4', 'tiles', 'nose', 'wing_right', 'wing_left', 'fin_right', 'fin_left']
+// part: [start, ticks, where it comes from, in blocks]
 const ZR_SHOW = {
-  engine: [10, 34, 'down'], hull_1: [50, 26, 'down'], bay_rp1: [80, 30, 'side'], hull_2: [114, 24, 'down'], bay_lox: [142, 30, 'side'],
-  hull_3: [178, 26, 'down'], hull_4: [208, 26, 'down'], tiles: [240, 20, 'ring'], nose: [264, 34, 'turn'],
-  fin_1: [304, 22, 'fin'], fin_2: [304, 22, 'fin'], fin_3: [304, 22, 'fin'], fin_4: [304, 22, 'fin']
+  engine: [8, 32, [0, 8, 0]], hull_1: [44, 28, [0, 8, 0]], bay_rp1: [76, 30, [0, 9, 0]], bay_lox: [110, 30, [0, 9, 0]],
+  hull_2: [146, 46, [-6, 0, 0]], hull_3: [146, 46, [6, 0, 0]], hull_4: [198, 30, [0, 8, 0]], tiles: [232, 28, [0, 0, 5]], nose: [264, 28, [0, 6, 0]],
+  wing_right: [296, 24, [5, 0, 0]], wing_left: [296, 24, [-5, 0, 0]], fin_right: [324, 22, [0, 0, -4]], fin_left: [324, 22, [0, 0, -4]]
 }
-const ZR_JOINT = { engine: 0.3, hull_1: 2.4, bay_rp1: 3.4, hull_2: 5.4, bay_lox: 6, hull_3: 8.25, hull_4: 9.1, tiles: 10.2, nose: 10.5, fin_1: 3 }
-const ZR_FIRE = [350, 430]
-const ZR_OUT = { fin_1: [0, -1], fin_2: [1, 0], fin_3: [0, 1], fin_4: [-1, 0] }
+const ZR_JOINT = { engine: 0.2, hull_1: 1.3, bay_rp1: 2.6, bay_lox: 5.6, hull_2: 5, hull_4: 7.8, tiles: 4, nose: 10.3, wing_right: 2.5, fin_right: 2.6 }
+const ZR_FIRE = [366, 446]
 const ZR_PT = Java.loadClass('net.minecraft.core.particles.ParticleTypes')
 let zrStacks = null
 let zrClock = 0
@@ -29,13 +28,8 @@ function zrPart(at, part, x, y, z, how) {
 function zrCome(at, part, x, y, z, t) {
   const plan = ZR_SHOW[part]
   if (t < plan[0]) return
-  const raw = (t - plan[0]) / plan[1]
-  const k = zrEase(raw)
-  const left = 1 - k
-  if (plan[2] === 'side') return zrPart(at, part, x + (part === 'bay_lox' ? 9 : -9) * zrEase(1 - Math.min(1, raw * 1.3)), y + 1.2 * zrEase(1 - Math.max(0, (raw - 0.6) / 0.4)), z, null)
-  if (plan[2] === 'fin') return zrPart(at, part, x + ZR_OUT[part][0] * 5 * left, y, z + ZR_OUT[part][1] * 5 * left, null)
-  if (plan[2] === 'ring') return zrPart(at, part, x, y, z, pose => { pose.mulPose(BM_AXIS.YP.rotation(3 * left)); pose.scale(1 + 1.6 * left, 1, 1 + 1.6 * left) })
-  zrPart(at, part, x, y + 9 * left, z, pose => pose.mulPose(BM_AXIS.YP.rotation((plan[2] === 'turn' ? 6.283 : 1.57) * left)))
+  const left = 1 - zrEase((t - plan[0]) / plan[1])
+  zrPart(at, part, x + plan[2][0] * left, y + plan[2][1] * left, z + plan[2][2] * left, null)
 }
 
 function zrDraw(event) {
@@ -65,15 +59,15 @@ function zrTick(player) {
     if (t !== ZR_SHOW[part][0] + ZR_SHOW[part][1] - 2) return
     for (let i = 0; i < 26; i++) {
       let a = i / 26 * 6.283
-      level.spawnParticles(ZR_PT.ELECTRIC_SPARK, true, zrShow.x + Math.cos(a) * 1.1, zrShow.y + ZR_JOINT[part], zrShow.z + Math.sin(a) * 1.1, Math.cos(a), 0.3 + off(0.5), Math.sin(a), 0, 0.5)
+      level.spawnParticles(ZR_PT.ELECTRIC_SPARK, true, zrShow.x + Math.cos(a) * (part === "nose" ? 0.7 : 2), zrShow.y + ZR_JOINT[part], zrShow.z + Math.sin(a) * (part === "nose" ? 0.7 : 2), Math.cos(a), 0.3 + off(0.5), Math.sin(a), 0, 0.5)
     }
   })
   if (t > ZR_FIRE[0] && t < ZR_FIRE[1]) {
-    for (let i = 0; i < 14; i++) level.spawnParticles(ZR_PT.FLAME, true, zrShow.x + off(0.7), zrShow.y + 0.1 + Math.random() * 0.4, zrShow.z + off(0.7), off(1), 0.02, off(1), 0, 0.45)
+    for (let i = 0; i < 14; i++) level.spawnParticles(ZR_PT.FLAME, true, zrShow.x + off(3), zrShow.y + 0.1 + Math.random() * 0.4, zrShow.z + off(0.7), off(1), 0.02, off(1), 0, 0.45)
     level.spawnParticles(ZR_PT.LAVA, true, zrShow.x, zrShow.y + 0.2, zrShow.z, 0, 0, 0, 0, 1)
-    for (let i = 0; i < 7; i++) { let a = Math.random() * 6.283; let v = 0.35 + Math.random() * 0.4; level.spawnParticles(i < 3 ? ZR_PT.CAMPFIRE_COSY_SMOKE : ZR_PT.CLOUD, true, zrShow.x + Math.cos(a) * 1.4, zrShow.y + 0.2, zrShow.z + Math.sin(a) * 1.4, Math.cos(a), 0.1, Math.sin(a), 0, i < 3 ? v * 0.5 : v) }
+    for (let i = 0; i < 7; i++) { let a = Math.random() * 6.283; let v = 0.35 + Math.random() * 0.4; level.spawnParticles(i < 3 ? ZR_PT.CAMPFIRE_COSY_SMOKE : ZR_PT.CLOUD, true, zrShow.x + Math.cos(a) * 2.4, zrShow.y + 0.2, zrShow.z + Math.sin(a) * 1.4, Math.cos(a), 0.1, Math.sin(a), 0, i < 3 ? v * 0.5 : v) }
   }
-  if (t === 142 + 60) console.info('[zr] fps ' + SU_MC.getInstance().getFps())
+  if (t === 340) console.info('[zr] fps ' + SU_MC.getInstance().getFps())
 }
 
 NetworkEvents.dataReceived('zz_rocket', event => {
