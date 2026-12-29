@@ -39,6 +39,10 @@ appraiser (relic appraisal)
   not reuse them. They will be changed or taken out if the author or one of those
   companies asks.
 
+The comics in textures/gui/daily are the guild's own drawings, but these five
+people appear in them, so what is said above about each of them goes for the
+comics as well.
+
 These are fan works. Nobody named here, and no company, has endorsed them.
 
 The other figures (rei, engineer, smith, gunsmith, quartermaster, guide) are the
