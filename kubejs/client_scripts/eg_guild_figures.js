@@ -25,17 +25,17 @@ const FD_BLINK = [4300, 140]            // every, for so long, in milliseconds
 // inward. hair: has long hair of its own part. top: what stands on the head is a
 // part of its own too, and its model lies this much lower than the others.
 const FD_FIGURES = {
-  'Rei': { id: 'rei', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-40, 16], left: [-40, 16], hair: true },
-  '工程部長': { id: 'engineer', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-42, 0], left: [-40, 16] },
+  '澪': { id: 'rei', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-40, 16], left: [-40, 16], hair: true },
+  '晴楓': { id: 'engineer', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-42, 0], left: [-40, 16] },
   '深雪': { id: 'cook', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-42, 0], left: [-45, 14], hair: true },   // 45: the bowl is level
-  '老師傅': { id: 'smith', neck: [8, 24, 8], shoulders: [3, 23, 8], right: [-46, 0], left: [-40, 12] },
-  '倉庫管理員': { id: 'keeper', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-45, 0], left: [-40, 14], hair: true },   // 45: the lantern stands upright
-  '奧術院院長': { id: 'dean', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-45, 6], left: [-40, 16], hair: true },   // 45: the quill stands upright
-  '討伐課長': { id: 'hunt', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-40, 14], left: [-40, 14], hair: true },
-  '遺物鑑定師': { id: 'appraiser', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-45, 10], left: [-40, 16], hair: true },   // 45: the crystal stands straight
-  '槍匠': { id: 'gunsmith', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-45, 4], left: [-45, 12] },
-  '軍需官': { id: 'quartermaster', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-40, 14], left: [-45, 14], top: 8 },   // 45: the ledger is level
-  '嚮導': { id: 'guide', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-45, 8], left: [-40, 14] },
+  '鐵山': { id: 'smith', neck: [8, 24, 8], shoulders: [3, 23, 8], right: [-46, 0], left: [-40, 12] },
+  '眠雲': { id: 'keeper', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-45, 0], left: [-40, 14], hair: true },   // 45: the lantern stands upright
+  '燈花': { id: 'dean', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-45, 6], left: [-40, 16], hair: true },   // 45: the quill stands upright
+  '朔夜': { id: 'hunt', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-40, 14], left: [-40, 14], hair: true },
+  '紫晶': { id: 'appraiser', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-45, 10], left: [-40, 16], hair: true },   // 45: the crystal stands straight
+  '常磐': { id: 'gunsmith', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-45, 4], left: [-45, 12] },
+  '千鑰': { id: 'quartermaster', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-40, 14], left: [-45, 14], top: 8 },   // 45: the ledger is level
+  '遠歌': { id: 'guide', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-45, 8], left: [-40, 14] },
   '星音': { id: 'listener', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-45, 0], left: [-45, 14], hair: true }   // 45: punch and tape are level
 }
 const fdStacks = {}
