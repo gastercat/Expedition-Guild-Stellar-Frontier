@@ -653,6 +653,15 @@ item: {
 - 站在傳送門裡每個 tick 都會觸發一次，訊息要自己加冷卻（這裡用每位玩家 5 秒）。
 - handler 一律包 `try/catch`：Forge 事件裡沒攔下的例外會讓 server crash。
 
+## 改傷害數字的格式（MmmMmmMmmMmm，client script）
+
+2026-12-29 本機 server 與 client 單人確認（`kubejs/client_scripts/eg_astral_units.js`）。
+
+- 怪物身上的數字用 `Dummmmmmy.DF2`（`java.text.DecimalFormat`）排版。`DF1` 只用在打木人爆擊，而且同時排「1.5x」的倍率，不要改它的倍率。
+- 先 `applyPattern('#,##0')`，再 `setMultiplier(1000)` 和 `setPositiveSuffix(' ✦')`。`applyPattern` 會把倍率和後綴清掉，順序不能反。
+- `player.stages.has(...)` 在 client script 讀得到，用來決定每個玩家自己的格式。
+- 數字是真的扣掉的傷害：會算進 Apotheosis 的爆擊，也會因為無敵時間只剩差額，跟武器傷害不一樣不代表格式壞了。
+
 ## KubeJS startup 與 server script 共用 Java 物件、改受到的傷害
 
 2026-12-08 在本機 server 用探針確認（`kubejs/startup_scripts/eg_weak_point_vulnerability.js`）：server script 把一隻殭屍放進 startup script 建立的 map，倍率 1.0，同一下 `attack(4)` 從 4 點變成 8 點。

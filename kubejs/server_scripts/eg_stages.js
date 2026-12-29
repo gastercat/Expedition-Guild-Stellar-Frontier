@@ -77,7 +77,8 @@ const EG_STAGES = Object.freeze({
     guildThreatKnown: 'eg.system.guild_threat_known',
     weaponMemoryKnown: 'eg.system.weapon_memory_known',
     lootIntegrationKnown: 'eg.system.loot_integration_known',
-    astralOutpostKnown: 'eg.system.astral_outpost_known'
+    astralOutpostKnown: 'eg.system.astral_outpost_known',
+    astralUnits: 'eg.system.astral_units'
   }
 })
 
