@@ -104,7 +104,7 @@ const NPC_STAFF = {
   // docs/design/13_EGSF_Story.md §3. The pencil line belongs to Ch0 and is not
   // said again here. The villager's name picks the figure. quest: only once that one is done.
   'egsf:guild_counter_reception': {
-    name: 'Rei', title: '櫃台・Rei', profession: 'minecraft:librarian', color: '#6C4FA0', steps: 'story',
+    name: '澪', title: '櫃台・澪', profession: 'minecraft:librarian', color: '#6C4FA0', steps: 'story',
     hello: ['「歡迎回來，今天也辛苦了。」', '「等我一下，先把這行寫完……好了，請說。」', '「接下來是這個。慢慢來，不趕。」'],
     done: '「目前沒有急著要辦的事。難得，去坐一下吧。」',
     talk: [
@@ -120,7 +120,7 @@ const NPC_STAFF = {
     ]
   },
   'egsf:guild_counter_engineering': {
-    name: '工程部長', profession: 'minecraft:toolsmith', color: '#B5622B',
+    name: '晴楓', title: '工程部長・晴楓', profession: 'minecraft:toolsmith', color: '#B5622B',
     notice: '4100000000000007', facility: '4500000000000003',
     closed: '「工坊還沒驗收，我這裡不能收貨。先到任務書的「後勤設施」把進駐辦好。」',
     hello: ['「小心扳手，剛上油。」', '「有零件？放桌上就好。」', '「機器在轉，你先說，我聽得到。」'],
@@ -159,7 +159,7 @@ const NPC_STAFF = {
     ]
   },
   'egsf:guild_counter_forge': {
-    name: '老師傅', profession: 'minecraft:weaponsmith', color: '#7A5540', steps: 'forge',
+    name: '鐵山', title: '老師傅・鐵山', profession: 'minecraft:weaponsmith', color: '#7A5540', steps: 'forge',
     hello: ['「嗯。要打什麼，自己看。」', '「別站太近，火星不認人。」', '「等我敲完這一下。……說吧。」'],
     done: '「現在沒有要打的。手上那把先用，鈍了再來。」',
     talk: [
@@ -175,7 +175,7 @@ const NPC_STAFF = {
   },
   // The next four have no pronoun yet: only 你, 我 and the title.
   'egsf:guild_counter_arcane': {
-    name: '奧術院院長', profession: 'minecraft:cleric', color: '#C05A1E',
+    name: '燈花', title: '奧術院院長・燈花', profession: 'minecraft:cleric', color: '#C05A1E',
     notice: '410000000000000B', facility: '4500000000000004',
     closed: '「抄寫室還沒整理好，我的筆記現在放在地上。先到任務書的「後勤設施」把進駐辦好，拜託。」',
     hello: ['「請進。小心腳邊，那疊是有順序的。……曾經有。」', '「你說得完全正確。……抱歉，口頭禪。請說。」', '「稍等，我把這一句寫完。好，現在專心聽你說。」'],
@@ -192,7 +192,7 @@ const NPC_STAFF = {
     ]
   },
   'egsf:guild_counter_hunt': {
-    name: '討伐課長', profession: 'minecraft:fletcher', color: '#A02A3E',
+    name: '朔夜', title: '討伐課長・朔夜', profession: 'minecraft:fletcher', color: '#A02A3E',
     notice: '4100000000000073',
     hello: ['「來得正好！外面有東西要打，你有手，對吧？」', '「懸賞都在這，挑一張。挑兩張也行！」', '「今天誰欠揍？啊，不是說你。」'],
     thanks: '「漂亮！錢拿去。下次叫我，我也想打。」',
@@ -208,7 +208,7 @@ const NPC_STAFF = {
     ]
   },
   'egsf:guild_counter_appraisal': {
-    name: '遺物鑑定師', profession: 'minecraft:cartographer', color: '#7A58B0',
+    name: '紫晶', title: '遺物鑑定師・紫晶', profession: 'minecraft:cartographer', color: '#7A58B0',
     notice: '7E00000000000001',
     hello: ['「……請慢慢放。桌子是新的。」', '「有獎章？一次一枚，我需要時間。」', '「燈不要動。水晶也不要動。你可以動。」'],
     thanks: '「鑑定完畢。請拿好，出了這扇門就不能退了。」',
@@ -224,7 +224,7 @@ const NPC_STAFF = {
   },
   // On the night shift until the arms are stolen (after Ch5), then on days: 13 §6.
   'egsf:guild_counter_warehouse': {
-    name: '倉庫管理員', profession: 'minecraft:mason', color: '#6B4FB0', steps: 'stores',
+    name: '眠雲', title: '倉庫管理員・眠雲', profession: 'minecraft:mason', color: '#6B4FB0', steps: 'stores',
     hello: ['「……嗯？喔，歡迎。我沒睡，我在盤點。」', '「東西都在。應該。你要找哪一箱？」', '「先說好，鐵不在我這。每個人都問我鐵放哪。」'],
     done: '「現在沒有要蓋的，架上也滿了。……那我可以瞇一下嗎？」',
     talk: [
@@ -242,7 +242,7 @@ const NPC_STAFF = {
     ]
   },
   'egsf:guild_counter_armory': {
-    name: '槍匠', profession: 'minecraft:fletcher', color: '#3E6B41',
+    name: '常磐', title: '槍匠・常磐', profession: 'minecraft:fletcher', color: '#3E6B41',
     notice: '410000000000000F', facility: '4500000000000005',
     closed: '「軍械庫還沒好。沒有地方掛的槍，我不收，也不修。先到任務書的「後勤設施」辦進駐。」',
     hello: ['「……嗯。放在布上。」', '「彈殼對齊了再給我。謝謝。」', '「說吧。我手在忙，耳朵沒有。」'],
@@ -257,7 +257,7 @@ const NPC_STAFF = {
     ]
   },
   'egsf:guild_counter_quartermaster': {
-    name: '軍需官', profession: 'minecraft:librarian', color: '#7E2B38', shop: '4100000000000017',
+    name: '千鑰', title: '軍需官・千鑰', profession: 'minecraft:librarian', color: '#7E2B38', shop: '4100000000000017',
     hello: ['「軍需處。先看價目，再掏錢。」', '「請排隊。……只有你也要排。」', '「帳上寫得很清楚，不二價。」'],
     done: '「還沒有能賣你的東西。先把本部驗收辦完。」',
     thanks: '「銀貨兩訖。收據我留著，你不會留的。」',
@@ -270,7 +270,7 @@ const NPC_STAFF = {
     ]
   },
   'egsf:guild_counter_exploration': {
-    name: '嚮導', profession: 'minecraft:cartographer', color: '#B4781C', steps: 'trails',
+    name: '遠歌', title: '嚮導・遠歌', profession: 'minecraft:cartographer', color: '#B4781C', steps: 'trails',
     hello: ['「剛回來！……還是正要出門？都行，你說！」', '「靴子的泥等一下再擦。先看地圖！」', '「要去哪？我都去過。大部分啦。」'],
     done: '「附近都走過了。等公會貼新的討伐令，我們再出門！」',
     talk: [
@@ -411,6 +411,8 @@ function npcKeep(server, key, kind) {
   }
   const who = here[0]
   npcSeen[key] = who.getUuid()
+  // who was hired before they had names (2026-12-30): the figure goes by the name
+  if (String(who.getCustomName().getString()) !== NPC_STAFF[kind].name) who.setCustomName(Text.of(NPC_STAFF[kind].name))
   if (who.isPassenger()) who.stopRiding()
   if (spot && npcFar(who, spot.x, spot.y, spot.z) > 0.25) who.setPositionAndRotation(spot.x, spot.y, spot.z, spot.yaw, 0)
 }
@@ -929,8 +931,9 @@ function npcOpen(player, key, kind) {
   npcUnlock(player)
   const idle = staff.shop ? npcShelves(staff, npcData(player)).length === 0 : staff.steps && npcSteps(staff, player).every(step => step.again) && foHead(player, { kind: kind }, npcData(player)).length === 0 && rdRows(player, { kind: kind, shelf: -1 }, npcData(player)).length === 0 && abRows(player, { kind: kind }).length === 0
   const tea = staff.steps === 'story' && npcGuard('teapot', () => tpHolds(player))      // eg_guild_teapot.js
-  const own = !tea && staff.steps === 'story' ? npcGuard('hello', () => rhHello(player, Date.now())) : null   // eg_guild_rei_hello.js
   const met = tea || npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => erMeet(player, kind) || hsMeet(player, kind) || cdHello(player, kind))      // eg_hidden_stories.js
+  const heard = !tea && !met && staff.steps === 'story' ? npcGuard('radio hello', () => voHello(player)) : null      // eg_guild_radio.js
+  const own = heard || (!tea && staff.steps === 'story' ? npcGuard('hello', () => rhHello(player, Date.now())) : null)   // eg_guild_rei_hello.js
   const line = tea ? TP_LINES[0] : met ? met.text : own ? own.text : idle ? staff.done : staff.hello[Math.floor(Math.random() * staff.hello.length)]
   const talk = { key: key, kind: kind, turn: 0, book: false, seen: false, chat: false, shelf: -1, pick: '', coupon: false, face: met ? met.face : own ? own.face : '' }
   npcTalks[String(player.getStringUuid())] = talk

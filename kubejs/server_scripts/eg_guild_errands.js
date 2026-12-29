@@ -102,7 +102,7 @@ const ER_ERRANDS = {
     { way: 'go', ask: '「下面也要畫！去下界站一下就好，太熱的話可以馬上回來。」',
       thanks: '「下界很好畫，整張塗紅。省了好多顏料！」' },
     { way: 'goods', ask: '「最後一頁！帶 8 張紙來，我這次一定……奇怪，又是這一頁。」',
-      thanks: { text: '「……好啦，不是印壞。是櫃台請我們別印的。問 Rei？不要啦，她那天笑得好奇怪。」', face: 'oops' } }
+      thanks: { text: '「……好啦，不是印壞。是櫃台請我們別印的。問澪？不要啦，她那天笑得好奇怪。」', face: 'oops' } }
   ] },
   'egsf:guild_counter_reception': { n: 11, steps: [
     { way: 'gift', ask: '「大家都跟我說了，你這陣子幫了好多忙。……坐一下吧，茶剛泡好。」',

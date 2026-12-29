@@ -79,10 +79,10 @@ function rfPilot(player) {
     rfAbort(player, rocket, data, tank, '這艘火箭飛得到' + missing + '，你的星界執照還沒蓋' + missing + '的章。')
     return
   }
-  if (RF_NEEDS_LOX.indexOf(tank.fuel) < 0 || player.isCreative()) return
+  if (RF_NEEDS_LOX.indexOf(tank.fuel) < 0 || player.isCreative()) return voLaunch(player)      // eg_guild_radio.js
   if (rfTakeCanister(player)) {
     player.tell('§b[工程部] 液氧接上了。倒數開始，坐好。')
-    return
+    return voLaunch(player)
   }
   rfAbort(player, rocket, data, tank, '身上沒有液氧瓶，煤油沒有氧氣燒不起來。')
 }
