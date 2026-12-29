@@ -868,6 +868,7 @@ function npcRows(player, staff, talk, data) {
   if (adPage(talk)) return adRows(player, talk, data)      // eg_arms_desk.js
   const errand = npcHeads(player, talk, data).concat(talk.shelf < 0 ? erRows(player, talk, data) : [])      // eg_guild_errands.js
   if (talk.pick === 'answer') return erRows(player, talk, data)
+  rdRows(player, talk, data).forEach(row => errand.push(row))      // eg_rocket_desk.js
   if (talk.kind === 'egsf:guild_counter_engineering') ccRows(player, data).forEach(row => errand.push(row))      // eg_clockwork_core.js
   if (staff.shop) return errand.concat(npcShopRows(player, staff, talk, data))
   if (staff.steps) return errand.concat(npcSteps(staff, player).map((step, index) => npcStepRow(staff, step, index)), cdTail(player, talk, data))
@@ -878,7 +879,7 @@ function npcWindow(player, talk, line, open) {
   const staff = NPC_STAFF[talk.kind]
   const data = npcData(player)
   const closed = npcClosed(staff, data)
-  const rows = closed ? [] : npcRows(player, staff, talk, data)
+  const rows = closed ? rdRows(player, talk, data) : npcRows(player, staff, talk, data)
   const place = npcPlace(player.getServer(), talk.key)
   const front = NPC_SIDES[String(place.level.getBlock(place.x, place.y, place.z).properties.facing)] || NPC_SIDES.north
   const spot = npcSpot(place) || { x: place.x + 0.5 - front[0], z: place.z + 0.5 - front[1] }
@@ -886,7 +887,7 @@ function npcWindow(player, talk, line, open) {
   player.sendData('egsf_npc_talk', {
     open: open ? 1 : 0, x: place.x, y: place.y, z: place.z, dx: front[0], dz: front[1],
     nobody: staff.nobody ? 1 : 0, back: -(away[0] * front[0] + away[1] * front[1]), right: away[0] * front[1] - away[1] * front[0],
-    talk: JSON.stringify({ name: staff.title || staff.name, who: staff.name, ask: staff.ask || '', face: closed ? '' : talk.face || '', line: closed || line, rows: rows, shelf: talk.pick === 'answer' || cdPage(talk) || (foPage(talk) && !foFirst(talk)) || adPage(talk) ? 0 : talk.shelf, pick: talk.pick })
+    talk: JSON.stringify({ name: staff.title || staff.name, who: staff.name, ask: staff.ask || '', face: closed ? '' : talk.face || '', line: !closed || talk.said ? line : rows.length > 0 ? RD_DESKS[talk.kind].ask : closed, rows: rows, shelf: talk.pick === 'answer' || cdPage(talk) || (foPage(talk) && !foFirst(talk)) || adPage(talk) ? 0 : talk.shelf, pick: talk.pick })
   })
 }
 
@@ -910,7 +911,7 @@ PlayerEvents.loggedIn(event => event.server.scheduleInTicks(40, () => npcGuard('
 function npcOpen(player, key, kind) {
   const staff = NPC_STAFF[kind]
   npcUnlock(player)
-  const idle = staff.shop ? npcShelves(staff, npcData(player)).length === 0 : staff.steps && npcSteps(staff, player).every(step => step.again) && foHead(player, { kind: kind }, npcData(player)).length === 0
+  const idle = staff.shop ? npcShelves(staff, npcData(player)).length === 0 : staff.steps && npcSteps(staff, player).every(step => step.again) && foHead(player, { kind: kind }, npcData(player)).length === 0 && rdRows(player, { kind: kind, shelf: -1 }, npcData(player)).length === 0
   const tea = staff.steps === 'story' && npcGuard('teapot', () => tpHolds(player))      // eg_guild_teapot.js
   const own = !tea && staff.steps === 'story' ? npcGuard('hello', () => rhHello(player, Date.now())) : null   // eg_guild_rei_hello.js
   const met = tea || npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => erMeet(player, kind) || hsMeet(player, kind) || cdHello(player, kind))      // eg_hidden_stories.js
@@ -955,14 +956,16 @@ function npcPage(player, talk, index) {
   if (index >= AD_ROW) return adClick(player, talk, index)
   if (index >= FO_ROW) return foClick(player, talk, index)
   if (index >= CD_ROW) return cdClick(player, talk, index)
+  if (index === RD_ROW) return rdClick(player, talk)
   return index === CC_ROW ? ccClick(player) : erClick(player, talk, index)
 }
 
 function npcErrand(player, staff, talk, index) {
   if (npcHasty(talk, index)) return 1
-  const said = npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => npcPage(player, talk, index))
+  const said = index !== RD_ROW && npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => npcPage(player, talk, index))
   talk.chat = false
   talk.face = said ? said.face : ''
+  talk.said = !!said
   npcSay(player, talk, said ? said.text : staff.hello[0], false)
   return 1
 }

@@ -122,7 +122,7 @@ hash = "0c7a1ab357db48bdee575daa83eb0afc4e899b4590088a2cd3a86ff3fd3f915a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
-hash = "e2d6a5e600352d65e38a889d6b3440d7e7f2f43164e9ea76c1a073b015cb197e"
+hash = "deb00bab2c0c191091af0555bbffe8b99c0d9eb9ea5ae9b2af9111c9be740530"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/8.snbt"
@@ -6982,7 +6982,7 @@ hash = "71d97a5baf83c416ffd76c5dcd3ee4250486e9975581b905f2434d077781a887"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_npc.js"
-hash = "dd99d2079098f1818539e37e0da5e999c7c74963df9bf616dc1e75e9a4d99ef2"
+hash = "8cbc697ce2ea9664e20f1594e7c8d9c4f70737e1698bdf0c8c6cc0ccd5fb005d"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_rei_hello.js"
@@ -7053,6 +7053,10 @@ file = "kubejs/server_scripts/eg_road_stake.js"
 hash = "64583cd8a1ba036dee7de8e3a4a7604c80ba5c51a80d85577d857861a94a5cd6"
 
 [[files]]
+file = "kubejs/server_scripts/eg_rocket_desk.js"
+hash = "af19e27ea6bc3c3425b58955afefcab73f7546b58bbc5aec4ba4f5f1ceadf847"
+
+[[files]]
 file = "kubejs/server_scripts/eg_rocket_fuel.js"
 hash = "7c73730992b9aac5c181fcb427764f2a3be5bbd8624986d30ba169fd8a5fb163"
 
@@ -7062,7 +7066,7 @@ hash = "5d428c7ee59fab020f68ac2af70b875de5f17cc77b7d06f81d64cc41db5e3bc9"
 
 [[files]]
 file = "kubejs/server_scripts/eg_rocket_stand.js"
-hash = "7f1ee86cc5fdbfbf1d64468f52360a2540942454724a78df93d69e39f37071db"
+hash = "a04eb2e580bea0b775cd2cddf45c7f7a9fa9cb6630444bac546e0c69e6e58dd3"
 
 [[files]]
 file = "kubejs/server_scripts/eg_scroll_training.js"

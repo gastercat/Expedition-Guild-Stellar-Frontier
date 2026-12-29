@@ -46,6 +46,7 @@ description: 新增或修改 EG:SF 的 FTB Quests 任務（`config/ftbquests/que
 - 沿用檔案原本的排版：tab 縮排、`[ ]`、座標寫成 `0.0d`、kill 數量寫成 `3L`。FTB Quests 在遊戲內存檔時會用同一種格式重寫，排版不同會讓 diff 變得很雜。
 - ID 是 16 位大寫十六進位，在整個 `config/ftbquests/quests/` 內必須唯一。第一個字元只能是 `0`–`7`：開頭 `8`–`F` 超出 signed long，FTB Quests 啟動時會換成隨機 ID，玩家進度跟著不見（見 `VERIFIED_FORMATS.md`「ID 開頭不能是 `8`–`F`」，`check_quests.py` 會擋）。同一章沿用既有的編號習慣（例如 Ch5 的 quest 用 `5A…`、reward 用 `5C…`、task 用 `6E…05xx`），接續最大號往下編。
 - 一個 GameStage 只能有一個任務發放。
+- 要讓 script 完成任務時，`gamestage` 任務讀的是玩家的 **tag**，所以 script 用 `player.addTag(...)`，不是 `player.stages.add(...)`（見 `VERIFIED_FORMATS.md`，2026-12-29 Ch7「組裝日」又踩一次）。
 - 結構複雜的物品（例如捲軸、附魔書）用 mod 自己的指令發放，不要手寫 NBT。
 
 ## 4. 寫文案

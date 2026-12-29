@@ -43,6 +43,7 @@ const RK_NAMES = {
   'egsf:heat_tile': '龍鋼隔熱瓦', 'egsf:nav_gyro': '導航陀螺儀', 'ad_astra:rocket_fin': '火箭尾翼',
   'egsf:rp1_bucket': '一桶 RP-1', 'egsf:lox_canister': '一瓶液氧'
 }
+const RK_BUILT = 'eg.built.rocket'     // a tag, not a stage: gamestage tasks read tags (VERIFIED_FORMATS.md). Ends the assembly quest of Ch7
 const rkBurning = {}            // stand key -> tick its fire ends
 const rkReady = {}              // stand key -> tick its last part has arrived
 let rkLogged = {}
@@ -287,8 +288,13 @@ function rkFinish(server, key) {
   bospCommand(level, pad[0] + 0.5, pad[1] + 1, pad[2] + 0.5, 'stopsound @a[distance=..64] block ad_astra:rocket')
   rkSound(level, pad, 'minecraft:block.beacon.power_select', 1, 1.2)
   level.getPlayers().forEach(player => {
-    if (npcFar(player, pad[0], pad[1], pad[2]) < 48 * 48) player.tell('§b[工程部] 靜態點火通過，推力正常。……好，它現在是一架火箭了。')
+    if (npcFar(player, pad[0], pad[1], pad[2]) < 48 * 48) rkBuilt(player)
   })
+}
+
+function rkBuilt(player) {
+  player.tell('§b[工程部] 靜態點火通過，推力正常。……好，它現在是一架火箭了。')
+  player.addTag(RK_BUILT)
 }
 
 function rkSound(level, pad, name, loud, pitch) {
