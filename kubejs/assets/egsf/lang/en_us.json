@@ -1,4 +1,6 @@
 {
+  "block.egsf.repair_terminal": "Repair Terminal",
+  "block.egsf.harvest_basket": "Harvest Basket",
   "block.egsf.starlight_panel": "Starlight Panel",
   "item.egsf.printer_kit": "Printer Kit",
   "create.schematicannon.status.egsfNoAir": "Gunpowder will not burn",

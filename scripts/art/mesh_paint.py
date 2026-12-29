@@ -124,7 +124,7 @@ def mirror(normals, points, middles, reach):
     return ground + (sky - ground) * edge, glare + .34 * np.exp(-((up - .16) / .12) ** 2)
 
 
-def paint(faces, groups, colours, lit, density, warm=(), spill=SPILL, width=1024, gloss=0, spark=.06, shine=None):
+def paint(faces, groups, colours, lit, density, warm=(), spill=SPILL, width=1024, gloss=0, spark=.06, shine=None, bake=1, dull=()):
     """faces: (corners in blocks, normal, material). groups: lists of face
     numbers that never move against each other. Returns the texture and, for
     each face, None when it is hidden or its corners' (u, v) from 0 to 1, and how
@@ -134,6 +134,8 @@ def paint(faces, groups, colours, lit, density, warm=(), spill=SPILL, width=1024
     as brass, which turns brown in corners, and as enamel, which chips and
 carries a gold inlay. gloss: 0 is worn and matt, 1 is polished: less dirt and
     grain, and every panel mirrors a sky that is not there (mirror).
+    bake: how much of the measured shade is painted on; clean metal takes .3.
+    dull: colours that mirror nothing, such as a hole or a carrot.
     spark: how grainy what shines is. shine: takes the place of mirror, for a
     large curved skin; called with points and normals. Its faces then have no bright
     rim and no tint of their own."""
@@ -204,7 +206,7 @@ carries a gold inlay. gloss: 0 is worn and matt, 1 is polished: less dirt and
     value += np.where(worn & metal & (shade > .45), .2 * matt, 0) + np.where(rim & (shade > .4) & (shine is None), .28 * gloss, 0)
     colour = base * value[:, None]
     gold = kind == 'gold'                                                   # brass: brown where hands and rain do not reach
-    age = np.clip((.75 - shade) * 1.3 + .35 * blotch + .25 * fine, 0, .75)[:, None] * (1 - .7 * gloss)
+    age = bake * np.clip((.75 - shade) * 1.3 + .35 * blotch + .25 * fine, 0, .75)[:, None] * (1 - .7 * gloss)
     colour = np.where(gold[:, None], colour * (1 - age) + np.array([122, 78, 44]) * value[:, None] * age, colour)
     chip = (kind == 'white') & (inset < 1.6 / density) & (fine + .5 * speck > .78) & (gloss < .5)
     colour = np.where(chip[:, None], np.array([112, 108, 112]) * value[:, None], colour)
@@ -217,11 +219,13 @@ carries a gold inlay. gloss: 0 is worn and matt, 1 is polished: less dirt and
                                      np.linalg.norm(np.cross(q[2] - q[0], q[3] - q[1])) / 2 > .95 * size.prod())
     colour = np.where(inlay[:, None], np.array([226, 168, 86]) * (value + .08 * speck)[:, None], colour)
     dirt = np.clip(1 - shade, 0, 1)[:, None]
-    colour = colour * (1 - dirt * np.array([.72, .74, .64]) * (1 - .45 * gloss))
+    colour = colour * (1 - dirt * np.array([.72, .74, .64]) * (1 - .45 * gloss) * bake)
     if gloss:
         middles = corners.mean(1)
         reach = np.array([max(np.linalg.norm(q - q.mean(0), axis=1).max() * .7, .3) for q in corners])
         bright, glare = shine(points, normals[owner]) if shine else mirror(normals[owner], points, middles[owner], reach[owner])
+        plain = np.isin(kind, list(dull))
+        bright, glare = np.where(plain, 1, bright), np.where(plain, 0, glare)
         colour = colour * (1 + gloss * (bright - 1))[:, None]
         over = np.maximum(1, colour.max(1) / 244)[:, None]                      # too bright turns pale, not yellow
         colour = colour / over

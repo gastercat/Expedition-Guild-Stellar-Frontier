@@ -537,6 +537,97 @@
 		title: "封條還在"
 		x: 16.0d
 		y: -1.8d
+	}, {
+		dependencies: ["7710000000000012"]
+		description: ["月球上沒有水車可以轉，也沒有木柴可以燒。但是有太陽，而且沒有雲。", "", "工程部和奧術院一起做的&6星光板&r：白天吸日光，晚上改吸星光，少一點，但不會停。上面要看得到天空，旁邊的機器會自己充到電；離得遠，就用 Ad Astra 的電線接過去。", "", "前哨站的電線七年前就鋪好了，只差有人把板子裝上去。拿著星光板，點供氧室裡那台終端。"]
+		icon: "egsf:starlight_panel"
+		id: "7710000000000014"
+		rewards: [{
+			count: 16
+			id: "7730000000000114"
+			item: "ad_astra:steel_cable"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "7720000000000114"
+			item: "egsf:starlight_panel"
+			type: "item"
+		}]
+		title: "沒有雲的地方"
+		x: 12.0d
+		y: -3.6d
+	}, {
+		dependencies: ["7710000000000012"]
+		description: ["西邊那間是供氧室。機器停了七年，機器前面那台終端還亮著一顆小紅燈，它一直在等人。", "", "&6全伺服器一起交&r，帶多少交多少。拿著東西對終端按右鍵，背包裡用得到的它會自己收走：", "", "鋼板 64、玻璃 128、石英塊 64、精密構件 4、液氧瓶 4，還有小麥種子、胡蘿蔔、馬鈴薯各 16。一架火箭的貨艙加背包，一趟帶得完。", "", "材料之外還要&6 10 萬 FE&r。月球的白天，一台星光板大概兩分鐘；牆外有四個座，裝滿會快很多。"]
+		icon: "egsf:repair_terminal"
+		id: "7710000000000015"
+		rewards: [{
+			count: 8
+			id: "7730000000000115"
+			item: "minecraft:golden_carrot"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 1.0d
+		tasks: [{
+			id: "7720000000000115"
+			stage: "eg.outpost.helped"
+			title: "在終端交出材料或裝上星光板"
+			type: "gamestage"
+		}]
+		title: "它一直在等人"
+		x: 14.0d
+		y: -3.6d
+	}, {
+		dependencies: ["7710000000000015"]
+		description: ["材料和電都齊了，螢幕會變成金色。誰按都可以，按下去之前，先叫大家過來看。", "", "牆會補起來，圓頂會合上，燈會亮。&6室內可以呼吸，也不冷了&r，頭盔拿下來沒關係。走出正門之前記得戴回去，工程部不想寫那種報告。", "", "供氧室有梯子通往屋頂的溫室。走道盡頭有個收成籃，點一下，熟的都幫你收好。", "", "中間那座星象儀還是歪的，深處還有一點紅光。先不急。"]
+		icon: "ad_astra:oxygen_distributor"
+		id: "7710000000000016"
+		rewards: [{
+			id: "7730000000000116"
+			type: "xp_levels"
+			xp_levels: 15
+		}, {
+			id: "773000000000011A"
+			item: "ad_astra:oxygen_distributor"
+			team_reward: true
+			type: "item"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "7720000000000116"
+			stage: "eg.outpost.e"
+			title: "站在有空氣的前哨站裡"
+			type: "gamestage"
+		}]
+		title: "前哨站 E 級"
+		x: 14.0d
+		y: -5.4d
+	}, {
+		dependencies: ["7710000000000012"]
+		description: ["藍圖加農炮帶上來了，然後打不出去。沒有空氣，火藥點不著。", "", "帶 1 個精密構件和 1 塊符文電路板去找工程部長，換一組&6列印套件&r。對著加農炮按右鍵，它就變成星際列印機：每個方塊 200 FE，一秒印二十塊，藍圖照舊放進去就好。", "", "工程部長說這叫接線，奧術院院長說這叫魔法。圖紙上兩個人都簽了名。"]
+		icon: "egsf:star_printer"
+		id: "7710000000000017"
+		optional: true
+		rewards: [{
+			count: 32
+			id: "7730000000000117"
+			item: "minecraft:quartz_block"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "7720000000000117"
+			item: "egsf:printer_kit"
+			type: "item"
+		}]
+		title: "不用火藥的加農炮"
+		x: 16.0d
+		y: -3.6d
 	}]
 	title: "第 7 章：月球上有人在回話"
 }

@@ -39,6 +39,7 @@ const MO_NEAR = 55
 const MO_POS = Java.loadClass('net.minecraft.core.BlockPos')
 const MO_MAP = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types')
 const MO_WAYS = ['南', '西南', '西', '西北', '北', '東北', '東', '東南']
+const MO_AIR = Java.loadClass('net.minecraft.world.level.block.Blocks').AIR.defaultBlockState()
 let moSearch = null                     // { sites: [[cx, cz, ring]], found: [] }
 const moTold = {}                       // player uuid -> told on this visit
 let moLogged = {}
@@ -135,6 +136,7 @@ function moBuild(server, level, place) {
   if (!placed) return console.error('[eg_moon_outpost] the template was not placed')
   place.step = 'done'
   moWrite(server, place)
+  mgProtect(server, level, place)                // eg_moon_outpost_repair.js: from the first day nobody takes it apart
   moLoad(server, place, 'remove')
   console.info(`[eg_moon_outpost] stands at ${place.cx * 16 + 48} ${place.y} ${place.cz * 16 + 48}`)
 }

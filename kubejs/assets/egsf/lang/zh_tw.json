@@ -1,4 +1,6 @@
 {
+  "block.egsf.repair_terminal": "修復終端",
+  "block.egsf.harvest_basket": "收成籃",
   "block.egsf.starlight_panel": "星光板",
   "item.egsf.printer_kit": "列印套件",
   "create.schematicannon.status.egsfNoAir": "火藥點不著",
