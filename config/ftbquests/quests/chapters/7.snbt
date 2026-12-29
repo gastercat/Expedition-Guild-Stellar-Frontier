@@ -494,6 +494,49 @@
 		title: "火箭夾層裡的字"
 		x: 14.0d
 		y: 0.0d
+	}, {
+		dependencies: ["7710000000000010"]
+		description: ["星音會在無線電裡告訴你們訊號從哪邊來，照著座標走就好。月球上沒有路，跳著走比較快，但是落地前先看下面。", "", "山坡後面有房子。白牆、城垛、平頂，蓋法跟公會本部一模一樣。門口還掛著旗，褪色了，還是認得出來。", "", "無線電那頭，沒有人先開口。"]
+		icon: "minecraft:blue_banner"
+		id: "7710000000000012"
+		rewards: [{
+			id: "7730000000000112"
+			type: "xp_levels"
+			xp_levels: 10
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "7720000000000112"
+			stage: "eg.found.outpost"
+			title: "走進那座前哨站"
+			type: "gamestage"
+		}]
+		title: "有人先來過"
+		x: 14.0d
+		y: -1.8d
+	}, {
+		dependencies: ["7710000000000012"]
+		description: ["東邊那間是倉庫。架子倒了，木桶滾了一地，只有角落那個箱子沒有人動過。", "", "對箱子按右鍵，每個人拿一組。回家的時候，把火箭放上發射台，拿著它對火箭按右鍵，油箱就滿了，&6不用帶液氧&r。油箱要是空的才加得進去。用掉了，再回來拿一組就好。", "", "箱蓋上本來寫著名字，被人劃掉了。"]
+		icon: "egsf:return_fuel_pack"
+		id: "7710000000000013"
+		rewards: [{
+			count: 8
+			id: "7730000000000113"
+			item: "minecraft:golden_carrot"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "7720000000000113"
+			stage: "eg.found.return_fuel"
+			title: "拿到返航燃料組"
+			type: "gamestage"
+		}]
+		title: "封條還在"
+		x: 16.0d
+		y: -1.8d
 	}]
 	title: "第 7 章：月球上有人在回話"
 }

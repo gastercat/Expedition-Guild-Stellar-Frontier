@@ -122,7 +122,7 @@ hash = "0c7a1ab357db48bdee575daa83eb0afc4e899b4590088a2cd3a86ff3fd3f915a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
-hash = "43ff8c70f05418dfcf4cdbe335437c5ad2f3b78510cffb7e3ca30cb3e6834305"
+hash = "732c34b5b0b225644e17a12c25a562ab8c5eb965e1551b1f20fbf6585fa8eea3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/8.snbt"
@@ -378,11 +378,11 @@ hash = "6ec8cf1175afb18e8c3dbe25e806c8e50dc4c6f118acfd255e793fc5b45c604e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "d7bd5d0c1d75438636c5a2aad093d815e5f231c4b98bb6958e824ce788eb7cb4"
+hash = "7e64b2605ac36af7cee6b6462c25da4e7dc8eec1965c8d380794b6dd26555c3b"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "4d78bc17f98224e08d41d2c1abebd0cfa0f895284d3851a1bf2403c7907e00b2"
+hash = "aa7488d633732cdd2a3183b723faae85fc61b2558befcfef5ff1ffb0ba0b3f29"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_counter_appraisal_model.json"
@@ -455,6 +455,10 @@ hash = "a37196fe2fb93460c2903279ec9d307ee5fa7557454a52e9ec5ca89a31cbcda5"
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_upgrade_altar_model.json"
 hash = "260d9ab42cce93e2f14e472140c408f31477b3c026b96ee500624b0652220d2c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/return_fuel_crate_model.json"
+hash = "122151839c35c6d190b79682235d58257ea3701b89b5c4d20716b6abc13a3855"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/rocket_console.mtl"
@@ -4101,6 +4105,10 @@ file = "kubejs/assets/egsf/textures/item/repair_kit_rift.png"
 hash = "47a0cec852bbf0c06bfbf202d82ad7e77379a8d02c331a84933c2d2be954dc06"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/return_fuel_pack.png"
+hash = "79ba8acb6d73b7062f8184dc77fda260556caa5d0421a9e8bb9c43db812d6184"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/road_stake.png"
 hash = "a40c4351dc47c9f5a1110373b0ea5ae5a0c89b9f0098760f0b1c4e870ae68b2c"
 
@@ -5402,7 +5410,7 @@ hash = "da6fb0c722489c12e4dd83779a375d16070472d32d3d632a017f96e96db133a6"
 
 [[files]]
 file = "kubejs/data/ad_astra/tags/fluids/tier_1_rocket_fuel.json"
-hash = "704c5f5ec7c14b45d01094b81a2075727e68deb068bf7a07b9a454eb27ea2843"
+hash = "dad52199937c3bbb46078b6c559e523b6186a73e809065991b5c7d826889a180"
 
 [[files]]
 file = "kubejs/data/ad_astra/tags/fluids/tier_2_rocket_fuel.json"
@@ -6549,6 +6557,10 @@ file = "kubejs/data/egsf/predicates/forge/tempered_chance.json"
 hash = "b142ef110fde07b42cfd9d9cfa495924391accfe18237ea61d4c56e8e76dfd13"
 
 [[files]]
+file = "kubejs/data/egsf/structures/moon_outpost_ruin.nbt"
+hash = "ab475d7bdd02e8910f0945d2580b0826ffc9d1796e62f9e2dcf7ad12302b6eae"
+
+[[files]]
 file = "kubejs/data/egsf/tags/blocks/hall/lich.json"
 hash = "a5edb87017d10d5d5ed3a05190b403b428212f925cf3a0f399ba9c8c483259c4"
 
@@ -7093,6 +7105,10 @@ file = "kubejs/server_scripts/eg_maid_combat.js"
 hash = "f3b532add66e2813c25f3c8bdc8410bdfe1f77dc3a0395524daacc6068f29097"
 
 [[files]]
+file = "kubejs/server_scripts/eg_moon_outpost.js"
+hash = "2d2bd486d9dc243d49a72e7c9416276ac9ce4b2695ebbce2649d818408f16e0d"
+
+[[files]]
 file = "kubejs/server_scripts/eg_prowler_turret.js"
 hash = "3a6a4f160c14c22362d74e8c850fe751400f0f39e7cc3d6032799504ddaaed88"
 
@@ -7351,6 +7367,10 @@ hash = "1e22a94c2629f82b3cf8d0c41eb3d324c6906f25edb5b528edc076bce023c2d3"
 [[files]]
 file = "kubejs/startup_scripts/eg_lc_simplify.js"
 hash = "917a985ceb252927e2d88db2d2851bad43c2dd54ef050727f200bb4db88b0295"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_moon_outpost.js"
+hash = "0bb876eab80c4b3046bd0f7170c8d59f76cddb75a75ffad13cb5c15230808d38"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_prowler_turret.js"

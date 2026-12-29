@@ -243,7 +243,7 @@ class Build:
             if name.endswith(("_button", "ladder", "_wall_banner", "_wall_sign")) and props.get("face", "wall") == "wall":
                 dx, dy, dz = SIDES[props["facing"]]
                 held = is_full(self.name_at(x - dx, y - dy, z - dz))
-            elif name.endswith("lantern"):
+            elif name.endswith((":lantern", "soul_lantern")):
                 hang = props["hanging"] == "true"
                 other = above if hang else below
                 held = is_full(other) or (other is not None and other.endswith(("_fence", "_wall", "chain") if hang else ("_fence", "_wall", "_slab"))) \
