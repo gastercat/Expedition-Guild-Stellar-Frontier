@@ -662,6 +662,16 @@ item: {
 - `player.stages.has(...)` 在 client script 讀得到，用來決定每個玩家自己的格式。
 - 數字是真的扣掉的傷害：會算進 Apotheosis 的爆擊，也會因為無敵時間只剩差額，跟武器傷害不一樣不代表格式壞了。
 
+## KubeJS 註冊流體、Diesel Generators 蒸餾配方、中止 Ad Astra 的發射
+
+2026-12-29 本機 server 與 client 單人確認（`eg_rocket_fuel.js`，startup 與 server 各一份）。
+
+- `StartupEvents.registry('fluid', event => event.create('egsf:rp1').thinTexture(0xE9C98F).bucketColor(0xE9C98F).noBlock())`：會自動有桶子 `egsf:rp1_bucket`，倒不出來。
+- 蒸餾：`event.custom({ type: 'createdieselgenerators:distillation', ingredients: [{ fluidTag, amount }], heatRequirement: 'heated', processingTime, results: [{ fluid, amount }, …] })`，結果從下層往上層放，塔要有對應的高度。
+- 發射中止：玩家騎著 `Rocket` 且 `isLaunching()` 時，`rocket.getEntityData().set(Rocket.IS_LAUNCHING, false)`。燃料在倒數開始那一刻就扣了，晚一點再用 `fluidContainer().internalInsert(FluidHolder.ofMillibuckets(fluid, amount), false)` 還；馬上還的話，按住空白鍵會立刻重新點火。
+- 擋火箭要在點火時擋。`EntityTravelToDimensionEvent` 取消得了傳送，但 Ad Astra 已經先把火箭收掉，玩家會從 600 格高空掉下來。
+- **不要用 script 把數字寫進 `SynchedEntityData`**：Rhino 的數字是 `Double`，寫進 `Integer` 欄位時 server 不會報錯，送封包時才丟 `ClassCastException`，玩家直接斷線。布林值沒問題。
+
 ## KubeJS startup 與 server script 共用 Java 物件、改受到的傷害
 
 2026-12-08 在本機 server 用探針確認（`kubejs/startup_scripts/eg_weak_point_vulnerability.js`）：server script 把一隻殭屍放進 startup script 建立的 map，倍率 1.0，同一下 `attack(4)` 從 4 點變成 8 點。

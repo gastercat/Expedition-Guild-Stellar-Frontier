@@ -285,6 +285,10 @@ file = "defaultconfigs/create-server.toml"
 hash = "05ff950d529239f5ccd03b2c6f5f34f7dcbdde3248fd3c476ef79dedda7903db"
 
 [[files]]
+file = "defaultconfigs/createdieselgenerators-server.toml"
+hash = "ca3a53be10436286729d4f628a322d23bcc47b6a06d7e46c53d29f5baeace18f"
+
+[[files]]
 file = "kubejs/assets/ad_astra/lang/zh_tw.json"
 hash = "be2538fc6da0a575343f634457554686a1aa43a4e5ee3e8b47259d5809a5f22a"
 
@@ -366,11 +370,11 @@ hash = "6ec8cf1175afb18e8c3dbe25e806c8e50dc4c6f118acfd255e793fc5b45c604e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "254263ea382fae94c8184d7bde80d8dccf90139e59500ce313a115d8153c8d3c"
+hash = "9ad5397688a63075a46bf129e5bd25555ade809725db52b5e6a445cb167289fb"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "40db2488773fac1a74ba99a03c5390345187dc47fe025f7f02e12b43fe96d6ab"
+hash = "0adb37a99a9ebc1a069dfec349eba744dca1d4b4c5109cbdc5a3b9c098fb483c"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_counter_appraisal_model.json"
@@ -3745,6 +3749,10 @@ file = "kubejs/assets/egsf/textures/item/iron_shard.png"
 hash = "d200813001939d66a19d2953698b66c7d7b461fdcb1331d7b4ceff48f882b1b1"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/lox_canister.png"
+hash = "69582fb8e0946cbf707866304f5cddef930b09328d87609d89f797e1730bd382"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/moonprayer_staff/icon.png"
 hash = "cff8fd904f044226bd1006487a21c24a05addb0ad01590c01d6aaa42e238cfa2"
 
@@ -5191,6 +5199,14 @@ hash = "9d0495e4e4818cd3b14c160d110e1dfdc9e273d8475ba49b93831df78a455ee2"
 [[files]]
 file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
 hash = "da6fb0c722489c12e4dd83779a375d16070472d32d3d632a017f96e96db133a6"
+
+[[files]]
+file = "kubejs/data/ad_astra/tags/fluids/tier_1_rocket_fuel.json"
+hash = "704c5f5ec7c14b45d01094b81a2075727e68deb068bf7a07b9a454eb27ea2843"
+
+[[files]]
+file = "kubejs/data/ad_astra/tags/fluids/tier_2_rocket_fuel.json"
+hash = "704c5f5ec7c14b45d01094b81a2075727e68deb068bf7a07b9a454eb27ea2843"
 
 [[files]]
 file = "kubejs/data/apotheosis/affixes/ranged/attribute/agile.json"
@@ -6737,6 +6753,10 @@ file = "kubejs/server_scripts/eg_create_supply.js"
 hash = "a5252f1c0c42b96e78e925d889bb96647f75cccabfe865cfa31caed5565d523e"
 
 [[files]]
+file = "kubejs/server_scripts/eg_diesel_gates.js"
+hash = "afe5cf2983019a2dac2819acb9adb9dd907ee12e4eb550d1d5dd9b22c8012b9c"
+
+[[files]]
 file = "kubejs/server_scripts/eg_difficulty_tiers.js"
 hash = "bbbd141a6078f86ac5d5667c65c8bf9ac237f05f2fae6cb6ce8acae60c8c055b"
 
@@ -6883,6 +6903,10 @@ hash = "cfd240bc1650a09e28203b130732d05c8048b5985a14596a91ab5ac45c597fff"
 [[files]]
 file = "kubejs/server_scripts/eg_road_stake.js"
 hash = "64583cd8a1ba036dee7de8e3a4a7604c80ba5c51a80d85577d857861a94a5cd6"
+
+[[files]]
+file = "kubejs/server_scripts/eg_rocket_fuel.js"
+hash = "7c73730992b9aac5c181fcb427764f2a3be5bbd8624986d30ba169fd8a5fb163"
 
 [[files]]
 file = "kubejs/server_scripts/eg_scroll_training.js"
@@ -7038,7 +7062,7 @@ hash = "9172080ce9b37a92716736d1a3dc65c12c10facd8eb7699946b10e75d9866889"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dimension_gates.js"
-hash = "2b36dc4c9f08f1326d3236ea26363fcf56e435bad19046314f0c2e3c31257205"
+hash = "f3e44304945d5834652950abf037890274bf8a5e017f8df06358548984c3a7e0"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dragon_hunt_bento.js"
@@ -7127,6 +7151,10 @@ hash = "755a30b651285c9252cfb97cc0472101de6e0f0f1df0f7638a0ae19b495d2ba4"
 [[files]]
 file = "kubejs/startup_scripts/eg_road_stake.js"
 hash = "146eae8d1a517f2f048dec9a2cd9804ebbf3c6c9efecdddb81779df2a8d15ec0"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_rocket_fuel.js"
+hash = "c1d46ac340d9bc8ff7218f9ecf056c5e79eb853f256ac55d4ba4524649d7002e"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_shelf_seals.js"
@@ -7367,6 +7395,11 @@ metafile = true
 [[files]]
 file = "mods/create-connected.pw.toml"
 hash = "d74c24dc8f27226c5aafecf82718dbc03f261d4ddbc2008ba388120a152753bb"
+metafile = true
+
+[[files]]
+file = "mods/create-diesel-generators.pw.toml"
+hash = "8075b607c4cbcf37445296cfab13c09f8b2cb8703c3cd91c8d677c96ab38d940"
 metafile = true
 
 [[files]]
