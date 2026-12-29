@@ -972,14 +972,14 @@ function npcPage(player, talk, index) {
   if (index >= AD_ROW) return adClick(player, talk, index)
   if (index >= FO_ROW) return foClick(player, talk, index)
   if (index >= CD_ROW) return cdClick(player, talk, index)
-  if (index === RD_ROW) return rdClick(player, talk)
+  if (index === RD_ROW || index === RD_KIT_ROW) return rdClick(player, talk, index)
   if (index === AB_ROW) return abClick(player, talk)
   return index === CC_ROW ? ccClick(player) : erClick(player, talk, index)
 }
 
 function npcErrand(player, staff, talk, index) {
   if (npcHasty(talk, index)) return 1
-  const said = index !== RD_ROW && npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => npcPage(player, talk, index))
+  const said = index !== RD_ROW && index !== RD_KIT_ROW && npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => npcPage(player, talk, index))
   talk.chat = false
   talk.face = said ? said.face : ''
   talk.said = !!said

@@ -1,0 +1,175 @@
+{
+ "credit": "Expedition Guild, scripts/art/build_star_printer.py",
+ "parent": "minecraft:block/block",
+ "loader": "forge:composite",
+ "textures": {
+  "particle": "egsf:item/machine/star_printer"
+ },
+ "children": {
+  "solid": {
+   "credit": "Expedition Guild, scripts/art/build_star_printer.py",
+   "loader": "forge:obj",
+   "model": "egsf:models/item/machine/star_printer.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "render_type": "minecraft:solid",
+   "transform": {
+    "translation": [
+     0.5,
+     0,
+     0.5
+    ]
+   },
+   "textures": {
+    "particle": "egsf:item/machine/star_printer"
+   },
+   "visibility": {
+    "body": true,
+    "screen": true,
+    "claws": true,
+    "crystal": false,
+    "heart": true
+   }
+  },
+  "clear": {
+   "credit": "Expedition Guild, scripts/art/build_star_printer.py",
+   "loader": "forge:obj",
+   "model": "egsf:models/item/machine/star_printer_glass.obj",
+   "flip_v": true,
+   "automatic_culling": false,
+   "render_type": "minecraft:translucent",
+   "transform": {
+    "translation": [
+     0.5,
+     0,
+     0.5
+    ]
+   },
+   "textures": {
+    "particle": "egsf:item/machine/star_printer_glass"
+   },
+   "visibility": {
+    "body": false,
+    "screen": false,
+    "claws": false,
+    "crystal": true,
+    "heart": false
+   }
+  }
+ },
+ "item_render_order": [
+  "solid",
+  "clear"
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    24,
+    205,
+    0
+   ],
+   "translation": [
+    0,
+    -3.2,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "ground": {
+   "translation": [
+    0,
+    2,
+    0
+   ],
+   "scale": [
+    0.25,
+    0.25,
+    0.25
+   ]
+  },
+  "fixed": {
+   "translation": [
+    0,
+    -3,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    10,
+    160,
+    0
+   ],
+   "translation": [
+    0,
+    1,
+    0
+   ],
+   "scale": [
+    0.32,
+    0.32,
+    0.32
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    10,
+    160,
+    0
+   ],
+   "translation": [
+    0,
+    1,
+    0
+   ],
+   "scale": [
+    0.32,
+    0.32,
+    0.32
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    200,
+    0
+   ],
+   "translation": [
+    0,
+    1,
+    0
+   ],
+   "scale": [
+    0.32,
+    0.32,
+    0.32
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    200,
+    0
+   ],
+   "translation": [
+    0,
+    1,
+    0
+   ],
+   "scale": [
+    0.32,
+    0.32,
+    0.32
+   ]
+  }
+ }
+}

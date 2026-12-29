@@ -289,8 +289,56 @@ file = "defaultconfigs/createdieselgenerators-server.toml"
 hash = "ca3a53be10436286729d4f628a322d23bcc47b6a06d7e46c53d29f5baeace18f"
 
 [[files]]
+file = "kubejs/assets/ad_astra/blockstates/desh_cable.json"
+hash = "f0eea5b67e5285bd889345b4269a0b172ce41f1bb2755662331d2e304646df6d"
+
+[[files]]
+file = "kubejs/assets/ad_astra/blockstates/steel_cable.json"
+hash = "8bcebb6c658e7ec2095f9aa6b13288be013ed1ec3a42b718d8df5e27f802e0a1"
+
+[[files]]
 file = "kubejs/assets/ad_astra/lang/zh_tw.json"
 hash = "be2538fc6da0a575343f634457554686a1aa43a4e5ee3e8b47259d5809a5f22a"
+
+[[files]]
+file = "kubejs/assets/ad_astra/models/block/desh_cable.json"
+hash = "e287c2759d8cdcc34ca85b70a913d27dd1d53eab50a39ad65fcca9fd76723baf"
+
+[[files]]
+file = "kubejs/assets/ad_astra/models/block/desh_cable_core.json"
+hash = "98e71e55ca9e612b85712af634c814dc02f8526876fe1786aa06863b934f72da"
+
+[[files]]
+file = "kubejs/assets/ad_astra/models/block/desh_cable_extract.json"
+hash = "0d796dc99830d404c688a74e01ae9aa43919c9b0f24e9be178598ac11caac66a"
+
+[[files]]
+file = "kubejs/assets/ad_astra/models/block/desh_cable_insert.json"
+hash = "0ec3c91ab4bfadc00f914ae0b24aa2fd70f3a16a0d358cb3f67c6c37e37b91bc"
+
+[[files]]
+file = "kubejs/assets/ad_astra/models/block/desh_cable_straight.json"
+hash = "fc123a948f8f0986d871ae2ed6921c6e36031c9b1b893e3364487670f7b83aae"
+
+[[files]]
+file = "kubejs/assets/ad_astra/models/block/steel_cable.json"
+hash = "f4d79023c358fc9667b43b19bcd9b18f2629411ff87f4b7e9ea1a37b05fbb8bf"
+
+[[files]]
+file = "kubejs/assets/ad_astra/models/block/steel_cable_core.json"
+hash = "4dff0643e4a60f22b8034811eac789e60bb10a7932bbeebd96ec805a31f34298"
+
+[[files]]
+file = "kubejs/assets/ad_astra/models/block/steel_cable_extract.json"
+hash = "ef951c8d28faa868214f0dbdcd1d71e330999380cbce8d3c4ed45e2a3d18fc0d"
+
+[[files]]
+file = "kubejs/assets/ad_astra/models/block/steel_cable_insert.json"
+hash = "b1d90e7cb803ace14608b63b4a8ca72294b60bfa710dcbf3e9fc9c6745ee554d"
+
+[[files]]
+file = "kubejs/assets/ad_astra/models/block/steel_cable_straight.json"
+hash = "4e71671dc1ad8ea22d7432bdfc13b1becd771a5b66f39038bdfd780dd5917df7"
 
 [[files]]
 file = "kubejs/assets/ad_astra/models/item/tier_1_rocket.json"
@@ -299,6 +347,14 @@ hash = "3fd94ee70c0a63e65e2dac51a3a857d7bdda2be7971f9a40292ec78ce5a9776d"
 [[files]]
 file = "kubejs/assets/ad_astra/textures/entity/rocket/tier_1_rocket.png"
 hash = "232c2eac760eae604f9dd43352c0b272396b7cfaf220081b54583b6d0cbc2320"
+
+[[files]]
+file = "kubejs/assets/ad_astra/textures/item/desh_cable.png"
+hash = "159d4ee6bbea0f2857a03a22996e9db1c31d6b924965042105100f0e95814458"
+
+[[files]]
+file = "kubejs/assets/ad_astra/textures/item/steel_cable.png"
+hash = "8c359665f7b58d7eb67ed2aca40b9ca432fb643a340ed3c1a1c5f235b7690ecf"
 
 [[files]]
 file = "kubejs/assets/aggroindicator/lang/zh_tw.json"
@@ -373,16 +429,24 @@ file = "kubejs/assets/defaultoptions/lang/zh_tw.json"
 hash = "5a4fae9599f84ec0cd38cc04e546881bfbab88a2e83dcf92d83e53d7e4c82526"
 
 [[files]]
+file = "kubejs/assets/egsf/blockstates/star_printer.json"
+hash = "ffa38895a42dd563b1b4b234088b493d759d9a7d928f82c3b0f6f8c852b4773d"
+
+[[files]]
+file = "kubejs/assets/egsf/blockstates/starlight_panel.json"
+hash = "cc8433ef77a14b2c84a9ba8031ca0e3e52d9e21335b46b82340cc9677b34ddc0"
+
+[[files]]
 file = "kubejs/assets/egsf/credits.txt"
 hash = "6ec8cf1175afb18e8c3dbe25e806c8e50dc4c6f118acfd255e793fc5b45c604e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "7e64b2605ac36af7cee6b6462c25da4e7dc8eec1965c8d380794b6dd26555c3b"
+hash = "55a285c346b1562ba96fb8aa3a06b20f1cc602955c6bd41d759ea000090324cf"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "aa7488d633732cdd2a3183b723faae85fc61b2558befcfef5ff1ffb0ba0b3f29"
+hash = "61fb61ffdb39abb64364b6761c94b3fabc96197c029595aac6857996bc5b6e08"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_counter_appraisal_model.json"
@@ -475,6 +539,14 @@ hash = "bb28cda777c817fe8c2d95e3a7a83373900fdf35f0eb847c6d75661cd5655f7f"
 [[files]]
 file = "kubejs/assets/egsf/models/block/rocket_console_open.json"
 hash = "cc387bd4e845fd81eb53b62f419a3981666c60e6a1dc9dcdc95d07f0ec0a84c7"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/star_printer.json"
+hash = "dc5ec1511836ac02a1d304fb212c8ee62426bab0f112dd09d53f6cc141651508"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/starlight_panel.json"
+hash = "d73e99991747df123fe8a1124089e5ec16370b792da3588596c91c6c71043c39"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/transform_bench_model.json"
@@ -1313,6 +1385,86 @@ file = "kubejs/assets/egsf/models/item/ice_law_staff/staff.json"
 hash = "840b66aa5eb23071b7ff843ab1bc6e482d8ebf5f6daa51a2113a640237bb160b"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/machine/claws.json"
+hash = "213a5b0aa72b6c4b3145e6cd522324216d56dbb6f1c67fd3e9b7f3cec4ba87d6"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/core_day.json"
+hash = "4d529164b36db52174d523e44345726b4f9e0c0f3d40b39bac0f69b2a89ca785"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/core_night.json"
+hash = "3d5015eb55325820625f4d1b9becd66d22dafa3706d260fb9cc4568d30c53bb3"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/crystal.json"
+hash = "a75008810dbc983f1b495bb46323ccef0cbe5436800827e52f0f9d22b17bbe80"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/heart.json"
+hash = "b30f7a3e1b2306084a96b0891aa7d88c247d0616479c2298007650c86942398c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/screen.json"
+hash = "3e4fec8123a699b1e0656e09350e674a4db5e8638fea5d5b150cc283061740dc"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/star_printer.mtl"
+hash = "b0e323f14b58df59da4e8d438d6c6774157a5d6aef0274d111b8cccbf45f0552"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/star_printer.obj"
+hash = "2334e8254070ce47ad48f9f68f8c61fe39a66fd11b5c1ea71adb2a88d21bff48"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/star_printer_glass.mtl"
+hash = "d0a3add7cffe950b673ccb8e9088f2f320823c0b7b99eb219fe2d7756ca42f85"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/star_printer_glass.obj"
+hash = "ce0f03b591056a0efea36b9671b357951b4ffdac6353b4fbcd4c3dbd6e6ccfc7"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/starlight_panel_day.mtl"
+hash = "ee6a33a41014b710de29a3b244359ec87ff3d940e776cbe834bb268abff37684"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/starlight_panel_day.obj"
+hash = "146b835441590680a85d0dbb67dc41f57911f97dd18ea95857d3c59210cd6993"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/starlight_panel_item.mtl"
+hash = "ee6a33a41014b710de29a3b244359ec87ff3d940e776cbe834bb268abff37684"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/starlight_panel_item.obj"
+hash = "b5014c0f70fb9dec5ed700578547957c5a9ce6d60db8bf08c683977a0a220fe2"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/starlight_panel_night.mtl"
+hash = "6761bc63c144d9e40a2a0cbf1e70a997ff7149a5d8b7abb5028acb13bf6eca93"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/starlight_panel_night.obj"
+hash = "46764be8cd8eedb6c5a96428678414c7091b5cdd09c4883ca8eb9c0aecf43224"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/wing_left_day.json"
+hash = "f40a7a5b1ba9bc083456904f77101be4b5924b6bb4c20ed05c5d1b9a0658a2aa"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/wing_left_night.json"
+hash = "84c51e8abf103d2f40085808dfbe7c9e36a19ff8a8adcdf2f69418951fdddc16"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/wing_right_day.json"
+hash = "93ec96b3f96cdd4ac0b3e24644ee8fdaf1e93ad0f4bfa1e97671420b23e057fb"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/wing_right_night.json"
+hash = "68a8ba324b0efd15beeca007dda922f34d7aa0e6a19d49006e1aad1afa91e49c"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/moonprayer_staff/collar.json"
 hash = "7b8dc240b76723c3453a563ccb1806e3b1cfddca60f86f5d6754b86a0f316597"
 
@@ -1865,6 +2017,10 @@ file = "kubejs/assets/egsf/models/item/star_law_staff/star_law_light.obj"
 hash = "54077019573e7cbf3017cf1c981c777cf8a72718e2e3e5e86d1bd848e6cb5202"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/star_printer.json"
+hash = "98fbf06be315479c5ff4453412472ffeb8ab417eed3a84e3de4ec9506958f2ac"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/starfall_staff/collar.json"
 hash = "fce3bd87ed5c941cbe00385f2030bdb69adb98aa26ae25a1846eacb9936d958c"
 
@@ -1935,6 +2091,10 @@ hash = "467bf07474e39230f61ea9f61baf9025b9350c531cb91b317d93945c754dd6a5"
 [[files]]
 file = "kubejs/assets/egsf/models/item/starfall_staff/starfall_light.obj"
 hash = "61c0cc61ea56746378d6ba0c77c6f10b5637b78177b65a152e32d22a90e49aa1"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/starlight_panel.json"
+hash = "ea75f214fd1c728733af5fdd94ca36e47adfaafb832999608aa476909a086028"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/thunder_bow/0.json"
@@ -3381,6 +3541,38 @@ file = "kubejs/assets/egsf/sounds/thunder_bow/shoot_2.ogg"
 hash = "a8928a5d92cb42b0cf5adb6b4d55dd0bd92983c0dc8c4a6cc4a478636b7353ab"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/block/cable/desh.png"
+hash = "a92bd3786aa903e79a0b242dee35adaf3350bab66fcd24a8c69668aeb4e0b502"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/cable/desh_glow.png"
+hash = "833b72a9502b295d0f72a3fb6db883f2490af6d234d66edf3c6bcadf80924ff7"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/cable/desh_glow.png.mcmeta"
+hash = "3abed9ed53c0812b3fb70ecb7bd3562be4a6ee9634987f5a4a63c3ce209a8644"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/cable/extract.png"
+hash = "5cf51ada5e5681873010421436a85aad67ff93724077d42022c17c7365b7e040"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/cable/insert.png"
+hash = "f0a731dbb2669fecbd10240f7ac67a0fb2fe80c0fc1f222c94c8becc0c472533"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/cable/steel.png"
+hash = "d4cd80679ea6f034ba756ec4e2607405c781f0960184b817395bbb33fb5c3be9"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/cable/steel_glow.png"
+hash = "5f0b725e129a3e1e12f61377719ea74575b304968f1b7341be6a5481fd5cd203"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/cable/steel_glow.png.mcmeta"
+hash = "3abed9ed53c0812b3fb70ecb7bd3562be4a6ee9634987f5a4a63c3ce209a8644"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/block/guild_repair_bench.png"
 hash = "77821845c90b3c6cd7ecb8103ae0b8e3cd42c5df517642eae93b957b6cd5a071"
 
@@ -3543,6 +3735,10 @@ hash = "dee4ca77a0c365f23f34cdd9865119de6a354cddc9fa0c514d23c4d044f04157"
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/spell_icons/hell_quake.png"
 hash = "50c4c3a3eeb6035858f42c5a7f4d7dc99fe199f14e590053e02d60d882ccedd7"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/gui/star_printer.png"
+hash = "8fdd9f5c44c016a5958e91a38bce4ade888d0d0acf17e02eea8c8f2847067377"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/storage_terminal.png"
@@ -3909,6 +4105,22 @@ file = "kubejs/assets/egsf/textures/item/lox_canister.png"
 hash = "69582fb8e0946cbf707866304f5cddef930b09328d87609d89f797e1730bd382"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/machine/star_printer.png"
+hash = "1e1ed1e098b56bf1f722f0bac7ff4e427ec69078bca9bc7d9c1ab6d7670020b6"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/star_printer_glass.png"
+hash = "b4ce5bcc774b51318ed7513c01ec096fcf56531559e22ad0bcc3695f66589acf"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/starlight_panel_day.png"
+hash = "ad1e2e2b9b93e3a4ae0237e0e0acfbe99c3d11155c4dbd3dac12f2d3f10efc3d"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/starlight_panel_night.png"
+hash = "537da2e89c4630d05e848d52818848a3aa9bca7fdeed155fa7881ccbc554d97a"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/moonprayer_staff/icon.png"
 hash = "cff8fd904f044226bd1006487a21c24a05addb0ad01590c01d6aaa42e238cfa2"
 
@@ -4075,6 +4287,10 @@ hash = "f5c748bf43fcdd0089ed216a08023cf0dd58508af4f92687dc0bfd956438d362"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/npc/smith_listen.png"
 hash = "fe90200b45606b08828c954ac331c0a8800d79ea33cda8e5c0fc4f3e70b4e8a0"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/printer_kit.png"
+hash = "85ccfe0b7cc2668146ebfe2943a818d493da2765445a3619cc418f5319f797b0"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/propellant_bay.png"
@@ -5347,6 +5563,14 @@ hash = "93f7d2aa56c94b1ddd61b262a9cb42f30e3d1e3fade0d2529abf4449fabd838d"
 [[files]]
 file = "kubejs/client_scripts/eg_star_mark_blade.js"
 hash = "4be7b6d98246a46af7200b7272843c9b1f61e1aa61c17e3a60733e51a24aea55"
+
+[[files]]
+file = "kubejs/client_scripts/eg_star_printer.js"
+hash = "5881ec84a52ba1f51398f45d054a99c17c3ccc7c6d3872702f448983565bcfca"
+
+[[files]]
+file = "kubejs/client_scripts/eg_star_printer_screen.js"
+hash = "88f55bd512cae92132de21076fe5ff5faf4a38fa02500320f626147fc2ac2429"
 
 [[files]]
 file = "kubejs/client_scripts/eg_story_tooltip.js"
@@ -7050,7 +7274,7 @@ hash = "71d97a5baf83c416ffd76c5dcd3ee4250486e9975581b905f2434d077781a887"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_npc.js"
-hash = "6d73c1e502ae521949f8f547e4651a04fa0d5aa67dc185739674da6d9c6b231f"
+hash = "c555c0007e7314a607bc23708b657a1888d4bc2cdc1f6cad888cda3434c3e3f9"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_rei_hello.js"
@@ -7126,7 +7350,7 @@ hash = "64583cd8a1ba036dee7de8e3a4a7604c80ba5c51a80d85577d857861a94a5cd6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_rocket_desk.js"
-hash = "af19e27ea6bc3c3425b58955afefcab73f7546b58bbc5aec4ba4f5f1ceadf847"
+hash = "8723cecae867fc4cd68253b6420b6fa6f2db850be40581daa0336eff943f48e7"
 
 [[files]]
 file = "kubejs/server_scripts/eg_rocket_fuel.js"
@@ -7179,6 +7403,10 @@ hash = "5d26ca732b5d170ab6498abd1678526b7f9541af1befb5ff1ad2036f20f4dfd9"
 [[files]]
 file = "kubejs/server_scripts/eg_star_mark_blade.js"
 hash = "85a5c6cb3d3be4618cabf9490f6af157e21bf4dbddaef283b7079564cea3525d"
+
+[[files]]
+file = "kubejs/server_scripts/eg_star_printer.js"
+hash = "d22a5b6c0331184cc66c9baf07a370183dba2bba20953f7b8b47a7de6dc1f561"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stolen_arms.js"
@@ -7427,6 +7655,10 @@ hash = "c1f3656bba569b3be861f00553d6bea99fde1f91e910983ec5e4766e30c59daf"
 [[files]]
 file = "kubejs/startup_scripts/eg_star_mark.js"
 hash = "a658cefbf85cdd421df3e2434ce011ca3c530992c00942d276cd36f62a513844"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_star_printer.js"
+hash = "61e9acb498ea60d0a19c217363ca49110ee08fb1807a532eaeaa91b5f85e468f"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_stolen_arms.js"

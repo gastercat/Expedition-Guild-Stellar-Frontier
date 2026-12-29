@@ -1,4 +1,9 @@
 {
+  "block.egsf.starlight_panel": "Starlight Panel",
+  "item.egsf.printer_kit": "Printer Kit",
+  "create.schematicannon.status.egsfNoAir": "Gunpowder will not burn",
+  "block.egsf.star_printer": "Star Printer",
+  "create.schematicannon.status.egsfNoPower": "Not enough power",
   "spell.egsf.elemental_surge": "Elemental Surge",
   "spell.egsf.elemental_surge.guide": "Arcanist only. Releases Heat Surge, Frostwave, Chain Lightning or a holy smite at random; each cast tells you which element comes next. The holy smite hits the undead twice as hard and gives nearby allies Lich shields.",
   "egsf.ch4_dead_king": "Guild Warrant: The Dead King",

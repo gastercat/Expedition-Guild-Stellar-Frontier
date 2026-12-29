@@ -1,0 +1,120 @@
+{
+ "credit": "Expedition Guild, scripts/art/build_cables.py",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "0": "egsf:block/cable/desh",
+  "1": "egsf:block/cable/desh_glow",
+  "particle": "egsf:block/cable/desh"
+ },
+ "elements": [
+  {
+   "from": [
+    5.0,
+    5.0,
+    5
+   ],
+   "to": [
+    11.0,
+    11.0,
+    11
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      0,
+      6,
+      6
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      6,
+      0,
+      0,
+      6
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      6,
+      6
+     ],
+     "rotation": 90,
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      6,
+      6
+     ],
+     "rotation": 270,
+     "texture": "#0"
+    }
+   }
+  },
+  {
+   "from": [
+    4.98,
+    4.98,
+    5
+   ],
+   "to": [
+    11.02,
+    11.02,
+    11
+   ],
+   "faces": {
+    "west": {
+     "uv": [
+      0,
+      0,
+      6,
+      6
+     ],
+     "texture": "#1"
+    },
+    "east": {
+     "uv": [
+      6,
+      0,
+      0,
+      6
+     ],
+     "texture": "#1"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      6,
+      6
+     ],
+     "rotation": 90,
+     "texture": "#1"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      6,
+      6
+     ],
+     "rotation": 270,
+     "texture": "#1"
+    }
+   },
+   "shade": false,
+   "forge_data": {
+    "block_light": 15,
+    "sky_light": 15
+   }
+  }
+ ]
+}
