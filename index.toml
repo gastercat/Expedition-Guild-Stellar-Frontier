@@ -161,6 +161,10 @@ file = "config/ftbquests/quests/chapters/facilities.snbt"
 hash = "df863b13818e1e51622da92d1281fb48e4e4fb478a95cbad06355213f82dce7e"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/guild_daily.snbt"
+hash = "8613e06db452847c468eeaa873d0e0016a0c6cc30fc579b9644e9a637d6b8cbc"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/hall.snbt"
 hash = "ef5bd271d96f9652641761fadf6c58a7fb2613aadbc5cd84f80652731280c5e4"
 
@@ -438,7 +442,7 @@ hash = "cc8433ef77a14b2c84a9ba8031ca0e3e52d9e21335b46b82340cc9677b34ddc0"
 
 [[files]]
 file = "kubejs/assets/egsf/credits.txt"
-hash = "6ec8cf1175afb18e8c3dbe25e806c8e50dc4c6f118acfd255e793fc5b45c604e"
+hash = "297badb7bb5169d45536acb3d036b6e9491a8fe43724a3dbba79b3da80ce382c"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
@@ -4027,6 +4031,14 @@ hash = "d805df3c620d8ce79acc86e2494602935e5dc492f27576e0571e2464103a3027"
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/crafting_terminal.png"
 hash = "86be043eb9f50457588e6d7ed75df84ceb7a9403069ea09ce1b5f4fbc35551a0"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/gui/daily/ep01.png"
+hash = "587b5a1cf0d9c9a974a4624c83d1026a63cd521cc9fe505f565d5b1c07a00832"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/gui/daily/ep01.png.mcmeta"
+hash = "4643dc0d0799006bd0d0b81dbae178166cedf5eb428bc38e291a71bb4f969bb3"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/form_discs.png"

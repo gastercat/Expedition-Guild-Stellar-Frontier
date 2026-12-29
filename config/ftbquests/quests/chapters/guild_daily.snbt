@@ -1,0 +1,43 @@
+{
+	default_hide_dependency_lines: true
+	default_quest_shape: ""
+	filename: "guild_daily"
+	group: "6F00000000000002"
+	icon: "minecraft:painting"
+	id: "400000000000000D"
+	images: [{
+		dependency: "1A0000000000001B"
+		height: 11.48d
+		image: "egsf:textures/gui/daily/ep01.png"
+		rotation: 0.0d
+		width: 9.8d
+		x: 0.0d
+		y: 0.0d
+	}]
+	order_index: 13
+	quest_links: [ ]
+	quests: [{
+		dependencies: ["1A0000000000001B"]
+		description: ["公會走廊的佈告欄上，不知道什麼時候多了一張漫畫。沒有署名，但是用的紙跟櫃台的一模一樣。", "", "字太小的話，&6滾輪可以放大，按住左鍵可以拖著看&r。之後貼出新的，也會收在這一頁。", "", "課長問是誰畫的。澪說不知道，然後默默把墨水瓶蓋好。"]
+		hide_until_deps_complete: true
+		icon: "minecraft:painting"
+		id: "4D00000000000101"
+		rewards: [{
+			id: "4D00000000000103"
+			item: "minecraft:cookie"
+			count: 8
+			type: "item"
+		}]
+		shape: "square"
+		size: 1.6d
+		tasks: [{
+			id: "4D00000000000102"
+			title: "看完了"
+			type: "checkmark"
+		}]
+		title: "EP.01　距離下班還有一分鐘"
+		x: -5.9d
+		y: 0.0d
+	}]
+	title: "公會日常"
+}
