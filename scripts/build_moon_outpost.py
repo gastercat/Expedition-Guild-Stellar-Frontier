@@ -4,8 +4,10 @@
     python3 scripts/build_moon_outpost.py [folder]
 
 Writes kubejs/data/egsf/structures/moon_outpost_ruin.nbt, which
-kubejs/server_scripts/eg_moon_outpost.js puts on the moon. With a folder it also
-writes moon_outpost_whole.nbt there, to look at.
+kubejs/server_scripts/eg_moon_outpost.js puts on the moon, and
+kubejs/data/egsf/outpost/grade_e.json, from which the same script repairs it: every
+block of the ruin and of grade E, and the cells that have air to breathe. With a folder
+it also writes moon_outpost_whole.nbt and moon_outpost_e.nbt there, to look at.
 
 Design: docs/design/12_EGSF_Chapter_Content.md §3 "前哨站", pictures
 .claude/art-briefs/moon_outpost_*.png (not in the repo); armillary sphere and
@@ -22,6 +24,7 @@ No lit lantern, torch, plant or water in the ruin: without oxygen Ad Astra break
 them (tag destroyed_in_space, 1.15.20).
 """
 import argparse
+import json
 import os
 
 from math import cos, pi, sin
@@ -102,13 +105,15 @@ def hall(b):
         for z in range(-DOME, DOME + 1):
             for y in range(0, DOME + 1):
                 d = (x * x + z * z + (y * 1.18) ** 2) ** .5
-                if DOME - 1.05 < d <= DOME - .05:
+                # flattened, so it takes more than one block of thickness to be closed on top
+                if DOME - 1.3 < d <= DOME - .05:
                     rib = x == 0 or z == 0 or abs(x) == abs(z) or y in (0, 5)
                     b.put(x, HALL_TOP + 2 + y, z, STEEL if rib else "light_blue_stained_glass")
-                elif d <= DOME - 1.05:
+                elif d <= DOME - 1.3:
                     b.put(x, HALL_TOP + 2 + y, z, "air")
             if ring(x, z) < WALL and (x, HALL_TOP + 1, z) not in b.blocks:
-                b.put(x, HALL_TOP + 1, z, "air")
+                corner = (x * x + z * z) ** .5 > DOME - .05                      # the hall has corners, the dome has none
+                b.put(x, HALL_TOP + 1, z, STEEL if corner else "air")
 
 
 def corridor(b, side):
@@ -249,13 +254,19 @@ def oxygen(b):
     for x in range(-MID - 6, -MID + 7):
         for z in range(-6, 7):
             end = abs(x + MID) == 6
-            b.put(x, y0 - 1, z, "dirt" if abs(z) in (1, 2, 4) and not end else FRAME)
+            b.put(x, y0 - 1, z, "farmland" if abs(z) in (1, 2, 4) and not end else "water" if abs(z) == 3 and not end else FRAME,
+                  **({"moisture": "7"} if abs(z) in (1, 2, 4) and not end else {"level": "0"} if abs(z) == 3 and not end else {}))
             for y in range(0, 6):
                 wide = 6 if y < 3 else 8 - y                                     # straight walls, then a roof that leans in
                 if abs(z) > wide:
                     continue
                 shell = end or abs(z) == wide or y == 5
                 b.put(x, y0 + y, z, ("iron_block" if (x + MID) % 4 == 2 or y == 2 else "light_blue_stained_glass") if shell else "air")
+    for x in range(-MID - 5, -MID + 6):
+        for z in (-3, 3):
+            b.put(x, y0 - 2, z, FRAME)                                           # a trough: the room is right under the beds
+        for z, crop in ((-4, "wheat"), (-2, "carrots"), (-1, "carrots"), (1, "potatoes"), (2, "potatoes"), (4, "wheat")):
+            b.put(x, y0, z, crop, age=str(chance(x, 0, z, 11) % 8))
     for z0 in (-7, 7):
         tank(b, -FAR - 3, z0)
         b.put(-FAR - 1, 6, z0, "waxed_copper_block")
@@ -471,6 +482,67 @@ def outside(b):
     crates(b, 12, -34, 9)
 
 
+def climb(b):
+    """The way up to the greenhouse: a ladder on the inner pillar, through the roof."""
+    for y in range(0, ROOM_TOP + 2):
+        b.put(-26, y, 5, "ladder", facing="west", waterlogged="false")
+
+
+# Where eg_moon_outpost_terminal.js sets up the starlight panels: PADS there is the same.
+PADS = [(-36, -12), (-33, -12), (-27, -12), (-24, -12)]
+
+
+def terminal(b):
+    """The terminal before the machine that made the air, its cable through the wall to four
+    pads outside in the light, and the basket of the greenhouse."""
+    def cable(x, y, z, *ways):
+        b.put(x, y, z, "ad_astra:steel_cable", waterlogged="false", **{f"connected_{w}": "normal" if w in ways else "none" for w in ("north", "south", "east", "west", "up", "down")})
+    b.put(-MID, 0, -6, "egsf:repair_terminal", facing="south")
+    for z in range(-10, -6):
+        cable(-MID, 0, z, "north", "south")
+    for x in range(PADS[0][0], PADS[-1][0] + 1):
+        ways = [w for w, on in (("west", x > PADS[0][0]), ("east", x < PADS[-1][0]), ("north", (x, -12) in PADS), ("south", x == -MID)) if on]
+        cable(x, 0, -11, *ways)
+    for x0, z0 in PADS:
+        for x in range(x0 - 1, x0 + 2):
+            for z in range(z0 - 1, z0 + 1):
+                b.put(x, -1, z, DARK if (x, z) == (x0, z0) else FRAME)
+    b.put(-MID + 5, ROOM_TOP + 2, 0, "egsf:harvest_basket", facing="west")
+
+
+def lights(b):
+    """Lanterns, which only burn in air. Enough of them that no floor indoors is dark: a monster
+    comes where the light of blocks is 0. dark() checks it."""
+    def hang(side, a, out, y):
+        x, z = spot(side, a, out)
+        b.put(x, y, z, "lantern", hanging="true", waterlogged="false")
+    for side in SIDES:
+        wide = 8 if side == "south" else 6                                       # not over the troughs in the west, at 3
+        hang(side, 0, 17, 5)
+        for out in (MID - 4, MID + 4):
+            hang(side, 0, out, ROOM_TOP)
+        for out in (MID - 3, MID + 3):
+            for a in (-wide, wide):
+                hang(side, a, out, ROOM_TOP)
+    hang("south", 0, FAR - 1, ROOM_TOP)
+    for x in (-5, 5):
+        for z in (-12, 12):
+            b.put(x, 0, z, "lantern", hanging="false", waterlogged="false")
+            b.put(z, 0, x, "lantern", hanging="false", waterlogged="false")
+    top = max(y for x, y, z in b.blocks if x == z == 0)                          # one on a chain from the top of the dome
+    inside = next(y for y in range(top, 0, -1) if b.name_at(0, y, 0) == "minecraft:air")
+    for y in range(inside, 20, -1):
+        b.put(0, y, 0, "chain", axis="y", waterlogged="false")
+    b.put(0, 20, 0, "lantern", hanging="true", waterlogged="false")
+    for sx in (-1, 1):                                                           # round the sphere, below and above
+        for sz in (-1, 1):
+            b.put(sx * 6, 0, sz * 5, "lantern", hanging="false", waterlogged="false")
+            for x, z in ((5, 12), (12, 5)):
+                b.put(sx * x, HALL_TOP, sz * z, "lantern", hanging="true", waterlogged="false")
+    for x in (-MID - 5, -MID, -MID + 5):
+        b.put(x, ROOM_TOP + 6, 0, "lantern", hanging="true", waterlogged="false")
+
+
 def whole():
     b = Build()
     hall(b)
@@ -486,6 +558,9 @@ def whole():
     mine(b)
     outside(b)
     rooms(b)
+    climb(b)
+    terminal(b)
+    lights(b)
     armillary(b)
     return b
 
@@ -502,9 +577,15 @@ def ruin(b):
     for (x, y, z), (name, props) in b.blocks.items():
         if ring(x, z) <= 7 and 0 <= y <= CORE + 7:
             continue                                                             # the sphere has a ruin of its own, below
+        if name.endswith((":lantern", "wheat", "carrots", "potatoes", "harvest_basket")):          # nothing burns or grows without air
+            continue
+        if name.endswith(":chain") and ring(x, z) < WALL:
+            continue
+        if name.endswith(("farmland", ":water")):
+            name, props = "minecraft:coarse_dirt" if name.endswith("farmland") else "minecraft:" + FRAME, {}
         n = chance(x, y, z, 7)
         hurt = 0
-        if name.endswith(("_crate", "_carpet")) or y == 0 and name.endswith("quartz_slab") and ring(x, z) < WALL or in_port(x, y, z):
+        if name.endswith(("_crate", "_terminal", "steel_cable", "_carpet")) or y == -1 and z < -10 and x < -NEAR or y == 0 and name.endswith("quartz_slab") and ring(x, z) < WALL or in_port(x, y, z):
             out.blocks[(x, y, z)] = (name, props)                                # what somebody has to find
             continue
         if name.endswith(glass):
@@ -577,12 +658,108 @@ def rubble(b):
             if floor and here in (None, "minecraft:air"):
                 beside = sum(b.name_at(x + a, 0, z + c) not in (None, "minecraft:air") for a, c in ((1, 0), (-1, 0), (0, 1), (0, -1)))
                 n = chance(x, 0, z, 9)
-                if abs(x) <= 1 and abs(z) > 4 or abs(z) <= 1 and abs(x) > 4 or x in (30, 31, 32) and 0 < z < 8:
+                if abs(x) <= 1 and abs(z) > 4 or abs(z) <= 1 and abs(x) > 4 or x in (30, 31, 32) and 0 < z < 8 or x in (-31, -30, -29) and -6 < z < 0 or z in (-13, -12) and x < -NEAR:
                     continue                                                     # the ways through stay open
                 if n < 7 + 14 * beside:
                     b.put(x, 0, z, "ad_astra:moon_cobblestone_slab" if n % 3 else "andesite_slab", type="bottom")
                 elif n > 97:
                     b.put(x, 0, z, "ad_astra:moon_cobblestone")
+
+
+# ---- grade E
+def waits(x, y, z):
+    """What grade E leaves as it is: the sphere, the crane, the solar panels, and what
+    lies in the north and east room."""
+    if ring(x, z) <= 7 and 0 <= y <= CORE + 7:
+        return True
+    if y >= ROOM_TOP + 2 and (z < -NEAR and abs(x) < HALF or x > NEAR and abs(z) < HALF):
+        return True
+    return 0 <= y <= ROOM_TOP - 1 and (-FAR < z < -NEAR and abs(x) < HALF or NEAR < x < FAR and abs(z) < HALF)
+
+
+def grade_e(b, r):
+    out = Build()
+    out.nbt = {**r.nbt, **b.nbt}
+    for p in set(b.blocks) | set(r.blocks):
+        block = r.blocks.get(p) if waits(*p) else b.blocks.get(p, ("minecraft:air", {}) if p[1] >= 0 else r.blocks.get(p))
+        if block:
+            out.blocks[p] = block if not block[0].endswith(":red_stained_glass") or waits(*p) else ("minecraft:gray_stained_glass", {})      # the alarm is grade D
+    return out
+
+
+THIN = ("air", "_slab", "_stairs", "carpet", "ladder", "lantern", "rail", "lever", "banner", "_rod", "pot", "wheat", "carrots", "potatoes", "chain", "farmland", "cauldron", ":water")
+
+
+def leaks(b):
+    """Places from which water would run."""
+    solid = lambda p: (b.name_at(*p) or "minecraft:air") not in ("minecraft:air",) and not (b.name_at(*p) or "").endswith(tuple(t for t in THIN if t not in ("farmland", ":water")))
+    return [(x, y, z) for (x, y, z), (name, _) in b.blocks.items() if name == "minecraft:water"
+            for p in ((x, y - 1, z), (x - 1, y, z), (x + 1, y, z), (x, y, z - 1), (x, y, z + 1)) if b.name_at(*p) != "minecraft:water" and not solid(p)]
+
+
+def breathing(b):
+    """Every cell that has air: what can be reached from the hall without going through a wall.
+    The gate counts as shut, and nothing leaves the walls."""
+    open_ = lambda p: (b.name_at(*p) or ("minecraft:air" if p[1] >= 0 else "")).endswith(THIN)      # nothing said is nothing there, as round the sphere; under the floor it is rock
+    start = (0, 0, 10)
+    seen, todo = {start}, [start]
+    while todo:
+        x, y, z = todo.pop()
+        for a, c, d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+            p = (x + a, y + c, z + d)
+            if p not in seen and p[2] < FAR + 2 and open_(p):
+                assert max(abs(p[0]), abs(p[2])) <= FAR + 2 and p[1] < 30, f"the air gets out at {p}"
+                seen.add(p)
+                todo.append(p)
+    return seen
+
+
+def dark(b, air):
+    """Floors with air over them where no light of a block reaches (it loses one a step)."""
+    level = {p: 15 for p in air if (b.name_at(*p) or "").endswith(":lantern")}
+    todo = list(level)
+    while todo:
+        after = []
+        for x, y, z in todo:
+            for a, c, d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+                p = (x + a, y + c, z + d)
+                if p in air and level.get(p, 0) < level[(x, y, z)] - 1:
+                    level[p] = level[(x, y, z)] - 1
+                    after.append(p)
+        todo = after
+    return [p for p in air if level.get(p, 0) < 1 and (b.name_at(*p) or "minecraft:air") == "minecraft:air" and (p[0], p[1] - 1, p[2]) not in air and p[1] >= 0
+            and not (ring(p[0], p[2]) <= 7 and p[1] > 2)]                         # on the broken sphere; it lights itself at grade C
+
+
+def runs(cells):
+    """Numbers for every place of the 96 by 32 by 96, x first, then z, then y, as [number, how often, ...]."""
+    out = []
+    for y in range(-8, 24):
+        for z in range(-48, 48):
+            for x in range(-48, 48):
+                n = cells.get((x, y, z), -1)
+                if out and out[-2] == n:
+                    out[-1] += 1
+                else:
+                    out += [n, 1]
+    return out
+
+
+def write_grade(path, r, e):
+    states = {}
+
+    def number(block):
+        name, props = block
+        text = name + ("[" + ",".join(f"{k}={v}" for k, v in sorted(props.items())) + "]" if props else "")
+        return states.setdefault(text, len(states))
+    high = max(y for _, y, _ in e.blocks)
+    assert high < 24, high
+    data = {"ruin": runs({p: number(v) for p, v in r.blocks.items()}), "e": runs({p: number(v) for p, v in e.blocks.items()}), "air": runs({p: 1 for p in breathing(e)})}
+    flag = "{Patterns:[" + ",".join("{" + ",".join(f"{k}:{json.dumps(v)}" for k, v in p.items()) + "}" for p in next(iter(e.nbt.values()))["Patterns"]) + "]}"
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        json.dump({"states": list(states), "flag": flag, **data}, f, separators=(",", ":"))
+    return f"{len(states)} states, {os.path.getsize(path)} bytes, {sum(data['air'][i + 1] for i in range(0, len(data['air']), 2) if data['air'][i] == 1)} cells of air"
 
 
 def main():
@@ -595,6 +772,12 @@ def main():
     r = ruin(b)
     for x, z in ((-48, -48), (47, 47)):                                          # the size is always six by six chunks
         r.blocks.setdefault((x, -8, z), ("ad_astra:moon_stone", {}))
+    e = grade_e(b, r)
+    assert not leaks(e), f"water runs from {leaks(e)[:4]}"
+    assert not dark(e, breathing(e)), f"dark at {sorted(dark(e, breathing(e)))[:8]}, {len(dark(e, breathing(e)))} places"
+    if folder:
+        print("grade e", e.save(os.path.join(folder, "moon_outpost_e.nbt")))
+    print("grade e", write_grade(os.path.join(HERE, "../kubejs/data/egsf/outpost/grade_e.json"), r, e))
     print("ruin", r.save(os.path.join(HERE, "../kubejs/data/egsf/structures/moon_outpost_ruin.nbt")))
 
 

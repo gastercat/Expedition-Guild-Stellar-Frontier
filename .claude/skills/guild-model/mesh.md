@@ -47,6 +47,13 @@ python3 .claude/skills/guild-model/example_beacon.py <scratchpad>/beacon
 
 ### 亮面金屬
 
+**第 7 章以後的機器與方塊**照 `ART_STYLE.md` §5「登月之後」，用現成的設定：`build_outpost_things.py` 的 `CLEAN`（`gloss=1, bake=.3, spark=0, shine=polished, dull=…`）。
+
+- `shine=polished`（在 `build_star_printer.py`）：寬的斜光帶，跨零件連續。
+- `bake`：烘焙陰影畫上去多少，1 是全部，乾淨金屬用 .3。
+- `dull`：不反光的顏色名稱，例如洞口、螢幕、作物。沒列的話，反光會畫進洞裡。
+
+
 大片的曲面（例如 Ch7 火箭的機身）用內建的 `mirror` 會變灰、變成一塊一塊。改傳 `painted(..., gloss=1, shine=<函式>)`，自己決定反光帶在哪裡，再用 `write_obj(..., crease=40)` 讓轉角的明暗平滑。例子是 [`build_lifting_body.py`](../../../scripts/art/build_lifting_body.py) 的 `shine`。
 
 `painted(..., gloss=1)`。遊戲的物品沒有鏡面反射，反光是 `mesh_paint.py` 的 `mirror` 畫進貼圖的：把每塊面板當成微微鼓起，反射「地平線亮、地面暗」的假天空。墜星用 1（Project Maintainer 2026-12-24 確認好看）。

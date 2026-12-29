@@ -122,7 +122,7 @@ hash = "0c7a1ab357db48bdee575daa83eb0afc4e899b4590088a2cd3a86ff3fd3f915a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
-hash = "732c34b5b0b225644e17a12c25a562ab8c5eb965e1551b1f20fbf6585fa8eea3"
+hash = "cd71a0803ed69d3e9b2ee88f16c087a8f03f3c225582d2cd6b7edc72ff2c7bfc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/8.snbt"
@@ -442,11 +442,11 @@ hash = "6ec8cf1175afb18e8c3dbe25e806c8e50dc4c6f118acfd255e793fc5b45c604e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "55a285c346b1562ba96fb8aa3a06b20f1cc602955c6bd41d759ea000090324cf"
+hash = "92b557486d2f28f4e4931b8bc79b431e90681b4ae857731e3428b7f404e0ae03"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "61fb61ffdb39abb64364b6761c94b3fabc96197c029595aac6857996bc5b6e08"
+hash = "927999c324aec10cfd4d852877ec067ba89237aa50bcb71a2070785fefd22c0d"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_counter_appraisal_model.json"
@@ -519,6 +519,54 @@ hash = "a37196fe2fb93460c2903279ec9d307ee5fa7557454a52e9ec5ca89a31cbcda5"
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_upgrade_altar_model.json"
 hash = "260d9ab42cce93e2f14e472140c408f31477b3c026b96ee500624b0652220d2c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/harvest_basket.mtl"
+hash = "114728d18dba7c38ecd51448df92169c73a5d6367497505f82ff4c6500586afb"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/harvest_basket.obj"
+hash = "ceb4a9bb7b88b2a70ac4e4b6047bd533947b8a41b8424abfb079787f4761f59e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/harvest_basket_model.json"
+hash = "ae08898a8c124a089caed8aa276d7871c037e7beb7c93aed7e0e7b060e923d52"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/repair_terminal_off.mtl"
+hash = "602172c487b38d9b51814c49fb24a1532d7af6aea8a502a29f2216f97287c3f8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/repair_terminal_off.obj"
+hash = "40c8037e77f84a0b7422daa26a47fa57ee0b4ed958831b771ecc5075ea1e2f6e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/repair_terminal_off_model.json"
+hash = "389f9b35b82f30e6b2250c865ca17952acc96a26e405997141f1236cfa905abf"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/repair_terminal_ready.mtl"
+hash = "1e4591f819b93afbef425876f43975178c8b76758f9b85aec0c029e10d843535"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/repair_terminal_ready.obj"
+hash = "cfb390157566c7d035cc7a20a31ff70e9c4931ecd37305f3a74c8b44f7019870"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/repair_terminal_ready_model.json"
+hash = "37032c714023a93c3d755629bfd21b810cbfc4c23cb2e5fbfb9fd3f1fe77a06a"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/repair_terminal_wait.mtl"
+hash = "1ff58035524b41f4c670cbba8bacd34e4f073518caad064cc48767cbffae74ff"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/repair_terminal_wait.obj"
+hash = "d140de8311b4737e0bd2fb1529e7ff03f0a14e03214068570fc2bbb2559cc43f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/repair_terminal_wait_model.json"
+hash = "c35879fda52b309df888b03841284ec511b217ab511f9b421d6975cce4d4f05b"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/return_fuel_crate_model.json"
@@ -3581,6 +3629,22 @@ file = "kubejs/assets/egsf/textures/block/guild_upgrade_altar.png"
 hash = "d6b0b41bbad061f2a71a7bf924ee89860f42b4efa57ef5bb3b4e13a700097c1c"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/block/harvest_basket.png"
+hash = "9d64aa9a1e1232ac50288947b37347849deece5437e4eadb7e7ce4852c996902"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/repair_terminal_off.png"
+hash = "c931a103fe35b865be76aa8b2afa66267e31b5cf8da3cadadf5837fb7a4e1986"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/repair_terminal_ready.png"
+hash = "fbe7101c390d9e27076b954d22e976b89eedc8f83ac543ec18b6ea6d6cc0de03"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/repair_terminal_wait.png"
+hash = "32a8c027f731a41caeed2c82b5559eb6f04725e09bb15d79af595c07b8685601"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/block/rocket_console.png"
 hash = "853b80910a62486dde39bf8366404fddf23d10431abf266004dfe7ce8b0939c9"
 
@@ -4106,19 +4170,19 @@ hash = "69582fb8e0946cbf707866304f5cddef930b09328d87609d89f797e1730bd382"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/star_printer.png"
-hash = "1e1ed1e098b56bf1f722f0bac7ff4e427ec69078bca9bc7d9c1ab6d7670020b6"
+hash = "709da51c1cdf761cd0c2f91a3978254f88cbcbc40b42f2766a048d6ff0aa303c"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/star_printer_glass.png"
-hash = "b4ce5bcc774b51318ed7513c01ec096fcf56531559e22ad0bcc3695f66589acf"
+hash = "6c9b6d69de7c61f94b265fa6b20b010cef622d840c6867eff3a8ebceffd77e19"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/starlight_panel_day.png"
-hash = "ad1e2e2b9b93e3a4ae0237e0e0acfbe99c3d11155c4dbd3dac12f2d3f10efc3d"
+hash = "2cd9507f6d8cb9ffa8aa8549b31f687c2e83cc610c9633485a5cc9bf79593710"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/starlight_panel_night.png"
-hash = "537da2e89c4630d05e848d52818848a3aa9bca7fdeed155fa7881ccbc554d97a"
+hash = "8b7b43ec8f9e3470007ce51d7090e1d4bb65a15a19b9284f1b9f081d285f88db"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/moonprayer_staff/icon.png"
@@ -5529,6 +5593,10 @@ file = "kubejs/client_scripts/eg_loot_beam_tiers.js"
 hash = "16aa9248a67e3c6e410b6f7302a38866090469fabd8e53ebdfa4af3f3b70332b"
 
 [[files]]
+file = "kubejs/client_scripts/eg_moon_outpost_terminal.js"
+hash = "f1ae3614d8de2d9b436a1bd971fc9e5afd623281fb52d72ce61c08b06e78e8fd"
+
+[[files]]
 file = "kubejs/client_scripts/eg_prowler_turret.js"
 hash = "4f86fbd20401f4fa221c4e007982170fec005f1d7e57b080d7e4c81ac1b6a6b8"
 
@@ -6777,12 +6845,16 @@ file = "kubejs/data/egsf/loot_tables/stolen_arms/rare/vanguard.json"
 hash = "e0b0b15c13626e9fbb344487d0901a6c3f4559c441448591b7355c3103602b1b"
 
 [[files]]
+file = "kubejs/data/egsf/outpost/grade_e.json"
+hash = "3712b7f9537e2425894b5aed7305751fb74a2fd3ace53571e22a9f67dd194413"
+
+[[files]]
 file = "kubejs/data/egsf/predicates/forge/tempered_chance.json"
 hash = "b142ef110fde07b42cfd9d9cfa495924391accfe18237ea61d4c56e8e76dfd13"
 
 [[files]]
 file = "kubejs/data/egsf/structures/moon_outpost_ruin.nbt"
-hash = "ab475d7bdd02e8910f0945d2580b0826ffc9d1796e62f9e2dcf7ad12302b6eae"
+hash = "22047191d507e42ce3d851fff136b5f8e62b1d6100a79d52f2c228c3e548e3f3"
 
 [[files]]
 file = "kubejs/data/egsf/tags/blocks/hall/lich.json"
@@ -7330,7 +7402,15 @@ hash = "f3b532add66e2813c25f3c8bdc8410bdfe1f77dc3a0395524daacc6068f29097"
 
 [[files]]
 file = "kubejs/server_scripts/eg_moon_outpost.js"
-hash = "2d2bd486d9dc243d49a72e7c9416276ac9ce4b2695ebbce2649d818408f16e0d"
+hash = "add42b452438567794b86799fcbef138e42e8409d69f3cdc7ba44835de50e2a5"
+
+[[files]]
+file = "kubejs/server_scripts/eg_moon_outpost_repair.js"
+hash = "78b43706b0a96ff3dc17676370929ce6b831c266ccf40343422f803bb10141e5"
+
+[[files]]
+file = "kubejs/server_scripts/eg_moon_outpost_terminal.js"
+hash = "d19c4c0613a2e16acd9d109ea86901df295ddbefda54485dc2aae7b338bcb2ae"
 
 [[files]]
 file = "kubejs/server_scripts/eg_prowler_turret.js"
@@ -7598,7 +7678,7 @@ hash = "917a985ceb252927e2d88db2d2851bad43c2dd54ef050727f200bb4db88b0295"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_moon_outpost.js"
-hash = "0bb876eab80c4b3046bd0f7170c8d59f76cddb75a75ffad13cb5c15230808d38"
+hash = "c86a0da1f2161b86966c7acc67fdb08edaa49f73939940069627a73fe1709845"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_prowler_turret.js"

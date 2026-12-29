@@ -1,0 +1,19 @@
+{
+ "credit": "Expedition Guild, scripts/art/build_outpost_things.py",
+ "parent": "minecraft:block/block",
+ "loader": "forge:obj",
+ "model": "egsf:models/block/repair_terminal_ready.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:solid",
+ "transform": {
+  "translation": [
+   0.5,
+   0,
+   0.5
+  ]
+ },
+ "textures": {
+  "particle": "egsf:block/repair_terminal_ready"
+ }
+}

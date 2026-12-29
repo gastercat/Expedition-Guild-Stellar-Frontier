@@ -30,6 +30,19 @@ TILT = 28                       # of the panel's wings
 HUB = np.array([0, 15.5, 0])    # where the wings meet
 
 
+def polished(points, normals):
+    """What clean metal mirrors, as mesh_paint.mirror without its small panels: light from above, and
+    broad leaning bands of glare, each with a dark edge, across the whole thing. No grain, no worn edges."""
+    up = normals @ np.array([.12, .92, -.3])
+    across = points @ np.array([.62, .7, .36])                                   # the bands lean, and run on from part to part
+    band = lambda middle, wide: np.exp(-(((across - middle + .45) % .9 - .45) / wide) ** 2)
+    bright = .95 + .14 * up + .2 * band(.2, .13) - .15 * band(.42, .09)            # a bright sweep with a dark edge behind it
+    return bright, .5 * band(.2, .055) + .2 * band(.31, .02) + .12 * np.clip(up, 0, 1) ** 3
+
+
+CLEAN = dict(gloss=1, bake=.3, spark=0, shine=polished)     # ART_STYLE.md §5, after the landing: polished metal, hardly any painted shade
+
+
 # ---- shapes
 def disc(m, r, y0, y1, mat, n=12, o=(0, 0, 0)):
     m.lathe([(0, y0), (r - .25, y0), (r, y0 + .25), (r, y1 - .25), (r - .25, y1), (0, y1)], mat, n, o, rx(-90))
@@ -275,7 +288,7 @@ def main():
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
     spill = ((16, 48, 54), (0, 0, 0))
-    paint = dict(density=32, scale=SCALE, spill=spill, width=256, gloss=.8, spark=.02)
+    paint = dict(density=32, scale=SCALE, spill=spill, width=256, **CLEAN, dull=('glass', 'pane'))
     parts = printer()
     pic, shown = painted(parts, [('body', 'screen'), ('claws',), ('crystal',), ('heart',)], {**METAL, **CYAN}, LIT, **paint)
     write_obj(out, 'star_printer', pic, shown, still=tuple(parts), by='build_star_printer.py', lift=.3)

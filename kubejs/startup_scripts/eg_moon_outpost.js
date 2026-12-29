@@ -28,3 +28,43 @@ StartupEvents.registry('block', event => {
     .box(1, 0, 1, 15, 12, 15)
     .notSolid()
 })
+
+// ---- grade E: server_scripts/eg_moon_outpost_terminal.js, client_scripts/eg_moon_outpost_terminal.js
+// What it takes (agreed with the Project Maintainer, 2026-12-30). Both sides read it.
+global.EG_OUTPOST_NEEDS = [
+  { item: 'ad_astra:steel_plate', name: '鋼板', count: 64 },
+  { item: 'minecraft:glass', name: '玻璃', count: 128 },
+  { item: 'minecraft:quartz_block', name: '石英塊', count: 64 },
+  { item: 'create:precision_mechanism', name: '精密構件', count: 4 },
+  { item: 'egsf:lox_canister', name: '液氧瓶', count: 4 },
+  { item: 'minecraft:wheat_seeds', name: '小麥種子', count: 16 },
+  { item: 'minecraft:carrot', name: '胡蘿蔔', count: 16 },
+  { item: 'minecraft:potato', name: '馬鈴薯', count: 16 }
+]
+global.EG_OUTPOST_POWER = 100000
+
+// The terminal has three looks (scripts/art/build_outpost_things.py): off, waiting (lit) and
+// ready to start (lit and powered). States of the block, as for the lid of eg_rocket_stand.js.
+const OT_STATES = Java.loadClass('net.minecraft.world.level.block.state.properties.BlockStateProperties')
+
+function otTerminalStates() {
+  const variants = {}
+  const turns = { north: 0, east: 90, south: 180, west: 270 }
+  Object.keys(turns).forEach(side => {
+    [['false', 'false', 'off'], ['false', 'true', 'off'], ['true', 'false', 'wait'], ['true', 'true', 'ready']].forEach(look => {
+      variants[`facing=${side},lit=${look[0]},powered=${look[1]}`] = { model: `egsf:block/repair_terminal_${look[2]}_model`, y: turns[side] }
+    })
+  })
+  return { variants: variants }
+}
+
+StartupEvents.registry('block', event => {
+  const terminal = event.create('egsf:repair_terminal', 'cardinal').soundType('metal').unbreakable().noDrops().model('egsf:block/repair_terminal_off_model').renderType('solid').box(0.5, 0, 0.5, 15.5, 20, 15.5).notSolid().lightLevel(0.4)
+    .property(OT_STATES.LIT).property(OT_STATES.POWERED).defaultState(state => state.set(OT_STATES.LIT, false).set(OT_STATES.POWERED, false))
+  terminal.blockstateJson = otTerminalStates()
+  event.create('egsf:harvest_basket', 'cardinal').soundType('metal').unbreakable().noDrops().model('egsf:block/harvest_basket_model').renderType('solid').box(1, 0, 1, 15, 12, 15).notSolid()
+})
+
+if (Platform.isClientEnvironment()) {
+  ForgeEvents.onEvent('net.minecraftforge.client.event.RenderLevelStageEvent', event => { if (global.EG_OUTPOST_DRAW) global.EG_OUTPOST_DRAW(event) })
+}
