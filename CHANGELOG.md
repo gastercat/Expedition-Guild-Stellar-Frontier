@@ -6,9 +6,11 @@
 
 ## v1.3.0
 
-發佈：TBD（closeout 時填入 commit 與 asset）
+發佈：2026-12-29，GitHub 正式 release（非 pre-release），commit `4f440d7`，asset `EGSF-v1.3.0.mrpack`（162 MB）。
 
-Runtime 測試：UNVERIFIED（等待 Project Maintainer 依 TESTING_GUIDE.md 測試）
+Runtime 測試：**PARTIAL**。Dedicated server 啟動（CI 與本機）通過。主要的新功能在開發時由 Project Maintainer 單人試玩過；發佈前另外用本機 server 和真的 client 單人測過舊存檔升級，以及非 OP 帳號的領獎、職業登記、買賣、打造和升級。發佈的這一包沒有再整包玩過一次。
+
+沒有測過：多人同時在線、光影、這一版整包的 Windows 內顯，以及不用指令從第 0 章玩到 Naga。
 
 **更新提醒：這版新增 10 個 mod、移除 1 個，伺服器和每一位玩家要一起換成 v1.3.0。版本不一樣可能連不進去。舊存檔請先備份，再看下面的「從 v1.2.0 的存檔更新」。**
 
