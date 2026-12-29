@@ -4,9 +4,8 @@
 
 ## 目前版本
 
-- `v1.2.0`（GitHub 正式 release，commit `9ddec07`，2026-12-13 發佈，asset `EGSF-v1.2.0.mrpack`，runtime 測試 `PARTIAL`：單人測試 PASS，多人、非 OP、Windows 內顯沒有測）。
-- 準備中：`v1.3.0`。Project Maintainer 2026-12-29 決定不等多人測試，先發佈，多人項目留到約得到人時再測。
-- 上一版：`v1.1.0`（GitHub 正式 release，commit `1598aac`，2026-12-12）。
+- `v1.3.0`（GitHub 正式 release，commit `4f440d7`，2026-12-29 發佈，asset `EGSF-v1.3.0.mrpack`，runtime 測試 `PARTIAL`：功能單人試玩過、非 OP 與舊存檔升級由 Agent 單人測過；多人、光影、整包的 Windows 內顯、不用指令玩到 Naga 沒有測）。
+- 上一版：`v1.2.0`（GitHub 正式 release，commit `9ddec07`，2026-12-13）。
 - 技術基線：Minecraft `1.20.1`、Forge `47.4.10`、Java `17`、Create `1.20.1-6.0.8`、Ad Astra `1.20.1-1.15.20`。
 - Pack CI 在 `main` 上通過。CI 通過只代表 dedicated server 能啟動。
 
@@ -15,6 +14,7 @@
 - `v1.0.0` 已於 2026-12-09 發佈：Ch0–5 小而完整，以 Ice and Fire CE 的火龍作為結局。
 - `v1.1.0` 已於 2026-12-12 發佈：Ch6「龍族的回應」開放、公會經濟（星輝幣、合約板、軍需處、Lightman's Currency）、Ch0／Ch1 改成實際動作與職業試煉、Farmer's Delight 食物線、Celestial Artifacts 星界池。Ch7–11 仍在任務書中隱藏。兩版的 runtime 測試都是 `PARTIAL`。
 - `v1.2.0` 已於 2026-12-13 發佈：補完 Ch6 的防具、星紋、法術與詞綴教學。
+- `v1.3.0` 已於 2026-12-29 發佈：公會櫃台、三職業的公會武器、失竊軍械、維修台與升級儀式台、建築兌換、倉庫與產線。
 - 2026-12-17 試玩回饋（Project Maintainer 定了實作順序）：Ch2 公會配給（[`12`](docs/design/12_EGSF_Chapter_Content.md) §1，已做）→ 子彈與擴容彈匣（已做，[`11`](docs/design/11_EGSF_Guild_Arsenal.md) §11）→ 公會維修台與槍耐久（`11` §10，維修台已做；槍耐久 mod 跟 TaCZ 不相容已撤掉，待重選；鐵砧修理與經驗修補已關）→ 法術進修（`11` §1，已做）→ 槍的時代外觀與配件課（`11` §11，配件課已做；時代外觀等 Project Maintainer 自己建模，12/22 考完試再說）→ 前鋒單線三型態（`11` §2，改成「變形神兵」：八個型態、配置台、星紋、維修、Ch1–6 任務與補發都做好；晨昏已單人試玩，任務還沒在遊戲內走過，下一步是多人測試）→ Create 擴充（[`04`](docs/design/04_EGSF_System_Integration.md) §2）→ 其餘熟練度與 Transmog（`11` §1）。倉儲（Tom's Simple Storage，`04` §3）與食物產線（Central Kitchen，`04` §9）方向已定，還沒排進順序。
 - 2026-12-21 Ch7 設計大致定案（只有文件，還沒實作）：
   - Ch7 探針（server 端）、前哨站、守備戰、領地、發射場：[`12`](docs/design/12_EGSF_Chapter_Content.md) §3。
@@ -22,7 +22,7 @@
   - 奧術師的守靈燈、徘徊者砲台（已做）與 Ch7 星界法典：[`11`](docs/design/11_EGSF_Guild_Arsenal.md) §6。
   - Ch7 起，主線要求玩家自己用 Create 做一部分零件（[`04`](docs/design/04_EGSF_System_Integration.md) §2，取代 2026-12-17 的「主線只要求組裝」）。
 - 下一步（2026-12-21 重新排序：發射場要用 Ch4 的打包機與火車，所以這兩項先做）：
-  1. **多人測試**：約得到人時再做。2026-12-20 從 `8d297e1` 匯出的測試包已經過期（之後又有 94 次 merge，NPC 櫃台與交易所都不在裡面），要從最新的 `main` 重新打包 server 與 client。測試清單見「多人測試要做」。`v1.3.0` 不等這一項（Project Maintainer 2026-12-29），發佈前的狀態見「`v1.3.0` 發佈前」。
+  1. **多人測試**：約得到人時再做。2026-12-20 從 `8d297e1` 匯出的測試包已經過期（之後又有 94 次 merge，NPC 櫃台與交易所都不在裡面），要從最新的 `main` 重新打包 server 與 client。測試清單見「多人測試要做」。`v1.3.0` 沒有等這一項就發佈了（Project Maintainer 2026-12-29），剩下沒測的見「`v1.3.0` 發佈時還沒測的」。
   2. **Ch4 公會倉管**：已做成支線（2026-12-23），server 探針通過，待遊戲內測試（[`04`](docs/design/04_EGSF_System_Integration.md) §3）。各部門的蛙郵港路線與工廠控制片自動補貨 2026-12-25 補上。
   3. **Ch7 動工前的探針**：Create 能不能做出 Ad Astra 燃料的原料或直接輸出燃料、client 端的開火取消與大數字畫面、真人在場時守備戰的怪會不會只追人、FTB Chunks 兩個隊伍的權限。
   4. **大數字顯示**：Ch7 的第一個 PR，範圍小。
@@ -47,11 +47,11 @@
 - 之後再說：S 級武器的取得任務（等 Ch10）、槍耐久 mod 重選、晨昏的彩蛋技能與延伸光劍型態（只有構想）。
 - 還沒定案：紫討伐獎章除了 Ch6 終章之外由哪些 Boss 發；先驅者死後要不要留下可以重打的重生方塊（`12` §3，Claude 建議關掉）。
 
-## `v1.3.0` 發佈前
+## `v1.3.0` 發佈時還沒測的
 
-2026-12-26 整理，是 Claude 的建議。Project Maintainer 2026-12-29 決定多人測試不擋發佈；沒打勾的項目就是還沒測，發佈時照實標註。
+2026-12-26 整理，是 Claude 的建議。Project Maintainer 2026-12-29 決定多人測試不擋發佈；沒打勾的項目發佈時還沒測，Release 說明已標註 `PARTIAL`。
 
-- [ ] 從最新的 `main` 重新打包 server 與 client。
+- [x] Client 包用 `main` 的 CI artifact（`4f440d7`）。Server zip 還沒重新打包，要開服時再用 `/server-pack`。
 - [ ] 多人測試（清單見「多人測試要做」）。不擋發佈。
 - [x] 非 OP 帳號（2026-12-29，`87bb0df`，Agent 在本機 server 用真的 client 單人測過）：任務書獎勵、職業登記、轉職、配給、軍需官購買與補發、折扣券、軍需官的委託、合約、獎章鑑定、討伐令、老師傅打造、升級儀式台。其他職員的委託沒測。
 - [x] 用 `v1.2.0` 的舊存檔升級一次（2026-12-29，`87bb0df`）：三人同隊、Ch0–6 用指令完成的存檔，任務、領取紀錄、階段與背包都留著，舊法杖與舊槍接得上。已知問題：領過 `v1.2.0` 第一把武器的前鋒，在 Rei 那裡領不到變形神兵（獎勵沿用同一個 ID），要找軍需官補發。Project Maintainer 決定不修，目前沒有 `v1.2.0` 的存檔在玩。

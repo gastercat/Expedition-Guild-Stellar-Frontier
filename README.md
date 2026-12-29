@@ -10,15 +10,15 @@ Expedition Guild: Stellar Frontier 是 Minecraft `1.20.1` Forge 的多人戰役�
 
 ## 目前狀態
 
-- 最新版本是 [`v1.2.0`](https://github.com/gastercat/Expedition-Guild-Stellar-Frontier/releases/latest)（2026-12-13）。可以玩到 Ch6「龍族的回應」，以及可重複的支線「失竊軍械」。
+- 最新版本是 [`v1.3.0`](https://github.com/gastercat/Expedition-Guild-Stellar-Frontier/releases/latest)（2026-12-29）。可以玩到 Ch6「龍族的回應」，以及可重複的支線「失竊軍械」。
 - Ch7「月球上有人在回話」正在設計：造火箭、修復月球上的廢棄前哨站、守住它。Ch8–11（火星、職業融合、終局）在任務書裡隱藏。
-- `main` 上已經有下一版的內容：前鋒的變形神兵、Ch0 的日誌與支線、Ch3 的討伐便當，以及前期任務的修改，還沒發佈。
-- 單人測試過一部分，多人連線、非 OP 帳號與 Windows 內顯還沒完整測過（測試狀態 `PARTIAL`）。遇到問題請照下面「回報問題」回報。
+- 這版的重點：公會櫃台與十一位職員、三個職業的公會自製武器、維修台與升級儀式台、建築兌換，以及倉庫與產線。完整內容見 [`CHANGELOG.md`](CHANGELOG.md)。
+- 單人測試過一部分，非 OP 帳號的領獎與買賣也單人測過；多人連線、光影與整包的 Windows 內顯還沒完整測過（測試狀態 `PARTIAL`）。遇到問題請照下面「回報問題」回報。
 - 進度、待辦與已知問題以 [`PROGRESS.md`](PROGRESS.md) 為準。
 
 ## 怎麼玩
 
-1. 到 [Releases](https://github.com/gastercat/Expedition-Guild-Stellar-Frontier/releases/latest) 下載最新的 `.mrpack`（例如 `EGSF-v1.2.0.mrpack`）。
+1. 到 [Releases](https://github.com/gastercat/Expedition-Guild-Stellar-Frontier/releases/latest) 下載最新的 `.mrpack`（例如 `EGSF-v1.3.0.mrpack`）。
 2. 用 [Prism Launcher](https://prismlauncher.org/) 或 [Modrinth App](https://modrinth.com/app) 匯入。CurseForge App 不能匯入 `.mrpack`。
 3. 建議分配 6 GB 以上的記憶體。多人遊玩時，server 和每個玩家都要用同一個版本。開服可以用 `/server-pack` 打包的 server zip。
 
