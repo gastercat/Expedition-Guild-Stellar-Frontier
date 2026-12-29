@@ -4,6 +4,9 @@
 
 ## Unreleased
 
+- 打怪時會跳出傷害數字，每個人只看得到自己打出的。不想看的話，把 `config/dummmmmmy-client.toml` 的 `damage_numbers` 改成 `false`。
+- 第 7 章準備中：第一次踏上月球之後，傷害數字會換一種單位。實際傷害不變。
+
 ## v1.3.0
 
 發佈：2026-12-29，GitHub 正式 release（非 pre-release），commit `4f440d7`，asset `EGSF-v1.3.0.mrpack`（162 MB）。

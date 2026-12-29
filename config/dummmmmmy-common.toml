@@ -1,0 +1,5 @@
+# Expedition Guild: only the lines that differ from the defaults; the mod fills in the rest.
+[mobs_damage_numbers]
+	#A player sees the numbers of their own hits, not those of the whole fight.
+	#Allowed Values: ALL_ENTITIES, ALL_PLAYERS, LOCAL_PLAYER, NONE
+	damage_mode = "LOCAL_PLAYER"
