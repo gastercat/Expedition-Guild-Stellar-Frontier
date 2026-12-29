@@ -1,4 +1,6 @@
 {
+  "block.egsf.alarm_beacon": "Alarm Beacon",
+  "block.egsf.alarm_bell": "Alarm Bell",
   "block.egsf.repair_terminal": "Repair Terminal",
   "block.egsf.harvest_basket": "Harvest Basket",
   "block.egsf.starlight_panel": "Starlight Panel",

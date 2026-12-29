@@ -1,4 +1,4 @@
-// Expedition Guild: grade E of the outpost on the moon, and what the players do for it
+// Expedition Guild: grades E and D of the outpost on the moon, and what the players do for them
 //
 // docs/design/12_EGSF_Chapter_Content.md §3 "前哨站". Materials and power are handed in at the
 // terminal in the west room, by everybody on the server together; who clicks it once all of it
@@ -6,7 +6,10 @@
 // client_scripts/eg_moon_outpost_terminal.js.
 //
 // - The store of the outpost (moRead) keeps it: given, a number for every need; power, in FE;
-//   grade: nothing, 'building' or 'e'. A server that stopped while building goes on.
+//   grade: nothing, 'building', 'e' or 'd'. A server that stopped while building goes on.
+// - Between E and D the outpost has to be held (eg_moon_defence.js): the store then has won, and
+//   the terminal takes what the alarm tower needs. Clicked before that, it calls them.
+// - Grade D is three blocks (MT_TOWER), set at once. Its bell starts a fight whenever wanted.
 // - Nobody may place blocks there, so a starlight panel held to the terminal is set up by this
 //   on one of MT_PADS, outside by the wall (PADS in scripts/build_moon_outpost.py). The panels
 //   are real; their power is taken from them here, the cable is laid already.
@@ -25,7 +28,11 @@ const MT_PADS = [[-36, 0, -12], [-33, 0, -12], [-27, 0, -12], [-24, 0, -12]]
 const MT_BEDS = { x: [-35, -25], y: 9, z: [-4, 4] }
 const MT_HELPED = 'eg.outpost.helped'
 const MT_LIVES = 'eg.outpost.e'
+const MT_ALARM = 'eg.outpost.d'
+const MT_BELL = 'egsf:alarm_bell'
+const MT_TOWER = [[[4, 0, 36], MT_BELL, { facing: 'west' }], [[0, 16, 38], 'minecraft:red_stained_glass', {}], [[0, 18, 38], 'egsf:alarm_beacon', {}]]
 const MT_VIEW = 24
+const MT_LAMP = 200
 const MT_CROP = Java.loadClass('net.minecraft.world.level.block.CropBlock')
 const MT_DROPS = Java.loadClass('net.minecraft.world.level.block.Block')
 const mtClicked = {}
@@ -35,13 +42,17 @@ function mtSpot(place, at) { return new MO_POS(place.cx * 16 + 48 + at[0], place
 function mtOpen(server) {
   const place = moRead(server)
   if (!place || place.step !== 'done') return null
-  if (!place.given) place.given = global.EG_OUTPOST_NEEDS.map(() => 0)
+  if (!place.given) place.given = mtNeeds(place).map(() => 0)
   place.power = place.power || 0
   return place
 }
 
-function mtFull(place) { return global.EG_OUTPOST_NEEDS.every((need, i) => place.given[i] >= need.count) }
-function mtReady(place) { return mtFull(place) && place.power >= global.EG_OUTPOST_POWER }
+// What is being worked for: 'e', 'd' or nothing.
+function mtWork(place) { return !place.grade ? 'e' : place.grade === 'e' && place.won ? 'd' : '' }
+function mtNeeds(place) { return mtWork(place) === 'd' ? global.EG_OUTPOST_NEEDS_D : mtWork(place) === 'e' ? global.EG_OUTPOST_NEEDS : [] }
+function mtPower(place) { return mtWork(place) === 'd' ? global.EG_OUTPOST_POWER_D : global.EG_OUTPOST_POWER }
+function mtFull(place) { return mtNeeds(place).every((need, i) => place.given[i] >= need.count) }
+function mtReady(place) { return mtWork(place) !== '' && mtFull(place) && place.power >= mtPower(place) }
 
 function mtAll(server, text) { server.getPlayers().forEach(player => { player.tell(text) }) }
 
@@ -59,7 +70,7 @@ function mtCharge(level, place) {
   let got = 0
   mtPanels(level, place).forEach(pos => {
     const store = level.getBlockEntity(pos).getEnergyStorage()
-    const take = Math.min(Number(store.getStoredEnergy()), global.EG_OUTPOST_POWER - place.power - got)
+    const take = Math.min(Number(store.getStoredEnergy()), mtPower(place) - place.power - got)
     if (take > 0) got += Number(store.internalExtract(take, false))
   })
   return got
@@ -78,7 +89,7 @@ function mtPutPanel(player, level, place) {
 
 function mtHand(player, server, place) {
   const gave = []
-  global.EG_OUTPOST_NEEDS.forEach((need, i) => {
+  mtNeeds(place).forEach((need, i) => {
     const take = Math.min(need.count - place.given[i], ccCount(player, need.item))
     if (take <= 0) return
     ccTake(player, need.item, take)
@@ -94,9 +105,9 @@ function mtHand(player, server, place) {
 }
 
 function mtMissing(place) {
-  const list = global.EG_OUTPOST_NEEDS.map((need, i) => [need.name, need.count - place.given[i]]).filter(one => one[1] > 0).map(one => `${one[0]} ${one[1]}`)
+  const list = mtNeeds(place).map((need, i) => [need.name, need.count - place.given[i]]).filter(one => one[1] > 0).map(one => `${one[0]} ${one[1]}`)
   if (list.length > 0) return `還缺：${list.join('、')}`
-  return `材料齊了，還在充電：${Math.floor(place.power / global.EG_OUTPOST_POWER * 100)}%。拿著星光板點終端，可以多裝幾台。`
+  return `材料齊了，還在充電：${Math.floor(place.power / mtPower(place) * 100)}%。拿著星光板點終端，可以多裝幾台。`
 }
 
 function mtBegin(player, server, level, place) {
@@ -108,13 +119,36 @@ function mtBegin(player, server, level, place) {
   mgStart(server, level, place)
 }
 
+// The outpost is up, but was not held yet. Twice, because the first click may only be curious.
+const mtAsked = {}
+function mtCall(player, server, level, place) {
+  const id = String(player.getStringUuid())
+  const now = server.getTickCount()
+  if (mtAsked[id] && now - mtAsked[id] < 200) return dfBegin(server, level, place)
+  mtAsked[id] = now
+  player.setStatusMessage(Text.gold('供氧正常。外面有動靜，準備好守備戰了嗎？再點一次，一分鐘後開始。'))
+}
+
+function mtTower(player, server, level, place) {
+  place.grade = 'd'
+  moWrite(server, place)
+  MT_TOWER.forEach(one => { level.getBlock(mtSpot(place, one[0])).set(one[1], one[2]) })
+  mtAll(server, `§6[公會] ${player.username} 接通了前哨站的警報塔。`)
+  mtSound(server, place, 'minecraft:ui.toast.challenge_complete', 2, 1)
+  server.scheduleInTicks(40, () => { asSayAll(server, 'smile', '畫面……有了！看得到嗎？我看得到你們。') })
+  server.scheduleInTicks(200, () => { asSayAll(server, 'smile', '前哨站，D 級。正門那口鐘接好了，想練習的時候就敲它。') })
+  mtShow(server, level, place)
+}
+
 function mtClick(player, server, level) {
   const place = mtOpen(server)
   if (!place) return
   if (place.grade === 'building') return player.setStatusMessage(Text.aqua('修復中，別站在牆邊。'))
   if (String(player.getMainHandItem().id) === MT_PANEL) return mtPutPanel(player, level, place)
-  if (place.grade === 'e') return player.setStatusMessage(Text.aqua('供氧正常，室內 20 度。可以把頭盔拿下來了。'))
-  if (mtReady(place)) return mtBegin(player, server, level, place)
+  if (dfBusyNow()) return player.setStatusMessage(Text.gold('先守住它！'))
+  if (place.grade === 'd') return player.setStatusMessage(Text.aqua('供氧正常，警報正常。想再守一次，去正門敲鐘。'))
+  if (place.grade === 'e' && !place.won) return mtCall(player, server, level, place)
+  if (mtReady(place)) return place.grade === 'e' ? mtTower(player, server, level, place) : mtBegin(player, server, level, place)
   if (!mtHand(player, server, place)) player.setStatusMessage(Text.gold(mtMissing(place)))
   else if (mtReady(place)) player.setStatusMessage(Text.gold('都齊了。再點一下，啟動。'))
   mtShow(server, level, place)
@@ -135,15 +169,20 @@ function mtStands(server, level) {
   place.grade = 'e'
   moWrite(server, place)
   mtSound(server, place, 'minecraft:ui.toast.challenge_complete', 2, 1)
-  mtAll(server, '§b[星界局] 星音：「……等一下。訊號裡面，多了一種聲音。」')
-  server.scheduleInTicks(60, () => { mtAll(server, '§b[星界局] 星音：「是風。你們那邊有風了。前哨站，E 級。我這就記下來。」') })
+  asSayAll(server, 'heard', '……等一下。訊號裡面，多了一種聲音。')
+  server.scheduleInTicks(100, () => { asSayAll(server, 'smile', '是風。你們那邊有風了。前哨站，E 級。我這就記下來。') })
   mtShow(server, level, place)
 }
+
+function mtTag(player, tag) { if (!player.getTags().contains(tag)) player.addTag(tag) }
 
 function mtTags(player, place) {
   const dx = Math.abs(player.getX() - place.cx * 16 - 48)
   const dz = Math.abs(player.getZ() - place.cz * 16 - 48)
-  if (place.grade === 'e' && dx < 44 && dz < 44 && !player.getTags().contains(MT_LIVES)) player.addTag(MT_LIVES)
+  if (dx > 44 || dz > 44) return
+  if (place.grade === 'e' || place.grade === 'd') mtTag(player, MT_LIVES)
+  if (place.won) mtTag(player, DF_WON)
+  if (place.grade === 'd') mtTag(player, MT_ALARM)
 }
 
 // ---- what is told to those who are near
@@ -152,7 +191,7 @@ function mtLook(level, place, p) {
   if (!level.hasChunk(p.getX() >> 4, p.getZ() >> 4)) return
   const block = level.getBlock(p)
   const lit = String(place.power > 0 || !!place.grade)
-  const ready = String(!place.grade && mtReady(place))
+  const ready = String(mtReady(place))
   if (String(block.id) !== MT_BLOCK || String(block.properties.lit) === lit && String(block.properties.powered) === ready) return
   block.set(MT_BLOCK, { facing: String(block.properties.facing), lit: lit, powered: ready })
 }
@@ -162,8 +201,25 @@ function mtShow(server, level, place) {
   mtLook(level, place, p)
   const near = level.getPlayers().filter(player => Math.abs(player.getX() - p.getX()) < MT_VIEW && Math.abs(player.getZ() - p.getZ()) < MT_VIEW && Math.abs(player.getY() - p.getY()) < MT_VIEW)
   if (near.length === 0) return
-  const data = { x: p.getX(), y: p.getY(), z: p.getZ(), given: place.given.join(','), power: Math.floor(place.power), panels: mtPanels(level, place).length, grade: place.grade || '' }
+  const data = { x: p.getX(), y: p.getY(), z: p.getZ(), given: place.given.join(','), power: Math.floor(place.power), panels: mtPanels(level, place).length, grade: place.grade || '', work: mtWork(place), fight: dfBusyNow() }
   near.forEach(player => { player.sendData('egsf_outpost', data) })
+}
+
+// The bell and the lamp, for the client script; red while the outpost is attacked.
+function mtAlarm(level, place, rung) {
+  if (place.grade !== 'd') return
+  const red = dfBusyNow()
+  const spots = [MT_TOWER[0], MT_TOWER[2]].map(one => mtSpot(place, one[0]))
+  spots.forEach((pos, i) => { mtRed(level, pos, i === 0 ? { facing: 'west', powered: String(red) } : { powered: String(red) }) })
+  const words = spots.map(p => `${p.getX()},${p.getY()},${p.getZ()}`)
+  level.getPlayers().filter(player => Math.abs(player.getX() - spots[1].getX()) < MT_LAMP && Math.abs(player.getZ() - spots[1].getZ()) < MT_LAMP).forEach(player => { player.sendData('egsf_alarm', { bell: words[0], lamp: words[1], red: red, rung: rung }) })
+}
+
+function mtRed(level, pos, look) {
+  if (!level.hasChunk(pos.getX() >> 4, pos.getZ() >> 4)) return
+  const block = level.getBlock(pos)
+  const id = String(block.id)
+  if (id.indexOf('egsf:alarm_') === 0 && String(block.properties.powered) !== look.powered) block.set(id, look)
 }
 
 function mtTick(server) {
@@ -174,13 +230,14 @@ function mtTick(server) {
     mgAir(level, place, true)
     mgStart(server, level, place)
   }
-  const got = place.grade ? 0 : mtCharge(level, place)
+  const got = mtWork(place) ? mtCharge(level, place) : 0
   if (got > 0) {
     place.power += got
     moWrite(server, place)
   }
   level.getPlayers().forEach(player => { mtTags(player, place) })
   mtShow(server, level, place)
+  mtAlarm(level, place, false)
 }
 
 ServerEvents.tick(event => { if (event.server.getTickCount() % 20 === 7) moGuard('terminal tick', () => mtTick(event.server)) })
@@ -211,8 +268,25 @@ BlockEvents.rightClicked('egsf:harvest_basket', event => {
   event.cancel()
 })
 
+// ---- the bell of grade D
+BlockEvents.rightClicked(MT_BELL, event => {
+  if (event.hand !== 'MAIN_HAND') return
+  moGuard('bell', () => mtRing(event.player, event.server, event.level))
+  event.cancel()
+})
+
+function mtRing(player, server, level) {
+  const place = mtOpen(server)
+  if (!place || place.grade !== 'd') return
+  const begun = dfBegin(server, level, place)
+  mtSound(server, place, 'minecraft:block.bell.use', 1, 1)
+  mtAlarm(level, place, true)
+  if (!begun) return
+  mtAll(server, `§6[公會] ${player.username} 敲響了前哨站的警報鐘。一分鐘後開始。`)
+}
+
 // A click with a block in the hand counts as placing, which the claim stops before it gets
-// here. These three may be clicked with anything, and cannot be broken anyhow.
+// here. These may be clicked with anything, and cannot be broken anyhow.
 ServerEvents.tags('block', event => {
-  ['ftbchunks:interact_whitelist', 'ftbchunks:edit_whitelist'].forEach(tag => { event.add(tag, [MT_BLOCK, 'egsf:harvest_basket', MO_CRATE]) })
+  ['ftbchunks:interact_whitelist', 'ftbchunks:edit_whitelist'].forEach(tag => { event.add(tag, [MT_BLOCK, 'egsf:harvest_basket', MO_CRATE, MT_BELL]) })
 })

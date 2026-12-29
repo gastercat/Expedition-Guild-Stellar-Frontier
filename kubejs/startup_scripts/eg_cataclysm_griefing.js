@@ -13,6 +13,9 @@
 // false for these two. This listener answers DENY for them only, so the
 // mobGriefing game rule stays as it is for every other mob.
 //
+// The Watcher and the Prowler attack the outpost on the moon (server_scripts/eg_moon_defence.js);
+// their lasers light fires and break glass (Laser_Beam_Entity, same javap, 2026-12-30).
+//
 // The bosses are told apart by their Java class name: in a startup script's
 // ForgeEvents.onEvent vanilla entity methods are not remapped
 // (VERIFIED_FORMATS.md), and getClass() is plain Java.
@@ -24,7 +27,7 @@
 // Names are prefixed with griefing because startup scripts share one scope.
 
 const GRIEFING_RESULT = Java.loadClass('net.minecraftforge.eventbus.api.Event$Result')
-const GRIEFING_BOSSES = ['Ignis_Entity', 'Netherite_Monstrosity_Entity']
+const GRIEFING_BOSSES = ['Ignis_Entity', 'Netherite_Monstrosity_Entity', 'The_Watcher_Entity', 'The_Prowler_Entity']
 let griefingErrorLogged = false
 
 // Kept in a function with its consts at the top: a const inside the handler's
