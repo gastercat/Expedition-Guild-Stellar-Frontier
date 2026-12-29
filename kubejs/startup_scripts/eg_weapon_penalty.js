@@ -119,6 +119,7 @@ const WP_GUN_DAMAGE_SCALE = {
 // whole campaign, so its chapter is not fixed but comes from its step, the
 // EgStage tag (EG_FORM_STEPS in eg_vanguard_forms_growth.js). 落日 is a TaCZ
 // gun and keeps the same tag. Without a step it has the Chapter 4 numbers.
+const WP_BOW_CHAPTER = { 'egsf:lunar_bow': 7 }
 const WP_FORM_ITEMS = [
   'egsf:triform_sword', 'egsf:triform_greatsword', 'egsf:triform_spear', 'egsf:triform_chain',
   'egsf:triform_banner', 'egsf:triform_scythe', 'egsf:triform_crossbow', 'egsf:triform_twin'
@@ -187,6 +188,7 @@ function wpBuildGear() {
   const items = {}
   Object.keys(WP_SWORD_CHAPTER).forEach(id => { items[id] = { cls: 'vanguard', chapter: WP_SWORD_CHAPTER[id] } })
   Object.keys(WP_STAFF_CHAPTER).forEach(id => { items[id] = { cls: 'arcanist', chapter: WP_STAFF_CHAPTER[id] } })
+  Object.keys(WP_BOW_CHAPTER).forEach(id => { items[id] = { cls: 'gunner', chapter: WP_BOW_CHAPTER[id] } })
   Object.keys(WP_ARMOR_SETS).forEach(cls => {
     Object.keys(WP_ARMOR_SETS[cls]).forEach(set => {
       WP_ARMOR_SLOTS.forEach(slot => {

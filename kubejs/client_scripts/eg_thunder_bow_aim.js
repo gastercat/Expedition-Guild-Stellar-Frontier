@@ -1,4 +1,4 @@
-// Expedition Guild: the arms that draw 紫電神諭 · 雷弦
+// Expedition Guild: the arms that draw 紫電神諭 · 雷弦, and 月面複合弓
 //
 // 雷弦 is a compound bow since 2026-12-27 (Project Maintainer): held upright, the
 // body turned side on, one arm straight ahead, the other pulling the string back
@@ -63,6 +63,7 @@ let tbaErrorLogged = false
 
 function tbaIsThunderBow(stack) {
   if (!stack || stack.isEmpty()) return false
+  if (String(stack.getId()) === global.EG_LUNAR_BOW) return true      // drawn the same way: scripts/art/build_lost_power.py
   const nbt = stack.nbt
   return !!nbt && TBA_GEAR.test(String(nbt))
 }

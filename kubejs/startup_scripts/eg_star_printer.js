@@ -49,8 +49,8 @@ StartupEvents.registry('block', event => {
   event.createCustom(SP_SUN_ID, () => { spSun = new SP_SUN(SP_PROPS.of().strength(3).noOcclusion().lightLevel(state => 3)); return spSun })
 })
 // What moves on both machines, drawn by the client script. Models: scripts/art/build_star_printer.py.
-// alarm_*: the alarm tower of the outpost (eg_moon_alarm.js, scripts/art/build_alarm.py).
-const MP_MODELS = ['screen', 'claws', 'crystal', 'core_day', 'wing_right_day', 'wing_left_day', 'core_night', 'wing_right_night', 'wing_left_night', 'heart', 'alarm_bell_calm', 'alarm_bell_red', 'alarm_head_calm', 'alarm_head_red']
+// alarm_*: the alarm tower of the outpost (eg_moon_alarm.js, scripts/art/build_alarm.py). mana_*: eg_mana_beacon.js.
+const MP_MODELS = ['screen', 'claws', 'crystal', 'core_day', 'wing_right_day', 'wing_left_day', 'core_night', 'wing_right_night', 'wing_left_night', 'heart', 'alarm_bell_calm', 'alarm_bell_red', 'alarm_head_calm', 'alarm_head_red', 'mana_crystal_on', 'mana_crystal_off', 'mana_heart_on', 'mana_heart_off']
 global.EG_MACHINE_PARTS = MP_MODELS
 
 StartupEvents.registry('item', event => {

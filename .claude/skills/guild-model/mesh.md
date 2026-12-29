@@ -66,6 +66,17 @@ python3 .claude/skills/guild-model/example_beacon.py <scratchpad>/beacon
 
 **科技類的能量不要做成大塊外露的水晶**，用一小段一小段的發光細線（Project Maintainer 2026-12-24，墜星）。魔法類的武器可以有一顆半透明水晶當核心，規則在 `ART_STYLE.md` 第 6 節。
 
+### 半透明水晶
+
+樣子照 `ART_STYLE.md` §6「半透明水晶」，範例是 [`build_lost_power.py`](../../../scripts/art/build_lost_power.py) 的 `beacon()` 和 [`eg_mana_beacon.js`](../../../kubejs/client_scripts/eg_mana_beacon.js)：
+
+1. 產生器裡用 `gem()`（`build_star_printer.py`）做兩顆：`crystal` 是外殼、`heart` 是亮核，各自一個零件，都繞自己的中心畫。
+2. 外殼另外存一份貼圖，`putalpha(CLEAR)`，模型的 `render_type` 用 `minecraft:translucent`；亮核用原本的貼圖和 `solid`。
+3. 兩個零件加進 `eg_star_printer.js` 的 `MP_MODELS`，**一律加在最後面**，插在中間會讓別的機器換錯零件。
+4. 玩家端用 `spPart` 畫，順序是亮核 → `endBatch()` → 外殼 → `endBatch()` → `cgGlow()`（[`eg_crystal_glow.js`](../../../kubejs/client_scripts/eg_crystal_glow.js)）。順序錯了，外殼後面會缺一塊。
+5. 亮度用 `15728880`（全亮），停機時改成當地的光。
+6. 進遊戲從正面、側面、背後有東西的角度各看一次，再看停機的樣子。
+
 ## 4. 發光
 
 - `.mtl` 的 `Ka` 是自己的亮度，由 `NIGHT` 決定：機身 0.2（夜裡不會全黑）、燈旁邊 0.55、發光處 1。

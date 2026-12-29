@@ -1,0 +1,20 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "egsf:item/mana_battery_empty"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "egsf:mana": 0.02
+   },
+   "model": "egsf:item/mana_battery_half"
+  },
+  {
+   "predicate": {
+    "egsf:mana": 0.6
+   },
+   "model": "egsf:item/mana_battery_full"
+  }
+ ]
+}
