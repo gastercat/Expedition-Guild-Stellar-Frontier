@@ -47,7 +47,9 @@ const DIFF_CHAPTER_STAGES = [
   'eg.chapter.2.boss_prep',
   'eg.chapter.3.first_hunt',
   'eg.chapter.4.first_defense',
-  'eg.chapter.5.calamity_foreshadowing'
+  'eg.chapter.5.calamity_foreshadowing',
+  'eg.chapter.6.mid_gear',
+  'eg.chapter.7.astral_prep'
 ]
 const DIFF_PLAYER_RANGE = 128  // blocks, horizontal; mobs spawn within 128 of a player
 const DIFF_TAG_PREFIX = 'egsf_tier_'
@@ -68,7 +70,9 @@ const DIFF_EXTRA_BOSSES = [
 // Bonus per tier rises exponentially (Project Maintainer, 2026-12-06):
 // tier n multiplies the mob's base value by RATE^n, so the multiply_base
 // bonus is RATE^n - 1. Health x1.15 and damage x1.10 per tier give, for
-// tiers 0-5, health +0/15/32/52/75/101% and damage +0/10/21/33/46/61%.
+// tiers 0-7, health +0/15/32/52/75/101/131/166% and damage
+// +0/10/21/33/46/61/77/95%. Tiers 6 and 7 came with the moon (2026-12-29):
+// without them it would be no harder than Earth after the first dragon.
 // Damage rises slower on purpose: with "highest nearby", a new player next to
 // a veteran meets tier 5 monsters.
 const DIFF_HEALTH_RATE = 1.15

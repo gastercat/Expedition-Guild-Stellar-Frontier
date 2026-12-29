@@ -67,7 +67,11 @@ const EG_STAGES = Object.freeze({
     firstDefenseReady: 'eg.gate.first_defense_ready',
     calamityReported: 'eg.gate.calamity_reported',
     midGearCertified: 'eg.gate.mid_gear_certified',
-    astralLicensePreapproved: 'eg.gate.astral_license_preapproved',
+    astralLicensePreapproved: 'eg.gate.astral_license_preapproved', // the moon
+    marsLicense: 'eg.gate.mars_license',
+    venusLicense: 'eg.gate.venus_license',
+    mercuryLicense: 'eg.gate.mercury_license',
+    glacioLicense: 'eg.gate.glacio_license',
     fusionCertified: 'eg.gate.fusion_certified',
     endgamePreapproved: 'eg.gate.endgame_preapproved',
     postgameArchived: 'eg.gate.postgame_archived'
