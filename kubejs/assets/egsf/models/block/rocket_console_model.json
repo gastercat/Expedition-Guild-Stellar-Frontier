@@ -1,0 +1,17 @@
+{
+ "credit": "Expedition Guild, scripts/art/build_lifting_body.py",
+ "parent": "minecraft:block/block",
+ "loader": "forge:obj",
+ "model": "egsf:models/block/rocket_console.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:solid",
+ "textures": {
+  "particle": "egsf:block/rocket_console"
+ },
+ "visibility": {
+  "desk": true,
+  "shut": true,
+  "up": false
+ }
+}

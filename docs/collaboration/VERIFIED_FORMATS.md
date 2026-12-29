@@ -453,7 +453,7 @@ GUI 材質也一樣可以蓋。2026-12-12 Project Maintainer 遊戲內確認（L
 - 讓怪走到指定位置：server script 每 10 tick 對沒有目標的怪呼叫 `mob.getNavigation().moveTo(x, y, z, 1)`，揮手用 `mob.swing('main_hand')`。有自己閒逛 AI 的怪會改走別的路，所以要重複下。2026-12-21 本機 server 探針確認（Watcher、Prowler、掠奪者、殭屍、蜘蛛；Corrupted Lunarian 走不到）。
 - Waystones 的 `WaystoneTeleportEvent$Pre` 會發到 Forge event bus，startup script 的 `ForgeEvents.onEvent` 收得到。`event.setDimensionalTeleportResult(EventResult.DENY)`（`net.blay09.mods.waystones.api.EventResult`）擋下跨維度傳送。2026-12-21 本機 server 探針確認（用豬測，真人玩家沒測）。
 - TaCZ 的 `GunShootEvent` 在 startup script 用 `event.setCanceled(true)` 取消，server 回傳 `FORGE_EVENT_CANCEL`，彈藥不變；維度用 `String(event.getShooter().getLevel().getDimension())` 判斷。2026-12-21 本機 server 探針確認（M16A4，client 沒測）。
-- `event.custom({ type: 'ad_astra:nasa_workbench', ingredients: [14 個], result: { count: 1, id: '...' } })` 可以新增火箭配方，原配方用 `event.remove({ id: 'ad_astra:nasa_workbench/tier_1_rocket_from_nasa_workbench' })` 移除。2026-12-21 本機 server 探針確認配方讀得到。2026-12-29 本機 client 實際組出一架（`eg_rocket_parts.js`）：每格只扣 1 個，成品會噴到工作台上方，不會進背包。
+- `event.custom({ type: 'ad_astra:nasa_workbench', ingredients: [14 個], result: { count: 1, id: '...' } })` 可以新增火箭配方，原配方用 `event.remove({ id: 'ad_astra:nasa_workbench/tier_1_rocket_from_nasa_workbench' })` 移除。2026-12-21 本機 server 探針確認配方讀得到。2026-12-29 本機 client 實際組出一架（`eg_rocket_parts.js`）：每格只扣 1 個，成品會噴到工作台上方，不會進背包。 一階火箭後來改在控制台組裝，pack 裡已經沒有用到這個寫法。
 - `BlockState#is(TagKey)` 在 server script 會丟 `is ambiguous`。方塊的 tag 改用 KubeJS 的 `level.getBlock(x, y, z).hasTag('namespace:path')`。2026-12-22 本機 server 探針確認（`eg_road_stake.js`）。
 - 實體的 `distanceToSqr(x, y, z)` 在 server script 會丟 `Can't find method ... m_20238_`，三個數字會被對到只收 `Vec3` 的版本。傳實體可以；要比座標就自己相減。2026-12-19 本機 server 探針確認。
 - KubeJS 改了部分實體方法名稱（`EntityMixin` 的 `@RemapForJS`），用原版名稱會丟 `Cannot find function`：`getStringUUID` → `getStringUuid`、`getUUID` → `getUuid`、Forge 的 `getPersistentData` → `getForgePersistentData`、`getType` 另有 KubeJS 版本（回傳字串 ID）。`addTag`、`getTags`、`getHealth`、`getMaxHealth` 沒有改名。2026-11-30 遊戲內確認 `getStringUUID` 不存在。
@@ -669,6 +669,9 @@ item: {
 - `StartupEvents.registry('fluid', event => event.create('egsf:rp1').thinTexture(0xE9C98F).bucketColor(0xE9C98F).noBlock())`：會自動有桶子 `egsf:rp1_bucket`，倒不出來。
 - 蒸餾：`event.custom({ type: 'createdieselgenerators:distillation', ingredients: [{ fluidTag, amount }], heatRequirement: 'heated', processingTime, results: [{ fluid, amount }, …] })`，結果從下層往上層放，塔要有對應的高度。
 - 發射中止：玩家騎著 `Rocket` 且 `isLaunching()` 時，`rocket.getEntityData().set(Rocket.IS_LAUNCHING, false)`。燃料在倒數開始那一刻就扣了，晚一點再用 `fluidContainer().internalInsert(FluidHolder.ofMillibuckets(fluid, amount), false)` 還；馬上還的話，按住空白鍵會立刻重新點火。
+- 換火箭外觀：`kubejs/assets/ad_astra/textures/entity/rocket/tier_1_rocket.png` 放透明圖，`models/item/tier_1_rocket.json` 改成 `item/generated` 就有平面圖示，再用 `RenderLevelStageEvent` 在實體的位置畫自己的模型（`eg_rocket_stand.js`，2026-12-29 本機 client 確認）。座位 `RocketProperties.ridingOffset` 在 `Map.of` 與 private final 欄位裡，script 改不到，只能移動鏡頭（`ComputeCameraAngles` 加 `camera.move`）並取消 `RenderPlayerEvent$Pre`。
+- 自訂方塊多一個狀態：`event.create(id, 'cardinal').property(BlockStateProperties.OPEN).defaultState(s => s.set(BlockStateProperties.OPEN, false))`，再把 builder 的 `blockstateJson` 欄位設成自己的 `{ variants: … }`，每個狀態各自指定模型。server script 用 `block.set(id, { facing: 'north', open: 'true' })` 切換（`eg_rocket_stand.js`，2026-12-29 本機 client 確認）。
+- `BlockContainerJS#popItem(Item.of(id))` 把物品掉在方塊的位置，`level.createEntity(id)` 後 `setPosition`、`setYaw`、`spawn()` 生成實體。同一天確認。
 - 擋火箭要在點火時擋。`EntityTravelToDimensionEvent` 取消得了傳送，但 Ad Astra 已經先把火箭收掉，玩家會從 600 格高空掉下來。
 - **不要用 script 把數字寫進 `SynchedEntityData`**：Rhino 的數字是 `Double`，寫進 `Integer` 欄位時 server 不會報錯，送封包時才丟 `ClassCastException`，玩家直接斷線。布林值沒問題。
 
