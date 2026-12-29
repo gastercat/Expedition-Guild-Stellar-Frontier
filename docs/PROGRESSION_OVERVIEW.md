@@ -230,7 +230,7 @@ Ch6 不分職業，全員同一套「曜星龍魂鎧甲」（`egsf:dragon_soul_<
 **維度門檻**（`kubejs/startup_scripts/eg_dimension_gates.js`）：
 
 - 進入暮色森林需要 `eg.gate.first_hunt_ready`，也就是領過 Ch2「四個部門都點頭了」的獎勵。Ch3 的任務雖然一開始就看得到，但沒完成 Ch2 開不了傳送門。
-- 進入 Ad Astra 的任何星球或軌道需要 `eg.gate.astral_license_preapproved`。目前沒有任務發這個 stage（Ch7 預告章節原本會發，已拿掉），所以 v1.0.0 不能上太空。
+- 上太空要看星界執照蓋了哪些章：地球軌道、月球與月球軌道需要 `eg.gate.astral_license_preapproved`，火星、金星、水星、霜原星（含各自的軌道）分別需要 `eg.gate.mars_license`、`venus_license`、`mercury_license`、`glacio_license`。目前沒有任務發這些 stage，所以還不能上太空。
 
 **職業限定任務**：三職業的演習（Ch3）、守城準備（Ch4）、變形神兵的強化、法器調律、軍械改裝與奧術院的法術任務（雷暴、焚城、震獄），都多了一個 FTB Quests 的 `gamestage` 條件，只有對應職業能完成。「演習完成」與「職業就位」是任一完成即可，單人不會卡住。`eg_classes.js` 會把職業 stage 同步成同名的實體標籤，因為 FTB Quests 的 `gamestage` 任務在這個 pack 讀的是實體標籤。
 

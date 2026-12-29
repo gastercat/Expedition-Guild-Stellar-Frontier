@@ -366,11 +366,11 @@ hash = "6ec8cf1175afb18e8c3dbe25e806c8e50dc4c6f118acfd255e793fc5b45c604e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "d5f0135158cc93fe2e17b81371c1e08706bcc7bf2645f7b06780d875c8afa498"
+hash = "254263ea382fae94c8184d7bde80d8dccf90139e59500ce313a115d8153c8d3c"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "9d77206ee3b98fa59def6486edec03a65836fbb23f8b1a9f6d8dfd2ec6ebd3f5"
+hash = "40db2488773fac1a74ba99a03c5390345187dc47fe025f7f02e12b43fe96d6ab"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_counter_appraisal_model.json"
@@ -3465,6 +3465,10 @@ file = "kubejs/assets/egsf/textures/item/arms_voucher.png"
 hash = "cdd5bef20659c28000b60fd2efe56a17cc1e3fa7251a5f4b5117613e29548330"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/astral_license.png"
+hash = "c855e88f60c7027778290d227c978cc74311908bfb08de9176ddd1a76a7efd92"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/boss_medal_astral.png"
 hash = "9e9d00b6710c01cdad6bc6d2fd2dcf0bf008a666c75b70f45a068ac21ca2b766"
 
@@ -5023,6 +5027,10 @@ hash = "c4c64df6bf41f7162d43af0a14af8476bded4fe8162912089e4e7e94575ce27f"
 [[files]]
 file = "kubejs/client_scripts/eg_arcanist_staff_tooltip.js"
 hash = "4cd70044eb7a9d5c9cee05bcd6fb5bd569f76d3a78f5d8cf66aa25931e2334fb"
+
+[[files]]
+file = "kubejs/client_scripts/eg_astral_license.js"
+hash = "96bd09830526f1c7f2fe49852be2ce70171fe5aab58d485ecec4815ba9d974af"
 
 [[files]]
 file = "kubejs/client_scripts/eg_astral_units.js"
@@ -6730,7 +6738,7 @@ hash = "a5252f1c0c42b96e78e925d889bb96647f75cccabfe865cfa31caed5565d523e"
 
 [[files]]
 file = "kubejs/server_scripts/eg_difficulty_tiers.js"
-hash = "8d5d6448a6e324bb704cb56d4e812e0c5a292851757fe85e683bf537ae1ae63d"
+hash = "bbbd141a6078f86ac5d5667c65c8bf9ac237f05f2fae6cb6ce8acae60c8c055b"
 
 [[files]]
 file = "kubejs/server_scripts/eg_dragon_finale.js"
@@ -6906,7 +6914,7 @@ hash = "ba1c147221d8e1fbea561cc9954030226ec718f07f3c9aa0ceec4f1e13621f51"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stages.js"
-hash = "044b166e7996f108eb9bebd38e736b8963faeeffb58d1b4b85b8be76f44f1bec"
+hash = "cb215196219277ec103112f5f3927b6df3903e7f46eeae193dbb668323a6ce29"
 
 [[files]]
 file = "kubejs/server_scripts/eg_star_mark.js"
@@ -6985,6 +6993,10 @@ file = "kubejs/startup_scripts/eg_arcanist_staffs.js"
 hash = "9de558fb068c281076124fbe8fed5f28620708860620c214573e1955debc868e"
 
 [[files]]
+file = "kubejs/startup_scripts/eg_astral_license.js"
+hash = "efa574125500ea545374e9610ecf51a36ac915307163e7ac177e4337265d49a3"
+
+[[files]]
 file = "kubejs/startup_scripts/eg_boss_medals.js"
 hash = "be069259984f2a01e1f6badd72a0e3cf85de127a7f903ba6e36097f2b569ff0b"
 
@@ -7026,7 +7038,7 @@ hash = "9172080ce9b37a92716736d1a3dc65c12c10facd8eb7699946b10e75d9866889"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dimension_gates.js"
-hash = "59b0b38bf0352c8d2d2747516c82435021934eea65501d77778d25291ceb04ea"
+hash = "2b36dc4c9f08f1326d3236ea26363fcf56e435bad19046314f0c2e3c31257205"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dragon_hunt_bento.js"

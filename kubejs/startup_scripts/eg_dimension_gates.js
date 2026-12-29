@@ -10,9 +10,12 @@
 // - The End needs eg.chapter.5.calamity_foreshadowing, granted by Chapter 5
 //   "終章：災變與龍": the Ender Dragon and elytra wait until the campaign's
 //   own dragon is down.
-// - Every Ad Astra dimension (planets and orbits) needs
-//   eg.gate.astral_license_preapproved. Chapter 7 is still a preview, so no
-//   quest grants this stage yet and space stays closed in v1.0.0.
+// - Space needs the stamp for that place on the 星界執照 (ASTRAL_STAMPS, 2026-12-29).
+//   The first stamp opens Earth's orbit, the moon and the moon's orbit; every
+//   planet after that has its own, so a licence for the moon is not one for the
+//   whole of Ad Astra. Chapter 7 is still a preview and no quest grants any of
+//   these stages yet, so space stays closed. The guild's own record decides, not
+//   the paper: egsf:astral_license (eg_astral_license.js) only shows the stamps.
 // Leaving a gated dimension is never blocked.
 //
 // Why a startup script: EntityTravelToDimensionEvent is a Forge event that
@@ -53,12 +56,33 @@ const DIMENSION_GATES = [
     stage: 'eg.chapter.5.calamity_foreshadowing',
     message: '§e[公會] 終界要等公會打完火龍、完成「終章：災變與龍」才開放。'
   },
+  // An Ad Astra place that is not in ASTRAL_STAMPS (a later version adding one)
+  // stays closed until the last stamp.
   {
     matches: dimension => dimension.startsWith('ad_astra:'),
-    stage: 'eg.gate.astral_license_preapproved',
-    message: '§e[公會] 星界局還沒核發星界遠征執照，火箭不准離開地球。'
+    stage: 'eg.gate.glacio_license',
+    message: '§e[公會] 星界局的星圖上沒有這個地方，火箭不准過去。'
   }
 ]
+
+// In the order they are stamped. The licence's tooltip reads this list
+// (client_scripts/eg_astral_license.js).
+const ASTRAL_STAMPS = [
+  { name: '月球', stage: 'eg.gate.astral_license_preapproved', places: ['ad_astra:earth_orbit', 'ad_astra:moon', 'ad_astra:moon_orbit'],
+    message: '§e[公會] 星界局還沒核發星界執照，火箭不准離開地球。' },
+  { name: '火星', stage: 'eg.gate.mars_license', places: ['ad_astra:mars', 'ad_astra:mars_orbit'] },
+  { name: '金星', stage: 'eg.gate.venus_license', places: ['ad_astra:venus', 'ad_astra:venus_orbit'] },
+  { name: '水星', stage: 'eg.gate.mercury_license', places: ['ad_astra:mercury', 'ad_astra:mercury_orbit'] },
+  { name: '霜原星', stage: 'eg.gate.glacio_license', places: ['ad_astra:glacio', 'ad_astra:glacio_orbit'] }
+]
+global.EG_ASTRAL_STAMPS = ASTRAL_STAMPS
+ASTRAL_STAMPS.forEach(stamp => {
+  DIMENSION_GATES.push({
+    matches: dimension => stamp.places.indexOf(dimension) >= 0,
+    stage: stamp.stage,
+    message: stamp.message || '§e[公會] 你的星界執照上沒有' + stamp.name + '的章，火箭不准過去。'
+  })
+})
 
 // A player standing in a portal triggers the event every tick, so the message
 // is shown at most once per MESSAGE_COOLDOWN_MS per player.
