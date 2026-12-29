@@ -1,0 +1,11 @@
+#EGSF: only the keys the pack changes. Forge copies this file into a new
+#world's serverconfig/ and the mod fills every other key with its default.
+#Existing worlds keep their own serverconfig/createdieselgenerators-server.toml.
+
+["Server Configs"]
+	#Default true: burning fuel would blow up somebody's base.
+	"Combustibles blow up" = false
+	["Server Configs"."Oil Config"]
+		#Default 4000000, which puts oil under 79% of the chunks in its biomes. With
+		#this it is about 10%, so there is a reason to carry an oil scanner.
+		"Oil chunk threshold" = 8000000

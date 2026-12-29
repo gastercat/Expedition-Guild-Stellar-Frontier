@@ -16,6 +16,9 @@
 //   whole of Ad Astra. Chapter 7 is still a preview and no quest grants any of
 //   these stages yet, so space stays closed. The guild's own record decides, not
 //   the paper: egsf:astral_license (eg_astral_license.js) only shows the stamps.
+//   A rocket is stopped before this, at ignition (server_scripts/eg_rocket_fuel.js):
+//   cancelled here, its pilot has already lost it and falls. This is the last resort
+//   for every other way there.
 // Leaving a gated dimension is never blocked.
 //
 // Why a startup script: EntityTravelToDimensionEvent is a Forge event that
