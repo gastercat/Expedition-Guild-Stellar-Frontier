@@ -35,7 +35,8 @@ const FD_FIGURES = {
   '遺物鑑定師': { id: 'appraiser', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-45, 10], left: [-40, 16], hair: true },   // 45: the crystal stands straight
   '槍匠': { id: 'gunsmith', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-45, 4], left: [-45, 12] },
   '軍需官': { id: 'quartermaster', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-40, 14], left: [-45, 14], top: 8 },   // 45: the ledger is level
-  '嚮導': { id: 'guide', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-45, 8], left: [-40, 14] }
+  '嚮導': { id: 'guide', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-45, 8], left: [-40, 14] },
+  '星音': { id: 'listener', neck: [8, 24, 8], shoulders: [3.2, 23, 8], right: [-45, 0], left: [-45, 14], hair: true }   // 45: punch and tape are level
 }
 const fdStacks = {}
 let fdBroken = false

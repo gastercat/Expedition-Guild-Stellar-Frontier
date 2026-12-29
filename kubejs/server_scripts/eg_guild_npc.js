@@ -86,7 +86,7 @@ const NPC_TRAILS = [
   ['0E00000000000030', ''], ['63CCDEBF567E4DB9', ''], ['2A00000000000018', ''], ['6E00000000000306', ''], ['3E0000000000000B', ''], ['3E0000000000000E', ''],
   ['3B00000000000001', ''], ['3B00000000000002', ''], ['3B00000000000003', ''], ['4A00000000000044', ''], ['4A00000000000060', '']
 ]
-const NPC_LISTS = { altar: [], forge: NPC_FORGE, stores: NPC_STORES, trails: NPC_TRAILS }
+const NPC_LISTS = { altar: [], astral: [], forge: NPC_FORGE, stores: NPC_STORES, trails: NPC_TRAILS }
 
 // The shelf of the shop that sells the standard issue again: [chapter, quest].
 const NPC_REISSUE = [
@@ -282,6 +282,22 @@ const NPC_STAFF = {
       { stage: 'eg.chapter.6.mid_gear', lines: [{ text: '「地圖畫到邊了。再過去是……上面。上面我還沒去過，先說好。」', face: 'oops' }] }
     ]
   }
+}
+
+// The astral bureau (Ch7). What this counter does is in eg_astral_desk.js.
+NPC_STAFF['egsf:guild_counter_astral'] = {
+  name: '星音', title: '監聽員・星音', profession: 'minecraft:cartographer', color: '#1F7A85', steps: 'astral',
+  hello: ['「……七、八。啊，抱歉。請說，我聽得到。」', '「這裡是星界局。椅子有三張，都沒有人坐，你選。」', '「小聲一點也沒關係。我習慣了。」'],
+  done: '「還沒輪到你們上去。我先幫你們聽著。」',
+  talk: [
+    { lines: [{ text: '「天線只收，不發。規定是這樣。所以它說『在回話』的時候，我也想知道，是在回誰。」', face: 'heard' },
+      '「耳機只戴一邊。另一邊要留著聽你們說話，不然會被念。」',
+      '「紙帶上是點跟線，不是花紋。……深雪問過我可不可以拿去包便當。」'] },
+    { stage: 'eg.gate.astral_license_preapproved', lines: ['「執照隨身帶著。弄丟了可以補，不用寫報告。……想寫也可以，我這裡紙很多。」',
+      { text: '「第一次有人從我這裡出發。我把音量調大一點，這樣聽得比較久。」', face: 'smile' }] },
+    { stage: 'eg.system.astral_units', lines: [{ text: '「從那裡看得到這裡嗎？……很藍？等一下，我記下來。」', face: 'smile' },
+      '「你們到的那天，我一整天沒有換紙帶。怕換的時候剛好漏掉。」'] }
+  ]
 }
 
 // The upgrade altar: the same window, but nobody behind it. Its rows are in
@@ -868,7 +884,7 @@ function npcRows(player, staff, talk, data) {
   if (adPage(talk)) return adRows(player, talk, data)      // eg_arms_desk.js
   const errand = npcHeads(player, talk, data).concat(talk.shelf < 0 ? erRows(player, talk, data) : [])      // eg_guild_errands.js
   if (talk.pick === 'answer') return erRows(player, talk, data)
-  rdRows(player, talk, data).forEach(row => errand.push(row))      // eg_rocket_desk.js
+  rdRows(player, talk, data).concat(abRows(player, talk)).forEach(row => errand.push(row))      // eg_rocket_desk.js, eg_astral_desk.js
   if (talk.kind === 'egsf:guild_counter_engineering') ccRows(player, data).forEach(row => errand.push(row))      // eg_clockwork_core.js
   if (staff.shop) return errand.concat(npcShopRows(player, staff, talk, data))
   if (staff.steps) return errand.concat(npcSteps(staff, player).map((step, index) => npcStepRow(staff, step, index)), cdTail(player, talk, data))
@@ -911,7 +927,7 @@ PlayerEvents.loggedIn(event => event.server.scheduleInTicks(40, () => npcGuard('
 function npcOpen(player, key, kind) {
   const staff = NPC_STAFF[kind]
   npcUnlock(player)
-  const idle = staff.shop ? npcShelves(staff, npcData(player)).length === 0 : staff.steps && npcSteps(staff, player).every(step => step.again) && foHead(player, { kind: kind }, npcData(player)).length === 0 && rdRows(player, { kind: kind, shelf: -1 }, npcData(player)).length === 0
+  const idle = staff.shop ? npcShelves(staff, npcData(player)).length === 0 : staff.steps && npcSteps(staff, player).every(step => step.again) && foHead(player, { kind: kind }, npcData(player)).length === 0 && rdRows(player, { kind: kind, shelf: -1 }, npcData(player)).length === 0 && abRows(player, { kind: kind }).length === 0
   const tea = staff.steps === 'story' && npcGuard('teapot', () => tpHolds(player))      // eg_guild_teapot.js
   const own = !tea && staff.steps === 'story' ? npcGuard('hello', () => rhHello(player, Date.now())) : null   // eg_guild_rei_hello.js
   const met = tea || npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => erMeet(player, kind) || hsMeet(player, kind) || cdHello(player, kind))      // eg_hidden_stories.js
@@ -957,6 +973,7 @@ function npcPage(player, talk, index) {
   if (index >= FO_ROW) return foClick(player, talk, index)
   if (index >= CD_ROW) return cdClick(player, talk, index)
   if (index === RD_ROW) return rdClick(player, talk)
+  if (index === AB_ROW) return abClick(player, talk)
   return index === CC_ROW ? ccClick(player) : erClick(player, talk, index)
 }
 
@@ -1086,4 +1103,7 @@ ServerEvents.recipes(event => {
   event.shaped('egsf:guild_counter_exploration', ['PPP', 'WMW', 'WLW'], {
     P: 'minecraft:dark_oak_planks', W: 'minecraft:stripped_oak_log', M: 'minecraft:paper', L: 'minecraft:lantern'
   }).id('egsf:guild_counter_exploration')
+  event.shaped('egsf:guild_counter_astral', ['PPP', 'WCW', 'WIW'], {
+    P: 'minecraft:dark_oak_planks', W: 'minecraft:cyan_wool', C: 'minecraft:copper_ingot', I: 'minecraft:paper'
+  }).id('egsf:guild_counter_astral')
 })
