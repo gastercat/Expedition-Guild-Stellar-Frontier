@@ -1,0 +1,25 @@
+{
+ "credit": "Expedition Guild, scripts/art/build_star_printer.py",
+ "parent": "minecraft:block/block",
+ "loader": "forge:obj",
+ "model": "egsf:models/item/machine/starlight_panel_day.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:solid",
+ "transform": {
+  "translation": [
+   0.5,
+   0,
+   0.5
+  ]
+ },
+ "textures": {
+  "particle": "egsf:item/machine/starlight_panel_day"
+ },
+ "visibility": {
+  "base": true,
+  "core": false,
+  "wing_right": false,
+  "wing_left": false
+ }
+}

@@ -1,4 +1,9 @@
 {
+  "block.egsf.starlight_panel": "星光板",
+  "item.egsf.printer_kit": "列印套件",
+  "create.schematicannon.status.egsfNoAir": "火藥點不著",
+  "block.egsf.star_printer": "星際列印機",
+  "create.schematicannon.status.egsfNoPower": "電力不足",
   "spell.egsf.elemental_surge": "元素湧現",
   "spell.egsf.elemental_surge.guide": "奧術師專用。隨機放出熱浪、冰霜波、連鎖閃電或神聖打擊，每次施放都會預告下一個元素。神聖打擊對不死族加倍，並替身邊的隊友加上巫妖護盾。",
   "egsf.ch4_dead_king": "公會討伐令：死者之王",

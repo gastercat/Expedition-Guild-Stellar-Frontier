@@ -13,6 +13,7 @@
 // ccCount and ccTake this uses. Items: startup_scripts/eg_rocket_parts.js.
 
 const RD_ROW = 1201                     // next to CC_ROW, before CD_ROW
+const RD_KIT_ROW = 1203                 // next to AB_ROW
 const RD_OPEN = '7710000000000001'      // 月球在回話
 const RD_DESKS = {
   'egsf:guild_counter_engineering': {
@@ -33,6 +34,15 @@ const RD_DESKS = {
   }
 }
 
+// The second row of the engineers: what makes a schematicannon a star printer (eg_star_printer.js).
+const RD_KIT = {
+  item: 'egsf:printer_kit', name: '列印套件', face: 'serious', tip: '1 個精密構件、1 塊符文電路板。', need: [[['create:precision_mechanism'], 1], [['egsf:rune_circuit'], 1]],
+  ask: '「火藥在上面點不著。給我 1 個精密構件，再去奧術院要 1 塊符文電路板，我把加農炮改成不用火藥的。」',
+  done: '「對著加農炮裝上去就好。……院長說這叫魔法，我說這叫接線。圖紙上我們兩個都簽了名。」'
+}
+
+function rdDesk(talk, index) { return index === RD_KIT_ROW ? RD_KIT : RD_DESKS[talk.kind] }
+
 function rdHas(player, need) {
   return need[0].reduce((sum, id) => sum + ccCount(player, id), 0) >= need[1]
 }
@@ -49,14 +59,19 @@ function rdPay(player, need) {
 }
 
 function rdRows(player, talk, data) {
-  const desk = RD_DESKS[talk.kind]
-  if (!desk || talk.shelf >= 0 || !data.isCompleted(npcQuest(RD_OPEN))) return []
-  const ready = rdReady(player, desk)
-  return [{ errand: 1, index: RD_ROW, name: desk.name, icon: desk.item, tag: '', note: ready ? '點一下交出材料' : '火箭零件，每架一個', tip: desk.tip, need: 1, have: ready ? 1 : 0, done: false, wait: 0, pay: [] }]
+  if (!RD_DESKS[talk.kind] || talk.shelf >= 0 || !data.isCompleted(npcQuest(RD_OPEN))) return []
+  const rows = [rdRow(player, RD_DESKS[talk.kind], RD_ROW, '火箭零件，每架一個')]
+  if (talk.kind === 'egsf:guild_counter_engineering') rows.push(rdRow(player, RD_KIT, RD_KIT_ROW, '改裝藍圖加農炮，月球上用'))
+  return rows
 }
 
-function rdClick(player, talk) {
-  const desk = RD_DESKS[talk.kind]
+function rdRow(player, desk, index, note) {
+  const ready = rdReady(player, desk)
+  return { errand: 1, index: index, name: desk.name, icon: desk.item, tag: '', note: ready ? '點一下交出材料' : note, tip: desk.tip, need: 1, have: ready ? 1 : 0, done: false, wait: 0, pay: [] }
+}
+
+function rdClick(player, talk, index) {
+  const desk = rdDesk(talk, index)
   if (rdRows(player, talk, npcData(player)).length === 0) return null
   if (!rdReady(player, desk)) return { text: desk.ask, face: desk.face }
   desk.need.forEach(need => rdPay(player, need))
