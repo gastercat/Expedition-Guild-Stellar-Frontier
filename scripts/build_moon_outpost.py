@@ -510,6 +510,16 @@ def terminal(b):
     b.put(-MID + 5, ROOM_TOP + 2, 0, "egsf:harvest_basket", facing="west")
 
 
+# In the empty corner of the hall, seen from the gate: where the mana comes back. MB_AT in eg_lost_power.js is the same.
+BEACON = (8, 0, 8)
+
+
+def beacon(b):
+    x, y, z = BEACON
+    assert all((b.name_at(x, y + i, z) or "minecraft:air") == "minecraft:air" for i in range(3)), "something stands where the beacon goes"
+    b.put(x, y, z, "egsf:mana_beacon", lit="true")
+
+
 def lights(b):
     """Lanterns, which only burn in air. Enough of them that no floor indoors is dark: a monster
     comes where the light of blocks is 0. dark() checks it."""
@@ -560,6 +570,7 @@ def whole():
     rooms(b)
     climb(b)
     terminal(b)
+    beacon(b)
     lights(b)
     armillary(b)
     return b
@@ -577,7 +588,7 @@ def ruin(b):
     for (x, y, z), (name, props) in b.blocks.items():
         if ring(x, z) <= 7 and 0 <= y <= CORE + 7:
             continue                                                             # the sphere has a ruin of its own, below
-        if name.endswith((":lantern", "wheat", "carrots", "potatoes", "harvest_basket")):          # nothing burns or grows without air
+        if name.endswith((":lantern", "wheat", "carrots", "potatoes", "harvest_basket", "mana_beacon")):          # nothing burns or grows without air
             continue
         if name.endswith(":chain") and ring(x, z) < WALL:
             continue

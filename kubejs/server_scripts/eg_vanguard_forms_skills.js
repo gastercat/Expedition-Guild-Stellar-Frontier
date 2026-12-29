@@ -390,7 +390,9 @@ function skCast(player, id, skill, cooldown, blow) {
   player.getCooldowns().addCooldown(vfCooldownItem(player.getMainHandItem().getId()), cooldown)
   skTell(player, skill)
   bospLater(player, SK_QUICK[skill] || SK_WINDUP, () => {
-    if (player.isAlive() && String(player.getMainHandItem().getId()) === id) blow()
+    if (!player.isAlive() || String(player.getMainHandItem().getId()) !== id) return
+    blow()
+    lpRelease(player)      // eg_lost_power.js
   })
 }
 
@@ -718,7 +720,7 @@ function skWhirlLater(player, ticks) {
 function skWhirlTurn(player, burst) {
   const hit = skTargets(player, SK_WHIRL.range)
   hit.forEach(mob => {
-    let burning = burst && mob.isOnFire()
+    let burning = burst && mob.isOnFire() && lpFire(player)
     skHit(player, mob, SK_WHIRL.damage)
     if (burning) skBurst(player, mob)
     if (!bospIsBoss(mob)) skDragIn(player, mob)
@@ -751,7 +753,7 @@ function skWhirlArc(player, colour, start) {
   for (let i = 0; i < 4; i++) {
     let angle = (start - i * 12.86) * 0.017453292
     bospCommand(player.level, player.getX() - Math.sin(angle) * 4.3, player.getY() + 1, player.getZ() + Math.cos(angle) * 4.3, `particle minecraft:dust ${colour} 1.2 ~ ~ ~ 0.15 0.05 0.15 0 4 force`)
-    bospCommand(player.level, player.getX() - Math.sin(angle) * 4.1, player.getY() + 1, player.getZ() + Math.cos(angle) * 4.1, 'particle minecraft:flame ~ ~ ~ 0.2 0.08 0.2 0.01 3 force')
+    bospCommand(player.level, player.getX() - Math.sin(angle) * 4.1, player.getY() + 1, player.getZ() + Math.cos(angle) * 4.1, `particle minecraft:${lpFire(player) ? 'flame' : 'end_rod'} ~ ~ ~ 0.2 0.08 0.2 0.01 3 force`)
   }
 }
 
@@ -827,7 +829,7 @@ function skBannerAura(server) {
   Object.keys(skRallied).forEach(uuid => { skRallied[uuid].stays = false })
   banners.forEach(banner => {
     skBannerRing(banner)
-    if (banner.flameAt <= now) skStarflame(banner, now)
+    if (banner.flameAt <= now && lpFireAt(banner.level, banner.x, banner.y, banner.z)) skStarflame(banner, now)      // eg_lost_power.js: no fire without air
     banner.level.getPlayers().forEach(player => skRally(banner, player))
   })
   Object.keys(skRallied).forEach(uuid => {
@@ -1143,7 +1145,8 @@ function skKindle(mob, source) {
   if (enMuted || !player || !player.isPlayer() || String(source.getType()) !== 'player' || mob.isPlayer()) return
   const id = String(player.getMainHandItem().getId())
   if (id === 'egsf:triform_scythe' && !skReaping) skMark(player, mob)
-  if (id !== 'egsf:triform_chain') return
+  if (id.indexOf('egsf:triform_') === 0) lpHit(player)
+  if (id !== 'egsf:triform_chain' || !lpFire(player)) return
   mob.setSecondsOnFire(SK_FIRE.seconds)
   bospLater(player, 1, () => skBurn(player, mob, SK_FIRE.share))
 }
@@ -1167,6 +1170,7 @@ function skBurst(player, mob) {
 
 // A fan of flames where the chain sweeps past, when a swing lands.
 function skSwingFlames(player) {
+  if (!lpFire(player)) return
   const yaw = player.getYaw()
   for (let i = -3; i <= 3; i++) {
     let angle = (yaw + i * 20) * 0.017453292

@@ -122,7 +122,7 @@ hash = "996028b03e1e95a696d16c3fd56afb3204c676c9f55eff28cb83cfd4bf636d81"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
-hash = "ffa9a358c1d9668d0a4dfee7b308fef43c3bfc7a84205b6eeb485db66fac9d0d"
+hash = "1a557bb210c6bd0294ec93b83e08bfe9f88636b11be4bec8b5c16f1bdd118f15"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/8.snbt"
@@ -138,7 +138,7 @@ hash = "42c3e139d5f435a58524ad19e546d121a485006b4b7cd72e2a01304d5c93c7e2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/class_issue.snbt"
-hash = "9223a5c22f3e09090bc0761c1bbdf4e46704ef25078f30dbcc63194873eea0db"
+hash = "0d858418ba350bae1c267f94b27dbd967ba6bfabeaa4eb9bf52c1accb2455d90"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/codex.snbt"
@@ -442,11 +442,11 @@ hash = "6ec8cf1175afb18e8c3dbe25e806c8e50dc4c6f118acfd255e793fc5b45c604e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "5b062bd874893759d3201871bfc0854efcc75fc014ae39df97ec87607c9922b5"
+hash = "2b69db64bdee9c0c98a90c37c3df9a790170462a1d61386591a14d461c2f87a7"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "dcafcbee3f4f5ed92614aa1f49739740ef8550627734f1cbfba2566d722cdaa1"
+hash = "1e1f7251ba108776aec3975fb1cee19b69a296a240665e223a1ec432141eaab4"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/alarm_beacon_calm.json"
@@ -547,6 +547,14 @@ hash = "ceb4a9bb7b88b2a70ac4e4b6047bd533947b8a41b8424abfb079787f4761f59e"
 [[files]]
 file = "kubejs/assets/egsf/models/block/harvest_basket_model.json"
 hash = "ae08898a8c124a089caed8aa276d7871c037e7beb7c93aed7e0e7b060e923d52"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/mana_beacon_off.json"
+hash = "8663ef1a21d393af81f64ad904a27e4311a6707cb99d4e0d975a28006b5adfc9"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/mana_beacon_on.json"
+hash = "52e216d54ef879a38e1f4df428209bdf5e8d8f1cd23f629adb6d0ed1c294c52b"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/repair_terminal_off.mtl"
@@ -1457,6 +1465,102 @@ file = "kubejs/assets/egsf/models/item/ice_law_staff/staff.json"
 hash = "840b66aa5eb23071b7ff843ab1bc6e482d8ebf5f6daa51a2113a640237bb160b"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow.json"
+hash = "3a40eb9906c002839035f4cba875ff451783849f9e7bd23f225ca1949916fd72"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/0.json"
+hash = "dff1c70e1a0c09da0d8e7fc69d116292d92e4e8dd08f7ad626e825e2cf041396"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/0.obj"
+hash = "1b2ab3c36e931426f915cd67dc34d27d49a4bd8a6296bf4757617b46c2fb367e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/1.json"
+hash = "cb5903a7ddc1cc484956b42f43644c09698d64dda3848c6e8c58bae4410c03c1"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/1.obj"
+hash = "8f6702e1e1ab8604ae67c227f6f6610f6d794f7e470b0ae8e52dcbdb3e4c21f8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/10.json"
+hash = "8868253b7c3562e0bc8950e23f5252e990475ee9924938710b37acec25d305c9"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/10.obj"
+hash = "4d4e633fdb82251ae36f94fbd55d8ca1a2ad0cd9b86e5e477ce150b683359724"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/2.json"
+hash = "7adc3d8365dd96e8fd43465ac84cf6705377d6cdf9afe0212ef5c8e88878d679"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/2.obj"
+hash = "8f6702e1e1ab8604ae67c227f6f6610f6d794f7e470b0ae8e52dcbdb3e4c21f8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/3.json"
+hash = "b8ff91c1954a4a9c0be6af8994473629e1aea8b19baaf5c1c987e9f9fd131610"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/3.obj"
+hash = "bef437ce868d668093da4c46dad035f93352396600038986091b0575c3a73372"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/4.json"
+hash = "73831b6615aa8711f6f178d4e0ed5f300b8098943acd1185c1b9dc20c27fff5c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/4.obj"
+hash = "9e9a4cbc5e21d45c3e0f96027aec011086726b71f7c7e7e526b05550e210b35d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/5.json"
+hash = "b2a56c4ec1c7bcf2a2a82b939701d4bfeb30273049b46ab50ed31aa4fb67d04c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/5.obj"
+hash = "052cb3f954f14c0e753f864306f485f7e73d1d6d584d6c7a97994c30964c6ac8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/6.json"
+hash = "7dd03f3ee8df19093503c1c8a420c70b1bec12d4321a7d81e62c8661bec933a9"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/6.obj"
+hash = "770ca7e075b6078bc73dc93fad4e0ef6ee23cbf73906d44006203430d923870c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/7.json"
+hash = "a8b164a8a29a5c30d889cc026b8732463c447271e40ff49a8ff04b3f9a252141"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/7.obj"
+hash = "2c98a358cbed1006846a45eb4abd19802945510ed76bec42abf9361b01d0cc9f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/8.json"
+hash = "0799e540c9dc408db2e2b5407b174f07c63aa7a49a8a352980b34ea5fe6ffb2d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/8.obj"
+hash = "2596078b7f13b35607d59630b4b0e7543645a8851ea44a39ca392dfd86262674"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/9.json"
+hash = "325a60a4b6b046e7ab47b1f54d5927ded62014bef51d1c27e136b91694c34618"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/9.obj"
+hash = "ae897ee92a063c7669a5c1a757a7795935f63207554da65593fb546fb17f48a8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/lunar_bow.mtl"
+hash = "7a2aa230be2fdef84e4bb79d3dbd492c6b85b2b195d4fc0ad8e6612cda837bc0"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/machine/alarm_beacon_calm.mtl"
 hash = "3e6aad74b1a36a2b0edc00132a91baf38320a62102f402d6140f1d06d31dc7c0"
 
@@ -1525,6 +1629,54 @@ file = "kubejs/assets/egsf/models/item/machine/heart.json"
 hash = "b30f7a3e1b2306084a96b0891aa7d88c247d0616479c2298007650c86942398c"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/machine/mana_beacon_off.mtl"
+hash = "fcafbbf41c3c798b50802ea694bb63ae51b8283f4b007ca751596fc35afae829"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/mana_beacon_off.obj"
+hash = "f070543f58cf865b81f982c91dd154a21e8ef18937371a11c2383e3437fb4391"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/mana_beacon_off_glass.mtl"
+hash = "53fc76af5610e48abdb26c4107a6eaeefd4e8923ba27c55ea775b5928ac7c070"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/mana_beacon_off_glass.obj"
+hash = "4fd3d85b425f78b21d09b27cf37a315f6dc9de5c7217b698e0e75466ace966f4"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/mana_beacon_on.mtl"
+hash = "7d955c240c027df25b58331e722c6a8c2fd53805f1eb7c47577445592484f209"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/mana_beacon_on.obj"
+hash = "046a3d25f8eaf47328db97a45571afbe5759b36187346236b161538499973cde"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/mana_beacon_on_glass.mtl"
+hash = "52808e8f38c0cc4f4a633a16d03a82451682e14802c3897f3c5fec7c96bbd1bf"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/mana_beacon_on_glass.obj"
+hash = "ed1b456481fb7120b8e0ac41e8c84bac2986012374ea607adfdc6c836edb597d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/mana_crystal_off.json"
+hash = "a5e6449fc2f954ca045f17e48634ca65d4503c95b2eaf57ea799d93da01e2341"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/mana_crystal_on.json"
+hash = "97bda2ae9c815b6295447575003b9216d8afc1da1fea8f638ace266066942d23"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/mana_heart_off.json"
+hash = "c86c9a2ba3751b350469387a1a352abfbfdd5dbe30be9988688a454067fdd893"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/mana_heart_on.json"
+hash = "6f1fa8a8d57ef91c41bfe841e902d320957aa4866c9f9f009773b11917b289d4"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/machine/screen.json"
 hash = "3e4fec8123a699b1e0656e09350e674a4db5e8638fea5d5b150cc283061740dc"
 
@@ -1583,6 +1735,22 @@ hash = "93ec96b3f96cdd4ac0b3e24644ee8fdaf1e93ad0f4bfa1e97671420b23e057fb"
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/wing_right_night.json"
 hash = "68a8ba324b0efd15beeca007dda922f34d7aa0e6a19d49006e1aad1afa91e49c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/mana_battery.json"
+hash = "13d2046bf659052c0b9efd8e43ad86f5ce236048ae5ff3a732478575d2b7d2b0"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/mana_battery_full.json"
+hash = "39a7dd3b31d754eb5141dbcb0ec23f66a5be54a7ea689edc3208c0f9f529aec2"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/mana_battery_half.json"
+hash = "6defc9a585521a91133168b5b11f99b44246fc3551fb280008a292d0c4459436"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/mana_beacon.json"
+hash = "1cfa96c8fe9ca349a856710e6499c0e7c6d762e15f99f8cd1820cdba639d6c96"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/moonprayer_staff/collar.json"
@@ -3745,6 +3913,10 @@ file = "kubejs/assets/egsf/textures/effect/cat_wisp.png"
 hash = "2bf3405a28bbd0b8f98a13568cd8b69e3bcd75022b3178c47d5c39cfee7d472e"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/effect/crystal_glow.png"
+hash = "2e68d96b78a9e28df21389b95fcfde3f05d29cdd4190456902bc155ea1fdc250"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/effect/outpost_route.png"
 hash = "ab7c9db479be512b0f981615db2c19b1ec365eb1b25ce24b289b9b70e5d05eab"
 
@@ -4253,6 +4425,14 @@ file = "kubejs/assets/egsf/textures/item/lox_canister.png"
 hash = "69582fb8e0946cbf707866304f5cddef930b09328d87609d89f797e1730bd382"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/lunar_bow.png"
+hash = "a7c6c761f84922906f98a93af9bfd06e6366a5ff4e919409d9d68db752fdcd84"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/lunar_bow_icon.png"
+hash = "4d4f6f52a1eb8482e5efbb221c5659ec4019986d7150656487c16724820504c6"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/machine/alarm_beacon_calm.png"
 hash = "3e66ce1b12eaba82c98934558e6576c978e073f776e24615f6172bdf9e5c84fe"
 
@@ -4269,6 +4449,22 @@ file = "kubejs/assets/egsf/textures/item/machine/alarm_bell_red.png"
 hash = "11424fea4bbf2ed58a8f8d941a6cfce354cc8e8aaae98a94d8fa5d37c0fb4dc9"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/machine/mana_beacon_off.png"
+hash = "9d7c2035039a36b9c841f6807cc96113910b65e1657effee9788959cf203739a"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/mana_beacon_off_glass.png"
+hash = "367ff7e5c43636d74a0af93cdc26deeec4c59a6e678ba60a95b35b35e32f44ab"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/mana_beacon_on.png"
+hash = "02dc4fa117265193ef69f00b279c6c9f4803683ab5886727a969a4d9aee7887d"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/mana_beacon_on_glass.png"
+hash = "b23125acec3ca7ac84f79040889e4ab1928f0ac7fc139387db0a6b9475020052"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/machine/star_printer.png"
 hash = "709da51c1cdf761cd0c2f91a3978254f88cbcbc40b42f2766a048d6ff0aa303c"
 
@@ -4283,6 +4479,18 @@ hash = "2cd9507f6d8cb9ffa8aa8549b31f687c2e83cc610c9633485a5cc9bf79593710"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/starlight_panel_night.png"
 hash = "8b7b43ec8f9e3470007ce51d7090e1d4bb65a15a19b9284f1b9f081d285f88db"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/mana_battery_empty.png"
+hash = "a34236d1b427cda24f5c9322fb25f42ded2905f243f601c3974a508a28b441f5"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/mana_battery_full.png"
+hash = "63aa668d607cf93a11ff931e92063172f6a96e10d2c685e3e8feb612f6f0c89e"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/mana_battery_half.png"
+hash = "170464b974fe4ae62e9228d8dcb32aee940d7dda99b3f0a3e06ebaaf9017e517"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/moonprayer_staff/icon.png"
@@ -5626,7 +5834,7 @@ hash = "4cd70044eb7a9d5c9cee05bcd6fb5bd569f76d3a78f5d8cf66aa25931e2334fb"
 
 [[files]]
 file = "kubejs/client_scripts/eg_astral_comms.js"
-hash = "6cb73e80f73cdec5b479840ec52d1607647a1744af30c3802bd0e51b46fce143"
+hash = "a466ab8ac557d0c13ce504a99a05764bbb04b07c3bbb8f6f80f17ed36b65ecf1"
 
 [[files]]
 file = "kubejs/client_scripts/eg_astral_license.js"
@@ -5663,6 +5871,10 @@ hash = "f80c8291de71bf11a9633d740ff5121fe5073f38f380e4eb312bee4c05826aad"
 [[files]]
 file = "kubejs/client_scripts/eg_clockwork_core_jei.js"
 hash = "b1fdf603f67c8a73445be14da0b654fcb1c1b19724af74b9fb7044a251e79a4b"
+
+[[files]]
+file = "kubejs/client_scripts/eg_crystal_glow.js"
+hash = "501337ad733913c81437362159c8f0433c9f3e7e3f0cecd0d0ccbc51fe355548"
 
 [[files]]
 file = "kubejs/client_scripts/eg_dragon_soul_tooltip.js"
@@ -5703,6 +5915,14 @@ hash = "0d0e4a81f791beb3d80216f3ac0608c52adfd17d9881a99492664f80f753531d"
 [[files]]
 file = "kubejs/client_scripts/eg_loot_beam_tiers.js"
 hash = "16aa9248a67e3c6e410b6f7302a38866090469fabd8e53ebdfa4af3f3b70332b"
+
+[[files]]
+file = "kubejs/client_scripts/eg_lost_power.js"
+hash = "ab8347f37836140bf4edd9f58f1d24be5718e68c2fb8402aa7df92e673d58e06"
+
+[[files]]
+file = "kubejs/client_scripts/eg_mana_beacon.js"
+hash = "6a201419962d99601c06a7b92f073941023b5d58da7bf074777fdb1cec382d57"
 
 [[files]]
 file = "kubejs/client_scripts/eg_moon_alarm.js"
@@ -5770,7 +5990,7 @@ hash = "e3a3915c2360378215dcbc1319514b19933390d61722a21bc5ae2f5f69febcc7"
 
 [[files]]
 file = "kubejs/client_scripts/eg_thunder_bow_aim.js"
-hash = "124239dfe752dfdf85b6393ffe586d718828263c57529dc0601b5e46d4d6bee9"
+hash = "655984fc3b5f2d02605152bfa89fad0b8b761274de0b12f596ccd86a12e9d1c0"
 
 [[files]]
 file = "kubejs/client_scripts/eg_thunder_glint.js"
@@ -6966,7 +7186,7 @@ hash = "e0b0b15c13626e9fbb344487d0901a6c3f4559c441448591b7355c3103602b1b"
 
 [[files]]
 file = "kubejs/data/egsf/outpost/grade_e.json"
-hash = "3712b7f9537e2425894b5aed7305751fb74a2fd3ace53571e22a9f67dd194413"
+hash = "05794e820ff7f3a08737a71fd7a371862d2269f5c94d35a0adc96900c6333ed9"
 
 [[files]]
 file = "kubejs/data/egsf/predicates/forge/tempered_chance.json"
@@ -6974,7 +7194,7 @@ hash = "b142ef110fde07b42cfd9d9cfa495924391accfe18237ea61d4c56e8e76dfd13"
 
 [[files]]
 file = "kubejs/data/egsf/structures/moon_outpost_ruin.nbt"
-hash = "22047191d507e42ce3d851fff136b5f8e62b1d6100a79d52f2c228c3e548e3f3"
+hash = "2b37d0d5abc38fd4cd6d4ddd18176d581a73fe7453e0a99137f8c60e2f5b4822"
 
 [[files]]
 file = "kubejs/data/egsf/tags/blocks/hall/lich.json"
@@ -7529,6 +7749,10 @@ file = "kubejs/server_scripts/eg_lc_simplify.js"
 hash = "dd9dbd364686bec15c9cd5efb99664fe5df6e23e370430a479be6dd4345cbad8"
 
 [[files]]
+file = "kubejs/server_scripts/eg_lost_power.js"
+hash = "87007c254e52d10ec8f2c23bf69dca9ed0d897754514e026d07b53360a7a4938"
+
+[[files]]
 file = "kubejs/server_scripts/eg_maid_combat.js"
 hash = "f3b532add66e2813c25f3c8bdc8410bdfe1f77dc3a0395524daacc6068f29097"
 
@@ -7678,7 +7902,7 @@ hash = "363c59e67f661380742e985e49ba3ff5855cd9a80b28ca910f31eb44b8fb6903"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_skills.js"
-hash = "d394ea0d9c9212893c81231843b219a3192cae3a221597cd369a0a2f857bb2aa"
+hash = "89cb2c462ab101b5eec389ac86dca37d54b8fbb394d973eb2100db5be296241a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
@@ -7817,6 +8041,10 @@ file = "kubejs/startup_scripts/eg_lc_simplify.js"
 hash = "917a985ceb252927e2d88db2d2851bad43c2dd54ef050727f200bb4db88b0295"
 
 [[files]]
+file = "kubejs/startup_scripts/eg_lost_power.js"
+hash = "501f8f5f4ec8f525583aebc5acb6debc65289a102e3fa893503b4c8b53e82ab7"
+
+[[files]]
 file = "kubejs/startup_scripts/eg_moon_defence.js"
 hash = "1eaa2dd9a4241c6f26096381e362158aee39183e0a22b89dcdea4b470ca1a545"
 
@@ -7882,7 +8110,7 @@ hash = "a658cefbf85cdd421df3e2434ce011ca3c530992c00942d276cd36f62a513844"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_star_printer.js"
-hash = "950c2994e9bc9508b50e591fbb38b1629dc2df1cc2a6df6cf2473dcbafa8f3c1"
+hash = "54eb79462a4afdd7dc615bd090ac239848f093dc2a758d090b1f9d90ee8edf8d"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_stolen_arms.js"
@@ -7950,7 +8178,7 @@ hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "48b2605c1f057a1de20f787d9c3377386256903eed247f5518ecb8f56b27c011"
+hash = "8b29fca87416926fc9fa144504d0e2096f06c9e96d2594a057d7a608a9e88cbd"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"

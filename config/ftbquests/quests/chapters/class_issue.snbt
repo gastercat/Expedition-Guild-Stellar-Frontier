@@ -8,6 +8,66 @@
 	order_index: 12
 	quest_links: [ ]
 	quests: [{
+		dependencies: ["4F00000000000320", "7710000000000022"]
+		description: ["月面複合弓一把，箭 128 支。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "egsf:lunar_bow"
+		id: "77100000000000A1"
+		rewards: [{
+			id: "7730000000000024"
+			item: "egsf:lunar_bow"
+			type: "item"
+		}, {
+			count: 64
+			id: "7730000000000025"
+			item: "minecraft:arrow"
+			type: "item"
+		}, {
+			count: 64
+			id: "7730000000000026"
+			item: "minecraft:arrow"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "77200000000000A1"
+			title: "由澪發"
+			type: "checkmark"
+		}]
+		title: "月面複合弓"
+		x: 0.0d
+		y: 10.5d
+	}, {
+		dependencies: ["4F00000000000320", "7710000000000023"]
+		description: ["裝滿的魔力電池一個。"]
+		hide_dependency_lines: true
+		hide_until_deps_visible: true
+		icon: "egsf:mana_battery"
+		id: "77100000000000A2"
+		rewards: [{
+			id: "7730000000000027"
+			item: {
+				Count: 1
+				id: "egsf:mana_battery"
+				tag: {
+					EgMana: 1000
+				}
+			}
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "77200000000000A2"
+			title: "由澪發"
+			type: "checkmark"
+		}]
+		title: "魔力電池"
+		x: 1.5d
+		y: 10.5d
+	}, {
 		dependencies: ["4F00000000000320", "1A00000000000028"]
 		description: ["變形神兵一把，會永晝和碎星兩種變法。蹲下按 F 換型態，按住 R 開輪盤。"]
 		hide_dependency_lines: true
