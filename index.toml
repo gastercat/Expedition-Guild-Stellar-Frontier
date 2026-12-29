@@ -293,6 +293,14 @@ file = "kubejs/assets/ad_astra/lang/zh_tw.json"
 hash = "be2538fc6da0a575343f634457554686a1aa43a4e5ee3e8b47259d5809a5f22a"
 
 [[files]]
+file = "kubejs/assets/ad_astra/models/item/tier_1_rocket.json"
+hash = "3fd94ee70c0a63e65e2dac51a3a857d7bdda2be7971f9a40292ec78ce5a9776d"
+
+[[files]]
+file = "kubejs/assets/ad_astra/textures/entity/rocket/tier_1_rocket.png"
+hash = "232c2eac760eae604f9dd43352c0b272396b7cfaf220081b54583b6d0cbc2320"
+
+[[files]]
 file = "kubejs/assets/aggroindicator/lang/zh_tw.json"
 hash = "8bfd7691a6bd83710d7b5c36a9b5da05878d54dabaade916343643fedfd2292b"
 
@@ -370,11 +378,11 @@ hash = "6ec8cf1175afb18e8c3dbe25e806c8e50dc4c6f118acfd255e793fc5b45c604e"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "1ffb918f8694fcef777e17d257350a5f6377498f1eb3e3ee9c86ca581214875f"
+hash = "a25d7612ec105adafb9069a375389e823b6d701276157c07f97e5dfbfd04be32"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "c7bb517a6bc9e51aeda3eb5ea8ec16de770f4136b587f0f59b07a64a9c7ca681"
+hash = "55e708b6e9aa2e41a5dba15105d6e3ac8d99094cc49286df822afebfa40a51ef"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_counter_appraisal_model.json"
@@ -443,6 +451,22 @@ hash = "a37196fe2fb93460c2903279ec9d307ee5fa7557454a52e9ec5ca89a31cbcda5"
 [[files]]
 file = "kubejs/assets/egsf/models/block/guild_upgrade_altar_model.json"
 hash = "260d9ab42cce93e2f14e472140c408f31477b3c026b96ee500624b0652220d2c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/rocket_console.mtl"
+hash = "c0fdc32f114eef692cd75413450678331622ae93eb961756b742547aaf81ff0c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/rocket_console.obj"
+hash = "1b69611efe1ece47f180017410d7664606dbe7e3fefdbfba3b4c51f717f10258"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/rocket_console_model.json"
+hash = "bb28cda777c817fe8c2d95e3a7a83373900fdf35f0eb847c6d75661cd5655f7f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/rocket_console_open.json"
+hash = "cc387bd4e845fd81eb53b62f419a3981666c60e6a1dc9dcdc95d07f0ec0a84c7"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/transform_bench_model.json"
@@ -1663,6 +1687,78 @@ hash = "79ec1e6bdd7e5d7b57198130c9ecb7a93be8b94f62754b57b623efbce7a443bb"
 [[files]]
 file = "kubejs/assets/egsf/models/item/repair_hammer.json"
 hash = "232f80df271606d83289334b41ebc05698dd8483ff49d577b22a209b6e9e611b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rocket/bay_lox.json"
+hash = "bb1eea71f2eae59a5d3e3e8c573071359025b05ccd6466f7e330440b74b3d219"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rocket/bay_rp1.json"
+hash = "bd3834dcd7896234c6326ecdbbfd8b3006ad83e37661dc225a90c54e514157f1"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rocket/circuit.json"
+hash = "c1cee1529e4f50e4c24062a3aa35409b0412d5de44e4b4b90b5157a3dd933e3d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rocket/engine.json"
+hash = "29d066a846889b5696024edd64695e3e3b40b8a308f61e5788715a39b2889a75"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rocket/fin_left.json"
+hash = "cd1679aa450ce3823b3d6bc4f0a8f5f9330f3e1497ca459bc644f555794ea265"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rocket/fin_right.json"
+hash = "618b9676776af7060ec8eaaa66b670992caa18af9086eab345ec28101c934b51"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rocket/hull_1.json"
+hash = "1c39449b26c02b8660876b477018ba7813f729d6e08f1748dad91797a43e35e4"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rocket/hull_2.json"
+hash = "e9400b3440bbbc3fe125d710229500d51b528abc907423b538c18611c1fbb9a6"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rocket/hull_3.json"
+hash = "a9e0b4346907a2da5c04015207f48d16f0193a570fd8eacdd37cb7ff91063bc0"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rocket/hull_4.json"
+hash = "926861a68d72703d37407925e43e8fbe0d932ffcb5c2fab54bf3a49c3a6af436"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rocket/legs.json"
+hash = "78c3b048c9a92db4160968185b19c0c838d99c8cc4e04ce11e4763eab7a66e3a"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rocket/nose.json"
+hash = "00e4566a6f7fe2fb04e7f24f39f1ab856d606d4f237f73221629d0b65de69318"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rocket/ship_white.mtl"
+hash = "ecca26d88fd1621be46e3fed1081c22a279ddb257490d3859b86a81b555c2473"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rocket/ship_white.obj"
+hash = "33913f555ae7ea838189f94e5e47b1382aaec32836893f870115933cbded2137"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rocket/tiles.json"
+hash = "ac500611d6e503215607f7b53cb71ff58ea34fd065b5e8aa6542cc579d7160ab"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rocket/whole.json"
+hash = "479f1fa7af1b5a5697b61b91aa977baa96cd2b5a5096444cec02f79defc1af9c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rocket/wing_left.json"
+hash = "61b95805529bbc2169da79def16a12f2b7a46bedc12d2c9be42dbc66830bd944"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rocket/wing_right.json"
+hash = "b8aba74aecc3b1215f20fb435fb3d2a6c1f0f8aae5b0a3a85053b78744bc1a95"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/soul_lantern_cat_half_model.json"
@@ -3253,6 +3349,10 @@ file = "kubejs/assets/egsf/textures/block/guild_upgrade_altar.png"
 hash = "d6b0b41bbad061f2a71a7bf924ee89860f42b4efa57ef5bb3b4e13a700097c1c"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/block/rocket_console.png"
+hash = "853b80910a62486dde39bf8366404fddf23d10431abf266004dfe7ce8b0939c9"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/block/transform_bench.png"
 hash = "741115d241c96257ab533d124f1555c135abf07e5f825457ec45f17b89542ee3"
 
@@ -3714,7 +3814,7 @@ hash = "f0e8ae5f1cdf71ef897c7615220cbe301d48a78fefaec3e48339ff491dc783f5"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/heat_tile.png"
-hash = "be0d8829075e329f6a82ac796fddd248e6caa620a96e83297e3a3fff0142f7fb"
+hash = "56b7146b6621912664f08d85835854644bdbdd52e7409b5a4693412173741885"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/ice_law_staff/ice_law.png"
@@ -3750,15 +3850,15 @@ hash = "d79e2e50ab520347a5233dcf84703d1def91fe2ef38d09d4020acf59067cdea3"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/incomplete_propellant_bay.png"
-hash = "d79e4346f8a846830779de2517cf1469c4ba91001ef50d7d198361b61c85ef42"
+hash = "1f8d9ce0eaad30fce6b0646edc2f7da831a1b2ddddccde219e8988dddf448ab6"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/incomplete_rocket_engine.png"
-hash = "dbe7b6a8ae0debb125f6296547c475ef0cc378e66312b168421c7c3a8191cb92"
+hash = "2e59075aa4a4e03f69a5f5284a2ae6edf3f3dc9b3626ddbbdd587f2c0ee29210"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/incomplete_rocket_hull.png"
-hash = "9531e38fa1262f7c4f9fcfbfe8430e9756a8b23aebf2583b8fe1a20d7da40376"
+hash = "3ec6c06087e36d13055d2d86f4640cf59ede712e30bdda50334c53ce167e3991"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/iron_shard.png"
@@ -3786,7 +3886,7 @@ hash = "0a6b894240112881eb9dfb62a051bfa36b8571666738efa2e36eaefa06b37cdd"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/nav_gyro.png"
-hash = "9b2a7c37747b1fe8dca295242588b9ab3563e99e1b3d5ea4160a41aebf41418b"
+hash = "01f15e7193b90113217aabac540fe28cbe1afff8fd951e66f57897384236a43e"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/npc/appraiser.png"
@@ -3922,7 +4022,7 @@ hash = "fe90200b45606b08828c954ac331c0a8800d79ea33cda8e5c0fc4f3e70b4e8a0"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/propellant_bay.png"
-hash = "f76d5f39152f94f0fe8959bee5464563ae1a5b9fd66c9eac9a20e94035d88a43"
+hash = "0b79f3e7c6b748870e9bccaa2849fbba5cb453681b086e495bab33638a36d2dd"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/prowler_feeder.png"
@@ -3953,16 +4053,20 @@ file = "kubejs/assets/egsf/textures/item/road_stake.png"
 hash = "a40c4351dc47c9f5a1110373b0ea5ae5a0c89b9f0098760f0b1c4e870ae68b2c"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/rocket/ship_white.png"
+hash = "d0d20f19628aa4497b3460cd25f14e50b6d3fcd9c3581a134aa6e0d7a678fa98"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/rocket_engine.png"
-hash = "15406605aa8cef1a36a5dc6fa33bda675bd25fb50fc97eeca38925166cd26506"
+hash = "7e850a584b83bae621f159e5fdfce3766ff28c52a2dc43d878da11a05060de11"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/rocket_hull.png"
-hash = "52fb664e3b95408c62f03a35ebe17222afd5a28c8c6a97764de49615d36c3e1e"
+hash = "2255e12d39d009ca2cff917b16354e05ae4700711afae37014243dd50d438ad1"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/rune_circuit.png"
-hash = "b9728636aa342e4b27528e409080686571d79362962c88204d9a868e18d0c498"
+hash = "f4f601d67028f1dc7010b666987ffeefbef5f9607870a24f4bc0c2a8119cf8bc"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/shelf_seal_abyss.png"
@@ -4079,6 +4183,10 @@ hash = "86da5a115292ec90f419d08453fcf303467a424d8b1fe8aaaa56821de8a2e7b3"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/thunder_law_staff/thunder_law_light.png"
 hash = "58fb4fc1f3702a691fc5992da0526c2f337ff1fc3d65e1a32de78eee3c4fd132"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/tier_1_rocket.png"
+hash = "604412056bc1b09b5d980fb2e745538abe0481b952d397586e757752003d8faf"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/vanguard_tower_c.png"
@@ -5151,6 +5259,10 @@ hash = "4f86fbd20401f4fa221c4e007982170fec005f1d7e57b080d7e4c81ac1b6a6b8"
 [[files]]
 file = "kubejs/client_scripts/eg_repair_bench_scene.js"
 hash = "82b9ca42f69ca6269a64e7dac1e6a565fa4032b61dc1232f7d454dd83ee488a7"
+
+[[files]]
+file = "kubejs/client_scripts/eg_rocket_stand.js"
+hash = "d93ed54602b2cfcaefdc60ec69ae8a05388c0e583303bdc387ebf5373c530aa8"
 
 [[files]]
 file = "kubejs/client_scripts/eg_shop_scene.js"
@@ -6946,7 +7058,11 @@ hash = "7c73730992b9aac5c181fcb427764f2a3be5bbd8624986d30ba169fd8a5fb163"
 
 [[files]]
 file = "kubejs/server_scripts/eg_rocket_parts.js"
-hash = "22e66c9f781544cf2d86801c78a31ac58b4f9d24644277a4dea5cb59d51426b9"
+hash = "5d428c7ee59fab020f68ac2af70b875de5f17cc77b7d06f81d64cc41db5e3bc9"
+
+[[files]]
+file = "kubejs/server_scripts/eg_rocket_stand.js"
+hash = "7f1ee86cc5fdbfbf1d64468f52360a2540942454724a78df93d69e39f37071db"
 
 [[files]]
 file = "kubejs/server_scripts/eg_scroll_training.js"
@@ -7199,6 +7315,10 @@ hash = "c1d46ac340d9bc8ff7218f9ecf056c5e79eb853f256ac55d4ba4524649d7002e"
 [[files]]
 file = "kubejs/startup_scripts/eg_rocket_parts.js"
 hash = "278316ccc56e71e90157b2dee26f8647202d6862ffc9d74f5ff92371e0696984"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_rocket_stand.js"
+hash = "942e1f4f8d409dec7c0a4974026594252f9809fcc373d051ae6ed6ecafe04101"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_shelf_seals.js"

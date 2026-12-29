@@ -1,0 +1,34 @@
+{
+ "loader": "forge:obj",
+ "model": "egsf:models/item/rocket/ship_white.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:solid",
+ "transform": {
+  "translation": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "textures": {
+  "particle": "egsf:item/rocket/ship_white"
+ },
+ "visibility": {
+  "legs": false,
+  "engine": true,
+  "hull_1": true,
+  "bay_rp1": false,
+  "bay_lox": false,
+  "hull_2": true,
+  "hull_3": true,
+  "hull_4": true,
+  "circuit": true,
+  "tiles": true,
+  "nose": true,
+  "wing_right": true,
+  "fin_right": true,
+  "wing_left": true,
+  "fin_left": true
+ }
+}

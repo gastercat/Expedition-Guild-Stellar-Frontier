@@ -128,11 +128,11 @@ class Mesh:
             self.lathe([(.22, 0), (.16, .16), (0, .16)], bolts, 6, Q @ np.array([x, y + h, z]), Q @ rx(-90))
 
 
-def painted(parts, groups, colours, lit=(), density=7, warm=(), scale=1, same={}, near=.22, spill=SPILL, width=1024, gloss=0, spark=.06):
+def painted(parts, groups, colours, lit=(), density=7, warm=(), scale=1, same={}, near=.22, spill=SPILL, width=1024, gloss=0, spark=.06, shine=None):
     """parts: name to Mesh. groups: names that never move against each other;
     shade is only baked within one. same: a part that is a turned copy of
     another, and which; it shares that one's paint. scale: blocks per unit.
-    warm, spill, width, gloss, spark: see mesh_paint.paint.
+    warm, spill, width, gloss, spark, shine: see mesh_paint.paint.
     Returns the texture, and per part its visible faces: (corners in blocks,
     normal, colour, uv, which of NIGHT)."""
     first, faces = {}, []
@@ -140,7 +140,7 @@ def painted(parts, groups, colours, lit=(), density=7, warm=(), scale=1, same={}
         first[n] = len(faces)
         faces += [(q * scale, normal, mat) for q, normal, mat in parts[n].faces]
     spans = [[i for n in group for i in range(first[n], first[n] + len(parts[n].faces))] for group in groups]
-    picture, uv, lamps = paint(faces, spans, colours, lit, density, warm, spill, width, gloss, spark)
+    picture, uv, lamps = paint(faces, spans, colours, lit, density, warm, spill, width, gloss, spark, shine)
     out = {}
     for n, mesh in parts.items():
         at = first[same.get(n, n)]
@@ -155,12 +155,29 @@ def lifted(normal, lift):
     return n / max(np.linalg.norm(n), 1e-6)
 
 
-def write_obj(folder, file, picture, parts, still, by='obj_model.py', night=NIGHT, lift=0):
+def rounded(parts, crease):
+    """For each corner the mean of the faces that meet there at less than crease degrees, so light runs over an edge."""
+    meet = {}
+    for faces in parts.values():
+        for points, normal, *_ in faces:
+            size = np.linalg.norm(np.cross(points[2] - points[0], points[3] - points[1])) + 1e-9
+            for k in points:
+                meet.setdefault(tuple(np.round(k, 3)), []).append((np.array(normal, float), size))
+    flat = cos(radians(crease))
+
+    def at(point, normal):
+        near = sum((n * size for n, size in meet[tuple(np.round(point, 3))] if n @ normal > flat), np.zeros(3))
+        return near / np.linalg.norm(near)
+    return at
+
+
+def write_obj(folder, file, picture, parts, still, by='obj_model.py', night=NIGHT, lift=0, crease=0):
     """Three materials on one texture, after NIGHT. The game reads Ka as light of
     its own. It still darkens a face that looks away from the sky, so a glowing
     face says it looks up; on a part that is not still, along the z axis. A part
     that turns round an upright axis counts as still. lift: how far every other
-    face leans towards the sky, for something white: upright faces only get 74 %."""
+    face leans towards the sky, for something white: upright faces only get 74 %.
+    crease: edges flatter than so many degrees are rounded off in the light."""
     from PIL import Image
     folder.mkdir(parents=True, exist_ok=True)
     lines = [f'# Written by scripts/art/{by}. Do not edit.', f'mtllib {file}.mtl', 'vn 0 1 0', 'vn 0 0 1']
@@ -172,6 +189,7 @@ def write_obj(folder, file, picture, parts, still, by='obj_model.py', night=NIGH
             lines.append(f'{kind} {key}')
         return index[kind][key]
 
+    soft = rounded(parts, crease) if crease else None
     for name, faces in parts.items():
         lines.append(f'o {name}')
         for level in night:
@@ -183,8 +201,9 @@ def write_obj(folder, file, picture, parts, still, by='obj_model.py', night=NIGH
                 if np.cross(points[keep[1]] - points[keep[0]], points[keep[2]] - points[keep[0]]) @ normal < 0:      # counter-clockwise from outside
                     keep = keep[::-1]
                 ids = []
-                lean = number('vn', ' '.join(f'{k:.3f}' for k in lifted(normal, lift) + 0.).replace('-0.000', '0.000')) if lift and level != 'glow' else None
                 for i in keep:
+                    n = soft(points[i], normal) if soft else normal
+                    lean = number('vn', ' '.join(f'{k:.3f}' for k in lifted(n, lift) + 0.).replace('-0.000', '0.000')) if (lift or soft) and level != 'glow' else None
                     v = number('v', ' '.join(f'{k:.4f}' for k in points[i] + 0.).replace('-0.0000', '0.0000'))
                     t = number('vt', f'{uv[i][0]:.5f} {1 - uv[i][1]:.5f}')
                     ids.append(f'{v}/{t}' + (f'/{1 if name in still else 2}' if level == 'glow' else f'/{lean}' if lean else ''))
