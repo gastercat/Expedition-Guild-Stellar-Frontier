@@ -149,7 +149,7 @@ function moTell(player, place) {
   if (far < MO_NEAR) {
     if (!player.getTags().contains(MO_FOUND)) {
       player.addTag(MO_FOUND)
-      player.tell('§b[星界局] 星音：「……你站著的地方，跟紙帶上的一樣。訊號就是從這裡出來的。」')
+      asSay(player, 'heard', '……你站著的地方，跟紙帶上的一樣。訊號就是從這裡出來的。')   // eg_astral_comms.js
     }
     return
   }
@@ -157,7 +157,7 @@ function moTell(player, place) {
   if (moTold[id] || far < MO_NEAR * 2) return
   moTold[id] = true
   const way = MO_WAYS[(Math.round(Math.atan2(-dx, dz) / 0.7853982) + 8) % 8]
-  player.tell(`§b[星界局] 星音：「聽得很清楚。訊號在你的${way}邊，大概 ${Math.round(far / 10) * 10} 格。座標 X ${place.cx * 16 + 48}、Z ${place.cz * 16 + 48}，我唸兩次。……還是抄下來比較好。」`)
+  asSay(player, '', `聽得很清楚。訊號在你的${way}邊，大概 ${Math.round(far / 10) * 10} 格。座標 X ${place.cx * 16 + 48}、Z ${place.cz * 16 + 48}，我唸兩次。……還是抄下來比較好。`)
 }
 
 function moTick(server) {

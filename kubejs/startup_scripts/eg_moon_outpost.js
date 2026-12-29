@@ -42,6 +42,14 @@ global.EG_OUTPOST_NEEDS = [
   { item: 'minecraft:potato', name: '馬鈴薯', count: 16 }
 ]
 global.EG_OUTPOST_POWER = 100000
+// Grade D, the alarm tower (proposed 2026-12-30, agreed the same day).
+global.EG_OUTPOST_NEEDS_D = [
+  { item: 'ad_astra:desh_ingot', name: 'Desh 錠', count: 32 },
+  { item: 'minecraft:redstone_block', name: '紅石磚', count: 16 },
+  { item: 'create:precision_mechanism', name: '精密構件', count: 2 },
+  { item: 'minecraft:bell', name: '鐘', count: 1 }
+]
+global.EG_OUTPOST_POWER_D = 50000
 
 // The terminal has three looks (scripts/art/build_outpost_things.py): off, waiting (lit) and
 // ready to start (lit and powered). States of the block, as for the lid of eg_rocket_stand.js.
@@ -58,10 +66,25 @@ function otTerminalStates() {
   return { variants: variants }
 }
 
+// The alarm tower (scripts/art/build_alarm.py): cyan, and red while the outpost is attacked. These
+// are only what stands still, the rest is drawn by client_scripts/eg_moon_alarm.js.
+function otBellStates() {
+  const variants = {}
+  ;['north', 'east', 'south', 'west'].forEach((side, i) => {
+    variants[`facing=${side},powered=false`] = { model: 'egsf:block/alarm_bell_calm', y: 90 * i }
+    variants[`facing=${side},powered=true`] = { model: 'egsf:block/alarm_bell_red', y: 90 * i }
+  })
+  return { variants: variants }
+}
+
 StartupEvents.registry('block', event => {
   const terminal = event.create('egsf:repair_terminal', 'cardinal').soundType('metal').unbreakable().noDrops().model('egsf:block/repair_terminal_off_model').renderType('solid').box(0.5, 0, 0.5, 15.5, 20, 15.5).notSolid().lightLevel(0.4)
     .property(OT_STATES.LIT).property(OT_STATES.POWERED).defaultState(state => state.set(OT_STATES.LIT, false).set(OT_STATES.POWERED, false))
   terminal.blockstateJson = otTerminalStates()
+  const bell = event.create('egsf:alarm_bell', 'cardinal').soundType('metal').unbreakable().noDrops().model('egsf:item/alarm_bell').renderType('solid').box(0.5, 0, 0.5, 15.5, 22, 15.5).notSolid().lightLevel(0.4).property(OT_STATES.POWERED).defaultState(state => state.set(OT_STATES.POWERED, false))
+  bell.blockstateJson = otBellStates()
+  const lamp = event.create('egsf:alarm_beacon').soundType('metal').unbreakable().noDrops().model('egsf:item/alarm_beacon').renderType('solid').box(1, 0, 1, 15, 20, 15).notSolid().lightLevel(0.8).property(OT_STATES.POWERED).defaultState(state => state.set(OT_STATES.POWERED, false))
+  lamp.blockstateJson = { variants: { 'powered=false': { model: 'egsf:block/alarm_beacon_calm' }, 'powered=true': { model: 'egsf:block/alarm_beacon_red' } } }
   event.create('egsf:harvest_basket', 'cardinal').soundType('metal').unbreakable().noDrops().model('egsf:block/harvest_basket_model').renderType('solid').box(1, 0, 1, 15, 12, 15).notSolid()
 })
 
