@@ -741,6 +741,152 @@
 		title: "不用火藥的加農炮"
 		x: 16.0d
 		y: -3.6d
+	}, {
+		dependencies: ["7710000000000019"]
+		description: ["星音把一本筆記推過來。封面有點舊，角角磨得很亮。", "", "「警報塔修好之後，我聽得到更遠的地方了。有一段訊號，&6畫出來是星星的形狀&r。我照著連，它就亮了。」", "", "她想了一下。「你們帶上來的那些，火、弓、罐子，本來就是地球借的。&6這裡有自己的，只是要自己連&r。怎麼做都寫在裡面。字有點擠，抱歉。」", "", "&6每人一本筆記、一支秘儀之杖，每隊一台星盤台&r。右鍵翻開筆記。"]
+		icon: "egsf:stellar_rites"
+		id: "7710000000000031"
+		rewards: [{
+			id: "7730000000000131"
+			item: "egsf:stellar_rites"
+			type: "item"
+		}, {
+			id: "7730000000000132"
+			item: "egsf:rite_wand"
+			type: "item"
+		}, {
+			id: "7730000000000133"
+			item: "egsf:astral_table"
+			team_reward: true
+			type: "item"
+		}, {
+			id: "7730000000000134"
+			type: "xp_levels"
+			xp_levels: 5
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "7720000000000131"
+			title: "收下筆記"
+			type: "checkmark"
+		}]
+		title: "字有點擠的筆記"
+		x: 14.0d
+		y: -10.8d
+	}, {
+		dependencies: ["7710000000000031"]
+		description: ["祭壇要蓋在&6看得到天空&r的地方，前哨站裡面不行，外面自己的地才放得下。", "", "先放一塊&6座磚&r，再把星盤台放上去，缺的方塊會浮出影子，照著補滿 42 塊就好。材料大多是月石，配方在筆記裡。懶得蓋的話，星際列印機也印得出來。", "", "蓋完會亮。星音說，亮的那一下，她那邊的雜音會停兩秒。"]
+		icon: "egsf:astral_table"
+		id: "7710000000000032"
+		rewards: [{
+			id: "7730000000000135"
+			type: "xp_levels"
+			xp_levels: 10
+		}, {
+			count: 8
+			id: "7730000000000136"
+			item: "minecraft:amethyst_shard"
+			team_reward: true
+			type: "item"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "7720000000000132"
+			stage: "eg.rites.altar"
+			title: "蓋好星盤祭壇"
+			type: "gamestage"
+		}]
+		title: "蓋一座看星星的地方"
+		x: 14.0d
+		y: -12.6d
+	}, {
+		dependencies: ["7710000000000032"]
+		description: ["老師傅看完筆記，把它還給你。「火會熄，是因為吃空氣。這上面畫的不吃。」", "", "把你的變形神兵放上祭壇，照筆記的&6星火&r連起來，哪個型態都可以。之後沒有空氣也燒得起來，火是青色的，跟地球上的一樣痛。砍出來的共鳴還在，不用二選一。", "", "附魔和寶石都不會少。他特別問過了。"]
+		hide_dependency_lines: true
+		icon: "egsf:triform_banner"
+		id: "7710000000000033"
+		rewards: [{
+			id: "7730000000000137"
+			type: "xp_levels"
+			xp_levels: 10
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "7720000000000133"
+			stage: "eg.class.vanguard"
+			title: "公會認證：前鋒"
+			type: "gamestage"
+		}, {
+			id: "7720000000000134"
+			stage: "eg.rite.flame"
+			title: "連好星火"
+			type: "gamestage"
+		}]
+		title: "鍛造部：不吃空氣的火"
+		x: 12.6d
+		y: -14.2d
+	}, {
+		dependencies: ["7710000000000032"]
+		description: ["槍匠承認那把弓是趕出來的。「三天能做到那樣，我已經很滿意了。你要更好的，就拿去讓星星修。」", "", "放上祭壇，照筆記的&6弓&r連起來。傷害會更高，箭也會&6多穿過一隻怪&r，請讓牠們排好隊。", "", "火藥槍在外面還是打不響，這件事他還在想辦法。"]
+		hide_dependency_lines: true
+		icon: "egsf:lunar_bow"
+		id: "7710000000000034"
+		rewards: [{
+			id: "7730000000000138"
+			type: "xp_levels"
+			xp_levels: 10
+		}, {
+			count: 64
+			id: "7730000000000139"
+			item: "minecraft:arrow"
+			type: "item"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "7720000000000135"
+			stage: "eg.class.gunner"
+			title: "公會認證：銃士"
+			type: "gamestage"
+		}, {
+			id: "7720000000000136"
+			stage: "eg.rite.bow"
+			title: "連好弓"
+			type: "gamestage"
+		}]
+		title: "軍械部：讓星星修"
+		x: 14.0d
+		y: -14.6d
+	}, {
+		dependencies: ["7710000000000032"]
+		description: ["院長這次只有一點要說明：魔力從地面來，&6星光從上面來，兩個都可以用&r。他說完自己停了一下，好像還想湊到第三點。", "", "把魔力電池放上祭壇，照筆記的&6電池&r連起來。帶在身上，在外面魔力也會自己回來；站在天空下，罐子還會自己慢慢充。", "", "一樣請不要打開看。這次是真的會亮。"]
+		hide_dependency_lines: true
+		icon: "egsf:mana_battery"
+		id: "7710000000000035"
+		rewards: [{
+			id: "773000000000013A"
+			type: "xp_levels"
+			xp_levels: 10
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "7720000000000137"
+			stage: "eg.class.arcanist"
+			title: "公會認證：奧術師"
+			type: "gamestage"
+		}, {
+			id: "7720000000000138"
+			stage: "eg.rite.battery"
+			title: "連好電池"
+			type: "gamestage"
+		}]
+		title: "奧術院：從上面來的"
+		x: 15.4d
+		y: -14.2d
 	}]
 	title: "第 7 章：月球上有人在回話"
 }

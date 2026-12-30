@@ -1,0 +1,22 @@
+{
+  "name": "星圖：星火",
+  "icon": "egsf:triform_banner",
+  "category": "patchouli:rites",
+  "sortnum": 5,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "egsf:textures/gui/rites/flame.png"
+      ],
+      "border": false,
+      "text": "七顆星，像一團火。武器在火心。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "要放的東西",
+      "text": "$(#5CE1E6)✦$() 變形神兵 1（哪個型態都行）$(br)$(#5CE1E6)✦$() Desh 錠 3$(br)$(#5CE1E6)✦$() 烈焰粉 2$(br)$(#5CE1E6)✦$() 奧術精華 1$(br2)火要空氣，星星不用。之後在外面插旗會燒、鎖鏈也點得著，火是$(thing)青色$()的。$(br2)切換型態不會不見，附魔也在。"
+    }
+  ]
+}

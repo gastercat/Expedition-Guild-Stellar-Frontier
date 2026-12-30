@@ -187,6 +187,7 @@ function rtUse(player, block) {
   const wand = String(held.id) === RT_WAND
   if (player.isShiftKeyDown() && (wand || held.isEmpty())) return rtBack(player, server, key, altar)
   if (lacks > 0) return rtPlanFor(player, at, lacks, server, key, altar)
+  player.addTag('eg.rites.altar')                      // for the quest: one that others have built counts too
   if (wand) rtAsk(player, server, key, at, altar)
   else if (held.isEmpty()) rtSay(player, altar.items.length > 0 ? '拿秘儀之杖點一下，星星才會升起來' : '把材料一樣一樣放上來，再用秘儀之杖點一下')
   else rtLay(player, server, key, at, altar, held)
@@ -218,12 +219,14 @@ function rtBack(player, server, key, altar) {
   rtTell(server, key, altar)
 }
 
+function rtIs(id, want) { return want.endsWith('*') ? id.startsWith(want.slice(0, -1)) : id === want }
+
 // Which thing is which star, or null when they are not just what the chart needs.
 function rtOrder(chart, items) {
   if (items.length !== chart.stars.length) return null
   const left = items.map((kept, i) => i)
   const order = chart.stars.map(star => {
-    const n = left.findIndex(i => items[i].id === star[2])
+    const n = left.findIndex(i => rtIs(items[i].id, star[2]))
     return n < 0 ? -1 : left.splice(n, 1)[0]
   })
   return order.indexOf(-1) < 0 && (!chart.fits || chart.fits(rtStack(items[order[chart.base]]))) ? order : null

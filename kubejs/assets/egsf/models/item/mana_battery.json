@@ -15,6 +15,27 @@
     "egsf:mana": 0.6
    },
    "model": "egsf:item/mana_battery_full"
+  },
+  {
+   "predicate": {
+    "egsf:star": 1,
+    "egsf:mana": 0
+   },
+   "model": "egsf:item/star_battery_empty"
+  },
+  {
+   "predicate": {
+    "egsf:star": 1,
+    "egsf:mana": 0.02
+   },
+   "model": "egsf:item/star_battery_half"
+  },
+  {
+   "predicate": {
+    "egsf:star": 1,
+    "egsf:mana": 0.6
+   },
+   "model": "egsf:item/star_battery_full"
   }
  ]
 }

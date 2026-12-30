@@ -1,0 +1,22 @@
+{
+  "name": "星圖：電池",
+  "icon": "egsf:mana_battery",
+  "category": "patchouli:rites",
+  "sortnum": 6,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "egsf:textures/gui/rites/battery.png"
+      ],
+      "border": false,
+      "text": "六顆星。電池在正中間。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "要放的東西",
+      "text": "$(#5CE1E6)✦$() 魔力電池 1$(br)$(#5CE1E6)✦$() Desh 錠 2$(br)$(#5CE1E6)✦$() 紫水晶碎片 2$(br)$(#5CE1E6)✦$() 奧術精華 1$(br2)帶在身上，在外面魔力也會$(thing)自己回來$()。站在天空下，它會自己慢慢充。$(br2)罐子裡真的有一顆星。小小的。"
+    }
+  ]
+}

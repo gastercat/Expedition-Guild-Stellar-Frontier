@@ -9,7 +9,8 @@
 // - egsf:mana_battery, how much is in it is in its NBT (EgMana).
 // - egsf:mana_beacon stands in the hall of the outpost (scripts/build_moon_outpost.py).
 //
-// Models: scripts/art/build_lost_power.py. The battery's own model shows how full it is (egsf:mana).
+// Models: scripts/art/build_lost_power.py. The battery's own model shows how full it is (egsf:mana), and
+// egsf:star whether it was joined at the altar of the Stellar Rites.
 //
 // Sources: GunShootEvent (tacz-forge-1.20.1-1.2.0-hotfix, javap; probed 2026-12-30), BowItem
 // (Minecraft 1.20.1) through createCustom as in eg_star_printer.js, modelProperties as in
@@ -48,6 +49,7 @@ function lqPull(stack, entity) {
 ItemEvents.modelProperties(event => {
   event.register(global.EG_LUNAR_BOW, 'minecraft:pull', (stack, level, entity, seed) => lqPull(stack, entity))
   event.register(global.EG_LUNAR_BOW, 'minecraft:pulling', (stack, level, entity, seed) => entity && entity.isUsingItem() && entity.getUseItem() === stack ? 1 : 0)
+  ;[global.EG_LUNAR_BOW, global.EG_BATTERY.id].forEach(id => event.register(id, 'egsf:star', (stack, level, entity, seed) => stack.nbt && stack.nbt.getBoolean('EgStar') ? 1 : 0))
   event.register(global.EG_BATTERY.id, 'egsf:mana', (stack, level, entity, seed) => lqMana(stack) / global.EG_BATTERY.holds)
 })
 

@@ -122,7 +122,7 @@ hash = "996028b03e1e95a696d16c3fd56afb3204c676c9f55eff28cb83cfd4bf636d81"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
-hash = "1a557bb210c6bd0294ec93b83e08bfe9f88636b11be4bec8b5c16f1bdd118f15"
+hash = "1565669c96104071ebf556d9b6550741e36ada59190be6682ad97b8dc605656e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/8.snbt"
@@ -1530,7 +1530,7 @@ hash = "840b66aa5eb23071b7ff843ab1bc6e482d8ebf5f6daa51a2113a640237bb160b"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/lunar_bow.json"
-hash = "3a40eb9906c002839035f4cba875ff451783849f9e7bd23f225ca1949916fd72"
+hash = "45ae2c86e2d8e2ab840932c1763370a98caa21c7b5674306f3757539baeae961"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/lunar_bow/0.json"
@@ -1623,6 +1623,98 @@ hash = "ae897ee92a063c7669a5c1a757a7795935f63207554da65593fb546fb17f48a8"
 [[files]]
 file = "kubejs/assets/egsf/models/item/lunar_bow/lunar_bow.mtl"
 hash = "7a2aa230be2fdef84e4bb79d3dbd492c6b85b2b195d4fc0ad8e6612cda837bc0"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star.mtl"
+hash = "b003dc183bae7cf246ed97964dcfca1182062af45d83ecf8d15c24838d7f691f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_0.json"
+hash = "db3a03cc38b60979f787bb7b5f311bec79f7e2c23949f8b64cb9d39574401d24"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_0.obj"
+hash = "121160fc02329351351a3638ddeec89d24db59c444a10d4209596de066c2b203"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_1.json"
+hash = "03f10914c5d963239633743496ce2da721d55dfc2fddd8a80f78ac949cbcc2bf"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_1.obj"
+hash = "121160fc02329351351a3638ddeec89d24db59c444a10d4209596de066c2b203"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_10.json"
+hash = "a2652f3e422bb345ad0d7e55b3648977a6e8780cb96d576c45977442aae0ceb3"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_10.obj"
+hash = "765e1876d4d722e7dc52df950de79f0a53dcaec8b0f1f0ebc6e9605eefec110e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_2.json"
+hash = "cd41f99b0181fd7b815f3f0245debcaa26c9d80bae1578496fade3a75f9f7dd5"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_2.obj"
+hash = "121160fc02329351351a3638ddeec89d24db59c444a10d4209596de066c2b203"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_3.json"
+hash = "9f80b50730a8042cdf54d28b3c8b59c43473a3623e7bb1e4ffcaa612f7a360cf"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_3.obj"
+hash = "386b5588113476d3ca9aabf9cf0df388ef182bcba3e211735c77da1251d588ef"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_4.json"
+hash = "24683c0a83f22abf3a63c42579ddb927f6caebf5486a01fcada9ba194255aa3d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_4.obj"
+hash = "fc39d6056f04c1da6e63969e2a2a234b89f6c8dcdf754f37ed5c308a4b4c6bfc"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_5.json"
+hash = "a67343908bfc36b7da69fd9e5eca581f1c67d491fcd5e24034da32430651cf1a"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_5.obj"
+hash = "bb27cc9ebc4c438f8285cbbcd5fd8bd4f884aa353f766c5d7ff50a96b0ef736c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_6.json"
+hash = "a21d104b1bc37aecb730953937fc1ebf94c03f6752164136807df4739a7bfd2f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_6.obj"
+hash = "6394843d8dcbc58cb25ab4c779faa9912c1d2829679b5e08b69955d2656f262b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_7.json"
+hash = "44a80542734e77b24a8329f991b569700865f7acbce3d2a48effcf6b69807926"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_7.obj"
+hash = "a54b6e34669b0525a8dd9ebb1cd972add952bef006730cfc66f7c7b21e347fb1"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_8.json"
+hash = "d0d5fe801bf7a9031b81e2ca4331047cbf711433dd164cded81a40bdd3fce8a5"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_8.obj"
+hash = "1bd7652f05e6d0e0dfc010ca758269dea8a8831a6855d034cf892b24b69ced0f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_9.json"
+hash = "0a7d503bd1567f737bd4e2d025fb564bbba79ea70a031101d9d56c675856c4e3"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/lunar_bow/star_9.obj"
+hash = "4fd52fdd312de4d4deaf25657536b406bfcf9c17934782bf98cbe197e4cd136c"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/alarm_beacon_calm.mtl"
@@ -2034,7 +2126,7 @@ hash = "68a8ba324b0efd15beeca007dda922f34d7aa0e6a19d49006e1aad1afa91e49c"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/mana_battery.json"
-hash = "13d2046bf659052c0b9efd8e43ad86f5ce236048ae5ff3a732478575d2b7d2b0"
+hash = "79ffc32f5682229c553f1934eacc5a3ce0e05d26096ebb74a85acbd9d1e41d51"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/mana_battery_full.json"
@@ -2659,6 +2751,18 @@ hash = "09d7b756cd06109f2e8ab7c5354daad236ea08d268f08719b59a03994f0a8e24"
 [[files]]
 file = "kubejs/assets/egsf/models/item/soul_lantern_model.json"
 hash = "f5d2cb1c3d143f47897daf4155476b54d3cb3ff66e0fd7c1e0a46496e6518b64"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/star_battery_empty.json"
+hash = "1280c6ee4cb8ff133d3e46e5ff66441b97a565d3c5c532e712876fb43dc4a21d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/star_battery_full.json"
+hash = "e5b28363b8d195f9a31e2be4808778e9ab17c72b51a25b83309809d2f35aeb86"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/star_battery_half.json"
+hash = "28283a0aad47a2cf0d40116e7ee34903123bd949b14815e3a5e9c002c7644015"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/star_law_staff/crystal.json"
@@ -4565,6 +4669,10 @@ file = "kubejs/assets/egsf/textures/gui/guild_radio.png"
 hash = "74dd87cf6b879409cac48cd6cf8aa900a7e7eac82bec9530b576dbaa2742638b"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/gui/rites/battery.png"
+hash = "cd2c0eaf1b2b4b5a1c9611279e97b79a09b18b66584d4ed5dbe7f1b4451fae17"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/gui/rites/book.png"
 hash = "840d5472f77fba003e4e33fa5ee609f5088d6b080db984cfe4f41cacea3b8594"
 
@@ -4579,6 +4687,10 @@ hash = "b3ed8b36bcc0dd7c1eb820e24999dc0ba0c3f6345339386d771ad4de1a25a213"
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/rites/empty.png"
 hash = "45cf653caadad3fd115cdd33e453a8595bf9cc6231ffac782597009caa296127"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/gui/rites/flame.png"
+hash = "c6a960c950deaa2a3543e79879643d1a71cae4c605748db6fa5c35385f99ecdb"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/rites/recipes.png"
@@ -4985,6 +5097,10 @@ file = "kubejs/assets/egsf/textures/item/lunar_bow_icon.png"
 hash = "4d4f6f52a1eb8482e5efbb221c5659ec4019986d7150656487c16724820504c6"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/lunar_bow_star.png"
+hash = "0e49d41edc139a3d678ff81253edf468a87f48f0b546829167895042b06020b4"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/machine/alarm_beacon_calm.png"
 hash = "3e66ce1b12eaba82c98934558e6576c978e073f776e24615f6172bdf9e5c84fe"
 
@@ -5363,6 +5479,22 @@ hash = "a13695c99e26d22baef4caa3fa7283578b579f861f346c153499ca66a99aa0f1"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/soulfire_ember.png"
 hash = "e04c43369c3c1156356b8eb8123a0287e68ed0ac32baa8487e83434ab5d5c5c0"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/star_battery_empty.png"
+hash = "6073c32101b71ddc4565dbc62f072b0e4251abb6d7ea17f431bbf9756fc5165e"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/star_battery_full.png"
+hash = "9c758c7153fc63502d37208201a1c671cfe3263860b486c6dd44556ad9123594"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/star_battery_half.png"
+hash = "36e37d11669705e6cfbce65c724ce3e089850275033139491428561007d3e8c7"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/star_bow_icon.png"
+hash = "d6656784dc555f81201bcd3315ba9a7adc6e3232f688bf04c7a5fb69e7fe993d"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/star_coin.png"
@@ -6530,7 +6662,7 @@ hash = "16aa9248a67e3c6e410b6f7302a38866090469fabd8e53ebdfa4af3f3b70332b"
 
 [[files]]
 file = "kubejs/client_scripts/eg_lost_power.js"
-hash = "ab8347f37836140bf4edd9f58f1d24be5718e68c2fb8402aa7df92e673d58e06"
+hash = "c7f1b36f83fcc4ff4d227f84b064e41c7cf41cbdf5aa6d76b2a28ceeb64deade"
 
 [[files]]
 file = "kubejs/client_scripts/eg_mana_beacon.js"
@@ -8374,7 +8506,7 @@ hash = "dd9dbd364686bec15c9cd5efb99664fe5df6e23e370430a479be6dd4345cbad8"
 
 [[files]]
 file = "kubejs/server_scripts/eg_lost_power.js"
-hash = "129de6885aaa5936eaf75105edd043d2788290a1c52b9ebb95504109ccbc1a3a"
+hash = "c414fcb76ac8238a2aaa1547f3ac56311c8c25024a09bb5a5a7e8134b1ad6492"
 
 [[files]]
 file = "kubejs/server_scripts/eg_maid_combat.js"
@@ -8474,11 +8606,11 @@ hash = "d22a5b6c0331184cc66c9baf07a370183dba2bba20953f7b8b47a7de6dc1f561"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stellar_rites.js"
-hash = "fb2dfe0acb28313c4f4b6e392252f6f8ce7da48cb7ae39ae388a7a5ba98f6bc2"
+hash = "f643ee48309cbb19567790f5bdab33c72c364a6a965b7ba19892ea9c67ce0237"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stellar_rites_list.js"
-hash = "3a53d4a9b5bf7d87a99009f4cd76e3ed5f71c6361c7139f3f490b48f9d577b2a"
+hash = "48e87b82589e213eb99ee76f17f35f2b25f8d2e57eb282fabcf57eafb2555d8b"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stolen_arms.js"
@@ -8534,7 +8666,7 @@ hash = "363c59e67f661380742e985e49ba3ff5855cd9a80b28ca910f31eb44b8fb6903"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_forms_skills.js"
-hash = "89cb2c462ab101b5eec389ac86dca37d54b8fbb394d973eb2100db5be296241a"
+hash = "d0780f683800ec475207b5bacf875b5500d7ccb7e14ffd4f13a4bd1cc741e634"
 
 [[files]]
 file = "kubejs/server_scripts/eg_vanguard_war_cry.js"
@@ -8674,7 +8806,7 @@ hash = "917a985ceb252927e2d88db2d2851bad43c2dd54ef050727f200bb4db88b0295"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_lost_power.js"
-hash = "501f8f5f4ec8f525583aebc5acb6debc65289a102e3fa893503b4c8b53e82ab7"
+hash = "2b02eef9ab2e1889376caaa1c2de869f64a25602456b7f0f4218d98503704664"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_moon_defence.js"
@@ -9439,6 +9571,10 @@ file = "patchouli_books/stellar_rites/en_us/entries/altar.json"
 hash = "b9ee2cadeb91cee1e37e16bac41f66c923c20ccbfd2ae9087df94dea7fecebac"
 
 [[files]]
+file = "patchouli_books/stellar_rites/en_us/entries/battery.json"
+hash = "9bbcc17b1dc0165f29617e7d0eddd54cb9ece6c22b6dfe81fe3c251724482841"
+
+[[files]]
 file = "patchouli_books/stellar_rites/en_us/entries/bottle.json"
 hash = "85d63999bfc6424dc2562d15a38dd455f512381b4b13610351ab369bde7b948b"
 
@@ -9447,12 +9583,16 @@ file = "patchouli_books/stellar_rites/en_us/entries/bow.json"
 hash = "f281b21727e18f00d3d47ed7478bebd53055fa964c9a91b9bb30a93acd2ef98e"
 
 [[files]]
+file = "patchouli_books/stellar_rites/en_us/entries/flame.json"
+hash = "d1c95b2b9139759610f0b563fd88d3861e99df008b0ccc3e73c6a7228d37d945"
+
+[[files]]
 file = "patchouli_books/stellar_rites/en_us/entries/joining.json"
 hash = "710329ed88efe5b18b92635541a227baf10908c6a04dab1b5255038412d9abfb"
 
 [[files]]
 file = "patchouli_books/stellar_rites/en_us/entries/waking.json"
-hash = "67a9968199975cffc45732dd5d0957e18103e3c07cf861668772a3a0b8e764ff"
+hash = "7f450c172bb0ea6bc12e403e6adc089e33de1a5d77fb0b57fc7c1a3c4e9de2ef"
 
 [[files]]
 file = "patchouli_books/stellar_rites/en_us/entries/when.json"
