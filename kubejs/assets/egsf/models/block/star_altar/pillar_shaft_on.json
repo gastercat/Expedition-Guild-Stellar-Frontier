@@ -1,0 +1,287 @@
+{
+ "credit": "Expedition Guild, scripts/art/build_star_altar.py",
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "egsf:block/star_altar/pillar_shaft",
+  "side": "egsf:block/star_altar/pillar_shaft",
+  "top": "egsf:block/star_altar/pillar_end",
+  "bright": "egsf:block/star_altar/pillar_glow"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    4
+   ],
+   "to": [
+    14,
+    16,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#side"
+    },
+    "south": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    },
+    "up": {
+     "texture": "#top",
+     "cullface": "up"
+    },
+    "down": {
+     "texture": "#top",
+     "cullface": "down"
+    }
+   }
+  },
+  {
+   "from": [
+    1.98,
+    0,
+    4
+   ],
+   "to": [
+    14.02,
+    16,
+    12
+   ],
+   "shade": false,
+   "faces": {
+    "west": {
+     "texture": "#bright",
+     "uv": [
+      4,
+      0,
+      12,
+      16
+     ],
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15,
+      "ambient_occlusion": false
+     }
+    },
+    "east": {
+     "texture": "#bright",
+     "uv": [
+      4,
+      0,
+      12,
+      16
+     ],
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15,
+      "ambient_occlusion": false
+     }
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    0,
+    3.98
+   ],
+   "to": [
+    14,
+    16,
+    12.02
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#bright",
+     "uv": [
+      2,
+      0,
+      14,
+      16
+     ],
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15,
+      "ambient_occlusion": false
+     }
+    },
+    "south": {
+     "texture": "#bright",
+     "uv": [
+      2,
+      0,
+      14,
+      16
+     ],
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15,
+      "ambient_occlusion": false
+     }
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    0,
+    2
+   ],
+   "to": [
+    12,
+    16,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#side"
+    },
+    "south": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    },
+    "up": {
+     "texture": "#top",
+     "cullface": "up"
+    },
+    "down": {
+     "texture": "#top",
+     "cullface": "down"
+    }
+   }
+  },
+  {
+   "from": [
+    3.98,
+    0,
+    2
+   ],
+   "to": [
+    12.02,
+    16,
+    14
+   ],
+   "shade": false,
+   "faces": {
+    "west": {
+     "texture": "#bright",
+     "uv": [
+      2,
+      0,
+      14,
+      16
+     ],
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15,
+      "ambient_occlusion": false
+     }
+    },
+    "east": {
+     "texture": "#bright",
+     "uv": [
+      2,
+      0,
+      14,
+      16
+     ],
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15,
+      "ambient_occlusion": false
+     }
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    0,
+    1.98
+   ],
+   "to": [
+    12,
+    16,
+    14.02
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#bright",
+     "uv": [
+      4,
+      0,
+      12,
+      16
+     ],
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15,
+      "ambient_occlusion": false
+     }
+    },
+    "south": {
+     "texture": "#bright",
+     "uv": [
+      4,
+      0,
+      12,
+      16
+     ],
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15,
+      "ambient_occlusion": false
+     }
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    0,
+    3
+   ],
+   "to": [
+    13,
+    16,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#side"
+    },
+    "south": {
+     "texture": "#side"
+    },
+    "west": {
+     "texture": "#side"
+    },
+    "east": {
+     "texture": "#side"
+    },
+    "up": {
+     "texture": "#top",
+     "cullface": "up"
+    },
+    "down": {
+     "texture": "#top",
+     "cullface": "down"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,231 @@
+{
+ "credit": "Expedition Guild, scripts/art/build_rites_book.py",
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "base": {
+  "loader": "forge:obj",
+  "model": "egsf:models/item/rites_book/open.obj",
+  "mtl_override": "egsf:models/item/rites_book/woken.mtl",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": true,
+  "gui_light": "front",
+  "render_type": "minecraft:cutout",
+  "transform": {
+   "translation": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "textures": {
+   "particle": "egsf:item/rites_book_woken"
+  },
+  "display": {
+   "thirdperson_righthand": {
+    "rotation": [
+     0,
+     -90,
+     0
+    ],
+    "translation": [
+     0,
+     4,
+     2.5
+    ],
+    "scale": [
+     0.72,
+     0.72,
+     0.72
+    ]
+   },
+   "thirdperson_lefthand": {
+    "rotation": [
+     0,
+     90,
+     0
+    ],
+    "translation": [
+     0,
+     4,
+     2.5
+    ],
+    "scale": [
+     0.72,
+     0.72,
+     0.72
+    ]
+   },
+   "firstperson_righthand": {
+    "rotation": [
+     0,
+     -10,
+     0
+    ],
+    "translation": [
+     0,
+     3,
+     0
+    ],
+    "scale": [
+     0.7,
+     0.7,
+     0.7
+    ]
+   },
+   "firstperson_lefthand": {
+    "rotation": [
+     0,
+     10,
+     0
+    ],
+    "translation": [
+     0,
+     3,
+     0
+    ],
+    "scale": [
+     0.7,
+     0.7,
+     0.7
+    ]
+   },
+   "ground": {
+    "rotation": [
+     -80,
+     0,
+     0
+    ],
+    "translation": [
+     0,
+     1,
+     0
+    ],
+    "scale": [
+     0.7,
+     0.7,
+     0.7
+    ]
+   },
+   "fixed": {
+    "rotation": [
+     0,
+     180,
+     0
+    ],
+    "scale": [
+     1.1,
+     1.1,
+     1.1
+    ]
+   }
+  }
+ },
+ "display": {
+  "thirdperson_righthand": {
+   "rotation": [
+    0,
+    -90,
+    0
+   ],
+   "translation": [
+    0,
+    4,
+    2.5
+   ],
+   "scale": [
+    0.72,
+    0.72,
+    0.72
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "translation": [
+    0,
+    4,
+    2.5
+   ],
+   "scale": [
+    0.72,
+    0.72,
+    0.72
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    -10,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    10,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  },
+  "ground": {
+   "rotation": [
+    -80,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    1,
+    0
+   ],
+   "scale": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": [
+    1.1,
+    1.1,
+    1.1
+   ]
+  }
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "egsf:item/stellar_rites_woken"
+   }
+  }
+ }
+}

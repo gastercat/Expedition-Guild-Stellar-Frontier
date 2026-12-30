@@ -1,0 +1,258 @@
+{
+ "credit": "Expedition Guild, scripts/art/build_star_altar.py",
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "base": {
+  "loader": "forge:composite",
+  "gui_light": "front",
+  "textures": {
+   "particle": "egsf:item/machine/rite_wand_link"
+  },
+  "children": {
+   "solid": {
+    "loader": "forge:obj",
+    "model": "egsf:models/item/machine/rite_wand_link.obj",
+    "flip_v": true,
+    "automatic_culling": false,
+    "render_type": "minecraft:solid",
+    "transform": {
+     "translation": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "textures": {
+     "particle": "egsf:item/machine/rite_wand_link"
+    },
+    "visibility": {
+     "body": true,
+     "heart": true,
+     "shell": false
+    }
+   },
+   "glass": {
+    "loader": "forge:obj",
+    "model": "egsf:models/item/machine/rite_wand_link_glass.obj",
+    "flip_v": true,
+    "automatic_culling": false,
+    "render_type": "minecraft:translucent",
+    "transform": {
+     "translation": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "textures": {
+     "particle": "egsf:item/machine/rite_wand_link"
+    },
+    "visibility": {
+     "body": false,
+     "heart": false,
+     "shell": true
+    }
+   }
+  },
+  "item_render_order": [
+   "solid",
+   "glass"
+  ],
+  "display": {
+   "thirdperson_righthand": {
+    "rotation": [
+     0,
+     -90,
+     10
+    ],
+    "translation": [
+     0,
+     6.4,
+     1.2
+    ],
+    "scale": [
+     0.95,
+     0.95,
+     0.95
+    ]
+   },
+   "thirdperson_lefthand": {
+    "rotation": [
+     0,
+     90,
+     -10
+    ],
+    "translation": [
+     0,
+     6.4,
+     1.2
+    ],
+    "scale": [
+     0.95,
+     0.95,
+     0.95
+    ]
+   },
+   "firstperson_righthand": {
+    "rotation": [
+     0,
+     -90,
+     22
+    ],
+    "translation": [
+     1.4,
+     3.2,
+     0.6
+    ],
+    "scale": [
+     0.56,
+     0.56,
+     0.56
+    ]
+   },
+   "firstperson_lefthand": {
+    "rotation": [
+     0,
+     90,
+     -22
+    ],
+    "translation": [
+     1.4,
+     3.2,
+     0.6
+    ],
+    "scale": [
+     0.56,
+     0.56,
+     0.56
+    ]
+   },
+   "ground": {
+    "translation": [
+     0,
+     3,
+     0
+    ],
+    "scale": [
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   "fixed": {
+    "rotation": [
+     0,
+     180,
+     -45
+    ],
+    "scale": [
+     0.9,
+     0.9,
+     0.9
+    ]
+   }
+  }
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "minecraft:item/generated",
+   "textures": {
+    "layer0": "egsf:item/rite_wand_icon"
+   }
+  }
+ },
+ "display": {
+  "thirdperson_righthand": {
+   "rotation": [
+    0,
+    -90,
+    10
+   ],
+   "translation": [
+    0,
+    6.4,
+    1.2
+   ],
+   "scale": [
+    0.95,
+    0.95,
+    0.95
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    0,
+    90,
+    -10
+   ],
+   "translation": [
+    0,
+    6.4,
+    1.2
+   ],
+   "scale": [
+    0.95,
+    0.95,
+    0.95
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    -90,
+    22
+   ],
+   "translation": [
+    1.4,
+    3.2,
+    0.6
+   ],
+   "scale": [
+    0.56,
+    0.56,
+    0.56
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    90,
+    -22
+   ],
+   "translation": [
+    1.4,
+    3.2,
+    0.6
+   ],
+   "scale": [
+    0.56,
+    0.56,
+    0.56
+   ]
+  },
+  "ground": {
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    -45
+   ],
+   "scale": [
+    0.9,
+    0.9,
+    0.9
+   ]
+  }
+ }
+}

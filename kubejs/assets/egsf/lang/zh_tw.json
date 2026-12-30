@@ -1,4 +1,12 @@
 {
+  "item.egsf.rite_wand": "秘儀之杖",
+  "item.egsf.stellar_rites": "星界秘儀",
+  "block.egsf.astral_tile": "月白石磚",
+  "block.egsf.astral_belt": "流光腰磚",
+  "block.egsf.astral_seat": "座磚",
+  "block.egsf.astral_pillar": "月白石柱",
+  "block.egsf.astral_lens": "環形透鏡",
+  "block.egsf.astral_table": "星盤台",
   "item.egsf.lunar_bow": "月面複合弓",
   "item.egsf.mana_battery": "魔力電池",
   "block.egsf.mana_beacon": "導魔信標",

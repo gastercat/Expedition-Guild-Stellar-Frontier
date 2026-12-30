@@ -1,0 +1,23 @@
+{
+  "name": "把星星連起來",
+  "icon": "egsf:rite_wand",
+  "category": "patchouli:rites",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(#5CE1E6)✦$() 拿著材料點星盤台，一次放一樣。$(br)$(#5CE1E6)✦$() 放齊了，用$(thing)秘儀之杖$()點一下，材料會升上去變成星星。$(br)$(#5CE1E6)✦$() 拿著杖，指著一顆星按$(thing)右鍵$()，再指下一顆，線就連上了。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "egsf:rite_wand",
+      "text": "杖不是拿來打人的。我試過，會被星星笑。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "連錯了怎麼辦",
+      "text": "連錯只會閃一下，材料不會不見。$(br2)旁邊的人也可以幫忙連，一個人連一邊比較快。$(br2)連過一次的星圖，祭壇會替你記得，下次它自己連。"
+    }
+  ]
+}

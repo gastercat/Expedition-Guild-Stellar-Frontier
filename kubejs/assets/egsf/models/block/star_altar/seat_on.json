@@ -1,0 +1,141 @@
+{
+ "credit": "Expedition Guild, scripts/art/build_star_altar.py",
+ "parent": "minecraft:block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "particle": "egsf:block/star_altar/seat_side",
+  "top": "egsf:block/star_altar/seat_top",
+  "side": "egsf:block/star_altar/seat_side",
+  "bright": "egsf:block/star_altar/seat_glow"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#side",
+     "cullface": "north"
+    },
+    "south": {
+     "texture": "#side",
+     "cullface": "south"
+    },
+    "west": {
+     "texture": "#side",
+     "cullface": "west"
+    },
+    "east": {
+     "texture": "#side",
+     "cullface": "east"
+    },
+    "up": {
+     "texture": "#top",
+     "cullface": "up"
+    },
+    "down": {
+     "texture": "#top",
+     "cullface": "down"
+    }
+   }
+  },
+  {
+   "from": [
+    -0.02,
+    0,
+    0
+   ],
+   "to": [
+    16.02,
+    16,
+    16
+   ],
+   "shade": false,
+   "faces": {
+    "west": {
+     "texture": "#bright",
+     "cullface": "west",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15,
+      "ambient_occlusion": false
+     }
+    },
+    "east": {
+     "texture": "#bright",
+     "cullface": "east",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15,
+      "ambient_occlusion": false
+     }
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    -0.02
+   ],
+   "to": [
+    16,
+    16,
+    16.02
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "texture": "#bright",
+     "cullface": "north",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15,
+      "ambient_occlusion": false
+     }
+    },
+    "south": {
+     "texture": "#bright",
+     "cullface": "south",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "forge_data": {
+      "block_light": 15,
+      "sky_light": 15,
+      "ambient_occlusion": false
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+newmtl paper
+Ka 0 0 0
+Kd 1 1 1
+map_Kd egsf:item/rites_book_woken
+newmtl light
+Ka 1 1 1
+Kd 1 1 1
+map_Kd egsf:item/rites_book_woken

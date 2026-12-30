@@ -446,11 +446,11 @@ hash = "297badb7bb5169d45536acb3d036b6e9491a8fe43724a3dbba79b3da80ce382c"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "2b69db64bdee9c0c98a90c37c3df9a790170462a1d61386591a14d461c2f87a7"
+hash = "4cb230020cff69b2582727816e322d3e1a063b1a3af564bec3137e40d973a4dd"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "1e1f7251ba108776aec3975fb1cee19b69a296a240665e223a1ec432141eaab4"
+hash = "ff0b2f5fbf78c78b38afdbe16f437e0c4b50872dd079607536f5318e7855df65"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/alarm_beacon_calm.json"
@@ -615,6 +615,66 @@ hash = "bb28cda777c817fe8c2d95e3a7a83373900fdf35f0eb847c6d75661cd5655f7f"
 [[files]]
 file = "kubejs/assets/egsf/models/block/rocket_console_open.json"
 hash = "cc387bd4e845fd81eb53b62f419a3981666c60e6a1dc9dcdc95d07f0ec0a84c7"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/star_altar/belt_off.json"
+hash = "01bf56db1bbd79ed7026c985a2dac03b2c769a1607c42c1723cdb521d0dadc3a"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/star_altar/belt_on.json"
+hash = "66271e707f08a0b568a7dd9198225068b406461b2aa28e4f536fbfb5d0d66ebd"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/star_altar/lens_off.json"
+hash = "cc794f1c7606b2cadfef29de580753525c5c434af47f517302692908c89c3570"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/star_altar/lens_on.json"
+hash = "a65e1917711cb0b8193e0de26141686a47e08bd416fb0dd201ba4167bb3ddf33"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/star_altar/pillar_foot_off.json"
+hash = "2e525717c1daa6cb4d3e0aec66214b443c37603ba62de9c7f372ad6edd856638"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/star_altar/pillar_foot_on.json"
+hash = "d1f5abf925dede0e48c8dd34dc5adf2ee3eb17f2aeb0822f35369c68e4d45f32"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/star_altar/pillar_head_off.json"
+hash = "0ced7979d137b89698c5a23c85980e16e4696cd0de53263ac8a495d745813feb"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/star_altar/pillar_head_on.json"
+hash = "2aa6d3763c26966c8853dadb277f504f4c5885003ce21850afde713cdd141353"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/star_altar/pillar_shaft_off.json"
+hash = "26f428e536e905c75a563462756311ffdd3452a92d4b88dceca5bc205c3a3159"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/star_altar/pillar_shaft_on.json"
+hash = "dc561f083f0debcd224086fe87a546ee72f56fe2c2034bd3ad356754233049d9"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/star_altar/seat_off.json"
+hash = "2fc11d98a0bf9f22ac2989e1bb54ef00c19fbe19a6ac83ccfcc7f94fbbaa7e70"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/star_altar/seat_on.json"
+hash = "643e6c173c5acbcee7c7e63d3fa7fa2694c93a7593272db63735a09623b731ea"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/star_altar/table_off.json"
+hash = "68720ac1558479663bf17b405b10db9375a8d192db006b169505153093195ea9"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/star_altar/table_on.json"
+hash = "4d98edbd8e50adef5e232d281861f5f14d818e0e917398baea9b81741ef43aa4"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/star_altar/tile.json"
+hash = "aebca89764919adb975a61fe33ee90b06ab96d89b794d20695a9f07301d3757f"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/star_printer.json"
@@ -1613,6 +1673,158 @@ file = "kubejs/assets/egsf/models/item/machine/alarm_head_red.json"
 hash = "8153277429b5960b91f76ac9aa9372edd52d649a858d4475b76464814ebc1b81"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_notes_back_0.json"
+hash = "3b97b318a68262bb56b5e9f07b15b98c8727d1c46965320edcb5cea5272c9c7c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_notes_back_1.json"
+hash = "639b7a73f7c92ebdfa62cb063a0741e98bd273f0ba7f2cba141221120303f823"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_notes_back_2.json"
+hash = "0ad70ed2cb0ed4256e20c4beff18ecd6019941453a7936d64b4c0541af406cc6"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_notes_back_3.json"
+hash = "c349fa8775319b3a1d2ae9845c39db3af353eed331636dd80e52893b32247cba"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_notes_back_4.json"
+hash = "584eb200588753ab66700c1f84eac9d3b9e2bd57ca22580891266cd9860800fe"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_notes_back_5.json"
+hash = "25e02aad2d0b96ce5740cc002ae1a3f9dd952d1910af862fe445e89615f99054"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_notes_back_6.json"
+hash = "e50807d08a0b3eb7b0b32fd440fe4d5b647f4d03ed771ed771430ef98dd1e7c9"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_notes_back_7.json"
+hash = "9723dd09aea60bd0510ec58fbf7cc52c8d95a3dd1e28d99f35171899781fbec2"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_notes_back_8.json"
+hash = "f6e51e2019658f8ef655079dc1ecdaf0b96201ec4d92f9ef1ccf49691deb8492"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_notes_front_0.json"
+hash = "c388729d71b971b7a09e085fff8e9fa793f9694d1ce263ca0e84a5f10d3fe488"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_notes_front_1.json"
+hash = "b12620194cb50c210ac3013421f391091c89f00078878359173ef538914b97d3"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_notes_front_2.json"
+hash = "fb814d5d886a797f5be25e0fa3cb5df4c44ff30d2bc1899145431c4bc86b593a"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_notes_front_3.json"
+hash = "b34a342e08b5bc5acd30b10a62a4a884bdce9597f326c58feb25b9cac9db2132"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_notes_front_4.json"
+hash = "df1d9d0ce503cc069e2a90f868b87db21d361a1e3669747895d6d777ded6bf86"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_notes_front_5.json"
+hash = "ade3e4a14f9fc9b0baee7499eb6b47c3e646ebf9b589fe5aa22d51f8b931db4c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_notes_front_6.json"
+hash = "5f17b7d3edbc57818f020ab02a88d21a6a07293b12832c138bfa085b84b1d1cd"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_notes_front_7.json"
+hash = "8fe77088b3dcebd09ffb27033689c7d76a3394f003c2595aae21125bb6561f2c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_notes_front_8.json"
+hash = "807165f582d155aa182bee96d4a312804a0932ac6fe229a35cf2aeab6310ae17"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_notes_spine.json"
+hash = "f952d768e3be403f27b7e54c1954d801f66d94dcd01a992e58bc1b5a793b9967"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_woken_back_0.json"
+hash = "0d22982bfb50ce817ca834a94344d711cb8483be7623497bdef0fa991d0f0bc7"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_woken_back_1.json"
+hash = "85b4f647cb7366b8ef7bbea7b5225ac99e362f007d83c55ebc17d6c4b1d54f43"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_woken_back_2.json"
+hash = "56248a7b21b5d709b7ef0f2f00f8fd0777a2f5754f8ae67cb3257feac05323f8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_woken_back_3.json"
+hash = "2fad065bd16d8e25b628303e9a224fc8d7443d8ec0fd1172c5de0fd15427480e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_woken_back_4.json"
+hash = "6dc06600eac2933af768231ee91c7507d381fd5d9fca690d874cbdc752748f15"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_woken_back_5.json"
+hash = "403620d930ad21c7252edc7de6af6a00b13be9e38df70f463294c80aaf92d6ce"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_woken_back_6.json"
+hash = "d5c5ec00e2b1b8f5f3a915683019854a3803720a518c0ff5862102432b24cb64"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_woken_back_7.json"
+hash = "0ba26d547b36071720ddfb74920847f698c55be333149b86c10ba3cc17bcfc1e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_woken_back_8.json"
+hash = "46044812871eded311bf45d3a3fb4cd06b8616fe55bd9dfa84b94aac1c78a148"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_woken_front_0.json"
+hash = "d7613fe87d91bfde1dbf873f4f2331edc821807c89c01f49216a18efb46a7cf6"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_woken_front_1.json"
+hash = "1a28bb52cda311762fd1060047fdfccf0c082b627d7bf15c6d7ee2583296c836"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_woken_front_2.json"
+hash = "0ca412cebfdf07402a8ffb56471e17b46103626163e16daed2aadca1419e67b3"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_woken_front_3.json"
+hash = "2cf016833e77d9648219bd2fdf69817ee795e7b72127c3c9b368c4006fbb33b8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_woken_front_4.json"
+hash = "6340163b8854881783f58f666d8b5b92019a4ee1316125aecf059436acb3b54d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_woken_front_5.json"
+hash = "8265df5b131e09ab7541c0e928b810dd3ae7dfe94156fb01996fed182881f587"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_woken_front_6.json"
+hash = "739dcd459180ce433e38fdb2b6bc5e49e0fa6cac7ff11511a871e806b01026c1"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_woken_front_7.json"
+hash = "fc57fe51e4606e1df366eb86c88de3ef5bc9a5b063de1bb187b7d40706ec08bb"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_woken_front_8.json"
+hash = "5272cabec3eeb589aa269ea198a6dcff77e7bf793e5a47108c89e787ca2d3817"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/book_woken_spine.json"
+hash = "60d8e50e33db9463e7e3b7996f66fff295884e58dbab27ee37f0b5bdf8c5f8a2"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/machine/claws.json"
 hash = "213a5b0aa72b6c4b3145e6cd522324216d56dbb6f1c67fd3e9b7f3cec4ba87d6"
 
@@ -1681,8 +1893,88 @@ file = "kubejs/assets/egsf/models/item/machine/mana_heart_on.json"
 hash = "6f1fa8a8d57ef91c41bfe841e902d320957aa4866c9f9f009773b11917b289d4"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/machine/rite_wand_idle.mtl"
+hash = "630f326d3a426486f97afdc6d2e1c98fb6a6d7f5188787c81f2c23257c0ef590"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/rite_wand_idle.obj"
+hash = "723cc7a318391aa0f8bb8047b98f0bcf42a5bbdb5beb3fc6c8695916bc82be69"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/rite_wand_idle_glass.mtl"
+hash = "7b000b2e8085ec2b8e6faabfe3737615a224ffe89d1a55f5320b0f760c63db50"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/rite_wand_idle_glass.obj"
+hash = "fd277fafd8ac8670bd883b2744bd193554f5bb16547c46344637c502349291c0"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/rite_wand_link.mtl"
+hash = "88e61b16d26fe75bc23a52bbb402c04b019f209e138eb3a36440982f6bf4e4cb"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/rite_wand_link.obj"
+hash = "6ee5d6b39579b494bd950f4783b466576018fd587f72b0efcf03e0024e984032"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/rite_wand_link_glass.mtl"
+hash = "40dbc559940abd4983718dcbf2f1e766063df53be894e54a53f6495701118950"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/rite_wand_link_glass.obj"
+hash = "4fb0b5df1a406a9c8e91afae7dbe3347fb1aad9e46db028ec8dc7c374acf4f81"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/rite_wand_pick.mtl"
+hash = "f4cde0cc27ba7d79a55dcb4fa91787ab14437197092ab5c8b8f5449e44e6b1c8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/rite_wand_pick.obj"
+hash = "2feedce80a0e00c2b4c9ec68568d89e0b799468866eb6e5a200968c9ca8019b3"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/rite_wand_pick_glass.mtl"
+hash = "f6ba52312d2effd217cd48b1c21b2648ea6a4aa537f0f0ede94936ab28e44554"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/rite_wand_pick_glass.obj"
+hash = "e18ab90c4448a31ebce21a2c5737449293f0227fb0d85aed45e9cf5d860427de"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/machine/screen.json"
 hash = "3e4fec8123a699b1e0656e09350e674a4db5e8638fea5d5b150cc283061740dc"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/star_altar_lens_off.mtl"
+hash = "0ce1b2baa23bc2451af0b7507b86bc47ccec9cba067e887142763580e5e7b3d1"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/star_altar_lens_off.obj"
+hash = "0cf85ef0d1ca04b51fe58cb4bcf7f7ed6e22ae883362e7e64eaeb2006043c594"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/star_altar_lens_on.mtl"
+hash = "7c912b088853b463e05bb5294f334638fa893bd6719bdf014e744057748de080"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/star_altar_lens_on.obj"
+hash = "58380db0f8b27aaf3ba9829bb903e74d2ad5d444dce47ec9bc518be30bc65c29"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/star_altar_table_off.mtl"
+hash = "670f45ed28ece6cab6827a0866aa674b12b45d6531161f1c3d537f619273232e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/star_altar_table_off.obj"
+hash = "f812c6cb2ba3dd208707892d4bd0a01e477424157bd70c91a81963ed2eb8bafe"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/star_altar_table_on.mtl"
+hash = "027a28140a1f7174a03deff60948a6c12e4e12fd8a1b2446c61a09de91a966b4"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/star_altar_table_on.obj"
+hash = "61b84fd387a9042484753f97e68f5d3b894ef7533e9de46947e3df44e9c81de6"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/star_printer.mtl"
@@ -2173,6 +2465,114 @@ file = "kubejs/assets/egsf/models/item/repair_hammer.json"
 hash = "232f80df271606d83289334b41ebc05698dd8483ff49d577b22a209b6e9e611b"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/rite_wand.json"
+hash = "3d990d3f5a80ea816b26507e892370a76cbb597b72114679d39bd371f1f9bbfa"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rite_wand/idle.json"
+hash = "cdedda294fccf96af5b3db65182f962948054b5b6fac43d3ebd9af8e8cca9f5d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rite_wand/link.json"
+hash = "962b65d7d84fbd764f11806dde28588149f47aecd080274d97e828565a9eafde"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rite_wand/pick.json"
+hash = "d7195b8fd8d1da083df5f04daf138d012c009784a43f8e124da31d49aaf56478"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/back_0.obj"
+hash = "06423808760a26217268ecc2025cf50a4efe37c8068b892b621b1f3d59299e29"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/back_1.obj"
+hash = "3da520c5f71b3de650726f47ee3b6831f431b25ab5a070d4b016ec45da7a2223"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/back_2.obj"
+hash = "aa75d583ca14772103823010ca479341ae337c95e73379e79313968c3d156366"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/back_3.obj"
+hash = "da2e58f9474bac0aff9334518ec1d9371be12f4814aead0295be2a6cd8c57350"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/back_4.obj"
+hash = "0dd230e7295c6f50f584f8c09b33b940933b033fe137a2422084e8989baf5495"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/back_5.obj"
+hash = "3d6e3b0d87d9f785284edd41d4f9989afbeac3d3a574e63a13d66b104b2b9f0a"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/back_6.obj"
+hash = "d50b56448ccecedf1aac10d47f1f8b9a9d357ca59ba0a6c707d0736bffe4d489"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/back_7.obj"
+hash = "fbace0f9e1b98ed1af3879591ba3c92cf5909787b71fdaeb9ca1375860173cc5"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/back_8.obj"
+hash = "9e8ef3ae4651289c4c2fd78ab1e1ce357f189ab83b3b485365560bcba3c47f9b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/front_0.obj"
+hash = "0ba152484ee45f95eb8d541925c25a1ecb2310c16dbea20bacf54054b1b970ca"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/front_1.obj"
+hash = "79663f10d80848fb33ebc3b2f38759d93f35679ec73ba915e93df1c90a52410f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/front_2.obj"
+hash = "d8dd19299bbf21974156c044a7dd184b28143c4b9f4efddb5d390eff0f06d42c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/front_3.obj"
+hash = "ecdfd417389eead4cefbc3aaeb6e2f29919ba64269f30e42847cfa351ab16288"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/front_4.obj"
+hash = "46e39ffbd8ef471bff62e93c019f05153113b2d8ea29a481d9542ec64faaa574"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/front_5.obj"
+hash = "86fd160eb328c263712338c3a9d30057ead5008843c981943f530bffb6dc6bf3"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/front_6.obj"
+hash = "b26c7eb684f5feef9858ce0a5c3eac7074e889a0d1994a805958dda8ae0fac58"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/front_7.obj"
+hash = "a86be96b30568fe60c680ed0353a18e9c0afbf75f144ec8aec00ce439ece95f8"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/front_8.obj"
+hash = "27bea2dd386341d2bcfbc014c51b640f2dc9312bdc7243f35cd5e710c4e9bce4"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/notes.mtl"
+hash = "c55b2d2ecb2a86276ecc3e903e573c5bc4c7fcd9ae6bec3f562736eebaf046b2"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/open.obj"
+hash = "ec55284ce15a4c6b32b2e40fa7fdd612fb2a8d986e0b6c8b62c5807e7f4b50be"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/shut.obj"
+hash = "136ddfa8b448b305867fbc3bb1e3733b5a34f85bb723f6ee8343071c8f8c0e30"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/spine.obj"
+hash = "a0e7d21af74d4980e63ea13b2e76f750da40e564a2c6b7a18b101ed34b504181"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/rites_book/woken.mtl"
+hash = "9272edcf40918e29a3290e98e9f0e530f23fe7a4ac9aca52c302944b1f3280c5"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/rocket/bay_lox.json"
 hash = "bb1eea71f2eae59a5d3e3e8c573071359025b05ccd6466f7e330440b74b3d219"
 
@@ -2387,6 +2787,26 @@ hash = "61c0cc61ea56746378d6ba0c77c6f10b5637b78177b65a152e32d22a90e49aa1"
 [[files]]
 file = "kubejs/assets/egsf/models/item/starlight_panel.json"
 hash = "ea75f214fd1c728733af5fdd94ca36e47adfaafb832999608aa476909a086028"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/stellar_rites.json"
+hash = "0f94451bf391de24b037f0ae81460ebb8c2d784b60318918b77354f4eab998ba"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/stellar_rites/notes_open.json"
+hash = "8d83a27bc790df0d4dff3417745c9ca0eb95610b5eef27fd0e4efcd6df4eb4d7"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/stellar_rites/notes_shut.json"
+hash = "97cf3a45c84e7ee9d1620d90f564b86cf9c34cfdeb997c7f44fe8c5a00c1214c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/stellar_rites/woken_open.json"
+hash = "dfe2b59fbf73a3f311c2bcc942cfbc6249b1f7a46307505b7dbcdc1f68386284"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/stellar_rites/woken_shut.json"
+hash = "062f77a7ef88d87df179c68b9b4f0ad5815b8ddd48ad75629b9912a3b908906c"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/thunder_bow/0.json"
@@ -3893,6 +4313,66 @@ file = "kubejs/assets/egsf/textures/block/rocket_console.png"
 hash = "853b80910a62486dde39bf8366404fddf23d10431abf266004dfe7ce8b0939c9"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/block/star_altar/belt_glow.png"
+hash = "9e799e5fc4179d7e3b0a0cc73ea1af9e59654219a5be4db1f5b47d39bd5d6099"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/star_altar/belt_glow.png.mcmeta"
+hash = "177b99cff51aeb1f2908c6f144d7bd17cf48731a4a82b11351a11af9218567dc"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/star_altar/belt_side.png"
+hash = "7940f53e56fe37903f3419aeced4eac9786d3dd4bd6b4cda225c237355a7d523"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/star_altar/marble_side.png"
+hash = "048d11b9a773f456dd82b51972aa320be730710f16acc3c4ae13c896c0f5d48f"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/star_altar/marble_top_d.png"
+hash = "012611e5eb04da7ca38188e941b6c4039d400041786379a6394b018ac34dfd0b"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/star_altar/pillar_end.png"
+hash = "048d11b9a773f456dd82b51972aa320be730710f16acc3c4ae13c896c0f5d48f"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/star_altar/pillar_foot.png"
+hash = "6a0faa6a3ee03007a6dad2fd67fc7399f3dfc4645f4fc8dd3af5b2aeb708b624"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/star_altar/pillar_glow.png"
+hash = "b3a75a6b7a2cb090171ac6060e55c4619440b086eabf2fba9a368405beccd444"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/star_altar/pillar_glow.png.mcmeta"
+hash = "177b99cff51aeb1f2908c6f144d7bd17cf48731a4a82b11351a11af9218567dc"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/star_altar/pillar_head.png"
+hash = "0a092476e241093eeb47022fb5ac536ab70373fc807cdf10e4c2b0f3541dc882"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/star_altar/pillar_shaft.png"
+hash = "75848c6c2f8ea64bc595774957c426340ae9604c2d6dda14d43824dc35eb1595"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/star_altar/seat_glow.png"
+hash = "36b4228496b3a7bc687626bac1b8198dd9df086a0dab7425fb1a2d4db94e55af"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/star_altar/seat_glow.png.mcmeta"
+hash = "177b99cff51aeb1f2908c6f144d7bd17cf48731a4a82b11351a11af9218567dc"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/star_altar/seat_side.png"
+hash = "71e4e47aee9d13bbdb5d13eb6640ed9cfb388ccbaa73cd8617f9b9fe4a7c6715"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/star_altar/seat_top.png"
+hash = "289b2bbcc9c6e70ca47aefa5de2ae46ad68f500ab3169fbbe536bd373b947c0f"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/block/transform_bench.png"
 hash = "741115d241c96257ab533d124f1555c135abf07e5f825457ec45f17b89542ee3"
 
@@ -3923,6 +4403,42 @@ hash = "2e68d96b78a9e28df21389b95fcfde3f05d29cdd4190456902bc155ea1fdc250"
 [[files]]
 file = "kubejs/assets/egsf/textures/effect/outpost_route.png"
 hash = "ab7c9db479be512b0f981615db2c19b1ec365eb1b25ce24b289b9b70e5d05eab"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/rites/altar_ring.png"
+hash = "7efb139e3fceb59daa84712fc0dbf6a4e454d049b25c74839c6ab61091b60023"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/rites/line_done.png"
+hash = "c69e81495d6219734f00b915ec9ba640674b5027d3699b9e7f53045949dcee05"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/rites/line_error.png"
+hash = "7e92d009931bd52ef7cc4e00ef7bc79cbb44683b921b4d2f0572c745459a0fa2"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/rites/line_guide.png"
+hash = "b025b045558d339895d216c186e94e36e3dc68df4abfe301f6f3730ee9f02cf2"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/rites/line_linked.png"
+hash = "9eca2b76721deb7dcb2fa4c05e6c25479ffd2e0d0137ee1f25b776f6925abe62"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/rites/star_aim.png"
+hash = "161e47ef919250adc039b207e6410947d69c83c612c7599017b99f88ba5c2e28"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/rites/star_done.png"
+hash = "5ebe405b9d2966efd02fa76c1813aec43db7251770358fa27761c6ffe87b8fa5"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/rites/star_idle.png"
+hash = "c2195b0a5e356bbde3db2b4f0091d7ec9c99295cbf62928c1e36abdb8c063e73"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/effect/rites/star_set.png"
+hash = "b2bce483c13baeaef781948b910dff8a445a38f66bb58805a991fa924567fad8"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/effect/soul_burst.png"
@@ -4047,6 +4563,30 @@ hash = "fd877ed8ed1f078927c7bd262c3f34d8e05e2ef396d3de96dd5d001bd60319a6"
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/guild_radio.png"
 hash = "74dd87cf6b879409cac48cd6cf8aa900a7e7eac82bec9530b576dbaa2742638b"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/gui/rites/book.png"
+hash = "840d5472f77fba003e4e33fa5ee609f5088d6b080db984cfe4f41cacea3b8594"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/gui/rites/bottle.png"
+hash = "f7efe7684b5a0f8363589c7dacc1dc8374c49ecda0dc85d0dcb923bc397ad133"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/gui/rites/bow.png"
+hash = "b3ed8b36bcc0dd7c1eb820e24999dc0ba0c3f6345339386d771ad4de1a25a213"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/gui/rites/empty.png"
+hash = "45cf653caadad3fd115cdd33e453a8595bf9cc6231ffac782597009caa296127"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/gui/rites/recipes.png"
+hash = "d1dc00147672de432ff9f95265efcc6dc4313d42a8cd29ad0d5e68897280935a"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/gui/rites/waking.png"
+hash = "5b31e5c12aeb72363abeea495e666e586d3957c8f9e3a6c1fddded62209dd1f9"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/gui/shop_buttons.png"
@@ -4477,6 +5017,46 @@ file = "kubejs/assets/egsf/textures/item/machine/mana_beacon_on_glass.png"
 hash = "b23125acec3ca7ac84f79040889e4ab1928f0ac7fc139387db0a6b9475020052"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/machine/rite_wand_idle.png"
+hash = "0cee5bb898f9ffd06bcab920e36afe6622f2a3d410eb6ac88c0cc17965c6d8ab"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/rite_wand_idle_glass.png"
+hash = "097567e16be9fd9098e0f46ade12536d27c92e07ae445c5caf28cedb08008589"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/rite_wand_link.png"
+hash = "bad23970caaa145175718c236197c6d847b4f4edba46b3fa12f157911c990b8b"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/rite_wand_link_glass.png"
+hash = "35691fb8173a70d9089b9ceecac053033f95559df1e19c65fbb9263f2000fb67"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/rite_wand_pick.png"
+hash = "82f9ed273d49e422d24bec5b99dceda6e21d661a3906898cd94a57e1d4bff610"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/rite_wand_pick_glass.png"
+hash = "7fb7634679aa234c07a88ae49fcaa6c96506b29cbf60f6536028f7651c8508d6"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/star_altar_lens_off.png"
+hash = "24f6140b0028ed39ff591d807b461d02a90b9da515fdb61f380ce71e6e4664f6"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/star_altar_lens_on.png"
+hash = "097c0f09e30a2eceb19fc6f4433bbcbae7f44c1584045ba9a42962eb231eff4c"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/star_altar_table_off.png"
+hash = "fb9beb0c96dd97c1a6743601f033ddba659cfa9320b01e49c28c8471bda88258"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/star_altar_table_on.png"
+hash = "f52dce69c5f0194b745f2caf177a4e79c10d1dbfef82ea760f078d4c83235c9d"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/machine/star_printer.png"
 hash = "709da51c1cdf761cd0c2f91a3978254f88cbcbc40b42f2766a048d6ff0aa303c"
 
@@ -4713,6 +5293,18 @@ file = "kubejs/assets/egsf/textures/item/return_fuel_pack.png"
 hash = "79ba8acb6d73b7062f8184dc77fda260556caa5d0421a9e8bb9c43db812d6184"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/rite_wand_icon.png"
+hash = "a124206a6d048144ce85357a2c021e0e96ccdb47c46ecd049e007c481e083d00"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/rites_book_notes.png"
+hash = "a89e707ee6e490a3d2ec52dab5840c3df316aeaeb6f46a3c10a43b83013a750a"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/rites_book_woken.png"
+hash = "84dc338b241ca68c0494136e7597680197355dd1e0c72f4edbd60da3c77a02ac"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/road_stake.png"
 hash = "a40c4351dc47c9f5a1110373b0ea5ae5a0c89b9f0098760f0b1c4e870ae68b2c"
 
@@ -4815,6 +5407,14 @@ hash = "54e931179d62c50cb86cd02b6dc43be3a12eda3ac654722b01b17983d849e04f"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/starfall_staff/starfall_light.png"
 hash = "0d415ad09229583f91b5fb8a786de9d4786a593170e00fa4c9650a175aa49b34"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/stellar_rites_notes.png"
+hash = "d7d5b8824f1ed33ca271a64d5f97d58b60c01ed1f55f9cc3b789e930df1c7ce5"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/stellar_rites_woken.png"
+hash = "90a5fce691fc44ca9185fbd3c1f1978571acf74792e7347ed30e9b526330937f"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/thunder_bow.png"
@@ -5957,6 +6557,10 @@ file = "kubejs/client_scripts/eg_repair_bench_scene.js"
 hash = "82b9ca42f69ca6269a64e7dac1e6a565fa4032b61dc1232f7d454dd83ee488a7"
 
 [[files]]
+file = "kubejs/client_scripts/eg_rites_book.js"
+hash = "c032de056e89b8d83634080f8f2c26983c6dbfda8e5bc9184ca6998109c64993"
+
+[[files]]
 file = "kubejs/client_scripts/eg_rocket_stand.js"
 hash = "d93ed54602b2cfcaefdc60ec69ae8a05388c0e583303bdc387ebf5373c530aa8"
 
@@ -5991,6 +6595,10 @@ hash = "5881ec84a52ba1f51398f45d054a99c17c3ccc7c6d3872702f448983565bcfca"
 [[files]]
 file = "kubejs/client_scripts/eg_star_printer_screen.js"
 hash = "88f55bd512cae92132de21076fe5ff5faf4a38fa02500320f626147fc2ac2429"
+
+[[files]]
+file = "kubejs/client_scripts/eg_stellar_rites.js"
+hash = "bb3374d1d60e1518388e0cef122c926e822ed7230e1d6bf0cab5b22849c9f0e8"
 
 [[files]]
 file = "kubejs/client_scripts/eg_story_tooltip.js"
@@ -6555,6 +7163,10 @@ hash = "687c2af0b213f2dd98c7f47fa111299031e49a01c1191bbd516f754288ceff22"
 [[files]]
 file = "kubejs/data/egsf/advancements/guild/has_wallet.json"
 hash = "c05a86df3b502a5d253ce6341bda57aba8fe243631e9caa1d90b9aa8fbbffc67"
+
+[[files]]
+file = "kubejs/data/egsf/advancements/rites/waking.json"
+hash = "a0a8b518163e4ed1636d4daf07601e835cab62119e7656aec3c26822b503824c"
 
 [[files]]
 file = "kubejs/data/egsf/affixes/staff/attribute/cast_time.json"
@@ -7762,7 +8374,7 @@ hash = "dd9dbd364686bec15c9cd5efb99664fe5df6e23e370430a479be6dd4345cbad8"
 
 [[files]]
 file = "kubejs/server_scripts/eg_lost_power.js"
-hash = "87007c254e52d10ec8f2c23bf69dca9ed0d897754514e026d07b53360a7a4938"
+hash = "129de6885aaa5936eaf75105edd043d2788290a1c52b9ebb95504109ccbc1a3a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_maid_combat.js"
@@ -7859,6 +8471,14 @@ hash = "85a5c6cb3d3be4618cabf9490f6af157e21bf4dbddaef283b7079564cea3525d"
 [[files]]
 file = "kubejs/server_scripts/eg_star_printer.js"
 hash = "d22a5b6c0331184cc66c9baf07a370183dba2bba20953f7b8b47a7de6dc1f561"
+
+[[files]]
+file = "kubejs/server_scripts/eg_stellar_rites.js"
+hash = "fb2dfe0acb28313c4f4b6e392252f6f8ce7da48cb7ae39ae388a7a5ba98f6bc2"
+
+[[files]]
+file = "kubejs/server_scripts/eg_stellar_rites_list.js"
+hash = "3a53d4a9b5bf7d87a99009f4cd76e3ed5f71c6361c7139f3f490b48f9d577b2a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stolen_arms.js"
@@ -8122,7 +8742,11 @@ hash = "a658cefbf85cdd421df3e2434ce011ca3c530992c00942d276cd36f62a513844"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_star_printer.js"
-hash = "54eb79462a4afdd7dc615bd090ac239848f093dc2a758d090b1f9d90ee8edf8d"
+hash = "0a32e6482b99031970fdb923b59c2bc9de8c896185b134f4f0aeaa682931e42d"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_stellar_rites.js"
+hash = "3fb051925b3dcf0c5e3508bebd743a99e340a62184ee922f175ce0852ad45b56"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_stolen_arms.js"
@@ -8801,6 +9425,38 @@ metafile = true
 file = "mods/xaeros-world-map.pw.toml"
 hash = "5290b1a5c4624ba20a080385052eb55cfdc42170dfc5cd5aeecd570115d5f947"
 metafile = true
+
+[[files]]
+file = "patchouli_books/stellar_rites/book.json"
+hash = "45de17fdfa4625e6e3a2f917b8526f9fbee09e399d62535ff62938ca4431f43e"
+
+[[files]]
+file = "patchouli_books/stellar_rites/en_us/categories/rites.json"
+hash = "932f865bf9783705be7d30d9f1b3e40e5ccb7623231d982801d165be383a00e9"
+
+[[files]]
+file = "patchouli_books/stellar_rites/en_us/entries/altar.json"
+hash = "b9ee2cadeb91cee1e37e16bac41f66c923c20ccbfd2ae9087df94dea7fecebac"
+
+[[files]]
+file = "patchouli_books/stellar_rites/en_us/entries/bottle.json"
+hash = "85d63999bfc6424dc2562d15a38dd455f512381b4b13610351ab369bde7b948b"
+
+[[files]]
+file = "patchouli_books/stellar_rites/en_us/entries/bow.json"
+hash = "f281b21727e18f00d3d47ed7478bebd53055fa964c9a91b9bb30a93acd2ef98e"
+
+[[files]]
+file = "patchouli_books/stellar_rites/en_us/entries/joining.json"
+hash = "710329ed88efe5b18b92635541a227baf10908c6a04dab1b5255038412d9abfb"
+
+[[files]]
+file = "patchouli_books/stellar_rites/en_us/entries/waking.json"
+hash = "67a9968199975cffc45732dd5d0957e18103e3c07cf861668772a3a0b8e764ff"
+
+[[files]]
+file = "patchouli_books/stellar_rites/en_us/entries/when.json"
+hash = "1fe8bc1723a7ed6bc570d230054d8c7fa8e19e0a2276b1439a73d78e31a67721"
 
 [[files]]
 file = "resourcepacks/toms-create-storage.pw.toml"

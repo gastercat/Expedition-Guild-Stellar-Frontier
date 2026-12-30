@@ -1,0 +1,22 @@
+{
+  "name": "星圖：瓶中星",
+  "icon": "minecraft:experience_bottle",
+  "category": "patchouli:rites",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "egsf:textures/gui/rites/bottle.png"
+      ],
+      "border": false,
+      "text": "最簡單的一張，拿來練習。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "要放的東西",
+      "text": "$(#5CE1E6)✦$() 玻璃瓶 1$(br)$(#5CE1E6)✦$() 螢石粉 1$(br)$(#5CE1E6)✦$() 青金石 1$(br2)得到$(thing)附魔之瓶$() 2 瓶。$(br2)搖一搖會有聲音。別搖太大力。"
+    }
+  ]
+}

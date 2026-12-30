@@ -1,0 +1,18 @@
+{
+  "name": "什麼時候看得到",
+  "icon": "minecraft:clock",
+  "category": "patchouli:rites",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "地球要等$(thing)天黑$()，下雨的晚上不行。$(br2)月球上沒有這個問題，隨時抬頭都有。我有時候會忘記睡覺。$(br2)頭頂被東西擋住也不行，樹葉也算。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "常見的問題",
+      "text": "$(#5CE1E6)✦$() $(bold)星盤台暗著$()：看不到天空，或者天還沒黑。$(br)$(#5CE1E6)✦$() $(bold)亮了一下又暗掉$()：材料不對，或者多放了。$(br)$(#5CE1E6)✦$() $(bold)想拿回來$()：蹲下，點星盤台。$(br)$(#5CE1E6)✦$() $(bold)拆掉祭壇$()：放在上面的東西會掉出來。"
+    }
+  ]
+}

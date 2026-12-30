@@ -1,0 +1,23 @@
+{
+  "name": "（沒有標題）",
+  "icon": "minecraft:amethyst_shard",
+  "category": "patchouli:rites",
+  "sortnum": 5,
+  "read_by_default": true,
+  "secret": true,
+  "advancement": "egsf:rites/waking",
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "egsf:textures/gui/rites/waking.png"
+      ],
+      "border": false,
+      "text": "這頁不是我寫的。圖也沒有畫完。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(italic)「把我放在中間。$(br2)四顆會唱歌的石頭，放在我的四邊。$(br2)它們彼此不說話，只跟我說。」$()$(br2)……我查過了，公會沒有人認得這個筆跡。"
+    }
+  ]
+}
