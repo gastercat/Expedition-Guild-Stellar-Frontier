@@ -1,0 +1,45 @@
+// Expedition Guild: the star charts of the Stellar Rites
+//
+// One star is one thing laid on the table: [across, up] in blocks from the middle of the picture,
+// and what it is. lines: pairs of stars. base: the star whose thing becomes the result.
+//
+// - fits(stack): whether that base will do.
+// - veiled: not in JEI and not in the book until RT_WAKES; its lines are not drawn, and to those
+//   who have not got the page the table does not answer.
+//
+// JEI knows none of these, they are no recipes. The book: patchouli_books/stellar_rites.
+// Numbers and materials are proposals (2026-12-30).
+
+const RT_CHARTS = {
+  bottle: {
+    name: '瓶中星', base: 2,
+    stars: [[-0.95, -0.6, 'minecraft:glowstone_dust'], [0.95, -0.6, 'minecraft:lapis_lazuli'], [0, 1.05, 'minecraft:glass_bottle']],
+    lines: [[0, 1], [1, 2], [2, 0]],
+    makes: stack => Item.of('minecraft:experience_bottle', 2)
+  },
+  bow: {
+    name: '弓', base: 3,
+    stars: [[-0.8, 1.5, 'minecraft:string'], [0.45, 1.1, 'ad_astra:desh_ingot'], [-0.8, 0, 'ad_astra:desh_ingot'], [0.95, 0, 'egsf:lunar_bow'], [0.45, -1.1, 'ad_astra:desh_ingot'], [-0.8, -1.5, 'minecraft:string'], [1.95, 0, 'minecraft:redstone']],
+    lines: [[0, 1], [1, 3], [3, 4], [4, 5], [5, 2], [2, 0], [2, 3], [3, 6]],
+    fits: stack => !stack.nbt || !stack.nbt.getBoolean('EgStar'),
+    makes: stack => rtStarred(stack, '{"text":"月面複合弓 · 星弦","italic":false,"color":"aqua"}')
+  },
+  waking: {
+    name: '醒著的書', base: 0, veiled: true,
+    stars: [[0, 0, 'egsf:stellar_rites'], [0, 1.4, 'minecraft:amethyst_shard'], [1.4, 0, 'minecraft:amethyst_shard'], [0, -1.4, 'minecraft:amethyst_shard'], [-1.4, 0, 'minecraft:amethyst_shard']],
+    lines: [[0, 1], [0, 2], [0, 3], [0, 4]],
+    fits: stack => !stack.nbt || !stack.nbt.getBoolean('EgStar'),
+    makes: stack => rtStarred(stack, '{"text":"星界秘儀 · 初醒","italic":false,"color":"aqua"}')
+  }
+}
+
+// The same thing, with all that is on it, and a star in it.
+function rtStarred(stack, name) {
+  const made = stack.copy()
+  const tag = made.getOrCreateTag()
+  tag.putBoolean('EgStar', true)
+  const shown = tag.getCompound('display')
+  shown.putString('Name', name)
+  tag.put('display', shown)
+  return made
+}

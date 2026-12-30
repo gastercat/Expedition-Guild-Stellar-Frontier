@@ -1,4 +1,12 @@
 {
+  "item.egsf.rite_wand": "Wand of Rites",
+  "item.egsf.stellar_rites": "Stellar Rites",
+  "block.egsf.astral_tile": "Moon Marble",
+  "block.egsf.astral_belt": "Runelight Belt",
+  "block.egsf.astral_seat": "Star Seat",
+  "block.egsf.astral_pillar": "Moon Marble Pillar",
+  "block.egsf.astral_lens": "Ring Lens",
+  "block.egsf.astral_table": "Astrolabe Table",
   "item.egsf.lunar_bow": "Lunar Compound Bow",
   "item.egsf.mana_battery": "Mana Battery",
   "block.egsf.mana_beacon": "Mana Beacon",

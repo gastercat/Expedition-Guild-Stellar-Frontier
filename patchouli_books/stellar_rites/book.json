@@ -1,0 +1,24 @@
+{
+  "name": "星界秘儀",
+  "landing_text": "星音的筆記，字有點擠。$(br2)「星星不會自己做東西。但你把它們連起來，它們會記得自己以前是什麼。」",
+  "version": "手寫",
+  "dont_generate_book": true,
+  "custom_book_item": "egsf:stellar_rites",
+  "show_progress": false,
+  "subtitle": "Stellar Rites",
+  "book_texture": "egsf:textures/gui/rites/book.png",
+  "nameplate_color": "FFD65C",
+  "link_color": "5CE1E6",
+  "link_hover_color": "FFFFFF",
+  "text_overflow_mode": "overflow",
+  "pause_game": false,
+  "show_toasts": false,
+  "use_blocky_font": false,
+  "crafting_texture": "egsf:textures/gui/rites/recipes.png",
+  "filler_texture": "egsf:textures/gui/rites/empty.png",
+  "text_color": "D8EAF2",
+  "header_color": "FFD65C",
+  "macros": {
+    "$(thing)": "$(#FFD65C)"
+  }
+}

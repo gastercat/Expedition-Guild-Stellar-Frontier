@@ -1006,3 +1006,17 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 沒有 AI 的生物，身體（`yBodyRot`）在玩家端會慢慢跟著頭轉，頭離正面太遠就整個人轉走。要固定朝向就用 `getYaw()` 畫，並限制 `setYHeadRot` 的角度。給 `setYHeadRot` NaN 時，玩家端會當成 0（朝南），伺服器的 `Rotation` 看起來仍然正常，所以四個方向都要在遊戲裡看過。
 - 模型座標上限 32，人形整個往下移 4 單位才放得下（`scripts/art/npc_figure.py` 的 `DOWN`）。
 - 顏色要比設計圖亮一點，遊戲會把每一面都壓暗。
+
+## Patchouli 的書與多方塊提示（不用另外做 mod）
+
+2026-12-30 在本機 server 與真的 client 確認，Patchouli 1.20.1-85。範例：`patchouli_books/stellar_rites/`、`eg_stellar_rites.js`。
+
+- 書放在遊戲資料夾的 `patchouli_books/<名稱>/`，ID 是 `patchouli:<名稱>`。內容一律放 `en_us/`，直接寫中文也可以；其他語言資料夾只是翻譯，不能單獨存在。
+- 用自己的物品當書：`dont_generate_book` 加 `custom_book_item`，在 server script 的右鍵事件呼叫 `PatchouliAPI.get().openBookGUI(player, id)`。
+- 秘密條目：條目加 `secret: true` 與 `advancement`，沒解鎖時目錄完全不顯示。成就要有 `display`（可以 `hidden: true`），沒有 `display` 的成就不會送到 client。這一點是讀原版規則得知，沒有另外測過少了會怎樣。
+- 世界裡的半透明提示：client script 用 `makeSparseMultiblock` 加 `showMultiblock`，自帶進度條與「完成！」。給的位置要比中心低一格。完成後要自己呼叫 `clearMultiblock`。
+- `version` 寫數字會顯示成「1st 版」，寫文字會顯示「編者 版」。
+- 半透明的閱讀畫面（`eg_rites_book.js`）：`ScreenEvent$Render$Pre` 用 `RenderSystem.colorMask(false, …)` 讓原版的深色背景畫不出來，`$BackgroundRendered` 再打開，並呼叫 `enableBlend()`，`book_texture` 的透明度才會有作用。
+- 字的顏色在 `book.json`：`text_color`、`header_color`，`$(thing)` 用 `macros` 覆寫。`$(li)` 的圓點固定是黑色，深色底要自己寫符號。
+- 閱讀時藏快捷列，除了取消 `RenderGuiEvent$Pre`，還要呼叫 `global.EG_TALK_HUD(false)` 停掉 Gnetum 的快取，關閉後傳 `true`。
+- 第一人稱要連續的動作時，在 `RenderHandEvent` 取消原版，自己依時間算位置再畫。物品模型的 `predicate` 只會一格一格跳，而且數值限制在 0 到 1。

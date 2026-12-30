@@ -36,7 +36,7 @@ NPC 與槍的作者、網址、改了什麼，寫在 [`kubejs/assets/egsf/credit
 
 - **模型、材質、動作、音效**：`kubejs/assets/egsf/`、`tacz/egsf_armory/`、`config/fancymenu/assets/`。
 - **建築藍圖**：`schematics/`。
-- **文字**：`config/ftbquests/` 的任務、`docs/`、`CHANGELOG.md`，還有寫在 script 裡的 NPC 台詞、物品說明與故事。script 其他部分仍然是 MIT。
+- **文字**：`config/ftbquests/` 的任務、`patchouli_books/` 的書、`docs/`、`CHANGELOG.md`，還有寫在 script 裡的 NPC 台詞、物品說明與故事。script 其他部分仍然是 MIT。
 - **設計圖**：`.claude/art-briefs/`。
 - **產生上面這些內容的 script**：`scripts/` 底下所有 `build_*.py`，因為造型、建築和文字就寫在裡面。共用工具（例如 `obj_model.py`、`weapon_model.py`、`schematic_lib.py`）仍然是 MIT。
 

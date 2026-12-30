@@ -25,6 +25,7 @@ const LP_RADIUS = 5
 const LP_GIVES = 3                      // mana a second
 const LP_CHARGE = 50                    // a second, at the beacon
 const LP_ARROW = 3.8                    // times the damage of a plain bow's arrow: a full draw is 0.7 of 雷弦 (59 against 41)
+const LP_STAR_ARROW = 4.6                // the same bow with a star in it: 0.85 of 雷弦, and through one more mob
 const LP_BEACON = 'egsf:mana_beacon'
 const LP_AT = [8, 0, 8]                 // BEACON in scripts/build_moon_outpost.py
 const LP_SEEN = 48
@@ -130,8 +131,12 @@ function lpArrow(arrow) {
   const data = arrow.persistentData
   if (!owner || !owner.isPlayer() || data.getBoolean('egLunar') || String(owner.getMainHandItem().id) !== global.EG_LUNAR_BOW) return
   data.putBoolean('egLunar', true)
-  arrow.setBaseDamage(arrow.getBaseDamage() * LP_ARROW)
+  arrow.setBaseDamage(arrow.getBaseDamage() * (lpStarred(owner.getMainHandItem()) ? LP_STAR_ARROW : LP_ARROW))
+  if (lpStarred(owner.getMainHandItem())) arrow.setPierceLevel(arrow.getPierceLevel() + 1)
 }
+
+// Made better at the altar of the Stellar Rites (eg_stellar_rites_list.js).
+function lpStarred(stack) { return !!stack.nbt && stack.nbt.getBoolean('EgStar') }
 
 // ---- the battery
 function lpBattery(player, wanted) {

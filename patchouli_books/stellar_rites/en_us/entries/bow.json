@@ -1,0 +1,22 @@
+{
+  "name": "星圖：弓",
+  "icon": "egsf:lunar_bow",
+  "category": "patchouli:rites",
+  "sortnum": 4,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "egsf:textures/gui/rites/bow.png"
+      ],
+      "border": false,
+      "text": "七顆星。弓在握把的位置。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "要放的東西",
+      "text": "$(#5CE1E6)✦$() 月面複合弓 1$(br)$(#5CE1E6)✦$() Desh 錠 3$(br)$(#5CE1E6)✦$() 線 2$(br)$(#5CE1E6)✦$() 紅石粉 1$(br2)弓會變強，箭可以多穿過一隻怪。原本的附魔都在。$(br2)那邊的箭飛得很直，排成一排的，請不要客氣。"
+    }
+  ]
+}

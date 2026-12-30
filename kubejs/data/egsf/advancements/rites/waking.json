@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "item": "egsf:stellar_rites"
+    },
+    "title": "多出來的一頁",
+    "description": "筆記後面多了一頁，不是星音寫的",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true,
+    "background": "egsf:textures/block/star_altar/tile_top.png"
+  },
+  "criteria": {
+    "told": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

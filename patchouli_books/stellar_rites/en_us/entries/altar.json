@@ -1,0 +1,87 @@
+{
+  "name": "蓋一座祭壇",
+  "icon": "egsf:astral_table",
+  "category": "patchouli:rites",
+  "sortnum": 0,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "祭壇要蓋在看得到天空的地方，一共 42 塊。$(br2)先在地上放一塊$(thing)座磚$()，再把$(thing)星盤台$()放上去。缺的方塊會浮出半透明的影子，照著補就好。"
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "星盤祭壇",
+      "multiblock": {
+        "pattern": [
+          [
+            "L___L",
+            "_____",
+            "_____",
+            "_____",
+            "L___L"
+          ],
+          [
+            "P___P",
+            "_____",
+            "_____",
+            "_____",
+            "P___P"
+          ],
+          [
+            "P___P",
+            "_____",
+            "_____",
+            "_____",
+            "P___P"
+          ],
+          [
+            "P___P",
+            "_____",
+            "__0__",
+            "_____",
+            "P___P"
+          ],
+          [
+            "STTTS",
+            "TMMMT",
+            "TMSMT",
+            "TMMMT",
+            "STTTS"
+          ]
+        ],
+        "mapping": {
+          "0": "egsf:astral_table",
+          "L": "egsf:astral_lens",
+          "P": "egsf:astral_pillar",
+          "S": "egsf:astral_seat",
+          "T": "egsf:astral_belt",
+          "M": "egsf:astral_tile"
+        },
+        "symmetrical": true
+      },
+      "enable_visualize": false,
+      "text": "蓋完的那一下，光會從柱子流下來，繞著祭壇跑。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "要準備的",
+      "text": "$(#5CE1E6)✦$() 月白石磚 8$(br)$(#5CE1E6)✦$() 流光腰磚 12$(br)$(#5CE1E6)✦$() 座磚 5$(br)$(#5CE1E6)✦$() 月白石柱 12$(br)$(#5CE1E6)✦$() 環形透鏡 4$(br)$(#5CE1E6)✦$() 星盤台 1$(br2)腰磚排在最外圈。四面都一樣，不用管方向。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "egsf:astral_tile",
+      "recipe2": "egsf:astral_belt"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "egsf:astral_seat",
+      "recipe2": "egsf:astral_pillar"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "egsf:astral_lens",
+      "recipe2": "egsf:astral_table"
+    }
+  ]
+}
