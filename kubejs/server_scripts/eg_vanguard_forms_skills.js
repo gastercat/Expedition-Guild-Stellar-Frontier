@@ -720,7 +720,7 @@ function skWhirlLater(player, ticks) {
 function skWhirlTurn(player, burst) {
   const hit = skTargets(player, SK_WHIRL.range)
   hit.forEach(mob => {
-    let burning = burst && mob.isOnFire() && lpFire(player)
+    let burning = burst && lpBurns(mob) && lpFire(player)
     skHit(player, mob, SK_WHIRL.damage)
     if (burning) skBurst(player, mob)
     if (!bospIsBoss(mob)) skDragIn(player, mob)
@@ -753,7 +753,7 @@ function skWhirlArc(player, colour, start) {
   for (let i = 0; i < 4; i++) {
     let angle = (start - i * 12.86) * 0.017453292
     bospCommand(player.level, player.getX() - Math.sin(angle) * 4.3, player.getY() + 1, player.getZ() + Math.cos(angle) * 4.3, `particle minecraft:dust ${colour} 1.2 ~ ~ ~ 0.15 0.05 0.15 0 4 force`)
-    bospCommand(player.level, player.getX() - Math.sin(angle) * 4.1, player.getY() + 1, player.getZ() + Math.cos(angle) * 4.1, `particle minecraft:${lpFire(player) ? 'flame' : 'end_rod'} ~ ~ ~ 0.2 0.08 0.2 0.01 3 force`)
+    bospCommand(player.level, player.getX() - Math.sin(angle) * 4.1, player.getY() + 1, player.getZ() + Math.cos(angle) * 4.1, `particle minecraft:${lpFire(player) ? lpFlame(lpAir(player)) : 'end_rod'} ~ ~ ~ 0.2 0.08 0.2 0.01 3 force`)
   }
 }
 
@@ -789,7 +789,8 @@ function skPlantBlow(player, charge) {
     owner: player, level: player.level, x: x, y: y, z: z, until: now + SK_BANNER.ticks, colour: colour, tag: tag,
     bonus: worth(SK_BANNER.damage), guard: worth(SK_BANNER.guard), mana: worth(SK_BANNER.mana),
     // the weapon may be another form when it burns
-    flame: player.getAttributeTotalValue('minecraft:generic.attack_damage') * SK_BANNER.flame, flameAt: now + 10
+    flame: player.getAttributeTotalValue('minecraft:generic.attack_damage') * SK_BANNER.flame, flameAt: now + 10,
+    star: lpStarred(player.getMainHandItem()), air: lpAirAt(player.level, x, y, z)      // eg_lost_power.js
   }
   skBanners[key] = banner
   // the model is 47 units tall, 4.7 blocks at this scale: lift its foot to just
@@ -829,7 +830,7 @@ function skBannerAura(server) {
   Object.keys(skRallied).forEach(uuid => { skRallied[uuid].stays = false })
   banners.forEach(banner => {
     skBannerRing(banner)
-    if (banner.flameAt <= now && lpFireAt(banner.level, banner.x, banner.y, banner.z)) skStarflame(banner, now)      // eg_lost_power.js: no fire without air
+    if (banner.flameAt <= now) skBannerBurns(banner, now)
     banner.level.getPlayers().forEach(player => skRally(banner, player))
   })
   Object.keys(skRallied).forEach(uuid => {
@@ -881,6 +882,12 @@ function skUnrally(uuid) {
 }
 
 // ---- starflame
+// No fire without air, but for a weapon with a star in it (eg_lost_power.js).
+function skBannerBurns(banner, now) {
+  banner.air = lpAirAt(banner.level, banner.x, banner.y, banner.z)
+  if (banner.air || banner.star) skStarflame(banner, now)
+}
+
 // The banner burns the mobs close to it. In the planter's name, but no melee
 // hit (enMuted), no shove, and it leaves the mob open to everybody's next hit.
 function skStarflame(banner, now) {
@@ -914,13 +921,13 @@ function skStarburn(owner, mob, damage) {
 function skStarfall(banner, mob) {
   const y = mob.getY() + mob.getBbHeight()
   bospCommand(banner.level, mob.getX(), y, mob.getZ(), `particle minecraft:dust ${banner.colour} 1.3 ~ ~0.8 ~ 0.1 0.8 0.1 0 14 force`)
-  bospCommand(banner.level, mob.getX(), y, mob.getZ(), 'particle minecraft:flame ~ ~-0.4 ~ 0.25 0.3 0.25 0.04 10 force')
+  bospCommand(banner.level, mob.getX(), y, mob.getZ(), `particle minecraft:${lpFlame(banner.air)} ~ ~-0.4 ~ 0.25 0.3 0.25 0.04 10 force`)
 }
 
 function skFlameRing(banner, radius) {
   for (let i = 0; i < 24; i++) {
     let angle = i * 0.261799
-    bospCommand(banner.level, banner.x + Math.cos(angle) * radius, banner.y + 0.2, banner.z + Math.sin(angle) * radius, 'particle minecraft:flame ~ ~ ~ 0.5 0.05 0.5 0.02 3 force')
+    bospCommand(banner.level, banner.x + Math.cos(angle) * radius, banner.y + 0.2, banner.z + Math.sin(angle) * radius, `particle minecraft:${lpFlame(banner.air)} ~ ~ ~ 0.5 0.05 0.5 0.02 3 force`)
   }
   bospCommand(banner.level, banner.x, banner.y, banner.z, 'playsound minecraft:item.firecharge.use player @a[distance=..24] ~ ~ ~ 0.5 1.4')
 }
@@ -1147,7 +1154,7 @@ function skKindle(mob, source) {
   if (id === 'egsf:triform_scythe' && !skReaping) skMark(player, mob)
   if (id.indexOf('egsf:triform_') === 0) lpHit(player)
   if (id !== 'egsf:triform_chain' || !lpFire(player)) return
-  mob.setSecondsOnFire(SK_FIRE.seconds)
+  lpKindle(player, mob, SK_FIRE.seconds)
   bospLater(player, 1, () => skBurn(player, mob, SK_FIRE.share))
 }
 
@@ -1157,14 +1164,14 @@ function skBurn(player, mob, share) {
   mob.invulnerableTime = 0
   mob.attack(player.damageSources().inFire(), player.getAttributeTotalValue('minecraft:generic.attack_damage') * share)
   mob.invulnerableTime = wait
-  bospCommand(player.level, mob.getX(), mob.getY() + mob.getBbHeight() / 2, mob.getZ(), 'particle minecraft:flame ~ ~ ~ 0.25 0.35 0.25 0.02 6 force')
+  bospCommand(player.level, mob.getX(), mob.getY() + mob.getBbHeight() / 2, mob.getZ(), `particle minecraft:${lpFlame(lpAir(player))} ~ ~ ~ 0.25 0.35 0.25 0.02 6 force`)
 }
 
 function skBurst(player, mob) {
   skBurn(player, mob, SK_FIRE.burst)
   const y = mob.getY() + mob.getBbHeight() / 2
-  bospCommand(player.level, mob.getX(), y, mob.getZ(), 'particle minecraft:flame ~ ~ ~ 0.3 0.4 0.3 0.12 26 force')
-  bospCommand(player.level, mob.getX(), y, mob.getZ(), 'particle minecraft:lava ~ ~ ~ 0.2 0.2 0.2 0 4 force')
+  bospCommand(player.level, mob.getX(), y, mob.getZ(), `particle minecraft:${lpFlame(lpAir(player))} ~ ~ ~ 0.3 0.4 0.3 0.12 26 force`)
+  bospCommand(player.level, mob.getX(), y, mob.getZ(), `particle minecraft:${lpAir(player) ? 'lava' : 'end_rod'} ~ ~ ~ 0.2 0.2 0.2 0 4 force`)
   bospCommand(player.level, mob.getX(), y, mob.getZ(), 'playsound minecraft:item.firecharge.use player @a[distance=..24] ~ ~ ~ 0.7 0.8')
 }
 
@@ -1174,7 +1181,7 @@ function skSwingFlames(player) {
   const yaw = player.getYaw()
   for (let i = -3; i <= 3; i++) {
     let angle = (yaw + i * 20) * 0.017453292
-    bospCommand(player.level, player.getX() - Math.sin(angle) * 4.1, player.getY() + 1, player.getZ() + Math.cos(angle) * 4.1, 'particle minecraft:flame ~ ~ ~ 0.2 0.1 0.2 0.01 4 force')
+    bospCommand(player.level, player.getX() - Math.sin(angle) * 4.1, player.getY() + 1, player.getZ() + Math.cos(angle) * 4.1, `particle minecraft:${lpFlame(lpAir(player))} ~ ~ ~ 0.2 0.1 0.2 0.01 4 force`)
   }
 }
 

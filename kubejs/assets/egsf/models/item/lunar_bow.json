@@ -236,6 +236,91 @@
     "pull": 0.98
    },
    "model": "egsf:item/lunar_bow/10"
+  },
+  {
+   "predicate": {
+    "egsf:star": 1
+   },
+   "model": "egsf:item/lunar_bow/star_0"
+  },
+  {
+   "predicate": {
+    "egsf:star": 1,
+    "pulling": 1
+   },
+   "model": "egsf:item/lunar_bow/star_1"
+  },
+  {
+   "predicate": {
+    "egsf:star": 1,
+    "pulling": 1,
+    "pull": 0.08
+   },
+   "model": "egsf:item/lunar_bow/star_2"
+  },
+  {
+   "predicate": {
+    "egsf:star": 1,
+    "pulling": 1,
+    "pull": 0.13
+   },
+   "model": "egsf:item/lunar_bow/star_3"
+  },
+  {
+   "predicate": {
+    "egsf:star": 1,
+    "pulling": 1,
+    "pull": 0.18
+   },
+   "model": "egsf:item/lunar_bow/star_4"
+  },
+  {
+   "predicate": {
+    "egsf:star": 1,
+    "pulling": 1,
+    "pull": 0.28
+   },
+   "model": "egsf:item/lunar_bow/star_5"
+  },
+  {
+   "predicate": {
+    "egsf:star": 1,
+    "pulling": 1,
+    "pull": 0.38
+   },
+   "model": "egsf:item/lunar_bow/star_6"
+  },
+  {
+   "predicate": {
+    "egsf:star": 1,
+    "pulling": 1,
+    "pull": 0.53
+   },
+   "model": "egsf:item/lunar_bow/star_7"
+  },
+  {
+   "predicate": {
+    "egsf:star": 1,
+    "pulling": 1,
+    "pull": 0.68
+   },
+   "model": "egsf:item/lunar_bow/star_8"
+  },
+  {
+   "predicate": {
+    "egsf:star": 1,
+    "pulling": 1,
+    "pull": 0.83
+   },
+   "model": "egsf:item/lunar_bow/star_9"
+  },
+  {
+   "predicate": {
+    "egsf:star": 1,
+    "pulling": 1,
+    "pull": 0.98
+   },
+   "model": "egsf:item/lunar_bow/star_10"
   }
  ]
 }

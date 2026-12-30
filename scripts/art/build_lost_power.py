@@ -98,6 +98,18 @@ def bow_parts():
     return parts
 
 
+def star_parts():
+    """What a star at the altar adds: the string and a ring round each wheel, of light, over those of the bow
+    (rena's bow A of .claude/art-briefs/grade_d_powers)."""
+    parts = {n: Mesh() for n in ('riser', 'limb', 'handle', 'arrow', 'nock', 'cable')}
+    m, (x, y) = Mesh(), AXLE
+    tb.ringed(m, x, y, RIM - .5, RIM - .22, .34, 'halo', 20)
+    tb.ringed(m, x, y, RIM - .02, RIM + .1, .3, 'halo', 20)
+    parts['wheel'] = m
+    parts['string'] = tb.rod([(0, 0), (.125, 0), (.125, 1), (0, 1)], 'beam')
+    return parts
+
+
 def bow_at(parts, tick):
     """All of it at a tick of the draw, in blocks."""
     p = tb.draw_of(tick)
@@ -167,19 +179,28 @@ def files_for(out, names):
     files = {}
     say = 'Expedition Guild, scripts/art/build_lost_power.py'
     for i, tick in enumerate(tb.TICKS):
+        files[f'models/item/lunar_bow/star_{i}.obj'] = (out / f'lunar_bow_star_{i}.obj').read_text().replace(f'mtllib lunar_bow_star_{i}.mtl', 'mtllib star.mtl')
         files[f'models/item/lunar_bow/{i}.obj'] = (out / f'lunar_bow_{i}.obj').read_text().replace(f'mtllib lunar_bow_{i}.mtl', 'mtllib lunar_bow.mtl')
         files[f'models/item/lunar_bow/{i}.json'] = {'credit': say, 'loader': 'forge:obj', 'model': f'egsf:models/item/lunar_bow/{i}.obj', 'flip_v': True, 'automatic_culling': False, 'gui_light': 'front',
                                                     'render_type': 'minecraft:solid', 'transform': {'translation': [.5, .5, .5]}, 'textures': {'particle': 'egsf:item/lunar_bow'}, 'display': tb.display(tick)}
     files['models/item/lunar_bow/lunar_bow.mtl'] = (out / 'lunar_bow_0.mtl').read_text().replace('map_Kd lunar_bow_0.png', 'map_Kd egsf:item/lunar_bow')
+    files['models/item/lunar_bow/star.mtl'] = (out / 'lunar_bow_star_0.mtl').read_text().replace('map_Kd lunar_bow_star_0.png', 'map_Kd egsf:item/lunar_bow_star')
+    files['textures/item/lunar_bow_star.png'] = (out / 'lunar_bow_star_0.png').read_bytes()
+    files['textures/item/star_bow_icon.png'] = (BRIEF.parent / 'grade_d_powers/star_bow_icon.png').read_bytes()
     files['textures/item/lunar_bow.png'] = (out / 'lunar_bow_0.png').read_bytes()
     glow(out / 'crystal_glow.png')
     files['textures/effect/crystal_glow.png'] = (out / 'crystal_glow.png').read_bytes()
     files['textures/item/lunar_bow_icon.png'] = (BRIEF / 'lunar_bow_icon.png').read_bytes()
     for i in range(len(tb.TICKS)):                                               # in a slot the bow is only lines: there a picture of it
         name = f'models/item/lunar_bow/{i}.json'
+        bow = files[name]
+        light = {**{k: v for k, v in bow.items() if k not in ('credit', 'display')}, 'model': f'egsf:models/item/lunar_bow/star_{i}.obj', 'textures': {'particle': 'egsf:item/lunar_bow_star'}}
+        both = {'loader': 'forge:composite', 'gui_light': 'front', 'textures': {'particle': 'egsf:item/lunar_bow'}, 'children': {'bow': {k: v for k, v in bow.items() if k not in ('credit', 'display')}, 'light': light}, 'display': bow['display']}
+        files[f'models/item/lunar_bow/star_{i}.json'] = {'credit': say, 'loader': 'forge:separate_transforms', 'gui_light': 'front', 'base': both, 'perspectives': {'gui': {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'egsf:item/star_bow_icon'}}}}
         files[name] = {'credit': say, 'loader': 'forge:separate_transforms', 'gui_light': 'front', 'base': files[name], 'perspectives': {'gui': {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'egsf:item/lunar_bow_icon'}}}}
     files['models/item/lunar_bow.json'] = {**files['models/item/lunar_bow/0.json'], 'overrides': [
-        {'predicate': {'pulling': 1, **({'pull': round(t / 20 - .02, 3)} if t > 1 else {})}, 'model': f'egsf:item/lunar_bow/{i}'} for i, t in enumerate(tb.TICKS) if i]}
+        {'predicate': {'pulling': 1, **({'pull': round(t / 20 - .02, 3)} if t > 1 else {})}, 'model': f'egsf:item/lunar_bow/{i}'} for i, t in enumerate(tb.TICKS) if i] + [
+        {'predicate': {'egsf:star': 1, **({'pulling': 1} if i else {}), **({'pull': round(t / 20 - .02, 3)} if t > 1 else {})}, 'model': f'egsf:item/lunar_bow/star_{i}'} for i, t in enumerate(tb.TICKS)]}
 
     def one(file, show, middle, kind='solid', skin='', **more):
         return {'credit': say, **more, 'loader': 'forge:obj', 'model': f'egsf:models/item/machine/{file}{skin}.obj', 'flip_v': True, 'automatic_culling': False, 'render_type': 'minecraft:' + kind,
@@ -199,10 +220,15 @@ def files_for(out, names):
         files[f'models/item/machine/mana_heart_{look}.json'] = one(file, ('heart',), [.5, .5, .5])
     files['models/item/mana_beacon.json'] = one('mana_beacon_on', ('body',), [.5, 0, .5], parent='minecraft:block/block', display={
         'gui': {'rotation': [20, 205, 0], 'translation': [0, -2.6, 0], 'scale': [.58] * 3}, 'ground': {'translation': [0, 2, 0], 'scale': [.25] * 3}, 'fixed': {'translation': [0, -3, 0], 'scale': [.5] * 3}})
-    for level in ('empty', 'half', 'full'):
-        files[f'textures/item/mana_battery_{level}.png'] = (BRIEF / f'mana_battery_{level}.png').read_bytes()
-        files[f'models/item/mana_battery{"" if level == "empty" else "_" + level}.json'] = {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'egsf:item/mana_battery_{level}'}, **({
-            'overrides': [{'predicate': {'egsf:mana': .02}, 'model': 'egsf:item/mana_battery_half'}, {'predicate': {'egsf:mana': .6}, 'model': 'egsf:item/mana_battery_full'}]} if level == 'empty' else {})}
+    levels = ('empty', 'half', 'full')
+    for kind, folder in (('mana', BRIEF), ('star', BRIEF.parent / 'grade_d_powers')):      # star: with a star in it, after grade D
+        for level in levels:
+            files[f'textures/item/{kind}_battery_{level}.png'] = (folder / f'{kind}_battery_{level}.png').read_bytes()
+            files[f'models/item/{kind}_battery_{level}.json'] = {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'egsf:item/{kind}_battery_{level}'}}
+    del files['models/item/mana_battery_empty.json']
+    files['models/item/mana_battery.json'] = {'parent': 'minecraft:item/generated', 'textures': {'layer0': 'egsf:item/mana_battery_empty'}, 'overrides': [
+        {'predicate': {**({'egsf:star': 1} if kind == 'star' else {}), 'egsf:mana': at}, 'model': f'egsf:item/{kind}_battery_{level}'}
+        for kind in ('mana', 'star') for level, at in zip(levels, (0, .02, .6)) if (kind, level) != ('mana', 'empty')]}
     return files
 
 
@@ -216,6 +242,17 @@ def main():
     for i, tick in enumerate(tb.TICKS):
         at = bow_at(shown, tick)
         write_obj(out, f'lunar_bow_{i}', pic, at, still=tuple(at), by='build_lost_power.py', lift=.3)
+    parts = star_parts()
+    lit = [n for n in parts if n in ('wheel', 'string')]
+    star_pic, light = painted({n: parts[n] for n in lit}, [(n,) for n in lit], {**INK, 'halo': (92, 225, 230), 'beam': (190, 250, 253)}, ('halo', 'beam'), density=16, scale=tb.FINE, width=128, **CLEAN)
+    light = {**{n: [] for n in parts}, **{n: [(q / tb.FINE, *more) for q, *more in faces] for n, faces in light.items()}}
+    for i, tick in enumerate(tb.TICKS):
+        at = {n: faces for n, faces in bow_at(light, tick).items() if faces}
+        write_obj(out, f'lunar_bow_star_{i}', star_pic, at, still=tuple(at), by='build_lost_power.py')
+    look = Image.new('RGB', (1000, 700))
+    for k, tick in enumerate((0, 20)):
+        look.paste(render(star_pic, [f for p in bow_at(light, tick).values() for f in p], 0, 0, 420, (500, 700), (.1, 0, 0), False, ('halo', 'beam')), (500 * k, 0))
+    look.save(out / 'star.png')
     sheet = Image.new('RGB', (2000, 1400))
     for k, (tick, yaw, pitch) in enumerate(((0, 0, 0), (0, 40, 12), (20, 0, 0), (20, 40, 12))):
         sheet.paste(render(pic, [f for p in bow_at(shown, tick).values() for f in p], yaw, pitch, 420, (500, 700), (.1, 0, 0), False, ('glow',), .3), (500 * k, 0))
