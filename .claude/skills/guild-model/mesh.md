@@ -49,7 +49,8 @@ python3 .claude/skills/guild-model/example_beacon.py <scratchpad>/beacon
 
 **第 7 章以後的機器與方塊**照 `ART_STYLE.md` §5「登月之後」，用現成的設定：`build_outpost_things.py` 的 `CLEAN`（`gloss=1, bake=.3, spark=0, shine=polished, dull=…`）。
 
-- `shine=polished`（在 `build_star_printer.py`）：寬的斜光帶，跨零件連續。
+- 金屬的顏色與反光來自 `guild_metal.py` 的九種合金，`CLEAN` 已經用 `alloys=GUILD` 接好：`shell`、`navy`、`gold`、`dark`、`steel`、`trim` 這幾個顏色名會自動換成對應的合金。要用別的合金，在 `alloys` 加一列。列在 `dull` 裡的不會有反光。
+- `shine=polished`（在 `build_star_printer.py`）：寬的斜光帶，跨零件連續。只用在不是合金的顏色。
 - `bake`：烘焙陰影畫上去多少，1 是全部，乾淨金屬用 .3。
 - `dull`：不反光的顏色名稱，例如洞口、螢幕、作物。沒列的話，反光會畫進洞裡。
 
@@ -70,8 +71,8 @@ python3 .claude/skills/guild-model/example_beacon.py <scratchpad>/beacon
 
 樣子照 `ART_STYLE.md` §6「半透明水晶」，範例是 [`build_lost_power.py`](../../../scripts/art/build_lost_power.py) 的 `beacon()` 和 [`eg_mana_beacon.js`](../../../kubejs/client_scripts/eg_mana_beacon.js)：
 
-1. 產生器裡用 `gem()`（`build_star_printer.py`）做兩顆：`crystal` 是外殼、`heart` 是亮核，各自一個零件，都繞自己的中心畫。
-2. 外殼另外存一份貼圖，`putalpha(CLEAR)`，模型的 `render_type` 用 `minecraft:translucent`；亮核用原本的貼圖和 `solid`。
+1. 不要自己做水晶。在 `painted()` 之後呼叫 `guild_crystal.py` 的 `grown()`，指定顏色、大小與中心，它會加上 `crystal`（外殼）與 `heart`（亮核）兩個零件，都繞自己的中心。
+2. `grown()` 把水晶貼圖接在機器貼圖下面，另外回傳一張帶透明度的，存成 `<檔名>_glass.png`。外殼用這張，`render_type` 用 `minecraft:translucent`；亮核用原本的貼圖和 `solid`。
 3. 兩個零件加進 `eg_star_printer.js` 的 `MP_MODELS`，**一律加在最後面**，插在中間會讓別的機器換錯零件。
 4. 玩家端用 `spPart` 畫，順序是亮核 → `endBatch()` → 外殼 → `endBatch()` → `cgGlow()`（[`eg_crystal_glow.js`](../../../kubejs/client_scripts/eg_crystal_glow.js)）。順序錯了，外殼後面會缺一塊。
 5. 亮度用 `15728880`（全亮），停機時改成當地的光。

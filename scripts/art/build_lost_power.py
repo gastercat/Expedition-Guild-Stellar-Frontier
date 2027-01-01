@@ -21,7 +21,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 import build_thunder_bow as tb  # noqa: E402
 from build_outpost_things import mirrored  # noqa: E402
-from build_star_printer import CLEAN, CLEAR, METAL, SCALE, bar, gem  # noqa: E402
+from build_star_printer import CLEAN, METAL, SCALE, bar  # noqa: E402
+from guild_crystal import grown  # noqa: E402
 from obj_model import Mesh, painted, render, write_obj  # noqa: E402
 
 HOME = Path(__file__).parents[2] / 'kubejs/assets/egsf'
@@ -135,13 +136,13 @@ def bow_at(parts, tick):
 
 # ---- the beacon, in sixteenths of a block
 LOOKS = {
-    'on': {'line': (92, 225, 230), 'glow': (150, 244, 250), 'ice1': (226, 252, 253), 'ice2': (146, 226, 232), 'ice3': (84, 188, 200), 'ice4': (44, 140, 158)},
-    'off': {'line': (38, 62, 76), 'glow': (44, 70, 84), 'ice1': (96, 128, 142), 'ice2': (74, 104, 120), 'ice3': (56, 82, 98), 'ice4': (40, 60, 76)}}
+    'on': {'line': (92, 225, 230), 'glow': (150, 244, 250)},
+    'off': {'line': (38, 62, 76), 'glow': (44, 70, 84)}}
 SHINES = {'on': tuple(LOOKS['on']), 'off': ()}
 
 
 def beacon():
-    m, crystal, heart = Mesh(), Mesh(), Mesh()
+    m = Mesh()
     m.box((-6.6, 0, -6.6), (6.6, 1.8, 6.6), 'navy')
     m.box((-6.3, 1.8, -6.3), (6.3, 2.4, 6.3), 'gold')
     m.box((-5, 2.4, -5), (5, 4.6, 5), 'shell')
@@ -156,9 +157,7 @@ def beacon():
         bar(m, (2.3 * s, 4.4, 0), (4.9 * s, 12, 0), 2, 1.5, 'navy', (0, 0, 1))
         bar(m, (4.9 * s, 11.6, 0), (3.4 * s, 22.4, 0), 2.24, 1.76, 'shell', (0, 0, 1))
         bar(m, (3.85 * s, 15.2, 0), (2.85 * s, 22, 0), 1.2, .5, 'gold', (0, 0, 1))
-    gem(crystal, [(0, -3.8), (2.5, 0), (2, 2), (0, 6)])                          # round its own middle; the client lifts it
-    gem(heart, [(0, -1.7), (1.05, .3), (.85, 1.4), (0, 3.2)])                    # the light in it, seen through the shell
-    return {'body': mirrored(m), 'crystal': crystal, 'heart': heart}
+    return {'body': mirrored(m)}
 
 
 HANG = {'on': 24.4, 'off': 22.2}            # how high the middle of the crystal is; also in the client script
@@ -211,9 +210,6 @@ def files_for(out, names):
         files[f'models/item/machine/{file}.obj'], files[f'models/item/machine/{file}.mtl'] = obj, mtl
         files[f'models/item/machine/{file}_glass.obj'], files[f'models/item/machine/{file}_glass.mtl'] = obj.replace(f'{file}.mtl', f'{file}_glass.mtl'), mtl.replace('machine/' + file, f'machine/{file}_glass')
         files[f'textures/item/machine/{file}.png'] = (out / f'{file}.png').read_bytes()
-        clear = Image.open(out / f'{file}.png').convert('RGBA')
-        clear.putalpha(CLEAR)
-        clear.save(out / f'{file}_glass.png')
         files[f'textures/item/machine/{file}_glass.png'] = (out / f'{file}_glass.png').read_bytes()
         files[f'models/block/{file}.json'] = one(file, ('body',), [.5, 0, .5], parent='minecraft:block/block')
         files[f'models/item/machine/mana_crystal_{look}.json'] = one(file, ('crystal',), [.5, .5, .5], 'translucent', '_glass')
@@ -259,8 +255,10 @@ def main():
     names, count = None, {'bow': sum(map(len, bow_at(shown, 20).values()))}
     for k, look in enumerate(('on', 'off')):
         parts = beacon()
-        names = tuple(parts)
         p, s = painted(parts, [(n,) for n in parts], {**METAL, **LOOKS[look]}, SHINES[look], density=32, scale=SCALE, spill=((16, 48, 54), (0, 0, 0)), width=256, dull=('dark',), **CLEAN)
+        p, glass, s = grown(p, s, {'on': 'cyan', 'off': 'off'}[look], [(n, n, .64, (0, 0, 0)) for n in ('crystal', 'heart')])      # round its own middle; the client lifts it
+        names = tuple(s)
+        Image.fromarray(glass).save(out / f'mana_beacon_{look}_glass.png', optimize=True)
         write_obj(out, 'mana_beacon_' + look, p, s, still=names, by='build_lost_power.py', lift=.3)
         faces = s['body'] + [(q + np.array([0, HANG[look] * SCALE, 0]), *more) for part in ('crystal', 'heart') for q, *more in s[part]]
         count[look] = len(faces)

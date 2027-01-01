@@ -19,7 +19,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from build_star_printer import CLEAN, CLEAR, METAL, SCALE, bar, disc, gem, hoop  # noqa: E402
+from build_star_printer import CLEAN, METAL, SCALE, bar, disc, hoop  # noqa: E402
+from guild_crystal import grown  # noqa: E402
 from obj_model import Mesh, painted, render, rx, write_obj  # noqa: E402
 
 HOME = Path(__file__).parents[2] / 'kubejs/assets/egsf'
@@ -103,14 +104,11 @@ def pillar(part, bright):
 
 
 # ---- the wand, upright, the grip below; in sixteenths of a block
-CRYSTALS = {'idle': (0, {'ice1': (96, 128, 162), 'ice2': (74, 104, 140), 'ice3': (56, 82, 118), 'ice4': (40, 60, 92), 'heart': (150, 172, 200)}),
-            'link': (1.3, {'ice1': (226, 252, 253), 'ice2': (146, 226, 232), 'ice3': (84, 188, 200), 'ice4': (44, 140, 158), 'heart': (240, 255, 255)}),
-            'pick': (1.3, {'ice1': (255, 242, 196), 'ice2': (255, 214, 92), 'ice3': (232, 172, 56), 'ice4': (176, 116, 32), 'heart': (255, 252, 236)})}
+CRYSTALS = {'idle': (0, 'off'), 'link': (1.3, 'cyan'), 'pick': (1.3, 'gold')}         # how far it has risen, and its colour
 
 
-def wand(up):
-    """up: how far the crystal has risen."""
-    m, shell, heart = Mesh(), Mesh(), Mesh()
+def wand():
+    m = Mesh()
     disc(m, .95, -9, -2, 'navy', 6)
     disc(m, 1.1, -8.8, -8.2, 'gold', 6)
     for y in (-2.4, -1.2):
@@ -120,12 +118,7 @@ def wand(up):
         m.box((-.14, -.2, z * .6 - .12), (.14, 6.4, z * .6 + .12), 'navy')
     disc(m, .95, 6.8, 8, 'navy', 6)
     disc(m, 1.15, 8, 8.8, 'gold', 6)
-    y = 8.9 + up
-    gem(shell, [(0, y), (1.75, y + 2.1), (1.45, y + 3.5), (0, y + 6)])
-    m2 = [(0, y + 1.2), (.8, y + 2.4), (.65, y + 3.3), (0, y + 4.5)]
-    for a, b in zip(m2, m2[1:]):
-        heart.lathe([a, b], 'heart', 6, (0, 0, 0), rx(-90))
-    return {'body': m, 'heart': heart, 'shell': shell}
+    return {'body': m}
 
 
 def charts():
@@ -167,9 +160,6 @@ def wand_files(out):
         files[f'models/item/machine/{name}.obj'], files[f'models/item/machine/{name}.mtl'] = obj, mtl
         files[f'models/item/machine/{name}_glass.obj'], files[f'models/item/machine/{name}_glass.mtl'] = obj.replace(f'{name}.mtl', f'{name}_glass.mtl'), mtl.replace('machine/' + name, f'machine/{name}_glass')
         files[f'textures/item/machine/{name}.png'] = (out / f'{name}.png').read_bytes()
-        glass = Image.open(out / f'{name}.png').convert('RGBA')
-        glass.putalpha(CLEAR + 30)
-        glass.save(out / f'{name}_glass.png')
         files[f'textures/item/machine/{name}_glass.png'] = (out / f'{name}_glass.png').read_bytes()
 
         def one(skin, parts, kind):
@@ -243,11 +233,13 @@ def main():
             sheet.paste(render(p, s['body'], 215, 26, 430, (500, 700), (0, .4, 0), False, SHINES[look], .3), (1000 * i + 500 * k, 0))
     sheet.save(out / 'preview.png')
     look_at = Image.new('RGB', (1500, 900))
-    for k, (look, (up, ice)) in enumerate(CRYSTALS.items()):
-        parts = wand(up)
-        p, s = painted(parts, [(n,) for n in parts], {**METAL, **ice}, () if look == 'idle' else tuple(ice), density=40, scale=SCALE, spill=((16, 48, 54), (0, 0, 0)), width=256, dull=('dark',), **CLEAN)
-        write_obj(out, 'rite_wand_' + look, p, s, still=tuple(parts), by='build_star_altar.py', lift=.3)
-        look_at.paste(render(p, s['body'] + s['shell'], 215, 14, 520, (500, 900), (0, .15, 0), False, () if look == 'idle' else tuple(ice), .3), (500 * k, 0))
+    for k, (look, (up, colour)) in enumerate(CRYSTALS.items()):
+        parts = wand()
+        p, s = painted(parts, [('body',)], METAL, (), density=40, scale=SCALE, spill=((16, 48, 54), (0, 0, 0)), width=256, dull=('dark',), **CLEAN)
+        p, glass, s = grown(p, s, colour, [(n, piece, .42, (0, 11.4 + up, 0)) for n, piece in (('heart', 'heart'), ('shell', 'crystal'))])
+        Image.fromarray(glass).save(out / f'rite_wand_{look}_glass.png', optimize=True)
+        write_obj(out, 'rite_wand_' + look, p, s, still=tuple(s), by='build_star_altar.py', lift=.3)
+        look_at.paste(render(p, s['body'] + s['shell'], 215, 14, 520, (500, 900), (0, .15, 0), False, () if look == 'idle' else ('crystal', 'heart'), .3), (500 * k, 0))
     look_at.save(out / 'wand.png')
     if '--ship' in sys.argv:
         files = files_for(out)

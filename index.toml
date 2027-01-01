@@ -1874,7 +1874,7 @@ hash = "b36b384d0aa99f2ebc64df36009b9e04c6859de96d482625158e07f812cd828b"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/alarm_bell_calm.obj"
-hash = "9410d9909a67f1cefc9c212fc755a30f4ad478d3e02c797402991c4a26f875b6"
+hash = "f6b6e255e80aaee3a262d9d3b847f62515346f596252823c0626e6a25b89ecf1"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/alarm_bell_red.json"
@@ -1886,7 +1886,7 @@ hash = "1e7385ffd96488f7be6408b83d239dc0dde9d62705c743f7e91a11db846b5086"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/alarm_bell_red.obj"
-hash = "bf820bff8dcba3426e41fc77e6d80d8ac8bd218494ba26de5d2b109a4135b3f9"
+hash = "c8d30d642a0e5fbd0152dae62f3c98baa5bd13aabdf17a659a93e67c735895ec"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/alarm_head_calm.json"
@@ -2074,7 +2074,7 @@ hash = "fcafbbf41c3c798b50802ea694bb63ae51b8283f4b007ca751596fc35afae829"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/mana_beacon_off.obj"
-hash = "f070543f58cf865b81f982c91dd154a21e8ef18937371a11c2383e3437fb4391"
+hash = "ff24c6101891ba0c9011793a6f8ed312f75f00f76623462bb6e8980a0e7801e7"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/mana_beacon_off_glass.mtl"
@@ -2082,7 +2082,7 @@ hash = "53fc76af5610e48abdb26c4107a6eaeefd4e8923ba27c55ea775b5928ac7c070"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/mana_beacon_off_glass.obj"
-hash = "4fd3d85b425f78b21d09b27cf37a315f6dc9de5c7217b698e0e75466ace966f4"
+hash = "369b290631fe0a90209529cc49f6fda02f8436664822e00457c4edede0703126"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/mana_beacon_on.mtl"
@@ -2090,7 +2090,7 @@ hash = "7d955c240c027df25b58331e722c6a8c2fd53805f1eb7c47577445592484f209"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/mana_beacon_on.obj"
-hash = "046a3d25f8eaf47328db97a45571afbe5759b36187346236b161538499973cde"
+hash = "4b24633f1eaf4ddb2a60920a4ba6fd36c7136a97afad998a466be7155093a051"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/mana_beacon_on_glass.mtl"
@@ -2098,7 +2098,7 @@ hash = "52808e8f38c0cc4f4a633a16d03a82451682e14802c3897f3c5fec7c96bbd1bf"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/mana_beacon_on_glass.obj"
-hash = "ed1b456481fb7120b8e0ac41e8c84bac2986012374ea607adfdc6c836edb597d"
+hash = "514d60b376e395d16541cc1b382116a6a0ec3ecf1b6cb07bb7d776a829f4607d"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/mana_crystal_off.json"
@@ -2122,7 +2122,7 @@ hash = "630f326d3a426486f97afdc6d2e1c98fb6a6d7f5188787c81f2c23257c0ef590"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/rite_wand_idle.obj"
-hash = "723cc7a318391aa0f8bb8047b98f0bcf42a5bbdb5beb3fc6c8695916bc82be69"
+hash = "9d695589b08ded59b0a37d5a80cf3374c84ad67e76f2775613190f8614cbddbc"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/rite_wand_idle_glass.mtl"
@@ -2130,7 +2130,7 @@ hash = "7b000b2e8085ec2b8e6faabfe3737615a224ffe89d1a55f5320b0f760c63db50"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/rite_wand_idle_glass.obj"
-hash = "fd277fafd8ac8670bd883b2744bd193554f5bb16547c46344637c502349291c0"
+hash = "c922b2f186d45391f0eb71701d317bd46fe6f86b9473044123307c35dfb5c4fb"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/rite_wand_link.mtl"
@@ -2138,7 +2138,7 @@ hash = "88e61b16d26fe75bc23a52bbb402c04b019f209e138eb3a36440982f6bf4e4cb"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/rite_wand_link.obj"
-hash = "6ee5d6b39579b494bd950f4783b466576018fd587f72b0efcf03e0024e984032"
+hash = "a04ce1ba8db84f30ba002a3abb4204530bfb017740faa3982cb10f151a8faa71"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/rite_wand_link_glass.mtl"
@@ -2146,7 +2146,7 @@ hash = "40dbc559940abd4983718dcbf2f1e766063df53be894e54a53f6495701118950"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/rite_wand_link_glass.obj"
-hash = "4fb0b5df1a406a9c8e91afae7dbe3347fb1aad9e46db028ec8dc7c374acf4f81"
+hash = "45588df86459e41183dfdcbb5025c1562521430ee4ddd469fdc2bcee32d38c99"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/rite_wand_pick.mtl"
@@ -2154,7 +2154,7 @@ hash = "f4cde0cc27ba7d79a55dcb4fa91787ab14437197092ab5c8b8f5449e44e6b1c8"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/rite_wand_pick.obj"
-hash = "2feedce80a0e00c2b4c9ec68568d89e0b799468866eb6e5a200968c9ca8019b3"
+hash = "c34fb9f96524004ef93adde9ced3af9030316658c2a72a6fec19d07f023d33a8"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/rite_wand_pick_glass.mtl"
@@ -2162,7 +2162,7 @@ hash = "f6ba52312d2effd217cd48b1c21b2648ea6a4aa537f0f0ede94936ab28e44554"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/rite_wand_pick_glass.obj"
-hash = "e18ab90c4448a31ebce21a2c5737449293f0227fb0d85aed45e9cf5d860427de"
+hash = "122761696901d676103b45a2b90b0a71d6d5a53decc042c55b4591c578009388"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/screen.json"
@@ -2206,7 +2206,7 @@ hash = "b0e323f14b58df59da4e8d438d6c6774157a5d6aef0274d111b8cccbf45f0552"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/star_printer.obj"
-hash = "2334e8254070ce47ad48f9f68f8c61fe39a66fd11b5c1ea71adb2a88d21bff48"
+hash = "0634eed141476dfd8570d99d042030071c8e90030a32ad8962957aaeddb3a613"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/star_printer_glass.mtl"
@@ -2214,7 +2214,7 @@ hash = "d0a3add7cffe950b673ccb8e9088f2f320823c0b7b99eb219fe2d7756ca42f85"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/star_printer_glass.obj"
-hash = "ce0f03b591056a0efea36b9671b357951b4ffdac6353b4fbcd4c3dbd6e6ccfc7"
+hash = "d45b16fac058417bc7d0242c3c766e785baf39299468b4b46e839d87dbdce9ec"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/starlight_panel_day.mtl"
@@ -2222,7 +2222,7 @@ hash = "ee6a33a41014b710de29a3b244359ec87ff3d940e776cbe834bb268abff37684"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/starlight_panel_day.obj"
-hash = "146b835441590680a85d0dbb67dc41f57911f97dd18ea95857d3c59210cd6993"
+hash = "5446fb4c214a6905fd38ca30815846bd01b9a63556827c076bfcb1a19b02f772"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/starlight_panel_item.mtl"
@@ -2230,7 +2230,7 @@ hash = "ee6a33a41014b710de29a3b244359ec87ff3d940e776cbe834bb268abff37684"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/starlight_panel_item.obj"
-hash = "b5014c0f70fb9dec5ed700578547957c5a9ce6d60db8bf08c683977a0a220fe2"
+hash = "47218fe0271b54cdf01228253b79f5fc9e9ec9c88bbe298b9db2b13bc9d64c30"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/starlight_panel_night.mtl"
@@ -2238,7 +2238,7 @@ hash = "6761bc63c144d9e40a2a0cbf1e70a997ff7149a5d8b7abb5028acb13bf6eca93"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/starlight_panel_night.obj"
-hash = "46764be8cd8eedb6c5a96428678414c7091b5cdd09c4883ca8eb9c0aecf43224"
+hash = "3085c0544d86ed7dc9f7bc3d0290b3703a05d15c3dbb980f197b1375d43bbedb"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/wing_left_day.json"
@@ -4570,19 +4570,19 @@ hash = "d6b0b41bbad061f2a71a7bf924ee89860f42b4efa57ef5bb3b4e13a700097c1c"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/block/harvest_basket.png"
-hash = "9d64aa9a1e1232ac50288947b37347849deece5437e4eadb7e7ce4852c996902"
+hash = "5f5147e718301bdcd4454d8a5300682383226e7731d5be3be52361850155cf50"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/block/repair_terminal_off.png"
-hash = "c931a103fe35b865be76aa8b2afa66267e31b5cf8da3cadadf5837fb7a4e1986"
+hash = "84c45e398f51da581e71f9f675924bfe0e2156b1d917b6641b2eccd54101d7de"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/block/repair_terminal_ready.png"
-hash = "fbe7101c390d9e27076b954d22e976b89eedc8f83ac543ec18b6ea6d6cc0de03"
+hash = "805a958d823bc39001a6c8cc0ef70d180b32f2c6a272a0fbc6e419a4a9f334a5"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/block/repair_terminal_wait.png"
-hash = "32a8c027f731a41caeed2c82b5559eb6f04725e09bb15d79af595c07b8685601"
+hash = "42d420c1356debbebd1e6bd9793c4f74b7828199336c3e83fd5f8a00b2634d8e"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/block/rocket_console.png"
@@ -5294,7 +5294,7 @@ hash = "69582fb8e0946cbf707866304f5cddef930b09328d87609d89f797e1730bd382"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/lunar_bow.png"
-hash = "a7c6c761f84922906f98a93af9bfd06e6366a5ff4e919409d9d68db752fdcd84"
+hash = "2f109f7ced401db2c8df2e1b9f212c02c055dfde41901fd33836f4e8feda004d"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/lunar_bow_icon.png"
@@ -5306,91 +5306,91 @@ hash = "0e49d41edc139a3d678ff81253edf468a87f48f0b546829167895042b06020b4"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/alarm_beacon_calm.png"
-hash = "3e66ce1b12eaba82c98934558e6576c978e073f776e24615f6172bdf9e5c84fe"
+hash = "2926e3fd3f619ac80746e9527c90d362be5a4e8c7da02d77733ba9d19c5135ef"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/alarm_beacon_red.png"
-hash = "9764df9599c74067541cd1d48078a035d19385688a7b85639a251079e3273054"
+hash = "70bbadadc6d1ef6770b1064f78443aa6b53415e25de9e057fdc1f035aff4f544"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/alarm_bell_calm.png"
-hash = "95b32a6ee4ed8f88d80e39bfe03d9d383f28cb0c9f102fc74c691c7cfe25de8c"
+hash = "03137145ce09fc7c4eb9cad6f8acc039ae5d47e66e799011265285dda0add86a"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/alarm_bell_red.png"
-hash = "11424fea4bbf2ed58a8f8d941a6cfce354cc8e8aaae98a94d8fa5d37c0fb4dc9"
+hash = "4c0f0d3881e8d11f74114a559af7326a606078014f42544fffe04fb0de718852"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/mana_beacon_off.png"
-hash = "9d7c2035039a36b9c841f6807cc96113910b65e1657effee9788959cf203739a"
+hash = "482f13dd16d5468bfa52d464b325591dc1e64002e87e3afae719ca078abc25fb"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/mana_beacon_off_glass.png"
-hash = "367ff7e5c43636d74a0af93cdc26deeec4c59a6e678ba60a95b35b35e32f44ab"
+hash = "dd52d7ae60bf443b9d8196c7d94c201061fb5113cf63ccf222dd37380bb55aa6"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/mana_beacon_on.png"
-hash = "02dc4fa117265193ef69f00b279c6c9f4803683ab5886727a969a4d9aee7887d"
+hash = "611ab4723ecdc83b20359545cf06bf753cc1660e120991d6fe851bd7606eaabe"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/mana_beacon_on_glass.png"
-hash = "b23125acec3ca7ac84f79040889e4ab1928f0ac7fc139387db0a6b9475020052"
+hash = "a90c4406be35ae48d29a6a1d356906c62a982ae46ee5cede4ef2609b97bdfbe1"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/rite_wand_idle.png"
-hash = "0cee5bb898f9ffd06bcab920e36afe6622f2a3d410eb6ac88c0cc17965c6d8ab"
+hash = "1bcb73a28451d8735bcab9e3622f13841cc02c11c838e37fe4b21d557603f09d"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/rite_wand_idle_glass.png"
-hash = "097567e16be9fd9098e0f46ade12536d27c92e07ae445c5caf28cedb08008589"
+hash = "616f0d2e5775046effaa858fc7518b51abe1dc051ced459d10ac598e706d3b90"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/rite_wand_link.png"
-hash = "bad23970caaa145175718c236197c6d847b4f4edba46b3fa12f157911c990b8b"
+hash = "e8b4b6e75c582459c2e3c278db58209bb74300648015df9c5bf49aae85d64783"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/rite_wand_link_glass.png"
-hash = "35691fb8173a70d9089b9ceecac053033f95559df1e19c65fbb9263f2000fb67"
+hash = "e1a14faa15c8865139c433ef71b9e2fecb67d3978a6af5e2734fcfca17879e72"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/rite_wand_pick.png"
-hash = "82f9ed273d49e422d24bec5b99dceda6e21d661a3906898cd94a57e1d4bff610"
+hash = "5a2b03a62d02766a4dc37a8b9e2259abd80a1bae7e701e214fbce05cc42ea7d3"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/rite_wand_pick_glass.png"
-hash = "7fb7634679aa234c07a88ae49fcaa6c96506b29cbf60f6536028f7651c8508d6"
+hash = "ccf4df1db36c20faea15094180c8fc22409126320b46b8cc59d7e9f71678660a"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/star_altar_lens_off.png"
-hash = "24f6140b0028ed39ff591d807b461d02a90b9da515fdb61f380ce71e6e4664f6"
+hash = "3ad327f606d88b5f606a318e7390cc9ab7792eb3477b1e0a4be6a2c2e283642f"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/star_altar_lens_on.png"
-hash = "097c0f09e30a2eceb19fc6f4433bbcbae7f44c1584045ba9a42962eb231eff4c"
+hash = "05f7b9675832728760368e96e4433854947444e3f39316c2486e685a633ddaa3"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/star_altar_table_off.png"
-hash = "fb9beb0c96dd97c1a6743601f033ddba659cfa9320b01e49c28c8471bda88258"
+hash = "b7eaef25ab5cbf65dc064c9d7987a39994db73eae47ecae72aae42058ff0356a"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/star_altar_table_on.png"
-hash = "f52dce69c5f0194b745f2caf177a4e79c10d1dbfef82ea760f078d4c83235c9d"
+hash = "076b6a1afcaff493899de5c48decedb603518fb77e5eabe39ec51131cae8c0dc"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/star_printer.png"
-hash = "709da51c1cdf761cd0c2f91a3978254f88cbcbc40b42f2766a048d6ff0aa303c"
+hash = "7e2fe582cda7203ef05cf15eca2cd5fb95cd281d0884082889673c72f3973169"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/star_printer_glass.png"
-hash = "6c9b6d69de7c61f94b265fa6b20b010cef622d840c6867eff3a8ebceffd77e19"
+hash = "07292e70ed98e53b3481ea2c0a8bd81e92d5909c2f7aba56372f46cec6b02629"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/starlight_panel_day.png"
-hash = "2cd9507f6d8cb9ffa8aa8549b31f687c2e83cc610c9633485a5cc9bf79593710"
+hash = "99a67bb84667a126057d61d0127e7283abe0f678ed742218efdace4b3fcae01b"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/starlight_panel_night.png"
-hash = "8b7b43ec8f9e3470007ce51d7090e1d4bb65a15a19b9284f1b9f081d285f88db"
+hash = "070181a00a6e9ece7b83874c906069aa64753c876ed9d12c66b29850ccbd8565"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/mana_battery_empty.png"
