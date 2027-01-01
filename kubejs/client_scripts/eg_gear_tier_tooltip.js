@@ -32,10 +32,10 @@ const GT_TOOLTIP_RANKS = [
   { letter: 'D', stars: '★', title: '弦月', color: 0x5CE1E6, star: 0xFFD700 },
   { letter: 'C', stars: '', title: '曜星', color: 0xFFD166, star: 0xFFFFFF },
   { letter: 'C', stars: '★', title: '曜星', color: 0xFFD166, star: 0xFFFFFF },
-  { letter: 'C', stars: '★★', title: '曜星', color: 0xFFD166, star: 0xFFFFFF },
   { letter: 'B', stars: '', title: '輝日', color: 0xFF4D6D, star: 0xFFD700 },
   { letter: 'B', stars: '★', title: '輝日', color: 0xFF4D6D, star: 0xFFD700 },
   { letter: 'A', stars: '', title: '超新星', color: 0xC77DFF, gradient: [0xC77DFF, 0xFF70A6] },
+  { letter: 'A', stars: '★', title: '超新星', color: 0xC77DFF, gradient: [0xC77DFF, 0xFF70A6] },
   { letter: 'S', stars: '', title: '奇點', color: 0x00F5D4, gradient: [0x9D4EDD, 0x00F5D4, 0xFFE66D] }  // the purple lighter than on the name tag: #7B2CBF is too dark on a tooltip
 ]
 const GT_TOOLTIP_CLASSES = { vanguard: '前鋒', gunner: '銃士', arcanist: '奧術師', all: '全職業' }
@@ -59,7 +59,7 @@ function gtTooltipGradient(text, stops) {
 
 function gtTooltipRankParts(chapter) {
   const rank = GT_TOOLTIP_RANKS[Math.max(0, Math.min(chapter, GT_TOOLTIP_RANKS.length - 1))]
-  if (rank.gradient) return gtTooltipGradient(`${rank.letter} · ${rank.title}`, rank.gradient)
+  if (rank.gradient) return gtTooltipGradient(`${rank.letter}${rank.stars} · ${rank.title}`, rank.gradient)
   const parts = [{ text: rank.letter, color: rank.color }]
   if (rank.stars) parts.push({ text: rank.stars, color: rank.star })
   parts.push({ text: ' · ', color: rank.color })
