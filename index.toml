@@ -126,7 +126,7 @@ hash = "996028b03e1e95a696d16c3fd56afb3204c676c9f55eff28cb83cfd4bf636d81"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
-hash = "1565669c96104071ebf556d9b6550741e36ada59190be6682ad97b8dc605656e"
+hash = "1cd058dcc9c53fc353f079a6bb273cb9e82d1b164ce71c94b7f1ff4742623bde"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/8.snbt"
@@ -6894,7 +6894,7 @@ hash = "c4a895d8168cdb6e47522ff067269b9832b5245a5696d3b746ddac196223fe08"
 
 [[files]]
 file = "kubejs/client_scripts/eg_moon_outpost_terminal.js"
-hash = "8a160c493d04e9397fcab25484a25d16e3770cac44f2e3fcfdd387f7f89daed5"
+hash = "361c3d94a4b753ef3dc1806a4f7d5179ba2e80de981c4089ed33f719ae069a82"
 
 [[files]]
 file = "kubejs/client_scripts/eg_prowler_turret.js"
@@ -8189,6 +8189,10 @@ file = "kubejs/data/egsf/outpost/grade_e.json"
 hash = "05794e820ff7f3a08737a71fd7a371862d2269f5c94d35a0adc96900c6333ed9"
 
 [[files]]
+file = "kubejs/data/egsf/outpost/grade_p.json"
+hash = "7929b59bed13f83b5e5431f97e22c5f4607f50b136ba13caed3ee9130ede45a9"
+
+[[files]]
 file = "kubejs/data/egsf/predicates/forge/tempered_chance.json"
 hash = "b142ef110fde07b42cfd9d9cfa495924391accfe18237ea61d4c56e8e76dfd13"
 
@@ -8658,7 +8662,7 @@ hash = "e7f6117640c6221690e3755c7dec2bbfe5cd28bc954d141a00f45116e8a41a6a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_astral_comms.js"
-hash = "fb561be19bfad8a542628c5d79a07c115b04a143b1d37616ea2c04df5cafd6a0"
+hash = "58ef00934808ad33396602c08d8b6d86f159f82613e4374ed305a811755dff3a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_astral_desk.js"
@@ -8874,7 +8878,7 @@ hash = "dd9dbd364686bec15c9cd5efb99664fe5df6e23e370430a479be6dd4345cbad8"
 
 [[files]]
 file = "kubejs/server_scripts/eg_lost_power.js"
-hash = "c414fcb76ac8238a2aaa1547f3ac56311c8c25024a09bb5a5a7e8134b1ad6492"
+hash = "964150af0b185d12dd45a367ed22105f5c2fe4db6be510641270cc862bfc5eab"
 
 [[files]]
 file = "kubejs/server_scripts/eg_maid_combat.js"
@@ -8882,7 +8886,7 @@ hash = "f3b532add66e2813c25f3c8bdc8410bdfe1f77dc3a0395524daacc6068f29097"
 
 [[files]]
 file = "kubejs/server_scripts/eg_moon_defence.js"
-hash = "6ff26d2eedef860c1646aeaf452a1ed8f4df7248bba8959fdbee394f2d005611"
+hash = "1e5e58410c19bc3c45ce2b302cb577ed49b0bab000cf74ab0ceb25ffd6677376"
 
 [[files]]
 file = "kubejs/server_scripts/eg_moon_outpost.js"
@@ -8890,11 +8894,15 @@ hash = "7d8bdee485564b8397546e949ac182ab475d4a8a0fd8b254286e90d503ee089a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_moon_outpost_repair.js"
-hash = "78b43706b0a96ff3dc17676370929ce6b831c266ccf40343422f803bb10141e5"
+hash = "354ccdd5950a9ea28d636e9c87e1c136efd15386679a3dfee63b0ce85ad74fa6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_moon_outpost_terminal.js"
-hash = "ae82d0d51ce1dbde3f8544e48d3f94755f48b0697f379910421ed306f63a1716"
+hash = "642e1a6ad4b838e9db2dde0ad3ac2e99c4db15ba7f550933d56efd7f351dc038"
+
+[[files]]
+file = "kubejs/server_scripts/eg_moon_signal.js"
+hash = "9ed9ffa43290e923263e938c5464692238fe8f51c3fbb94278c4d7000df11c66"
 
 [[files]]
 file = "kubejs/server_scripts/eg_prowler_turret.js"
@@ -9098,7 +9106,7 @@ hash = "9172080ce9b37a92716736d1a3dc65c12c10facd8eb7699946b10e75d9866889"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dimension_gates.js"
-hash = "f3e44304945d5834652950abf037890274bf8a5e017f8df06358548984c3a7e0"
+hash = "dd9a62d9486b6039952b8a1a5b0c5a25e7113665611c24dd8220730b8af6d62d"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dragon_hunt_bento.js"
@@ -9186,7 +9194,7 @@ hash = "1eaa2dd9a4241c6f26096381e362158aee39183e0a22b89dcdea4b470ca1a545"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_moon_outpost.js"
-hash = "31743731b5c51321da136ed758d6c3613d5cf12b6ae2b212018577519ef4924a"
+hash = "a93838693de99426b8537a8eb737095537386301bc680f156825b62f7cab1201"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_prowler_turret.js"

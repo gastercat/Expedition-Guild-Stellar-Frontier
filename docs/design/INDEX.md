@@ -20,7 +20,7 @@
 | 各章節的任務內容與敘事：Ch0–6 補給線、龍災與龍鋼、第 7 章（登月） | [`12`](12_EGSF_Chapter_Content.md)。2026-12-18 從 `04` 拆出 |
 | 跨章節的故事：第一遠征隊、櫃台、隊長與鐵片，暗線、失竊軍械、各部門與隱藏故事（有全部劇情） | [`13`](13_EGSF_Story.md)。2026-12-21 新增 |
 | 加、移除或升級 mod；任務獎勵會不會跳關 | [`05`](05_EGSF_Mod_Integration_Scope_Review.md)。審核問題 §2、體驗篩選 §4、獎勵節奏 §5；已拒絕、延後與候選的 mod 記在 §7，提案新 mod 前先查 |
-| 星界灌注、Astral-Witnessed 稱號（Ad Astra 進度上的武器紀念） | [`08`](08_EGSF_Astral_Infusion_Design.md)。提案；依賴的武器記憶系統與 Celestisynth 都還沒有 |
+| 星界灌注（已併入星界秘儀，只留紀錄） | [`12`](12_EGSF_Chapter_Content.md) §3「星界秘儀」；舊提案在 [`08`](08_EGSF_Astral_Infusion_Design.md) |
 | Forbidden Debt 的世界反噬、七詛咒之戒 | [`09`](09_EGSF_Seven_Curses_Backlash_Design.md)。提案；Enigmatic Legacy 已安裝，但只當秘藏池獎勵 |
 | 公會研究圖鑑、後勤設施、戰利品殿堂這類輕量生活系統，以及公會聚落藍圖的提案 | [`backlog/EGSF_Hypixel_Style_Life_RPG_Backlog.md`](backlog/EGSF_Hypixel_Style_Life_RPG_Backlog.md) |
 | 公會自製武器、槍、方塊、介面與特效的外觀：底色、能量色、標誌、隆重程度、會動的部分 | [`ART_STYLE.md`](ART_STYLE.md)。2026-12-27 新增 |

@@ -57,18 +57,18 @@ function otBoard(at) {
   if (otNews.grade === 'building') return otWords(at, '修復中……', 0, 0.5, 2, OT_CYAN)
   if (otNews.fight) return otWords(at, '守住供氧', 0, 0.5, 2, OT_GOLD)
   if (!otNews.work) return otCalm(at)
-  const tower = otNews.work === 'd'
-  const needs = tower ? global.EG_OUTPOST_NEEDS_D : global.EG_OUTPOST_NEEDS
-  const share = Math.min(1, otNews.power / (tower ? global.EG_OUTPOST_POWER_D : global.EG_OUTPOST_POWER))
+  const work = global.EG_OUTPOST_WORKS[otNews.work]
+  const needs = work.needs
+  const share = Math.min(1, otNews.power / work.power)
   if (share >= 1 && needs.every((need, i) => otNews.given[i] >= need.count)) return otWords(at, '點一下，啟動', 0, 0.5 + 0.03 * Math.sin(Date.now() / 300), 2.4, OT_GOLD)
-  otWords(at, tower ? '修復警報塔　D 級' : '修復前哨站　E 級', 0, 1.28, 1.3, OT_GOLD)
+  otWords(at, work.title, 0, 1.28, 1.3, OT_GOLD)
   otWords(at, `電力 ${Math.floor(share * 100)}%　星光板 ${otNews.panels}/4`, 0, 1.08, 1, share >= 1 ? OT_GREEN : OT_CYAN)
   needs.forEach((need, i) => otNeed(at, need, otNews.given[i], i))
 }
 
 function otCalm(at) {
   otWords(at, '供氧正常　20 度', 0, 0.35, 1.4, OT_CYAN)
-  otWords(at, otNews.grade === 'd' ? '警報正常　到正門敲鐘，再守一次' : '外面有動靜　點兩下開始守備戰', 0, 0.12, 1, OT_GOLD)
+  otWords(at, otNews.grade === 'p' ? '電力正常　警報正常' : '外面有動靜　點兩下開始守備戰', 0, 0.12, 1, OT_GOLD)
 }
 
 function otDraw(event) {

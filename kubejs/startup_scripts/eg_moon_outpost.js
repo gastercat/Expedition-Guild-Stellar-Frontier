@@ -29,9 +29,11 @@ StartupEvents.registry('block', event => {
     .notSolid()
 })
 
-// ---- grade E: server_scripts/eg_moon_outpost_terminal.js, client_scripts/eg_moon_outpost_terminal.js
-// What it takes (agreed with the Project Maintainer, 2026-12-30). Both sides read it.
-global.EG_OUTPOST_NEEDS = [
+// ---- the repairs: server_scripts/eg_moon_outpost_terminal.js, client_scripts/eg_moon_outpost_terminal.js
+// What each of them takes, by the grade it ends in. Both sides read it. E and D were agreed with the
+// Project Maintainer on 2026-12-30, p (the power, between D and C) is proposed 2027-01-02.
+global.EG_OUTPOST_WORKS = {}
+global.EG_OUTPOST_WORKS.e = { title: '修復前哨站　E 級', power: 100000, needs: [
   { item: 'ad_astra:steel_plate', name: '鋼板', count: 64 },
   { item: 'minecraft:glass', name: '玻璃', count: 128 },
   { item: 'minecraft:quartz_block', name: '石英塊', count: 64 },
@@ -40,16 +42,19 @@ global.EG_OUTPOST_NEEDS = [
   { item: 'minecraft:wheat_seeds', name: '小麥種子', count: 16 },
   { item: 'minecraft:carrot', name: '胡蘿蔔', count: 16 },
   { item: 'minecraft:potato', name: '馬鈴薯', count: 16 }
-]
-global.EG_OUTPOST_POWER = 100000
-// Grade D, the alarm tower (proposed 2026-12-30, agreed the same day).
-global.EG_OUTPOST_NEEDS_D = [
+] }
+global.EG_OUTPOST_WORKS.d = { title: '修復警報塔　D 級', power: 50000, needs: [
   { item: 'ad_astra:desh_ingot', name: 'Desh 錠', count: 32 },
   { item: 'minecraft:redstone_block', name: '紅石磚', count: 16 },
   { item: 'create:precision_mechanism', name: '精密構件', count: 2 },
   { item: 'minecraft:bell', name: '鐘', count: 1 }
-]
-global.EG_OUTPOST_POWER_D = 50000
+] }
+global.EG_OUTPOST_WORKS.p = { title: '接回電力', power: 100000, needs: [
+  { item: 'ad_astra:desh_ingot', name: 'Desh 錠', count: 48 },
+  { item: 'ad_astra:steel_plate', name: '鋼板', count: 64 },
+  { item: 'minecraft:redstone_block', name: '紅石磚', count: 32 },
+  { item: 'create:precision_mechanism', name: '精密構件', count: 4 }
+] }
 
 // The terminal has three looks (scripts/art/build_outpost_things.py): off, waiting (lit) and
 // ready to start (lit and powered). States of the block, as for the lid of eg_rocket_stand.js.

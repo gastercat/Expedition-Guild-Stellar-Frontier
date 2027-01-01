@@ -19,7 +19,12 @@
 //   A rocket is stopped before this, at ignition (server_scripts/eg_rocket_fuel.js):
 //   cancelled here, its pilot has already lost it and falls. This is the last resort
 //   for every other way there.
-// Leaving a gated dimension is never blocked.
+// Leaving a gated dimension is never blocked, except the moon (Project Maintainer, 2027-01-02):
+// until the outpost there is grade C nothing but a rocket goes to or from it. Waystones and
+// Recall are stopped before they begin: a waystone has taken its levels by then, and Recall,
+// refused only at the border, still moves its caster to the coordinates of their bed, on the
+// moon. (The Warp Whistle stays within one world by itself, Terramity 0.9, javap.) Who stands where is asked of server_scripts/eg_moon_signal.js,
+// through global.EG_MOON_HOLDS. Dying is not travelling: the way back to one's bed stays open.
 //
 // Why a startup script: EntityTravelToDimensionEvent is a Forge event that
 // KubeJS server scripts do not expose, so it needs ForgeEvents.onEvent. Changes
@@ -111,6 +116,8 @@ function checkDimensionGate(event) {
   if (!match) return
   const dimension = match[1]
 
+  if (global.EG_MOON_HOLDS && global.EG_MOON_HOLDS(entity, dimension)) return event.setCanceled(true)
+
   let gate = null
   for (let i = 0; i < DIMENSION_GATES.length; i++) {
     if (DIMENSION_GATES[i].matches(dimension)) gate = DIMENSION_GATES[i]
@@ -126,4 +133,34 @@ function checkDimensionGate(event) {
     entity.tell(gate.message)
     console.info('[eg_dimension_gates] blocked ' + entity.getStringUuid() + ' from ' + dimension)
   }
+}
+
+// A waystone takes its levels before it travels, so it is stopped here already.
+ForgeEvents.onEvent('net.blay09.mods.waystones.api.WaystoneTeleportEvent$Pre', event => {
+  try {
+    checkWaystone(event)
+  } catch (e) {
+    console.error('[eg_dimension_gates] waystone: ' + e)
+  }
+})
+
+function checkWaystone(event) {
+  const context = event.getContext()
+  const entity = context.getEntity()
+  if (!context.isDimensionalTeleport() || !entity.isPlayer() || !global.EG_MOON_HOLDS) return
+  const match = String(context.getTargetWaystone().getDimension()).match(/\/ ([a-z0-9_.-]+:[a-z0-9_./-]+)\]/)
+  if (match && global.EG_MOON_HOLDS(entity, match[1])) event.setCanceled(true)
+}
+
+ForgeEvents.onEvent('io.redspace.ironsspellbooks.api.events.SpellPreCastEvent', event => {
+  try {
+    checkRecall(event)
+  } catch (e) {
+    console.error('[eg_dimension_gates] recall: ' + e)
+  }
+})
+
+function checkRecall(event) {
+  if (String(event.getSpellId()) !== 'irons_spellbooks:recall' || !global.EG_MOON_HOLDS) return
+  if (global.EG_MOON_HOLDS(event.getEntity(), 'minecraft:overworld')) event.setCanceled(true)
 }

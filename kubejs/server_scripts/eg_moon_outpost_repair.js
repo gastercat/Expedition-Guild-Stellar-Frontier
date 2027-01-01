@@ -1,9 +1,10 @@
 // Expedition Guild: repairing the outpost on the moon, its air, and who may touch it
 //
 // docs/design/12_EGSF_Chapter_Content.md §3 "前哨站". Where it stands: eg_moon_outpost.js.
-// What it looks like: kubejs/data/egsf/outpost/grade_e.json (scripts/build_moon_outpost.py),
+// What it looks like: kubejs/data/egsf/outpost/grade_<grade>.json (scripts/build_moon_outpost.py),
 // with the ruin, grade E and the cells that have air, each as [number, how often, ...] over
-// 96 x 32 x 96 places, x first, then z, then y.
+// 96 x 32 x 96 places, x first, then z, then y. grade_p.json has only what changes from grade
+// E on, under the same names: what was there as ruin, what comes as e, and the air where rubble lay.
 //
 // - The outpost belongs to a server team of FTB Teams: everybody may open doors, use machines
 //   and chests, nobody may break or place. Server teams have no limit of claims.
@@ -17,7 +18,7 @@
 // ChunkTeamData#claim, FTBChunksProperties (ftb-teams 2001.3.2, ftb-chunks 2001.3.7, javap),
 // BlockStateParser (Minecraft 1.20.1), first use.
 
-const MG_DATA = 'kubejs/data/egsf/outpost/grade_e.json'
+const MG_DATA = 'kubejs/data/egsf/outpost/grade_'
 const MG_A_TICK = 260
 const MG_WARM = 20
 const MG_OXYGEN = Java.loadClass('earth.terrarium.adastra.api.systems.OxygenApi').API
@@ -37,7 +38,7 @@ const MG_COLOUR = Java.loadClass('dev.ftb.mods.ftblibrary.icon.Color4I')
 const MG_CHUNK = Java.loadClass('dev.ftb.mods.ftblibrary.math.ChunkDimPos')
 const MG_TEAM = 'egsf_moon_outpost'
 const MG_GROUND = ['ad_astra:moon_sand', 'ad_astra:moon_stone']
-let mgPlan = null
+const mgPlans = {}
 let mgJob = null
 
 // ---- the plan
@@ -49,9 +50,9 @@ function mgUnroll(runs, each) {
   }
 }
 
-function mgRead(level) {
-  if (mgPlan) return mgPlan
-  const file = JsonIO.read(MG_DATA)
+function mgRead(level, grade) {
+  if (mgPlans[grade]) return mgPlans[grade]
+  const file = JsonIO.read(MG_DATA + grade + '.json')
   const lookup = level.registryAccess().lookupOrThrow(MG_REGISTRIES.BLOCK)
   const states = file.states.map(text => MG_PARSER.parseForBlock(lookup, String(text), false).blockState())
   const cells = {}
@@ -59,8 +60,8 @@ function mgRead(level) {
   mgUnroll(file.e, (at, n) => { if (cells[at]) cells[at][1] = n; else cells[at] = [-1, n] })
   const air = []
   mgUnroll(file.air, at => { air.push(at) })
-  mgPlan = { states: states, flag: String(file.flag), cells: Object.keys(cells).map(at => [Number(at), cells[at][0], cells[at][1]]).sort((a, b) => a[0] - b[0]), air: air }
-  return mgPlan
+  mgPlans[grade] = { states: states, flag: String(file.flag), cells: Object.keys(cells).map(at => [Number(at), cells[at][0], cells[at][1]]).sort((a, b) => a[0] - b[0]), air: air }
+  return mgPlans[grade]
 }
 
 function mgSpot(place, at) {
@@ -70,7 +71,8 @@ function mgSpot(place, at) {
 // ---- air
 function mgAir(level, place, on) {
   const cells = new MG_LIST()
-  mgRead(level).air.forEach(at => { cells.add(mgSpot(place, at)) })
+  mgRead(level, 'e').air.forEach(at => { cells.add(mgSpot(place, at)) })
+  if (place.next === 'p' || mtHas(place, 'p')) mgRead(level, 'p').air.forEach(at => { cells.add(mgSpot(place, at)) })
   if (on) {
     MG_OXYGEN[MG_MANY.set](level, cells, true)
     MG_HEAT[MG_MANY.heat](level, cells, MG_WARM)
@@ -114,8 +116,8 @@ function mgClaim(server, data, spot, results) {
 }
 
 // ---- building
-function mgStart(server, level, place) {
-  mgJob = { place: place, plan: mgRead(level), at: 0, set: 0, kept: 0, dropped: 0 }
+function mgStart(server, level, place, grade) {
+  mgJob = { place: place, grade: grade, plan: mgRead(level, grade), at: 0, set: 0, kept: 0, dropped: 0 }
   moLoad(server, place, 'add')
 }
 
@@ -148,8 +150,8 @@ function mgWork(server) {
   if (upto < job.plan.cells.length) return
   mgJob = null
   moLoad(server, job.place, 'remove')
-  mtStands(server, level)                       // eg_moon_outpost_terminal.js
-  console.info(`[eg_moon_outpost_repair] grade E stands: ${job.set} blocks set, ${job.dropped} of the players' dropped, ${job.kept} left alone`)
+  mtStands(server, level, job.grade)                       // eg_moon_outpost_terminal.js
+  console.info(`[eg_moon_outpost_repair] grade ${job.grade} stands: ${job.set} blocks set, ${job.dropped} of the players' dropped, ${job.kept} left alone`)
 }
 
 ServerEvents.tick(event => { if (mgJob) moGuard('repair', () => mgWork(event.server)) })

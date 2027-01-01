@@ -50,7 +50,7 @@ function lpAway(level) { return String(level.dimension).indexOf('ad_astra:') ===
 function lpAtBeacon(player, air) {
   if (!air || String(player.level.dimension) !== MO_MOON) return false
   const place = moRead(player.getServer())
-  if (!place || place.grade !== 'e' && place.grade !== 'd') return false
+  if (!mtHas(place, 'e')) return false
   return Math.abs(player.getX() - place.cx * 16 - 48) < 46 && Math.abs(player.getZ() - place.cz * 16 - 48) < 46
 }
 
@@ -212,7 +212,7 @@ function lpFeed(player, place) {
 function lpBeacon(server) {
   const level = server.getLevel(MO_MOON)
   const place = level ? moRead(server) : null
-  if (!place || place.grade !== 'e' && place.grade !== 'd') return
+  if (!mtHas(place, 'e')) return
   const pos = mtSpot(place, LP_AT)
   if (!level.hasChunk(pos.getX() >> 4, pos.getZ() >> 4)) return
   const block = level.getBlock(pos)
