@@ -431,6 +431,7 @@ GUI 材質也一樣可以蓋。2026-12-12 Project Maintainer 遊戲內確認（L
 - 更廣的情況（2026-12-10 用探針在本機 server 確認，每種寫法各呼叫兩次）：函式裡**只要任何地方有箭頭函式**，宣告在區塊裡、而且有執行到的 `const`，**第一次執行就會**丟 `redeclaration of var`，就算那個 `const` 沒有被任何 closure 引用、箭頭函式在另一個區塊也一樣。同樣的 `const` 放在函式最外層就正常。`eg_thunder_guns.js` 的雷弦落雷從 #215 起就是這樣一直沒觸發（銃士霆鳴的分支沒有區塊裡的 `const`，所以正常）。dedicated server 的 smoke test 抓不到，要有人射中東西才會跑到。做法：有箭頭函式的函式，`const`／`let` 一律放最外層。
 - 精確的邊界（2026-12-10 把 pack 的 `rhino-forge-2001.2.3-build.10.jar` 拿出來，用 Java 直接跑 24 種寫法，每種呼叫兩次）：
   - 會爆：`if`／`else`／`for` 本體／`while`／`try`／`case x: { }`／單獨 `{ }` 裡的 `const`（解構也算）。箭頭函式 handler 本身也算「有箭頭函式的函式」，只要它**裡面**再包一個箭頭函式（例如 `forEach`）。外層函式的區塊 `const`，只要內層的一般 `function` 裡有箭頭函式，也會爆。檔案最外層的區塊 `const` 在載入時就會爆。
+  - 不會爆但值是錯的：`for`／`while` 迴圈裡的 `const`，每一圈都停在第一圈的值，沒有任何錯誤訊息。要用 `let`，或把整圈的內容抽成函式（2027-01-02 用探針確認，供電座因此多扣了電）。`check_kubejs_rhino.py` 目前不會抓。
   - 不會爆：`let`（就算被 closure 引用）、`for (let i …)`／`for (const x of …)` 的迴圈開頭、`catch (e) { }` 裡的 `const`、`case x:` 後面沒有大括號的 `const`、裡面沒有箭頭函式的箭頭函式。
   - 2026-12-11 推翻「裡面沒有箭頭函式的箭頭函式不會爆」：在 KubeJS 裡，`ForgeEvents.onEvent` 的 callback 在 `try` 裡宣告 `const stack`、`PlayerEvents.tick` 的 callback 在 `try` 裡宣告 `const player`，裡面都沒有箭頭函式，第一次觸發正常，之後每次都丟 `redeclaration of var`（`eg_guild_gear_sockets.js`、`eg_guild_gear_affix_lock.js`，#230）。用 Java 直接跑 Rhino 的探針沒重現，原因未查明。所以 callback（箭頭函式或 function 運算式）本體的巢狀區塊（含 `catch`）裡，`const`／`let` 一律不用：邏輯抽到具名的一般 function，callback 只負責呼叫。
   - `scripts/check_kubejs_rhino.py` 照這份邊界檢查，CI 會跑（#220）。它第一次跑就抓到 `eg_thunder_bow_aim.js` 的 tick handler 在 `try` 裡宣告 `const level`，client.log 每次啟動都有 `redeclaration of var level`，拉弓姿勢其實沒執行（#221 修正）。
@@ -652,6 +653,8 @@ item: {
 - 維度 ID 從 `String(event.getDimension())`（`ResourceKey[minecraft:dimension / <id>]`）用正規表示式取出，不依賴 startup script 裡沒有 remap 的方法名稱。
 - 站在傳送門裡每個 tick 都會觸發一次，訊息要自己加冷卻（這裡用每位玩家 5 秒）。
 - handler 一律包 `try/catch`：Forge 事件裡沒攔下的例外會讓 server crash。
+
+Java 的清單（例如 `getEntitiesOfClass`）在 JS 裡用 `filter`、`map` 可以，但 `sort` 不會回傳東西，要先放進自己的 JS 陣列。`Level#clip` 從方塊中心出發會先撞到自己，要從方塊外面開始算。自製方塊用 server script 處理右鍵時，註冊要加一個空的 `.rightClick(click => {})`：只在 server 端 `event.cancel()` 的話，client 還會再用一次手上的東西（電容器會自己開關）。物品充電有單次上限（Ad Astra 電容器 250 FE），`receiveEnergy` 要重複呼叫到回傳 0。`global` 的名稱沒有檢查工具會抓撞名，新增前先搜尋一次（2027-01-02，`eg_outpost_turrets.js`）。
 
 擋傳送時的陷阱（2027-01-02，本機 server，`eg_dimension_gates.js`、`eg_moon_signal.js`）：
 

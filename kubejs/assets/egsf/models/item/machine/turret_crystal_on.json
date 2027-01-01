@@ -1,0 +1,25 @@
+{
+ "credit": "Expedition Guild, scripts/art/build_turret.py",
+ "loader": "forge:obj",
+ "model": "egsf:models/item/machine/turret_on_glass.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:translucent",
+ "transform": {
+  "translation": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "textures": {
+  "particle": "egsf:item/machine/turret_on_glass"
+ },
+ "visibility": {
+  "base": false,
+  "yoke": false,
+  "barrel": false,
+  "crystal": true,
+  "heart": false
+ }
+}

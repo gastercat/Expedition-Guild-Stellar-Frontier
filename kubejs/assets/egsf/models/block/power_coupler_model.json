@@ -1,0 +1,22 @@
+{
+ "credit": "Expedition Guild, scripts/art/build_turret.py",
+ "parent": "minecraft:block/block",
+ "loader": "forge:obj",
+ "model": "egsf:models/item/machine/power_coupler.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:solid",
+ "transform": {
+  "translation": [
+   0.5,
+   0,
+   0.5
+  ]
+ },
+ "textures": {
+  "particle": "egsf:item/machine/power_coupler"
+ },
+ "visibility": {
+  "coupler": true
+ }
+}

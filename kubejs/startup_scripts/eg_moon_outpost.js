@@ -94,5 +94,5 @@ StartupEvents.registry('block', event => {
 })
 
 if (Platform.isClientEnvironment()) {
-  ForgeEvents.onEvent('net.minecraftforge.client.event.RenderLevelStageEvent', event => { if (global.EG_OUTPOST_DRAW) global.EG_OUTPOST_DRAW(event) })
+  ForgeEvents.onEvent('net.minecraftforge.client.event.RenderLevelStageEvent', event => { if (global.EG_OUTPOST_DRAW) global.EG_OUTPOST_DRAW(event); if (global.EG_LASERS_DRAW) global.EG_LASERS_DRAW(event) })
 }
