@@ -9370,7 +9370,7 @@ hash = "a66377d4c813553c8ed87bd68dabaedc7d0303148ae3bfe50fc3bf548e22e4c0"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_gunner_stealth.js"
-hash = "7841aeca929ee1adc473f5c04c5f509bade039f0eac2a21083ab6814b4e46bf7"
+hash = "afb46d2365900fc0cc6e64df70ee61b819b1accafd9601d70471da97e8a3b055"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_iron_shard.js"

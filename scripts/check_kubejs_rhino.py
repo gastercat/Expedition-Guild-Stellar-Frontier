@@ -48,6 +48,11 @@ Ch5 火龍的召喚位置因此變成 NaN 而沒有飛來，公會櫃台的 NPC 
 程式碼裡用到就報錯（樣板字串的 `${ }` 裡也算，註解與字串裡的不算）。修法：寫常數。
 `Math.E`、`Math.SQRT2` 等其他常數還沒驗證是否存在，先不擋；確認後加進 UNDEFINED_MATH_CONSTANTS。
 
+第六條規則（2027-01-02 加）：`for`／`while`／`do` 迴圈本體裡的 `const`，每一圈都停在第一圈的值，
+沒有任何錯誤訊息（用探針確認，迴圈裡的 if／try 區塊也算）。銃士的狙擊套因此從 2026-12-04 起
+都沒有隱匿效果，前哨站的供電座也多扣過電。`for (const x of ...)` 開頭的宣告與迴圈裡另外寫的函式不受影響。
+修法：改用 `let`，或把整圈的內容抽成函式。
+
 用法：python3 scripts/check_kubejs_rhino.py [檔案或資料夾 ...]
 （不給參數時掃 kubejs/startup_scripts、server_scripts、client_scripts）
 """
@@ -384,6 +389,34 @@ def check_undefined_math(src):
     return hits
 
 
+def check_loop_const(src):
+    """回傳 (行號, 變數名) 清單：迴圈本體裡的 `const`，中間沒有隔著函式。"""
+    tokens = tokenize(src)
+    braces = []  # 'loop'、'func' 或其他
+    parens = []
+    last_paren_opener = None
+    hits = []
+    for idx, tok in enumerate(tokens):
+        prev = tokens[idx - 1] if idx > 0 else None
+        if tok.kind == "punct" and tok.value == "(":
+            parens.append(prev.value if prev is not None else None)
+        elif tok.kind == "punct" and tok.value == ")":
+            last_paren_opener = parens.pop() if parens else None
+        elif tok.kind == "punct" and tok.value == "{":
+            kind = _classify_brace(tokens, idx, last_paren_opener)
+            after_loop = prev is not None and (prev.value == ")" and last_paren_opener in ("for", "while") or prev.kind == "ident" and prev.value == "do")
+            braces.append("loop" if kind == "block" and after_loop else kind)
+        elif tok.kind == "punct" and tok.value == "}":
+            if braces:
+                braces.pop()
+        elif tok.kind == "ident" and tok.value == "const" and not (prev is not None and prev.value == "("):
+            inner = next((b for b in reversed(braces) if b in ("loop", "func")), None)
+            if inner == "loop":
+                name = tokens[idx + 1].value if idx + 1 < len(tokens) else "?"
+                hits.append((tok.line, "{ … }" if name in ("{", "[") else name))
+    return hits
+
+
 def _classify_brace(tokens, idx, last_paren_opener):
     """`{` 是函式本體（'func'）、控制區塊（'block'）、catch 本體（'catch'）還是物件字面量（'object'）。
 
@@ -625,6 +658,7 @@ def main(argv):
     method_failures = 0
     exit_failures = 0
     math_failures = 0
+    loop_failures = 0
     sources = []
     for path in iter_files(argv[1:]):
         src = path.read_text(encoding="utf-8")
@@ -670,6 +704,12 @@ def main(argv):
                 f"{rel}:{line}: 這個 Rhino 沒有 Math.{name}，會算出 NaN，"
                 f"請寫常數，例如 {UNDEFINED_MATH_CONSTANTS[name]}。"
             )
+        for line, name in check_loop_const(src):
+            loop_failures += 1
+            print(
+                f"{rel}:{line}: 迴圈裡的 `const {name}` 每一圈都會停在第一圈的值，而且不會報錯。"
+                f"改用 `let`，或把整圈的內容抽成函式。"
+            )
     shared = check_shared_names(sources)
     for path, line, name, first_path, first_line in shared:
         print(
@@ -680,15 +720,17 @@ def main(argv):
         print(f"\n共 {len(shared)} 個跨檔案同名的最上層宣告。")
     if exit_failures:
         print(f"\n共 {exit_failures} 個在 try 裡結束事件的呼叫（cancel／success／exit 會丟 EventExit）。")
+    if loop_failures:
+        print(f"\n共 {loop_failures} 個迴圈裡的 const（規則見 docs/collaboration/VERIFIED_FORMATS.md 的 Rhino 段落）。")
     if math_failures:
         print(f"\n共 {math_failures} 個 Rhino 沒有的 Math 常數（清單見本 script 的 UNDEFINED_MATH_CONSTANTS）。")
     if method_failures:
         print(f"\n共 {method_failures} 個 KubeJS 叫不到的原版方法呼叫（清單見本 script 的 UNMAPPED_METHODS）。")
     if failures:
         print(f"\n共 {failures} 個 Rhino 區塊宣告問題（規則見 docs/collaboration/VERIFIED_FORMATS.md 的 Rhino 段落）。")
-    if failures or method_failures or exit_failures or math_failures or shared:
+    if failures or method_failures or exit_failures or math_failures or loop_failures or shared:
         return 1
-    print("KubeJS Rhino 區塊宣告、原版方法、EventExit、Math 常數與跨檔案同名檢查通過。")
+    print("KubeJS Rhino 區塊宣告、迴圈 const、原版方法、EventExit、Math 常數與跨檔案同名檢查通過。")
     return 0
 
 

@@ -30,8 +30,8 @@
 //   core/ItemStackKJS in kubejs-forge-2001.6.5), not vanilla ones, so they
 //   work in a startup script (VERIFIED_FORMATS.md: vanilla names may not).
 // - Item ids: assets/lrarmor/lang/en_us.json in lrarmor-1.20.1-0.1.4.4.jar.
-// First use of this event: confirm in game that a zombie notices a player in
-// the full scout set from noticeably closer than one in iron armor.
+// Measured 2027-01-02 on a local server with getVisibilityPercent: scout 0.6, sniper 0.5,
+// a set that is not whole 1.
 
 const STEALTH_SETS = [
   { prefix: 'lrarmor:scout_', visibility: 0.6 },
@@ -53,7 +53,7 @@ function wornArmorIds(player) {
 function stealthVisibility(player) {
   const worn = wornArmorIds(player)
   for (let i = 0; i < STEALTH_SETS.length; i++) {
-    const set = STEALTH_SETS[i]
+    let set = STEALTH_SETS[i]                // not const: in a loop that keeps its first value, so only the first set worked until 2027-01-02
     let full = true
     for (let j = 0; j < STEALTH_SLOTS.length; j++) {
       if (worn[j] !== set.prefix + STEALTH_SLOTS[j]) full = false
