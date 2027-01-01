@@ -594,11 +594,11 @@
 
 		[mobs.harbinger.respawner_config]
 			#Respawner
-			respawner = true
+			respawner = false
 
 		[mobs.harbinger.ignore_mobgriefing_config]
 			#Ignore MobGriefing
-			ignore_mobgriefing = true
+			ignore_mobgriefing = false
 
 	[mobs.prowler]
 		#Range Cap

@@ -27,7 +27,7 @@
 // Names are prefixed with griefing because startup scripts share one scope.
 
 const GRIEFING_RESULT = Java.loadClass('net.minecraftforge.eventbus.api.Event$Result')
-const GRIEFING_BOSSES = ['Ignis_Entity', 'Netherite_Monstrosity_Entity', 'The_Watcher_Entity', 'The_Prowler_Entity']
+const GRIEFING_BOSSES = ['Ignis_Entity', 'Netherite_Monstrosity_Entity', 'The_Watcher_Entity', 'The_Prowler_Entity', 'The_Harbinger_Entity']
 let griefingErrorLogged = false
 
 // Kept in a function with its consts at the top: a const inside the handler's

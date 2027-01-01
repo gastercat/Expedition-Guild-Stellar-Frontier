@@ -22,7 +22,7 @@ hash = "d97a186f23e74423d90232549eae0dc0480697b2e986becae053ff9b778db905"
 
 [[files]]
 file = "config/cataclysm-common.toml"
-hash = "c811650146c6a6011bbafdb2986b6f5eee2ffb53c8b57e9ad75417468d01197d"
+hash = "fefd7396fde95ed16d9955e85ede96f9697f55be4a72d405014377058d2d01e7"
 
 [[files]]
 file = "config/celestial_configs/celestial_artifacts-common.toml"
@@ -466,11 +466,11 @@ hash = "ff3412de6e82e9d578f67516176b5d7a8ecc72b5808ed286303d45c677916355"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "74fdfc190d3b7c59761ef434060ca49df612fb041d6dcc00c55b95d096ff6b0d"
+hash = "a6708f30dcb5b479b9ce37a9d70139f566269b24ae80b63ecbd3f5a0d60cc28c"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "931174c5480c3d1af18dad25dc74a93f732f10ddfd95308155141178e64009f4"
+hash = "d9de4cc493d1c9a2b50fe8131e57f3f67bc7b0096bc8fa4b4644065c944f3e2e"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/alarm_beacon_calm.json"
@@ -583,6 +583,14 @@ hash = "8663ef1a21d393af81f64ad904a27e4311a6707cb99d4e0d975a28006b5adfc9"
 [[files]]
 file = "kubejs/assets/egsf/models/block/mana_beacon_on.json"
 hash = "52e216d54ef879a38e1f4df428209bdf5e8d8f1cd23f629adb6d0ed1c294c52b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/old_footprints_a.json"
+hash = "7d4c3916c786ce830ecf1d0eb94c2cdc4b4400bf81b4007a4c7030de0e891976"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/old_footprints_b.json"
+hash = "0335a880ccfe9c59dff17de8157ca58bee0c522e6e0092e01202a4698e5c4d1a"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/orrery_seat_off.json"
@@ -4705,6 +4713,14 @@ file = "kubejs/assets/egsf/textures/block/harvest_basket.png"
 hash = "5f5147e718301bdcd4454d8a5300682383226e7731d5be3be52361850155cf50"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/block/old_footprints_a.png"
+hash = "9cd4229414646441fbd72168cf0fbcc4deb0c8095769edf629033848bc1493d8"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/block/old_footprints_b.png"
+hash = "bd0fa7a3c7846f824cca6881b4474d2f78aaa4e456d945c00bd8dcca40f5ecfd"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/block/repair_terminal_off.png"
 hash = "84c45e398f51da581e71f9f675924bfe0e2156b1d917b6641b2eccd54101d7de"
 
@@ -7045,6 +7061,10 @@ file = "kubejs/client_scripts/eg_guild_talk_scene.js"
 hash = "066bcf1faff097b5e8c0840c98617bcc3c49bfb51accfe56b6cce2ad8e798488"
 
 [[files]]
+file = "kubejs/client_scripts/eg_harbinger.js"
+hash = "04c15cb7b5c4a9b264ce1e3f50bf8d9e6f8e18e6c9e25bfdc9385c147bfa8f92"
+
+[[files]]
 file = "kubejs/client_scripts/eg_lc_simplify.js"
 hash = "0d0e4a81f791beb3d80216f3ac0608c52adfd17d9881a99492664f80f753531d"
 
@@ -8858,7 +8878,7 @@ hash = "dc282084b906187d79bcb4c6ffcaa3d76a37f78a45c8d6e1ae3ca2e0e73ea405"
 
 [[files]]
 file = "kubejs/server_scripts/eg_astral_tachi.js"
-hash = "beb8ba7e30222b6cb1fd03862e618f25cf330e82280b74570a778520dd934cd0"
+hash = "14602ac7d13809dcc68ec22e96b04148456a91edbf9788fef7bab6f464cdeb9a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_astral_tachi_moves.js"
@@ -9047,6 +9067,14 @@ hash = "39c0b1d2fdb61066928bb8c1a036653cb5382a6caa9ad0447f48239539d78fd9"
 [[files]]
 file = "kubejs/server_scripts/eg_gunner_weak_point.js"
 hash = "13f302062af1700aa6c9bb725323f5eb11784ca7c1e25a99e34ce95cb80a4c4f"
+
+[[files]]
+file = "kubejs/server_scripts/eg_harbinger.js"
+hash = "aaa37133fe32de3db55318e2e5e60b476280b1504a35452a13289c90992870e4"
+
+[[files]]
+file = "kubejs/server_scripts/eg_harbinger_site.js"
+hash = "74e3980a6b86aa0f9e6d86fe2c9d4ddff1dc6b18ad05f9c337b06d7b0fda979d"
 
 [[files]]
 file = "kubejs/server_scripts/eg_hidden_stories.js"
@@ -9282,7 +9310,7 @@ hash = "b6702c79e1489b3db5585275315401c3407b79a38207e77f4adc9d0a733167a0"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_cataclysm_griefing.js"
-hash = "9382ed37e8bc59656eaaf60ebb74408dfc6029393d28a54a07b1847a3a16d8c7"
+hash = "5b5c579fb4377172bca03df94c403fbe7ba01a22fd1316d6ea09cde3e3f07b50"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_class_item_rarity.js"
@@ -9371,6 +9399,10 @@ hash = "a66377d4c813553c8ed87bd68dabaedc7d0303148ae3bfe50fc3bf548e22e4c0"
 [[files]]
 file = "kubejs/startup_scripts/eg_gunner_stealth.js"
 hash = "afb46d2365900fc0cc6e64df70ee61b819b1accafd9601d70471da97e8a3b055"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_harbinger.js"
+hash = "5ae7b9b29472bd8ed570f0162bc5a18073fafe47670bf048f253ab7ba1da38ed"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_iron_shard.js"
