@@ -43,9 +43,11 @@ function abRows(player, talk) {
 function abClick(player, talk) {
   if (abRows(player, talk).length === 0) return null
   if (abHolds(player)) {
+    if (oyAway(player.getServer())) return { text: OY_NOTE, face: '' }
     const next = abNext(player)
     return { text: next ? '「紀錄都在。下一站是' + next.name + '……章還沒刻好，先等我這邊的消息。」' : '「全部都蓋過了。……紙帶不夠長，我再去拿一捲。」', face: '' }
   }
   player.give(AB_PAPER)
+  if (oyAway(player.getServer())) return { text: OY_DRAWER, face: '' }      // eg_orrery.js
   return AB_AGAIN[Math.floor(Math.random() * AB_AGAIN.length)]
 }

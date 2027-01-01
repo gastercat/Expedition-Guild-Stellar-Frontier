@@ -133,7 +133,8 @@ const NPC_STAFF = {
       { stage: 'eg.chapter.4.first_defense', lines: [{ text: '「燃燒室底下那張算式，我帶回家看了三個晚上。寫的人不是工程師，是硬學的。看得出來很急。」', face: 'serious' }] },
       { stage: 'eg.chapter.5.calamity_foreshadowing', lines: [{ text: '「第二張算式也接得上。這個人想把很重的東西，推到很高的地方。」', face: 'serious' },
         '「我問櫃台那是誰寫的，櫃台說要關門了。才下午兩點。」'] },
-      { stage: 'eg.chapter.6.mid_gear', lines: [{ text: '「那間房間我進去過了。桌上那具東西我不敢拆，先讓我把算式看完。」', face: 'serious' }] }
+      { stage: 'eg.chapter.6.mid_gear', lines: [{ text: '「那間房間我進去過了。桌上那具東西我不敢拆，先讓我把算式看完。」', face: 'serious' }] },
+      { stage: 'eg.outpost.seiin', lines: [{ text: '「她那支天線？我裝的，只能收。……太空服的無線電？那個只傳得到隔壁山頭。」', face: 'serious' }] }
     ]
   },
   'egsf:guild_counter_kitchen': {
@@ -300,6 +301,22 @@ NPC_STAFF['egsf:guild_counter_astral'] = {
   ]
 }
 
+// The same listener, once up in the outpost on the moon (eg_orrery.js), and what listens there
+// without a word. Lines: docs/design/12 §3 "C 級的台詞".
+NPC_STAFF['egsf:guild_counter_astral_moon'] = {
+  name: '星音', title: '監聽員・星音', profession: 'minecraft:cartographer', color: '#1F7A85', steps: 'astral',
+  hello: ['「……七、八。啊，抱歉。請說，我聽得到。」', '「小聲一點也沒關係。我習慣了。」'],
+  talk: [
+    { lines: ['「耳機只戴一邊。另一邊要留著聽你們說話，不然會被念。」',
+      { text: '「我也覺得奇怪，同樣的天線，別人戴上去都只有雜音。為什麼是我聽得到？」', face: 'heard' },
+      { text: '「昨天晚上它停了一下，像是在等人接話。……我沒有接。規定是只收，不發。」', face: 'heard' }] }
+  ]
+}
+NPC_STAFF['egsf:orrery_seat'] = {
+  name: '星象儀', color: '#1F7A85', steps: 'astral', nobody: true, ask: '底座的字',
+  hello: ['「喀噠、喀噠。」'], talk: []
+}
+
 // The upgrade altar: the same window, but nobody behind it. Its rows are in
 // eg_forge_orders.js.
 NPC_STAFF['egsf:guild_upgrade_altar'] = {
@@ -403,6 +420,7 @@ function npcKeep(server, key, kind) {
     npcStore(server).remove(key)
     return
   }
+  if (kind === AB_COUNTER && oyAway(server)) return here.forEach(e => e.discard())      // on the moon: eg_orrery.js
   here.slice(1).forEach(e => e.discard())
   const spot = npcSpot(place)
   if (here.length === 0) {
@@ -851,6 +869,8 @@ function npcShow(player, pages) {
 }
 
 function npcTalkLine(player, staff, turn) {
+  const own = npcGuard('orrery', () => oyTalk(player, staff))
+  if (own) return own
   const data = npcData(player)
   const known = staff.talk.filter(part => (!part.stage || player.stages.has(part.stage)) && (!part.quest || data.isCompleted(npcQuest(part.quest))))
   // the newest first, then the older ones
@@ -886,7 +906,7 @@ function npcRows(player, staff, talk, data) {
   if (adPage(talk)) return adRows(player, talk, data)      // eg_arms_desk.js
   const errand = npcHeads(player, talk, data).concat(talk.shelf < 0 ? erRows(player, talk, data) : [])      // eg_guild_errands.js
   if (talk.pick === 'answer') return erRows(player, talk, data)
-  rdRows(player, talk, data).concat(abRows(player, talk)).forEach(row => errand.push(row))      // eg_rocket_desk.js, eg_astral_desk.js
+  rdRows(player, talk, data).concat(abRows(player, talk), oyRows(player, talk.kind)).forEach(row => errand.push(row))      // eg_rocket_desk.js, eg_astral_desk.js
   if (talk.kind === 'egsf:guild_counter_engineering') ccRows(player, data).forEach(row => errand.push(row))      // eg_clockwork_core.js
   if (staff.shop) return errand.concat(npcShopRows(player, staff, talk, data))
   if (staff.steps) return errand.concat(npcSteps(staff, player).map((step, index) => npcStepRow(staff, step, index)), cdTail(player, talk, data))
@@ -931,10 +951,10 @@ function npcOpen(player, key, kind) {
   npcUnlock(player)
   const idle = staff.shop ? npcShelves(staff, npcData(player)).length === 0 : staff.steps && npcSteps(staff, player).every(step => step.again) && foHead(player, { kind: kind }, npcData(player)).length === 0 && rdRows(player, { kind: kind, shelf: -1 }, npcData(player)).length === 0 && abRows(player, { kind: kind }).length === 0
   const tea = staff.steps === 'story' && npcGuard('teapot', () => tpHolds(player))      // eg_guild_teapot.js
-  const met = tea || npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => erMeet(player, kind) || hsMeet(player, kind) || cdHello(player, kind))      // eg_hidden_stories.js
+  const met = tea || npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => erMeet(player, kind) || hsMeet(player, kind) || cdHello(player, kind) || oyMeet(player, kind))      // eg_hidden_stories.js
   const heard = !tea && !met && staff.steps === 'story' ? npcGuard('radio hello', () => voHello(player)) : null      // eg_guild_radio.js
   const own = heard || (!tea && staff.steps === 'story' ? npcGuard('hello', () => rhHello(player, Date.now())) : null)   // eg_guild_rei_hello.js
-  const line = tea ? TP_LINES[0] : met ? met.text : own ? own.text : idle ? staff.done : staff.hello[Math.floor(Math.random() * staff.hello.length)]
+  const line = tea ? TP_LINES[0] : met ? met.text : own ? own.text : idle && staff.done ? staff.done : staff.hello[Math.floor(Math.random() * staff.hello.length)]
   const talk = { key: key, kind: kind, turn: 0, book: false, seen: false, chat: false, shelf: -1, pick: '', coupon: false, face: met ? met.face : own ? own.face : '' }
   npcTalks[String(player.getStringUuid())] = talk
   npcSay(player, talk, line, true)
@@ -977,7 +997,13 @@ function npcPage(player, talk, index) {
   if (index >= CD_ROW) return cdClick(player, talk, index)
   if (index === RD_ROW || index === RD_KIT_ROW) return rdClick(player, talk, index)
   if (index === AB_ROW) return abClick(player, talk)
+  if (index === OY_ROW || index === OY_ROW + 1) return oyClick(player, index)
   return index === CC_ROW ? ccClick(player) : erClick(player, talk, index)
+}
+
+function npcFirst(player, talk, staff) {
+  const own = npcGuard('orrery', () => oyMeet(player, talk.kind))
+  return own ? own.text : staff.hello[0]
 }
 
 function npcErrand(player, staff, talk, index) {
@@ -986,7 +1012,7 @@ function npcErrand(player, staff, talk, index) {
   talk.chat = false
   talk.face = said ? said.face : ''
   talk.said = !!said
-  npcSay(player, talk, said ? said.text : staff.hello[0], false)
+  npcSay(player, talk, said ? said.text : npcFirst(player, talk, staff), false)
   return 1
 }
 
@@ -1015,7 +1041,7 @@ function npcAnswer(player, action, index) {
   const said = talk.chat ? npcTalkLine(player, staff, talk.turn++) : null
   talk.face = said ? said.face : ''
   const line = said ? said.text : sold || (action === 'give' ? npcHandIn(player, staff, index) : null)
-  npcSay(player, talk, line || staff.hello[0], false)
+  npcSay(player, talk, line || npcFirst(player, talk, staff), false)
   return 1
 }
 
@@ -1053,6 +1079,7 @@ Object.keys(NPC_STAFF).forEach(kind => {
   BlockEvents.rightClicked(kind, event => {
     if (event.hand !== 'MAIN_HAND' || event.player.isShiftKeyDown()) return
     npcGuard('counter', () => {
+      if (kind === OY_SEAT && oySeat(event.player, event.server, event.level)) return
       const key = npcKey(event.level, event.block.x, event.block.y, event.block.z)
       if (NPC_STAFF[kind].nobody) rbClickTick[String(event.player.getStringUuid())] = event.server.getTickCount()   // the weapon in hand must not go off: eg_guild_repair.js
       else npcStore(event.server).putString(key, kind)   // a counter from a blueprint was never placed by hand

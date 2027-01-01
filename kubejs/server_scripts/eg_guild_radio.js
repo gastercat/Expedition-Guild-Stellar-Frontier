@@ -10,7 +10,9 @@
 //   seconds, so nothing in the book has to know. Who gets the badge late has heard it all.
 // - Small talk (VO_CARE) comes again after its rest, never two within VO_GAP, and not while
 //   something large is near.
-// - No voice reaches the planets of Ad Astra: up there is only 星音 (eg_astral_comms.js).
+// - No voice reaches the planets of Ad Astra: up there is only 星音 (eg_astral_comms.js), until the
+//   orrery of the outpost gives light (eg_orrery.js). Then the moon hears them again: G7 first, once
+//   for everybody, E3 back at the house, F3 on the way out after that.
 //
 // Kept in server.persistentData, for every player a text: { home, heard, said, turn, ... }.
 //
@@ -44,7 +46,7 @@ const VO_STORY = [
 const VO_KILLS = { 'cataclysm:ignis': 'C4_3', 'cataclysm:netherite_monstrosity': 'C4_4' }
 const VO_KING = 'irons_spellbooks:dead_king'
 // Minutes until the same may be said again.
-const VO_CARE = { B1: 8, B2: 30, B3: 15, B4: 40, B5: 180, B6: 0, B7: 90, B8: 0 }
+const VO_CARE = { B1: 8, B2: 30, B3: 15, B4: 40, B5: 180, B6: 0, B7: 90, B8: 0, E3: 30 }
 const VO_LONG = 3 * 24 * 60 * VO_MINUTE // away from the server
 const VO_VISIT = 180                    // minutes played without seeing Rei
 const voBooks = {}                      // player uuid -> what is in the store
@@ -77,7 +79,10 @@ function voLive(player) {
 }
 
 // ---- saying it
-function voReaches(player) { return String(player.level.dimension).indexOf('ad_astra:') !== 0 }
+function voReaches(player) {
+  const where = String(player.level.dimension)
+  return where.indexOf('ad_astra:') !== 0 || where === MO_MOON && oyLinked(player.getServer())
+}
 
 function voColour(name) {
   const staff = Object.keys(NPC_STAFF).map(id => NPC_STAFF[id]).filter(one => one.name === name)[0]
@@ -159,6 +164,26 @@ function voParty(player) {
 function voAway(player, book, far) {
   if (String(player.level.dimension) !== book.home[0]) return true
   return Math.abs(player.getX() - book.home[1]) > far || Math.abs(player.getZ() - book.home[2]) > far
+}
+
+// Back from the moon. Said at the house, where the words belong.
+function voMoon(player, book, live) {
+  const moon = String(player.level.dimension) === MO_MOON
+  if (moon) {
+    if (!book.heard.G7) voOnce(player, ['G7'])
+    live.back = true
+    return
+  }
+  const near = !voAway(player, book, 24)
+  if (live.back && near && book.heard.G7) {
+    live.back = false
+    if (book.heard.E3) voCare(player, 'E3', 0)
+    else {
+      book.turn.E3 = 1
+      voOnce(player, ['E3'])
+    }
+  } else if (near && book.heard.E3) live.home = true
+  else if (live.home && !book.heard.F3 && voAway(player, book, 24)) voOnce(player, ['F3'])
 }
 
 // ---- something large
@@ -278,6 +303,7 @@ function voLook(player, tick) {
   if (!book) return cdSigned(player) && voReaches(player) ? voGive(player) : null
   if (!voReaches(player)) return
   voStory(player, book)
+  voMoon(player, book, voLive(player))
   if (!book.heard.A2 && voAway(player, book, 24)) voOnce(player, ['A2'])
   voHalf(player, book)
   voWatch(player, book, voLive(player))

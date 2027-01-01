@@ -28,7 +28,7 @@ function otTry(run) {
 
 NetworkEvents.dataReceived('egsf_outpost', event => {
   const d = event.data
-  otNews = { x: d.getInt('x'), y: d.getInt('y'), z: d.getInt('z'), given: String(d.getString('given')).split(',').map(Number), power: d.getInt('power'), panels: d.getInt('panels'), grade: String(d.getString('grade')), work: String(d.getString('work')), fight: d.getBoolean('fight'), held: d.getBoolean('held'), cell: d.getInt('cell'), at: otClock }
+  otNews = { x: d.getInt('x'), y: d.getInt('y'), z: d.getInt('z'), given: String(d.getString('given')).split(',').map(Number), power: d.getInt('power'), panels: d.getInt('panels'), grade: String(d.getString('grade')), work: String(d.getString('work')), fight: d.getBoolean('fight'), held: d.getBoolean('held'), sphere: d.getBoolean('sphere'), cell: d.getInt('cell'), at: otClock }
 })
 
 ClientEvents.tick(event => { otClock++ })
@@ -55,7 +55,7 @@ function otNeed(at, need, have, i) {
 
 function otBoard(at) {
   if (otNews.grade === 'building') return otWords(at, '修復中……', 0, 0.5, 2, OT_CYAN)
-  if (otNews.fight) return otWords(at, otNews.grade === 'p' ? '守住三邊' : '守住供氧', 0, 0.5, 2, OT_GOLD)
+  if (otNews.fight) return otWords(at, otNews.grade === 'p' || otNews.grade === 'c' ? '守住三邊' : '守住供氧', 0, 0.5, 2, OT_GOLD)
   if (!otNews.work) return otCalm(at)
   const work = global.EG_OUTPOST_WORKS[otNews.work]
   const needs = work.needs
@@ -68,7 +68,7 @@ function otBoard(at) {
 
 function otCalm(at) {
   otWords(at, '供氧正常　20 度', 0, 0.35, 1.4, OT_CYAN)
-  otWords(at, otNews.grade === 'p' ? (otNews.held ? `電池 ${otNews.cell}%　警報正常` : `電池 ${otNews.cell}%　點兩下開始守備戰`) : '外面有動靜　點兩下開始守備戰', 0, 0.12, 1, OT_GOLD)
+  otWords(at, otNews.sphere && otNews.grade === 'p' ? '星象儀缺一顆核心　去東邊倉庫找' : otNews.grade === 'p' || otNews.grade === 'c' ? (otNews.held ? `電池 ${otNews.cell}%　警報正常` : `電池 ${otNews.cell}%　點兩下開始守備戰`) : '外面有動靜　點兩下開始守備戰', 0, 0.12, 1, OT_GOLD)
 }
 
 function otDraw(event) {

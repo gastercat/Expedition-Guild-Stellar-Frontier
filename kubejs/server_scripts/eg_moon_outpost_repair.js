@@ -4,7 +4,7 @@
 // What it looks like: kubejs/data/egsf/outpost/grade_<grade>.json (scripts/build_moon_outpost.py),
 // with the ruin, grade E and the cells that have air, each as [number, how often, ...] over
 // 96 x 32 x 96 places, x first, then z, then y. grade_p.json has only what changes from grade
-// E on, under the same names: what was there as ruin, what comes as e, and the air where rubble lay.
+// E on, grade_c.json (the sphere) and grade_l.json (its light) what changes after that, under the same names: what was there as ruin, what comes as e, and the air where rubble lay.
 //
 // - The outpost belongs to a server team of FTB Teams: everybody may open doors, use machines
 //   and chests, nobody may break or place. Server teams have no limit of claims.
@@ -73,6 +73,7 @@ function mgAir(level, place, on) {
   const cells = new MG_LIST()
   mgRead(level, 'e').air.forEach(at => { cells.add(mgSpot(place, at)) })
   if (place.next === 'p' || mtHas(place, 'p')) mgRead(level, 'p').air.forEach(at => { cells.add(mgSpot(place, at)) })
+  if (place.next === 'c' || place.sphere) mgRead(level, 'c').air.forEach(at => { cells.add(mgSpot(place, at)) })
   if (on) {
     MG_OXYGEN[MG_MANY.set](level, cells, true)
     MG_HEAT[MG_MANY.heat](level, cells, MG_WARM)

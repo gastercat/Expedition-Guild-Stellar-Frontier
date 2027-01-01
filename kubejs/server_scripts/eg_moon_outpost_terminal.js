@@ -13,6 +13,8 @@
 //   the terminal takes what the alarm tower needs. Clicked before that, it calls them.
 // - The power (p) is the solar panels and the store in the east, between D and C: the second
 //   battle needs it (docs/design/12 §3). Same way as E, with a plan of its own.
+// - Once the second battle is held, the sphere (c) the same way. The grade is c only when its core is in
+//   (eg_orrery.js): until then the store has sphere.
 // - Grade D is three blocks (MT_TOWER), set at once. Its bell starts a fight whenever wanted.
 // - Nobody may place blocks there, so a starlight panel held to the terminal is set up by this
 //   on one of MT_PADS, outside by the wall (PADS in scripts/build_moon_outpost.py). The panels
@@ -49,7 +51,7 @@ function mtOpen(server) {
   const place = moRead(server)
   if (!place || place.step !== 'done') return null
   const work = mtWork(place)
-  if (place.for && place.for !== work || !place.for && work === 'p') {       // the store of 2026 has no for
+  if (place.for && place.for !== work || !place.for && (work === 'p' || work === 'c')) {       // the store of 2026 has no for
     place.given = null
     place.power = 0
   }
@@ -63,7 +65,7 @@ function mtOpen(server) {
 function mtHas(place, grade) { return !!place && MT_GRADES.indexOf(place.grade) >= MT_GRADES.indexOf(grade) }
 
 // What is being worked for: 'e', 'd', 'p' or nothing.
-function mtWork(place) { return !place.grade ? 'e' : place.grade === 'e' && place.won ? 'd' : place.grade === 'd' && !place.next ? 'p' : '' }
+function mtWork(place) { return !place.grade ? 'e' : place.grade === 'e' && place.won ? 'd' : place.grade === 'd' && !place.next ? 'p' : place.grade === 'p' && place.held && !place.sphere && !place.next ? 'c' : '' }
 function mtNeeds(place) { return mtWork(place) ? global.EG_OUTPOST_WORKS[mtWork(place)].needs : [] }
 function mtPower(place) { return mtWork(place) ? global.EG_OUTPOST_WORKS[mtWork(place)].power : 1 }
 function mtFull(place) { return mtNeeds(place).every((need, i) => place.given[i] >= need.count) }
@@ -143,6 +145,15 @@ function mtWire(player, server, level, place) {
   mgStart(server, level, place, 'p')
 }
 
+function mtRings(player, server, level, place) {
+  place.next = 'c'
+  moWrite(server, place)
+  mtAll(server, `§6[公會] ${player.username} 把星象儀的環扶了起來。`)
+  mtSound(server, place, 'minecraft:block.beacon.power_select', 2, 1.1)
+  mgAir(level, place, true)
+  mgStart(server, level, place, 'c')
+}
+
 // The outpost is up, but was not held yet. Twice, because the first click may only be curious.
 const mtAsked = {}
 function mtCall(player, server, level, place) {
@@ -171,9 +182,10 @@ function mtClick(player, server, level) {
   if (String(player.getMainHandItem().id) === MT_PANEL) return mtPutPanel(player, level, place)
   if (dfBusyNow()) return player.setStatusMessage(Text.gold('先守住它！'))
   if (place.grade === 'p' && !place.held) return mtCall(player, server, level, place)
-  if (place.grade === 'p') return player.setStatusMessage(Text.aqua('供氧、警報、電力都正常。想再守一次，去正門敲鐘。'))
+  if (place.sphere && !mtHas(place, 'c')) return player.setStatusMessage(Text.gold('環都扶正了，最裡面還缺一顆核心。去東邊倉庫的燃料箱找找看。'))
+  if (mtHas(place, 'c')) return player.setStatusMessage(Text.aqua('每一台都正常。想再守一次，去正門敲鐘。'))
   if (place.grade === 'e' && !place.won) return mtCall(player, server, level, place)
-  if (mtReady(place)) return ({ e: mtBegin, d: mtTower, p: mtWire })[mtWork(place)](player, server, level, place)
+  if (mtReady(place)) return ({ e: mtBegin, d: mtTower, p: mtWire, c: mtRings })[mtWork(place)](player, server, level, place)
   if (!mtHand(player, server, place)) player.setStatusMessage(Text.gold(mtMissing(place)))
   else if (mtReady(place)) player.setStatusMessage(Text.gold('都齊了。再點一下，啟動。'))
   mtShow(server, level, place)
@@ -192,6 +204,7 @@ BlockEvents.rightClicked(MT_BLOCK, event => {
 function mtStands(server, level, grade) {
   const place = mtOpen(server)
   if (grade === 'p') return mtLights(server, level, place)
+  if (grade === 'c') return oyStands(server, level, place)
   place.grade = 'e'
   moWrite(server, place)
   mtSound(server, place, 'minecraft:ui.toast.challenge_complete', 2, 1)
@@ -221,6 +234,8 @@ function mtTags(player, place) {
   if (mtHas(place, 'd')) mtTag(player, MT_ALARM)
   if (mtHas(place, 'p')) mtTag(player, MT_POWERED)
   if (place.held) mtTag(player, DF_HELD)
+  if (mtHas(place, 'c')) mtTag(player, OY_LIT)
+  if (place.seiin) oyStage(player, OY_HERE)
 }
 
 // ---- what is told to those who are near
@@ -239,7 +254,7 @@ function mtShow(server, level, place) {
   mtLook(level, place, p)
   const near = level.getPlayers().filter(player => Math.abs(player.getX() - p.getX()) < MT_VIEW && Math.abs(player.getZ() - p.getZ()) < MT_VIEW && Math.abs(player.getY() - p.getY()) < MT_VIEW)
   if (near.length === 0) return
-  const data = { x: p.getX(), y: p.getY(), z: p.getZ(), given: place.given.join(','), power: Math.floor(place.power), panels: mtPanels(level, place).length, grade: place.next ? 'building' : place.grade || '', work: mtWork(place), fight: dfBusyNow(), held: !!place.held, cell: Math.floor((place.cell || 0) / LZ_HOLDS * 100) }
+  const data = { x: p.getX(), y: p.getY(), z: p.getZ(), given: place.given.join(','), power: Math.floor(place.power), panels: mtPanels(level, place).length, grade: place.next ? 'building' : place.grade || '', work: mtWork(place), fight: dfBusyNow(), held: !!place.held, sphere: !!place.sphere, cell: Math.floor((place.cell || 0) / LZ_HOLDS * 100) }
   near.forEach(player => { player.sendData('egsf_outpost', data) })
 }
 
