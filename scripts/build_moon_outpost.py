@@ -6,7 +6,8 @@
 Writes kubejs/data/egsf/structures/moon_outpost_ruin.nbt, which
 kubejs/server_scripts/eg_moon_outpost.js puts on the moon, and
 kubejs/data/egsf/outpost/grade_e.json, from which the same script repairs it: every
-block of the ruin and of grade E, and the cells that have air to breathe. With a folder
+block of the ruin and of grade E, and the cells that have air to breathe, and grade_p.json
+with what changes when the power comes back. With a folder
 it also writes moon_outpost_whole.nbt and moon_outpost_e.nbt there, to look at.
 
 Design: docs/design/12_EGSF_Chapter_Content.md §3 "前哨站", pictures
@@ -698,6 +699,36 @@ def grade_e(b, r):
     return out
 
 
+# ---- the power, between grade D and C
+LAMPS = [(x, 2, -8) for x in range(MID - 3, MID + 4, 2)]                         # in the switchboard: lit when the power is back
+
+
+def grade_p(b, e):
+    """Grade E with the east whole again: the panels on its roof, the store under them."""
+    out = Build()
+    out.nbt = e.nbt
+    for p in set(b.blocks) | set(e.blocks):
+        east = NEAR < p[0] and abs(p[2]) < HALF and p[1] >= 0
+        block = b.blocks.get(p, ("minecraft:air", {})) if east and waits(*p) else e.blocks.get(p)
+        if block:
+            out.blocks[p] = block
+    top = ROOM_TOP + 2                                                           # the roof: three wide panels that lean to the south
+    for (x, y, z) in [p for p in out.blocks if NEAR < p[0] and abs(p[0] - MID) < 7 and abs(p[2]) < 8 and p[1] >= top]:
+        out.blocks[(x, y, z)] = ("minecraft:air", {})
+    for x0 in (MID - 6, MID - 1, MID + 4):
+        for z in range(-5, 6):
+            y = top + 1 + (5 - z) // 2
+            for x in range(x0, x0 + 3):
+                out.put(x, y, z, "waxed_cut_copper" if abs(z) == 5 else "blue_concrete" if z % 2 else "lapis_block")
+                out.put(x, y - 1, z, FRAME)
+            for low in range(top, y - 1):
+                if z in (-5, 0):
+                    out.put(x0 + 1, low, z, DARK)
+    for p in LAMPS:
+        out.blocks[p] = ("ad_astra:light_blue_industrial_lamp", {"face": "wall", "facing": "south"})
+    return out
+
+
 THIN = ("air", "_slab", "_stairs", "carpet", "ladder", "lantern", "rail", "lever", "banner", "_rod", "pot", "wheat", "carrots", "potatoes", "chain", "farmland", "cauldron", ":water")
 
 
@@ -756,7 +787,7 @@ def runs(cells):
     return out
 
 
-def write_grade(path, r, e):
+def write_grade(path, r, e, air=None):
     states = {}
 
     def number(block):
@@ -765,7 +796,7 @@ def write_grade(path, r, e):
         return states.setdefault(text, len(states))
     high = max(y for _, y, _ in e.blocks)
     assert high < 24, high
-    data = {"ruin": runs({p: number(v) for p, v in r.blocks.items()}), "e": runs({p: number(v) for p, v in e.blocks.items()}), "air": runs({p: 1 for p in breathing(e)})}
+    data = {"ruin": runs({p: number(v) for p, v in r.blocks.items()}), "e": runs({p: number(v) for p, v in e.blocks.items()}), "air": runs({p: 1 for p in (breathing(e) if air is None else air)})}
     flag = "{Patterns:[" + ",".join("{" + ",".join(f"{k}:{json.dumps(v)}" for k, v in p.items()) + "}" for p in next(iter(e.nbt.values()))["Patterns"]) + "]}"
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
@@ -786,6 +817,19 @@ def main():
     e = grade_e(b, r)
     assert not leaks(e), f"water runs from {leaks(e)[:4]}"
     assert not dark(e, breathing(e)), f"dark at {sorted(dark(e, breathing(e)))[:8]}, {len(dark(e, breathing(e)))} places"
+    p = grade_p(b, e)
+    assert not leaks(p), f"water runs from {leaks(p)[:4]}"
+    more = breathing(p) - breathing(e)                                           # where rubble lay
+    assert not dark(p, breathing(p)), f"dark at {sorted(dark(p, breathing(p)))[:8]}"
+    nothing = ("minecraft:air", {})
+    was, now = Build(), Build()
+    was.nbt = now.nbt = e.nbt
+    for at in set(p.blocks) | set(e.blocks):
+        if p.blocks.get(at, nothing) != e.blocks.get(at, nothing):
+            was.blocks[at], now.blocks[at] = e.blocks.get(at, nothing), p.blocks.get(at, nothing)
+    if folder:
+        print("grade p", p.save(os.path.join(folder, "moon_outpost_p.nbt")))
+    print("grade p", len(now.blocks), "places,", write_grade(os.path.join(HERE, "../kubejs/data/egsf/outpost/grade_p.json"), was, now, more))
     if folder:
         print("grade e", e.save(os.path.join(folder, "moon_outpost_e.nbt")))
     print("grade e", write_grade(os.path.join(HERE, "../kubejs/data/egsf/outpost/grade_e.json"), r, e))

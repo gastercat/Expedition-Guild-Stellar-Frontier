@@ -1,10 +1,15 @@
 # EG:SF Astral Infusion Design｜星界灌注機制設計提案
 
-Status: design source / proposed draft — 第 9 節開放決策已由 Project Maintainer 拍板（2026-11-18），技術可行性與材料尚待驗證，尚未核准實作
+Status: 已併入星界秘儀（2027-01-02）。原本的狀態：design source / proposed draft — 第 9 節開放決策已由 Project Maintainer 拍板（2026-11-18），技術可行性與材料尚待驗證，尚未核准實作
 Project: Expedition Guild: Stellar Frontier / 遠征公會：星界邊境
 Last Updated: 2026-11-18
 Use: 補齊武器記憶系統（Weapon Memory）中「Astral-Witnessed」稱號所依賴的「星界灌注」機制定義。
 Do Not Use For: 當前實作真相、已核准的實作範圍，或已確認的 Ad Astra 1.15.20 材料清單。
+
+> **2027-01-02 已併入星界秘儀（Stellar Rites），這份只留作紀錄，不要照這裡實作。** 現行設計在 [`12`](12_EGSF_Chapter_Content.md) §3「星界秘儀」。
+>
+> - 留下來的：每顆星球各有不同的儀式；武器記得自己是在哪顆星球連成的。
+> - 不做的：灌注台、等待時間、航線許可、固定使用 Solar Crystal，以及用灌注鎖下一階火箭（改由星界執照負責）。
 
 > Note:
 > 這是一份設計來源文件，內容是提案，第 9 節的決策已拍板，但不代表已核准實作。

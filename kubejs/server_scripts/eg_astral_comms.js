@@ -16,8 +16,7 @@ const AS_CLEAR = 3
 
 function asSignal(server) {
   const place = moRead(server)              // eg_moon_outpost.js
-  if (!place || !place.grade || place.grade === 'building') return AS_NOISE
-  return place.grade === 'd' ? AS_CLEAR : AS_WEAK
+  return mtHas(place, 'd') ? AS_CLEAR : mtHas(place, 'e') ? AS_WEAK : AS_NOISE
 }
 
 function asSay(player, face, words) {

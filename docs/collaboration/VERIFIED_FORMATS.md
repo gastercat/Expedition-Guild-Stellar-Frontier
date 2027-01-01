@@ -653,6 +653,12 @@ item: {
 - 站在傳送門裡每個 tick 都會觸發一次，訊息要自己加冷卻（這裡用每位玩家 5 秒）。
 - handler 一律包 `try/catch`：Forge 事件裡沒攔下的例外會讓 server crash。
 
+擋傳送時的陷阱（2027-01-02，本機 server，`eg_dimension_gates.js`、`eg_moon_signal.js`）：
+
+- 取消 `EntityTravelToDimensionEvent` 只擋掉換維度。Iron's 的 Recall 和 Ad Astra 的 `ModUtils#land` 還是會把玩家移到目的地的座標，留在原本的世界。Recall 要改成取消 `SpellPreCastEvent`。
+- Waystones 在 `WaystoneTeleportEvent$Pre` 取消，不會扣等級。
+- Ad Astra 的火箭先消失、先把人移到 y 600，才換維度，所以事件裡看到的是落點高度，不是起飛的位置。
+
 ## 改傷害數字的格式（MmmMmmMmmMmm，client script）
 
 2026-12-29 本機 server 與 client 單人確認（`kubejs/client_scripts/eg_astral_units.js`）。

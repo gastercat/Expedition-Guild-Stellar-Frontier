@@ -101,9 +101,15 @@ function dfCut(fight, side) {
 // Back to what the plan of the repair has there: the ports, the glass their lasers broke, and
 // the fires they lit. What is not empty is left alone.
 function dfShut(server, level, place) {
-  const plan = mgRead(level)
+  const wired = mtHas(place, 'p')
+  const east = {}                          // what the repair of the power changed: its plan, not the one of grade E
+  if (wired) mgRead(level, 'p').cells.forEach(cell => { east[cell[0]] = true })
+  return dfFill(server, level, place, mgRead(level, 'e'), east) + (wired ? dfFill(server, level, place, mgRead(level, 'p'), {}) : 0)
+}
+
+function dfFill(server, level, place, plan, but) {
   const job = { place: place, plan: plan, set: 0, kept: 0, dropped: 0 }
-  plan.cells.forEach(cell => { if (cell[2] >= 0 && !plan.states[cell[2]].isAir() && level.getBlockState(mgSpot(place, cell[0])).isAir()) mgCell(server, level, job, cell) })
+  plan.cells.forEach(cell => { if (!but[cell[0]] && cell[2] >= 0 && !plan.states[cell[2]].isAir() && level.getBlockState(mgSpot(place, cell[0])).isAir()) mgCell(server, level, job, cell) })
   plan.air.forEach(at => { if (String(level.getBlockState(mgSpot(place, at)).getBlock().getId()) === 'minecraft:fire') level.setBlock(mgSpot(place, at), MO_AIR, 18) })
   return job.set
 }
@@ -266,11 +272,12 @@ function dfHits(fight) {
 
 function dfAir(level, place, on) {
   if (on) return mgAir(level, place, true)
-  const plan = mgRead(level)
+  const plan = mgRead(level, 'e')
   const wet = {}
   const cells = new MG_LIST()
   plan.cells.forEach(cell => { if (cell[2] >= 0 && String(plan.states[cell[2]].getBlock().getId()) === 'minecraft:water') wet[cell[0]] = true })
   plan.air.forEach(at => { if (!wet[at]) cells.add(mgSpot(place, at)) })
+  if (mtHas(place, 'p')) mgRead(level, 'p').air.forEach(at => { cells.add(mgSpot(place, at)) })
   MG_OXYGEN[MG_MANY.set](level, cells, false)
   MG_HEAT[MG_MANY.heat](level, cells, DF_COLD)
   return cells.size()
@@ -340,7 +347,7 @@ function dfBegin(server, level, place) {
   server.runCommandSilent(`bossbar set ${DF_BAR} max ${DF_HP}`)
   dfFight = { server: server, level: level, place: place, second: -DF_COUNT - DF_WARN, wave: 0, told: 0, hp: DF_HP, off: 0, mend: 0, empty: 0, foes: [], cut: {}, field: null, seen: [], changed: true, halved: false }
   dfSound(server, mtSpot(place, MT_AT), 'minecraft:block.bell.use', 3, 0.6)
-  if (place.grade === 'd') dfTell(dfFight, 'heard', '鐘聲我聽到了。……它們也聽到了。先回供氧室。')
+  if (mtHas(place, 'd')) dfTell(dfFight, 'heard', '鐘聲我聽到了。……它們也聽到了。先回供氧室。')
   else dfTell(dfFight, 'heard', '等等，你們先別動。外面有腳步聲，很多，是金屬的。……它們朝供氧室來了。')
   return true
 }
@@ -396,7 +403,7 @@ function dfWin(fight) {
   const here = dfHere(fight.level, fight.place)
   here.forEach(player => { player.addTag(DF_WON) })
   dfSound(fight.server, mtSpot(fight.place, MT_AT), 'minecraft:ui.toast.challenge_complete', 2, 1)
-  dfTell(fight, 'smile', fight.place.grade === 'd' ? '全部退了。這次我聽得很清楚，一步都沒漏。' : '腳步聲……遠了。你們守住了！警報塔修好的話，下次我就能早點告訴你們。')
+  dfTell(fight, 'smile', mtHas(fight.place, 'd') ? '全部退了。這次我聽得很清楚，一步都沒漏。' : '腳步聲……遠了。你們守住了！警報塔修好的話，下次我就能早點告訴你們。')
 }
 
 // Everything as it was before: no monsters, walls shut, air. Also after a stop in the middle.
