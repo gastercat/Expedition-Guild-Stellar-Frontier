@@ -130,7 +130,7 @@ function hgBegin(server, boss, site) {
   boss.setIsAct(true)
   hgFight = { boss: boss, bucket: hgBucket(boss), site: site, tick: 0, empty: 0, used: 0, shield: null, stun: 0, stunned: 0, again: 0 }
   hgSound(server, [site.x, site.y + 2, site.z], 'minecraft:block.beacon.power_select', 4, 0.5)
-  hgFighters(boss.level, site).forEach(player => { asSay(player, 'heard', '牠在說話。同一句，一直重複。……我聽不懂，可是不像歡迎。') })
+  hgFighters(boss.level, site).forEach(player => { hrWakes(player) })            // eg_harbinger_story.js
 }
 
 // ---- the shield and its lights
@@ -294,8 +294,9 @@ function hgWon(event) {
   const server = boss.getServer()
   const site = hxRead(server)
   site.won = true
+  site.fell = Date.now()
   hxWrite(server, site)
-  hgHere(boss.level, site).forEach(player => { player.addTag('eg.harbinger.down') })
+  hrFell(server, hgHere(boss.level, site).filter(player => !player.isSpectator()))
   hgClear(boss.level, site)
   hgFight = null
 }

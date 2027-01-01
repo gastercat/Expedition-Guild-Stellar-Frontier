@@ -248,7 +248,7 @@ Ch1–3 要不要改成依序解鎖，還沒決定。
 | 章 | 標題 | 預告的方向 | 發放的 stage |
 | --- | --- | --- | --- |
 | 6 | 第 6 章：龍族的回應（已開放） | 龍鋼灌注（火、冰、雷龍鋼）、冰龍與雷龍討伐令、換職業裝備（前鋒變形神兵 · 星焰、銃士紫電神諭三條線、奧術師法杖三條線：霜冠秘典 · 星殞、霜淵聖諭 · 凜冬、霜冠秘典 · 月祈）、全職業防具「曜星龍魂鎧甲」、Cataclysm 升階 Boss 討伐令（焰魔、獄髓巨獸）與它們的奧術師法術（奧術院：焚城、震獄，2026-12-13）、終章「龍族的回應」（兩隻都打倒，kill task 全隊共用）；備戰「炊事部：屠龍宴」（牧羊人派、壽司拼盤）、「工程部：避雷與補牆」（避雷針、深板岩圓石）與軍需處補發（2026-12-12） | `eg.chapter.6.mid_gear`（終章發，公會階級 C★ · 曜星）與每人一枚紫討伐獎章（遺物鑑定所星界池） |
-| 7 | 第 7 章：月球上有人在回話（隱藏，寫到踏上月球） | 煉鋼、火箭燃料、Create 零件、部門零件、組裝與靜態點火、星界執照、登月 | `eg.gate.astral_license_preapproved`（「櫃台：放行令」）。`eg.chapter.7.astral_prep` 留給終章，現在沒有任務發 |
+| 7 | 第 7 章：月球上有人在回話（隱藏，主線寫完，差三職業的獎勵） | 煉鋼、火箭燃料、Create 零件、部門零件、組裝與靜態點火、星界執照、登月 | `eg.gate.astral_license_preapproved`（「櫃台：放行令」）。`eg.chapter.7.astral_prep`（終章「給櫃台」） |
 | 8 | 【預告】第 8 章：月球 / 火星前哨站 | 降落點、短期生存、前哨站評級 | `eg.chapter.8.outpost_rating` |
 | 9 | 【預告】第 9 章：跨職業融合 | Spellblade、Arcane Ballistics 等融合職業、星界灌注 | `eg.chapter.9.hybridization`、`eg.gate.fusion_certified` |
 | 10 | 【預告】第 10 章：終局災厄 | 禁忌研究、星界兵站、終局 gate | `eg.chapter.10.endgame_calamity`、`eg.gate.endgame_preapproved` |

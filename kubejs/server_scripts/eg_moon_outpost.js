@@ -143,6 +143,7 @@ function moBuild(server, level, place) {
 
 // ---- the players on the moon
 function moTell(player, place) {
+  if (hrTell(player, place)) return                     // eg_harbinger_story.js
   const dx = place.cx * 16 + 48 - player.getX()
   const dz = place.cz * 16 + 48 - player.getZ()
   const far = Math.sqrt(dx * dx + dz * dz)

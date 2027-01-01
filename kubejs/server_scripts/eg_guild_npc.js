@@ -906,7 +906,7 @@ function npcRows(player, staff, talk, data) {
   if (adPage(talk)) return adRows(player, talk, data)      // eg_arms_desk.js
   const errand = npcHeads(player, talk, data).concat(talk.shelf < 0 ? erRows(player, talk, data) : [])      // eg_guild_errands.js
   if (talk.pick === 'answer') return erRows(player, talk, data)
-  rdRows(player, talk, data).concat(abRows(player, talk), oyRows(player, talk.kind)).forEach(row => errand.push(row))      // eg_rocket_desk.js, eg_astral_desk.js
+  rdRows(player, talk, data).concat(abRows(player, talk), oyRows(player, talk.kind), hrRows(player, talk.kind)).forEach(row => errand.push(row))      // eg_rocket_desk.js, eg_astral_desk.js
   if (talk.kind === 'egsf:guild_counter_engineering') ccRows(player, data).forEach(row => errand.push(row))      // eg_clockwork_core.js
   if (staff.shop) return errand.concat(npcShopRows(player, staff, talk, data))
   if (staff.steps) return errand.concat(npcSteps(staff, player).map((step, index) => npcStepRow(staff, step, index)), cdTail(player, talk, data))
@@ -951,7 +951,7 @@ function npcOpen(player, key, kind) {
   npcUnlock(player)
   const idle = staff.shop ? npcShelves(staff, npcData(player)).length === 0 : staff.steps && npcSteps(staff, player).every(step => step.again) && foHead(player, { kind: kind }, npcData(player)).length === 0 && rdRows(player, { kind: kind, shelf: -1 }, npcData(player)).length === 0 && abRows(player, { kind: kind }).length === 0
   const tea = staff.steps === 'story' && npcGuard('teapot', () => tpHolds(player))      // eg_guild_teapot.js
-  const met = tea || npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => erMeet(player, kind) || hsMeet(player, kind) || cdHello(player, kind) || oyMeet(player, kind))      // eg_hidden_stories.js
+  const met = tea || npcClosed(staff, npcData(player)) ? null : npcGuard('errand', () => hrMeet(player, kind) || erMeet(player, kind) || hsMeet(player, kind) || cdHello(player, kind) || oyMeet(player, kind))      // eg_hidden_stories.js
   const heard = !tea && !met && staff.steps === 'story' ? npcGuard('radio hello', () => voHello(player)) : null      // eg_guild_radio.js
   const own = heard || (!tea && staff.steps === 'story' ? npcGuard('hello', () => rhHello(player, Date.now())) : null)   // eg_guild_rei_hello.js
   const line = tea ? TP_LINES[0] : met ? met.text : own ? own.text : idle && staff.done ? staff.done : staff.hello[Math.floor(Math.random() * staff.hello.length)]
@@ -998,6 +998,7 @@ function npcPage(player, talk, index) {
   if (index === RD_ROW || index === RD_KIT_ROW) return rdClick(player, talk, index)
   if (index === AB_ROW) return abClick(player, talk)
   if (index === OY_ROW || index === OY_ROW + 1) return oyClick(player, index)
+  if (index === HR_ROW) return hrClick(player)
   return index === CC_ROW ? ccClick(player) : erClick(player, talk, index)
 }
 

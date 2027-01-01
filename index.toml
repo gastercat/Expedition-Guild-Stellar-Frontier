@@ -126,7 +126,7 @@ hash = "996028b03e1e95a696d16c3fd56afb3204c676c9f55eff28cb83cfd4bf636d81"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
-hash = "72875a2f78683c5078c30a5945db7c8258682d3e109bf5c00c3707ae0e10731f"
+hash = "4989d4a0ccd70676f2ff58fb1062e108ba7992845b2c904cc763f34023b5be54"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/8.snbt"
@@ -466,11 +466,11 @@ hash = "ff3412de6e82e9d578f67516176b5d7a8ecc72b5808ed286303d45c677916355"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "a6708f30dcb5b479b9ce37a9d70139f566269b24ae80b63ecbd3f5a0d60cc28c"
+hash = "be32a3277df73b02281ae1f0aac9e698b64612a2e90def8dcb9538e93fd56577"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "d9de4cc493d1c9a2b50fe8131e57f3f67bc7b0096bc8fa4b4644065c944f3e2e"
+hash = "dbf9633d0f56adf365dbfc540bb46dc9ec01bb99355c9d5010605ee064e5d28e"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/alarm_beacon_calm.json"
@@ -5441,6 +5441,10 @@ file = "kubejs/assets/egsf/textures/item/iron_shard.png"
 hash = "d200813001939d66a19d2953698b66c7d7b461fdcb1331d7b4ceff48f882b1b1"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/last_page.png"
+hash = "bd65d1a389c683808841521b78ed67d18af91508ba119c39c1597c15db6b3728"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/lox_canister.png"
 hash = "69582fb8e0946cbf707866304f5cddef930b09328d87609d89f797e1730bd382"
 
@@ -7062,7 +7066,7 @@ hash = "066bcf1faff097b5e8c0840c98617bcc3c49bfb51accfe56b6cce2ad8e798488"
 
 [[files]]
 file = "kubejs/client_scripts/eg_harbinger.js"
-hash = "04c15cb7b5c4a9b264ce1e3f50bf8d9e6f8e18e6c9e25bfdc9385c147bfa8f92"
+hash = "0a0c48c2b1eb8b9c72744a8b98392da328e016770b0779f9772d3f94218329b8"
 
 [[files]]
 file = "kubejs/client_scripts/eg_lc_simplify.js"
@@ -9026,7 +9030,7 @@ hash = "71d97a5baf83c416ffd76c5dcd3ee4250486e9975581b905f2434d077781a887"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_npc.js"
-hash = "e3bb28c5269deb0e053e5d9483ebd5486052ae8139d6a80d4183ecafa6ed716e"
+hash = "836c617c17e474911bd3ce9246a8773370a11b03b17188f135d638be59045027"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_radio.js"
@@ -9070,11 +9074,15 @@ hash = "13f302062af1700aa6c9bb725323f5eb11784ca7c1e25a99e34ce95cb80a4c4f"
 
 [[files]]
 file = "kubejs/server_scripts/eg_harbinger.js"
-hash = "aaa37133fe32de3db55318e2e5e60b476280b1504a35452a13289c90992870e4"
+hash = "c036d7f0d016454a85ef431cd293e125e468e0d35b9711d3c818db582fe7e975"
 
 [[files]]
 file = "kubejs/server_scripts/eg_harbinger_site.js"
 hash = "74e3980a6b86aa0f9e6d86fe2c9d4ddff1dc6b18ad05f9c337b06d7b0fda979d"
+
+[[files]]
+file = "kubejs/server_scripts/eg_harbinger_story.js"
+hash = "8946c43e5135cff140f829d4b72dd934b54862ab5a4ddd0906aeacf317fb693a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_hidden_stories.js"
@@ -9106,7 +9114,7 @@ hash = "c1a1c03556aed3ce88068e9e5d01612f217d04b81eb025422b9c14d1ae949ed6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_moon_outpost.js"
-hash = "f8750f9d87b275ac438a9cc306002c417d1d6c34e53d46a5641dbf40c077a7f0"
+hash = "95f5859dfc2b4f3abfff752b16fe8dc96c2ab25dcb613a6e6a7fbd356cba5a1f"
 
 [[files]]
 file = "kubejs/server_scripts/eg_moon_outpost_repair.js"
@@ -9407,6 +9415,10 @@ hash = "5ae7b9b29472bd8ed570f0162bc5a18073fafe47670bf048f253ab7ba1da38ed"
 [[files]]
 file = "kubejs/startup_scripts/eg_iron_shard.js"
 hash = "1e22a94c2629f82b3cf8d0c41eb3d324c6906f25edb5b528edc076bce023c2d3"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_last_page.js"
+hash = "6edbb1d5d5c9af614ce9b6e3e6133fbde7b5891d467bfd66320e37308688a6ce"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_lc_simplify.js"
