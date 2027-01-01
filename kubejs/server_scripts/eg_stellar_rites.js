@@ -241,6 +241,11 @@ function rtAsk(player, server, key, at, altar) {
     rtSound(at, 'minecraft:block.amethyst_block.hit', 0.8, 0.6)
     return rtSay(player, '星盤亮了一下，又暗掉了')
   }
+  const no = RT_CHARTS[id].asks ? RT_CHARTS[id].asks(player) : ''
+  if (no) {
+    rtSound(at, 'minecraft:block.amethyst_block.hit', 0.8, 0.6)
+    return rtSay(player, no)
+  }
   altar.chart = id
   altar.order = rtOrder(RT_CHARTS[id], altar.items)
   altar.turn = Math.round(Math.atan2(player.getX() - at.x - 0.5, player.getZ() - at.z - 0.5) / 1.5707963) * 1.5707963
@@ -308,15 +313,15 @@ function rtNext(server, key, at, altar) {
 
 function rtGive(server, key, at, altar) {
   const id = altar.chart
-  const made = RT_CHARTS[id].makes(rtStack(altar.items[altar.order[RT_CHARTS[id].base]]))
+  const base = rtStack(altar.items[altar.order[RT_CHARTS[id].base]])
+  const made = [RT_CHARTS[id].makes(base)].concat(RT_CHARTS[id].keeps ? [base] : [])
   const people = at.level.getPlayers().filter(player => altar.helped.indexOf(String(player.getStringUuid())) >= 0 && npcFar(player, at.x, at.y, at.z) < 1024)
   altar.items = []
   altar.done = false
   rtStop(key, altar)
   delete rtEnds[key]
   rtWrite(server, key, altar)
-  if (people.length > 0) people[0].give(made)
-  else at.level.getBlock(at.x, at.y, at.z).popItem(made)
+  made.forEach(one => { if (people.length > 0) people[0].give(one); else at.level.getBlock(at.x, at.y, at.z).popItem(one) })
   rtSound(at, 'minecraft:block.end_portal_frame.fill', 1, 1.2)
   bospCommand(at.level, at.x + 0.5, at.y + 1.6, at.z + 0.5, 'particle minecraft:end_rod ~ ~ ~ 0.2 0.3 0.2 0.08 30 force')
   people.forEach(player => { rtLearn(player, id) })

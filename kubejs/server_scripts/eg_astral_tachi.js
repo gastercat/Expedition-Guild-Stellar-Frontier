@@ -6,8 +6,10 @@
 //   data/efn/skill_parameters/murasama_parry.json, the verdict is Nightfall's) does nothing and gives 1 charge. Later ones
 //   let AG_LEAK through and cost stamina; with too little stamina the whole blow lands. Nightfall's own guard is free.
 // - The cuts sweep wide, so other players, villagers, maids and owned animals are let off. That holds in a duel too.
-// - Glint & Glamour's shine, laid on once when the blade is first held. With it the blade stops wearing down: no repair kit
-//   goes past Chapter 6 (eg_guild_repair.js) and guild gear cannot be mended otherwise. Take it off once there is one.
+// - After a login, a death or a change of world the blade is taken up anew (agRenew). The client has then forgotten both
+//   the mode and the moves, while the server's record is unchanged and Epic Fight sees nothing to tell: a tachi carried in
+//   the hand from the moon to the Earth cut like a plain sword (found 2027-01-02).
+// - Glint & Glamour's shine, laid on once when the blade is first held.
 //
 // Sources: EpicFightCapabilities#getServerPlayerPatch, ServerPlayerPatch#toEpicFightMode/toVanillaMode, PlayerPatch stamina,
 // PlayerEventListener TAKE_DAMAGE_EVENT_ATTACK, Skill#isGuardActive (epic-fight-20.15.5, javap); the glint format is in
@@ -28,6 +30,7 @@ const AG_LEAK = 0.4           // what a late guard lets through
 const AG_COST = 0.25          // stamina for each point of damage; a full bar is 15
 const AG_LEAST = 1.5
 const AG_MOST = 6
+const AG_RENEW = 10           // ticks after it: the client has to be there first
 const AG_TIRED = 30           // ticks before stamina comes back after a guard
 // Raised again within this many ticks of a guard that met nothing: no perfect one, or tapping the button would always be one
 const AG_AGAIN = 20
@@ -46,14 +49,14 @@ let agRuled = false
 
 function agStateOf(player) {
   const id = player.getStringUuid()
-  if (!agStates[id]) agStates[id] = { parried: -1, listens: null, up: false, down: -1000, met: false, sharp: true, leaking: false }
+  if (!agStates[id]) agStates[id] = { parried: -1, listens: null, up: false, down: -1000, met: false, sharp: true, leaking: false, move: '', body: null, world: '', renewAt: 0 }
   return agStates[id]
 }
 
 function agShine(stack) {
   const nbt = stack.getNbt()
   if (nbt && nbt.contains('customglint')) return
-  stack.getOrCreateTag().merge(AG_TAGS.parseTag('{Unbreakable:1b,HideFlags:4,customglint:' + AG_GLINT[global.EG_ASTRAL_TIER(stack)] + '}'))
+  stack.getOrCreateTag().merge(AG_TAGS.parseTag('{customglint:' + AG_GLINT[global.EG_ASTRAL_TIER(stack)] + '}'))
 }
 
 function agGuards(patch) {
@@ -68,11 +71,23 @@ function agLearn(player, patch) {
   player.getServer().runCommandSilent(`epicfight skill add ${player.getUsername()} guard epicfight:parrying`)
 }
 
+function agRenew(player, patch, state) {
+  const now = player.getServer().getTickCount()
+  const world = String(player.level.dimension)
+  if (state.body !== patch || state.world !== world) { state.body = patch; state.world = world; state.renewAt = now + AG_RENEW }
+  if (state.renewAt === 0 || now < state.renewAt) return
+  state.renewAt = 0
+  patch.toVanillaMode(true)
+  ;[AG_SLOTS.WEAPON_INNATE, AG_SLOTS.WEAPON_PASSIVE].forEach(slot => { patch['getSkill(yesman.epicfight.skill.SkillSlot)'](slot).setSkill(null) })
+  patch.getHoldingItemCapability('MAIN_HAND').changeWeaponInnateSkill(patch, player.getMainHandItem())
+}
+
 // Hear Nightfall's verdict on a blow. The listener list is new after a death or a change of world.
 function agListen(player, patch, state) {
   const list = patch.getEventListener()
   if (state.listens === list) return
   state.listens = list
+  amListen(player, list, state)               // eg_astral_tachi_moves.js
   list.removeListener(AG_ATTACKED, AG_ID)
   list.addEventListener(AG_ATTACKED, AG_ID, hit => { if (hit.isParried()) state.parried = player.getServer().getTickCount() }, -1000)
 }
@@ -94,6 +109,7 @@ function agPlayer(player) {
   if (awake) {
     const state = agStateOf(player)
     agShine(held)
+    agRenew(player, patch, state)               // leaves it asleep, and it wakes below
     agListen(player, patch, state)
     agWatch(player, patch, state)
   }

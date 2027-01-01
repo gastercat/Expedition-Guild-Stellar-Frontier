@@ -4,6 +4,9 @@
 // and what it is (a name that ends in * fits all that begin so). lines: pairs of stars. base: the star whose thing becomes the result.
 //
 // - fits(stack): whether that base will do.
+// - asks(player): why the stars do not rise for this player here, or ''. For what belongs to one class or one planet: what
+//   is made of a planet's metal is joined on that planet (Project Maintainer, 2027-01-02).
+// - keeps: the base is given back as well; the result is new.
 // - veiled: not in JEI and not in the book until RT_WAKES; its lines are not drawn, and to those
 //   who have not got the page the table does not answer.
 //
@@ -37,6 +40,14 @@ const RT_CHARTS = {
     lines: [[0, 1], [0, 2], [1, 3], [2, 4], [3, 4], [5, 0]],
     fits: stack => !stack.nbt || !stack.nbt.getBoolean('EgStar'),
     makes: stack => rtStarred(stack, '{"text":"星光電池","italic":false,"color":"aqua"}')
+  },
+  wangshu: {
+    name: '望舒', base: 2, keeps: true,
+    stars: [[0.85, 1.6, 'irons_spellbooks:arcane_essence'], [-0.35, 1.25, 'ad_astra:desh_ingot'], [-0.95, 0, 'egsf:triform_*'], [-0.35, -1.25, 'ad_astra:desh_ingot'], [0.85, -1.6, 'ad_astra:desh_ingot'], [0.1, -0.6, 'minecraft:amethyst_shard'], [0.1, 0.6, 'minecraft:amethyst_shard']],
+    lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 0]],
+    fits: stack => !!stack.nbt && stack.nbt.getBoolean('EgStar'),
+    asks: player => !player.stages.has('eg.class.vanguard') ? '月亮沒有看你。這把刀只跟前鋒走' : String(player.level.dimension) !== MO_MOON ? '這一張要在月球上連' : !mtHas(moRead(player.getServer()), 'p') ? '線亮了一下就斷了。前哨站的電還沒接回來' : '',
+    makes: stack => Item.of('egsf:wangshu', '{EgRite:"moon"}')
   },
   waking: {
     name: '醒著的書', base: 0, veiled: true,
