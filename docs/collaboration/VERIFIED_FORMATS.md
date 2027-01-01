@@ -654,7 +654,7 @@ item: {
 - 站在傳送門裡每個 tick 都會觸發一次，訊息要自己加冷卻（這裡用每位玩家 5 秒）。
 - handler 一律包 `try/catch`：Forge 事件裡沒攔下的例外會讓 server crash。
 
-Java 的清單（例如 `getEntitiesOfClass`）在 JS 裡用 `filter`、`map` 可以，但 `sort` 不會回傳東西，要先放進自己的 JS 陣列。`Level#clip` 從方塊中心出發會先撞到自己，要從方塊外面開始算。自製方塊用 server script 處理右鍵時，註冊要加一個空的 `.rightClick(click => {})`：只在 server 端 `event.cancel()` 的話，client 還會再用一次手上的東西（電容器會自己開關）。物品充電有單次上限（Ad Astra 電容器 250 FE），`receiveEnergy` 要重複呼叫到回傳 0。`global` 的名稱沒有檢查工具會抓撞名，新增前先搜尋一次（2027-01-02，`eg_outpost_turrets.js`）。
+Java 的清單（例如 `getEntitiesOfClass`）在 JS 裡用 `filter`、`map` 可以，但 `sort` 不會回傳東西，要先放進自己的 JS 陣列。`Level#clip` 從方塊中心出發會先撞到自己，要從方塊外面開始算。自製方塊用 server script 處理右鍵時，註冊要加一個空的 `.rightClick(click => {})`：只在 server 端 `event.cancel()` 的話，client 還會再用一次手上的東西（電容器會自己開關）。物品充電有單次上限（Ad Astra 電容器 250 FE），`receiveEnergy` 要重複呼叫到回傳 0。用 script 立傳送石碑：上下兩半用 `set` 放好，下半 `initializeWaystone(level, null, WaystoneOrigin.UNKNOWN)`、上半 `initializeFromBase`，再 `WaystoneManager.updateWaystone` 改名（`eg_orrery.js`）。`global` 的名稱沒有檢查工具會抓撞名，新增前先搜尋一次（2027-01-02，`eg_outpost_turrets.js`）。
 
 生物的 `.type` 與 `.persistentData` 不能用（2027-01-02，兩端都用探針確認）：要寫 `entity.getType()`、`entity.getPersistentData()`。
 

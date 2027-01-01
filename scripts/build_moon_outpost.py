@@ -7,7 +7,8 @@ Writes kubejs/data/egsf/structures/moon_outpost_ruin.nbt, which
 kubejs/server_scripts/eg_moon_outpost.js puts on the moon, and
 kubejs/data/egsf/outpost/grade_e.json, from which the same script repairs it: every
 block of the ruin and of grade E, and the cells that have air to breathe, and grade_p.json
-with what changes when the power comes back. With a folder
+with what changes when the power comes back, grade_c.json with the sphere and the crane whole,
+grade_l.json with the sphere lit. With a folder
 it also writes moon_outpost_whole.nbt and moon_outpost_e.nbt there, to look at.
 
 Design: docs/design/12_EGSF_Chapter_Content.md §3 "前哨站", pictures
@@ -729,6 +730,41 @@ def grade_p(b, e):
     return out
 
 
+SEAT = (0, 1, 2)                                                                 # of the core, in the foot of the sphere
+
+
+def grade_c(b, p):
+    """Grade P with the sphere and the crane whole. The planet stays dark: the last core is put in by hand."""
+    out = Build()
+    out.nbt = p.nbt
+    for at in set(b.blocks) | set(p.blocks):
+        block = b.blocks.get(at, ("minecraft:air", {})) if waits(*at) and not (at[0] > NEAR and abs(at[2]) < HALF) else p.blocks.get(at)
+        if block:
+            out.blocks[at] = block
+    armillary(out, lit=False)
+    out.put(*SEAT, "egsf:orrery_seat", facing="south", lit="false")
+    return out
+
+
+def grade_l(c):
+    """Grade C with its light on."""
+    out = Build()
+    out.nbt, out.blocks = c.nbt, dict(c.blocks)
+    armillary(out)
+    out.put(*SEAT, "egsf:orrery_seat", facing="south", lit="true")
+    return out
+
+
+def changes(old, new):
+    nothing = ("minecraft:air", {})
+    was, now = Build(), Build()
+    was.nbt = now.nbt = old.nbt
+    for at in set(new.blocks) | set(old.blocks):
+        if new.blocks.get(at, nothing) != old.blocks.get(at, nothing):
+            was.blocks[at], now.blocks[at] = old.blocks.get(at, nothing), new.blocks.get(at, nothing)
+    return was, now
+
+
 THIN = ("air", "_slab", "_stairs", "carpet", "ladder", "lantern", "rail", "lever", "banner", "_rod", "pot", "wheat", "carrots", "potatoes", "chain", "farmland", "cauldron", ":water")
 
 
@@ -821,15 +857,19 @@ def main():
     assert not leaks(p), f"water runs from {leaks(p)[:4]}"
     more = breathing(p) - breathing(e)                                           # where rubble lay
     assert not dark(p, breathing(p)), f"dark at {sorted(dark(p, breathing(p)))[:8]}"
-    nothing = ("minecraft:air", {})
-    was, now = Build(), Build()
-    was.nbt = now.nbt = e.nbt
-    for at in set(p.blocks) | set(e.blocks):
-        if p.blocks.get(at, nothing) != e.blocks.get(at, nothing):
-            was.blocks[at], now.blocks[at] = e.blocks.get(at, nothing), p.blocks.get(at, nothing)
+    was, now = changes(e, p)
     if folder:
         print("grade p", p.save(os.path.join(folder, "moon_outpost_p.nbt")))
     print("grade p", len(now.blocks), "places,", write_grade(os.path.join(HERE, "../kubejs/data/egsf/outpost/grade_p.json"), was, now, more))
+    c = grade_c(b, p)
+    lit = grade_l(c)
+    assert not leaks(c), f"water runs from {leaks(c)[:4]}"
+    assert not dark(c, breathing(c)), f"dark at {sorted(dark(c, breathing(c)))[:8]}"
+    for name, old, new in (("c", p, c), ("l", c, lit)):
+        was, now = changes(old, new)
+        print("grade", name, len(now.blocks), "places,", write_grade(os.path.join(HERE, f"../kubejs/data/egsf/outpost/grade_{name}.json"), was, now, breathing(new) - breathing(old)))
+        if folder:
+            print("grade", name, new.save(os.path.join(folder, f"moon_outpost_{name}.nbt")))
     if folder:
         print("grade e", e.save(os.path.join(folder, "moon_outpost_e.nbt")))
     print("grade e", write_grade(os.path.join(HERE, "../kubejs/data/egsf/outpost/grade_e.json"), r, e))

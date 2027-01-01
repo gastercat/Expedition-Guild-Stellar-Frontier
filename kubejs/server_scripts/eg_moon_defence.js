@@ -124,10 +124,15 @@ function dfCut(fight, side) {
 // Back to what the plan of the repair has there: the ports, the glass their lasers broke, and
 // the fires they lit. What is not empty is left alone.
 function dfShut(server, level, place) {
-  const wired = mtHas(place, 'p')
-  const east = {}                          // what the repair of the power changed: its plan, not the one of grade E
-  if (wired) mgRead(level, 'p').cells.forEach(cell => { east[cell[0]] = true })
-  return dfFill(server, level, place, mgRead(level, 'e'), east) + (wired ? dfFill(server, level, place, mgRead(level, 'p'), {}) : 0)
+  const plans = ['e'].concat(mtHas(place, 'p') ? ['p'] : [], place.sphere ? ['c'] : [], mtHas(place, 'c') ? ['l'] : [])
+  const later = {}                         // what a later repair changed is in its plan, not in those before
+  return plans.reverse().reduce((sum, grade) => sum + dfLayer(server, level, place, mgRead(level, grade), later), 0)
+}
+
+function dfLayer(server, level, place, plan, later) {
+  const set = dfFill(server, level, place, plan, later)
+  plan.cells.forEach(cell => { later[cell[0]] = true })
+  return set
 }
 
 function dfFill(server, level, place, plan, but) {
@@ -256,6 +261,10 @@ function dfAtDevice(at, goal) { return Math.abs(at[2]) < 3 && Math.sqrt((at[0] -
 function dfBusy(foe) {
   const prey = foe.mob.getTarget()
   if (!prey) return false
+  if (!prey.isPlayer()) {                     // husks go for villagers, and the one here cannot be hurt
+    foe.mob.setTarget(null)
+    return false
+  }
   if (foe.mob.distanceToEntity(prey) < DF_LEASH) return true
   foe.mob.setTarget(null)
   return false
@@ -309,6 +318,7 @@ function dfAir(level, place, on) {
   plan.cells.forEach(cell => { if (cell[2] >= 0 && String(plan.states[cell[2]].getBlock().getId()) === 'minecraft:water') wet[cell[0]] = true })
   plan.air.forEach(at => { if (!wet[at]) cells.add(mgSpot(place, at)) })
   if (mtHas(place, 'p')) mgRead(level, 'p').air.forEach(at => { cells.add(mgSpot(place, at)) })
+  if (place.sphere) mgRead(level, 'c').air.forEach(at => { cells.add(mgSpot(place, at)) })
   MG_OXYGEN[MG_MANY.set](level, cells, false)
   MG_HEAT[MG_MANY.heat](level, cells, DF_COLD)
   return cells.size()

@@ -39,4 +39,5 @@ StartupEvents.registry('block', event => {
   counter('quartermaster', 0)
   counter('exploration', 0.4)
   counter('astral', 0.4)
+  counter('astral_moon', 0.4)          // the same one, set up in the outpost (server_scripts/eg_orrery.js)
 })

@@ -9,7 +9,7 @@
 // In VO_LINES several lines of one key take turns, except those in VO_PAGES, which are
 // pages of one. A line of VO_GROUPS begins with who says it.
 //
-// E2, E3, F3 and G7 wait for grade C of the outpost (docs/design/12 §3): nothing says them yet.
+// E2 is the beginning of G7. G7, E3 and F3 come with grade C of the outpost (voMoon).
 
 const VO_PAGES = ['C2', 'D6', 'E2']
 const VO_LINES = {

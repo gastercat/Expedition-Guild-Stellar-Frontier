@@ -70,6 +70,7 @@ function ccRow(player, name, note, tip, ready) {
 }
 
 function ccRows(player, data) {
+  if (player.stages.has('eg.core.home')) return []        // it stays on the moon: eg_orrery.js
   const found = npcQuest(CC_FOUND)
   // not taken out of the quest book yet: then it is not lost either
   if (!data.isCompleted(found) || data.hasUnclaimedRewards(player.getUuid(), found)) return []

@@ -183,6 +183,7 @@ function moHasPack(player) {
 }
 
 function moOpen(player) {
+  if (oySpare(player)) return                // eg_orrery.js
   if (moHasPack(player)) return player.setStatusMessage(Text.gray('你已經有一組了。封條別急著撕。'))
   const first = !player.getTags().contains(MO_TAKEN)
   player.addTag(MO_TAKEN)

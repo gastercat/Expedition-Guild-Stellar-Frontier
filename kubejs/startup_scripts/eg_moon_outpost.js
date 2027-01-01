@@ -56,6 +56,14 @@ global.EG_OUTPOST_WORKS.p = { title: '接回電力', power: 100000, needs: [
   { item: 'create:precision_mechanism', name: '精密構件', count: 4 }
 ] }
 
+// Agreed 2027-01-02. It ends in a sphere that is whole but dark (server_scripts/eg_orrery.js).
+global.EG_OUTPOST_WORKS.c = { title: '扶正星象儀　C 級', power: 150000, needs: [
+  { item: 'create:brass_ingot', name: '黃銅錠', count: 64 },
+  { item: 'ad_astra:desh_ingot', name: 'Desh 錠', count: 32 },
+  { item: 'minecraft:amethyst_shard', name: '紫水晶碎片', count: 32 },
+  { item: 'create:precision_mechanism', name: '精密構件', count: 4 }
+] }
+
 // The terminal has three looks (scripts/art/build_outpost_things.py): off, waiting (lit) and
 // ready to start (lit and powered). States of the block, as for the lid of eg_rocket_stand.js.
 const OT_STATES = Java.loadClass('net.minecraft.world.level.block.state.properties.BlockStateProperties')
