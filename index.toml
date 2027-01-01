@@ -126,7 +126,7 @@ hash = "996028b03e1e95a696d16c3fd56afb3204c676c9f55eff28cb83cfd4bf636d81"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
-hash = "4989d4a0ccd70676f2ff58fb1062e108ba7992845b2c904cc763f34023b5be54"
+hash = "c4651c1136f1ca29e62a136534a0d6df76538ceb0522a94b063cebbe111dd4e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/8.snbt"
@@ -7046,7 +7046,7 @@ hash = "8fbba61f1aabc8fa2d9b8053d24d5abca168f4c03d510d4ddc315876f148d1c5"
 
 [[files]]
 file = "kubejs/client_scripts/eg_gear_tier_tooltip.js"
-hash = "e6ab9a55207603f89d34268a36b41ce30f4749decb288f7963db4d34db8a5001"
+hash = "b4e9b1cc6cacdcbaeb9b4e2dbeecc952e2b4b5c0afa64762e2bd8b88ccdea637"
 
 [[files]]
 file = "kubejs/client_scripts/eg_guild_dishes.js"
@@ -9054,7 +9054,7 @@ hash = "e3027dbb7bde596875d1676001e713059658a6da7200d48ad711ad6b21088b00"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_tier.js"
-hash = "765f6bc96cfdaeb5d065585924699b3a6ae57d1c2faf5e31ee304c156de03949"
+hash = "0a0bff88dc2888747f87a314f3630ccb639b0df012b88fcbe02841cba45ea29a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gun_enchant_gates.js"

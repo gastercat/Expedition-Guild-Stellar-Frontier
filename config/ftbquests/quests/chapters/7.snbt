@@ -863,7 +863,7 @@
 			elevate_perms: true
 			icon: "egsf:last_page"
 			id: "7730000000000147"
-			title: "公會階級升到 C★★ · 曜星"
+			title: "公會階級升到 B · 輝日"
 			type: "command"
 		}, {
 			id: "7730000000000148"

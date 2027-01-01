@@ -1,8 +1,8 @@
 // Expedition Guild: Guild Tier shown in front of the player's name
 //
-// Decided 2026-12-06 (Project Maintainer): seven ranks F-S. A new letter comes
-// with a major boss (Ch3 Naga, Ch5 dragon, later Ch8/Ch10/Ch11); the chapters
-// in between add a star. The rank is the player's own highest finished
+// Decided 2026-12-06 (Project Maintainer): seven ranks F-S. Since 2027-01-02 every letter
+// from E to A is two chapters: the letter, then the letter with a star. Before, a letter came with a
+// major boss, and C alone had two stars. The rank is the player's own highest finished
 // chapter, so it shows as [E★ · 餘燼] on the name tag, the tab list and in
 // chat. Display only: monster scaling stays per chapter in
 // eg_difficulty_tiers.js.
@@ -47,10 +47,10 @@ const GT_RANKS = [
   { letter: 'D', stars: 1 }, // Ch4
   { letter: 'C', stars: 0 }, // Ch5 dragon
   { letter: 'C', stars: 1 }, // Ch6
-  { letter: 'C', stars: 2 }, // Ch7
-  { letter: 'B', stars: 0 }, // Ch8
-  { letter: 'B', stars: 1 }, // Ch9
-  { letter: 'A', stars: 0 }, // Ch10
+  { letter: 'B', stars: 0 }, // Ch7 Harbinger
+  { letter: 'B', stars: 1 }, // Ch8
+  { letter: 'A', stars: 0 }, // Ch9
+  { letter: 'A', stars: 1 }, // Ch10
   { letter: 'S', stars: 0 }  // Ch11
 ]
 
