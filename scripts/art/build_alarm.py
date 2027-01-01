@@ -20,7 +20,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 from build_outpost_things import mirrored, star  # noqa: E402
-from build_star_printer import CLEAN, METAL, SCALE, disc, frustum, gem  # noqa: E402
+from build_star_printer import CLEAN, METAL, SCALE, disc, frustum  # noqa: E402
+from guild_crystal import grown  # noqa: E402
 from obj_model import Mesh, painted, render, rx, ry, write_obj  # noqa: E402
 
 HANG = 18.6                                 # where the bell hangs from; also in the client script
@@ -57,7 +58,6 @@ def bell():
     hung.lathe([(4.2, 9.8), (4.7, 9.5), (4.7, 8.6), (3.9, 8.4), (0, 9.4)][::-1], 'gold', 10, (0, 0, 0), up)
     lean = rx(9)
     star(hung, lambda x, y, h=0: lean @ np.array([x, y, -.2 - h]) + np.array([0, 12.9, -3.4]), 0, 0, 1.6, .4, 'navy')
-    gem(hung, [(0, 5.1), (1.35, 6.9), (1, 8.2), (0, 8.5)])
     return {'frame': mirrored(frame), 'bell': mirrored(hung)}
 
 
@@ -126,6 +126,9 @@ def main():
         for look, colours in LOOKS.items():
             parts = make()
             looks[look] = painted(parts, [(n,) for n in parts], {**METAL, **colours}, LIT, density=32, scale=SCALE, spill=SPILL[look], width=256, dull=('dark',), **CLEAN)
+            if file == 'alarm_bell':                                             # the clapper: small, so the shell alone, and solid
+                pic, _, made = grown(*looks[look], {'calm': 'cyan', 'red': 'red'}[look], [('bell', 'crystal', .32, (0, 7.02, 0))])
+                looks[look] = (pic, made)
             write_obj(out, f'{file}_{look}', *looks[look], still=tuple(parts), by='build_alarm.py', lift=.3)
             names[f'{file}_{look}'] = tuple(parts)
         for k, (look, yaw, pitch, night) in enumerate((('calm', 180, 6, False), ('calm', 215, 24, False), ('calm', 60, 30, False), ('red', 215, 24, True))):

@@ -12,6 +12,8 @@ from multiprocessing import Pool
 
 import numpy as np
 
+from guild_metal import alloyed
+
 np.seterr(divide='ignore', over='ignore', invalid='ignore')     # numpy on macOS warns about matmul for nothing; paint() checks the result
 
 DIRECTIONS = 96
@@ -124,7 +126,7 @@ def mirror(normals, points, middles, reach):
     return ground + (sky - ground) * edge, glare + .34 * np.exp(-((up - .16) / .12) ** 2)
 
 
-def paint(faces, groups, colours, lit, density, warm=(), spill=SPILL, width=1024, gloss=0, spark=.06, shine=None, bake=1, dull=()):
+def paint(faces, groups, colours, lit, density, warm=(), spill=SPILL, width=1024, gloss=0, spark=.06, shine=None, bake=1, dull=(), alloys={}):
     """faces: (corners in blocks, normal, material). groups: lists of face
     numbers that never move against each other. Returns the texture and, for
     each face, None when it is hidden or its corners' (u, v) from 0 to 1, and how
@@ -138,7 +140,8 @@ carries a gold inlay. gloss: 0 is worn and matt, 1 is polished: less dirt and
     dull: colours that mirror nothing, such as a hole or a carrot.
     spark: how grainy what shines is. shine: takes the place of mirror, for a
     large curved skin; called with points and normals. Its faces then have no bright
-    rim and no tint of their own."""
+    rim and no tint of their own.
+    alloys: colours that are one of the guild's metals instead, and which (guild_metal.py)."""
     faces = [(np.array(q, float), np.array(n, float), m) for q, n, m in faces]
     plan = [layout(q, density) for q, _, _ in faces]
     spots, owner, inside = [], [], []
@@ -230,6 +233,10 @@ carries a gold inlay. gloss: 0 is worn and matt, 1 is polished: less dirt and
         over = np.maximum(1, colour.max(1) / 244)[:, None]                      # too bright turns pale, not yellow
         colour = colour / over
         colour = colour + (255 - colour) * np.clip((over - 1) * .9 + (gloss * glare * (.25 + .75 * shade))[:, None], 0, .85)
+    for name, alloy in alloys.items():
+        mine = kind == name
+        if mine.any() and name not in dull:
+            colour[mine] = alloyed(alloy, points[mine], normals[owner[mine]], points) * (1 - dirt[mine] * np.array([.72, .74, .64]) * bake)
     colour = colour + glow[:, None] * np.array(spill[0]) + lamp[:, None] * np.array(spill[1])
     hot = np.isin(kind, list(lit))
     colour = np.where(hot[:, None], base * (1 + spark * speck[:, None]), colour)

@@ -17,15 +17,16 @@ from math import cos, pi, sin
 from pathlib import Path
 
 import numpy as np
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
+from guild_crystal import grown  # noqa: E402
 from obj_model import Mesh, painted, render, rx, ry, rz, write_obj  # noqa: E402
 
 SCALE = 1 / 16
 METAL = {'shell': (236, 239, 244), 'navy': (24, 50, 104), 'gold': (228, 168, 66), 'dark': (40, 43, 58), 'steel': (112, 122, 146), 'glass': (12, 46, 60)}
-CYAN = {'glow': (150, 244, 250), 'line': (92, 225, 230), 'ice1': (226, 252, 253), 'ice2': (146, 226, 232), 'ice3': (84, 188, 200), 'ice4': (44, 140, 158)}
+CYAN = {'glow': (150, 244, 250), 'line': (92, 225, 230)}
 LIT = tuple(CYAN)
-CLEAR = 120                     # of 255: how solid the crystal's shell is
 TILT = 28                       # of the panel's wings
 HUB = np.array([0, 15.5, 0])    # where the wings meet
 
@@ -40,7 +41,8 @@ def polished(points, normals):
     return bright, .5 * band(.2, .055) + .2 * band(.31, .02) + .12 * np.clip(up, 0, 1) ** 3
 
 
-CLEAN = dict(gloss=1, bake=.3, spark=0, shine=polished)     # ART_STYLE.md §5, after the landing: polished metal, hardly any painted shade
+GUILD = {'shell': 'shell', 'navy': 'navy', 'gold': 'gold', 'dark': 'black', 'steel': 'gun', 'trim': 'lip'}        # which of the guild's alloys each colour is
+CLEAN = dict(gloss=1, bake=.3, spark=0, shine=polished, alloys=GUILD)     # ART_STYLE.md §5, after the landing: polished metal, hardly any painted shade
 
 
 # ---- shapes
@@ -67,13 +69,6 @@ def frustum(m, r0, y0, r1, y1, mat):
     m.solid([(x * r, y, z * r) for r, y in ((r0, y0), (r1, y1)) for x, z in ((-1, -1), (1, -1), (1, 1), (-1, 1))], mat)
 
 
-def gem(m, profile, o=(0, 0, 0), Q=np.eye(3), n=6):
-    """Large facets; each ring of them has shades of its own, light on top."""
-    shades = [['ice3', 'ice4'], ['ice1', 'ice2'], ['ice2', 'ice1']]
-    for k, pair in enumerate(zip(profile, profile[1:])):
-        m.lathe(list(pair), [shades[k][i % 2] for i in range(n)], n, o, Q @ rx(-90))
-
-
 def foot(m, half, high):
     """Dark sole, navy band with a gold line, a white shoe on each corner."""
     m.box((-half, 0, -half), (half, 1, half), 'dark')
@@ -86,7 +81,7 @@ def foot(m, half, high):
 
 # ---- the printer
 def printer():
-    body, screen, claws, crystal, heart = Mesh(), Mesh(), Mesh(), Mesh(), Mesh()
+    body, screen, claws = Mesh(), Mesh(), Mesh()
     foot(body, 7.8, 4)
     frustum(body, 7, 3.9, 7.3, 6.8, 'shell')
     frustum(body, 7.3, 6.8, 5.7, 10.3, 'shell')
@@ -121,9 +116,7 @@ def printer():
     for k in range(12):
         a, b = (np.array([6.3 * sin(t), 20.2, -6.3 * cos(t)]) for t in (pi * k / 6, pi * (k + 1) / 6))
         bar(claws, a, b, .7, .7, 'steel', (0, 1, 0))
-    gem(crystal, [(0, 15.6), (3.6, 21.6), (3.2, 24.6), (0, 31)])
-    gem(heart, [(0, 18.6), (1.5, 21.8), (1.3, 24.2), (0, 27.4)])                    # the light in it, seen through the shell
-    return {'body': body, 'screen': screen, 'claws': claws, 'crystal': crystal, 'heart': heart}
+    return {'body': body, 'screen': screen, 'claws': claws}
 
 
 # ---- the panel
@@ -209,7 +202,6 @@ def panel():
     base.lathe([(0, -1.2), (2.7, -1.2), (3.1, -.6), (3.1, 1.2), (2.5, 1.9), (0, 1.9)], 'gold', 8, HUB, Q @ rx(-90))
     base.lathe([(2, 1.95), (0, 1.95)], 'dark', 8, HUB, Q @ rx(-90))
     core.box((-1.3, 4.9, -5.95), (1.3, 5.4, -5.6), 'lamp')                       # goes with the crystal: gold by day, cyan by night
-    gem(core, [(1.5, 1.8), (2.1, 3), (1.4, 4.6), (0, 5.3)], HUB, Q)
     return {'base': base, 'core': core, 'wing_right': wing(1), 'wing_left': wing(-1)}
 
 
@@ -225,7 +217,7 @@ def place(shown, fold=0):
     return out
 
 
-DAY = {'pane': (22, 78, 160), 'star': (150, 186, 226), 'orbit': (92, 140, 200), 'lamp': (255, 209, 102), 'ice1': (255, 246, 214), 'ice2': (255, 220, 140), 'ice3': (240, 176, 74), 'ice4': (214, 136, 40)}
+DAY = {'pane': (22, 78, 160), 'star': (150, 186, 226), 'orbit': (92, 140, 200), 'lamp': (255, 209, 102)}
 NIGHT_LOOK = {'pane': (18, 32, 88), 'star': (206, 250, 255), 'orbit': (92, 225, 230), 'lamp': (150, 244, 250)}
 
 
@@ -234,7 +226,6 @@ PARTS = {'screen': ('star_printer', 'screen'), 'claws': ('star_printer', 'claws'
 
 
 def ship(out, every):
-    from PIL import Image
     """The still part of each is the block; what moves are models of egsf:machine_part, whose order is
     MP_MODELS in kubejs/startup_scripts/eg_star_printer.js; the item in the hand is all of it."""
     home = Path(__file__).parents[2] / 'kubejs/assets/egsf'
@@ -259,9 +250,6 @@ def ship(out, every):
     files['models/item/machine/crystal.json'] = glass.replace('egsf:models/item/machine/star_printer.obj', 'egsf:models/item/machine/star_printer_glass.obj')
     files['models/item/machine/star_printer_glass.obj'] = files['models/item/machine/star_printer.obj'].replace('star_printer.mtl', 'star_printer_glass.mtl')
     files['models/item/machine/star_printer_glass.mtl'] = files['models/item/machine/star_printer.mtl'].replace('machine/star_printer', 'machine/star_printer_glass')
-    clear = Image.open(out / 'star_printer.png').convert('RGBA')
-    clear.putalpha(CLEAR)
-    clear.save(out / 'star_printer_glass.png')
     files['textures/item/machine/star_printer_glass.png'] = (out / 'star_printer_glass.png').read_bytes()
     files['models/block/star_printer.json'] = one('star_printer', ('body',), [.5, 0, .5], **stand)
     files['models/block/starlight_panel.json'] = one('starlight_panel_day', ('base',), [.5, 0, .5], **stand)
@@ -284,18 +272,21 @@ def ship(out, every):
 
 
 def main():
-    from PIL import Image
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
     spill = ((16, 48, 54), (0, 0, 0))
     paint = dict(density=32, scale=SCALE, spill=spill, width=256, **CLEAN, dull=('glass', 'pane'))
     parts = printer()
-    pic, shown = painted(parts, [('body', 'screen'), ('claws',), ('crystal',), ('heart',)], {**METAL, **CYAN}, LIT, **paint)
-    write_obj(out, 'star_printer', pic, shown, still=tuple(parts), by='build_star_printer.py', lift=.3)
+    pic, shown = painted(parts, [('body', 'screen'), ('claws',)], {**METAL, **CYAN}, LIT, **paint)
+    pic, glass, shown = grown(pic, shown, 'cyan', [(n, n, 1, (0, 21.6, 0)) for n in ('crystal', 'heart')])
+    Image.fromarray(glass).save(out / 'star_printer_glass.png', optimize=True)
+    write_obj(out, 'star_printer', pic, shown, still=tuple(shown), by='build_star_printer.py', lift=.3)
     looks = {}
-    for name, more, lit in (('day', DAY, ('lamp', 'ice1', 'ice2', 'ice3', 'ice4')), ('night', NIGHT_LOOK, LIT + ('star', 'orbit', 'lamp'))):
+    for name, more, lit in (('day', DAY, ('lamp',)), ('night', NIGHT_LOOK, LIT + ('star', 'orbit', 'lamp'))):
         wings = panel()
-        looks[name] = painted(wings, [('base', 'core'), ('wing_right',), ('wing_left',)], {**METAL, **CYAN, **more}, lit, **paint) + (lit,)
+        looks[name] = painted(wings, [('base', 'core'), ('wing_right',), ('wing_left',)], {**METAL, **CYAN, **more}, lit, **paint)
+        pic_, _, made = grown(*looks[name], {'day': 'gold', 'night': 'cyan'}[name], [('core', 'crystal', .45, HUB + rx(-TILT) @ np.array([0, 2.2, 0]), rx(-TILT))])
+        looks[name] = (pic_, made, lit)
         write_obj(out, 'starlight_panel_' + name, *looks[name][:2], still=tuple(wings), by='build_star_printer.py', lift=.3)
     write_obj(out, 'starlight_panel_item', looks['day'][0], place(looks['day'][1]), still=tuple(looks['day'][1]), by='build_star_printer.py', lift=.3)
     if '--ship' in sys.argv:
@@ -303,10 +294,10 @@ def main():
     sheet = Image.new('RGB', (1800, 1500))
     every = [f for p in shown.values() for f in p]
     for k, (yaw, pitch, night) in enumerate(((180, 6, False), (215, 28, False), (215, 28, True))):
-        sheet.paste(render(pic, every, yaw, pitch, 330, (600, 750), (0, .95, 0), night, LIT, .3), (600 * k, 0))
+        sheet.paste(render(pic, every, yaw, pitch, 330, (600, 750), (0, .95, 0), night, LIT + ('crystal', 'heart'), .3), (600 * k, 0))
     for k, (name, fold, yaw, pitch, night) in enumerate((('day', 0, 196, 24, False), ('night', 0, 196, 24, True), ('day', 72, 196, 24, False))):
         p, s, lit = looks[name]
-        sheet.paste(render(p, [f for q in place(s, fold).values() for f in q], yaw, pitch, 220, (600, 750), (0, .85, 0), night, lit, .3), (600 * k, 750))
+        sheet.paste(render(p, [f for q in place(s, fold).values() for f in q], yaw, pitch, 220, (600, 750), (0, .85, 0), night, (*lit, 'crystal'), .3), (600 * k, 750))
     sheet.save(out / 'preview.png')
     print({n: sum(len(f) for f in s.values()) for n, s in (('printer', shown), ('panel', looks['day'][1]))})
 
