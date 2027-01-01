@@ -50,4 +50,6 @@ const AT_MOVES = [
 ItemEvents.tooltip(event => {
   const blades = ['egsf:wangshu', 'egsf:wangshu_forerunner', 'egsf:yinghuo', 'egsf:xinghan']
   blades.forEach((id, i) => event.add(id, AT_MOVES.filter(move => move[2] <= i + 1).map(move => Text.of({ text: '', italic: false, extra: [{ text: move[0] + '：', color: 'gray' }, { text: move[1], color: move[2] === i + 1 && i > 0 ? 'aqua' : 'white' }] }))))
+  // joined at an altar (eg_stellar_rites_list.js): the blade remembers where
+  blades.forEach(id => event.addAdvanced(id, (stack, advanced, text) => { if (stack.nbt && String(stack.nbt.getString('EgRite')) === 'moon') text.add(Text.aqua('✦ 在月球上連成')) }))
 })

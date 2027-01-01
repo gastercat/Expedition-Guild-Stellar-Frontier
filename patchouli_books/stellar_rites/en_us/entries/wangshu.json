@@ -1,0 +1,22 @@
+{
+  "name": "星圖：望舒",
+  "icon": "egsf:wangshu",
+  "category": "patchouli:rites",
+  "sortnum": 8,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "egsf:textures/gui/rites/wangshu.png"
+      ],
+      "border": false,
+      "text": "七顆星，一彎很細的月亮。武器在月亮的背上。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "要放的東西",
+      "text": "$(#5CE1E6)✦$() 變形神兵 1（要先連過星火）$(br)$(#5CE1E6)✦$() Desh 錠 3$(br)$(#5CE1E6)✦$() 紫水晶碎片 2$(br)$(#5CE1E6)✦$() 奧術精華 1$(br2)只有前鋒連得起來，而且要在$(thing)月球$()上，前哨站的電也要先接好。$(br2)變形神兵$(thing)會還給你$()。星星只是照著它，抽出一把刀。"
+    }
+  ]
+}

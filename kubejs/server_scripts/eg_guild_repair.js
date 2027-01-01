@@ -10,7 +10,7 @@
 //   TACZ: Durability 2.2.2 was added on 2026-12-18 and removed on 2026-12-19
 //   (its client mixin crashes on TaCZ 1.2.0-hotfix), so guns have no
 //   durability for now and isDamageableItem() turns them away.
-// - Kit tier by the gear's chapter: Ch1-3 iron, Ch4 rift, Ch5-6 dragon. A
+// - Kit tier by the gear's chapter: Ch1-3 iron, Ch4 rift, Ch5-6 dragon, Ch7-9 astral. A
 //   higher kit fixes lower gear; the bench uses the cheapest kit that fits.
 //   A gun no quest hands out counts as Ch1.
 // - One kit per click repairs RB_REPAIR_SHARE of full durability: the whole
@@ -18,7 +18,7 @@
 //   a quarter was too little once armor got sturdier).
 // - No Create power needed (Project Maintainer, 2026-12-18); the kits are the
 //   Create part: iron sheet + andesite alloy on a deployer, then rift flux,
-//   then dragon bone dust.
+//   then dragon bone dust, then a desh plate (proposed 2027-01-02).
 //
 // Sources:
 // - BlockEvents.rightClicked, event.block.getId(): eg_dragonsteel.js.
@@ -43,7 +43,8 @@ const RB_REPAIR_SHARE = 1
 const RB_KITS = [
   { id: 'egsf:repair_kit_iron', maxChapter: 3, name: '鐵製修補包' },
   { id: 'egsf:repair_kit_rift', maxChapter: 4, name: '裂隙修補包' },
-  { id: 'egsf:repair_kit_dragon', maxChapter: 6, name: '龍骨修補包' }
+  { id: 'egsf:repair_kit_dragon', maxChapter: 6, name: '龍骨修補包' },
+  { id: 'egsf:repair_kit_astral', maxChapter: 9, name: '星界修補包' }
 ]
 const RB_GUN_ID = /GunId:"([^"]+)"/
 
@@ -56,6 +57,7 @@ ServerEvents.recipes(event => {
   deploy('create:iron_sheet', { item: 'create:andesite_alloy' }, 'egsf:repair_kit_iron')
   deploy('egsf:repair_kit_iron', { item: 'invmod:rift_flux' }, 'egsf:repair_kit_rift')
   deploy('egsf:repair_kit_rift', { item: 'egsf:dragonbone_dust' }, 'egsf:repair_kit_dragon')
+  deploy('egsf:repair_kit_dragon', { item: 'ad_astra:desh_plate' }, 'egsf:repair_kit_astral')
 
   event.custom({
     type: 'minecraft:crafting_shaped',

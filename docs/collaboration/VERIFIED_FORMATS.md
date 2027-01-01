@@ -835,6 +835,9 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - `getSkill` 有多個同名方法，Rhino 分不出來，要寫完整簽名：`patch['getSkill(yesman.epicfight.skill.SkillSlot)'](slot)`。
 - 在 JS 裡對 Java `Map` 呼叫 `containsKey()`，Rhino 會當成讀取鍵值而出錯。放進 `global` 給 render 用的資料改用 JS 陣列。
 - 被 Epic Fight 取消的 `LivingAttackEvent`，取消「取消」沒有用。要讓部分傷害通過，下一個 tick 另外呼叫 `player.attack(source, amount)`，先把 `invulnerableTime` 設成 0，並用旗標避免自己再觸發一次。
+- 玩家換世界、重生或重新登入後，玩家端會忘記模式與武器招式，伺服器卻以為它還記得，太刀會變成普通的劍。要先 `toVanillaMode(true)`、清空 `WEAPON_INNATE`，再呼叫 `CapabilityItem#changeWeaponInnateSkill`（`eg_astral_tachi.js` 的 `agRenew`）。
+- **client script 的最上層不要載入 `yesman.epicfight.skill.SkillSlots`**，要用時才載入。技能插槽的編號照類別載入的順序給，太早碰到會讓這個玩家端的編號跟伺服器不同，招式全部沒反應，也不會有錯誤訊息。單人遊戲看不出來。
+- `PlayerEventListener` 的 `ANIMATION_BEGIN_EVENT` 聽得到是哪一招；傷害在 `LivingHurtEvent` 改。飛行模式下不會出地面的招式。
 - 玩家剛連進來的那一兩秒下 `/reload`，會被踢出去，訊息是「Below animations are missing or don't exist in the server」。動作清單正在重建，重新連線就好；已經進場的玩家不受影響。
 - Epic Fight 畫手上的武器時，傳給 `ItemEvents.modelProperties` 的 entity 是 null，只能靠 stack 判斷。
 

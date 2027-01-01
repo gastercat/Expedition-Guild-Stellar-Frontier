@@ -126,7 +126,7 @@ hash = "996028b03e1e95a696d16c3fd56afb3204c676c9f55eff28cb83cfd4bf636d81"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
-hash = "1cd058dcc9c53fc353f079a6bb273cb9e82d1b164ce71c94b7f1ff4742623bde"
+hash = "824b261454998f3b27f42b9459c6fddcb8a1a6578df82738ae0fff57afa83e16"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/8.snbt"
@@ -466,11 +466,11 @@ hash = "ff3412de6e82e9d578f67516176b5d7a8ecc72b5808ed286303d45c677916355"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "4873fb5018eb152c4e66d9931aee3950ae894ca6e5c498867e87f9d35a8e583c"
+hash = "402d32a9bb0910cada0e01a3a1443e1990e5cd4a482eb52371ff4a321e66fd82"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "787bf60a1bc010f4106c0ef8b46f63ce9d9ca8bfbae1375a44648db39c952932"
+hash = "e8ed37b8da70175cd25e507a1028b80b9663f8f9a7788055cd30887478d93a26"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/alarm_beacon_calm.json"
@@ -4873,6 +4873,10 @@ file = "kubejs/assets/egsf/textures/gui/rites/waking.png"
 hash = "5b31e5c12aeb72363abeea495e666e586d3957c8f9e3a6c1fddded62209dd1f9"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/gui/rites/wangshu.png"
+hash = "c925f1a3af5e2c72302a6994afc40e8e8cff7e495a424cf47775d40423cc0ea5"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/gui/shop_buttons.png"
 hash = "23a64ff8b53f3ec49264a9ce3254cb12fad568cf78559be3336bec64b2fd6569"
 
@@ -5595,6 +5599,10 @@ hash = "a3fae83d39db94ac8d37f1c7095256bbfe5983cdc7b210d8a2e4b894442c17d0"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/rare_arms_shard.png"
 hash = "fad700e31fa93a266f6eb9977e20ae8a0ed7a71ff578f2982bea5686b69eb35f"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/repair_kit_astral.png"
+hash = "2afa0f732adaa45cb9be39144c032dcc10b96e766e51651b96c9d8876eedd5fa"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/repair_kit_dragon.png"
@@ -6794,7 +6802,7 @@ hash = "96bd09830526f1c7f2fe49852be2ce70171fe5aab58d485ecec4815ba9d974af"
 
 [[files]]
 file = "kubejs/client_scripts/eg_astral_tachi.js"
-hash = "5891c0a25f53babdbf43392525b07e9b83740c2d6caf22e0e4e5701a7ad98f1c"
+hash = "14d3665c0c89ca05874106130380900d87f4f4997f7144bfbca5d745138a8a45"
 
 [[files]]
 file = "kubejs/client_scripts/eg_astral_units.js"
@@ -8670,11 +8678,11 @@ hash = "89333f6f9e47d842d4c8773951fdcedbfd7e451913c8cbf9e2216ace9bdaa5b3"
 
 [[files]]
 file = "kubejs/server_scripts/eg_astral_tachi.js"
-hash = "353dc10bc45546b3a700fb6f85d192a13428b85b3ab81e79a554423412c9ffb7"
+hash = "beb8ba7e30222b6cb1fd03862e618f25cf330e82280b74570a778520dd934cd0"
 
 [[files]]
 file = "kubejs/server_scripts/eg_astral_tachi_moves.js"
-hash = "1887d10d34e17d8c7b2ee171df203da24407ac006bc6c11676cfc335ee81e781"
+hash = "6a4bbb1e9b251507db42ce22f4acc474bbb93d8df5584f42bfb97efe04b2726e"
 
 [[files]]
 file = "kubejs/server_scripts/eg_astral_units.js"
@@ -8834,7 +8842,7 @@ hash = "eeb2292476c7451440db40ece552858cfa30bafc608baee7f1802f4920da88f4"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_repair.js"
-hash = "b266c0d6c7b62871c23d0179d71c2146686792b8fd888ed323fbca3bc9de3f1e"
+hash = "08fb143701b2750551921e6b0b19d1ff5ea21fc3197442226556e8689fb16d96"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_teapot.js"
@@ -8982,11 +8990,11 @@ hash = "d22a5b6c0331184cc66c9baf07a370183dba2bba20953f7b8b47a7de6dc1f561"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stellar_rites.js"
-hash = "f643ee48309cbb19567790f5bdab33c72c364a6a965b7ba19892ea9c67ce0237"
+hash = "4a26f0c6180f0c7214769d7188766f4d83923456be359eaad933fe9b105e0dc8"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stellar_rites_list.js"
-hash = "48e87b82589e213eb99ee76f17f35f2b25f8d2e57eb282fabcf57eafb2555d8b"
+hash = "491cd22bf439cd596ce1d95725a42228241c1d242483b8848bb84ab2a83fe987"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stolen_arms.js"
@@ -9062,7 +9070,7 @@ hash = "efa574125500ea545374e9610ecf51a36ac915307163e7ac177e4337265d49a3"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_astral_tachi.js"
-hash = "16a23f10a69cfbf8a376270a06fa8fed2794d217e17c16b4743efe1e4fdf69db"
+hash = "8ec5b990e706935a30fba0658bfdf5d20837efd1b4e4ab62907fdaaa291a0fa2"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_boss_medals.js"
@@ -9166,7 +9174,7 @@ hash = "539fdacbdfc3859c3a7b34a152c82f316339fa5faffdcc51aaac54d7c1b289f1"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_repair_items.js"
-hash = "75010985be575aa5b53b551b38e0a20f3bda1589b4718be35f2805e800c48831"
+hash = "2aa9c115e5884cd4e90bd8f1cfe16dc6dfd7190d0dbe63d07a7ff532cef707e1"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_talk_scene.js"
@@ -9998,6 +10006,10 @@ hash = "710329ed88efe5b18b92635541a227baf10908c6a04dab1b5255038412d9abfb"
 [[files]]
 file = "patchouli_books/stellar_rites/en_us/entries/waking.json"
 hash = "7f450c172bb0ea6bc12e403e6adc089e33de1a5d77fb0b57fc7c1a3c4e9de2ef"
+
+[[files]]
+file = "patchouli_books/stellar_rites/en_us/entries/wangshu.json"
+hash = "9422ba94936f11774e15bedd72c427961942484dc630fb8a510925b70c7de9aa"
 
 [[files]]
 file = "patchouli_books/stellar_rites/en_us/entries/when.json"
