@@ -150,7 +150,7 @@ function mtCall(player, server, level, place) {
   const now = server.getTickCount()
   if (mtAsked[id] && now - mtAsked[id] < 200) return dfBegin(server, level, place)
   mtAsked[id] = now
-  player.setStatusMessage(Text.gold('供氧正常。外面有動靜，準備好守備戰了嗎？再點一次，一分鐘後開始。'))
+  player.setStatusMessage(Text.gold(mtHas(place, 'p') ? '它們這次會分三邊來：供氧、電力、警報。裝好砲台了嗎？再點一次，一分鐘後開始。' : '供氧正常。外面有動靜，準備好守備戰了嗎？再點一次，一分鐘後開始。'))
 }
 
 function mtTower(player, server, level, place) {
@@ -170,6 +170,7 @@ function mtClick(player, server, level) {
   if (place.grade === 'building' || place.next) return player.setStatusMessage(Text.aqua('修復中，別站在牆邊。'))
   if (String(player.getMainHandItem().id) === MT_PANEL) return mtPutPanel(player, level, place)
   if (dfBusyNow()) return player.setStatusMessage(Text.gold('先守住它！'))
+  if (place.grade === 'p' && !place.held) return mtCall(player, server, level, place)
   if (place.grade === 'p') return player.setStatusMessage(Text.aqua('供氧、警報、電力都正常。想再守一次，去正門敲鐘。'))
   if (place.grade === 'e' && !place.won) return mtCall(player, server, level, place)
   if (mtReady(place)) return ({ e: mtBegin, d: mtTower, p: mtWire })[mtWork(place)](player, server, level, place)
@@ -219,6 +220,7 @@ function mtTags(player, place) {
   if (place.won) mtTag(player, DF_WON)
   if (mtHas(place, 'd')) mtTag(player, MT_ALARM)
   if (mtHas(place, 'p')) mtTag(player, MT_POWERED)
+  if (place.held) mtTag(player, DF_HELD)
 }
 
 // ---- what is told to those who are near
@@ -237,7 +239,7 @@ function mtShow(server, level, place) {
   mtLook(level, place, p)
   const near = level.getPlayers().filter(player => Math.abs(player.getX() - p.getX()) < MT_VIEW && Math.abs(player.getZ() - p.getZ()) < MT_VIEW && Math.abs(player.getY() - p.getY()) < MT_VIEW)
   if (near.length === 0) return
-  const data = { x: p.getX(), y: p.getY(), z: p.getZ(), given: place.given.join(','), power: Math.floor(place.power), panels: mtPanels(level, place).length, grade: place.next ? 'building' : place.grade || '', work: mtWork(place), fight: dfBusyNow() }
+  const data = { x: p.getX(), y: p.getY(), z: p.getZ(), given: place.given.join(','), power: Math.floor(place.power), panels: mtPanels(level, place).length, grade: place.next ? 'building' : place.grade || '', work: mtWork(place), fight: dfBusyNow(), held: !!place.held, cell: Math.floor((place.cell || 0) / LZ_HOLDS * 100) }
   near.forEach(player => { player.sendData('egsf_outpost', data) })
 }
 

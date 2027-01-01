@@ -126,7 +126,7 @@ hash = "996028b03e1e95a696d16c3fd56afb3204c676c9f55eff28cb83cfd4bf636d81"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
-hash = "824b261454998f3b27f42b9459c6fddcb8a1a6578df82738ae0fff57afa83e16"
+hash = "5223f356840b939ebc74e7f960243e47b1c6c672c81f60bcceb5a02ad11a814d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/8.snbt"
@@ -466,11 +466,11 @@ hash = "ff3412de6e82e9d578f67516176b5d7a8ecc72b5808ed286303d45c677916355"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "402d32a9bb0910cada0e01a3a1443e1990e5cd4a482eb52371ff4a321e66fd82"
+hash = "94516fa2324b527137273302bc34acd4658aa028e81b210b55576ec65363d26b"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "e8ed37b8da70175cd25e507a1028b80b9663f8f9a7788055cd30887478d93a26"
+hash = "ed72a211e854579719c1d05457de7b40844f69e738fce19849e31e4a3dae7caf"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/alarm_beacon_calm.json"
@@ -579,6 +579,10 @@ hash = "8663ef1a21d393af81f64ad904a27e4311a6707cb99d4e0d975a28006b5adfc9"
 [[files]]
 file = "kubejs/assets/egsf/models/block/mana_beacon_on.json"
 hash = "52e216d54ef879a38e1f4df428209bdf5e8d8f1cd23f629adb6d0ed1c294c52b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/power_coupler_model.json"
+hash = "358ff7be527e254f7c802d1764ca906853ac56ec8a78ea5bcf5b2d2dab008090"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/repair_terminal_off.mtl"
@@ -707,6 +711,22 @@ hash = "d73e99991747df123fe8a1124089e5ec16370b792da3588596c91c6c71043c39"
 [[files]]
 file = "kubejs/assets/egsf/models/block/transform_bench_model.json"
 hash = "7390a78aa3572915e3474f6374b363399d3a4e99854918ec336e1135410343fb"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/turret_base_off.json"
+hash = "528347d30528c4def12aa91cbe8a59da075c95c04217a0f8b6d68878960fcefb"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/turret_base_on.json"
+hash = "a1cade74f2e24e23bcfff74953266f99540af872176734006635540044ff61ba"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/turret_socket_off.json"
+hash = "1b9e19ef8d6c07f598712777e754cf5efe43bda34207b57c7622c87c29079915"
+
+[[files]]
+file = "kubejs/assets/egsf/models/block/turret_socket_on.json"
+hash = "413ed13109f28a0d792111bdebd249a926ed895daa783e326f4e07c9a7f339b9"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/alarm_beacon.json"
@@ -2117,6 +2137,14 @@ file = "kubejs/assets/egsf/models/item/machine/mana_heart_on.json"
 hash = "6f1fa8a8d57ef91c41bfe841e902d320957aa4866c9f9f009773b11917b289d4"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/machine/power_coupler.mtl"
+hash = "785504172008e16534bef7a725a4247c19aae5be88556ef9dfcc963b95011b93"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/power_coupler.obj"
+hash = "24115896dcbd6a3c0278b08b0bd9b40cc2ebaf662796b8baa5c8b23f52ce5b64"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/machine/rite_wand_idle.mtl"
 hash = "630f326d3a426486f97afdc6d2e1c98fb6a6d7f5188787c81f2c23257c0ef590"
 
@@ -2239,6 +2267,94 @@ hash = "6761bc63c144d9e40a2a0cbf1e70a997ff7149a5d8b7abb5028acb13bf6eca93"
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/starlight_panel_night.obj"
 hash = "3085c0544d86ed7dc9f7bc3d0290b3703a05d15c3dbb980f197b1375d43bbedb"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_barrel_off.json"
+hash = "8a387eccf87e021361b6e45a3cf5a4b3f6d78213c3782e4cd634b5f03bc40776"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_barrel_on.json"
+hash = "3f4202aad3c0619da761156c1d11c381747fa22f23532082138547a88dc73b83"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_crystal_off.json"
+hash = "f9281a9631fe49031cb51f14b40b20d16f3a2ee78e1ff28f623283798cd80708"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_crystal_on.json"
+hash = "383981ee52a5633c1454c23a82705bdc044ff32bf1c6490ecf0bd90a3a48e67e"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_heart_off.json"
+hash = "4f45eab4044c54b595c7f9fb7b1425eeaed2afec263bd5e4214ea6f45d73570a"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_heart_on.json"
+hash = "c182936d100127f3d3140d1d07dc1c2fbcaef0464aca9d0ef9992c2c79933ca4"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_item.mtl"
+hash = "57ab894d8538a7ca3e2b86c9086f82b4dcd3ebfaf6ff3b3fe1d0db04c915c2a7"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_item.obj"
+hash = "7a3893e2782436e4e4526daef2ba4bbe7fa4a9833d08616cc7935e80442c21ff"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_off.mtl"
+hash = "41c0b9521028c0836f79239d2b5d88cb116cf6283025537f8f97722aad708648"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_off.obj"
+hash = "3294e3eb46cdf81f463acd6f32db5007f830e46e94ef1d45e69b57128ed19b17"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_off_glass.mtl"
+hash = "de415f9fc2180fc5d1d54eabd0d0a3722b27c0ef3685de3276a26cce54282878"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_off_glass.obj"
+hash = "4f18bf435b3d60ef2f2d874ea8a6121d1daef3d45817c8230248dacc549108c0"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_on.mtl"
+hash = "378532ddbbc9d79e8c54cef8d17f3f64a5c8c1494216009bed791af1b3ac8d07"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_on.obj"
+hash = "9601f0e142e4b445f91aaea6dea018df391a880449cb67ddfa3492210d0561a5"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_on_glass.mtl"
+hash = "5889f092f3e5bd8a30852adf281cc0244f765d1c5753a93fb0b94d6d69e3b08b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_on_glass.obj"
+hash = "5f88a1e12e8185487322c0e7730fa84051cc55660ec5726e6f98f341fcb1a116"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_socket_off.mtl"
+hash = "20540fb281bba71850f0b2e908c0b1189b29bdb6e38290ef79afee6b4db106ea"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_socket_off.obj"
+hash = "c1aebb4451db82e1363e8d5ab85dcac3dc025cfff655e2c0aa3181faf2fb6385"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_socket_on.mtl"
+hash = "73d009e5487ac7c4d58e68f4dd9300fb7faf446901c4bed28713c2b24fd7bdf9"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_socket_on.obj"
+hash = "34da344f9665332500442e976fc909bc8ff4815950d77fe580ef97d1c6316f7a"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_yoke_off.json"
+hash = "6a9ac2b491f8d37beffe22318e36c731a44e8a21cf39bd766b4fce77f88bc0c7"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/machine/turret_yoke_on.json"
+hash = "b480874c7a71649450e97c9e50e1f1d6ffbf66ead8c83520b74a8327392aa1fc"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/machine/wing_left_day.json"
@@ -2663,6 +2779,10 @@ hash = "cefce5cbb499d42dcdbf4e85c217001b28a6226c376c7ef5e272955f52894c55"
 [[files]]
 file = "kubejs/assets/egsf/models/item/npc/smith_head_listen.json"
 hash = "3284d833adf1a7a82166ccdf908d2c807a6bb5ddf37b94d72d5f084f0843c52d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/outpost_turret_whole.json"
+hash = "f539f01250eb0a98c1d0b16a478de94a754cf114bbd14e4cda66a63737d3ee2d"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/prowler_turret_base_model.json"
@@ -5341,6 +5461,10 @@ file = "kubejs/assets/egsf/textures/item/machine/mana_beacon_on_glass.png"
 hash = "a90c4406be35ae48d29a6a1d356906c62a982ae46ee5cede4ef2609b97bdfbe1"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/machine/power_coupler.png"
+hash = "c5a92e69b190b1e759fb056320f7223938e6fe81f68b1b265d9506ddfa533fc4"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/machine/rite_wand_idle.png"
 hash = "1bcb73a28451d8735bcab9e3622f13841cc02c11c838e37fe4b21d557603f09d"
 
@@ -5395,6 +5519,34 @@ hash = "99a67bb84667a126057d61d0127e7283abe0f678ed742218efdace4b3fcae01b"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/machine/starlight_panel_night.png"
 hash = "070181a00a6e9ece7b83874c906069aa64753c876ed9d12c66b29850ccbd8565"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/turret_item.png"
+hash = "3a9866e899c9f2d93ecef73ed9841766051f4ac52f7792ae2c1357a9a68b1d1a"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/turret_off.png"
+hash = "e61d48fc10f8b9d9e3555db8d2f4bd3091d189f29769a972f4c0eb73dd82d382"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/turret_off_glass.png"
+hash = "d0141420d936c2f4896273129d3aea2c94df71332ea4c6c4e13d5455902183ce"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/turret_on.png"
+hash = "3a9866e899c9f2d93ecef73ed9841766051f4ac52f7792ae2c1357a9a68b1d1a"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/turret_on_glass.png"
+hash = "6668dd4950452fe13b36c041874fea485f1e6205ffd95a4778b035de6fc69adf"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/turret_socket_off.png"
+hash = "49a08d09e506fb12a7a28190c6b8e6e16315ded4a89d1a219aeb294d05dfa54b"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/machine/turret_socket_on.png"
+hash = "c5a92e69b190b1e759fb056320f7223938e6fe81f68b1b265d9506ddfa533fc4"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/mana_battery_empty.png"
@@ -6898,11 +7050,15 @@ hash = "979db97c981a55be3acc85ec936c40048c072b8eb74bf892e8d49904af0c4296"
 
 [[files]]
 file = "kubejs/client_scripts/eg_moon_defence.js"
-hash = "c4a895d8168cdb6e47522ff067269b9832b5245a5696d3b746ddac196223fe08"
+hash = "2b738590b25663682e0b9d94d883dd490bde8db878c4113dec6f71a3f40a1283"
 
 [[files]]
 file = "kubejs/client_scripts/eg_moon_outpost_terminal.js"
-hash = "361c3d94a4b753ef3dc1806a4f7d5179ba2e80de981c4089ed33f719ae069a82"
+hash = "13e12c5fad70b34adb22889bd7afaf3726f3c8a7063e30aed13ecd545c8152cd"
+
+[[files]]
+file = "kubejs/client_scripts/eg_outpost_turrets.js"
+hash = "8f82357c89a39fa6f6666a5604d3e6ac8be1a08f70dc841c5b7df6d9f12ea322"
 
 [[files]]
 file = "kubejs/client_scripts/eg_prowler_turret.js"
@@ -8894,7 +9050,7 @@ hash = "f3b532add66e2813c25f3c8bdc8410bdfe1f77dc3a0395524daacc6068f29097"
 
 [[files]]
 file = "kubejs/server_scripts/eg_moon_defence.js"
-hash = "1e5e58410c19bc3c45ce2b302cb577ed49b0bab000cf74ab0ceb25ffd6677376"
+hash = "af76aa6b38eb55d874fa797f82dfd2649df7b839b4ad6aaeab223adc84046376"
 
 [[files]]
 file = "kubejs/server_scripts/eg_moon_outpost.js"
@@ -8906,11 +9062,15 @@ hash = "354ccdd5950a9ea28d636e9c87e1c136efd15386679a3dfee63b0ce85ad74fa6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_moon_outpost_terminal.js"
-hash = "642e1a6ad4b838e9db2dde0ad3ac2e99c4db15ba7f550933d56efd7f351dc038"
+hash = "c83895f7fa1fe77b742e8fc1053b7cf15d72451d37622c78833b7c47a2ff103a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_moon_signal.js"
 hash = "9ed9ffa43290e923263e938c5464692238fe8f51c3fbb94278c4d7000df11c66"
+
+[[files]]
+file = "kubejs/server_scripts/eg_outpost_turrets.js"
+hash = "4cb7e29f685c808436901c68dee9278d7f93fe36f8857fd7c7765c7baac9f6f6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_prowler_turret.js"
@@ -9202,7 +9362,11 @@ hash = "1eaa2dd9a4241c6f26096381e362158aee39183e0a22b89dcdea4b470ca1a545"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_moon_outpost.js"
-hash = "a93838693de99426b8537a8eb737095537386301bc680f156825b62f7cab1201"
+hash = "99d7066c709ec5fd8f2b7b3da0009264e154023852f09497a9ca23737098e84e"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_outpost_turrets.js"
+hash = "d0d60fe1f9cbfb480b40ca48a0f48ceb93d73f9e69bb373b3463d30bed666382"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_prowler_turret.js"
@@ -9262,7 +9426,7 @@ hash = "a658cefbf85cdd421df3e2434ce011ca3c530992c00942d276cd36f62a513844"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_star_printer.js"
-hash = "0a32e6482b99031970fdb923b59c2bc9de8c896185b134f4f0aeaa682931e42d"
+hash = "d0ae30c0e589f604a208be0f665f7b206ff5424a3fc1b9394a81d9ba2940d953"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_stellar_rites.js"

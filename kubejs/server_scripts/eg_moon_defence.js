@@ -6,13 +6,16 @@
 //
 // - DF_WAVES come a minute apart, from the gate or through a sealed port of a room, which they
 //   cut open. DF_WARN seconds before, the way they will take is drawn on the floor.
+// - The first battle is for the air alone (DF_WAVES). Once the power is back (grade p) it is for three devices at once
+//   (DF_HARD): a wave is then several groups, each with a side to come from and a device to go for. Without the power the
+//   turrets and the lights are out, without the alarm nobody sees the ways. Lost is it when all three are off.
 // - The way is a field: for every place on the floor, the next one towards the device, away
 //   from walls and furniture (dfField, 0.1 s). Told only where to go, monsters get lost: of 20
 //   in the probe of 2026-12-30 three quarters never arrived; with the field 18 did.
 // - A monster that has a player within DF_LEASH fights; all others go on and hit the device,
 //   one point a second each. They are on one team, or the Prowler kills the rest.
-// - The device at 0: the air is off, until somebody has stood by it for DF_MEND seconds. If
-//   nobody has after DF_LAST seconds, the fight is lost. Nothing is taken for that.
+// - A device at 0 is off, until somebody has stood by it for DF_MEND seconds. If all of them are
+//   off for DF_LAST seconds, the fight is lost. Nothing is taken for that.
 // - No air here means DF_COLD degrees: under -20 Ad Astra only freezes water and leaves
 //   lanterns and crops alone, over -50 it does not hurt players. The water keeps its air.
 // - The fight itself is only in memory. The store has { fight: true } meanwhile, so a server
@@ -35,7 +38,13 @@ const DF_REACH = 4
 const DF_COLD = -30
 const DF_MORE = 0.6                       // of a wave, for every player after the first
 const DF_MOST = 16
-const DF_GOAL = [-30, -4]                 // the floor before the terminal
+// at: the device itself, where hands mend it; goal: the floor before it, where monsters go
+const DF_DEVICES = {
+  air: { name: '供氧', at: [-30, 0, -6], goal: [-30, -4], half: '供氧只剩一半了，機器的聲音變得很吵。快回去！', off: '供氧停了！頭盔，先戴頭盔！然後站到終端旁邊，把它修回來。', on: '……有風了。供氧回來了，繼續守住它。' },
+  power: { name: '電力', at: [30, 0, -7], goal: [30, -5], half: '配電盤那邊一直在跳。燈快撐不住了！', off: '電斷了……燈、砲台，全都停了。東邊的配電盤，去一個人！', on: '嗡——……回來了。砲台也抬頭了。' },
+  alarm: { name: '警報', at: [4, 0, 36], goal: [2, 36], half: '警報塔在晃……再這樣下去，我會看不到它們從哪裡來。', off: '……糟了，我聽不清楚了。路線畫不出來，你們自己看四周！正門的鐘，快！', on: '好，我又看得到了。……它們就在那邊。' }
+}
+const DF_HP_HARD = 200                    // of each, when there are three
 const DF_BAR = 'egsf:outpost'
 const DF_TEAM = 'egsf_moon_foes'
 const DF_FOE = 'egsf_moon_foe'
@@ -46,12 +55,26 @@ const DF_AXE = 'minecraft:vindicator'
 const DF_EYE = 'cataclysm:the_watcher'
 const DF_BEAST = 'cataclysm:the_prowler'
 const DF_WAVES = [
-  { side: 'S', name: '正門', kinds: [DF_HUSK, DF_HUSK, DF_BOW] },
-  { side: 'N', name: '北側採礦站', kinds: [DF_HUSK, DF_AXE, DF_EYE] },
-  { side: 'E', name: '東側倉庫', kinds: [DF_BOW, DF_BOW, DF_AXE, DF_EYE] },
-  { side: 'W', name: '西側，就在供氧室後面', kinds: [DF_HUSK, DF_HUSK, DF_EYE, DF_EYE] },
-  { side: 'S', name: '正門', kinds: [DF_BEAST, DF_AXE, DF_EYE, DF_BOW] }
+  [['S', 'air', [DF_HUSK, DF_HUSK, DF_BOW]]],
+  [['N', 'air', [DF_HUSK, DF_AXE, DF_EYE]]],
+  [['E', 'air', [DF_BOW, DF_BOW, DF_AXE, DF_EYE]]],
+  [['W', 'air', [DF_HUSK, DF_HUSK, DF_EYE, DF_EYE]]],
+  [['S', 'air', [DF_BEAST, DF_AXE, DF_EYE, DF_BOW]]]
 ]
+// In the second battle the turrets help: with the first one's monsters eight of them won alone (2027-01-02).
+const DF_TOUGH = 2                        // times their health
+const DF_BLOW = 2                         // what one of them takes off a device in a second
+// The second battle: [side, device, kinds] for every group.
+const DF_HARD = [
+  [['S', 'alarm', [DF_HUSK, DF_HUSK, DF_BOW]]],
+  [['W', 'air', [DF_HUSK, DF_HUSK, DF_EYE]], ['E', 'power', [DF_BOW, DF_BOW]]],
+  [['N', 'power', [DF_HUSK, DF_HUSK, DF_AXE, DF_EYE]], ['S', 'alarm', [DF_BOW, DF_BOW]]],
+  [['S', 'alarm', [DF_HUSK, DF_AXE, DF_BOW]], ['W', 'air', [DF_HUSK, DF_EYE, DF_EYE]]],
+  [['N', 'air', [DF_BEAST, DF_EYE]], ['E', 'power', [DF_AXE, DF_AXE, DF_BOW]], ['S', 'alarm', [DF_HUSK, DF_HUSK]]]
+]
+const DF_SIDE_NAMES = { S: '正門', N: '北側採礦站', E: '東側倉庫', W: '西側，就在供氧室後面' }
+const DF_SIDE_SHORT = { S: '正門', N: '北側', E: '東側', W: '西側' }
+const DF_HELD = 'eg.outpost.held'
 const DF_FROM = { S: [0, 45], N: [0, -45], E: [45, 0], W: [-45, 0] }
 const DF_ARMS = {}
 DF_ARMS[DF_BOW] = 'minecraft:crossbow'
@@ -148,10 +171,10 @@ function dfSpread(field, from, to, far) {
   field.rings[cost].push(to)
 }
 
-function dfField(level, place, side) {
+function dfField(level, place, side, to) {
   const field = { open: dfFloor(level, place, side), far: [], next: [], rings: [[]] }
   for (let i = 0; i < 9216; i++) { field.far.push(-1); field.next.push(-1) }
-  const goal = dfAt(DF_GOAL[0], DF_GOAL[1])
+  const goal = dfAt(to[0], to[1])
   field.far[goal] = 0
   field.rings[0].push(goal)
   for (let far = 0; far < field.rings.length; far++) if (field.rings[far]) for (let k = 0; k < field.rings[far].length; k++) dfStep(field, field.rings[far][k], far)
@@ -185,12 +208,12 @@ function dfSmooth(path, i) {
   return [part.reduce((sum, p) => sum + p[0], 0) / part.length + 0.5, part.reduce((sum, p) => sum + p[1], 0) / part.length + 0.5]
 }
 
-function dfDraw(fight, side) {
-  const points = dfRoute(fight.field, side)
-  if (points.length < 2) return
+function dfDraw(fight, group) {
+  const points = dfRoute(group.field, group.side)
+  if (points.length < 2 || dfDevice(fight, 'alarm') && dfDevice(fight, 'alarm').off) return
   const base = dfPos(fight.place, 0, 0, 0)
   const text = points.map(p => `${(base.getX() + p[0]).toFixed(2)},${(base.getZ() + p[1]).toFixed(2)}`).join(';')
-  dfHere(fight.level, fight.place).forEach(player => { player.sendData('egsf_route', { y: base.getY(), points: text, warn: DF_WARN }) })
+  dfHere(fight.level, fight.place).forEach(player => { player.sendData('egsf_route', { id: group.id, y: base.getY(), points: text, warn: Math.max(1, group.comes - fight.second) }) })
 }
 
 // ---- the monsters
@@ -202,7 +225,8 @@ function dfCrowd(kinds, players) {
   return all
 }
 
-function dfSpawn(fight, side, kind, i, of) {
+function dfSpawn(fight, group, kind, i, of) {
+  const side = group.side
   const wide = (i - (of - 1) / 2) * Math.min(1.2, 6 / of)
   const x = DF_FROM[side][0] + (side === 'S' || side === 'N' ? wide : 0)
   const z = DF_FROM[side][1] + (side === 'S' || side === 'N' ? 0 : wide)
@@ -212,9 +236,13 @@ function dfSpawn(fight, side, kind, i, of) {
   mob.setPersistenceRequired()
   mob.addTag(DF_FOE)
   if (DF_ARMS[kind]) mob.setMainHandItem(DF_ARMS[kind])
+  if (fight.hard) {
+    mob.setMaxHealth(mob.getMaxHealth() * DF_TOUGH)
+    mob.setHealth(mob.getMaxHealth())
+  }
   mob.spawn()
   fight.server.runCommandSilent(`team join ${DF_TEAM} ${mob.getStringUuid()}`)
-  fight.foes.push({ mob: mob, side: side, still: 0, was: null, to: -1 })
+  fight.foes.push({ mob: mob, side: side, aim: dfDevice(fight, group.aim), field: group.field, still: 0, was: null, to: -1 })
 }
 
 function dfAway(fight, foe) {
@@ -222,7 +250,7 @@ function dfAway(fight, foe) {
   return [foe.mob.getX() - base.getX() - 0.5, foe.mob.getZ() - base.getZ() - 0.5, foe.mob.getY() - base.getY()]
 }
 
-function dfAtDevice(at) { return Math.abs(at[2]) < 3 && Math.sqrt((at[0] - DF_GOAL[0]) * (at[0] - DF_GOAL[0]) + (at[1] - DF_GOAL[1]) * (at[1] - DF_GOAL[1])) < DF_REACH }
+function dfAtDevice(at, goal) { return Math.abs(at[2]) < 3 && Math.sqrt((at[0] - goal[0]) * (at[0] - goal[0]) + (at[1] - goal[1]) * (at[1] - goal[1])) < DF_REACH }
 
 // True when it has somebody to fight.
 function dfBusy(foe) {
@@ -235,15 +263,15 @@ function dfBusy(foe) {
 
 function dfLead(fight, foe) {
   const at = dfAway(fight, foe)
-  if (dfBusy(foe) || dfAtDevice(at)) { foe.still = 0; return }
+  if (dfBusy(foe) || dfAtDevice(at, foe.aim.goal)) { foe.still = 0; return }
   const moved = foe.was ? Math.abs(at[0] - foe.was[0]) + Math.abs(at[1] - foe.was[1]) : 9
   foe.was = at
   foe.still = moved < 0.4 ? foe.still + 1 : Math.max(0, foe.still - 1)
-  let i = dfNear(fight.field, Math.round(at[0]), Math.round(at[1]))
-  if (i < 0) i = dfNear(fight.field, Math.round(DF_FROM[foe.side][0] * 0.91), Math.round(DF_FROM[foe.side][1] * 0.91))
+  let i = dfNear(foe.field, Math.round(at[0]), Math.round(at[1]))
+  if (i < 0) i = dfNear(foe.field, Math.round(DF_FROM[foe.side][0] * 0.91), Math.round(DF_FROM[foe.side][1] * 0.91))
   if (i < 0) return
   const ahead = foe.still > 4 ? 2 : 7
-  for (let k = 0; k < ahead; k++) if (fight.field.next[i] >= 0) i = fight.field.next[i]
+  for (let k = 0; k < ahead; k++) if (foe.field.next[i] >= 0) i = foe.field.next[i]
   const goal = dfPos(fight.place, i % 96 - 48, 0, Math.floor(i / 96) - 48)
   if (foe.still > 12) {                                                         // six seconds at one place: put back on the way
     foe.mob.setPosition(goal.getX() + 0.5, goal.getY(), goal.getZ() + 0.5)
@@ -252,22 +280,25 @@ function dfLead(fight, foe) {
   foe.to = i
 }
 
-// ---- the device
-function dfHits(fight) {
+// ---- the devices
+function dfDevice(fight, key) { return fight.devices.filter(one => one.key === key)[0] }
+function dfDeviceAt(fight, one) { return mtSpot(fight.place, one.at) }
+
+function dfHits(fight, one) {
   let hits = 0
   fight.foes.forEach(foe => {
-    if (!dfAtDevice(dfAway(fight, foe)) || foe.mob.getTarget()) return
+    if (foe.aim !== one || !dfAtDevice(dfAway(fight, foe), one.goal) || foe.mob.getTarget()) return
     foe.mob.swing('main_hand')
     hits++
   })
-  if (hits === 0 || fight.off) return
-  fight.hp = Math.max(0, fight.hp - hits)
-  dfSound(fight.server, mtSpot(fight.place, MT_AT), 'minecraft:entity.iron_golem.damage', 0.8, 0.8)
-  if (!fight.halved && fight.hp <= DF_HP / 2) {
-    fight.halved = true
-    dfTell(fight, 'heard', '供氧只剩一半了，機器的聲音變得很吵。快回去！')
+  if (hits === 0 || one.off) return
+  one.hp = Math.max(0, one.hp - hits * (fight.hard ? DF_BLOW : 1))
+  dfSound(fight.server, dfDeviceAt(fight, one), 'minecraft:entity.iron_golem.damage', 0.8, 0.8)
+  if (!one.halved && one.hp <= fight.hp / 2) {
+    one.halved = true
+    dfTell(fight, 'heard', one.half)
   }
-  if (fight.hp === 0) dfOff(fight)
+  if (one.hp === 0) dfOff(fight, one)
 }
 
 function dfAir(level, place, on) {
@@ -283,43 +314,76 @@ function dfAir(level, place, on) {
   return cells.size()
 }
 
-function dfOff(fight) {
-  fight.off = DF_LAST
-  fight.mend = 0
-  dfAir(fight.level, fight.place, false)
-  dfSound(fight.server, mtSpot(fight.place, MT_AT), 'minecraft:block.beacon.deactivate', 3, 0.6)
-  dfTell(fight, 'heard', '供氧停了！頭盔，先戴頭盔！然後站到終端旁邊，把它修回來。')
+// Without power the lanterns burn blue: weaker, but no floor is dark enough for more monsters.
+function dfLights(level, place, on) {
+  const from = on ? 'minecraft:soul_lantern' : 'minecraft:lantern'
+  const plan = mgRead(level, 'e')
+  plan.cells.forEach(cell => { if (cell[2] >= 0 && String(plan.states[cell[2]].getBlock().getId()) === 'minecraft:lantern') dfLight(level, mgSpot(place, cell[0]), from, on ? 'minecraft:lantern' : 'minecraft:soul_lantern') })
+}
+
+function dfLight(level, pos, from, to) {
+  const block = level.getBlock(pos)
+  if (String(block.id) === from) block.set(to, { hanging: String(block.properties.hanging) })
+}
+
+// What is gone with a device, and back with it. The store is read anew: the turrets write in it meanwhile.
+function dfSwitch(fight, one, on) {
+  if (one.key === 'air') dfAir(fight.level, fight.place, on)
+  if (one.key === 'power') {
+    dfDark(fight.server, !on)
+    dfLights(fight.level, fight.place, on)
+  }
+  if (one.key === 'alarm' && !on) dfWipe(fight)
+  if (one.key === 'alarm' && on) fight.groups.filter(group => group.field && group.comes > fight.second - 30).forEach(group => { dfDraw(fight, group) })
+}
+
+function dfDark(server, dark) {
+  const place = moRead(server)
+  place.dark = dark
+  moWrite(server, place)
+}
+
+function dfWipe(fight) { dfHere(fight.level, fight.place).forEach(player => { player.sendData('egsf_route', { id: 'all', y: 0, points: '', warn: 0 }) }) }
+
+function dfOff(fight, one) {
+  one.off = true
+  one.mend = 0
+  dfSwitch(fight, one, false)
+  dfSound(fight.server, dfDeviceAt(fight, one), 'minecraft:block.beacon.deactivate', 3, 0.6)
+  dfTell(fight, 'heard', one.out)
 }
 
 function dfBeside(player, p) { return Math.abs(player.getX() - p.getX() - 0.5) < 3.2 && Math.abs(player.getZ() - p.getZ() - 0.5) < 3.2 && Math.abs(player.getY() - p.getY()) < 3 }
 
-function dfMend(fight) {
-  const p = mtSpot(fight.place, MT_AT)
+function dfMend(fight, one) {
+  const p = dfDeviceAt(fight, one)
   const hands = dfGuards(fight.level, fight.place).filter(player => dfBeside(player, p)).length
-  fight.off--
   if (hands > 0) {
-    fight.mend += Math.min(2, hands)
+    one.mend += Math.min(2, hands)
     dfSound(fight.server, p, 'minecraft:block.anvil.use', 0.5, 1.6)
   }
-  if (fight.mend >= DF_MEND) {
-    fight.off = 0
-    fight.hp = DF_MENDED
-    dfAir(fight.level, fight.place, true)
-    dfSound(fight.server, p, 'minecraft:block.beacon.activate', 2, 1)
-    dfTell(fight, 'smile', '……有風了。供氧回來了，繼續守住它。')
-  } else if (fight.off <= 0) dfEnd(fight, 'lost')
+  if (one.mend < DF_MEND) return
+  one.off = false
+  one.hp = Math.round(fight.hp * DF_MENDED / DF_HP)
+  dfSwitch(fight, one, true)
+  dfSound(fight.server, p, 'minecraft:block.beacon.activate', 2, 1)
+  dfTell(fight, 'smile', one.on)
 }
 
 // ---- the bar on top of the screen
+function dfWord(one) { return one.off ? `${one.name} 停止${one.mend > 0 ? ` 修復 ${Math.floor(one.mend / DF_MEND * 100)}%` : ''}` : `${one.name} ${one.hp}` }
+
 function dfBar(fight) {
   const left = Math.max(0, DF_SECONDS - fight.second)
   const clock = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`
-  let words = `供氧 ${fight.hp}/${DF_HP}　撐過 ${clock}`
-  if (fight.second < 0) words = `敵人 ${-fight.second} 秒後抵達　先回供氧室`
-  else if (fight.off) words = `供氧停止　站在終端旁修復 ${Math.floor(fight.mend / DF_MEND * 100)}%　剩 ${fight.off} 秒`
+  const off = fight.devices.filter(one => one.off).length
+  const all = off === fight.devices.length
+  let words = `${fight.devices.map(one => dfWord(one)).join('　')}　撐過 ${clock}`
+  if (fight.second < 0) words = `敵人 ${-fight.second} 秒後抵達　${fight.hard ? '分頭守住供氧、電力、警報' : '先回供氧室'}`
+  else if (all) words = `${fight.hard ? '全部停止' : '供氧停止'}　站在旁邊修復 ${Math.floor(Math.max.apply(null, fight.devices.map(one => one.mend)) / DF_MEND * 100)}%　剩 ${DF_LAST - fight.dead} 秒`
   fight.server.runCommandSilent(`bossbar set ${DF_BAR} name ${JSON.stringify({ text: words })}`)
-  fight.server.runCommandSilent(`bossbar set ${DF_BAR} color ${fight.off || fight.hp < DF_HP / 3 ? 'red' : fight.second < 0 ? 'yellow' : 'blue'}`)
-  fight.server.runCommandSilent(`bossbar set ${DF_BAR} value ${fight.off ? Math.floor(fight.mend / DF_MEND * DF_HP) : fight.hp}`)
+  fight.server.runCommandSilent(`bossbar set ${DF_BAR} color ${off > 0 || fight.devices.some(one => one.hp < fight.hp / 3) ? 'red' : fight.second < 0 ? 'yellow' : 'blue'}`)
+  fight.server.runCommandSilent(`bossbar set ${DF_BAR} value ${fight.devices.reduce((sum, one) => sum + (one.off ? 0 : one.hp), 0)}`)
   const names = dfHere(fight.level, fight.place).map(player => String(player.username))
   names.concat(fight.seen.filter(name => names.indexOf(name) < 0)).forEach(name => { if (names.indexOf(name) < 0 || fight.seen.indexOf(name) < 0) fight.changed = true })
   if (fight.changed) dfWatchers(fight, names)
@@ -335,6 +399,11 @@ function dfWatchers(fight, names) {
 // ---- its course
 function dfBusyNow() { return dfFight !== null }
 
+function dfNew(key, hp) {
+  const kind = DF_DEVICES[key]
+  return { key: key, name: kind.name, at: kind.at, goal: kind.goal, half: kind.half, out: kind.off, on: kind.on, hp: hp, off: false, mend: 0, halved: false }
+}
+
 function dfBegin(server, level, place) {
   if (dfFight) return false
   place.fight = true
@@ -344,29 +413,47 @@ function dfBegin(server, level, place) {
   server.runCommandSilent(`team add ${DF_TEAM}`)
   server.runCommandSilent(`team modify ${DF_TEAM} friendlyFire false`)
   server.runCommandSilent(`bossbar add ${DF_BAR} {"text":""}`)
-  server.runCommandSilent(`bossbar set ${DF_BAR} max ${DF_HP}`)
-  dfFight = { server: server, level: level, place: place, second: -DF_COUNT - DF_WARN, wave: 0, told: 0, hp: DF_HP, off: 0, mend: 0, empty: 0, foes: [], cut: {}, field: null, seen: [], changed: true, halved: false }
+  const hard = mtHas(place, 'p')
+  const hp = hard ? DF_HP_HARD : DF_HP
+  const devices = (hard ? ['air', 'power', 'alarm'] : ['air']).map(key => dfNew(key, hp))
+  server.runCommandSilent(`bossbar set ${DF_BAR} max ${hp * devices.length}`)
+  dfFight = { server: server, level: level, place: place, hard: hard, waves: hard ? DF_HARD : DF_WAVES, devices: devices, hp: hp, dead: 0, second: -DF_COUNT - DF_WARN, wave: 0, told: 0, groups: [], empty: 0, foes: [], cut: {}, seen: [], changed: true }
   dfSound(server, mtSpot(place, MT_AT), 'minecraft:block.bell.use', 3, 0.6)
-  if (mtHas(place, 'd')) dfTell(dfFight, 'heard', '鐘聲我聽到了。……它們也聽到了。先回供氧室。')
+  if (hard) dfTell(dfFight, 'heard', '它們這次分開走了。……供氧、電力、警報，三邊都有。一個人守不完，讓砲台幫你們。')
+  else if (mtHas(place, 'd')) dfTell(dfFight, 'heard', '鐘聲我聽到了。……它們也聽到了。先回供氧室。')
   else dfTell(dfFight, 'heard', '等等，你們先別動。外面有腳步聲，很多，是金屬的。……它們朝供氧室來了。')
   return true
 }
 
+// A way takes 0.1 s to work out: one a second, there are DF_WARN of them.
 function dfWarn(fight, i) {
-  const wave = DF_WAVES[i]
   fight.told = i + 1
-  fight.field = dfField(fight.level, fight.place, wave.side)
-  dfDraw(fight, wave.side)
+  fight.waves[i].forEach((group, k) => { fight.groups.push({ id: `${i}_${k}`, wave: i, comes: i * 60, side: group[0], aim: group[1], kinds: group[2], field: null }) })
   dfSound(fight.server, mtSpot(fight.place, MT_AT), 'minecraft:block.note_block.bell', 3, 0.7)
-  dfTell(fight, 'heard', i === DF_WAVES.length - 1 ? '最後一批，正門！裡面有一個走得很重，小心。' : `下一批：${wave.name}。路線畫在地上了。`)
+  const alarm = dfDevice(fight, 'alarm')
+  if (alarm && alarm.off) return dfTell(fight, 'heard', '……又有東西靠近了，方向聽不出來！')
+  const where = fight.waves[i].map(group => fight.hard ? `${DF_SIDE_SHORT[group[0]]}去${DF_DEVICES[group[1]].name}` : DF_SIDE_NAMES[group[0]]).join('、')
+  dfTell(fight, 'heard', i === fight.waves.length - 1 ? `最後一批，${where}！裡面有一個走得很重，小心。` : `下一批：${where}。路線畫在地上了。`)
+}
+
+function dfPaths(fight) {
+  const group = fight.groups.filter(one => !one.field)[0]
+  if (!group) return
+  group.field = dfField(fight.level, fight.place, group.side, DF_DEVICES[group.aim].goal)
+  dfDraw(fight, group)
 }
 
 function dfWave(fight, i) {
-  const wave = DF_WAVES[i]
-  const crowd = dfCrowd(wave.kinds, dfGuards(fight.level, fight.place).length)
+  const guards = dfGuards(fight.level, fight.place).length
   fight.wave = i + 1
-  dfCut(fight, wave.side)
-  crowd.forEach((kind, k) => { dfSpawn(fight, wave.side, kind, k, crowd.length) })
+  fight.groups.filter(group => group.wave === i).forEach(group => { dfComes(fight, group, guards) })
+}
+
+function dfComes(fight, group, guards) {
+  if (!group.field) group.field = dfField(fight.level, fight.place, group.side, DF_DEVICES[group.aim].goal)
+  const crowd = dfCrowd(group.kinds, guards)
+  dfCut(fight, group.side)
+  crowd.forEach((kind, k) => { dfSpawn(fight, group, kind, k, crowd.length) })
 }
 
 function dfSecond(fight) {
@@ -374,26 +461,35 @@ function dfSecond(fight) {
   const guards = dfGuards(fight.level, fight.place).length
   fight.empty = guards > 0 ? 0 : fight.empty + 1
   if (fight.empty >= DF_EMPTY) return dfEnd(fight, 'left')
-  if (fight.second >= DF_SECONDS && !fight.off) return dfEnd(fight, 'won')
-  if (fight.told < DF_WAVES.length && fight.second >= fight.told * 60 - DF_WARN) dfWarn(fight, fight.told)
-  if (fight.wave < DF_WAVES.length && fight.second >= fight.wave * 60) dfWave(fight, fight.wave)
-  dfHits(fight)
-  if (fight.off) dfMend(fight)
-  if (dfFight) dfBar(fight)
+  const all = fight.devices.every(one => one.off)
+  fight.dead = all ? fight.dead + 1 : 0
+  if (fight.dead >= DF_LAST) return dfEnd(fight, 'lost')
+  if (fight.second >= DF_SECONDS && !all) return dfEnd(fight, 'won')
+  if (fight.told < fight.waves.length && fight.second >= fight.told * 60 - DF_WARN) dfWarn(fight, fight.told)
+  else dfPaths(fight)
+  if (fight.wave < fight.waves.length && fight.second >= fight.wave * 60) dfWave(fight, fight.wave)
+  fight.devices.forEach(one => {
+    dfHits(fight, one)
+    if (one.off) dfMend(fight, one)
+  })
+  dfBar(fight)
 }
 
 function dfEnd(fight, how) {
   dfFight = null
   fight.server.runCommandSilent(`bossbar remove ${DF_BAR}`)
-  fight.place.fight = false
-  if (how === 'won' && !fight.place.won) {
-    fight.place.won = true
-    fight.place.given = null
-    fight.place.power = 0
+  const place = moRead(fight.server)           // not the one the fight began with: the turrets have used power since
+  place.fight = false
+  place.dark = false
+  if (how === 'won' && !place.won) {
+    place.won = true
+    place.given = null
+    place.power = 0
   }
-  moWrite(fight.server, fight.place)
-  dfHere(fight.level, fight.place).forEach(player => { player.sendData('egsf_route', { y: 0, points: '', warn: 0 }) })
-  dfPut(fight.server, fight.level, fight.place)
+  if (how === 'won' && fight.hard) place.held = true
+  moWrite(fight.server, place)
+  dfWipe(fight)
+  dfPut(fight.server, fight.level, place)
   if (how === 'won') dfWin(fight)
   else if (how === 'lost') dfTell(fight, '', '……它們走了，備用供氧撐住了。人都在就好。準備好了，再點一次終端。')
   else asSayAll(fight.server, '', '前哨站那邊沒有腳步聲了，兩邊的都沒有。供氧還在，下次再守。')
@@ -401,9 +497,11 @@ function dfEnd(fight, how) {
 
 function dfWin(fight) {
   const here = dfHere(fight.level, fight.place)
-  here.forEach(player => { player.addTag(DF_WON) })
+  here.forEach(player => { player.addTag(DF_WON); if (fight.hard) player.addTag(DF_HELD) })
   dfSound(fight.server, mtSpot(fight.place, MT_AT), 'minecraft:ui.toast.challenge_complete', 2, 1)
-  dfTell(fight, 'smile', mtHas(fight.place, 'd') ? '全部退了。這次我聽得很清楚，一步都沒漏。' : '腳步聲……遠了。你們守住了！警報塔修好的話，下次我就能早點告訴你們。')
+  const off = fight.devices.filter(one => one.off).length
+  if (fight.hard) dfTell(fight, 'smile', off > 0 ? '……安靜了。有東西還在冒煙，可是你們都在。守住了。' : '三邊都守住了。……我剛剛一直在數腳步聲，最後只剩下你們的。')
+  else dfTell(fight, 'smile', mtHas(fight.place, 'd') ? '全部退了。這次我聽得很清楚，一步都沒漏。' : '腳步聲……遠了。你們守住了！警報塔修好的話，下次我就能早點告訴你們。')
 }
 
 // Everything as it was before: no monsters, walls shut, air. Also after a stop in the middle.
@@ -415,6 +513,7 @@ function dfPut(server, level, place) {
     mob.discard()
   })
   dfAir(level, place, true)
+  dfLights(level, place, true)
   console.info(`[eg_moon_defence] ${dfShut(server, level, place)} blocks put back`)
   moLoad(server, place, 'remove')
 }
@@ -425,6 +524,7 @@ function dfClean(server, level) {
   if (!moReady(level, place)) return moLoad(server, place, 'add')
   dfChecked = true
   place.fight = false
+  place.dark = false
   moWrite(server, place)
   server.runCommandSilent(`bossbar remove ${DF_BAR}`)
   dfPut(server, level, place)
