@@ -178,7 +178,7 @@ function surgeCast(ctx) {
   if (!player || !player.isPlayer()) return
   const server = player.getServer()
   const level = ctx.getSpellLevel()
-  const data = player.persistentData
+  const data = player.getPersistentData()
   const stored = String(data.getString(SURGE_NEXT_KEY))
   const element = SURGE_ELEMENTS[stored] ? stored : surgeRandomElement()
   const power = surgePower(player, element)

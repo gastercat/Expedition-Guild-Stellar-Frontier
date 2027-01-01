@@ -167,17 +167,17 @@ function voLargeNear(player) {
 }
 
 function voHalf(player, book) {
-  const all = player.level.getEntitiesWithin(player.getBoundingBox().inflate(48)).filter(one => one.isLiving() && !!VO_HALF[String(one.type)])      // the coils of the Naga are not
+  const all = player.level.getEntitiesWithin(player.getBoundingBox().inflate(48)).filter(one => one.isLiving() && !!VO_HALF[String(one.getType())])      // the coils of the Naga are not
   all.forEach(one => {
     const id = voId(player) + one.getStringUuid()
     if (voHalved[id] || !one.isAlive() || one.getHealth() > one.getMaxHealth() / 2) return
     voHalved[id] = true
-    if (!book.quiet) voSend(player, 'one', [['朔夜', VO_HALF[String(one.type)]]], 'now')
+    if (!book.quiet) voSend(player, 'one', [['朔夜', VO_HALF[String(one.getType())]]], 'now')
   })
 }
 
 EntityEvents.death(event => {
-  const key = VO_KILLS[String(event.entity.type)]
+  const key = VO_KILLS[String(event.entity.getType())]
   if (key) npcGuard('radio kill', () => voNear(event.entity).forEach(player => { voOnce(player, [key]) }))
 })
 

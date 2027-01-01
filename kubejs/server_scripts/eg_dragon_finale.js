@@ -166,7 +166,7 @@ function dragonRetreatCheck(server) {
       heralds++
       return
     }
-    if (!tags.contains(DRAGON_TAG) || !isGateDragonType(e.type)) return
+    if (!tags.contains(DRAGON_TAG) || !isGateDragonType(e.getType())) return
     // A slain dragon stays as a corpse that isAlive() does not rule out:
     // only isModelDead() tells them apart (see the header).
     if (e.isModelDead()) slain++
@@ -223,7 +223,7 @@ function aimDragon(dragon) {
 
 function onLivingSpawned(entity) {
   if (!entity.isLiving()) return
-  if (!isGateDragonType(entity.type)) {
+  if (!isGateDragonType(entity.getType())) {
     if (entity.getTags().contains(HERALD_TAG)) onHerald(entity)
     return
   }

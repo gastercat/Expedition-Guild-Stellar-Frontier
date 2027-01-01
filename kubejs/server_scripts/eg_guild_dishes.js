@@ -22,12 +22,12 @@ function gdEnd(player, last, now) {
 
 function gdEat(player, id) {
   const now = Number(player.level.getTime())
-  const last = player.persistentData.getCompound(GD_LAST)
+  const last = player.getPersistentData().getCompound(GD_LAST)
   if (String(last.getString('id')) !== id) gdEnd(player, last, now)
   global.EG_DISHES[id].forEach(part => player.potionEffects.add(part[0], part[1] * 20, 0, false, false))
   last.putString('id', id)
   last.putLong('at', now)
-  player.persistentData.put(GD_LAST, last)
+  player.getPersistentData().put(GD_LAST, last)
 }
 
 // After the food's own effects.
