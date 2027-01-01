@@ -1,0 +1,52 @@
+{
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "base": {
+  "loader": "forge:composite",
+  "textures": {
+   "particle": "egsf:item/astral_tachi/wangshu"
+  },
+  "children": {
+   "sheath": {
+    "loader": "forge:obj",
+    "model": "egsf:models/item/astral_tachi/wangshu_sheath.obj",
+    "flip_v": true,
+    "automatic_culling": false,
+    "render_type": "minecraft:solid",
+    "transform": {
+     "translation": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "textures": {
+     "particle": "egsf:item/astral_tachi/wangshu"
+    }
+   }
+  },
+  "item_render_order": [
+   "sheath"
+  ]
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "item/generated",
+   "textures": {
+    "layer0": "egsf:item/astral_tachi/wangshu_icon"
+   }
+  },
+  "fixed": {
+   "parent": "item/generated",
+   "textures": {
+    "layer0": "egsf:item/astral_tachi/wangshu_icon"
+   }
+  },
+  "ground": {
+   "parent": "item/generated",
+   "textures": {
+    "layer0": "egsf:item/astral_tachi/wangshu_icon"
+   }
+  }
+ }
+}

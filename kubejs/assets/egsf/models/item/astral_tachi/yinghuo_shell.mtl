@@ -1,0 +1,8 @@
+newmtl body
+Ka 1 1 1
+Kd 1 1 1
+map_Kd egsf:item/astral_tachi/yinghuo
+newmtl glow
+Ka 1 1 1
+Kd 1 1 1
+map_Kd egsf:item/astral_tachi/yinghuo

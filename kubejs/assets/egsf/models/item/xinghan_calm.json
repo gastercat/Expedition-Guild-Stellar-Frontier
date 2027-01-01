@@ -1,0 +1,88 @@
+{
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "base": {
+  "loader": "forge:composite",
+  "textures": {
+   "particle": "egsf:item/astral_tachi/xinghan"
+  },
+  "children": {
+   "ring": {
+    "loader": "forge:obj",
+    "model": "egsf:models/item/astral_tachi/xinghan_ring_calm.obj",
+    "flip_v": true,
+    "automatic_culling": false,
+    "render_type": "minecraft:cutout",
+    "transform": {
+     "translation": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "textures": {
+     "particle": "egsf:item/astral_tachi/xinghan"
+    }
+   },
+   "solid": {
+    "loader": "forge:obj",
+    "model": "egsf:models/item/astral_tachi/xinghan_solid.obj",
+    "flip_v": true,
+    "automatic_culling": false,
+    "render_type": "minecraft:solid",
+    "transform": {
+     "translation": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "textures": {
+     "particle": "egsf:item/astral_tachi/xinghan"
+    }
+   },
+   "shell": {
+    "loader": "forge:obj",
+    "model": "egsf:models/item/astral_tachi/xinghan_shell.obj",
+    "flip_v": true,
+    "automatic_culling": false,
+    "render_type": "minecraft:translucent",
+    "transform": {
+     "translation": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "textures": {
+     "particle": "egsf:item/astral_tachi/xinghan"
+    }
+   }
+  },
+  "item_render_order": [
+   "ring",
+   "solid",
+   "shell"
+  ]
+ },
+ "perspectives": {
+  "gui": {
+   "parent": "item/generated",
+   "textures": {
+    "layer0": "egsf:item/astral_tachi/xinghan_icon"
+   }
+  },
+  "fixed": {
+   "parent": "item/generated",
+   "textures": {
+    "layer0": "egsf:item/astral_tachi/xinghan_icon"
+   }
+  },
+  "ground": {
+   "parent": "item/generated",
+   "textures": {
+    "layer0": "egsf:item/astral_tachi/xinghan_icon"
+   }
+  }
+ }
+}

@@ -64,3 +64,9 @@ config/lightmanscurrency/MasterCoinList.json
   寫在 FTB Quests 的任務裡（config/ftbquests/quests/chapters/contracts.snbt、quartermaster.snbt）。
   OP 可以在遊戲裡用 FTB Quests 的編輯模式直接改數字。
   建議：合約的冷卻時間不要低於 600 秒，否則每小時發出的錢會多到商店和拍賣回收不完。
+
+
+有營利的伺服器請注意
+--------------------
+EpicFight Nightfall 的作者只允許免費的模組包與非營利伺服器。伺服器有賣東西、收會費或其他營利，
+要先拿掉它和前鋒的星界太刀，或自己取得作者同意。

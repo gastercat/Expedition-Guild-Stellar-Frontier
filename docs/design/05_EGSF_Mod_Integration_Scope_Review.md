@@ -108,7 +108,7 @@
 | Simply Swords、Better Combat | 已安裝 | Vanguard 前期武器與連擊動作 |
 | Tetra | 拒絕 | 跟 Simply Swords 重疊，都是前期武器系統 |
 | Marium's Soulslike Weaponry | 拒絕 | 不符合 Project Maintainer 的偏好 |
-| Epic Fight 與它的附加 mod（例如 Epic Fight Skill - Iron's Spells） | 拒絕 | 跟 Better Combat 都會接管近戰動畫與戰鬥系統，只能二選一；已選 Better Combat |
+| Epic Fight 與它的附加 mod（例如 Epic Fight Skill - Iron's Spells） | 已安裝（2027-01-02） | 原本以為跟 Better Combat 只能二選一。2027-01-01 改變決定：實測可以只在拿著前鋒的太刀時啟用，平常照舊用 Better Combat。另外需要 Nightfall、Invincible Lib 與 Avalon，只借動作，不開放它們的武器。見 `11` §2 |
 | Aggro mod（Aggro Doll 等） | 拒絕 | 改用 KubeJS 戰吼（`kubejs/server_scripts/eg_vanguard_war_cry.js`），跟職業 stage 綁在一起 |
 | Create: Connected | 已安裝（2026-12-08） | Project Maintainer 要求：Create 的生活品質方塊（齒輪箱、離合器、儲能電池等），讓公會總部與後勤機構更好蓋；沒有世界生成，也不會跳過章節 |
 | Create Big Cannons | 延後 | 等 `v1.0.0-rc1` 測完再加，先強化三職業；2026-12-11 重新評估，見 §7.2 |
@@ -210,7 +210,7 @@
 | Tempad | `2.3.4`（Modrinth，2024-07） | 傳送 | 1.0 後，晚期 | 同上；已有 Waystones |
 | Botania | `1.20.1-456`（Modrinth） | 自然魔法與自動化 | 1.0 後 | 原本就延後到 v1.0 之後再審 |
 | Touhou Little Maid | `1.5.3`（Modrinth） | 生活與後勤支援 | 2026-12-12 已加入（[backlog](backlog/EGSF_Hypixel_Style_Life_RPG_Backlog.md) §2） | §6：只當生活支線，不是第四職業或自動戰鬥部隊；戰鬥模式跟著章節開（`eg_maid_combat.js`） |
-| SlashBlade: Resharped | `1.9.6x`（CurseForge） | 拔刀劍 | 待討論 | 有自己的一套近戰系統，可能跟 Better Combat 或 Vanguard 四階路線衝突 |
+| SlashBlade: Resharped | `1.9.6x`（CurseForge） | 拔刀劍 | 不採用 | 前鋒的太刀改用 Epic Fight 做，見 `11` §2 |
 | Refined Storage | `1.12.4`（Modrinth，2023-11） | 數位倉儲 | 上太空之後再評估（2026-12-18，§7.1） | 已有 Sophisticated Storage；為了避免數位倉儲重疊已拒絕 AE2（§7.1） |
 
 ### 7.3 設計對話裡的其他候選
@@ -285,7 +285,7 @@ Project Maintainer 在 ChatGPT 的設計對話中討論過下面這些 mod，202
 
 - **Boss 與怪物：** Mowzie's Mobs、Meet Your Fight、Bosses of Mass Destruction、Cataclysm、Born in Chaos、Mutant Monsters、The Graveyard、Goety 的數量比 Ch6–11 的章節還多。每一章先決定需要哪一隻 Boss，再挑 mod，不要整個 mod 一起加。
 - **交通：** Paragliders、Small Ships、Immersive Aircraft、Tempad、Steam 'n' Rails 要排成分級（例如滑翔 → 船 → 火車 → 飛機 → 傳送），每一級綁一個章節門檻。
-- **近戰：** SlashBlade 要先決定它跟 Vanguard 四階路線的關係，再決定要不要加。
+- **近戰：** 後期前鋒用 Epic Fight，不加 SlashBlade（`11` §2）。
 - **遺物與倉儲：** Artifacts（已安裝）、L2 Artifacts、Relics、Enigmatic Legacy 都是飾品或遺物；Sophisticated Storage（已安裝）、Tom's Simple Storage、Storage Drawers、Refined Storage 都是倉儲。同類只挑真的有不同定位的。
 - **魔法：** 設計對話建議的順序是 Familiars → T.O Magic 或 Geomancy+ 二選一 → 1.0 之後再考慮 Ars Nouveau、Occultism、Forbidden & Arcanus。
 - 一次一批，依 §6 分開高風險的組合。

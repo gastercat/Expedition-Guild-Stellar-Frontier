@@ -1,0 +1,20 @@
+{
+ "parent": "item/generated",
+ "textures": {
+  "layer0": "egsf:item/astral_tachi/xinghan_icon"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "egsf:lit": 0
+   },
+   "model": "egsf:item/xinghan_calm"
+  },
+  {
+   "predicate": {
+    "egsf:lit": 1
+   },
+   "model": "egsf:item/xinghan_lit"
+  }
+ ]
+}

@@ -38,7 +38,7 @@ hash = "cf4b9410c66ff09daeb0d8f4bb8d4150ecc1f769f0098b0cc636cf599c2f61ab"
 
 [[files]]
 file = "config/defaultoptions/keybindings.txt"
-hash = "a82f7a505084c7b755ff6b57673bab8931b1190012f9edcafd5d63962832ba0e"
+hash = "d894199640c2013cab73e35cc5eabbbb9e2396e301c83e5a5a47f6b1008da487"
 
 [[files]]
 file = "config/defaultoptions/options.txt"
@@ -51,6 +51,10 @@ hash = "c19354fe018688132d3ae2bfcf1b13f49397ef96a3e7d57897b4952b15cef0f1"
 [[files]]
 file = "config/enigmaticlegacy-common.omniconf"
 hash = "67efa242ff4abe76fccb57d09c301dc4db0adc7171486571acbb30965ef5456c"
+
+[[files]]
+file = "config/epicfight-common.toml"
+hash = "8276b9486f114136df7088438401aa10ded98ad484866674e5079aabf0e496bc"
 
 [[files]]
 file = "config/fancymenu/assets/egsf_background.png"
@@ -445,12 +449,28 @@ file = "kubejs/assets/egsf/credits.txt"
 hash = "297badb7bb5169d45536acb3d036b6e9491a8fe43724a3dbba79b3da80ce382c"
 
 [[files]]
+file = "kubejs/assets/egsf/item_skins/wangshu.json"
+hash = "493e583831f47094485f83068ead61fe341cf28d8a70826c134ceab5eb352774"
+
+[[files]]
+file = "kubejs/assets/egsf/item_skins/wangshu_forerunner.json"
+hash = "ecc0d773a8467357c06d0b74d84134ef88f5ee9413d6239d203aa4e99a939acf"
+
+[[files]]
+file = "kubejs/assets/egsf/item_skins/xinghan.json"
+hash = "8d558ab11b6c693d344288a7ffb729458c6a091812f2908bd6a0a0a55b8bb218"
+
+[[files]]
+file = "kubejs/assets/egsf/item_skins/yinghuo.json"
+hash = "ff3412de6e82e9d578f67516176b5d7a8ecc72b5808ed286303d45c677916355"
+
+[[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "4cb230020cff69b2582727816e322d3e1a063b1a3af564bec3137e40d973a4dd"
+hash = "4873fb5018eb152c4e66d9931aee3950ae894ca6e5c498867e87f9d35a8e583c"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "ff0b2f5fbf78c78b38afdbe16f437e0c4b50872dd079607536f5318e7855df65"
+hash = "787bf60a1bc010f4106c0ef8b46f63ce9d9ca8bfbae1375a44648db39c952932"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/alarm_beacon_calm.json"
@@ -695,6 +715,118 @@ hash = "466c9d4c86ecd7ea71c413696cc0b32a98a1c7e968249330a6a9bb576e86bfa7"
 [[files]]
 file = "kubejs/assets/egsf/models/item/alarm_bell.json"
 hash = "1cbbc6ba1fb30f4b6ffbce5e9a1ef9588cc41e5f020fcb3bfe684874fd1ca02b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_forerunner_sheath.mtl"
+hash = "723c9323406b9044237d50d9e9a9193daf7992529fc9448b59c8536c4cce2cc3"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_forerunner_sheath.obj"
+hash = "531d37f5ea71262d7d393497b6ae9c40d1cd9e0727de18f08ac805db8cf73324"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_forerunner_shell.mtl"
+hash = "bf83b4122d6a6a4a18485738fbb980b6d599cfc4428472787340812964880cc3"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_forerunner_shell.obj"
+hash = "3ae5143f1168ba6eef1329966b13e3db047057d931ccac5bfe963adabf853533"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_forerunner_solid.mtl"
+hash = "723c9323406b9044237d50d9e9a9193daf7992529fc9448b59c8536c4cce2cc3"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_forerunner_solid.obj"
+hash = "fb54a7342dd4e084c50b894ae7bd3e6996be2bd1669f050dc46da9e5f0af3532"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_sheath.mtl"
+hash = "71d8d609c800ccbe2097968d1d1c9e1999f93dfd545219e2eb1559423f806a93"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_sheath.obj"
+hash = "f4f2a66a78efab18850d1f94845e082a665386dd2411dc843d926f4d4c54b6ad"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_shell.mtl"
+hash = "71d8d609c800ccbe2097968d1d1c9e1999f93dfd545219e2eb1559423f806a93"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_shell.obj"
+hash = "7b576923e15f57cbec2a90ebac6670719f63e9896d45858c1d5f8133b28a8f3c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_solid.mtl"
+hash = "71d8d609c800ccbe2097968d1d1c9e1999f93dfd545219e2eb1559423f806a93"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_solid.obj"
+hash = "7a6646b55d9146c119782f83b3ccf6d70db3ace787316815b21d852c953e3c93"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/xinghan_ring_calm.mtl"
+hash = "462120ccb5f90318adba4ca336857eee32954e86d725b4b5fef8480f77c57362"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/xinghan_ring_calm.obj"
+hash = "3e853140f81c6c3978028d1836befa1e28a07008f1c085dda3c33989538eddfe"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/xinghan_ring_lit.mtl"
+hash = "462120ccb5f90318adba4ca336857eee32954e86d725b4b5fef8480f77c57362"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/xinghan_ring_lit.obj"
+hash = "389ca430d306aac38befabec72f4c80f665e112e2f4e51fe70346ad668819eb2"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/xinghan_sheath.mtl"
+hash = "462120ccb5f90318adba4ca336857eee32954e86d725b4b5fef8480f77c57362"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/xinghan_sheath.obj"
+hash = "7ad6c5712fb0b14ef434680133513ad321528e60bcfc21b4a8a2b493762484b3"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/xinghan_shell.mtl"
+hash = "a04342e520e22ae5e490098804f987aebc8d6e856b0b1dfefdc64a0ec982906d"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/xinghan_shell.obj"
+hash = "0b77533e3e7bb15007e030eb2ef649e40680b91042545984f12cdd37950e7baf"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/xinghan_solid.mtl"
+hash = "462120ccb5f90318adba4ca336857eee32954e86d725b4b5fef8480f77c57362"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/xinghan_solid.obj"
+hash = "93c65e8ef25da0e10d78a5c332a40dd81e011fa6c424b20bf9dc31fd5515b087"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/yinghuo_sheath.mtl"
+hash = "6c5001ebf2d0f530083ee18393546ced81ceffd63a4ec94c8b9df08d1c08b1c7"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/yinghuo_sheath.obj"
+hash = "0b40c3139c5b12bfbd70277340197c7bfb586cf13fb62ae5344c6d591a383977"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/yinghuo_shell.mtl"
+hash = "f9a3a2e63948168900ce4daea250d1c21ec79dec004641ae796cd76d40f9f958"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/yinghuo_shell.obj"
+hash = "66457ce1b0e144b0e5806fc3cd9a82c9a192d1bb5cdef6280281b4473369d2cc"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/yinghuo_solid.mtl"
+hash = "6c5001ebf2d0f530083ee18393546ced81ceffd63a4ec94c8b9df08d1c08b1c7"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/yinghuo_solid.obj"
+hash = "8573bc5c5f50543900e8ebcf313e0e8fba532cc0758d70b5d0ab891f89bb1d94"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/broken_staff/broken_staff.mtl"
@@ -4065,6 +4197,22 @@ file = "kubejs/assets/egsf/models/item/triform_twin.json"
 hash = "8ad35904d3cec03eb296a421e10b3d41add49cb2e163a3811a2020407c9577d4"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/wangshu.json"
+hash = "e491293651e4b2f0924eba50642ca0e263528e8df81105a288436ca8b2add38c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/wangshu_forerunner.json"
+hash = "091f53f56b4f93b9c265e25fccbecf789a533b49b25290137e2c378faa4bb5a4"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/wangshu_forerunner_sheath.json"
+hash = "d0daf47f2a180467673b33ed4572d851c6b971c3bd6106616d0d75bcd1bca89b"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/wangshu_sheath.json"
+hash = "395b09e3b5987a6086f9036b5d2adabc70d11eab874b7025c4ebadce089bdeeb"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/winter_staff/collar.json"
 hash = "a40ce8827f10b7c8529ddb81cebfc086527118e6ed75fbe703e99c46a5a7ce35"
 
@@ -4135,6 +4283,30 @@ hash = "86a668bc588231c9e1241bb07ade223f5e48ca550e755d0d1f1777ba4c9194a3"
 [[files]]
 file = "kubejs/assets/egsf/models/item/winter_staff/winter_light.obj"
 hash = "ca5f4991201b6dad8e04c58639a1292cb0f2f2bca9aa3c146da98ccfba7f5784"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/xinghan.json"
+hash = "bb27201edab299004ff997fc246bfd9e8442af8b8a96e8f16a6afd90a7a2f8e5"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/xinghan_calm.json"
+hash = "b7e5518bba12f084f0c0d547436749a9a0b59a8c22300a85d8f9994c643e51a1"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/xinghan_lit.json"
+hash = "951ed0c3a4f0d4a0deb59a8bfb0875787c99c725e29985435e313ea624ee667f"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/xinghan_sheath.json"
+hash = "c36679ed773b1e62a562c5693b26a41c8bb3bed82779f8ba2dacdfab1f8e2401"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/yinghuo.json"
+hash = "5d2676f8e2b10f78bf51b07a2e0d9f51f432ca7574a01a9ec3d3ed164d512286"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/yinghuo_sheath.json"
+hash = "726cc1241fad2da34853fca27295f91f3421ce95991e70a45388941d200b0319"
 
 [[files]]
 file = "kubejs/assets/egsf/player_animation/element_blade.json"
@@ -4791,6 +4963,38 @@ hash = "cdd5bef20659c28000b60fd2efe56a17cc1e3fa7251a5f4b5117613e29548330"
 [[files]]
 file = "kubejs/assets/egsf/textures/item/astral_license.png"
 hash = "c855e88f60c7027778290d227c978cc74311908bfb08de9176ddd1a76a7efd92"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/astral_tachi/wangshu.png"
+hash = "96e7d77ab64ba31ceafbe97640c5d68af5a53eca30c633e935d141fdcbbfb0fa"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/astral_tachi/wangshu_forerunner.png"
+hash = "c2e651219dae0b26ef32afcdcfc30e35818961129dea0530ff0b7b40e915849d"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/astral_tachi/wangshu_forerunner_icon.png"
+hash = "5ca67bb999736c4aaa43d1075589696fcd22ecc10918fb967c291b049b685e64"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/astral_tachi/wangshu_icon.png"
+hash = "23be394eacc8b0a8acbb833b67300fce456ca3a4658689bca6e274f00fd1f92a"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/astral_tachi/xinghan.png"
+hash = "d49221bcfc3d280d4e7f513ed1d22130252b2aa26e29388bc36f56440c0fc29b"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/astral_tachi/xinghan_icon.png"
+hash = "46890184c89c37b1c71fa1b3b4b769ec651c697ead035dd6d48a37417be57304"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/astral_tachi/yinghuo.png"
+hash = "00064729988a94148b23eb269633b5c6332a068c867289f0a34c85c81afcea50"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/astral_tachi/yinghuo_icon.png"
+hash = "9015084179a4ba2858cae132953149abc3d3aa7c90f7a98ccff7362e427c5da4"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/boss_medal_astral.png"
@@ -5745,6 +5949,10 @@ file = "kubejs/assets/egsf/textures/item/winter_staff/winter_light.png"
 hash = "68ece2ab92fd17c046e1830bb7577388574a75cac4bd1259b74e2cd6ef1576f8"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/particle/star_trail.png"
+hash = "51f18d47220e8d86d1c3cbdcdfb424474cb5736df81816841a10140166a2c817"
+
+[[files]]
 file = "kubejs/assets/embeddium/lang/zh_tw.json"
 hash = "dc979e35948208fed661ca936134e4cecb3016d04d2380986f8b0ed657664d34"
 
@@ -5838,7 +6046,7 @@ hash = "eaa17f1e8bebd4a1a3fd91a841ddbfdc1fd88ecfed1d42892cf8348970ee6dca"
 
 [[files]]
 file = "kubejs/assets/legendarytooltips/frame_definitions.json"
-hash = "eef8d2dd06174f5dcb5554ab349eda14d01d465f3e48cd44abc96d5797706f2a"
+hash = "1ba6c7716d5ee782ace7764d01e8b102f8f8ce7c3552166423a5d672d84ba96b"
 
 [[files]]
 file = "kubejs/assets/lightmanscurrency/lang/zh_tw.json"
@@ -6585,6 +6793,10 @@ file = "kubejs/client_scripts/eg_astral_license.js"
 hash = "96bd09830526f1c7f2fe49852be2ce70171fe5aab58d485ecec4815ba9d974af"
 
 [[files]]
+file = "kubejs/client_scripts/eg_astral_tachi.js"
+hash = "5891c0a25f53babdbf43392525b07e9b83740c2d6caf22e0e4e5701a7ad98f1c"
+
+[[files]]
 file = "kubejs/client_scripts/eg_astral_units.js"
 hash = "5e22b60c8553dac6a345e902f4a58d80e4726708ed8215f031bf0054687ee35b"
 
@@ -6627,6 +6839,10 @@ hash = "31c662bc068568e69036e817854ef0f0b4bf74424be9ad99e9841413d466778e"
 [[files]]
 file = "kubejs/client_scripts/eg_engraving_tooltip.js"
 hash = "bd6ff8a40c7531cd4b6c7e41e86aff1e12880e2a883aa901c4e69401a8a99f82"
+
+[[files]]
+file = "kubejs/client_scripts/eg_epic_fight_jei.js"
+hash = "f1d5452ba020703a9a055ab76434c4f24c82e52a91f8fbfa8429fb0f454f47f9"
 
 [[files]]
 file = "kubejs/client_scripts/eg_falling_star.js"
@@ -7277,6 +7493,10 @@ file = "kubejs/data/customglint/loot_modifiers/glint_trim_loot_modifier.json"
 hash = "2acf04e787633d0a1ed25dda949f5b130cef9107b444785c6b18fb7b74964c10"
 
 [[files]]
+file = "kubejs/data/efn/skill_parameters/murasama_parry.json"
+hash = "dbf424f6c620e57fa8f84cd6e863e1827995406d9d07d322ed616e1ba26ac0e5"
+
+[[files]]
 file = "kubejs/data/egsf/advancements/guild/crafted_9mm.json"
 hash = "e46c57fbb8f36386aead19f2651b3d1bc102de76061b6ad6f2c3ef1b6f671751"
 
@@ -7337,6 +7557,22 @@ file = "kubejs/data/egsf/armor_data/dragon_soul.json"
 hash = "ee827137b0ba0d69b1f38756eaaad2f3b73164ee00666b301982d4b10f89ef85"
 
 [[files]]
+file = "kubejs/data/egsf/capabilities/weapons/wangshu.json"
+hash = "b35053738aaeec51f68eb1bb9484f1c3d517958278b693c0ae30ac61859d7299"
+
+[[files]]
+file = "kubejs/data/egsf/capabilities/weapons/wangshu_forerunner.json"
+hash = "b35053738aaeec51f68eb1bb9484f1c3d517958278b693c0ae30ac61859d7299"
+
+[[files]]
+file = "kubejs/data/egsf/capabilities/weapons/xinghan.json"
+hash = "b35053738aaeec51f68eb1bb9484f1c3d517958278b693c0ae30ac61859d7299"
+
+[[files]]
+file = "kubejs/data/egsf/capabilities/weapons/yinghuo.json"
+hash = "b8eca253411eefe4b4b6cab139adaa2986c8bdbce5e8df238bc6dff85623eb77"
+
+[[files]]
 file = "kubejs/data/egsf/functions/armor/cryomancer.mcfunction"
 hash = "971f819c7faa2e5c846be70ab9f5a2eb8c716d4ba67bd0bd0b21f9347694f776"
 
@@ -7387,6 +7623,10 @@ hash = "abc09c303404836216515813f9fe1d6c9277d7ba730518a26ec0239edc90858d"
 [[files]]
 file = "kubejs/data/egsf/functions/class/switch/vanguard.mcfunction"
 hash = "120121b1e27e818c1b5206c41b2f661a89ebc83ea19535fce3aa81a13d21ffd7"
+
+[[files]]
+file = "kubejs/data/egsf/functions/creative/astral_tachi.mcfunction"
+hash = "9dc2dfbbe8c6162b4c3babe8cb2b32169e9e8730930718d1867f60f41c2f0c0e"
 
 [[files]]
 file = "kubejs/data/egsf/functions/creative/broken_staff.mcfunction"
@@ -7769,6 +8009,10 @@ file = "kubejs/data/egsf/gateways/ch6_stolen_arms_squad.json"
 hash = "761c8d17f4fe83e0ebb83636f6e0f1e7eb5a71fa53a577c7ef8a3972fbc018da"
 
 [[files]]
+file = "kubejs/data/egsf/loot_modifiers/no_uchigatana.json"
+hash = "844aab1097c20a4ed4df322e09c39a852b3231545d32aba88b8aa79f74e9db76"
+
+[[files]]
 file = "kubejs/data/egsf/loot_tables/engravings/any.json"
 hash = "d92d5fb1f3194af7a299c3b15952d3602949cd721bb1de56715adb83cb8a97ab"
 
@@ -8053,6 +8297,14 @@ file = "kubejs/data/egsf/weapon_attributes/triform_twin.json"
 hash = "c8349a8a3b45f76bec65abe4e5a2c80889a5fe665682ea28d662fedd655b961f"
 
 [[files]]
+file = "kubejs/data/epicfight/loot_modifiers/skillbook_modifier.json"
+hash = "ccb601b4f6ddffaf347ad4cd3c9e6ba4f7a544dfdc3636d3c82a109760f77020"
+
+[[files]]
+file = "kubejs/data/forge/loot_modifiers/global_loot_modifiers.json"
+hash = "f9054b38e3c8be41ab9e10b3f3269a93e44996c8239d3700829086725fe675af"
+
+[[files]]
 file = "kubejs/data/iceandfire/loot_tables/chest/mausoleum_chest.json"
 hash = "1e64eedde84d74ed1a96b5b71ad74ec3642e0d096107ad97cd9483ae3bd727fd"
 
@@ -8253,6 +8505,110 @@ file = "kubejs/data/lrarmor/armor_data/scout.json"
 hash = "fc58e14eb8229823c4e4deee84eeca41378ef25796f50bd7d548c2d5ccdc3039"
 
 [[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/cave_spider.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/creeper.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/drowned.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/ender_dragon.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/enderman.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/evoker.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/hoglin.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/husk.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/iron_golem.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/piglin.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/piglin_brute.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/pillager.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/ravager.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/skeleton.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/spider.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/stray.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/vex.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/vindicator.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/witch.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/wither.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/wither_skeleton.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/zoglin.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/zombie.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/zombie_villager.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/epicfight_mobpatch/zombified_piglin.json"
+hash = "7734369a6edf34c5248a367abc791dd7cbeb44d149a46400e3ace2974407c7f3"
+
+[[files]]
+file = "kubejs/data/minecraft/loot_tables/entities/warden.json"
+hash = "61761eee28eb05fe880aee64bf63db9718a398d965f5ba699edb6ebf7e86b16d"
+
+[[files]]
 file = "kubejs/data/minecraft/tags/functions/load.json"
 hash = "e924e07b8b1d852a5aed5c77d4ba9e268ce5223b01be118625c2453fd7021235"
 
@@ -8307,6 +8663,14 @@ hash = "fb561be19bfad8a542628c5d79a07c115b04a143b1d37616ea2c04df5cafd6a0"
 [[files]]
 file = "kubejs/server_scripts/eg_astral_desk.js"
 hash = "89333f6f9e47d842d4c8773951fdcedbfd7e451913c8cbf9e2216ace9bdaa5b3"
+
+[[files]]
+file = "kubejs/server_scripts/eg_astral_tachi.js"
+hash = "353dc10bc45546b3a700fb6f85d192a13428b85b3ab81e79a554423412c9ffb7"
+
+[[files]]
+file = "kubejs/server_scripts/eg_astral_tachi_moves.js"
+hash = "1887d10d34e17d8c7b2ee171df203da24407ac006bc6c11676cfc335ee81e781"
 
 [[files]]
 file = "kubejs/server_scripts/eg_astral_units.js"
@@ -8395,6 +8759,10 @@ hash = "92485a85242f4d11e1b0666854847b2de85fe05fa9c4f5d60c7b2c915cf261d1"
 [[files]]
 file = "kubejs/server_scripts/eg_engravings.js"
 hash = "2b0148d5f34110396696ebed69ab7e46b8ce4a8fee9278881fafe6bc258e177e"
+
+[[files]]
+file = "kubejs/server_scripts/eg_epic_fight_gates.js"
+hash = "1e20b1094c2558f4854aa4f363e02002e9c1e26245e8ce74ae84493c3257cf3d"
 
 [[files]]
 file = "kubejs/server_scripts/eg_falling_star_mods.js"
@@ -8685,6 +9053,10 @@ file = "kubejs/startup_scripts/eg_astral_license.js"
 hash = "efa574125500ea545374e9610ecf51a36ac915307163e7ac177e4337265d49a3"
 
 [[files]]
+file = "kubejs/startup_scripts/eg_astral_tachi.js"
+hash = "16a23f10a69cfbf8a376270a06fa8fed2794d217e17c16b4743efe1e4fdf69db"
+
+[[files]]
 file = "kubejs/startup_scripts/eg_boss_medals.js"
 hash = "be069259984f2a01e1f6badd72a0e3cf85de127a7f903ba6e36097f2b569ff0b"
 
@@ -8946,7 +9318,12 @@ hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
-hash = "8b29fca87416926fc9fa144504d0e2096f06c9e96d2594a057d7a608a9e88cbd"
+hash = "34977ea21eba221f1f48a01959d328edf3c86cac2bb0bf69e402c7d7e93e709f"
+
+[[files]]
+file = "mods/aaa-particles.pw.toml"
+hash = "4067d5fa7e82d09f54d91db5bab063a34ca4970cd608d20e5b3d0adb160a7b41"
+metafile = true
 
 [[files]]
 file = "mods/ad-astra.pw.toml"
@@ -9161,6 +9538,26 @@ metafile = true
 [[files]]
 file = "mods/entityculling.pw.toml"
 hash = "c9081708402e1fd5e5936c3119a43717c0fd51185f940faa79dbbd8670d55a40"
+metafile = true
+
+[[files]]
+file = "mods/epic-fight-avalon.pw.toml"
+hash = "1924e4fee9fec7799906cc772b9c97185bb8d54d7c1d0d4b7d454783218002b5"
+metafile = true
+
+[[files]]
+file = "mods/epic-fight-invincible-lib.pw.toml"
+hash = "c826c180ac4e1c2c0577fcba79bd3f0ddd9854ce566f4e74244e4ebdf136e79d"
+metafile = true
+
+[[files]]
+file = "mods/epic-fight.pw.toml"
+hash = "fc5409bc95b7f0ff426d1abb19cceaf03569e56f57e143e6861827bf7c9f3046"
+metafile = true
+
+[[files]]
+file = "mods/epicfight-nightfall.pw.toml"
+hash = "e909dff932167822a480499998b59fd8e6bb08112bf7864bf6934d3291a0e86f"
 metafile = true
 
 [[files]]

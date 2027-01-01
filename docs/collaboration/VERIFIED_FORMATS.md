@@ -817,6 +817,20 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 - 範例：`kubejs/data/tacz/loot_modifiers/loot_table_injector.json`、`kubejs/data/customglint/loot_modifiers/glint_trim_loot_modifier.json`。每個資料夾放一份 README 說明擋了什麼、要重新開放時刪哪個檔案。
 - 本機驗證：用 `FakePlayerFactory` 塞進 `THIS_ENTITY` 抽戰利品表 300 次（`/loot-gate` skill），抽到的數量要歸零。
 
+要拿掉寫死在程式裡的戰利品（`LootTableLoadEvent` 加的，沒有 modifier 可以關），用 Farmer's Delight 的 `farmersdelight:replace_item`，`added_item` 填 `minecraft:air`。它是新的 modifier，要加進 `kubejs/data/forge/loot_modifiers/global_loot_modifiers.json` 的 `entries`（`"replace": false`）。條件一定要限定 `forge:loot_table_id`，不然每次掉落都會多一格空氣。範例：`kubejs/data/egsf/loot_modifiers/no_uchigatana.json`，2027-01-02 用 server 探針抽樣確認。
+
+## Epic Fight 20.15.5 與 Nightfall 3.4.2（KubeJS）
+
+2027-01-02 在本機 server 與 client 確認。範例：`eg_astral_tachi.js`（三種 script）、`eg_astral_tachi_moves.js`。
+
+- 一件物品要用 Epic Fight 的動作：`kubejs/data/<ns>/capabilities/weapons/<item>.json` 寫 `type`（例如 `efn:hf_blade`）與 `collider`；鞘與刀光寫在 `kubejs/assets/<ns>/item_skins/<item>.json`。
+- 切換模式：`EpicFightCapabilities.getServerPlayerPatch(player)` 的 `toEpicFightMode(true)`／`toVanillaMode(true)`。
+- 關掉某種怪物的動作：`kubejs/data/<ns>/epicfight_mobpatch/<entity>.json` 寫 `{"disabled": true}`。
+- `getSkill` 有多個同名方法，Rhino 分不出來，要寫完整簽名：`patch['getSkill(yesman.epicfight.skill.SkillSlot)'](slot)`。
+- 在 JS 裡對 Java `Map` 呼叫 `containsKey()`，Rhino 會當成讀取鍵值而出錯。放進 `global` 給 render 用的資料改用 JS 陣列。
+- 被 Epic Fight 取消的 `LivingAttackEvent`，取消「取消」沒有用。要讓部分傷害通過，下一個 tick 另外呼叫 `player.attack(source, amount)`，先把 `invulnerableTime` 設成 0，並用旗標避免自己再觸發一次。
+- Epic Fight 畫手上的武器時，傳給 `ItemEvents.modelProperties` 的 entity 是 null，只能靠 stack 判斷。
+
 ## 公會神裝的自訂光澤（Glint & Glamour 1.9.0）
 
 物品 NBT 寫 `customglint`，由 Glint & Glamour 畫出光澤。用在 `forge/ch6_fire_dragonsteel_starforged.mcfunction` 的 `give`。2026-12-09 Project Maintainer 在遊戲內確認：物品欄和第一人稱手持都看得到，GeckoLib 畫的 Solaris 也有。

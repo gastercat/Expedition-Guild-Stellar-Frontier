@@ -55,6 +55,33 @@
 			"selectors": [ "egsf:moonprayer_staff" ]
 		},
 		{
+			"image": "egsf:textures/gui/tooltip_frames_forged.png",
+			"index": 0,
+			"startColor": "4_#D6DEEC_#5CE2E6",
+			"endColor": "4_#5CE2E6_#D6DEEC",
+			"bgColor": "#F00C1018",
+			"priority": 5,
+			"selectors": ["egsf:wangshu", "egsf:wangshu_forerunner"]
+		},
+		{
+			"image": "egsf:textures/gui/tooltip_frames_forged.png",
+			"index": 0,
+			"startColor": "4_#FF5A4B_#7A1020",
+			"endColor": "4_#7A1020_#FF5A4B",
+			"bgColor": "#F00C1018",
+			"priority": 5,
+			"selectors": ["egsf:yinghuo"]
+		},
+		{
+			"image": "egsf:textures/gui/tooltip_frames_forged.png",
+			"index": 0,
+			"startColor": "4_#8FA8FF_#1E2A78",
+			"endColor": "4_#1E2A78_#8FA8FF",
+			"bgColor": "#F00C1018",
+			"priority": 5,
+			"selectors": ["egsf:xinghan"]
+		},
+		{
 			"image": "egsf:textures/gui/tooltip_frames.png",
 			"index": 3,
 			"startColor": "4_#AAF0FF_#40A0F0",

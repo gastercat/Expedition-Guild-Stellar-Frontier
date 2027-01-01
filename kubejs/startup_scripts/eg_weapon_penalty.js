@@ -137,6 +137,8 @@ const WP_SWORD_CHAPTER = {
   // the Vanguard's quest weapons until the transforming weapon took their place (2026-12-20)
   'simplyswords:soulpyre': 5, 'simplyswords:sunfire': 5, 'simplyswords:icewhisper': 5,
   'simplyswords:awakened_lichblade': 6, 'simplyswords:thunderbrand': 6, 'simplyswords:hearthflame': 6,
+  // the astral tachi (docs/design/11 §2), no quest hands them out yet
+  'egsf:wangshu': 7, 'egsf:wangshu_forerunner': 7, 'egsf:yinghuo': 8, 'egsf:xinghan': 9,
   'cataclysm:gauntlet_of_maelstrom': 6, 'cataclysm:the_incinerator': 6, 'cataclysm:soul_render': 6,
   // rare pool
   'simplyswords:tempest': 6, 'simplyswords:caelestis': 6
