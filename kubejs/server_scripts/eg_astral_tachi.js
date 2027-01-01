@@ -144,6 +144,7 @@ global.EG_ASTRAL_GUARD = function (event) {
   const state = agStateOf(player)
   if (!patch || state.leaking || !agGuards(patch)) return
   state.met = true
+  hgGuard('met', () => hgMet(player, event.getSource()))      // eg_harbinger.js
   const hard = event.getAmount()
   if (state.parried === player.getServer().getTickCount() && state.sharp) {
     skSetCharge(player, skCharge(player) + 1)         // eg_vanguard_forms_skills.js: the charge every Vanguard weapon shares
