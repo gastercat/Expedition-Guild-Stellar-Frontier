@@ -256,12 +256,12 @@ function siegeTick(server) {
 }
 
 // An invader glows from the start, through walls and ground (header, 2.).
-// entity.type is the registry id, e.g. "invmod:zombie" or "minecraft:zombie_horse";
+// entity.getType() is the registry id, e.g. "invmod:zombie" or "minecraft:zombie_horse";
 // a wave mob carries ForgeData.invmodWaveNumber (header, Sources).
 function siegeIsInvader(entity) {
   // The string check first: entity.nbt serialises the whole entity, and this
   // runs for every entity that spawns.
-  if (String(entity.type).indexOf('invmod:') === 0) return true
+  if (String(entity.getType()).indexOf('invmod:') === 0) return true
   const nbt = entity.nbt
   if (!nbt || !nbt.contains('ForgeData')) return false
   return nbt.getCompound('ForgeData').contains('invmodWaveNumber')

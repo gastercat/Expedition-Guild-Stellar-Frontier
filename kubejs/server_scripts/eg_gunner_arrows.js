@@ -12,7 +12,7 @@
 //
 // Sources (kubejs-forge-2001.6.5): EntityEvents.spawned (EntitySpawnedEventJS,
 // architectury EntityEvent.ADD, so it also fires when a chunk reloads the
-// arrow), entity.type, entity.persistentData, isPlayer(), stages.
+// arrow), entity.getType(), entity.getPersistentData(), isPlayer(), stages.
 // getOwner / getBaseDamage / setBaseDamage are AbstractArrow methods; Mojang
 // names work in server scripts.
 
@@ -22,10 +22,10 @@ const GUNNER_BOOSTED_KEY = 'eg_gunner_boosted'
 let gunnerArrowLogged = false
 
 function boostGunnerArrow(arrow) {
-  if (!GUNNER_ARROW_TYPES.includes(String(arrow.type))) return
+  if (!GUNNER_ARROW_TYPES.includes(String(arrow.getType()))) return
 
   // A boosted arrow that is unloaded and loaded again fires this event again.
-  const data = arrow.persistentData
+  const data = arrow.getPersistentData()
   if (data.getBoolean(GUNNER_BOOSTED_KEY)) return
 
   const owner = arrow.getOwner()

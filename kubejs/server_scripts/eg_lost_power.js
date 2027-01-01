@@ -169,7 +169,7 @@ EntityEvents.spawned('minecraft:arrow', event => { moGuard('lunar bow', () => lp
 
 function lpArrow(arrow) {
   const owner = arrow.getOwner()
-  const data = arrow.persistentData
+  const data = arrow.getPersistentData()
   if (!owner || !owner.isPlayer() || data.getBoolean('egLunar') || String(owner.getMainHandItem().id) !== global.EG_LUNAR_BOW) return
   data.putBoolean('egLunar', true)
   arrow.setBaseDamage(arrow.getBaseDamage() * (lpStarred(owner.getMainHandItem()) ? LP_STAR_ARROW : LP_ARROW))

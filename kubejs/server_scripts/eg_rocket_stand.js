@@ -157,7 +157,7 @@ function rkBlocked(level, stand) {
 
 function rkRocketThere(level, pad) {
   const box = new RK_AABB(pad[0] - 1, pad[1] - 1, pad[2] - 1, pad[0] + 2, pad[1] + 4, pad[2] + 2)
-  return level.getEntitiesWithin(box).some(e => String(e.type).indexOf('ad_astra:tier_') === 0)
+  return level.getEntitiesWithin(box).some(e => String(e.getType()).indexOf('ad_astra:tier_') === 0)
 }
 
 // Says why not and returns false, or true.

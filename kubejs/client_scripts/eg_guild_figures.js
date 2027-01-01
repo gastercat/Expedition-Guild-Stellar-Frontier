@@ -51,7 +51,8 @@ function fdStack(part) {
 }
 
 function fdFigureOf(entity) {
-  if (String(entity.type) !== 'minecraft:villager' || !entity.isNoAi() || !entity.hasCustomName()) return null
+  // getType(), not type: since January 2027 that gives entity.minecraft.villager
+  if (String(entity.getType()) !== 'minecraft:villager' || !entity.isNoAi() || !entity.hasCustomName()) return null
   return FD_FIGURES[String(entity.getCustomName().getString())] || null
 }
 

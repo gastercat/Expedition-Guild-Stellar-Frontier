@@ -114,7 +114,7 @@ function diffIsWaveMob(entity) {
 
 function diffShouldScale(entity) {
   if (!entity.isLiving() || entity.isPlayer() || !entity.isMonster()) return false
-  const type = String(entity.type)
+  const type = String(entity.getType())
   if (diffBosses.includes(type) || DIFF_EXTRA_BOSSES.includes(type)) return false
   const tags = entity.getTags()
   if (DIFF_SKIP_TAGS.some(tag => tags.contains(tag))) return false
@@ -181,7 +181,7 @@ function diffOnSpawn(entity) {
   diffApply(entity, tier, true)
   if (tier > 0 && !diffLogged) {
     diffLogged = true
-    console.info(`[Expedition Guild] Difficulty tiers: first scaled spawn ${entity.type} at tier ${tier}`)
+    console.info(`[Expedition Guild] Difficulty tiers: first scaled spawn ${entity.getType()} at tier ${tier}`)
   }
 }
 

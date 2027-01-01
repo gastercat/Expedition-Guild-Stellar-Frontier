@@ -73,14 +73,14 @@ function groupStillFighting(boss, type) {
   if (!group) return false
   let alive = false
   boss.level.getEntitiesWithin(boss.getBoundingBox().inflate(GROUP_RANGE)).forEach(e => {
-    if (e !== boss && e.isAlive() && group.includes(String(e.type))) alive = true
+    if (e !== boss && e.isAlive() && group.includes(String(e.getType()))) alive = true
   })
   return alive
 }
 
 EntityEvents.death(event => {
   const boss = event.entity
-  const type = String(boss.type)
+  const type = String(boss.getType())
   const medal = BOSS_MEDALS[type]
   if (!medal) return
   if (type === 'twilightforest:lich' && boss.isShadowClone()) return

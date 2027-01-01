@@ -425,7 +425,7 @@ GUI 材質也一樣可以蓋。2026-12-12 Project Maintainer 遊戲內確認（L
 
 - **Server script**（例如 `PlayerEvents`、`GameStageEvents` 的 handler）：Mojang 名稱可以用（`player.getMaxHealth()` 正常），SRG 名稱反而找不到（`m_21233_` 丟出 `Cannot find function`）。
 - **Startup script 的 `ForgeEvents.onEvent`**：`DamageSource` 上的原版方法全部找不到，Mojang 名稱和 SRG 名稱都一樣（`getEntity`／`m_7639_`／`getMsgId`／`m_19385_` 都是 `undefined`）。只有 `String(source)` 可以用，輸出 `DamageSource (<msgId>)`，例如 `DamageSource (inWall)`。
-- KubeJS 的 `EntityEvents.hurt` 只能讀傷害（`getDamage()`），不能改。要調整武器傷害，改在 server script 的 `EntityEvents.spawned` 裡處理投射物本身（例如 `arrow.setBaseDamage()`），並用 `entity.persistentData` 做標記，避免 chunk 重新載入時重複套用（2026-11-29 遊戲內確認，`kubejs/server_scripts/eg_gunner_arrows.js`）。
+- KubeJS 的 `EntityEvents.hurt` 只能讀傷害（`getDamage()`），不能改。要調整武器傷害，改在 server script 的 `EntityEvents.spawned` 裡處理投射物本身（例如 `arrow.setBaseDamage()`），並用 `entity.getPersistentData()` 做標記，避免 chunk 重新載入時重複套用（2026-11-29 遊戲內確認，`kubejs/server_scripts/eg_gunner_arrows.js`）。
 - 在 Forge event listener 裡沒有被攔下的例外，會讓 server 直接 crash；KubeJS 自己的事件只會寫 log。
 - Rhino：區塊（`if`、`try`、`for` 等的 `{ }`）裡宣告的 `const`，如果被區塊內的箭頭函式（例如 `forEach` 的 callback）引用，同一段程式第二次執行時會丟出 `redeclaration of var`。同樣的 `const` 沒被 closure 引用，或放在函式最外層再被 closure 引用，都正常。做法：需要被 closure 引用的變數，放在一般函式的最外層宣告；handler 的 `try/catch` 只包住呼叫。2026-12-06 在本機 dedicated server 用測試 script 確認三種寫法（`eg_gunner_threat.js` 每分鐘報錯就是這個原因）。2026-12-07 又踩到一次：`EntityEvents.spawned` 的 handler 在 `try` 裡宣告 `const entity`，再被 `scheduleInTicks` 的箭頭函式引用，每一隻生成的怪都報錯。錯誤被 `try/catch` 接住，server 照樣啟動成功，是 smoke test grep `logs/kubejs/server.log` 才抓到的（`eg_gateways.js`）。
 - 更廣的情況（2026-12-10 用探針在本機 server 確認，每種寫法各呼叫兩次）：函式裡**只要任何地方有箭頭函式**，宣告在區塊裡、而且有執行到的 `const`，**第一次執行就會**丟 `redeclaration of var`，就算那個 `const` 沒有被任何 closure 引用、箭頭函式在另一個區塊也一樣。同樣的 `const` 放在函式最外層就正常。`eg_thunder_guns.js` 的雷弦落雷從 #215 起就是這樣一直沒觸發（銃士霆鳴的分支沒有區塊裡的 `const`，所以正常）。dedicated server 的 smoke test 抓不到，要有人射中東西才會跑到。做法：有箭頭函式的函式，`const`／`let` 一律放最外層。
@@ -656,6 +656,12 @@ item: {
 
 Java 的清單（例如 `getEntitiesOfClass`）在 JS 裡用 `filter`、`map` 可以，但 `sort` 不會回傳東西，要先放進自己的 JS 陣列。`Level#clip` 從方塊中心出發會先撞到自己，要從方塊外面開始算。自製方塊用 server script 處理右鍵時，註冊要加一個空的 `.rightClick(click => {})`：只在 server 端 `event.cancel()` 的話，client 還會再用一次手上的東西（電容器會自己開關）。物品充電有單次上限（Ad Astra 電容器 250 FE），`receiveEnergy` 要重複呼叫到回傳 0。`global` 的名稱沒有檢查工具會抓撞名，新增前先搜尋一次（2027-01-02，`eg_outpost_turrets.js`）。
 
+生物的 `.type` 與 `.persistentData` 不能用（2027-01-02，兩端都用探針確認）：要寫 `entity.getType()`、`entity.getPersistentData()`。
+
+- 原因：EpicFight Nightfall 夾帶的 `ModelLoader-1.0.4` 用 access transformer 把 `Entity` 與 `LivingEntity` 的全部欄位改成公開。Rhino 只有在沒有同名欄位時，才把 `.x` 當成 `getX()`，所以 `.type` 變成 `entity.minecraft.zombie`，`.persistentData` 變成還沒建立的 `null`。
+- `.type` 不會報錯，只是永遠比對不到。`getType()` 和 `getPersistentData()` 是 KubeJS 另外命名的方法，不受影響。
+- `server.persistentData` 不受影響。`level`、`server` 也撞名，但值一樣。
+
 擋傳送時的陷阱（2027-01-02，本機 server，`eg_dimension_gates.js`、`eg_moon_signal.js`）：
 
 - 取消 `EntityTravelToDimensionEvent` 只擋掉換維度。Iron's 的 Recall 和 Ad Astra 的 `ModUtils#land` 還是會把玩家移到目的地的座標，留在原本的世界。Recall 要改成取消 `SpellPreCastEvent`。
@@ -858,7 +864,7 @@ Boss 自己的縮放要先查：Iron's Spells 的死者之王在 `DeadKingBoss#f
 
 2026-12-12 Project Maintainer 遊戲內確認（`kubejs/server_scripts/eg_boss_medals.js`，PR #260）：打倒 Boss 後，附近的玩家拿到討伐獎章。事件名稱 `death` 來自 kubejs-forge-2001.6.5 的 `bindings/event/EntityEvents`，`event.entity` 是死掉的實體（`LivingEntityDeathEventJS#getEntity`）。
 
-- `String(boss.type)` 是實體 ID，用它查表就不用每種 Boss 各註冊一次。
+- `String(boss.getType())` 是實體 ID，用它查表就不用每種 Boss 各註冊一次。
 - Twilight Forest 的 Boss 用 `/kill` 也會觸發（本機 server 探針確認 Naga、Lich、Knight Phantom）。Ice and Fire 的龍不會觸發（`eg_dragon_finale.js` 的說明）。
 - 一場戰鬥有好幾個 Boss 實體時（Knight Phantom 6 隻、Terramity 的暗影巫師 3 隻），在 64 格內數還活著的同組實體，最後一隻倒下才發。Lich 的影分身也是 `twilightforest:lich`，用 `isShadowClone()` 排除。
 

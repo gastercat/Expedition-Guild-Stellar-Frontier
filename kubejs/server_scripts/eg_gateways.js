@@ -133,7 +133,7 @@ function gateCapBoss(entity, fresh) {
   if (max <= GATE_BOSS_MAX_HEALTH) return
   entity.modifyAttribute('minecraft:generic.max_health', GATE_CAP_MODIFIER_ID, GATE_BOSS_MAX_HEALTH / max - 1, 'multiply_total')
   if (fresh) entity.setHealth(entity.getMaxHealth())
-  console.info(`[Expedition Guild] Gate boss ${entity.type} capped from ${Math.round(max)} to ${GATE_BOSS_MAX_HEALTH} health`)
+  console.info(`[Expedition Guild] Gate boss ${entity.getType()} capped from ${Math.round(max)} to ${GATE_BOSS_MAX_HEALTH} health`)
 }
 
 // Players who can fight within GATE_PARTY_RANGE, at least 1.
@@ -148,7 +148,7 @@ function gatePlayersNear(entity) {
 // KubeJS adds the modifier as a transient one, so the factor is kept in the
 // entity's data and put back whenever it loads.
 function gateScaleByParty(entity) {
-  const data = entity.persistentData
+  const data = entity.getPersistentData()
   const fresh = !data.contains(GATE_PARTY_KEY)
   if (fresh) {
     const extra = gatePlayersNear(entity) - 1
@@ -158,12 +158,12 @@ function gateScaleByParty(entity) {
   gateCapBoss(entity, fresh)
   if (!fresh) return
   entity.setHealth(entity.getMaxHealth())
-  console.info(`[Expedition Guild] Gate boss ${entity.type} starts with ${Math.round(entity.getMaxHealth())} health`)
+  console.info(`[Expedition Guild] Gate boss ${entity.getType()} starts with ${Math.round(entity.getMaxHealth())} health`)
 }
 
 function gateOnSpawn(entity) {
-  if (GATE_PARTY_SCALING.includes(String(entity.type))) gateScaleByParty(entity)
-  if (GATE_SELF_SCALING.includes(String(entity.type))) {
+  if (GATE_PARTY_SCALING.includes(String(entity.getType()))) gateScaleByParty(entity)
+  if (GATE_SELF_SCALING.includes(String(entity.getType()))) {
     gateCapBoss(entity, entity.getHealth() >= entity.getMaxHealth())
   }
 }

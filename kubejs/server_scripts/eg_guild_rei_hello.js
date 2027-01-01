@@ -43,7 +43,7 @@ function rhKnows(player) {
 }
 
 function rhStore(player) {
-  const data = player.persistentData
+  const data = player.getPersistentData()
   if (!data.contains(RH_STORE)) data.put(RH_STORE, {})
   return data.getCompound(RH_STORE)
 }
@@ -90,7 +90,7 @@ function rhHello(player, now) {
 
 EntityEvents.death(event => {
   const boss = event.entity
-  if (boss.isPlayer() || (!BOSS_MEDALS[String(boss.type)] && boss.getMaxHealth() < RH_BOSS_HEALTH)) return
+  if (boss.isPlayer() || (!BOSS_MEDALS[String(boss.getType())] && boss.getMaxHealth() < RH_BOSS_HEALTH)) return
   // the server's players: somebody who fell in the fight is no longer in the level's
   npcGuard('boss', () => boss.getServer().getPlayers().forEach(player => {
     if (player.level === boss.level && player.distanceToEntity(boss) <= RH_BOSS_RANGE && rhKnows(player)) rhStore(player).putBoolean('boss', true)

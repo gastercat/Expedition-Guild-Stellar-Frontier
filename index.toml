@@ -7018,7 +7018,7 @@ hash = "8bd8367587d2ff638d99f363455e6896c4d7670af4f205be32950468f3b2b93d"
 
 [[files]]
 file = "kubejs/client_scripts/eg_guild_figures.js"
-hash = "03db0863b6a2b13ae8ec84e00e3d7560a17c1244db2a1529389d7952b6e5ff5b"
+hash = "45c638e73aaea251d698efdc3f8c66f7f5f4c877880ee96b12b13e8fcd7f7d81"
 
 [[files]]
 file = "kubejs/client_scripts/eg_guild_radio.js"
@@ -7074,7 +7074,7 @@ hash = "c032de056e89b8d83634080f8f2c26983c6dbfda8e5bc9184ca6998109c64993"
 
 [[files]]
 file = "kubejs/client_scripts/eg_rocket_stand.js"
-hash = "d93ed54602b2cfcaefdc60ec69ae8a05388c0e583303bdc387ebf5373c530aa8"
+hash = "de8bda7faeefc83181331febb1597bdbcca6b7914fe6c80a1f1f1a06f03dc09e"
 
 [[files]]
 file = "kubejs/client_scripts/eg_shop_scene.js"
@@ -8850,7 +8850,7 @@ hash = "1f514415525782b8c815db7555e770e0ccdc3a2df5426f1cd9b7a9083c5eeb41"
 
 [[files]]
 file = "kubejs/server_scripts/eg_boss_medals.js"
-hash = "cfc0cd0e95d2bebeb7b8dcd1611c964374c1be2019efe98db3eb8d0e7cfc4cbf"
+hash = "309dc582d93710da4069789f79bd91e8115f832d5a151fdb405873366e0287d8"
 
 [[files]]
 file = "kubejs/server_scripts/eg_boss_spells.js"
@@ -8902,11 +8902,11 @@ hash = "afe5cf2983019a2dac2819acb9adb9dd907ee12e4eb550d1d5dd9b22c8012b9c"
 
 [[files]]
 file = "kubejs/server_scripts/eg_difficulty_tiers.js"
-hash = "bbbd141a6078f86ac5d5667c65c8bf9ac237f05f2fae6cb6ce8acae60c8c055b"
+hash = "421643e22d5cca929675b1d130b88b1ae388dfb69d83b31718fbf5ded34f18be"
 
 [[files]]
 file = "kubejs/server_scripts/eg_dragon_finale.js"
-hash = "b813f7c0b8ef95f96cf3b619819b7954804a72156ed3b9a04a18f5fe2eaf8fb9"
+hash = "2f4686b249bf24a79a37c0ceb584c45977fc702ae3356862f3034c7e272fc6bc"
 
 [[files]]
 file = "kubejs/server_scripts/eg_dragon_hunt_bento.js"
@@ -8922,7 +8922,7 @@ hash = "08ae074dd7d2a5f3b5ffb14415744921ea2a7e01863d854d808058e78ae83f46"
 
 [[files]]
 file = "kubejs/server_scripts/eg_elemental_surge.js"
-hash = "92485a85242f4d11e1b0666854847b2de85fe05fa9c4f5d60c7b2c915cf261d1"
+hash = "9b7ff6bc925c701b545134768e377d156ec89ec8249fde34f3373bf73262b230"
 
 [[files]]
 file = "kubejs/server_scripts/eg_engravings.js"
@@ -8946,7 +8946,7 @@ hash = "1e7eb7d6a2d7dc9ff41506f773ef146f795c4c7acc2e54b7a48d8101068a9076"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gateways.js"
-hash = "5706f7d84472a3195fab4e08463c3b79a098aa65c1a175ddd9d212f15cfd7018"
+hash = "5e6233488b86f1e8cf5b6434e0a6d13cead61e30e1f72511acc78a0c9810203b"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gear_durability_warning.js"
@@ -8962,7 +8962,7 @@ hash = "b82b9b99edf27a2234ba6aca2aee9170e1a588b095c96d2e4a6d539dab011dcc"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_dishes.js"
-hash = "52079e5fb8772134829cb8bbf0c544cc676e91a47b1d0f28bfe89d4653376e79"
+hash = "0eedf0ed6a82bcfdcdfd37a010f8c62d701cb99dffab934b1927dddb94e49898"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_errands.js"
@@ -8986,7 +8986,7 @@ hash = "2fe895127ea95ea468a4e05e35fdc859911cad00ba8bf881b1e602ada69c0069"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_radio.js"
-hash = "7a66434dc3895aaa0ed73ca9d0f72470013bf5e49585d871ddc1149f702b1a2b"
+hash = "d03f00ed32064352c15554e84e65e4b4b8bfb55ad9a04e6c330574ab0cdb9f1a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_radio_lines.js"
@@ -8994,7 +8994,7 @@ hash = "bb750dd6f3d23438c84dd517322fc9577c4c6e7170976f73af3e599286531b0a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_rei_hello.js"
-hash = "eeb2292476c7451440db40ece552858cfa30bafc608baee7f1802f4920da88f4"
+hash = "21c0441edf759823eb821ec2e3f9f133718e832ea938e683b174f37344a0bc21"
 
 [[files]]
 file = "kubejs/server_scripts/eg_guild_repair.js"
@@ -9014,7 +9014,7 @@ hash = "32da02c6c5a739d5d6c9672ef87ff9ec5fc4c3bea9091a122603b41b3d6878f9"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gunner_arrows.js"
-hash = "b9604b4fcf2aa97c2c3c3f137a7b7c148b9eaef127d7164ed5cdc1da7ea4bd7f"
+hash = "f45dfbf80d173389732f3c42fce85f7fe2d2d7ebba51e5bd1d8049005a8ab37a"
 
 [[files]]
 file = "kubejs/server_scripts/eg_gunner_threat.js"
@@ -9042,7 +9042,7 @@ hash = "dd9dbd364686bec15c9cd5efb99664fe5df6e23e370430a479be6dd4345cbad8"
 
 [[files]]
 file = "kubejs/server_scripts/eg_lost_power.js"
-hash = "964150af0b185d12dd45a367ed22105f5c2fe4db6be510641270cc862bfc5eab"
+hash = "70002be621ebc39420d5417c02c637735e5b59a00ddcfa19d804f1885a80cdca"
 
 [[files]]
 file = "kubejs/server_scripts/eg_maid_combat.js"
@@ -9102,7 +9102,7 @@ hash = "5d428c7ee59fab020f68ac2af70b875de5f17cc77b7d06f81d64cc41db5e3bc9"
 
 [[files]]
 file = "kubejs/server_scripts/eg_rocket_stand.js"
-hash = "a04eb2e580bea0b775cd2cddf45c7f7a9fa9cb6630444bac546e0c69e6e58dd3"
+hash = "b61031c809d76380ba7ba53c83e0fe66475fe443bd7ab4f14c3a46339751dc5d"
 
 [[files]]
 file = "kubejs/server_scripts/eg_scroll_training.js"
@@ -9122,7 +9122,7 @@ hash = "6d61e5c6ad29bb390f4682d287e947f591ebd60eb3e2ef2eccc1d660fa49219f"
 
 [[files]]
 file = "kubejs/server_scripts/eg_siege_control.js"
-hash = "4ddc59ef48a23dd1892f95a8c9f1c98b1c4d638bfc89f2cb9bee956443de6f4a"
+hash = "952fb9a6457616ce8657717c31f849520993b37949284521614c345ec8c540e6"
 
 [[files]]
 file = "kubejs/server_scripts/eg_simplyswords_gates.js"

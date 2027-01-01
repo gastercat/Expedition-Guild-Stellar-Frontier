@@ -228,6 +228,7 @@
   - **授權條件**：Nightfall 允許免費的模組包與非營利伺服器，**不能用在付費模組包或有營利的伺服器**，也不能修改或重新散布。Invincible Lib 沒有寫能不能放進模組包。所以只用 packwiz 的下載連結，不把素材放進 repo。要開營利伺服器的人要先拿掉這一組。
   - **跟 Better Combat 共存**：只有主手拿著星界太刀時才進入 Epic Fight 模式（`kubejs/server_scripts/eg_astral_tachi.js`），其他時候是原版模式，動作照舊由 Better Combat 負責。原版怪物的動作用 `kubejs/data/minecraft/epicfight_mobpatch/*.json` 關掉。單人與本機 server 測過鐵劍、碎星、永晝、TaCZ 持槍與魔法飛彈，沒有受影響。
   - **擋掉的內容**：三個 mod 的配方全部移除（`eg_epic_fight_gates.js`），物品從 JEI 隱藏；技能書的怪物與箱子機率歸零；Nightfall 改過的監守者戰利品表還原成原版；沙漠神殿與叢林神殿箱子裡的打刀是 Epic Fight 寫死在程式裡的，用 Farmer's Delight 的 `replace_item` 換成空氣（`kubejs/data/egsf/loot_modifiers/no_uchigatana.json`）。本機 server 抽樣 324 張箱子表與 15 種原版怪物，沒有再出現。
+  - **副作用**：Nightfall 夾帶的 `ModelLoader-1.0.4` 會把 `Entity`、`LivingEntity` 的欄位全部改成公開，KubeJS 裡生物的 `.type`、`.persistentData` 因此讀到內部欄位。script 已改用 `getType()`、`getPersistentData()`（`VERIFIED_FORMATS.md`）。
   - **覆寫的設定**：`config/epicfight-common.toml` 的 `skill_book_*_modifier` 改 `-100`；`default_gamerule` 改成預設原版模式、不能自己切換、不顯示敵人血條、沒有摔落動畫、Boss 戰不清怪。同樣的 gamerule 每次開服都會再設一次，舊存檔也會生效，所以這五條改不掉。
   - **按鍵**：`config/defaultoptions/keybindings.txt` 把拔刀設成 R，其餘多佔的鍵（V、Z、C、Ctrl、滑鼠側鍵、切換模式、技能介面、鎖定、閃避）全部不綁。
   - AAA Particles 會取代原版閃電的畫面，內附 Windows、Linux 與 macOS 的原生程式庫。在 macOS 看過，Windows 內顯與光影未測，是這一組裡 client 端風險最高的。

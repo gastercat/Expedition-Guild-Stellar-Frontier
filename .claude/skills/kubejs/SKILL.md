@@ -36,7 +36,7 @@ description: 撰寫或修改 EG:SF 的 KubeJS script（`kubejs/server_scripts/`�
 - 對 mod 的實體，不要假設原版的死亡事件、`isAlive()` 或 `/kill` 跟原版生物一樣。Ice and Fire 的龍三個都不一樣（見 `VERIFIED_FORMATS.md`）。
 - 加屬性用 `modifyAttribute`，不要用 `attribute` 指令。
 - 實體方法名稱與 persistent data 的陷阱，對照 `VERIFIED_FORMATS.md`（例如 `getStringUuid`、`entity.nbt.getCompound('ForgeData')`）。
-- 會重複觸發的事件（例如 `EntityEvents.spawned` 在 chunk 重新載入時會再觸發），用 `persistentData` 或 tag 做「已處理」標記。
+- 會重複觸發的事件（例如 `EntityEvents.spawned` 在 chunk 重新載入時會再觸發），用 `getPersistentData()` 或 tag 做「已處理」標記。生物不要寫 `.type`、`.persistentData`，要寫成 `getType()`、`getPersistentData()`（見 `VERIFIED_FORMATS.md`）。
 - 數值放在檔案頂端的常數（例如 `DRAGON_HEALTH`），方便之後平衡。
 - 第一次觸發時寫一行 `console.info`，測試時可以在 log 裡確認 script 真的有跑。只寫一次，不要每 tick 寫。
 

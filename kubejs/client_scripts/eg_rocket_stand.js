@@ -174,7 +174,7 @@ function rkDraw(event) {
 // ---- every tick
 function rkLook(level) {
   const found = []
-  level.entitiesForRendering().forEach(e => { if (String(e.type) === RK_SHIP_TYPE) found.push(e) })
+  level.entitiesForRendering().forEach(e => { if (String(e.getType()) === RK_SHIP_TYPE) found.push(e) })
   rkShips = found
   const seen = {}
   found.forEach(ship => {
@@ -245,7 +245,7 @@ function rkSmoke(level, x, y, z, yaw, count) {
 // ---- the pilot
 function rkAboard(player) {
   const ship = player ? player.getVehicle() : null
-  return ship && String(ship.type) === RK_SHIP_TYPE ? ship : null
+  return ship && String(ship.getType()) === RK_SHIP_TYPE ? ship : null
 }
 
 function rkCamera(event) {
