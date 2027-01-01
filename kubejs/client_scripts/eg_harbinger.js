@@ -78,3 +78,8 @@ global.EG_HARBINGER_DRAW = event => {
     console.error('[eg_harbinger] off: ' + e)
   }
 }
+
+// Words that are fixed in docs/design/13 §3.
+ItemEvents.tooltip(event => {
+  event.add('cataclysm:witherite_block', Text.of({ text: '它一直重複同一句話。奧術院翻了三天，只翻出「不准」兩個字。', color: 'gray', italic: true }))
+})

@@ -798,6 +798,90 @@
 		x: 8.0d
 		y: -9.0d
 	}, {
+		dependencies: ["7710000000000039"]
+		description: ["星象儀亮了之後，星音聽得更清楚了。訊號不是從前哨站來的，是從外面，更遠一點的地方。", "", "走出前哨站，低頭找。月球沒有風，&6七年前的腳印還在&r。六雙，走得很近，一路往外。", "", "跟著走就好。找不到的話，星音會唸座標給你，唸兩次。", "", "出門前把氧氣裝滿，這一趟來回要走好幾分鐘。"]
+		icon: "minecraft:leather_boots"
+		id: "771000000000003A"
+		rewards: [{
+			id: "7730000000000140"
+			type: "xp_levels"
+			xp_levels: 10
+		}, {
+			id: "7730000000000143"
+			item: "minecraft:nether_star"
+			type: "item"
+		}]
+		shape: "hexagon"
+		size: 1.2d
+		tasks: [{
+			id: "7720000000000140"
+			stage: "eg.found.harbinger"
+			title: "走到腳印的盡頭"
+			type: "gamestage"
+		}]
+		title: "六雙腳印"
+		x: 6.0d
+		y: -9.0d
+	}, {
+		dependencies: ["771000000000003A"]
+		description: ["石圈中間跪著一台機器。訊號是從它身上出來的，它自己卻睡著了。", "", "工程部說，關著的時候外殼是咬死的，要停掉訊號，得先讓它醒。它胸口有一個空的座位，大小剛好放一顆地獄之星。第一次要放，&6全伺服器只要一顆&r，點兩下才會放進去。", "", "打到一半，它會張開&6護盾&r，那時候打它幾乎沒有用。石柱上會亮起&6四顆光球&r，全部打掉，它就會有好幾秒動不了。光球過一陣子會自己降下來，一個人也打得到。", "", "銃士看著光球，奧術師趁它動不了的時候在旁邊施法，它會更久才醒。前鋒負責把它留在中間，它衝過來的時候，架得住。", "", "撐不住就先走。它不會追，會回到中間繼續睡。"]
+		icon: "cataclysm:witherite_block"
+		id: "771000000000003B"
+		rewards: [{
+			id: "7730000000000144"
+			type: "xp_levels"
+			xp_levels: 30
+		}, {
+			id: "7730000000000145"
+			item: "minecraft:enchanted_golden_apple"
+			type: "item"
+		}, {
+			count: 3
+			id: "7730000000000146"
+			item: "egsf:repair_kit_astral"
+			type: "item"
+		}]
+		shape: "hexagon"
+		size: 1.6d
+		tasks: [{
+			id: "7720000000000141"
+			stage: "eg.harbinger.down"
+			title: "打倒先驅者"
+			type: "gamestage"
+		}]
+		title: "它胸口的座位"
+		x: 4.0d
+		y: -9.0d
+	}, {
+		dependencies: ["771000000000003B"]
+		description: ["它倒下來以後，胸口裡夾著一張紙，摺得很小。按右鍵可以讀。", "", "背面寫著「給櫃台」。", "", "帶回地球，交給總部的澪。", "", "星音那邊還在聽。訊號沒有停，只是轉了方向。她把那顆紅色的圈了起來，旁邊打了一個問號。"]
+		icon: "egsf:last_page"
+		id: "771000000000003C"
+		rewards: [{
+			auto: "enabled"
+			command: "gamestage add @s eg.chapter.7.astral_prep"
+			elevate_perms: true
+			icon: "egsf:last_page"
+			id: "7730000000000147"
+			title: "公會階級升到 C★★ · 曜星"
+			type: "command"
+		}, {
+			id: "7730000000000148"
+			type: "xp_levels"
+			xp_levels: 20
+		}]
+		shape: "hexagon"
+		size: 1.6d
+		tasks: [{
+			id: "7720000000000142"
+			stage: "eg.last_page.given"
+			title: "把最後一頁交給澪"
+			type: "gamestage"
+		}]
+		title: "給櫃台"
+		x: 2.0d
+		y: -9.0d
+	}, {
 		dependencies: ["7710000000000036", "7710000000000033"]
 		description: ["電接回來那天晚上，祭壇自己亮了一下。星音說，月亮那邊有人在看你。", "", "把連過&6星火&r的變形神兵放上祭壇，在&6月球&r上照筆記的&6望舒&r連起來，會多一把刀。變形神兵&6會還給你&r，不是拿去換的。", "", "這把刀跟你以前拿的都不一樣：拿起來會換成第三人稱，左鍵連斬、R 拔刀，右鍵架刀。剛架起的那一瞬間擋到，就一點傷都不會受。不習慣的話，原本的武器照樣能用。", "", "老師傅看了很久，說這把不是他打的，也不是你打的。然後去找布要幫它做刀套。"]
 		hide_dependency_lines: true
