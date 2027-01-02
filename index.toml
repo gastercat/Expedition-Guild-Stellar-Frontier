@@ -777,12 +777,20 @@ file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_forerunner_shell.obj
 hash = "3ae5143f1168ba6eef1329966b13e3db047057d931ccac5bfe963adabf853533"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_forerunner_shine.mtl"
+hash = "92c6069b8dc453760f5f94517d101e9f10f5f2d40c64afb3551ee38dc5d379de"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_forerunner_shine.obj"
+hash = "e2e4ef51ecb6868ba400ee199162507b2dbdb99429bd97514208c855b105f1ff"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_forerunner_solid.mtl"
 hash = "723c9323406b9044237d50d9e9a9193daf7992529fc9448b59c8536c4cce2cc3"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_forerunner_solid.obj"
-hash = "fb54a7342dd4e084c50b894ae7bd3e6996be2bd1669f050dc46da9e5f0af3532"
+hash = "e43b1ac2103b8af05fbbd005b840e38faa91e76b59bb28a86acbb59f069c4fab"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_sheath.mtl"
@@ -801,12 +809,20 @@ file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_shell.obj"
 hash = "7b576923e15f57cbec2a90ebac6670719f63e9896d45858c1d5f8133b28a8f3c"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_shine.mtl"
+hash = "4feab527b59cb60785d8c60c14889166ffed89e1363ba78e8906e5ad1a72a00c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_shine.obj"
+hash = "f95dbeec297b0301471d4997a11cb0f3e4ffa4c3552067f550d2f6528cd823d8"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_solid.mtl"
 hash = "71d8d609c800ccbe2097968d1d1c9e1999f93dfd545219e2eb1559423f806a93"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/astral_tachi/wangshu_solid.obj"
-hash = "7a6646b55d9146c119782f83b3ccf6d70db3ace787316815b21d852c953e3c93"
+hash = "0cdbad00786daeaf819f198c93ff9d80caafe2d1c81a5ba2d37bdbf23eb50cc8"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/astral_tachi/xinghan_ring_calm.mtl"
@@ -841,6 +857,14 @@ file = "kubejs/assets/egsf/models/item/astral_tachi/xinghan_shell.obj"
 hash = "0b77533e3e7bb15007e030eb2ef649e40680b91042545984f12cdd37950e7baf"
 
 [[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/xinghan_shine.mtl"
+hash = "53edc2f321d596f53023ff9496daf0599e6af4316e3f6e1747e4994aa5928b33"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/xinghan_shine.obj"
+hash = "88da43e3ec646692a72bbac04f7f5ecda1f5c476ab271965088ebf2f2eb5f92a"
+
+[[files]]
 file = "kubejs/assets/egsf/models/item/astral_tachi/xinghan_solid.mtl"
 hash = "462120ccb5f90318adba4ca336857eee32954e86d725b4b5fef8480f77c57362"
 
@@ -863,6 +887,14 @@ hash = "f9a3a2e63948168900ce4daea250d1c21ec79dec004641ae796cd76d40f9f958"
 [[files]]
 file = "kubejs/assets/egsf/models/item/astral_tachi/yinghuo_shell.obj"
 hash = "66457ce1b0e144b0e5806fc3cd9a82c9a192d1bb5cdef6280281b4473369d2cc"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/yinghuo_shine.mtl"
+hash = "488c449cec90580f71352e637fcde6f05706381066b239e4a3cc602be83f195c"
+
+[[files]]
+file = "kubejs/assets/egsf/models/item/astral_tachi/yinghuo_shine.obj"
+hash = "05b1ce83ee1a55c30603b33afa315c2135560d19ca4e49aa32868c0b3f149c28"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/astral_tachi/yinghuo_solid.mtl"
@@ -4430,11 +4462,11 @@ hash = "8ad35904d3cec03eb296a421e10b3d41add49cb2e163a3811a2020407c9577d4"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/wangshu.json"
-hash = "e491293651e4b2f0924eba50642ca0e263528e8df81105a288436ca8b2add38c"
+hash = "482446c0a580cbf5b43f7ad6159f2439730b4d8f66ab9ef0527388bd0d53f3b3"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/wangshu_forerunner.json"
-hash = "091f53f56b4f93b9c265e25fccbecf789a533b49b25290137e2c378faa4bb5a4"
+hash = "205e760c208bde9d6529287a57a1a061a8da199844d3b8eca7097f52af7bf6ea"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/wangshu_forerunner_sheath.json"
@@ -4522,11 +4554,11 @@ hash = "bb27201edab299004ff997fc246bfd9e8442af8b8a96e8f16a6afd90a7a2f8e5"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/xinghan_calm.json"
-hash = "b7e5518bba12f084f0c0d547436749a9a0b59a8c22300a85d8f9994c643e51a1"
+hash = "32860139479d4a9dcdf3421ea7506ee2a2e35ddbfe744f3083ee760c8be212e9"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/xinghan_lit.json"
-hash = "951ed0c3a4f0d4a0deb59a8bfb0875787c99c725e29985435e313ea624ee667f"
+hash = "39364670aac78d48a6f14b363da5c1252c46d2cac0bba231ecc2d9890f59902f"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/xinghan_sheath.json"
@@ -4534,7 +4566,7 @@ hash = "c36679ed773b1e62a562c5693b26a41c8bb3bed82779f8ba2dacdfab1f8e2401"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/yinghuo.json"
-hash = "5d2676f8e2b10f78bf51b07a2e0d9f51f432ca7574a01a9ec3d3ed164d512286"
+hash = "8df578212661ce55392f5120ce9f0591ff907665aee2a59c56362614177db15e"
 
 [[files]]
 file = "kubejs/assets/egsf/models/item/yinghuo_sheath.json"
@@ -5318,11 +5350,27 @@ hash = "c2e651219dae0b26ef32afcdcfc30e35818961129dea0530ff0b7b40e915849d"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/astral_tachi/wangshu_forerunner_icon.png"
-hash = "5ca67bb999736c4aaa43d1075589696fcd22ecc10918fb967c291b049b685e64"
+hash = "cae48eefa2829b546c8b7a22c6338f6d726ace7e70e38ee178ff3c1b0767095d"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/astral_tachi/wangshu_forerunner_shine.png"
+hash = "8e06cad0e4919e20adc1c748371db7b82a2bb1ad8675ce889483dc7ba5e53790"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/astral_tachi/wangshu_forerunner_shine.png.mcmeta"
+hash = "0760af241706af7514dae8cfc23dd69c64d9d3dc7e6960bc3a06054f08504746"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/astral_tachi/wangshu_icon.png"
-hash = "23be394eacc8b0a8acbb833b67300fce456ca3a4658689bca6e274f00fd1f92a"
+hash = "6ab773b883f8597366cf3eccd0f8213bac10f6de38d5ed9f288a6a2d17812c3e"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/astral_tachi/wangshu_shine.png"
+hash = "e0922f6c0671c2ebfbd036daacb86b07e779ddb96201e9f565c2f4ccf74e68cb"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/astral_tachi/wangshu_shine.png.mcmeta"
+hash = "0760af241706af7514dae8cfc23dd69c64d9d3dc7e6960bc3a06054f08504746"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/astral_tachi/xinghan.png"
@@ -5333,12 +5381,28 @@ file = "kubejs/assets/egsf/textures/item/astral_tachi/xinghan_icon.png"
 hash = "46890184c89c37b1c71fa1b3b4b769ec651c697ead035dd6d48a37417be57304"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/item/astral_tachi/xinghan_shine.png"
+hash = "02b2e4668733c204e3b7b2debc536bd5b06d3413a64bf150a5852496f733e9e1"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/astral_tachi/xinghan_shine.png.mcmeta"
+hash = "0760af241706af7514dae8cfc23dd69c64d9d3dc7e6960bc3a06054f08504746"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/item/astral_tachi/yinghuo.png"
 hash = "00064729988a94148b23eb269633b5c6332a068c867289f0a34c85c81afcea50"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/astral_tachi/yinghuo_icon.png"
 hash = "9015084179a4ba2858cae132953149abc3d3aa7c90f7a98ccff7362e427c5da4"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/astral_tachi/yinghuo_shine.png"
+hash = "bb952e22acca62c56213bd07d5b56797d03c0839689f7d58af0890390e72af08"
+
+[[files]]
+file = "kubejs/assets/egsf/textures/item/astral_tachi/yinghuo_shine.png.mcmeta"
+hash = "0760af241706af7514dae8cfc23dd69c64d9d3dc7e6960bc3a06054f08504746"
 
 [[files]]
 file = "kubejs/assets/egsf/textures/item/boss_medal_astral.png"
@@ -7354,7 +7418,7 @@ hash = "40d91cc099a72285f29a2f70b2a002d5a11f6b5b9b9ca917fdadfffc4124526b"
 
 [[files]]
 file = "kubejs/client_scripts/eg_star_codex.js"
-hash = "146b807622cb03bd712922c87c74d28464c1ebfb1e76a71e9258dd852d956c8d"
+hash = "83c6ee4c4a5b24d69a1c17dab50da6acdbb23645fc7507822d7fdc7af318cfae"
 
 [[files]]
 file = "kubejs/client_scripts/eg_star_mark.js"
@@ -9118,7 +9182,7 @@ hash = "dc282084b906187d79bcb4c6ffcaa3d76a37f78a45c8d6e1ae3ca2e0e73ea405"
 
 [[files]]
 file = "kubejs/server_scripts/eg_astral_tachi.js"
-hash = "14602ac7d13809dcc68ec22e96b04148456a91edbf9788fef7bab6f464cdeb9a"
+hash = "69bd473499ceeaa4e4493bdd0265db54b9e8176b616c1fdca9aace0245f700a9"
 
 [[files]]
 file = "kubejs/server_scripts/eg_astral_tachi_moves.js"

@@ -35,14 +35,9 @@ const AG_TIRED = 30           // ticks before stamina comes back after a guard
 // Raised again within this many ticks of a guard that met nothing: no perfect one, or tapping the button would always be one
 const AG_AGAIN = 20
 
-// the tide for 望舒, the channels of Mars for 熒惑, stars and a far glow for 星漢
-const AG_TIDE = '{glowing:1b,layers:[{design:"customglint:textures/glint/tide.png",colors:[I;-10690074,-2099457],speed:0.3f,interpolate:1b,scale:1.0f,simultaneous:0b},{design:"customglint:textures/glint/sheen.png",colors:[I;-6309688],speed:0.4f,interpolate:1b,scale:1.0f,simultaneous:0b}]}'
-const AG_GLINT = {
-  1: AG_TIDE,
-  2: AG_TIDE,
-  3: '{glowing:1b,layers:[{design:"customglint:textures/glint/vein.png",colors:[I;-50373,-30116],speed:0.4f,interpolate:1b,scale:1.0f,simultaneous:0b}]}',
-  4: '{glowing:1b,layers:[{design:"customglint:textures/glint/sparkle.png",colors:[I;-2300161,-7362305],speed:0.3f,interpolate:1b,scale:1.0f,simultaneous:0b},{design:"customglint:textures/glint/aurora.png",colors:[I;-12959792,-8768040],speed:0.3f,interpolate:1b,scale:1.0f,simultaneous:0b}]}'
-}
+// The light on the blades is in their models (scripts/art/build_astral_tachi.py). This one is black, and adds nothing: with
+// it an enchanted tachi does not get the violet shine of vanilla over its line of energy.
+const AG_QUIET = '{glowing:0b,layers:[{design:"customglint:textures/glint/sheen.png",colors:[I;-16777216],speed:0.1f,interpolate:0b,scale:1.0f,simultaneous:0b}]}'
 
 const agStates = {}
 let agRuled = false
@@ -55,8 +50,8 @@ function agStateOf(player) {
 
 function agShine(stack) {
   const nbt = stack.getNbt()
-  if (nbt && nbt.contains('customglint')) return
-  stack.getOrCreateTag().merge(AG_TAGS.parseTag('{customglint:' + AG_GLINT[global.EG_ASTRAL_TIER(stack)] + '}'))
+  if (nbt && nbt.contains('customglint') && !nbt.getCompound('customglint').getBoolean('glowing')) return
+  stack.getOrCreateTag().put('customglint', AG_TAGS.parseTag(AG_QUIET))           // also over the one it had before 2027-01-03
 }
 
 function agGuards(patch) {
