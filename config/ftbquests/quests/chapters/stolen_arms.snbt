@@ -24,7 +24,7 @@
 		y: -3.4d
 	}, {
 		dependencies: ["5B00000000000001"]
-		description: ["前三波是搶匪、弩手，和跟著叛逃的術士。最後出來的是提洛斯，很久以前開門放敵人進來的那位。當年的審問紀錄只有一句話：他說有人在敲門。牠會揮鐮刀、撒一地火焰匕首，還會叫騎士出來幫忙；血掉到一半會放一次大招，離遠一點。", "", "討伐令找討伐課長申請，10 枚星輝幣一張，照申請當下、隊伍在線的人數發。打贏固定有一個第 5 章的戰備箱、一張特許券和一枚叛焰魂燼，人多的門給雙份。找平坦的空地開，附近沒人打牠的話，牠等一分多鐘就會自己走掉。", "", "叛焰魂燼 4 枚，老師傅就能打出一件：前鋒的變形神兵學會 &l殘月&r，一把會留印記、收割回血的鐮刀；銃士拿到一對 &l燼魂雙誓 · 叛焰&r；奧術師拿到 &l長夜守燈 · 歸魂&r，魂會飛過去替隊友擋傷害。", "", "&6討伐令找討伐課長，打造找老師傅。&r"]
+		description: ["前三波是搶匪、弩手，和跟著叛逃的術士。最後出來的是提洛斯，很久以前開門放敵人進來的那位。當年的審問紀錄只有一句話：他說有人在敲門。牠會揮鐮刀、撒一地火焰匕首，還會叫騎士出來幫忙；血掉到一半會放一次大招，離遠一點。", "", "討伐令找討伐課長申請，10 枚星輝幣一張，照申請當下、隊伍在線的人數發。打贏固定有一個第 5 章的戰備箱、一張特許券和一枚叛焰魂燼，人多的門給雙份。找平坦的空地開，附近沒人打牠的話，牠等一分多鐘就會自己走掉。", "", "叛焰魂燼 4 枚，老師傅就能打出一件：前鋒的變形神兵學會 &l殘月&r，一把會留印記、收割回血的鐮刀；銃士拿到一對 &l叛焰&r；奧術師拿到 &l長夜守燈&r，魂會飛過去替隊友擋傷害。", "", "&6討伐令找討伐課長，打造找老師傅。&r"]
 		icon: "egsf:arms_crate_ch5"
 		id: "5B00000000090000"
 		shape: "gear"
@@ -40,7 +40,7 @@
 		y: -1.4d
 	}, {
 		dependencies: ["5B00000000000001", "6D10000000000015"]
-		description: ["搶匪把剩下的箱子藏得很好，可惜藏在一頭吃鐵的東西旁邊。徘徊者會用碎肉鋸橫掃，也會掃雷射、放追蹤飛彈。雷射扣的是最大生命的比例，血再厚都會痛，看到牠站定就躲。", "", "討伐令找討伐課長申請，15 枚星輝幣一張。打贏固定有一個第 6 章的戰備箱、一張特許券和一組徘徊者供彈機，四分之一機率多一枚稀有軍械碎片，人多的門給雙份。工程部想知道這東西是誰造的，目前沒有人答得出來。", "", "徘徊者供彈機 4 組，加上動力熔岩電池 8 個（奧術師不用），老師傅就能打出一件：前鋒的 &l落日&r，射爆裂箭的重弩；銃士的 &l熔獄機樞 · 轟鳴&r，一條彈鏈一百發；奧術師的 &l獸鳴哨衛 · 齊鳴&r，放在地上會自己射怪的砲台。", "", "&6討伐令找討伐課長，打造找老師傅。&r"]
+		description: ["搶匪把剩下的箱子藏得很好，可惜藏在一頭吃鐵的東西旁邊。徘徊者會用碎肉鋸橫掃，也會掃雷射、放追蹤飛彈。雷射扣的是最大生命的比例，血再厚都會痛，看到牠站定就躲。", "", "討伐令找討伐課長申請，15 枚星輝幣一張。打贏固定有一個第 6 章的戰備箱、一張特許券和一組徘徊者供彈機，四分之一機率多一枚稀有軍械碎片，人多的門給雙份。工程部想知道這東西是誰造的，目前沒有人答得出來。", "", "徘徊者供彈機 4 組，加上動力熔岩電池 8 個（奧術師不用），老師傅就能打出一件：前鋒的 &l落日&r，射爆裂箭的重弩；銃士的 &l熔獄&r，一條彈鏈一百發；奧術師的 &l獸鳴哨衛&r，放在地上會自己射怪的砲台。", "", "&6討伐令找討伐課長，打造找老師傅。&r"]
 		icon: "egsf:arms_crate_ch6"
 		id: "5B000000000A0000"
 		shape: "gear"
@@ -115,11 +115,11 @@
 		description: ["一手一把的衝鋒槍。只吃專屬的 .45 子彈，第一疊公會出，之後用子彈線改裝：六個 .45 彈殼、一小撮火藥加一塊靈魂沙，做十二發。刻得上星紋。"]
 		hide_dependency_lines: true
 		hide_until_deps_visible: true
-		icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:60,GunFireMode:"BURST",GunId:"egsf:dual_mac10",display:{Name:"{\"text\":\"\",\"italic\":false,\"extra\":[{\"text\":\"燼\",\"color\":\"#8B8A96\"},{\"text\":\"魂\",\"color\":\"#749CAA\"},{\"text\":\"雙\",\"color\":\"#5DAEBE\"},{\"text\":\"誓\",\"color\":\"#46C1D2\"},{\"text\":\" \",\"color\":\"#2FD3E6\"},{\"text\":\"·\",\"color\":\"#5DDEEC\"},{\"text\":\" \",\"color\":\"#8AE9F2\"},{\"text\":\"叛\",\"color\":\"#B8F4F9\"},{\"text\":\"焰\",\"color\":\"#E6FFFF\"}]}",Lore:["{\"text\":\"立過兩次誓，背叛過一次。\",\"color\":\"#2FD3E6\",\"italic\":true}","{\"text\":\"提洛斯倒下之後，火變成了青色，\",\"color\":\"gray\",\"italic\":true}","{\"text\":\"公會把它封進槍裡，免得它又去開誰家的門。\",\"color\":\"gray\",\"italic\":true}"]}}}
+		icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:60,GunFireMode:"BURST",GunId:"egsf:dual_mac10",display:{Name:"{\"text\":\"\",\"italic\":false,\"extra\":[{\"text\":\"叛\",\"color\":\"#8B8A96\"},{\"text\":\"焰\",\"color\":\"#E6FFFF\"}]}",Lore:["{\"text\":\"立過兩次誓，背叛過一次。\",\"color\":\"#2FD3E6\",\"italic\":true}","{\"text\":\"提洛斯倒下之後，火變成了青色，\",\"color\":\"gray\",\"italic\":true}","{\"text\":\"公會把它封進槍裡，免得它又去開誰家的門。\",\"color\":\"gray\",\"italic\":true}"]}}}
 		id: "5B00000000030000"
 		rewards: [{
 			id: "5B00000000030001"
-			item: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:60,GunFireMode:"BURST",GunId:"egsf:dual_mac10",display:{Name:"{\"text\":\"\",\"italic\":false,\"extra\":[{\"text\":\"燼\",\"color\":\"#8B8A96\"},{\"text\":\"魂\",\"color\":\"#749CAA\"},{\"text\":\"雙\",\"color\":\"#5DAEBE\"},{\"text\":\"誓\",\"color\":\"#46C1D2\"},{\"text\":\" \",\"color\":\"#2FD3E6\"},{\"text\":\"·\",\"color\":\"#5DDEEC\"},{\"text\":\" \",\"color\":\"#8AE9F2\"},{\"text\":\"叛\",\"color\":\"#B8F4F9\"},{\"text\":\"焰\",\"color\":\"#E6FFFF\"}]}",Lore:["{\"text\":\"立過兩次誓，背叛過一次。\",\"color\":\"#2FD3E6\",\"italic\":true}","{\"text\":\"提洛斯倒下之後，火變成了青色，\",\"color\":\"gray\",\"italic\":true}","{\"text\":\"公會把它封進槍裡，免得它又去開誰家的門。\",\"color\":\"gray\",\"italic\":true}"]}}}
+			item: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:60,GunFireMode:"BURST",GunId:"egsf:dual_mac10",display:{Name:"{\"text\":\"\",\"italic\":false,\"extra\":[{\"text\":\"叛\",\"color\":\"#8B8A96\"},{\"text\":\"焰\",\"color\":\"#E6FFFF\"}]}",Lore:["{\"text\":\"立過兩次誓，背叛過一次。\",\"color\":\"#2FD3E6\",\"italic\":true}","{\"text\":\"提洛斯倒下之後，火變成了青色，\",\"color\":\"gray\",\"italic\":true}","{\"text\":\"公會把它封進槍裡，免得它又去開誰家的門。\",\"color\":\"gray\",\"italic\":true}"]}}}
 			type: "item"
 		}, {
 			count: 60
@@ -142,7 +142,7 @@
 			title: "4 個叛焰魂燼"
 			type: "item"
 		}]
-		title: "燼魂雙誓 · 叛焰"
+		title: "叛焰"
 		x: -2.4d
 		y: 3.6d
 	}, {
@@ -150,11 +150,11 @@
 		description: ["一條彈鏈一百發，換彈要八秒，換之前先找人擋著。編號比公會還老。刻得上星紋。"]
 		hide_dependency_lines: true
 		hide_until_deps_visible: true
-		icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:100,GunFireMode:"AUTO",GunId:"egsf:mg3",display:{Name:"{\"text\":\"\",\"italic\":false,\"extra\":[{\"text\":\"熔\",\"color\":\"#D9A24A\"},{\"text\":\"獄\",\"color\":\"#E2943F\"},{\"text\":\"機\",\"color\":\"#EC8634\"},{\"text\":\"樞\",\"color\":\"#F6782A\"},{\"text\":\" \",\"color\":\"#FF6A1F\"},{\"text\":\"·\",\"color\":\"#EC591E\"},{\"text\":\" \",\"color\":\"#D9481C\"},{\"text\":\"轟\",\"color\":\"#C6371B\"},{\"text\":\"鳴\",\"color\":\"#B3261A\"}]}",Lore:["{\"text\":\"獄髓的熔岩還在裡面滾。\",\"color\":\"#FF6A1F\",\"italic\":true}","{\"text\":\"徘徊者背著它吞掉半座軍械庫，\",\"color\":\"gray\",\"italic\":true}","{\"text\":\"槍托上那三道爪痕是牠不肯放手時留的。\",\"color\":\"gray\",\"italic\":true}"]}}}
+		icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:100,GunFireMode:"AUTO",GunId:"egsf:mg3",display:{Name:"{\"text\":\"\",\"italic\":false,\"extra\":[{\"text\":\"熔\",\"color\":\"#D9A24A\"},{\"text\":\"獄\",\"color\":\"#B3261A\"}]}",Lore:["{\"text\":\"獄髓的熔岩還在裡面滾。\",\"color\":\"#FF6A1F\",\"italic\":true}","{\"text\":\"徘徊者背著它吞掉半座軍械庫，\",\"color\":\"gray\",\"italic\":true}","{\"text\":\"槍托上那三道爪痕是牠不肯放手時留的。\",\"color\":\"gray\",\"italic\":true}"]}}}
 		id: "5B00000000040000"
 		rewards: [{
 			id: "5B00000000040001"
-			item: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:100,GunFireMode:"AUTO",GunId:"egsf:mg3",display:{Name:"{\"text\":\"\",\"italic\":false,\"extra\":[{\"text\":\"熔\",\"color\":\"#D9A24A\"},{\"text\":\"獄\",\"color\":\"#E2943F\"},{\"text\":\"機\",\"color\":\"#EC8634\"},{\"text\":\"樞\",\"color\":\"#F6782A\"},{\"text\":\" \",\"color\":\"#FF6A1F\"},{\"text\":\"·\",\"color\":\"#EC591E\"},{\"text\":\" \",\"color\":\"#D9481C\"},{\"text\":\"轟\",\"color\":\"#C6371B\"},{\"text\":\"鳴\",\"color\":\"#B3261A\"}]}",Lore:["{\"text\":\"獄髓的熔岩還在裡面滾。\",\"color\":\"#FF6A1F\",\"italic\":true}","{\"text\":\"徘徊者背著它吞掉半座軍械庫，\",\"color\":\"gray\",\"italic\":true}","{\"text\":\"槍托上那三道爪痕是牠不肯放手時留的。\",\"color\":\"gray\",\"italic\":true}"]}}}
+			item: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunCurrentAmmoCount:100,GunFireMode:"AUTO",GunId:"egsf:mg3",display:{Name:"{\"text\":\"\",\"italic\":false,\"extra\":[{\"text\":\"熔\",\"color\":\"#D9A24A\"},{\"text\":\"獄\",\"color\":\"#B3261A\"}]}",Lore:["{\"text\":\"獄髓的熔岩還在裡面滾。\",\"color\":\"#FF6A1F\",\"italic\":true}","{\"text\":\"徘徊者背著它吞掉半座軍械庫，\",\"color\":\"gray\",\"italic\":true}","{\"text\":\"槍托上那三道爪痕是牠不肯放手時留的。\",\"color\":\"gray\",\"italic\":true}"]}}}
 			type: "item"
 		}, {
 			count: 48
@@ -184,7 +184,7 @@
 			title: "8 個動力熔岩電池"
 			type: "item"
 		}]
-		title: "熔獄機樞 · 轟鳴"
+		title: "熔獄"
 		x: -0.8d
 		y: 3.6d
 	}, {
@@ -214,7 +214,7 @@
 			title: "4 個叛焰魂燼"
 			type: "item"
 		}]
-		title: "長夜守燈 · 歸魂"
+		title: "長夜守燈"
 		x: 0.8d
 		y: 3.6d
 	}, {
@@ -244,7 +244,7 @@
 			title: "4 個徘徊者供彈機"
 			type: "item"
 		}]
-		title: "獸鳴哨衛 · 齊鳴"
+		title: "獸鳴哨衛"
 		x: 2.4d
 		y: 3.6d
 	}, {

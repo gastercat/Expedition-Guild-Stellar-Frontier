@@ -411,7 +411,7 @@
 							AmmoId: "tacz:9mm"
 						}
 					}
-					title: "銃士：9mm 60 發（啟程、疾風）"
+					title: "銃士：9mm 60 發（制式手槍、衝鋒槍）"
 					type: "item"
 				}, {
 					count: 18
@@ -423,7 +423,7 @@
 							AmmoId: "tacz:12g"
 						}
 					}
-					title: "銃士：12 鉛徑 18 發（震鳴）"
+					title: "銃士：12 鉛徑 18 發（制式霰彈槍）"
 					type: "item"
 				}, {
 					count: 45
@@ -682,7 +682,7 @@
 		y: 1.5d
 	}, {
 		dependencies: ["3A00000000000023", "4F00000000000426"]
-		description: ["打完 Naga，奧術院承認你不是只會唸書的學徒了。把啟明放上升級儀式台，換一根 &l星律&r：法術強度一樣 +10%，另外詠唱時間和冷卻都 -10%，連發的時候差很多。再放 2 個金錠，杖頭那兩圈金環不是免費的。", "", "&6交舊換新在儀式台：點升級儀式台，挑一件，它會列出材料還差什麼。東西帶在自己身上。&r", "隊上每個奧術師都要各自換一次。"]
+		description: ["打完 Naga，奧術院承認你不是只會唸書的學徒了。把星律放上升級儀式台，升到 &lD 級&r：法術強度一樣 +10%，另外詠唱時間和冷卻都 -10%，連發的時候差很多。再放 2 個金錠，杖頭那兩圈金環不是免費的。", "", "&6交舊換新在儀式台：點升級儀式台，挑一件，它會列出材料還差什麼。東西帶在自己身上。&r", "隊上每個奧術師都要各自換一次。"]
 		icon: "egsf:star_law_staff"
 		id: "4F00000000000427"
 		shape: "circle"
@@ -690,10 +690,10 @@
 		tasks: [{
 			id: "4F00000000010427"
 			stage: "eg.forged.staff_ch3"
-			title: "星律"
+			title: "星律 D"
 			type: "gamestage"
 		}]
-		title: "奧術院：星律"
+		title: "奧術院：星律 D"
 		x: 12.0d
 		y: 1.2d
 	}, {
@@ -736,7 +736,7 @@
 					elevate_perms: true
 					icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunId:"egsf:resound"}}
 					id: "6E00000000000569"
-					title: "銃士：突擊服與震鳴"
+					title: "銃士：突擊服與公會制式霰彈槍"
 					type: "command"
 				}, {
 					auto: "disabled"
@@ -744,7 +744,7 @@
 					elevate_perms: true
 					icon: "egsf:star_law_staff"
 					id: "6E0000000000056B"
-					title: "奧術師：祭司袍、星律與捲軸"
+					title: "奧術師：祭司袍、星律 D 與捲軸"
 					type: "command"
 				}]
 			}

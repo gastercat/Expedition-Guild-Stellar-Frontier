@@ -7,9 +7,9 @@ execute store result score @s eg_qm run clear @s iceandfire:dragonsteel_ice_ingo
 execute store result score @s eg_qm2 run clear @s egsf:corona_ice_staff 0
 execute if score @s eg_qm matches 2.. if score @s eg_qm2 matches 1.. run scoreboard players set @s eg_qm_ok 1
 execute if score @s eg_qm matches ..1 run tellraw @s {"text":"[鍛造部] 冰龍鋼要 2 錠，你身上不夠，什麼都沒收。","color":"red"}
-execute if score @s eg_qm matches 2.. if score @s eg_qm_ok matches 0 run tellraw @s {"text":"[鍛造部] 你身上沒有凝天，什麼都沒收。","color":"red"}
+execute if score @s eg_qm matches 2.. if score @s eg_qm_ok matches 0 run tellraw @s {"text":"[鍛造部] 你身上沒有星律 · 霜 C，什麼都沒收。","color":"red"}
 execute if score @s eg_qm_ok matches 1 run egsf_refund_gems egsf:corona_ice_staff
 execute if score @s eg_qm_ok matches 1 run clear @s egsf:corona_ice_staff 1
 execute if score @s eg_qm_ok matches 1 run clear @s iceandfire:dragonsteel_ice_ingot 2
 execute if score @s eg_qm_ok matches 1 run give @s egsf:ice_dragonsteel_staff
-execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[鍛造部] 霜淵聖諭 · 凜冬 打好了。杖頭摸起來會黏手，那是霜，不是我們沒洗乾淨。","color":"aqua"}
+execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[鍛造部] 星律 · 霜 C★ 打好了。杖頭摸起來會黏手，那是霜，不是我們沒洗乾淨。","color":"aqua"}

@@ -10,4 +10,4 @@ execute if score @s eg_qm_ok matches 1 run give @s lrarmor:medical_chestplate
 execute if score @s eg_qm_ok matches 1 run give @s lrarmor:medical_leggings
 execute if score @s eg_qm_ok matches 1 run give @s lrarmor:medical_boots
 execute if score @s eg_qm_ok matches 1 run give @s tacz:modern_kinetic_gun{GunCurrentAmmoCount:0,GunFireMode:"BURST",GunId:"egsf:vigil"}
-execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：銃士：醫護服與 守望。","color":"gold"}
+execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：銃士：醫護服與公會制式步槍。","color":"gold"}

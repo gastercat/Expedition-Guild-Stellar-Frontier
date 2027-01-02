@@ -33,36 +33,12 @@
 // the arm is raised (StaffArmPose) and right-click casts the selected spell,
 // as with the Ch2-4 staves. setTier takes the attributes; modifyAttribute only
 // works on KubeJS's own BasicItemJS. So does formattedDisplayName, so the name
-// comes from the lang files and kubejs/client_scripts/eg_staff_names.js puts
-// the gradient back in the tooltip. Source: irons_spells_js 6.5-3.16-r3,
+// comes from the lang files and kubejs/client_scripts/eg_weapon_names.js puts
+// the colours back in the tooltip. Source: irons_spells_js 6.5-3.16-r3,
 // CustomStaff$Builder, javap. setEnchantmentValue(0): the enchanting table
 // keeps refusing it, as before (the builder's default is 20).
 
 const FROST_STAFF_ID = 'egsf:ice_dragonsteel_staff'
-const FROST_STAFF_NAME = '霜淵聖諭 · 凜冬'
-const FROST_STAFF_BLUE = [95, 211, 255]    // 冰龍鋼藍 #5FD3FF
-const FROST_STAFF_WHITE = [242, 251, 255]  // 霜白 #F2FBFF
-
-// Colours as RGB numbers: a colour string built in JS comes out #000000
-// (eg_corona_staff.js, probe 2026-12-08).
-function frostStaffRgb(rgb) {
-  const c = rgb.map(v => Math.max(0, Math.min(255, Math.round(v))))
-  return c[0] * 65536 + c[1] * 256 + c[2]
-}
-
-function frostStaffName() {
-  const chars = FROST_STAFF_NAME.split('')
-  const last = chars.length - 1
-  const parts = chars.map((ch, i) => {
-    const t = last > 0 ? i / last : 0
-    const rgb = FROST_STAFF_BLUE.map((b, k) => b + (FROST_STAFF_WHITE[k] - b) * t)
-    return { text: ch, color: frostStaffRgb(rgb) }
-  })
-  return Text.of({ text: '', italic: false, extra: parts })
-}
-
-global.EG_STAFF_NAMES = global.EG_STAFF_NAMES || {}
-global.EG_STAFF_NAMES[FROST_STAFF_ID] = frostStaffName()
 
 StartupEvents.registry('item', event => {
   event.create(FROST_STAFF_ID, 'irons_spells_js:staff')

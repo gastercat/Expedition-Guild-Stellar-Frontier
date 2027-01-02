@@ -11,4 +11,4 @@ execute if score @s eg_qm_ok matches 1 run createScroll irons_spellbooks:heal 1
 execute if score @s eg_qm_ok matches 1 run createScroll irons_spellbooks:slow 1
 execute if score @s eg_qm_ok matches 1 run createScroll irons_spellbooks:magic_missile 1
 execute if score @s eg_qm_ok matches 1 run createScroll egsf:elemental_surge 1
-execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：奧術師：初光、法術書與起始捲軸。","color":"gold"}
+execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：奧術師：星律 E、法術書與起始捲軸。","color":"gold"}

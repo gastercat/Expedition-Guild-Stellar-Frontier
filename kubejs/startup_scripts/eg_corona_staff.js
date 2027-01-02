@@ -36,38 +36,12 @@
 // the arm is raised (StaffArmPose) and right-click casts the selected spell,
 // as with the Ch2-4 staves. setTier takes the attributes; modifyAttribute only
 // works on KubeJS's own BasicItemJS. So does formattedDisplayName, so the name
-// comes from the lang files and kubejs/client_scripts/eg_staff_names.js puts
-// the gradient back in the tooltip. Source: irons_spells_js 6.5-3.16-r3,
+// comes from the lang files and kubejs/client_scripts/eg_weapon_names.js puts
+// the colours back in the tooltip. Source: irons_spells_js 6.5-3.16-r3,
 // CustomStaff$Builder, javap. setEnchantmentValue(0): the enchanting table
 // keeps refusing it, as before (the builder's default is 20).
 
 const CORONA_ID = 'egsf:corona_judgment'
-const CORONA_NAME = '日冕聖裁 · 焚天'
-const CORONA_GOLD = [255, 213, 74]    // 烈陽金 #FFD54A
-const CORONA_RED = [232, 58, 30]     // 熾焰紅 #E83A1E
-
-// Colours are passed as RGB numbers. A colour string built in JS (string
-// concatenation, a Rhino ConsString) came out #000000 in a probe on the local
-// server (2026-12-08); a literal '#ffd54a' or a number both work.
-function coronaRgb(rgb) {
-  const c = rgb.map(v => Math.max(0, Math.min(255, Math.round(v))))
-  return c[0] * 65536 + c[1] * 256 + c[2]
-}
-
-// One text part per character, coloured along the gradient. Spaces and the
-// separator still take a step so the gradient stays even.
-function coronaGradientName() {
-  const chars = CORONA_NAME.split('')
-  const parts = chars.map((ch, i) => {
-    const t = chars.length > 1 ? i / (chars.length - 1) : 0
-    const rgb = CORONA_GOLD.map((g, k) => g + (CORONA_RED[k] - g) * t)
-    return { text: ch, color: coronaRgb(rgb) }
-  })
-  return Text.of({ text: '', italic: false, extra: parts })
-}
-
-global.EG_STAFF_NAMES = global.EG_STAFF_NAMES || {}
-global.EG_STAFF_NAMES[CORONA_ID] = coronaGradientName()
 
 StartupEvents.registry('item', event => {
   event.create(CORONA_ID, 'irons_spells_js:staff')

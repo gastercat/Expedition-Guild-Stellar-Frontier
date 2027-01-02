@@ -7,9 +7,9 @@ execute store result score @s eg_qm run clear @s iceandfire:dragonbone 0
 execute store result score @s eg_qm2 run clear @s egsf:ice_law_staff 0
 execute if score @s eg_qm matches 8.. if score @s eg_qm2 matches 1.. run scoreboard players set @s eg_qm_ok 1
 execute if score @s eg_qm matches ..7 run tellraw @s {"text":"[鍛造部] 龍骨要 8 根，你身上不夠，什麼都沒收。","color":"red"}
-execute if score @s eg_qm matches 8.. if score @s eg_qm_ok matches 0 run tellraw @s {"text":"[鍛造部] 你身上沒有霜律，什麼都沒收。","color":"red"}
+execute if score @s eg_qm matches 8.. if score @s eg_qm_ok matches 0 run tellraw @s {"text":"[鍛造部] 你身上沒有星律 · 霜 D★，什麼都沒收。","color":"red"}
 execute if score @s eg_qm_ok matches 1 run egsf_refund_gems egsf:ice_law_staff
 execute if score @s eg_qm_ok matches 1 run clear @s egsf:ice_law_staff 1
 execute if score @s eg_qm_ok matches 1 run clear @s iceandfire:dragonbone 8
 execute if score @s eg_qm_ok matches 1 run give @s egsf:corona_ice_staff
-execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[鍛造部] 凝天 打好了。龍骨中間那層冰不會化，但請不要舔。","color":"aqua"}
+execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[鍛造部] 星律 · 霜 C 打好了。龍骨中間那層冰不會化，但請不要舔。","color":"aqua"}

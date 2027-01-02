@@ -14,4 +14,4 @@ execute if score @s eg_qm_ok matches 1 run give @s irons_spellbooks:diamond_spel
 execute if score @s eg_qm_ok matches 1 run createScroll irons_spellbooks:lightning_lance 1
 execute if score @s eg_qm_ok matches 1 run createScroll irons_spellbooks:cone_of_cold 1
 execute if score @s eg_qm_ok matches 1 run createScroll irons_spellbooks:fortify 1
-execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：奧術師：火系法袍與炎律。","color":"gold"}
+execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：奧術師：火系法袍與星律 · 炎 D★。","color":"gold"}

@@ -12,4 +12,4 @@ execute if score @s eg_qm_ok matches 1 run give @s irons_spellbooks:electromance
 execute if score @s eg_qm_ok matches 1 run give @s irons_spellbooks:dragonskin_spell_book
 execute if score @s eg_qm_ok matches 1 run give @s egsf:corona_thunder_staff
 execute if score @s eg_qm_ok matches 1 run createScroll irons_spellbooks:thunderstorm 5
-execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：奧術師：雷系法袍與裂天。","color":"gold"}
+execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：奧術師：雷系法袍與星律 · 雷 C。","color":"gold"}

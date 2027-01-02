@@ -7,4 +7,4 @@ execute unless entity @s[tag=eg.class.gunner] run tellraw @s {"text":"[軍需處
 execute if entity @s[tag=eg.class.gunner] run function egsf:quartermaster/pay/ch1
 execute if score @s eg_qm_ok matches 1 run give @s tacz:modern_kinetic_gun{GunId:"egsf:setting_out",GunFireMode:"SEMI",GunCurrentAmmoCount:0}
 execute if score @s eg_qm_ok matches 1 run give @s tacz:ammo{AmmoId:"tacz:9mm"} 60
-execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：銃士：啟程。","color":"gold"}
+execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：銃士：公會制式手槍。","color":"gold"}

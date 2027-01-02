@@ -13,7 +13,7 @@ execute if score @s eg_qm matches 2.. if score @s eg_qm_ok matches 0 if entity @
 execute if score @s eg_qm matches 1.. if score @s eg_qm_ok matches 0 if entity @s[nbt={Inventory:[{id:"tacz:modern_kinetic_gun",tag:{GunId:"egsf:thunder_marksman"}}]}] run scoreboard players set @s eg_qm_ok 11
 execute if score @s eg_qm matches 1.. if score @s eg_qm_ok matches 0 if entity @s[nbt={Inventory:[{id:"iceandfire:dragonbone_bow",tag:{EgGear:"thunder_bow"}}]}] run scoreboard players set @s eg_qm_ok 12
 execute if score @s eg_qm matches 0 run tellraw @s {"text":"[鍛造部] 雷龍鋼一錠都沒有，什麼都沒收。","color":"red"}
-execute if score @s eg_qm matches 1.. if score @s eg_qm_ok matches 0 run tellraw @s {"text":"[鍛造部] 要升級得帶守望（舊的 M16A4 也可以）和 2 錠雷龍鋼；要換線得帶紫電神諭 · 天罰或紫電神諭 · 雷弦和 1 錠雷龍鋼。條件不夠，什麼都沒收。","color":"red"}
+execute if score @s eg_qm matches 1.. if score @s eg_qm_ok matches 0 run tellraw @s {"text":"[鍛造部] 要升級得帶公會制式步槍（舊的 M16A4 也可以）和 2 錠雷龍鋼；要換線得帶紫電 · 狙擊槍或紫電 · 弓和 1 錠雷龍鋼。條件不夠，什麼都沒收。","color":"red"}
 execute if score @s eg_qm_ok matches 1 run egsf_refund_gems tacz:modern_kinetic_gun{GunId:"tacz:m16a4"}
 execute if score @s eg_qm_ok matches 1 run clear @s tacz:modern_kinetic_gun{GunId:"tacz:m16a4"} 1
 execute if score @s eg_qm_ok matches 2 run egsf_refund_gems tacz:modern_kinetic_gun{GunId:"egsf:vigil"}
@@ -23,5 +23,5 @@ execute if score @s eg_qm_ok matches 11 run egsf_refund_gems tacz:modern_kinetic
 execute if score @s eg_qm_ok matches 11 run clear @s tacz:modern_kinetic_gun{GunId:"egsf:thunder_marksman"} 1
 execute if score @s eg_qm_ok matches 12 run clear @s iceandfire:dragonbone_bow{EgGear:"thunder_bow"} 1
 execute if score @s eg_qm_ok matches 11..12 run clear @s iceandfire:dragonsteel_lightning_ingot 1
-execute if score @s eg_qm_ok matches 1.. run give @s tacz:modern_kinetic_gun{GunCurrentAmmoCount:0,GunFireMode:"AUTO",GunId:"egsf:thunder_assault",display:{Name:'{"text":"","italic":false,"extra":[{"text":"紫","color":"#7A35F0"},{"text":"電","color":"#8E49F6"},{"text":"神","color":"#A25EFB"},{"text":"諭","color":"#B674FF"},{"text":" ","color":"#C690FF"},{"text":"·","color":"#D7ABFF"},{"text":" ","color":"#E4C3FF"},{"text":"霆","color":"#EFDAFF"},{"text":"鳴","color":"#FAF0FF"}]}',Lore:['{"text":"槍身一直在放電，停不下來。","color":"light_purple","italic":true}','{"text":"雷龍的心當電池，龍鱗包住握把，","color":"gray","italic":true}','{"text":"打中的東西會把電傳給旁邊的倒楣鬼。","color":"gray","italic":true}']}}
-execute if score @s eg_qm_ok matches 1.. run tellraw @s {"text":"[鍛造部] 紫電神諭 · 霆鳴 打好了。握把有點麻是正常的，習慣就好。","color":"aqua"}
+execute if score @s eg_qm_ok matches 1.. run give @s tacz:modern_kinetic_gun{GunCurrentAmmoCount:0,GunFireMode:"AUTO",GunId:"egsf:thunder_assault",display:{Name:'{"text":"","italic":false,"extra":[{"text":"紫","color":"#7A35F0"},{"text":"電","color":"#9550F8"},{"text":" ","color":"#AF6DFE"},{"text":"·","color":"#C690FF"},{"text":" ","color":"#DBB3FF"},{"text":"步","color":"#EBD2FF"},{"text":"槍","color":"#FAF0FF"},{"text":" C","color":"#FFD166"},{"text":"★","color":"#FFFFFF"}]}',Lore:['{"text":"槍身一直在放電，停不下來。","color":"light_purple","italic":true}','{"text":"雷龍的心當電池，龍鱗包住握把，","color":"gray","italic":true}','{"text":"打中的東西會把電傳給旁邊的倒楣鬼。","color":"gray","italic":true}']}}
+execute if score @s eg_qm_ok matches 1.. run tellraw @s {"text":"[鍛造部] 紫電 · 步槍 打好了。握把有點麻是正常的，習慣就好。","color":"aqua"}

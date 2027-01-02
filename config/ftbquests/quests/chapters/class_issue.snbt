@@ -223,7 +223,7 @@
 			title: "由澪發"
 			type: "checkmark"
 		}]
-		title: "震鳴與突擊服"
+		title: "公會制式霰彈槍與突擊服"
 		x: 3.0d
 		y: 0.0d
 	}, {
@@ -397,7 +397,7 @@
 		y: 0.0d
 	}, {
 		dependencies: ["4F00000000000320", "3A00000000000025"]
-		description: ["星律一根。"]
+		description: ["星律 D 一根。"]
 		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: "egsf:star_law_staff"
@@ -414,7 +414,7 @@
 			title: "由澪發"
 			type: "checkmark"
 		}]
-		title: "星律"
+		title: "星律 D"
 		x: 0.0d
 		y: 1.5d
 	}, {
@@ -547,7 +547,7 @@
 			title: "由澪發"
 			type: "checkmark"
 		}]
-		title: "守望與醫護服"
+		title: "公會制式步槍與醫護服"
 		x: 4.5d
 		y: 1.5d
 	}, {
@@ -743,7 +743,7 @@
 		y: 3.0d
 	}, {
 		dependencies: ["4F00000000000320", "4A00000000000063"]
-		description: ["炎律一根。"]
+		description: ["星律 · 炎一根。"]
 		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: "egsf:fire_law_staff"
@@ -760,12 +760,12 @@
 			title: "由澪發"
 			type: "checkmark"
 		}]
-		title: "炎律"
+		title: "星律 · 炎"
 		x: 1.5d
 		y: 3.0d
 	}, {
 		dependencies: ["4F00000000000320", "4A00000000000064"]
-		description: ["霜律一根。"]
+		description: ["星律 · 霜一根。"]
 		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: "egsf:ice_law_staff"
@@ -782,12 +782,12 @@
 			title: "由澪發"
 			type: "checkmark"
 		}]
-		title: "霜律"
+		title: "星律 · 霜"
 		x: 3.0d
 		y: 3.0d
 	}, {
 		dependencies: ["4F00000000000320", "4A00000000000065"]
-		description: ["雷律一根。"]
+		description: ["星律 · 雷一根。"]
 		hide_dependency_lines: true
 		hide_until_deps_visible: true
 		icon: "egsf:thunder_law_staff"
@@ -804,7 +804,7 @@
 			title: "由澪發"
 			type: "checkmark"
 		}]
-		title: "雷律"
+		title: "星律 · 雷"
 		x: 4.5d
 		y: 3.0d
 	}, {
@@ -1095,7 +1095,7 @@
 			consume_items: true
 			id: "6E00000000000545"
 			item: "egsf:daystar_staff"
-			title: "交出啟明"
+			title: "交出星律 E★"
 			type: "item"
 		}, {
 			consume_items: true
@@ -1105,7 +1105,7 @@
 			title: "交出 2 個金錠"
 			type: "item"
 		}]
-		title: "奧術院：星律"
+		title: "奧術院：星律 D"
 		x: 0.0d
 		y: 9.0d
 	}, {
@@ -1131,7 +1131,7 @@
 			consume_items: true
 			id: "6E0000000000054A"
 			item: "egsf:star_law_staff"
-			title: "交出星律"
+			title: "交出星律 D"
 			type: "item"
 		}, {
 			consume_items: true
@@ -1141,7 +1141,7 @@
 			title: "交出 4 個裂隙通量"
 			type: "item"
 		}]
-		title: "奧術院：炎律"
+		title: "奧術院：星律 · 炎"
 		x: 1.5d
 		y: 9.0d
 	}, {
@@ -1167,7 +1167,7 @@
 			consume_items: true
 			id: "6E0000000000054F"
 			item: "egsf:star_law_staff"
-			title: "交出星律"
+			title: "交出星律 D"
 			type: "item"
 		}, {
 			consume_items: true
@@ -1177,7 +1177,7 @@
 			title: "交出 4 個裂隙通量"
 			type: "item"
 		}]
-		title: "奧術院：霜律"
+		title: "奧術院：星律 · 霜"
 		x: 3.0d
 		y: 9.0d
 	}, {
@@ -1203,7 +1203,7 @@
 			consume_items: true
 			id: "6E00000000000554"
 			item: "egsf:star_law_staff"
-			title: "交出星律"
+			title: "交出星律 D"
 			type: "item"
 		}, {
 			consume_items: true
@@ -1213,7 +1213,7 @@
 			title: "交出 4 個裂隙通量"
 			type: "item"
 		}]
-		title: "奧術院：雷律"
+		title: "奧術院：星律 · 雷"
 		x: 4.5d
 		y: 9.0d
 	}]

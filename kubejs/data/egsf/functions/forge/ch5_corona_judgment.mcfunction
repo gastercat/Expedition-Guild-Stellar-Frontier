@@ -7,9 +7,9 @@ execute store result score @s eg_qm run clear @s iceandfire:dragonbone 0
 execute store result score @s eg_qm2 run clear @s egsf:fire_law_staff 0
 execute if score @s eg_qm matches 8.. if score @s eg_qm2 matches 1.. run scoreboard players set @s eg_qm_ok 1
 execute if score @s eg_qm matches ..7 run tellraw @s {"text":"[鍛造部] 龍骨要 8 根，你身上不夠，什麼都沒收。","color":"red"}
-execute if score @s eg_qm matches 8.. if score @s eg_qm_ok matches 0 run tellraw @s {"text":"[鍛造部] 你身上沒有炎律，什麼都沒收。","color":"red"}
+execute if score @s eg_qm matches 8.. if score @s eg_qm_ok matches 0 run tellraw @s {"text":"[鍛造部] 你身上沒有星律 · 炎 D★，什麼都沒收。","color":"red"}
 execute if score @s eg_qm_ok matches 1 run egsf_refund_gems egsf:fire_law_staff
 execute if score @s eg_qm_ok matches 1 run clear @s egsf:fire_law_staff 1
 execute if score @s eg_qm_ok matches 1 run clear @s iceandfire:dragonbone 8
 execute if score @s eg_qm_ok matches 1 run give @s egsf:corona_judgment
-execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[鍛造部] 日冕聖裁 · 焚天 打好了。杖頭那團火是裝飾，燙到不算公傷。","color":"gold"}
+execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[鍛造部] 星律 · 炎 C 打好了。杖頭那團火是裝飾，燙到不算公傷。","color":"gold"}

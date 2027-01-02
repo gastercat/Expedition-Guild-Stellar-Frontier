@@ -1,4 +1,5 @@
 {
+  "item.celestisynth.rainfall_serenity": "弧矢 · 弓 B",
   "creativetab.celestisynth_tab": "Celestisynth",
   "rarity.celestial.name": "天神",
   "attribute.celestisynth.celestial_damage": "天神武器傷害",
@@ -72,7 +73,7 @@
   "item.celestisynth.aquaflora.passive_desc_1": "每次施放技能，施放者獲得 3 秒的速度。",
   "item.celestisynth.aquaflora.skill_3.notice": "附近找不到目標。",
   "advancement.celestisynth.obtain_rainfall_serenity.title": "大氣層之外",
-  "advancement.celestisynth.obtain_rainfall_serenity.description": "取得謐靜星落",
+  "advancement.celestisynth.obtain_rainfall_serenity.description": "取得弧矢 · 弓",
   "item.celestisynth.rainfall_serenity.skill_3": "真．謐靜",
   "item.celestisynth.rainfall_serenity.condition_3": "發動：按住 SHIFT 右鍵",
   "item.celestisynth.rainfall_serenity.desc_3": "大幅提升速度，並啟動 5 秒的「真．隱形」。",
