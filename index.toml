@@ -4701,6 +4701,10 @@ file = "kubejs/assets/egsf/player_animation/triform_whirl.json"
 hash = "370dbc5d6fee890ca1464c5d9c1c9f4f5edf193c7dc4ad8a230b03d187709886"
 
 [[files]]
+file = "kubejs/assets/egsf/shine/yuheng.json"
+hash = "9d1e3902a98c1e16566a1c7534c9cb755b7ec35de2d7f3098610876eed74eedd"
+
+[[files]]
 file = "kubejs/assets/egsf/sounds.json"
 hash = "f85b146c1c89a7fbc6c22ffa300caabcdee2b2906e7fa43a7368655e1ac6a316"
 
@@ -7190,7 +7194,7 @@ hash = "dcd18bb0f4a87ef803b1394b72b1f1e22d2db9af5f75131815a89520f264d400"
 
 [[files]]
 file = "kubejs/client_scripts/eg_arcanist_staff_model.js"
-hash = "e23e9122a2accc91de5c52564026fbd500c53b808dc851d12944783897c1b27d"
+hash = "2a70945f531b871122a557bb6916b88571951b0ca4cc5eff6e0c9f72c18b4491"
 
 [[files]]
 file = "kubejs/client_scripts/eg_arcanist_staff_tooltip.js"
@@ -7435,6 +7439,10 @@ hash = "da6fb0c722489c12e4dd83779a375d16070472d32d3d632a017f96e96db133a6"
 [[files]]
 file = "kubejs/client_scripts/eg_weapon_names.js"
 hash = "8a2182555e527d0ab104e7943efbe4c1ad8470cf9f0d0b6c0b35df86f00ad16d"
+
+[[files]]
+file = "kubejs/client_scripts/eg_yuheng_shine.js"
+hash = "39a405bff083748f08d4f960f828fb7970f1d824b176f9d2a278906c6e1c67a1"
 
 [[files]]
 file = "kubejs/data/ad_astra/tags/fluids/tier_1_rocket_fuel.json"

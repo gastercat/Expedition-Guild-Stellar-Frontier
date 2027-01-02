@@ -159,6 +159,7 @@ function dsYuheng(at, st) {
   dsPart(at, 'yuheng', tone[0], null)
   if (!at.buffers.endBatch) return                              // a glowing outline
   at.buffers.endBatch()
+  ysShine(at.pose, DS_TONES[at.tone] ? at.tone : 'starfall', open)         // eg_yuheng_shine.js
   dsStarAt(at, 0, 60, (4.2 + 0.4 * Math.sin(Date.now() * 0.0021)) * (1 + 0.5 * st.fast), 0, tone[1])
   for (let i = 0; i < (at.stars || 0); i++) dsStarAt(at, DS_STARS[i][0], DS_STARS[i][1], 2, 1.2, tone[1])
 }
