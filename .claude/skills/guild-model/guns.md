@@ -68,12 +68,22 @@ python3 scripts/art/build_era_guns.py <daffas_arsenal jar> <helldivers zip> gale
 
 除了 `SKILL.md` 第 3 節，再加上：三級擴容彈匣、裝滿配件、裝上別支瞄具時原本的準星有沒有藏起來、換彈時彈匣跟著手走、側面（用 `item_display` 放在面前）。
 
-## 7. 光澤（Glint & Glamour）
+## 7. 會變形的槍
+
+範例是弧矢（`build_hushi_gun.py`、兩支 `eg_hushi.js`，2027-01-02）：切換開火模式時零件會動。
+
+- 模型在會動的零件前面放一個空骨骼，用 `setFunctionalRenderer` 掛上去；TaCZ 畫到它時讀得到是哪一把槍，再把後面的零件擺到定位。零件的角度與位移由產生器和 script 用同一組數字，產生器的 `check()` 檢查有沒有互相穿過。
+- **TaCZ 1.2.0 畫別人手上的槍時，用的是合成好的固定網格，不會問骨骼**，所以別人看不到變形。拿著這把槍的人要包在 `DisplayItemRenderContext.render` 裡重畫一次。
+- 瞄具倍率存在瞄具自己的 `ZoomNumber`；每種開火模式的傷害與射速用 `fire_mode_adjust`，是加上去的數字。
+- 測試時不要直接把手上的槍換成同一把的另一個模式，TaCZ 會沿用舊的數值。用切換鍵。
+- 從外面看時細線不到一個像素，LOD 模型的光線要加粗。
+
+## 8. 光澤（Glint & Glamour）
 
 TaCZ 自己畫槍，不看物品的光澤，NBT 寫 `customglint` 沒有用。霆鳴與天罰用 [`eg_thunder_glint.js`](../../../kubejs/client_scripts/eg_thunder_glint.js) 把槍身用光澤的畫法再畫一次。只畫槍管和深色槍身，光從槍口往槍托流；水晶、金邊、龍、握把、彈匣和槍托都不加，整把都有會像包了一層膜（Yoi 2026-12-28 決定）。要幫別的槍加：
 
 1. 產生器在槍身底下加一個空的骨骼 `egsf_glint`（`build_thunder_guns.py` 的 `finish`），並把要發光的零件放進 `egsf_body`（同一支的 `Thunder.carries`）。
-2. 把槍的 id 加進 `TG_GUNS`。
+2. 把槍的 id 加進 `TG_GUNS`，寫要畫哪些骨骼和顏色；每多一個骨骼就多花一點時間，能合併就合併。`far` 讓別人手上的也有。
 3. 花紋由 `currents()` 產生，左邊是槍口、可以左右上下接續；長度與速度在 `TG_FLOW`。
 
 花紋照位置貼上去，不照槍的貼圖座標，不然每個小面各自一塊，花紋會碎掉。小面是方形，斜邊以外是透明的貼圖，光澤不知道哪裡透明，所以要先照貼圖裁成一條一條，否則光會浮在槍外面。舊的槍也會有，不用重發。

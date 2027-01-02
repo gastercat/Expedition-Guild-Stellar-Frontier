@@ -21,7 +21,7 @@ const LQ_PROPS = Java.loadClass('net.minecraft.world.item.Item$Properties')
 const LQ_STATES = Java.loadClass('net.minecraft.world.level.block.state.properties.BlockStateProperties')
 global.EG_BATTERY = { id: 'egsf:mana_battery', holds: 1000 }
 global.EG_LUNAR_BOW = 'egsf:lunar_bow'
-global.EG_NO_POWDER = ['egsf:setting_sun', 'egsf:falling_star']
+global.EG_NO_POWDER = ['egsf:setting_sun', 'egsf:falling_star', 'egsf:hushi']
 global.EG_COLD_HERE = false
 const LQ_GUN = /GunId:"([^"]+)"/
 

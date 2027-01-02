@@ -70,6 +70,7 @@ ServerEvents.recipes(event => {
   removeAmmoWorkbench(event)
   HAND_LOADED.forEach(entry => addRounds(event, 'hand_loaded/' + entry[0], entry[1], entry[2], entry[3]))
   addConversionRounds(event)
+  addArcRounds(event)
   ammoDoubleCreateLine(event)
 })
 
@@ -100,6 +101,16 @@ function addConversionRounds(event) {
   // 5.45x39: a 5.56 casing necked down around a steel core (an iron nugget).
   addRounds(event, 'conversion/545x39', 'tacz:545x39', 12,
     sixOf({ item: 'createtaczauto:casing_556x_45mm' }).concat([TINY_GUNPOWDER, { tag: 'forge:nuggets/iron' }]))
+}
+
+// 弧光彈, what 弧矢 fires (Ch7, docs/design/12 §3): a cell of redstone in copper, no powder. It was to take redstone
+// itself; that filled the bag, and cells fit into an ammo box (Project Maintainer, 2027-01-02). By hand from ingots,
+// twice as many for the same copper from sheets out of a Create press. A slot holds 64, a minute of fire is about
+// 370. Numbers proposed 2027-01-02.
+function addArcRounds(event) {
+  const of = (item, n) => Array(n).fill(item)
+  addRounds(event, 'hand_loaded/arc_round', 'egsf:arc_round', 40, of(COPPER, 4).concat(of({ item: 'minecraft:redstone' }, 4)))
+  addRounds(event, 'line/arc_round', 'egsf:arc_round', 64, of({ item: 'create:copper_sheet' }, 3).concat(of({ item: 'minecraft:redstone' }, 3)))
 }
 
 // The Create line (Create: TaCZ Automation): casings + a tiny gunpowder pile ->

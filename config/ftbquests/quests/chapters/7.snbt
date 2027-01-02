@@ -946,6 +946,46 @@
 		x: 4.0d
 		y: -10.8d
 	}, {
+		dependencies: ["771000000000003B"]
+		description: ["槍匠把那塊黑色的金屬放在耳朵旁邊，聽了三天。第四天他說：「它不用火藥。」", "", "兩條路，&6選一條&r，都要在&6月球&r上連，照筆記做：", "", "&6弧矢&r：拿霆鳴或天罰去換。平常是步槍，&6切換開火模式&r它會自己伸長，變成狙擊槍。打得越熱，切過去的第一槍越痛。吃的是&6弧光彈&r，銅和紅石就做得出來，用 Create 壓過的銅板可以多一倍。槍上的配件會拆下來還你。", "", "&6謐靜&r：拿雷弦去換。沒有聲音，落下來的是星星。不想帶著走的時候，把它丟在地上，它會自己守在那裡。", "", "兩個都想要的話，石圈那邊還有一塊，它不介意再倒一次。", "", "槍匠要你轉告星音：火藥在外面打不響這件事，他想到辦法了，就是不要用火藥。"]
+		hide_dependency_lines: true
+		icon: "celestisynth:rainfall_serenity"
+		id: "771000000000003E"
+		rewards: [{
+			count: 2
+			id: "773000000000014C"
+			item: "egsf:repair_kit_astral"
+			type: "item"
+		}, {
+			id: "773000000000014D"
+			type: "xp_levels"
+			xp_levels: 15
+		}, {
+			auto: "enabled"
+			command: "give @s tacz:ammo{AmmoId:\"egsf:arc_round\"} 100"
+			elevate_perms: true
+			icon: "minecraft:redstone"
+			id: "773000000000014E"
+			title: "弧光彈 100 發"
+			type: "command"
+		}]
+		shape: "circle"
+		size: 0.9d
+		tasks: [{
+			id: "7720000000000145"
+			stage: "eg.class.gunner"
+			title: "公會認證：銃士"
+			type: "gamestage"
+		}, {
+			id: "7720000000000146"
+			stage: "eg.rite.gunner_ch7"
+			title: "連好弧矢或謐靜"
+			type: "gamestage"
+		}]
+		title: "軍械部：不用火藥"
+		x: 5.4d
+		y: -11.8d
+	}, {
 		dependencies: ["7710000000000012"]
 		description: ["藍圖加農炮帶上來了，然後打不出去。沒有空氣，火藥點不著。", "", "帶 1 個精密構件和 1 塊符文電路板去找工程部長，換一組&6列印套件&r。對著加農炮按右鍵，它就變成星際列印機：每個方塊 200 FE，一秒印二十塊，藍圖照舊放進去就好。", "", "工程部長說這叫接線，奧術院院長說這叫魔法。圖紙上兩個人都簽了名。"]
 		icon: "egsf:star_printer"

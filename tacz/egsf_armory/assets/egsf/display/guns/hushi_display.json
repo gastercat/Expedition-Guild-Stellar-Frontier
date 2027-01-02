@@ -1,0 +1,90 @@
+{
+  "model": "egsf:gun/hushi_geo",
+  "texture": "egsf:gun/uv/hushi",
+  "lod": {
+    "model": "egsf:gun/hushi_lod_geo",
+    "texture": "egsf:gun/uv/hushi_lod"
+  },
+  "hud": "egsf:gun/hud/hushi",
+  "slot": "egsf:gun/slot/hushi",
+  "animation": "egsf:hushi",
+  "use_default_animation": "rifle",
+  "third_person_animation": "default",
+  "state_machine": "egsf:hushi_state_machine",
+  "default_animation": "daffas_arsenal:daffas_default_2",
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.59,
+        0.59,
+        0.59
+      ],
+      "ground": [
+        0.59,
+        0.59,
+        0.59
+      ],
+      "fixed": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "muzzle_flash": {
+    "texture": "egsf:flash/gale",
+    "scale": 1.5
+  },
+  "iron_zoom": 1.5,
+  "zoom_model_fov": 60,
+  "sounds": {
+    "shoot": "egsf:hushi/shoot",
+    "shoot_3p": "egsf:hushi/shoot_3p",
+    "silence": "egsf:hushi/silence",
+    "silence_3p": "egsf:hushi/silence_3p",
+    "dry_fire": "tacz:dry_fire",
+    "fire_select": "egsf:hushi/change",
+    "head_hit": "tacz:head_hit",
+    "flesh_hit": "tacz:flesh_hit",
+    "kill": "tacz:kill",
+    "melee_push": "tacz:melee_stock/melee_stock_01",
+    "melee_stock": "tacz:melee_stock/melee_stock_03"
+  },
+  "offhand_show": {
+    "pos": [
+      0,
+      19,
+      4
+    ],
+    "rotate": [
+      0,
+      0,
+      60
+    ],
+    "scale": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "hotbar_show": {
+    "0": {
+      "pos": [
+        0,
+        19,
+        3
+      ],
+      "rotate": [
+        -180,
+        0,
+        120
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "enable_transparency": true
+}

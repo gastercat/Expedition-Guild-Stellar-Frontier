@@ -14,7 +14,7 @@
 | 同上兩個資料夾的 `keeper*`、`dean*`、`hunt*`、`appraiser*`，以及對應的 `scripts/art/build_npc_*.py` | 參考 ZipZipPipe 的角色設計 | **沒有授權，請不要取用** |
 | `kubejs/assets/egsf/textures/gui/daily/` 的「公會日常」漫畫 | 公會自製，但畫到上面兩列的角色（深雪、燈花、朔夜、眠雲、紫晶） | 照上面兩列：深雪要標示作者，其他幾位**沒有授權，請不要取用** |
 | `tacz/egsf_armory/` 裡的 `corona_decree*`、`thunder_*`、`mg3*`、`dual_mac10*` | Daffa's Arsenal（DaffaTheOne） | CC BY-NC 4.0 |
-| `tacz/egsf_armory/` 裡的 `setting_out*`、`gale*`、`vigil*`、`equipoise*`，以及 `resound_state_machine.lua` 與 `resound/silence*.ogg` | Daffa's Arsenal（DaffaTheOne） | CC BY-NC 4.0 |
+| `tacz/egsf_armory/` 裡的 `setting_out*`、`gale*`、`vigil*`、`equipoise*`、`hushi*`，以及 `resound_state_machine.lua` 與 `resound/silence*.ogg` | Daffa's Arsenal（DaffaTheOne） | CC BY-NC 4.0 |
 | `tacz/egsf_armory/` 裡的 `resound*`（狀態機與滅音槍聲除外） | Helldivers: Escalation of freedom（zeta1918） | CC BY-NC-SA 4.0 |
 | `tacz/egsf_armory/` 裡的 `setting_sun*` | Helldivers: Escalation of freedom（zeta1918） | CC BY-NC-SA 4.0 |
 | `kubejs/assets/lightmanscurrency/textures/gui/` | Lightman's Currency 的介面材質，由 `scripts/art/build_lc_gui.py` 改色 | Apache-2.0，[全文](kubejs/assets/lightmanscurrency/license_apache_2.0.txt) |

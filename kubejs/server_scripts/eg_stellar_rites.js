@@ -314,7 +314,7 @@ function rtNext(server, key, at, altar) {
 function rtGive(server, key, at, altar) {
   const id = altar.chart
   const base = rtStack(altar.items[altar.order[RT_CHARTS[id].base]])
-  const made = [RT_CHARTS[id].makes(base)].concat(RT_CHARTS[id].keeps ? [base] : [])
+  const made = [RT_CHARTS[id].makes(base)].concat(RT_CHARTS[id].keeps ? [base] : []).concat(RT_CHARTS[id].also ? RT_CHARTS[id].also(base) : [])
   const people = at.level.getPlayers().filter(player => altar.helped.indexOf(String(player.getStringUuid())) >= 0 && npcFar(player, at.x, at.y, at.z) < 1024)
   altar.items = []
   altar.done = false
@@ -333,6 +333,7 @@ function rtHasPage(player) { return player.getTags().contains(RT_KNOWN + 'page')
 
 function rtLearn(player, id) {
   player.addTag(RT_KNOWN + id)
+  if (RT_CHARTS[id].learns) player.addTag(RT_CHARTS[id].learns)
   const done = Object.keys(RT_CHARTS).filter(k => !RT_CHARTS[k].veiled && player.getTags().contains(RT_KNOWN + k)).length
   if (done < RT_WAKES || rtHasPage(player)) return
   player.addTag(RT_KNOWN + 'page')
