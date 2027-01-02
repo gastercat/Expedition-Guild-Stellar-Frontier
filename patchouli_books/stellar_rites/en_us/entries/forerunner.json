@@ -1,0 +1,22 @@
+{
+  "name": "星圖：先驅",
+  "icon": "egsf:wangshu_forerunner",
+  "category": "patchouli:rites",
+  "sortnum": 8,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "egsf:textures/gui/rites/forerunner.png"
+      ],
+      "border": false,
+      "text": "六顆星。外面是一圈鎧甲，中間那顆是它胸口的座位。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "要放的東西",
+      "text": "$(#5CE1E6)✦$() 望舒 1$(br)$(#5CE1E6)✦$() 凋零合金方塊 1（先驅者身上的）$(br)$(#5CE1E6)✦$() Desh 錠 4$(br2)只有打倒過先驅者的前鋒連得起來，而且要在$(thing)月球$()上。$(br2)望舒會$(thing)直接變成新的刀$()，附魔與名字都留著，磨損會修好。"
+    }
+  ]
+}

@@ -8,8 +8,8 @@
 //
 // AT_DAMAGE is added to the netherite tier's 4 and the hand's 1. The transforming weapon ends Chapter 6 at 43.5 a second;
 // plain cuts do about twice their attack a second, so these are 52, 58, 66 and 77 (proposed 2027-01-02). What the other moves are
-// worth: AM_WEIGHT in server_scripts/eg_astral_tachi_moves.js. 望舒 comes from the Stellar Rites
-// (eg_stellar_rites_list.js); for the rest egsf:creative/astral_tachi.
+// worth: AM_WEIGHT in server_scripts/eg_astral_tachi_moves.js. 望舒 and the
+// Forerunner come from the Stellar Rites (eg_stellar_rites_list.js); for the rest egsf:creative/astral_tachi.
 //
 // Sources: ItemEvents/StartupEvents as in eg_vanguard_forms_model.js; LivingAttackEvent with canceled events through
 // IEventBus#addListener(EventPriority, boolean, Class, Consumer) (forge 1.20.1-47.4.10, javap). Seen in game 2027-01-01.
