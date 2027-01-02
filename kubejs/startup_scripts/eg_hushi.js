@@ -8,13 +8,15 @@
 // - TaCZ 1.2.0 draws the gun of other players as one baked mesh, which cannot move. Inside DisplayItemRenderContext it
 //   draws the real model, so whoever holds this gun is drawn once more in there. Only them: the rest stays fast.
 //
+// It needs no powder: EG_NO_POWDER in eg_lost_power.js. Not added from here, as no file may count on another being
+// loaded before it: the order is another on Linux than on a Mac.
+//
 // Sources: GunFireSelectEvent, GunShootEvent, IGun, AttachmentItemDataAccessor, DisplayItemRenderContext,
 // ExternalGunItemVboRenderer#tryRender (tacz-forge-1.20.1-1.2.0-hotfix, javap), RenderLivingEvent.Pre (forge
 // 1.20.1-47.4.10). Probed on the local server with one player 2027-01-02; two players were not tried.
 
 const HU_ID = 'egsf:hushi'
 global.EG_HUSHI = { id: HU_ID, lock: 800, hot: 50, at: {} }       // at: 'CLIENT12' -> when that entity changed the form of its gun
-global.EG_NO_POWDER.push(HU_ID)                                   // eg_lost_power.js
 const HU_GUN = Java.loadClass('com.tacz.guns.api.item.IGun')
 
 function huIs(stack) { return !!stack.nbt && String(stack.nbt.getString('GunId')) === HU_ID }

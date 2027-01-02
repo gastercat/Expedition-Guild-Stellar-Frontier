@@ -9442,7 +9442,7 @@ hash = "5ae7b9b29472bd8ed570f0162bc5a18073fafe47670bf048f253ab7ba1da38ed"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_hushi.js"
-hash = "084c37dcfdf7be8b538f87e744fd6f0cf441bc56ad5a6dcc08663447f9978dee"
+hash = "7ce2d99bf262cc59408a7276021b0a06d13aae838e75555b8f3cc1aa3d6c1bfe"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_iron_shard.js"
@@ -9458,7 +9458,7 @@ hash = "917a985ceb252927e2d88db2d2851bad43c2dd54ef050727f200bb4db88b0295"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_lost_power.js"
-hash = "2b02eef9ab2e1889376caaa1c2de869f64a25602456b7f0f4218d98503704664"
+hash = "9f0f11d87caca458d47ac22e80826ba3b62bc9bd489a956de1d092180cef970b"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_moon_defence.js"
