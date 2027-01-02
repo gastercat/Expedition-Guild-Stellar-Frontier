@@ -126,7 +126,7 @@ hash = "996028b03e1e95a696d16c3fd56afb3204c676c9f55eff28cb83cfd4bf636d81"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
-hash = "c4651c1136f1ca29e62a136534a0d6df76538ceb0522a94b063cebbe111dd4e4"
+hash = "622017d0e2d921515f00b228746e66958c5ad8fb5285b69c08e999084a9eef46"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/8.snbt"
@@ -5013,6 +5013,10 @@ file = "kubejs/assets/egsf/textures/gui/rites/flame.png"
 hash = "c6a960c950deaa2a3543e79879643d1a71cae4c605748db6fa5c35385f99ecdb"
 
 [[files]]
+file = "kubejs/assets/egsf/textures/gui/rites/forerunner.png"
+hash = "31098505116ed728cf504dba1cfdf64bb0f73b671785f1c768ad13c951577ce1"
+
+[[files]]
 file = "kubejs/assets/egsf/textures/gui/rites/recipes.png"
 hash = "d1dc00147672de432ff9f95265efcc6dc4313d42a8cd29ad0d5e68897280935a"
 
@@ -9218,7 +9222,7 @@ hash = "4a26f0c6180f0c7214769d7188766f4d83923456be359eaad933fe9b105e0dc8"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stellar_rites_list.js"
-hash = "491cd22bf439cd596ce1d95725a42228241c1d242483b8848bb84ab2a83fe987"
+hash = "a665e28f0b94c09985134255b677025eb3a5ada45ee2add4b8c83c2861ded06b"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stolen_arms.js"
@@ -9294,7 +9298,7 @@ hash = "efa574125500ea545374e9610ecf51a36ac915307163e7ac177e4337265d49a3"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_astral_tachi.js"
-hash = "8ec5b990e706935a30fba0658bfdf5d20837efd1b4e4ab62907fdaaa291a0fa2"
+hash = "1e133f0872a3f97d9b591069dbba7d1b2f7eb0d18f70b23b7b0a6c86edb249e3"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_boss_medals.js"
@@ -10238,6 +10242,10 @@ hash = "f281b21727e18f00d3d47ed7478bebd53055fa964c9a91b9bb30a93acd2ef98e"
 [[files]]
 file = "patchouli_books/stellar_rites/en_us/entries/flame.json"
 hash = "d1c95b2b9139759610f0b563fd88d3861e99df008b0ccc3e73c6a7228d37d945"
+
+[[files]]
+file = "patchouli_books/stellar_rites/en_us/entries/forerunner.json"
+hash = "8f3febcf41358826806a9cac805465bfbd5c0c6e8862a9b25adcb175b8a883a4"
 
 [[files]]
 file = "patchouli_books/stellar_rites/en_us/entries/joining.json"

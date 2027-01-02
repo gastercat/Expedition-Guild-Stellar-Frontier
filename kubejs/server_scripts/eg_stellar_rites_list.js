@@ -49,6 +49,14 @@ const RT_CHARTS = {
     asks: player => !player.stages.has('eg.class.vanguard') ? '月亮沒有看你。這把刀只跟前鋒走' : String(player.level.dimension) !== MO_MOON ? '這一張要在月球上連' : !mtHas(moRead(player.getServer()), 'p') ? '線亮了一下就斷了。前哨站的電還沒接回來' : '',
     makes: stack => Item.of('egsf:wangshu', '{EgRite:"moon"}')
   },
+  // the blade goes in and comes back changed, with all that was on it
+  forerunner: {
+    name: '先驅', base: 5,
+    stars: [[0, 1.7, 'ad_astra:desh_ingot'], [-1.05, 0.55, 'ad_astra:desh_ingot'], [1.05, 0.55, 'ad_astra:desh_ingot'], [0, 0.35, 'cataclysm:witherite_block'], [0, -0.75, 'ad_astra:desh_ingot'], [0, -1.75, 'egsf:wangshu']],
+    lines: [[0, 1], [1, 4], [4, 2], [2, 0], [0, 3], [3, 4], [4, 5]],
+    asks: player => !player.stages.has('eg.class.vanguard') ? '月亮沒有看你。這把刀只跟前鋒走' : String(player.level.dimension) !== MO_MOON ? '這一張要在月球上連' : !hrHas(player, HR_DOWN) ? '那塊金屬還在等它的主人。先去石圈看看' : '',
+    makes: stack => rtReforged(stack, 'egsf:wangshu_forerunner')
+  },
   waking: {
     name: '醒著的書', base: 0, veiled: true,
     stars: [[0, 0, 'egsf:stellar_rites'], [0, 1.4, 'minecraft:amethyst_shard'], [1.4, 0, 'minecraft:amethyst_shard'], [0, -1.4, 'minecraft:amethyst_shard'], [-1.4, 0, 'minecraft:amethyst_shard']],
@@ -68,4 +76,11 @@ function rtStarred(stack, name) {
   shown.putString('Name', name)
   tag.put('display', shown)
   return made
+}
+
+// Another thing in its place: enchantments, name and where it was joined go along, the wear does not.
+function rtReforged(stack, id) {
+  const tag = stack.copy().getOrCreateTag()
+  tag.remove('Damage')
+  return Item.of(id, tag)
 }
