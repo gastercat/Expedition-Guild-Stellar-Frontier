@@ -191,6 +191,37 @@ PARTS = {'staff': staff, 'wing_r': lambda: wing(1), 'wing_l': lambda: wing(-1), 
 LOOSE = 'outer', 'middle', 'inner'
 
 
+SHINES = 'shell', 'navy', 'blue'        # the metal a light runs over; gold, stars and lines of light stay as they are
+LEAST = .12                             # smaller faces are left out, in square units: nobody sees the light on them
+
+
+def flow(shown):
+    """The metal once more, for client_scripts/eg_yuheng_shine.js: part -> x, y, z, along, across of every corner, in
+    thousandths of a block. along: how far the light has come from the lower tip, up the shaft and then round the ring on
+    both sides. The places are seen from the hand, as in the model."""
+    out = {}
+    for n in ('staff', 'wing_r', 'wing_l'):
+        row = []
+        for points, normal, mat, *_ in shown[n]:
+            p = np.asarray(points, float)
+            size = np.linalg.norm(np.cross(p[1] - p[0], p[2] - p[0])) / 2 + np.linalg.norm(np.cross(p[2] - p[0], p[3] - p[0])) / 2
+            if mat not in SHINES or size < LEAST:
+                continue
+            x, y, z = p.T
+            if n != 'staff' or np.hypot(x, y - RING).max() < 10.6:
+                far = np.hypot(x, y - RING)
+                along = RING - 9 + 9 * np.abs(np.arctan2(x, RING - y))               # from the foot of the ring
+                across = far + z
+            else:
+                turn = np.arctan2(z, x)
+                turn = turn[0] + (turn - turn[0] + np.pi) % (2 * np.pi) - np.pi        # no face goes the long way round
+                along, across = y, turn * 2
+            for k in range(4):
+                row += [round(float(v) * SIZE * 1000) for v in (x[k], y[k] - HAND, z[k], along[k], across[k])]
+        out[n] = row
+    return out
+
+
 def star(image, at, size, colour):
     """What the game draws as a picture: here only to show where."""
     h, w = image.shape[:2]
@@ -253,10 +284,10 @@ def main(out):
     sheet.save(out / 'preview.png')
     shot('violet', -18, 6, 46, (1400, 1200), (0, 84, 0), stars=3).save(out / 'close.png')
     if '--ship' in sys.argv:
-        ship(out, tuple(small))
+        ship(out, tuple(small), flow(shown))
 
 
-def ship(out, names):
+def ship(out, names, shine):
     """One model for every part, in the order of parts in startup_scripts/eg_arcanist_staffs.js."""
     home, drawn = Path(__file__).parents[2] / 'kubejs/assets/egsf', Path(__file__).parents[2] / '.claude/art-briefs/star_codex'
     here = lambda text: text.replace('egsf_probe:models/item/', 'egsf:models/item/yuheng_staff/').replace('egsf_probe:item/', 'egsf:item/yuheng_staff/')
@@ -282,6 +313,8 @@ def ship(out, names):
     for name in ('core', 'hole', 'burst'):
         files[f'textures/effect/codex/{name}.png'] = (drawn / f'{name}.png').read_bytes()
     files['textures/effect/codex/dark_star.png'] = (drawn / 'xuanji_dark_star.png').read_bytes()
+    files['shine/yuheng.json'] = json.dumps(shine, separators=(',', ':'))
+    print('shine:', {n: len(row) // 20 for n, row in shine.items()})
     for path, data in files.items():
         (home / path).parent.mkdir(parents=True, exist_ok=True)
         (home / path).write_bytes(data.encode() if isinstance(data, str) else data)
