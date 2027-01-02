@@ -28,10 +28,10 @@ const c6Falls = []          // { player, mob, level, x, y, z, at, damage }
 const c6Silver = {}         // mob id -> { owner, mob, until }
 let c6Ticks = 0
 
-// Whether the player's staff is this one and may do its skill now.
-function c6Ready(player, id) {
+// Whether the player's staff has this skill (玉衡 has the one whose light is in it) and may do it now.
+function c6Ready(player, light) {
   const staff = player.getMainHandItem()
-  if (String(staff.id) !== id || !stStaff(player) || global.EG_ENGRAVING.of(staff)) return false
+  if (global.EG_STAFF_LIGHT(staff) !== light || !stStaff(player) || global.EG_ENGRAVING.of(staff)) return false
   const last = frostLastCast[String(player.getStringUuid())]
   return !last || Date.now() - last >= FROST_COOLDOWN_MS
 }
@@ -43,7 +43,7 @@ function c6Used(player) {
 
 // ---- 星墜
 function c6Full(player, mob) {
-  if (!c6Ready(player, 'egsf:starfall_staff')) return
+  if (!c6Ready(player, 'starfall')) return
   c6Used(player)
   const damage = C6.meteor * player.getAttributeTotalValue('irons_spellbooks:spell_power')
   c6Falls.push({ player: player, mob: mob, level: mob.level, x: mob.getX(), y: mob.getY(), z: mob.getZ(), at: c6Ticks + C6.fall, damage: damage })
@@ -76,7 +76,7 @@ function c6Fall(one) {
 // ---- 接力星
 function c6Eaten(player, mob) {
   const id = String(mob.getId())
-  if (c6Silver[id] || !c6Ready(player, 'egsf:moonprayer_staff')) return
+  if (c6Silver[id] || !c6Ready(player, 'moonprayer')) return
   c6Used(player)
   c6Silver[id] = { owner: player, mob: mob, until: c6Ticks + C6.silver }
   stTell(player, { op: 'silver', to: mob.getId() })

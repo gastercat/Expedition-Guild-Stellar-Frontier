@@ -1,0 +1,21 @@
+{
+ "credit": "Expedition Guild, scripts/art/build_rites_book.py",
+ "loader": "forge:obj",
+ "model": "egsf:models/item/rites_book/back_0.obj",
+ "mtl_override": "egsf:models/item/rites_book/codex.mtl",
+ "flip_v": true,
+ "automatic_culling": false,
+ "emissive_ambient": true,
+ "gui_light": "front",
+ "render_type": "minecraft:cutout",
+ "transform": {
+  "translation": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "textures": {
+  "particle": "egsf:item/rites_book_codex"
+ }
+}

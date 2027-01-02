@@ -58,6 +58,9 @@ const MP_MODELS = ['screen', 'claws', 'crystal', 'core_day', 'wing_right_day', '
 })
 // the turrets of the outpost, eg_outpost_turrets.js. New ones always come last: the number is what the items carry
 ;['on', 'off'].forEach(look => { ['yoke', 'barrel', 'heart', 'crystal'].forEach(part => MP_MODELS.push(`turret_${part}_${look}`)) })
+// 星界法典, the same book with another cover (eg_rites_book.js)
+;['back', 'front'].forEach(side => { for (let i = 0; i < 9; i++) MP_MODELS.push(`book_codex_${side}_${i}`) })
+MP_MODELS.push('book_codex_spine')
 global.EG_MACHINE_PARTS = MP_MODELS
 
 StartupEvents.registry('item', event => {

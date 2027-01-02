@@ -243,17 +243,31 @@
   },
   {
    "predicate": {
-    "egsf:woken": 1,
+    "egsf:woken": 0.5,
     "egsf:open": 0
    },
    "model": "egsf:item/stellar_rites/woken_shut"
   },
   {
    "predicate": {
-    "egsf:woken": 1,
+    "egsf:woken": 0.5,
     "egsf:open": 1
    },
    "model": "egsf:item/stellar_rites/woken_open"
+  },
+  {
+   "predicate": {
+    "egsf:woken": 1.0,
+    "egsf:open": 0
+   },
+   "model": "egsf:item/stellar_rites/codex_shut"
+  },
+  {
+   "predicate": {
+    "egsf:woken": 1.0,
+    "egsf:open": 1
+   },
+   "model": "egsf:item/stellar_rites/codex_open"
   }
  ]
 }

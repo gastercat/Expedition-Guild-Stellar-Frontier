@@ -51,9 +51,25 @@ const ARCANIST_STAFFS = {
   corona_thunder: { rarity: 'epic', damage: 7, speed: -2.5, attributes: { spell_power: 0.12, lightning_spell_power: 0.15, cast_time_reduction: 0.10, cooldown_reduction: 0.10 }, parts: ARCANIST_CORONA.concat(['crescents']), name: ['裂天', [150, 214, 255], [156, 84, 255]] },
   winter: { id: 'egsf:ice_dragonsteel_staff', parts: ARCANIST_WINTER.concat(['glass_halo']) },
   starfall: { rarity: 'epic', damage: 8, speed: -2.5, attributes: { spell_power: 0.18, fire_spell_power: 0.20, cast_time_reduction: 0.12, cooldown_reduction: 0.12 }, parts: ARCANIST_WINTER.concat(['glass_halo']), name: ['霜冠秘典 · 星殞', [226, 190, 255], [150, 60, 240]] },
-  moonprayer: { rarity: 'epic', damage: 8, speed: -2.5, attributes: { spell_power: 0.18, lightning_spell_power: 0.10, holy_spell_power: 0.10, cast_time_reduction: 0.12, cooldown_reduction: 0.12 }, parts: ARCANIST_WINTER, name: ['霜冠秘典 · 月祈', [255, 255, 255], [156, 186, 232]] }
+  moonprayer: { rarity: 'epic', damage: 8, speed: -2.5, attributes: { spell_power: 0.18, lightning_spell_power: 0.10, holy_spell_power: 0.10, cast_time_reduction: 0.12, cooldown_reduction: 0.12 }, parts: ARCANIST_WINTER, name: ['霜冠秘典 · 月祈', [255, 255, 255], [156, 186, 232]] },
+  // Ch7: the three ways of Ch6 in one (Project Maintainer, 2027-01-02). No school of its own; which of the three lights
+  // is in its ring follows the spells that are cast (server_scripts/eg_yuheng.js). All three at once is for Ch10.
+  // Model, with the three rings of 璇璣: scripts/art/build_yuheng_staff.py.
+  yuheng: { rarity: 'epic', damage: 9, speed: -2.5, attributes: { spell_power: 0.28, cast_time_reduction: 0.14, cooldown_reduction: 0.14 }, parts: ['staff', 'wing_r', 'wing_l', 'glow_violet', 'glow_ice', 'glow_silver', 'outer', 'middle', 'inner'], icons: ['violet', 'ice', 'silver'], name: ['玉衡', [255, 255, 255], [92, 225, 230]] }
 }
 global.EG_ARCANIST_STAFFS = ARCANIST_STAFFS
+
+// Which of the three skills of Ch6 a staff has: 'starfall', 'winter', 'moonprayer', or null. 玉衡 keeps its own in EgLight.
+const ARCANIST_LIGHTS = { 'egsf:starfall_staff': 'starfall', 'egsf:ice_dragonsteel_staff': 'winter', 'egsf:moonprayer_staff': 'moonprayer' }
+global.EG_YUHENG = 'egsf:yuheng_staff'
+const ARCANIST_TURNS = ['starfall', 'winter', 'moonprayer']
+// What is in the tag of 玉衡 for a light: the light, and the number of its icon.
+global.EG_YUHENG_TAG = light => 'EgLight:"' + light + '",CustomModelData:' + (ARCANIST_TURNS.indexOf(light) + 1)
+global.EG_STAFF_LIGHT = stack => {
+  const id = String(stack.getId())
+  if (id !== global.EG_YUHENG) return ARCANIST_LIGHTS[id] || null
+  return stack.nbt && stack.nbt.contains('EgLight') ? String(stack.nbt.getString('EgLight')) : 'starfall'
+}
 Object.keys(ARCANIST_STAFFS).forEach(name => { ARCANIST_STAFFS[name].id = ARCANIST_STAFFS[name].id || 'egsf:' + name + '_staff' })
 
 // The item model of a staff: nothing in a hand, a flat icon everywhere else. Also
@@ -73,7 +89,8 @@ global.EG_ARCANIST_STAFF_ITEM = name => {
     display: {
       ground: { translation: [0, 2, 0], scale: [0.7, 0.7, 0.7] },
       fixed: { rotation: [0, 180, 0], scale: [1, 1, 1] }
-    }
+    },
+    overrides: (ARCANIST_STAFFS[name].icons || []).map((icon2, i) => ({ predicate: { custom_model_data: i + 1 }, model: 'egsf:item/' + name + '_staff/icon_' + icon2 }))
   }
 }
 

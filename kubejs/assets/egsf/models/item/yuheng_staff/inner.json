@@ -1,0 +1,28 @@
+{
+ "loader": "forge:obj",
+ "model": "egsf:models/item/yuheng_staff/yuheng.obj",
+ "flip_v": true,
+ "automatic_culling": false,
+ "render_type": "minecraft:solid",
+ "transform": {
+  "translation": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "textures": {
+  "particle": "egsf:item/yuheng_staff/yuheng"
+ },
+ "visibility": {
+  "staff": false,
+  "wing_r": false,
+  "wing_l": false,
+  "glow_violet": false,
+  "glow_ice": false,
+  "glow_silver": false,
+  "outer": false,
+  "middle": false,
+  "inner": true
+ }
+}

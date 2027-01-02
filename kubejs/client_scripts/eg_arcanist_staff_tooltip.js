@@ -17,11 +17,13 @@ const AT_SAYS = {
   'egsf:corona_ice_staff': '龍骨之間結了一層冰，怎麼曬都不化。',
   'egsf:corona_thunder_staff': '四根矛尖，雷自己會挑一根。',
   'egsf:starfall_staff': '摘了一顆星下來，碎片還跟著它。',
-  'egsf:moonprayer_staff': '外圈八顆珠子，剛好是月亮走完一圈。'
+  'egsf:moonprayer_staff': '外圈八顆珠子，剛好是月亮走完一圈。',
+  'egsf:yuheng_staff': '三條路走到這裡，合成一條。環還有兩段是暗的。'
 }
 // what a staff of Ch6 does of itself (server_scripts/eg_ch6_staff_skills.js)
 const AT_SKILLS = {
   'egsf:starfall_staff': ['星墜：', '星痕滿五顆，天上會砸下一顆隕星'],
+  'egsf:yuheng_staff': ['三種星光：', '火點星墜，冰點霜環，雷與神聖點接力星。一次亮一種'],
   'egsf:moonprayer_staff': ['接力星：', '引星吃到第一顆，怪身上留一顆銀星，下一個打中的人接走']
 }
 const AT_CASTS = [

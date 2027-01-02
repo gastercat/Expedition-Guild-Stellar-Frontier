@@ -28,6 +28,7 @@ unzip -l <scratchpad>/glintapi/META-INF/jarjar/glint-and-glamour-api-1.9.0.jar |
 | 餘燼終誓 · 星焰（2026-12-20 由變形神兵取代，寫法留著參考） | `ember`、`stars`、`sheen`、`glow` 四層，紅到白 |
 | 紫電神諭 · 雷弦（`ch6_thunder_bow`） | `lightning`、`sparkle` 兩層，紫到白 |
 | 紫電神諭 · 霆鳴、天罰 | 自己畫的電流，只在槍身上從槍口往後流。槍不看 NBT，寫在 `eg_thunder_glint.js`，做法見 [`guns.md`](../guild-model/guns.md) 第 8 節 |
+| 玉衡 | 跟槍同一種電流，從杖身流向圓環。網格和流動方向由 `build_yuheng_staff.py` 的 `flow()` 算好，`eg_yuheng_shine.js` 畫。自己用 script 做的模型都可以照這樣做，不會像內建的光澤那樣蓋住能量線 |
 
 顏色照 [`ART_STYLE.md`](../../../docs/design/ART_STYLE.md) 第 3 節，跟那件裝備的名稱漸層用同一組色票。
 

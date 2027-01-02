@@ -20,6 +20,7 @@ const SV_MAGIC = Java.loadClass('io.redspace.ironsspellbooks.player.ClientMagicD
 const SV_STAGE = Java.loadClass('net.minecraftforge.client.event.RenderLevelStageEvent$Stage').AFTER_PARTICLES
 const SV_TYPES = Java.loadClass('net.minecraft.client.renderer.RenderType')
 const SV_HOSTILE = ['iceandfire:fire_dragon', 'iceandfire:ice_dragon', 'iceandfire:lightning_dragon']
+const SV_RING = [0.66, 0.144]                // right and up, a block ahead: where DS_LOOKS.yuheng.mine puts the ring
 const SV_GOLD = [1, 0.72, 0.16]
 const SV_WHITE = [1, 0.96, 0.85]
 const SV_VIOLET = [0.56, 0.6, 1]
@@ -218,6 +219,23 @@ function svHand(player, partial) {
   return [eye.x() + look.x() * 0.9 - look.z() / flat * 0.42, eye.y() + look.y() * 0.9 - 0.22, eye.z() + look.z() * 0.9 + look.x() / flat * 0.42]
 }
 
+// The middle of the ring of 玉衡: the thread goes through it. In one's own eyes it is where the ring is seen, whatever the
+// field of view is (the hand is always drawn with 70 degrees).
+function svRing(player, partial) {
+  const mc = SV_MC.getInstance()
+  const at = player.getPosition(partial)
+  const turn = player.getViewYRot(partial) * 0.0174533
+  const right = [-Math.cos(turn), -Math.sin(turn)]
+  const side = String(player.getMainArm()) === 'LEFT' ? -1 : 1
+  if (player !== mc.player || !mc.options.getCameraType().isFirstPerson()) return [at.x() - right[0] * 0.2 * side - Math.sin(turn) * 0.6, at.y() + player.getBbHeight() + 0.53, at.z() - right[1] * 0.2 * side + Math.cos(turn) * 0.6]
+  const look = player.getViewVector(partial)
+  const flat = Math.max(0.01, Math.sqrt(look.x() * look.x() + look.z() * look.z()))
+  const up = [-look.x() * look.y() / flat, flat, -look.z() * look.y() / flat]
+  const wide = Math.tan(mc.options.fov().get() * 0.00872665) / 0.7002
+  const eye = player.getEyePosition(partial)
+  return [eye.x() + look.x() + (right[0] * SV_RING[0] * side + up[0] * SV_RING[1]) * wide, eye.y() + look.y() + up[1] * SV_RING[1] * wide, eye.z() + look.z() + (right[1] * SV_RING[0] * side + up[2] * SV_RING[1]) * wide]
+}
+
 function svAlong(from, to, t, bow) {
   return [from[0] + (to[0] - from[0]) * t, from[1] + (to[1] - from[1]) * t + bow * 4 * t * (1 - t), from[2] + (to[2] - from[2]) * t]
 }
@@ -237,11 +255,14 @@ function svDrawThread(at, flat, buffer, id, partial) {
   const player = at.level.getEntity(Number(id))
   const to = tdMiddle(thread.to, partial)
   if (!player || !to) return
-  const from = svHand(player, partial)
+  const staff = player.getMainHandItem()
+  const ring = dsNameOf(staff) === 'yuheng'
+  const from = ring ? svRing(player, partial) : svHand(player, partial)
   const time = svClock + partial
   const grown = Math.min(1, (time - thread.born) / 4)
   const side = svPlane(at, svAlong(from, to, 0.5, 0))
   const wide = thread.hot ? 1 : 0.45
+  const tone = ring ? DS_TONES[global.EG_STAFF_LIGHT(staff)][1] : null        // the colour of its ring
   for (let strand = 0; strand < 2; strand++) {
     let last = null
     for (let i = 0; i <= SV_PIECES; i++) {
@@ -253,14 +274,14 @@ function svDrawThread(at, flat, buffer, id, partial) {
       p[0] += side[0] * Math.cos(turn) * far
       p[1] += Math.sin(turn) * far
       p[2] += side[1] * Math.cos(turn) * far
-      if (last) svStrip(at, flat, last, p, 0.04 * wide * thin, 0.04 * wide * thin, strand === 0 ? SV_GOLD : SV_VIOLET, 0.95 * wide, 0.95 * wide, 1)
+      if (last) svStrip(at, flat, last, p, 0.04 * wide * thin, 0.04 * wide * thin, strand === 0 ? tone || SV_GOLD : SV_VIOLET, 0.95 * wide, 0.95 * wide, 1)
       last = p
     }
   }
   const end = svAlong(from, to, grown, 0)
   const a = svThin(at, from) * wide
   const b = svThin(at, end) * wide
-  svStrip(at, flat, from, end, 0.1 * a, 0.1 * b, SV_VIOLET, 0.3 * wide, 0.3 * wide, 1)
+  svStrip(at, flat, from, end, 0.1 * a, 0.1 * b, tone || SV_VIOLET, 0.3 * wide, 0.3 * wide, 1)
   svStrip(at, buffer, from, end, 0.02 * a, 0.02 * b, SV_WHITE, 0.8 * wide, 0.8 * wide, 0.99)
   if (grown < 1 || !flat) return
   for (let i = 0; i < 4; i++) {

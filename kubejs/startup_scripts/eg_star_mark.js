@@ -31,8 +31,9 @@ global.EG_STARMARK = {
   sightMs: 1000,       // out of sight for longer than this: the thread snaps
   heardMs: 1500,       // no word from the client for this long: the button is up
   every: 10,           // ticks between two hits; a star lasts two of them
-  // a second of thread with a star, by the chapter of the staff, times spell power
-  damage: { 2: 8, 3: 13, 4: 18, 5: 24, 6: 30, 11: 60 },
+  // a second of thread with a star, by the chapter of the staff, times spell power. 玉衡 (7) no more than Ch6: it has more
+  // spell power, and the star cores (eg_star_codex.js)
+  damage: { 2: 8, 3: 13, 4: 18, 5: 24, 6: 30, 7: 30, 11: 60 },
   trickle: 0.15,       // of that without a star
   burst: 2,            // seconds of thread in the burst
   mana: 14,            // a second with a star

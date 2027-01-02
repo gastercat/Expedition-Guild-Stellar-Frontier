@@ -62,11 +62,11 @@ const EN_RIFT = 'irons_spellbooks:black_hole'
 // for the automatic guns (18 x 10, 10 x 18, 7 x 25), so a faster gun does not
 // hunt faster. Every gun in EN_WEAPONS.gun needs a line here.
 const EN_GUN_KINDS = {
-  'egsf:thunder_assault': 'assault', 'egsf:thunder_marksman': 'marksman',
+  'egsf:thunder_assault': 'assault', 'egsf:thunder_marksman': 'marksman', 'egsf:hushi': 'assault',
   'egsf:mg3': 'mg', 'egsf:dual_mac10': 'dual'
 }
 const EN_HIT_GUN = /GunId:"([^"]+)"/
-const EN_ARROWS = ['minecraft:arrow', 'minecraft:spectral_arrow']
+const EN_ARROWS = ['minecraft:arrow', 'minecraft:spectral_arrow', 'celestisynth:rainfall_arrow']
 const EN_SPELLS = Java.loadClass('io.redspace.ironsspellbooks.api.registry.SpellRegistry')
 const EN_MAGIC = Java.loadClass('io.redspace.ironsspellbooks.api.magic.MagicData')
 const EN_SOURCE = Java.loadClass('io.redspace.ironsspellbooks.api.spells.CastSource')
