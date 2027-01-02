@@ -55,7 +55,9 @@ const SX_SHAPES = {
   daystar: [[0, 0, 0, 0], [7, 4.2, 2.4, 0.95], [9.4, 3.6, 2.4, 1], [13, 6.1, 2.6, 1.1], [15.2, 4.9, 2.6, 1.1], [56, 3.9, 2.1, 0.9], [68, 0, 0, 0]],
   law: [[0, 0, 0, 0], [7, 5.6, 2.6, 0.95], [10.5, 8.8, 3, 1.1], [15.5, 6, 3.1, 1.1], [56, 4.8, 2.6, 0.9], [68.5, 0, 0, 0]],
   corona: [[0, 0, 0, 0], [5, 4, 1.6, 0.9], [8, 6.6, 1.9, 1.1], [9.5, 5.9, 1.9, 1.1], [45, 3.7, 1.2, 0.85], [60, 0, 0, 0]],
-  winter: [[0, 0, 0, 0], [5, 3.6, 2, 0.9], [8, 5.6, 2.9, 1.1], [11, 5.4, 2.9, 1.1], [54, 5.4, 2.9, 1.1], [67, 0, 0, 0]]
+  winter: [[0, 0, 0, 0], [5, 3.6, 2, 0.9], [8, 5.6, 2.9, 1.1], [11, 5.4, 2.9, 1.1], [54, 5.4, 2.9, 1.1], [67, 0, 0, 0]],
+  // narrow until it is out between the wings of 玉衡
+  yuheng: [[0, 0, 0, 0], [1.2, 0.95, 0.5, 0.6], [4.8, 1.1, 0.5, 0.7], [8.4, 5.2, 2.6, 1.05], [11, 4.9, 2.7, 1.1], [54, 5.2, 2.8, 1.1], [67, 0, 0, 0]]
 }
 const SX_FIRE = { tone: [[1, 0.42, 0.1], [1, 0.64, 0.2], [1, 0.92, 0.68]], tint: [1, 0.8, 0.55], warm: true }
 const SX_COLD = { tone: [[0.32, 0.78, 1], [0.58, 0.88, 1], [0.94, 1, 1]], tint: [0.68, 0.92, 1] }
@@ -81,7 +83,17 @@ const SX_BLADES = {
   moonprayer: sxBladeOf('blade_moonprayer', 'winter', 13, 1.48, 1.85, 2.5, { tone: [[0.6, 0.7, 0.92], [0.82, 0.88, 1], [1, 1, 1]], tint: [0.88, 0.94, 1] })
 }
 
-function sxLook(player) { return SX_BLADES[dsNameOf(player.getMainHandItem())] || SX_BLADES.daystar }
+// 玉衡 has the blade of the staff whose light is in it, out of its own ring.
+;['winter', 'starfall', 'moonprayer'].forEach(name => {
+  const old = SX_BLADES[name]
+  SX_BLADES['yuheng_' + name] = sxBladeOf('blade_' + name, 'yuheng', 13, 1.5, 1.5, 2.5, { tone: old.tone, tint: old.tint })
+})
+
+function sxLook(player) {
+  const stack = player.getMainHandItem()
+  const name = dsNameOf(stack)
+  return SX_BLADES[name === 'yuheng' ? 'yuheng_' + global.EG_STAFF_LIGHT(stack) : name] || SX_BLADES.daystar
+}
 
 const SX_UNFOLD = { circle: [0, 7], beam: [3, 5], wide: [6, 8], fold: 7 }     // ticks: from, how long
 // Angle and tilt of the blade: held up, drawn back just before the first cut,
@@ -325,7 +337,9 @@ function sxDrawStaff(at, buffers, player, axes, blade, out) {
   pose.pushPose()
   pose.translate(axes.at[0] - at.x, axes.at[1] - at.y, axes.at[2] - at.z)
   pose.mulPose(new BM_QUAT().setFromNormalized(new BM_MATRIX(axes.side[0], axes.side[1], axes.side[2], axes.up[0], axes.up[1], axes.up[2], axes.thin[0], axes.thin[1], axes.thin[2])))
-  dsStaff(bmAt(pose, buffers, BM_LEVEL.getLightColor(at.level, BM_POS.containing(axes.at[0], axes.at[1], axes.at[2]))), name, dsPose(player.getId(), blade.gone >= 0 ? 0 : 0.5 + 0.5 * out.filled), c6Beads(player.getId()))
+  const told = dsTold(bmAt(pose, buffers, BM_LEVEL.getLightColor(at.level, BM_POS.containing(axes.at[0], axes.at[1], axes.at[2]))), player, player.getMainHandItem())
+  told.open = Math.min(1, out.circle)
+  dsStaff(told, name, dsPose(player.getId(), blade.gone >= 0 ? 0 : 0.5 + 0.5 * out.filled), c6Beads(player.getId()))
   pose.popPose()
   buffers.endBatch()
 }

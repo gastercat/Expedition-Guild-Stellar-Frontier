@@ -1,7 +1,7 @@
 // Expedition Guild: the star charts of the Stellar Rites
 //
 // One star is one thing laid on the table: [across, up] in blocks from the middle of the picture,
-// and what it is (a name that ends in * fits all that begin so). lines: pairs of stars. base: the star whose thing becomes the result.
+// and what it is (a name that ends in * fits all that begin so, a|b fits either). lines: pairs of stars. base: the star whose thing becomes the result.
 //
 // - fits(stack): whether that base will do.
 // - asks(player): why the stars do not rise for this player here, or ''. For what belongs to one class or one planet: what
@@ -18,6 +18,8 @@ const RT_CH6_GUNS = ['egsf:thunder_assault', 'egsf:thunder_marksman']
 const RT_HUSHI = '{EgRite:"moon",GunId:"egsf:hushi",GunFireMode:"AUTO",GunCurrentAmmoCount:0,AttachmentSCOPE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"egsf:hushi_scope",ZoomNumber:0}}}'
 // the look of it: eg_rainfall.js
 const RT_SERENITY = '{EgRite:"moon",Unbreakable:1b,customglint:{glowing:1b,layers:[{design:"customglint:textures/glint/tide.png",colors:[I;-10690074,-4673793],speed:0.3f,interpolate:1b,scale:1.0f,simultaneous:0b},{design:"customglint:textures/glint/sparkle.png",colors:[I;-1,-8704],speed:0.3f,interpolate:1b,scale:1.0f,simultaneous:0b}]}}'
+
+const RT_CODEX = '{EgStar:1b,EgCodex:1b,display:{Name:\'{"text":"星界法典","italic":false,"color":"aqua"}\'}}'
 
 const RT_CHARTS = {
   bottle: {
@@ -83,6 +85,15 @@ const RT_CHARTS = {
     makes: stack => rtCarried(stack, 'celestisynth:rainfall_serenity', RT_SERENITY),
     learns: 'eg.rite.gunner_ch7'
   },
+  // the Plough: the staff lies where the star 玉衡 is, the book on 天璣
+  yuheng: {
+    name: '北斗', base: 4,
+    stars: [[1.75, 0.35, 'ad_astra:desh_ingot'], [1.5, -0.85, 'minecraft:amethyst_shard'], [0.4, -0.75, 'egsf:stellar_rites'], [0.1, 0.25, 'ad_astra:desh_ingot'], [-0.6, 0.75, 'egsf:starfall_staff|egsf:ice_dragonsteel_staff|egsf:moonprayer_staff'], [-1.3, 1.25, 'irons_spellbooks:arcane_essence'], [-2.05, 0.95, 'cataclysm:witherite_block']],
+    lines: [[0, 1], [1, 2], [2, 3], [3, 0], [3, 4], [4, 5], [5, 6]],
+    asks: player => rtAfterHarbinger(player, 'eg.class.arcanist', '北斗沒有轉向你。這一張只跟奧術師走'),
+    makes: stack => rtCarried(stack, global.EG_YUHENG, '{EgRite:"moon",' + global.EG_YUHENG_TAG(global.EG_STAFF_LIGHT(stack)) + '}'),
+    also: stack => [Item.of(global.EG_CODEX.book, RT_CODEX)]
+  },
   waking: {
     name: '醒著的書', base: 0, veiled: true,
     stars: [[0, 0, 'egsf:stellar_rites'], [0, 1.4, 'minecraft:amethyst_shard'], [1.4, 0, 'minecraft:amethyst_shard'], [0, -1.4, 'minecraft:amethyst_shard'], [-1.4, 0, 'minecraft:amethyst_shard']],
@@ -118,10 +129,10 @@ function rtAfterHarbinger(player, stage, other) {
   return hrHas(player, HR_DOWN) ? '' : '那塊金屬還在等它的主人。先去石圈看看'
 }
 
-// Something quite different comes out: only enchantments and gems go along.
+// Something quite different comes out: only enchantments, gems and the 星紋 go along.
 function rtCarried(stack, id, tag) {
   const made = Item.of(id, tag)
-  ;['Enchantments', 'affix_data'].forEach(key => { if (stack.nbt.contains(key)) made.nbt.put(key, stack.nbt.get(key).copy()) })
+  if (stack.nbt) ['Enchantments', 'affix_data', 'EgEngraving'].forEach(key => { if (stack.nbt.contains(key)) made.nbt.put(key, stack.nbt.get(key).copy()) })
   return made
 }
 

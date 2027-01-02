@@ -219,7 +219,7 @@ function rtBack(player, server, key, altar) {
   rtTell(server, key, altar)
 }
 
-function rtIs(id, want) { return want.endsWith('*') ? id.startsWith(want.slice(0, -1)) : id === want }
+function rtIs(id, want) { return want.endsWith('*') ? id.startsWith(want.slice(0, -1)) : want.split('|').indexOf(id) >= 0 }
 
 // Which thing is which star, or null when they are not just what the chart needs.
 function rtOrder(chart, items) {

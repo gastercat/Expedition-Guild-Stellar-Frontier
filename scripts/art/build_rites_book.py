@@ -41,19 +41,34 @@ def smooth(t):
     return t * t * (3 - 2 * t)
 
 
+CODEX = BRIEF.parents[1] / 'star_codex'            # the book once it has woken all the way: another cover, with the Plough on it
+
+
+def face(name, look):
+    """One side of the cover, 64 by 64, or None."""
+    from PIL import Image
+    if look == 'codex' and name == 'front':
+        return Image.open(CODEX / 'codex_cover.png').convert('RGBA')
+    file = BRIEF / 'book_64' / ('book_spine.png' if name == 'spine' else f"book_{name}_{'woken' if look == 'codex' else look}.png")
+    if not file.exists():
+        return None
+    pic = Image.open(file).convert('RGBA')
+    return Image.alpha_composite(pic, Image.open(CODEX / 'codex_dipper_glow.png').convert('RGBA')) if look == 'codex' and name == 'front_glow' else pic
+
+
 def sheet(look):
     from PIL import Image, ImageDraw, ImageFont
     pic = Image.new('RGBA', (SIZE * FINE, SIZE * FINE))
     for name, (x, y) in PLACES.items():
-        file = BRIEF / 'book_64' / ('book_spine.png' if name == 'spine' else f'book_{name}_{look}.png')
-        if file.exists():
-            pic.paste(Image.open(file).convert('RGBA').resize((64 * FINE, 64 * FINE), Image.NEAREST), (x * FINE, y * FINE))
+        side = face(name, look)
+        if side:
+            pic.paste(side.resize((64 * FINE, 64 * FINE), Image.NEAREST), (x * FINE, y * FINE))
     pen = ImageDraw.Draw(pic)
     for name, (x, y) in SPOT.items():
         pen.rectangle(((x - 5) * FINE, (y - 5) * FINE, (x + 5) * FINE, (y + 5) * FINE), fill=(*INKS[name], 255))
     for path in ('/System/Library/Fonts/PingFang.ttc', '/System/Library/Fonts/STHeiti Medium.ttc', '/System/Library/Fonts/Hiragino Sans GB.ttc'):
         if Path(path).exists():                                  # rena left x 13 to 51, y 47 to 54 free for it
-            pen.text((32.5 * FINE, 51 * FINE), '星界秘儀', font=ImageFont.truetype(path, 31), fill=(255, 224, 140, 255) if look == 'notes' else (170, 246, 250, 255), anchor='mm')
+            pen.text((32.5 * FINE, 51 * FINE), '星界法典' if look == 'codex' else '星界秘儀', font=ImageFont.truetype(path, 31), fill=(255, 224, 140, 255) if look == 'notes' else (170, 246, 250, 255), anchor='mm')
             break
     return pic
 
@@ -205,17 +220,18 @@ def obj(p, name):
     return '\n'.join(lines) + '\n'
 
 
+LOOKS = 'notes', 'woken', 'codex'                 # as far awake as 0, .5, 1
 NAMES = [f'{side}_{i}' for side in ('back', 'front') for i in range(ARCHES)] + ['spine']
 
 
 def files_for():
     import io
     files = {}
-    for look in ('notes', 'woken'):
+    for look in LOOKS:
         data = io.BytesIO()
         sheet(look).save(data, 'PNG')
         files[f'textures/item/rites_book_{look}.png'] = data.getvalue()
-        files[f'textures/item/stellar_rites_{look}.png'] = (BRIEF / f'book_icon_{look}.png').read_bytes()
+        files[f'textures/item/stellar_rites_{look}.png'] = (BRIEF / f"book_icon_{'woken' if look == 'codex' else look}.png").read_bytes()
         files[f'models/item/rites_book/{look}.mtl'] = ''.join(f'newmtl {n}\nKa {k} {k} {k}\nKd 1 1 1\nmap_Kd egsf:item/rites_book_{look}\n' for n, k in (('paper', 0), ('light', 1)))
     parts = {**{f'{side}_{i}': half(i / (ARCHES - 1), side == 'front') for side in ('back', 'front') for i in range(ARCHES)}, 'spine': spine(), 'shut': whole(0), 'open': whole(1)}
 
@@ -224,20 +240,20 @@ def files_for():
                 'gui_light': 'front', 'render_type': 'minecraft:cutout', 'transform': {'translation': [.5, .5, .5]}, 'textures': {'particle': f'egsf:item/rites_book_{look}'}}
     for name, part in parts.items():
         files[f'models/item/rites_book/{name}.obj'] = obj(part, 'notes')
-        for look in ('notes', 'woken'):
+        for look in LOOKS:
             if name in NAMES:
                 files[f'models/item/machine/book_{look}_{name}.json'] = one(name, look, credit=SAY)
     # from outside: the cover to who stands in front, the open pages to who holds it. The game turns y the other way for the left hand.
     held = lambda y: {f'thirdperson_{hand}hand': {'rotation': [0, y * k, 0], 'translation': [0, 4, 2.5], 'scale': [.72] * 3} for hand, k in (('right', 1), ('left', -1))}
     show = {'shut': held(90), 'open': held(-90)}
     overrides = []
-    for look in ('notes', 'woken'):
+    for look in LOOKS:
         for name in ('shut', 'open'):
             display = {**show[name], 'firstperson_righthand': {'rotation': [0, -10, 0], 'translation': [0, 3, 0], 'scale': [.7] * 3}, 'firstperson_lefthand': {'rotation': [0, 10, 0], 'translation': [0, 3, 0], 'scale': [.7] * 3},
                        'ground': {'rotation': [-80, 0, 0], 'translation': [0, 1, 0], 'scale': [.7] * 3}, 'fixed': {'rotation': [0, 180, 0], 'scale': [1.1] * 3}}
             files[f'models/item/stellar_rites/{look}_{name}.json'] = {'credit': SAY, 'loader': 'forge:separate_transforms', 'gui_light': 'front', 'base': {**one(name, look), 'display': display}, 'display': display,
                                                                       'perspectives': {'gui': {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'egsf:item/stellar_rites_{look}'}}}}
-            overrides.append({'predicate': {**({'egsf:woken': 1} if look == 'woken' else {}), 'egsf:open': 1 if name == 'open' else 0}, 'model': f'egsf:item/stellar_rites/{look}_{name}'})
+            overrides.append({'predicate': {**({'egsf:woken': LOOKS.index(look) / 2} if look != 'notes' else {}), 'egsf:open': 1 if name == 'open' else 0}, 'model': f'egsf:item/stellar_rites/{look}_{name}'})
     files['models/item/stellar_rites.json'] = {**files['models/item/stellar_rites/notes_shut.json'], 'overrides': overrides}
     files.update(screen())
     return files

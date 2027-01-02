@@ -52,8 +52,12 @@ const DS_LOOKS = {
     moves: { ring_a: [62.6, 0, -50, 71, 'z', 26, 5], ring_b: [62.6, 0, 22, 74, 'z', -45, 4] } },
   star_law: DS_LAW, fire_law: dsWarm(DS_LAW), ice_law: DS_LAW, thunder_law: DS_LAW,
   corona_fire: dsWarm(DS_CORONA), corona_ice: DS_CORONA, corona_thunder: DS_CORONA,
-  winter: DS_WINTER, starfall: DS_WINTER, moonprayer: dsMoon(DS_WINTER)
+  winter: DS_WINTER, starfall: DS_WINTER, moonprayer: dsMoon(DS_WINTER),
+  yuheng: { mine: { x: 0.3, y: -0.42, z: -0.62, size: 0.78, lean: 5, tilt: 6 } }              // dsYuheng draws it
 }
+// 玉衡: the part that shines and its colour, for each light. Places of its stars, as STARS in build_yuheng_staff.py.
+const DS_TONES = { starfall: ['glow_violet', [0.8, 0.5, 1]], winter: ['glow_ice', [0.5, 0.88, 1]], moonprayer: ['glow_silver', [0.95, 0.97, 1]] }
+const DS_STARS = [-90, -26, 206, 38, 142].map(d => [Math.cos(d * 0.0174533) * 7.07, 60 + Math.sin(d * 0.0174533) * 7.07])
 const dsNames = {}                      // item id -> name; filled when first asked for
 const dsStacks = {}
 const dsStates = {}                     // entity id -> { last, angle, fast }
@@ -125,6 +129,7 @@ function dsInCrystal(pose, look, st, size, turn) {
 // First what is solid, then glass, then light, and last the star in the crystal.
 // lit: how many beads of 月祈 shine, 0 to 8.
 function dsStaff(at, name, st, lit) {
+  if (name === 'yuheng') return dsYuheng(at, st)
   const look = DS_LOOKS[name]
   const beat = 0.92 + 0.1 * Math.sin(Date.now() * 0.0021) + 0.7 * st.fast
   const turn = look.sways === undefined ? 14 * st.angle : look.sways * Math.sin(st.angle * 0.8)
@@ -143,6 +148,35 @@ function dsStaff(at, name, st, lit) {
   if (look.beads) dsBeads(at, look, st, lit)
 }
 
+// at.tone: which light is in the ring; at.stars: how many 星痕 wait; at.open: 0 to 1, how far the wings are apart for
+// 元素刃. All may be left out.
+function dsYuheng(at, st) {
+  const tone = DS_TONES[at.tone] || DS_TONES.starfall
+  const open = 2.5 * (at.open || 0) * DS_U
+  dsPart(at, 'yuheng', 'staff', null)
+  dsPart(at, 'yuheng', 'wing_r', pose => pose.translate(open, 0, 0))
+  dsPart(at, 'yuheng', 'wing_l', pose => pose.translate(-open, 0, 0))
+  dsPart(at, 'yuheng', tone[0], null)
+  if (!at.buffers.endBatch) return                              // a glowing outline
+  at.buffers.endBatch()
+  dsStarAt(at, 0, 60, (4.2 + 0.4 * Math.sin(Date.now() * 0.0021)) * (1 + 0.5 * st.fast), 0, tone[1])
+  for (let i = 0; i < (at.stars || 0); i++) dsStarAt(at, DS_STARS[i][0], DS_STARS[i][1], 2, 1.2, tone[1])
+}
+
+function dsStarAt(at, x, y, size, near, tint) {
+  at.pose.pushPose()
+  at.pose.translate(x * DS_U, y * DS_U, 0)
+  dsShine(at, 'star_white', size, near, tint)
+  at.pose.popPose()
+}
+
+// What dsYuheng wants to know of who holds it. Only one's own 星痕 are known here.
+function dsTold(at, entity, stack) {
+  at.tone = global.EG_STAFF_LIGHT(stack)
+  at.stars = entity === BM_MC.getInstance().player ? Object.keys(svMarks).reduce((most, id) => Math.max(most, svMarks[id].stars), 0) : 0
+  return at
+}
+
 // The star is in the middle, but glass before it would dim it: it is drawn after the
 // glass, drawn towards the eye until it is out of the crystal. All poses here end at
 // the eye, so its corners are given as the eye sees them.
@@ -157,7 +191,8 @@ function dsGlint(at, look, st, beat) {
 
 // A picture where the pose is now, that faces the eye. size: half of it, near: how far
 // towards the eye, both in units.
-function dsShine(at, picture, size, near) {
+function dsShine(at, picture, size, near, tint) {
+  const c3 = tint || [1, 1, 1]
   const spot = at.pose.last().pose().getTranslation(new BM_VECTOR())
   const scale = at.pose.last().pose().getScale(new BM_VECTOR()).y() * DS_U
   const far = Math.max(0.01, Math.sqrt(spot.x() * spot.x() + spot.y() * spot.y() + spot.z() * spot.z()))
@@ -166,7 +201,7 @@ function dsShine(at, picture, size, near) {
   const buffer = at.buffers.getBuffer(svPicture(picture))
   const corners = [[-1, -1, 0, 1], [1, -1, 1, 1], [1, 1, 1, 0], [-1, 1, 0, 0]]
   corners.concat(corners.slice().reverse()).forEach(c => {
-    buffer.vertex(spot.x() * k + c[0] * half, spot.y() * k + c[1] * half, spot.z() * k).color(1, 1, 1, 1).uv(c[2], c[3]).uv2(15728880).normal(0, 1, 0).endVertex()
+    buffer.vertex(spot.x() * k + c[0] * half, spot.y() * k + c[1] * half, spot.z() * k).color(c3[0], c3[1], c3[2], 1).uv(c[2], c[3]).uv2(15728880).normal(0, 1, 0).endVertex()
   })
   at.buffers.endBatch(svPicture(picture))
 }
@@ -201,7 +236,7 @@ function dsHeld(event) {
   pose.pushPose()
   const hand = bmGrip(event, entity, partial)
   if (out) sxHandIs(entity, hand, 180 - bmTurned(entity, partial))
-  else dsStaff(bmAt(pose, event.getMultiBufferSource(), event.getPackedLight()), name, dsPose(entity.getId(), bmIsCasting(entity) ? 0.6 : 0), c6Beads(entity.getId()))
+  else dsStaff(dsTold(bmAt(pose, event.getMultiBufferSource(), event.getPackedLight()), entity, entity.getMainHandItem()), name, dsPose(entity.getId(), bmIsCasting(entity) ? 0.6 : 0), c6Beads(entity.getId()))
   pose.popPose()
 }
 
@@ -211,7 +246,7 @@ function dsMine(pose, buffers, light, stack, swing, equip) {
   if (!name) return
   pose.pushPose()
   bmOwnGrip(pose, player, DS_LOOKS[name].mine, 0, swing, equip)
-  dsStaff(bmAt(pose, buffers, light), name, dsPose(player.getId(), bmIsCasting(player) ? 0.6 : 0), c6Beads(player.getId()))
+  dsStaff(dsTold(bmAt(pose, buffers, light), player, stack), name, dsPose(player.getId(), bmIsCasting(player) ? 0.6 : 0), c6Beads(player.getId()))
   pose.popPose()
 }
 

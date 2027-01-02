@@ -48,7 +48,6 @@
 // of var" for a const inside a block of a function holding an arrow function
 // (VERIFIED_FORMATS.md, 2026-12-10).
 
-const FROST_STAFF = 'egsf:ice_dragonsteel_staff'
 const FROST_SPELL = 'irons_spellbooks:frostwave'
 const FROST_LEVEL = 8
 const FROST_COOLDOWN_MS = 8000
@@ -107,7 +106,8 @@ function frostCast(player, multiplier) {
 function frostOnCast(event) {
   const player = event.getEntity()
   if (!player || !player.isPlayer()) return
-  if (String(player.getMainHandItem().id) !== FROST_STAFF) return
+  yhTurn(player, event)                                      // eg_yuheng.js: an ice spell lights the ice first
+  if (global.EG_STAFF_LIGHT(player.getMainHandItem()) !== 'winter') return
   if (!player.stages.has('eg.class.arcanist')) return
   if (!frostShouldTrigger(event)) return
   // A 星紋 replaces the staff's own effect (eg_engravings.js).

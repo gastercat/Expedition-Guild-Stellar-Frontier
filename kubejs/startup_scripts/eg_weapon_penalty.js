@@ -155,6 +155,7 @@ const WP_STAFF_CHAPTER = {
   'egsf:corona_judgment': 5, 'egsf:corona_ice_staff': 5, 'egsf:corona_thunder_staff': 5,
   'egsf:soul_lantern': 5,  // the Arcanist's boss weapon (docs/design/11 §6)
   'egsf:ice_dragonsteel_staff': 6, 'egsf:starfall_staff': 6, 'egsf:moonprayer_staff': 6,
+  'egsf:yuheng_staff': 7,
   'egsf:prowler_turret': 6,  // the Arcanist's Ch6 boss weapon (docs/design/11 §6)
   'egsf:broken_staff': 11,  // S (docs/design/11 §13): after the last battle of Ch10
   'irons_spellbooks:blood_staff': 6  // stolen arms rare pool

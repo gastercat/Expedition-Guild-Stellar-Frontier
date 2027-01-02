@@ -47,7 +47,7 @@ StartupEvents.registry('item', event => {
 })
 
 ItemEvents.modelProperties(event => {
-  event.register('egsf:stellar_rites', 'egsf:woken', (stack, level, entity, seed) => stack.nbt && stack.nbt.getBoolean('EgStar') ? 1 : 0)
+  event.register('egsf:stellar_rites', 'egsf:woken', (stack, level, entity, seed) => !stack.nbt || !stack.nbt.getBoolean('EgStar') ? 0 : stack.nbt.getBoolean('EgCodex') ? 1 : 0.5)
   event.register('egsf:stellar_rites', 'egsf:open', (stack, level, entity, seed) => entity && global.EG_BOOK_OPEN ? global.EG_BOOK_OPEN(entity, stack) : 0)
   event.register('egsf:rite_wand', 'egsf:rite', (stack, level, entity, seed) => entity && global.EG_WAND_LOOK ? global.EG_WAND_LOOK(entity) : 0)
 })

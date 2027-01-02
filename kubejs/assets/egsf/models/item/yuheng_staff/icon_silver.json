@@ -1,0 +1,67 @@
+{
+ "loader": "forge:separate_transforms",
+ "gui_light": "front",
+ "textures": {
+  "particle": "egsf:item/yuheng_staff/icon_silver"
+ },
+ "base": {
+  "loader": "forge:item_layers",
+  "gui_light": "front",
+  "textures": {
+   "layer0": "egsf:item/yuheng_staff/icon_silver",
+   "particle": "egsf:item/yuheng_staff/icon_silver"
+  }
+ },
+ "perspectives": {
+  "firstperson_righthand": {
+   "textures": {
+    "particle": "egsf:item/yuheng_staff/icon_silver"
+   },
+   "elements": []
+  },
+  "firstperson_lefthand": {
+   "textures": {
+    "particle": "egsf:item/yuheng_staff/icon_silver"
+   },
+   "elements": []
+  },
+  "thirdperson_righthand": {
+   "textures": {
+    "particle": "egsf:item/yuheng_staff/icon_silver"
+   },
+   "elements": []
+  },
+  "thirdperson_lefthand": {
+   "textures": {
+    "particle": "egsf:item/yuheng_staff/icon_silver"
+   },
+   "elements": []
+  }
+ },
+ "display": {
+  "ground": {
+   "translation": [
+    0,
+    2,
+    0
+   ],
+   "scale": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

@@ -242,7 +242,7 @@ function roHand(event) {
   pose.mulPose(BM_AXIS.ZP.rotationDegrees(mix(RO_HOLD.turn[2], RO_READ.turn[2], side)))
   const size = roMix(RO_HOLD.size, RO_READ.size, k)
   pose.scale(size, size, size)
-  roBook(at, stack.nbt && stack.nbt.getBoolean('EgStar') ? 'woken' : 'notes', roWay)
+  roBook(at, !stack.nbt || !stack.nbt.getBoolean('EgStar') ? 'notes' : stack.nbt.getBoolean('EgCodex') ? 'codex' : 'woken', roWay)
   pose.popPose()
   return true
 }
