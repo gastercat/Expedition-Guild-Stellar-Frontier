@@ -82,8 +82,95 @@ def read(folder, name):
     return faces
 
 
+# ---- the light that runs down the blade ---------------------------------------
+# A thin pane over each side, with a moving picture of its own: a soft leaning wave from the guard to the tip, and a
+# narrow one behind it. It is part of the model, so everybody sees it, in any view. Not Glint & Glamour: that lies on all
+# of the sword, the line of energy drowned in it and the red grip became pink (Project Maintainer, 2027-01-03).
+# blade: colour of the wave, how strong, how far out the pane is, and where the line of energy is (kept clear), or None.
+SHINE = {
+    'wangshu': ((34, 206, 236), .9, .3, (-.12, .36)),
+    'wangshu_forerunner': ((210, 255, 255), .8, .3, (.16, .64)),
+    'yinghuo': ((255, 168, 96), .75, .3, None),
+    'xinghan': ((150, 170, 255), .75, .325, None),
+}
+LOW, HIGH, ROOT, TIP = -.7, 1.09, -1.16, -44.2                                 # the flat of the blade, as `shell` has it
+LONG, WIDE, FRAMES, PACE = 128, 16, 32, 2                                      # the picture, its frames, and ticks for each
+
+
+def pane(blade):
+    x = SHINE[blade][2]
+    corners = [(LOW, ROOT), (LOW, -41.45), (HIGH, TIP), (HIGH, ROOT)]
+    out = []
+    for side in (1, -1):
+        p = np.array([[side * x, y, z] for y, z in corners])
+        uv = np.array([[(ROOT - z) / (ROOT - TIP), (y - LOW) / (HIGH - LOW), 0] for y, z in corners])
+        n = np.tile(HELD['blade'][0].T @ [0., 1., 0.], (4, 1))                     # as if it looked up: the game darkens what does not
+        out.append(('shine', p, n, uv, True) if np.cross(p[1] - p[0], p[2] - p[0])[0] * side > 0 else ('shine', p[::-1], n, uv[::-1], True))
+    return out
+
+
+def running(blade):
+    """All frames below one another. u: from guard to tip; the row at the top is the back of the blade."""
+    colour, strong, _, line = SHINE[blade]
+    u, v = np.meshgrid((np.arange(LONG) + .5) / LONG, 1 - (np.arange(WIDE) + .5) / WIDE)
+    frames = []
+    for k in range(FRAMES):
+        d = (u - .05 * v - k / FRAMES) % 1                                        # 0 where the wave is, growing ahead of it
+        back = (1 - d) % 1
+        wave = np.where(back < .5, np.exp(-(back / .11) ** 1.4), 0) + np.exp(-(np.minimum(d, back) / .018) ** 2) * .9
+        thin = np.exp(-(((u - .05 * v - k / FRAMES + .3) % 1 - .5) / .012) ** 2) * .55
+        light = np.clip(wave, 0, 1) + thin
+        a = np.clip(light, 0, 1) * strong * np.clip(u / .05, 0, 1) * np.clip((1 - u) / .06, 0, 1)
+        a *= .35 + .65 * np.sin(np.pi * np.clip(v, 0, 1)) ** .5
+        if line:
+            y = LOW + v * (HIGH - LOW)
+            a *= np.clip(np.maximum(line[0] - y, y - line[1]) / .1, 0, 1)
+        white = np.clip(light - .8, 0, .2)[..., None] / .2 * .7
+        rgb = np.array(colour, float) * (1 - white) + 255 * white
+        frames.append(np.dstack([rgb, a * 255]))
+    Image.fromarray(np.concatenate(frames).round().astype('uint8'), 'RGBA').save(PAINT / f'{blade}_shine.png', optimize=True)
+    save(PAINT / f'{blade}_shine.png.mcmeta', {'animation': {'width': LONG, 'height': WIDE, 'frametime': PACE, 'interpolate': True}})
+
+
+# ---- the guild on it ---------------------------------------------------------
+# A little gold and the guild's star on 望舒's pommel (Project Maintainer, 2027-01-03). Every metal has a place of its own
+# on the paint; to make a part gold its faces are laid on the gold: left, top, right, bottom, in pixels of 256.
+LIP, GOLD = (168, 160, 256, 188), (2, 161, 82, 187)
+GUARD, POMMEL = 1.2, 15                 # the edges that turn: before and behind these
+STAR = .665, 0, 16.09, .64, .44, .1      # where on the pommel, how high and wide, how thick
+
+
+def gilded(faces):
+    out = []
+    for part, p, n, uv, glows in faces:
+        x, y = uv[:, 0] * 256, (1 - uv[:, 1]) * 256
+        mx, my, z = x.mean(), y.mean(), p[:, 2].mean()
+        if part == 'hilt' and LIP[0] <= mx < LIP[2] and LIP[1] <= my < LIP[3] and (z < GUARD or z > POMMEL):
+            u = GOLD[0] + (x - LIP[0]) / (LIP[2] - LIP[0]) * (GOLD[2] - GOLD[0])
+            v = GOLD[1] + (y - LIP[1]) / (LIP[3] - LIP[1]) * (GOLD[3] - GOLD[1])
+            uv = np.stack([u / 256, 1 - v / 256, *uv[:, 2:].T], 1)
+        out.append((part, p, n, uv, glows))
+    return out
+
+
+def guild_star(x, y, z, high, wide, thick):
+    """Four points, the upright ones longer, a ridge to each: on both sides of the pommel."""
+    out = []
+    rim = [(high, 0), (.2 * wide, .2 * wide), (0, wide), (-.2 * wide, .2 * wide), (-high, 0), (-.2 * wide, -.2 * wide), (0, -wide), (.2 * wide, -.2 * wide)]
+    for side in (1, -1):
+        for i, (a, b) in enumerate(zip(rim, rim[1:] + rim[:1])):
+            p = np.array([[side * x, y + a[0], z + a[1]], [side * x, y + b[0], z + b[1]], [side * (x + thick), y, z]])
+            n = np.cross(p[1] - p[0], p[2] - p[0])
+            n /= np.linalg.norm(n)
+            if n[0] * side < 0:
+                p, n = p[::-1], -n
+            u = (20 + 44 * (i % 2)) / 256                                     # every second facet on the bright band
+            out.append(('star', p, np.tile(n, (3, 1)), np.array([[u, 1 - 166 / 256, 0], [u + .02, 1 - 172 / 256, 0], [u + .01, 1 - 180 / 256, 0]]), False))
+    return out
+
+
 # ---- writing ---------------------------------------------------------------
-def write(blade, file, faces, hold, own=.2, kind='solid'):
+def write(blade, file, faces, hold, own=.2, kind='solid', paint=None):
     """One OBJ on this blade's paint; returns its entry in a composite model."""
     turn, put = HELD[hold]
     lines, n, last = [f'# Written by scripts/art/build_astral_tachi.py. Do not edit.\nmtllib {file}.mtl\no {file}'], 0, None
@@ -99,7 +186,7 @@ def write(blade, file, faces, hold, own=.2, kind='solid'):
     folder = MODELS / 'astral_tachi'
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f'{file}.obj').write_text('\n'.join(lines) + '\n')
-    (folder / f'{file}.mtl').write_text(''.join(f'newmtl {m}\nKa {a} {a} {a}\nKd 1 1 1\nmap_Kd egsf:item/astral_tachi/{blade}\n' for m, a in (('body', own), ('glow', 1))))
+    (folder / f'{file}.mtl').write_text(''.join(f'newmtl {m}\nKa {a} {a} {a}\nKd 1 1 1\nmap_Kd egsf:item/astral_tachi/{paint or blade}\n' for m, a in (('body', own), ('glow', 1))))
     return {'loader': 'forge:obj', 'model': f'egsf:models/item/astral_tachi/{file}.obj', 'flip_v': True, 'automatic_culling': False, 'render_type': f'minecraft:{kind}',
             'transform': {'translation': [.5, .5, .5]}, 'textures': {'particle': f'egsf:item/astral_tachi/{blade}'}}
 
@@ -149,8 +236,12 @@ def main():
         core = f'core_{look}' if look else 'core'
         # the dark groove beside 望舒's line, one pixel high from behind, broke the line into dashes
         groove = lambda f: f[0] == 'core_1' and not f[4] and np.ptp(f[1][:, 0]) < 1e-3 and abs(f[1][0, 0]) > .262
+        if folder == 'rena':
+            parts = gilded(parts) + [(('hilt',) + f[1:]) for f in guild_star(*STAR)]
         solid, shell = [f for f in parts if f[0] in ('hilt', core) and not groove(f)], [f for f in parts if f[0] == 'shell']
         drawn = {'solid': write(blade, f'{blade}_solid', solid, 'blade'), 'shell': write(blade, f'{blade}_shell', shell, 'blade', own, 'solid' if blade == 'wangshu' else 'translucent')}
+        running(blade)
+        drawn['shine'] = write(blade, f'{blade}_shine', pane(blade), 'blade', kind='translucent', paint=f'{blade}_shine')
         if blade == 'xinghan':
             # one circle at the guard; three more on the blade while its owner is in the middle of a move (egsf:lit, eg_astral_tachi.js)
             for state, more in (('calm', []), ('lit', circles(src, 'ring_blade', RINGS))):

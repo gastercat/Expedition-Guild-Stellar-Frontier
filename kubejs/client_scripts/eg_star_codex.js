@@ -138,6 +138,9 @@ function cvBurst(view, burst) {
   if (t < 1) cvPicture(view, cvLayers.burst, burst.p, 0.8 + t * 3, 0, 1 - t, burst.light)
 }
 
+// Only an Arcanist has the rings. A client knows no stages but its own, so of others the book has to do.
+function cvHas(mc, player) { return CV.is(player.getOffhandItem()) && (player !== mc.player || mc.player.stages.has('eg.class.arcanist')) }
+
 function cvDraw(event) {
   if (!SU_STAGE.equals(event.getStage())) return
   const mc = SU_MC.getInstance()
@@ -145,7 +148,7 @@ function cvDraw(event) {
   const now = Date.now()
   const first = mc.options.getCameraType().isFirstPerson()
   mc.level.getPlayers().forEach(player => {
-    if (CV.is(player.getOffhandItem()) && !player.isInvisible() && !player.isSpectator()) cvRings(mc, event, player, first && player === mc.player, now)
+    if (cvHas(mc, player) && !player.isInvisible() && !player.isSpectator()) cvRings(mc, event, player, first && player === mc.player, now)
   })
   if (Object.keys(cvCores).length + Object.keys(cvHoles).length + cvBursts.length === 0) return
   cvView(event, mc, now, view => {

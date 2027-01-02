@@ -29,6 +29,7 @@ unzip -l <scratchpad>/glintapi/META-INF/jarjar/glint-and-glamour-api-1.9.0.jar |
 | 紫電神諭 · 雷弦（`ch6_thunder_bow`） | `lightning`、`sparkle` 兩層，紫到白 |
 | 紫電神諭 · 霆鳴、天罰 | 自己畫的電流，只在槍身上從槍口往後流。槍不看 NBT，寫在 `eg_thunder_glint.js`，做法見 [`guns.md`](../guild-model/guns.md) 第 8 節 |
 | 玉衡 | 跟槍同一種電流，從杖身流向圓環。網格和流動方向由 `build_yuheng_staff.py` 的 `flow()` 算好，`eg_yuheng_shine.js` 畫。自己用 script 做的模型都可以照這樣做，不會像內建的光澤那樣蓋住能量線 |
+| 星界太刀 | 刀身兩側各多一片半透明的面，用會動的貼圖（`.mcmeta`）畫一道從護手到刀尖的光，是模型的一部分，第三人稱和隊友都看得到。由 `build_astral_tachi.py` 的 `SHINE` 產生。附魔後的原版紫光用一層黑色的 `customglint` 蓋掉（加法混色，黑色等於沒有） |
 
 顏色照 [`ART_STYLE.md`](../../../docs/design/ART_STYLE.md) 第 3 節，跟那件裝備的名稱漸層用同一組色票。
 

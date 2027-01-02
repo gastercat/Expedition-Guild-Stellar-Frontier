@@ -40,11 +40,29 @@
     "textures": {
      "particle": "egsf:item/astral_tachi/wangshu_forerunner"
     }
+   },
+   "shine": {
+    "loader": "forge:obj",
+    "model": "egsf:models/item/astral_tachi/wangshu_forerunner_shine.obj",
+    "flip_v": true,
+    "automatic_culling": false,
+    "render_type": "minecraft:translucent",
+    "transform": {
+     "translation": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "textures": {
+     "particle": "egsf:item/astral_tachi/wangshu_forerunner"
+    }
    }
   },
   "item_render_order": [
    "solid",
-   "shell"
+   "shell",
+   "shine"
   ]
  },
  "perspectives": {
