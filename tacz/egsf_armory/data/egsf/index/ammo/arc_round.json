@@ -1,0 +1,6 @@
+{
+  "name": "egsf.ammo.arc_round.name",
+  "display": "egsf:arc_round_display",
+  "stack_size": 200,
+  "sort": 901
+}

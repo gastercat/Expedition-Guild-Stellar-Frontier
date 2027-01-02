@@ -30,6 +30,15 @@
 		{
 			"image": "egsf:textures/gui/tooltip_frames_forged.png",
 			"index": 0,
+			"startColor": "4_#FFFFFF_#5CE1E6",
+			"endColor": "4_#E8B858_#FFFFFF",
+			"bgColor": "#F00A1224",
+			"priority": 5,
+			"selectors": ["&GunId=egsf:hushi"]
+		},
+		{
+			"image": "egsf:textures/gui/tooltip_frames_forged.png",
+			"index": 0,
 			"startColor": "4_#5FD3FF_#F2FBFF",
 			"endColor": "4_#F2FBFF_#2F7DD1",
 			"bgColor": "#F0061220",

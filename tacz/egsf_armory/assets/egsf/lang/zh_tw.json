@@ -45,5 +45,9 @@
   "egsf.attachment.thunder_marksman_scope.name": "天罰雷晶鏡",
   "egsf.attachment.recoil_wings.name": "反衝向量噴射翼",
   "egsf.attachment.recoil_wings.desc": "槍托：槍口朝下照射時，把你往反方向一路推出去，落地不會受傷。",
-  "tacz.type.egsf_wonder.name": "§d星界§b工程§e奇蹟"
+  "tacz.type.egsf_wonder.name": "§d星界§b工程§e奇蹟",
+  "egsf.gun.hushi.name": "弧矢",
+  "egsf.gun.hushi.desc": "弧矢是天上的一張弓，箭一直指著天狼星。切換開火模式，它會自己伸長。",
+  "egsf.ammo.arc_round.name": "弧光彈",
+  "egsf.attachment.hushi_scope.name": "弧矢望星鏡"
 }

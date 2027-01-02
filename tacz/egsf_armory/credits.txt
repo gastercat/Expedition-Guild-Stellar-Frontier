@@ -77,6 +77,15 @@ egsf:falling_star (天穹裁決 · 墜星 / Heavenly Judgment · Falling Star) a
   scripts/art/build_falling_star.py and build_falling_star_gun.py; the core's
   pictures and the frames of rank S were drawn for the guild by rena.
 
+egsf:hushi (弧矢 / Hushi, the Bow and Arrow)
+  Skeleton (bones and pivots), animations and state machine: hk417 and hk416 of
+  Daffa's Arsenal by DaffaTheOne, CC BY-NC 4.0, https://modrinth.com/mod/daffas-arsenal
+  Changes: every box, texture and picture is our own, made by
+  scripts/art/build_hushi_gun.py after drawings by rena; clips stretched, unused
+  ones left out, lights added. The shots (tacz_sounds/hushi/shoot*, silence*) keep a part of its
+  daffas_hk4162 and supressor/daffas_rifle, at another pitch and shortened, under
+  a voice of our own; change.ogg and heavy.ogg are ours (scripts/art/hushi_sounds.py).
+
 The guild's issue guns
 egsf:setting_out (啟程 / Setting Out), egsf:gale (疾風 / Gale), egsf:vigil (守望 / Vigil), egsf:equipoise (天衡 / Equipoise)
   Skeletons (bones and pivots), animations, state machines and sounds: hk45, mp5k,

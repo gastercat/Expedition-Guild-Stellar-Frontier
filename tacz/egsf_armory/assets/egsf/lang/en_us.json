@@ -45,5 +45,9 @@
   "egsf.attachment.thunder_marksman_scope.name": "Judgment Thunder-Crystal Scope",
   "egsf.attachment.recoil_wings.name": "Recoil-Vector Wings",
   "egsf.attachment.recoil_wings.desc": "Stock: firing downwards pushes you the other way, and the landing does not hurt.",
-  "tacz.type.egsf_wonder.name": "§dAstral §bEngineering §eWonder"
+  "tacz.type.egsf_wonder.name": "§dAstral §bEngineering §eWonder",
+  "egsf.gun.hushi.name": "Hushi, the Bow and Arrow",
+  "egsf.gun.hushi.desc": "The Bow and Arrow in the sky has always been aimed at Sirius. Change the fire mode and it grows.",
+  "egsf.ammo.arc_round.name": "Arc Round",
+  "egsf.attachment.hushi_scope.name": "Hushi Scope"
 }

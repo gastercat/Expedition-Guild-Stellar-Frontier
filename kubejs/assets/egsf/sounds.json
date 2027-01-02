@@ -122,5 +122,10 @@
     "sounds": [
       "egsf:element_blade/hit"
     ]
+  },
+  "hushi.heavy": {
+    "sounds": [
+      "egsf:hushi/heavy"
+    ]
   }
 }

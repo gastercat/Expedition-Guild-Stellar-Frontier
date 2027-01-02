@@ -1,0 +1,63 @@
+{
+  // 弧矢 (egsf:hushi): the Gunner's gun of Ch7 after the Harbinger (docs/design/12 §3). One gun, two
+  // forms, changed with the fire select key: auto is the rifle, semi the marksman's rifle. What a
+  // form does to the shot is in scripts/hushi_logic.lua, how it changes in kubejs eg_hushi.js.
+  // Balance (proposed 2027-01-02): about 90 a second with reloads in both forms, a fifth more than
+  // 霆鳴 (75, docs/design/11 §2). No powder, so it also fires in the cold (EG_NO_POWDER).
+  "allow_ammo_unload": true,
+  "ammo": "egsf:arc_round",
+  "ammo_amount": 40,
+  "can_slide": false,
+  "bolt": "open_bolt",
+  "rpm": 700,
+  "script": "egsf:hushi_logic",
+  "bullet": {
+    "life": 0.8,
+    "bullet_amount": 1,
+    "damage": 15,
+    "tracer_count_interval": 0,
+    "extra_damage": {"armor_ignore": 0.5, "head_shot_multiplier": 1.5, "damage_adjust": [{"distance": "infinite", "damage": 15}]},
+    "speed": 500,
+    "gravity": 0,
+    "knockback": 0,
+    "friction": 0,
+    "ignite": false,
+    "pierce": 2
+  },
+  "fire_mode": ["auto", "semi"],
+  // added to the numbers above
+  "fire_mode_adjust": {
+    "semi": {"damage": 95, "rpm": -640, "armor_ignore": 0.2, "head_shot_multiplier": 0.5}
+  },
+  "heat": {
+    "max": 100, "per_shot": 2, "inventory_cooling_per_tick": 1, "cooling_multiplier": 1, "cooling_delay": 1000, "over_heat_time": 3000,
+    "min_inaccuracy": 1, "max_inaccuracy": 1, "min_rpm_mod": 1, "max_rpm_mod": 1
+  },
+  "reload": {
+    "type": "magazine",
+    "feed": {"empty": 2.0, "tactical": 1.2},
+    "cooldown": {"empty": 2.5, "tactical": 2.0}
+  },
+  "draw_time": 0.6,
+  "put_away_time": 0.5,
+  "aim_time": 0.21,
+  "sprint_time": 0.19,
+  "weight": 5.1,
+  "movement_speed": {"base": 0.0, "aim": -0.2, "reload": -0.1},
+  "crawl_recoil_multiplier": 0.25,
+  "recoil": {
+    "pitch": [{"time": 0, "value": [0.5, 0.5]}, {"time": 0.15, "value": [0.5, 0.5]}, {"time": 0.35, "value": [-0.05, -0.05]}, {"time": 0.5, "value": [0, 0]}],
+    "yaw": [{"time": 0, "value": [-0.2, 0.2]}, {"time": 0.25, "value": [-0.2, 0.2]}, {"time": 0.4, "value": [0, 0]}]
+  },
+  "inaccuracy": {"stand": 3, "move": 3.5, "sneak": 2, "lie": 1, "aim": 0.05},
+  "melee": {
+    "distance": 1,
+    "cooldown": 0.6,
+    "default": {"animation_type": "melee_stock", "distance": 1, "range_angle": 30, "damage": 2, "knockback": 0.6, "prep": 0.1}
+  },
+  // Its own scope, as on 天衡: whoever hands the gun out fits it (AttachmentSCOPE), or its power cannot change.
+  "builtin_attachments": {
+    "scope": {"attachments": ["egsf:hushi_scope"], "display_attachment": "egsf:hushi_scope"}
+  },
+  "allow_attachment_types": ["scope"]
+}

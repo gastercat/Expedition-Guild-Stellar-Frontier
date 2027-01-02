@@ -97,6 +97,7 @@ const WP_GUN_CHAPTER = {
   'egsf:corona_decree_tempered': 5,  // the 5% easter egg of the same forge trade
   // Ch6 lines (Project Maintainer, 2026-12-10): assault and marksman
   'egsf:thunder_assault': 6, 'egsf:thunder_marksman': 6,
+  'egsf:hushi': 7,
   'egsf:falling_star': 11,  // S (docs/design/11 §9): after the last battle of Ch10
   // Stolen arms crate (docs/design/04 13.13; Project Maintainer, 2026-12-14)
   'tacz:ump45': 5, 'tacz:p90': 5, 'tacz:vector45': 5, 'tacz:ak12': 5, 'tacz:g36k': 5,
@@ -119,7 +120,7 @@ const WP_GUN_DAMAGE_SCALE = {
 // whole campaign, so its chapter is not fixed but comes from its step, the
 // EgStage tag (EG_FORM_STEPS in eg_vanguard_forms_growth.js). 落日 is a TaCZ
 // gun and keeps the same tag. Without a step it has the Chapter 4 numbers.
-const WP_BOW_CHAPTER = { 'egsf:lunar_bow': 7 }
+const WP_BOW_CHAPTER = { 'egsf:lunar_bow': 7, 'celestisynth:rainfall_serenity': 7 }
 const WP_FORM_ITEMS = [
   'egsf:triform_sword', 'egsf:triform_greatsword', 'egsf:triform_spear', 'egsf:triform_chain',
   'egsf:triform_banner', 'egsf:triform_scythe', 'egsf:triform_crossbow', 'egsf:triform_twin'

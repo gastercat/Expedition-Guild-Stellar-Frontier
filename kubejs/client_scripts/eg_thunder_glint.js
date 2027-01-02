@@ -1,4 +1,4 @@
-// Expedition Guild: Glint & Glamour on 霆鳴 and 天罰
+// Expedition Guild: Glint & Glamour on 霆鳴, 天罰 and 弧矢
 //
 // Glint & Glamour hangs on the way vanilla draws items; TaCZ draws its guns by
 // itself and never asks for a glint, so the customglint tag does nothing there. Here
@@ -38,16 +38,30 @@ const TG_ID = Java.loadClass('net.minecraft.resources.ResourceLocation')
 const TG_IMAGE = Java.loadClass('com.mojang.blaze3d.platform.NativeImage')
 const TG_MATRIX = Java.loadClass('org.joml.Matrix4f')
 const TG_MARK = 'egsf_glint'
-const TG_GUNS = ['egsf:thunder_assault', 'egsf:thunder_marksman']
-const TG_BONES = ['egsf_body', 'egsf_body_illuminated']
 // Fine threads all the time, and waves with a tail, twice: one layer is too faint. Patterns: build_thunder_guns.py.
 const TG_LAYERS = "{glowing:1b,layers:[{design:\"egsf:textures/glint/thunder_current.png\",colors:[I;-8768016,-3568641],speed:0.6f,interpolate:1b,scale:1.0f,simultaneous:0b},{design:\"egsf:textures/glint/thunder_surge.png\",colors:[I;-6274817],speed:0.4f,interpolate:1b,scale:1.0f,simultaneous:0b},{design:\"egsf:textures/glint/thunder_surge.png\",colors:[I;-2051841],speed:0.4f,interpolate:1b,scale:1.0f,simultaneous:0b}]}"
+// 弧矢 (egsf:hushi, eg_hushi.js): on the white alloy of every piece and along the threads of light that hang round it,
+// star cyan with a little violet and gold; white and gold while the gun is hot.
+const TG_COLD = "{glowing:1b,layers:[{design:\"egsf:textures/glint/thunder_current.png\",colors:[I;-7539462,-4608257],speed:0.6f,interpolate:1b,scale:1.0f,simultaneous:0b},{design:\"egsf:textures/glint/thunder_surge.png\",colors:[I;-10690074],speed:0.4f,interpolate:1b,scale:1.0f,simultaneous:0b},{design:\"egsf:textures/glint/thunder_surge.png\",colors:[I;-7520],speed:0.4f,interpolate:1b,scale:1.0f,simultaneous:0b}]}"
+const TG_HOT = "{glowing:1b,layers:[{design:\"egsf:textures/glint/thunder_current.png\",colors:[I;-2340,-15254],speed:0.6f,interpolate:1b,scale:1.0f,simultaneous:0b},{design:\"egsf:textures/glint/thunder_surge.png\",colors:[I;-8288],speed:0.4f,interpolate:1b,scale:1.0f,simultaneous:0b},{design:\"egsf:textures/glint/thunder_surge.png\",colors:[I;-1],speed:0.4f,interpolate:1b,scale:1.0f,simultaneous:0b}]}"
+const TG_BODY = ['egsf_body', 'egsf_body_illuminated']
+const TG_GUNS = {
+  'egsf:thunder_assault': { bones: TG_BODY, layers: [TG_LAYERS] },
+  'egsf:thunder_marksman': { bones: TG_BODY, layers: [TG_LAYERS] },
+  'egsf:hushi': {
+    bones: ['hk416d', 'hs_muzzle', 'hs_wing_r', 'hs_wing_l', 'hs_tube_1', 'hs_tube_2'].map(name => name + '_shine')
+      .concat(['fx_line_a', 'fx_line_d', 'fx_coil_a'].map(name => name + '_illuminated')),
+    layers: [TG_COLD, TG_HOT],
+    far: true,                                          // on other players too: eg_hushi.js has TaCZ draw the real model there
+    which: stack => stack.nbt && stack.nbt.getFloat('HeatAmount') >= global.EG_HUSHI.hot ? 1 : 0
+  }
+}
 // For each layer, in blocks of the model: how long the pattern is, how much of it goes
 // round the gun, and how many milliseconds it takes to move by its length.
 const TG_FLOW = [[1.6, 0.5, 2600], [2.6, 0.5, 1700], [2.6, 0.5, 1700]]
-const TG_PACE = 40                  // facets in a tick
+const TG_PACE = 12                  // milliseconds in a tick
+const TG_LEAST = 0.15 / 256          // smaller facets are left out, in square blocks: nobody sees the light on them
 
-let tgData = null
 let tgOff = false
 const tgDone = {}                   // gun -> { model, bones, skin }; a reload of the packs makes new models
 
@@ -92,7 +106,8 @@ function tgStart(part) {
 function tgBake(bone, skin) {
   const work = bone.work
   const size = work.bytes.remaining()
-  for (let n = 0; n < TG_PACE && work.at < size; n++) {
+  const until = Date.now() + TG_PACE
+  while (work.at < size && Date.now() < until) {
     tgFacet(work.strips, tgCorners(work.bytes, work.at), skin)
     work.at += 80
   }
@@ -115,7 +130,10 @@ function tgCorners(bytes, at) {
   return four
 }
 
+function tgLong(a, b) { return Math.sqrt(Math.pow(a[0] - b[0], 2) + Math.pow(a[1] - b[1], 2) + Math.pow(a[2] - b[2], 2)) }
+
 function tgFacet(strips, four, skin) {
+  if (tgLong(four[0], four[1]) * tgLong(four[1], four[2]) < TG_LEAST) return
   const us = four.map(c => c[3] * skin.wide)
   const vs = four.map(c => c[4] * skin.high)
   const left = Math.min(us[0], us[1], us[2], us[3])
@@ -171,28 +189,36 @@ function tgSeen(skin, y, x0, x1) {
   return a < b ? [a, b] : [0, 0]
 }
 
-function tgSkin(id) {
-  const file = Client.resourceManager.getResource(new TG_ID('egsf', 'textures/gun/uv/' + id.split(':')[1] + '.png')).get()
+function tgSkin(id) {                               // 'egsf:name', with @ for the model seen on others
+  const file = Client.resourceManager.getResource(new TG_ID('egsf', 'textures/gun/uv/' + id.split(':')[1].replace('@', '_lod') + '.png')).get()
   const image = TG_IMAGE.read(file.open())             // closes the file by itself; here we may not
   const skin = { wide: image.getWidth(), high: image.getHeight(), pixels: image.getPixelsRGBA() }
   image.close()
   return skin
 }
 
-function tgBone(pose, bone, projection) {
+// Where a bone is in this frame: worked out once for all layers.
+function tgPlace(pose, bone) {
+  bone.at = null
   if (!bone.baked || bone.path.some(part => !part.visible)) return
   pose.pushPose()
   bone.path.forEach(part => part.translateAndRotateAndScale(pose))
-  bone.baked.bind()
-  bone.baked.drawWithShader(new TG_MATRIX(TG_SYSTEM.getModelViewMatrix()).mul(pose.last().pose()), projection, TG_SYSTEM.getShader())
+  bone.at = new TG_MATRIX(TG_SYSTEM.getModelViewMatrix()).mul(pose.last().pose())
   pose.popPose()
+}
+
+function tgBone(bone, projection, shader) {
+  if (!bone.at) return
+  bone.baked.bind()
+  bone.baked.drawWithShader(bone.at, projection, shader)
 }
 
 // A little nearer to the eye than the gun: the card works its places out in another
 // way than the gun's, and they would not lie in exactly the same depth.
-function tgShine(pose, bones) {
+function tgShine(pose, bones, tgData) {
   const colour = TG_DRAW.COLOR_BUF.get()
   const projection = TG_SYSTEM.getProjectionMatrix()
+  bones.forEach(bone => tgPlace(pose, bone))
   for (let i = 0; i < TG_FLOW.length; i++) {
     TG_DRAW.fillPremul(colour, TG_DRAW.computeAnimatedColor(tgData, i))
     let type = TG_DRAW.forEntityGlint(tgData, i, colour, 0)
@@ -203,7 +229,8 @@ function tgShine(pose, bones) {
     TG_SYSTEM.depthFunc(515)
     TG_SYSTEM.enablePolygonOffset()
     TG_SYSTEM.polygonOffset(-1, -4)
-    bones.forEach(bone => tgBone(pose, bone, projection))
+    let shader = TG_SYSTEM.getShader()
+    bones.forEach(bone => tgBone(bone, projection, shader))
     TG_BUFFER.unbind()
     TG_SYSTEM.polygonOffset(0, 0)
     TG_SYSTEM.disablePolygonOffset()
@@ -216,27 +243,35 @@ function tgHang(key, model) {
   if (tgDone[key]) tgDone[key].bones.forEach(bone => { if (bone.baked) bone.baked.close() })
   const bones = []
   tgDone[key] = { model: model, bones: bones, skin: tgSkin(key) }
-  TG_BONES.forEach(name => {
+  const gun = TG_GUNS[key.replace('@', '')]
+  gun.data = gun.data || gun.layers.map(one => TG_GLINT.fromTag(NBT.toTagCompound(one)))
+  gun.bones.forEach(name => {
     const node = model.getNode(name)
     if (node && !node.cubes.isEmpty()) bones.push({ path: tgPath(node), work: tgStart(node), baked: null })
   })
   model.setFunctionalRenderer(TG_MARK, part => {
-    if (!tgOff) model.delegateRender((pose, buffer, context, light, overlay) => tgTry(() => tgShine(pose, bones)))
+    if (!tgOff) model.delegateRender((pose, buffer, context, light, overlay) => tgTry(() => tgShine(pose, bones, gun.data[gun.which ? gun.which(model.getCurrentGunItem()) : 0])))
     return null
   })
+}
+
+function tgWork(key) {
+  const done = tgDone[key]
+  const next = done ? done.bones.find(bone => bone.work) : null
+  if (next) tgBake(next, done.skin)
 }
 
 function tgLook(stack) {
   if (stack.isEmpty() || !stack.nbt) return
   const id = String(stack.nbt.getString('GunId'))
-  if (TG_GUNS.indexOf(id) < 0) return
-  if (!tgData) tgData = TG_GLINT.fromTag(NBT.toTagCompound(TG_LAYERS))
+  if (!TG_GUNS[id]) return
   const display = TG_API['getGunDisplay(net.minecraft.world.item.ItemStack)'](stack)
   if (!display.isPresent()) return
   tgHang(id, display.get().getGunModel())
-  const done = tgDone[id]
-  const next = done ? done.bones.find(bone => bone.work) : null
-  if (next) tgBake(next, done.skin)
+  tgWork(id)
+  if (!TG_GUNS[id].far || !display.get().getLodModel()) return
+  tgHang(id + '@', display.get().getLodModel().getLeft())
+  tgWork(id + '@')
 }
 
 // Whoever is in view may hold one.

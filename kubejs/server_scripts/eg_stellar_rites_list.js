@@ -7,11 +7,17 @@
 // - asks(player): why the stars do not rise for this player here, or ''. For what belongs to one class or one planet: what
 //   is made of a planet's metal is joined on that planet (Project Maintainer, 2027-01-02).
 // - keeps: the base is given back as well; the result is new.
+// - also(stack): what comes back besides. learns: one more tag for who joined it, where a quest takes one chart or another.
 // - veiled: not in JEI and not in the book until RT_WAKES; its lines are not drawn, and to those
 //   who have not got the page the table does not answer.
 //
 // JEI knows none of these, they are no recipes. The book: patchouli_books/stellar_rites.
 // Numbers and materials are proposals (2026-12-30).
+
+const RT_CH6_GUNS = ['egsf:thunder_assault', 'egsf:thunder_marksman']
+const RT_HUSHI = '{EgRite:"moon",GunId:"egsf:hushi",GunFireMode:"AUTO",GunCurrentAmmoCount:0,AttachmentSCOPE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"egsf:hushi_scope",ZoomNumber:0}}}'
+// the look of it: eg_rainfall.js
+const RT_SERENITY = '{EgRite:"moon",Unbreakable:1b,customglint:{glowing:1b,layers:[{design:"customglint:textures/glint/tide.png",colors:[I;-10690074,-4673793],speed:0.3f,interpolate:1b,scale:1.0f,simultaneous:0b},{design:"customglint:textures/glint/sparkle.png",colors:[I;-1,-8704],speed:0.3f,interpolate:1b,scale:1.0f,simultaneous:0b}]}}'
 
 const RT_CHARTS = {
   bottle: {
@@ -54,8 +60,28 @@ const RT_CHARTS = {
     name: '先驅', base: 5,
     stars: [[0, 1.7, 'ad_astra:desh_ingot'], [-1.05, 0.55, 'ad_astra:desh_ingot'], [1.05, 0.55, 'ad_astra:desh_ingot'], [0, 0.35, 'cataclysm:witherite_block'], [0, -0.75, 'ad_astra:desh_ingot'], [0, -1.75, 'egsf:wangshu']],
     lines: [[0, 1], [1, 4], [4, 2], [2, 0], [0, 3], [3, 4], [4, 5]],
-    asks: player => !player.stages.has('eg.class.vanguard') ? '月亮沒有看你。這把刀只跟前鋒走' : String(player.level.dimension) !== MO_MOON ? '這一張要在月球上連' : !hrHas(player, HR_DOWN) ? '那塊金屬還在等它的主人。先去石圈看看' : '',
+    asks: player => rtAfterHarbinger(player, 'eg.class.vanguard', '月亮沒有看你。這把刀只跟前鋒走'),
     makes: stack => rtReforged(stack, 'egsf:wangshu_forerunner')
+  },
+  // the Gunner's two ways after the Harbinger: one of them for each who wants it, the metal decides
+  hushi: {
+    name: '弧矢', base: 2,
+    stars: [[-0.5, 1.7, 'ad_astra:desh_ingot'], [0.45, 1, 'minecraft:redstone_block'], [0.85, 0, 'tacz:modern_kinetic_gun'], [0.45, -1, 'minecraft:redstone_block'], [-0.5, -1.7, 'ad_astra:desh_ingot'], [-1.1, 0, 'minecraft:amethyst_shard'], [1.9, 0, 'cataclysm:witherite_block']],
+    lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0], [5, 2], [2, 6]],
+    fits: stack => !!stack.nbt && RT_CH6_GUNS.indexOf(String(stack.nbt.getString('GunId'))) >= 0,
+    asks: player => rtAfterHarbinger(player, 'eg.class.gunner', '箭沒有指著你。這把槍只跟銃士走'),
+    makes: stack => rtCarried(stack, 'tacz:modern_kinetic_gun', RT_HUSHI),
+    also: stack => rtTaken(stack),
+    learns: 'eg.rite.gunner_ch7'
+  },
+  serenity: {
+    name: '謐靜', base: 2,
+    stars: [[-1.4, 0.5, 'ad_astra:desh_ingot'], [-0.75, 1.3, 'minecraft:amethyst_shard'], [0, 1.65, 'iceandfire:dragonbone_bow'], [0.75, 1.3, 'minecraft:amethyst_shard'], [1.4, 0.5, 'ad_astra:desh_ingot'], [-0.75, -0.5, 'minecraft:amethyst_shard'], [0, -1.4, 'cataclysm:witherite_block'], [0.75, -0.5, 'minecraft:amethyst_shard']],
+    lines: [[0, 1], [1, 2], [2, 3], [3, 4], [1, 5], [2, 6], [3, 7]],
+    fits: stack => !!stack.nbt && String(stack.nbt.getString('EgGear')) === 'thunder_bow',
+    asks: player => rtAfterHarbinger(player, 'eg.class.gunner', '雨沒有為你下。這把弓只跟銃士走'),
+    makes: stack => rtCarried(stack, 'celestisynth:rainfall_serenity', RT_SERENITY),
+    learns: 'eg.rite.gunner_ch7'
   },
   waking: {
     name: '醒著的書', base: 0, veiled: true,
@@ -83,4 +109,30 @@ function rtReforged(stack, id) {
   const tag = stack.copy().getOrCreateTag()
   tag.remove('Damage')
   return Item.of(id, tag)
+}
+
+// The charts that come after the Harbinger: one class, on the moon, and only who was there when it fell.
+function rtAfterHarbinger(player, stage, other) {
+  if (!player.stages.has(stage)) return other
+  if (String(player.level.dimension) !== MO_MOON) return '這一張要在月球上連'
+  return hrHas(player, HR_DOWN) ? '' : '那塊金屬還在等它的主人。先去石圈看看'
+}
+
+// Something quite different comes out: only enchantments and gems go along.
+function rtCarried(stack, id, tag) {
+  const made = Item.of(id, tag)
+  ;['Enchantments', 'affix_data'].forEach(key => { if (stack.nbt.contains(key)) made.nbt.put(key, stack.nbt.get(key).copy()) })
+  return made
+}
+
+// The attachments of a gun, but for the scope that came with it.
+function rtTaken(stack) {
+  const out = []
+  stack.nbt.getAllKeys().forEach(key => {
+    if (!String(key).startsWith('Attachment')) return
+    const one = stack.nbt.getCompound(key)
+    if (!one.contains('id') || String(one.getString('id')) === 'minecraft:air' || String(one).indexOf('egsf:thunder_marksman_scope') >= 0) return
+    out.push(Item.of(String(one.getString('id')), one.getCompound('tag').copy()))
+  })
+  return out
 }

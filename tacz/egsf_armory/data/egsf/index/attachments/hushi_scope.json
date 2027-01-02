@@ -1,0 +1,9 @@
+{
+  "hidden": true,
+  "builtin_attachment": true,
+  "name": "egsf.attachment.hushi_scope.name",
+  "display": "egsf:hushi_scope_display",
+  "data": "egsf:hushi_scope_data",
+  "type": "scope",
+  "sort": 901
+}

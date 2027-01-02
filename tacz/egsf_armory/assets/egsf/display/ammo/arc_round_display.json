@@ -1,0 +1,25 @@
+{
+  "model": "egsf:ammo/arc_round",
+  "texture": "egsf:ammo/uv/arc_round",
+  "slot": "egsf:ammo/slot/arc_round",
+  "tracer_color": "#5CE1E6",
+  "transform": {
+    "scale": {
+      "thirdperson": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "ground": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "fixed": [
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}
