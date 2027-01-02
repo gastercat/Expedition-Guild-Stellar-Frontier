@@ -14,4 +14,4 @@ execute if score @s eg_qm_ok matches 1 run give @s egsf:star_law_staff
 execute if score @s eg_qm_ok matches 1 run createScroll irons_spellbooks:wall_of_fire 1
 execute if score @s eg_qm_ok matches 1 run createScroll irons_spellbooks:summon_vex 1
 execute if score @s eg_qm_ok matches 1 run createScroll irons_spellbooks:healing_circle 1
-execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：奧術師：祭司袍、星律與捲軸。","color":"gold"}
+execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：奧術師：祭司袍、星律 D與捲軸。","color":"gold"}

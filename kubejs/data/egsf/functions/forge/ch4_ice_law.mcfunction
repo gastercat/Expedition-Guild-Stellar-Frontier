@@ -7,9 +7,9 @@ execute store result score @s eg_qm2 run clear @s egsf:star_law_staff 0
 # 法袍的胸甲只看不收，穿著也算（clear 會數到裝備欄）。
 execute store result score @s eg_qm3 run clear @s irons_spellbooks:cryomancer_chestplate 0
 execute if score @s eg_qm matches 4.. if score @s eg_qm2 matches 1.. if score @s eg_qm3 matches 1.. run scoreboard players set @s eg_qm_ok 1
-execute if score @s eg_qm_ok matches 0 run tellraw @s {"text":"[鍛造部] 要星律、4 個裂隙通量，還要帶著冰系法袍的胸甲。東西不齊，什麼都沒收。","color":"red"}
+execute if score @s eg_qm_ok matches 0 run tellraw @s {"text":"[鍛造部] 要星律 D、4 個裂隙通量，還要帶著冰系法袍的胸甲。東西不齊，什麼都沒收。","color":"red"}
 execute if score @s eg_qm_ok matches 1 run egsf_refund_gems egsf:star_law_staff
 execute if score @s eg_qm_ok matches 1 run clear @s egsf:star_law_staff 1
 execute if score @s eg_qm_ok matches 1 run clear @s invmod:rift_flux 4
 execute if score @s eg_qm_ok matches 1 run give @s egsf:ice_law_staff
-execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[鍛造部] 霜律升級好了。怪還沒走到牆邊就先凍住了。","color":"aqua"}
+execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[鍛造部] 星律 · 霜 D★ 升級好了。怪還沒走到牆邊就先凍住了。","color":"aqua"}

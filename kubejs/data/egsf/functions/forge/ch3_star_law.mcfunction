@@ -5,9 +5,9 @@ scoreboard players set @s eg_qm_ok 0
 execute store result score @s eg_qm run clear @s minecraft:gold_ingot 0
 execute store result score @s eg_qm2 run clear @s egsf:daystar_staff 0
 execute if score @s eg_qm matches 2.. if score @s eg_qm2 matches 1.. run scoreboard players set @s eg_qm_ok 1
-execute if score @s eg_qm_ok matches 0 run tellraw @s {"text":"[鍛造部] 要啟明、2 個金錠。東西不齊，什麼都沒收。","color":"red"}
+execute if score @s eg_qm_ok matches 0 run tellraw @s {"text":"[鍛造部] 要星律 E★、2 個金錠。東西不齊，什麼都沒收。","color":"red"}
 execute if score @s eg_qm_ok matches 1 run egsf_refund_gems egsf:daystar_staff
 execute if score @s eg_qm_ok matches 1 run clear @s egsf:daystar_staff 1
 execute if score @s eg_qm_ok matches 1 run clear @s minecraft:gold_ingot 2
 execute if score @s eg_qm_ok matches 1 run give @s egsf:star_law_staff
-execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[鍛造部] 星律升級好了。杖頭那兩圈金環不是免費的，剛剛付過了。","color":"aqua"}
+execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[鍛造部] 星律 D 升級好了。杖頭那兩圈金環不是免費的，剛剛付過了。","color":"aqua"}

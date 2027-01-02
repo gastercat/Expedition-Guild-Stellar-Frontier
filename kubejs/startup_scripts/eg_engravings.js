@@ -75,7 +75,7 @@ function enFormChapter(stack) {
 
 // What to call those weapons in front of a player.
 function enFits(cls) {
-  if (cls === 'gunner') return '第 6 章公會武器，或是叛焰、轟鳴'
+  if (cls === 'gunner') return '第 6 章公會武器，或是叛焰、熔獄'
   return cls === 'vanguard' ? '變形神兵（要強化到第 6 章）' : '第 6 章公會武器'
 }
 

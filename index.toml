@@ -94,7 +94,7 @@ hash = "586b3c8594427a3ab79b79f9988862f390420b6114ce13873abb8a7512c6c0aa"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/1.snbt"
-hash = "7f2e613fea22afb227ff01039f4879284d979e2ecef6d93a966867122a4d7e33"
+hash = "335c465f176b51f65ef3b4d6ab7815085266908fc1914dde1276752b2dec2a51"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10.snbt"
@@ -106,27 +106,27 @@ hash = "46996c759015fe863abc8d11543461fc7fce1a0636e354764ff86fc36c54361e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/2.snbt"
-hash = "b2f3a450cb5fd210a12344fffcefeaaa19170c59da6538c232ad11253374da14"
+hash = "30b753b65c85ffbf6f7e75e96b32435c104d086d36a988a9ae347884864d4ee4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/3.snbt"
-hash = "a6f62ff5ee7529901559eac0ca92fcede49946c6b28ebdbb31e67d08bf164319"
+hash = "fe2d5b286b8826753d453cf86c7b61ce1f3210ee6391d50e62dd6d3816b196ce"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/4.snbt"
-hash = "b94e3c417b0eddc2c474d56c77acd95c3de22b721a14973192f58c724c6b9eb6"
+hash = "fcc38662f882f5e4c45186b180bfe7bfbc483c19aaaaff78fb8c3e1db10c8e38"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/5.snbt"
-hash = "10eb697d959edf294ac040a8db2b1bc1ca0fa54bef20f3adc6ba5284051caec1"
+hash = "1451b3541e14798ef3a6b14a0b759f0c371b4fedc26403ae99f75391da1e11ff"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/6.snbt"
-hash = "996028b03e1e95a696d16c3fd56afb3204c676c9f55eff28cb83cfd4bf636d81"
+hash = "fc3c433a6bb1e2dd9ce51c44c12ad2655195dfd5cbb348da14c92acb49471cce"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/7.snbt"
-hash = "a425d55fed48d1c082543ab474ea2a386e6817f8ee90e479505a9d07fa9c2e2b"
+hash = "a9b5673b88a4b75ee3b941d617239392a864554db2a6dd2e96a96acf60693177"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/8.snbt"
@@ -142,7 +142,7 @@ hash = "42c3e139d5f435a58524ad19e546d121a485006b4b7cd72e2a01304d5c93c7e2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/class_issue.snbt"
-hash = "0d858418ba350bae1c267f94b27dbd967ba6bfabeaa4eb9bf52c1accb2455d90"
+hash = "362fc9f4784bac3e5b83b35801555ac2c7596bc38a70e52838a90309d8665a85"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/codex.snbt"
@@ -186,11 +186,11 @@ hash = "1c47684d4aac68f36671caaad663155bf7fdf33227a0bb8f0642dea5d83955de"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/shop.snbt"
-hash = "74e2f5bbfa2a4ca1d3a5e44159c3a0d353d33bd7d2292b4da6e68c20eec2ad22"
+hash = "6c35937b49fc1653474961236cc8604926a4ad5f8ed14e57cbf69e8e1745812b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/stolen_arms.snbt"
-hash = "dca6aa290f8460765f06c11c88eca26b0cdbd88410de9e41ad003f84fc08b7fb"
+hash = "9db3d8611a5795a0babb5ac047112498b96a208e4387ec65749000fe0481833f"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -405,8 +405,12 @@ file = "kubejs/assets/cataclysm/lang/zh_tw.json"
 hash = "671fb93fe68e9c2b79cc741d0ce2848d21b58fde92e4e8588b93c923f9f2ddb4"
 
 [[files]]
+file = "kubejs/assets/celestisynth/lang/en_us.json"
+hash = "73ef596ff460fbc2724dbf51fb81404831a7d90f31f485f75246d7c8408a4c39"
+
+[[files]]
 file = "kubejs/assets/celestisynth/lang/zh_tw.json"
-hash = "47507b7d6467c4218b3faa94ff4be8323832190cba87dd942eafc8ab79b0ceab"
+hash = "f5b5d9a87d8f9a0a924e3571f493f6e14236e5cbd885d4d3c7e656ccddcb92d8"
 
 [[files]]
 file = "kubejs/assets/create/lang/zh_tw.json"
@@ -466,11 +470,11 @@ hash = "ff3412de6e82e9d578f67516176b5d7a8ecc72b5808ed286303d45c677916355"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/en_us.json"
-hash = "8e269e85e217bdcc244e5bc2849a2ef776f9f23908661e93ab2cdddfd32a0557"
+hash = "5938d2134bcefb89d6a6518039293648bd9483dda2563fd3b212332abd6ef46b"
 
 [[files]]
 file = "kubejs/assets/egsf/lang/zh_tw.json"
-hash = "1e050b747f8c4d97073a6cbdb8407d14e022cf4c02396ad6c2c9cf3c6367403a"
+hash = "fd682362fbbee54528c140b5ab50a32dd490f5f4cf476d2597a7815d2334231c"
 
 [[files]]
 file = "kubejs/assets/egsf/models/block/alarm_beacon_calm.json"
@@ -7349,10 +7353,6 @@ file = "kubejs/client_scripts/eg_spyglass_tooltip.js"
 hash = "40d91cc099a72285f29a2f70b2a002d5a11f6b5b9b9ca917fdadfffc4124526b"
 
 [[files]]
-file = "kubejs/client_scripts/eg_staff_names.js"
-hash = "4f44c0ad3a7e9cf1543767a62964bcae97a1616e0b549bc33a36fe9bec82cfd6"
-
-[[files]]
 file = "kubejs/client_scripts/eg_star_codex.js"
 hash = "146b807622cb03bd712922c87c74d28464c1ebfb1e76a71e9258dd852d956c8d"
 
@@ -7435,6 +7435,10 @@ hash = "9d0495e4e4818cd3b14c160d110e1dfdc9e273d8475ba49b93831df78a455ee2"
 [[files]]
 file = "kubejs/client_scripts/eg_war_horn_tooltip.js"
 hash = "da6fb0c722489c12e4dd83779a375d16070472d32d3d632a017f96e96db133a6"
+
+[[files]]
+file = "kubejs/client_scripts/eg_weapon_names.js"
+hash = "8a2182555e527d0ab104e7943efbe4c1ad8470cf9f0d0b6c0b35df86f00ad16d"
 
 [[files]]
 file = "kubejs/client_scripts/eg_yuheng_shine.js"
@@ -8078,7 +8082,7 @@ hash = "50e9a828cb74abad174c0c85f4b257fd676784bb9a05d9b0a9476f19d2ac9114"
 
 [[files]]
 file = "kubejs/data/egsf/functions/creative/hushi.mcfunction"
-hash = "e76359b6c0a4dc53ccc4fc334636e7da4b66e21f8566bf1536755f75368fdfdd"
+hash = "ca094c4f073bc579089f05e8e5207c87668149594b50b8d28c85741a3a1ecef2"
 
 [[files]]
 file = "kubejs/data/egsf/functions/death/keep_off.mcfunction"
@@ -8090,35 +8094,35 @@ hash = "43d600061485c7f7344d6d25b6983c71f5e4fb17d6abb89bd2742dca39e24fd2"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch3_star_law.mcfunction"
-hash = "bd5023ffa0fae3cb1106d183e62507a103ca42b16b3cbe9656782467330206dd"
+hash = "16380f32311d8d9aeae2766f037f7545fef6b633ac19e8e4c01cd03a2417edec"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch4_fire_law.mcfunction"
-hash = "3c7d57609a280567a7c837443ccf6d46c4d6863933f1b35d6fe0d43874d310f9"
+hash = "416121a2f98af84be7249d72960b3ac45913880db5a5b7ababce21ae5d215c38"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch4_ice_law.mcfunction"
-hash = "420b5f0ca6eb83aafa79dc48fc9302ef5b0c9b75d13c3c3379c2f62029de3730"
+hash = "c5e7ccda8b0cc1ca3cd0a1f47a0cbb9950c203d1e098b65814ab97a90870574f"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch4_thunder_law.mcfunction"
-hash = "05eb67f5d2598e5a80ea0b77c52396e27bf820032e3002da9245acd104bac63f"
+hash = "0fa87c860711a5ca170f8203053a7475051625c1b72a351f4cf81448b7f4d1e2"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch5_corona_decree.mcfunction"
-hash = "5113476f816493bc9e7f3572d6cf995d3870cc8dbfa8fc223ba4c6d34f5c4be6"
+hash = "52a1029930b36dd5956c22516dbe5051ddb6e364ae5edd92557588e2b5fc4cab"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch5_corona_ice.mcfunction"
-hash = "d58d7a7f1bfec4782c0d35f4eb4d326dacb9c6d181da4403f959af1a9fa89ec3"
+hash = "03b95f1c405ef5aad8d7966cb419d7c5881b43e85de5f1e1ae7b5a36a4a4d0b9"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch5_corona_judgment.mcfunction"
-hash = "2a64dc7772d98693a367153ba1956c2b2f83b7b839e81e0aeedf47bd2240f13f"
+hash = "247805db92fafad8068746af4fe368482e8ef093763d49b964997429e7c9f922"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch5_corona_thunder.mcfunction"
-hash = "05ba6bcee2672c4860936e76889588d07eff2b24ac054d9c2b0770cb5152314e"
+hash = "9296bbaa4d17af36a5e8a5fe7ab7adf3c82a141973a4482d3a85af3c07494262"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_dragon_soul_boots.mcfunction"
@@ -8138,27 +8142,27 @@ hash = "ae817c729d8336278244ecb85a29f6f591bfdfb8260c732bae288d5dc34bd902"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_ice_staff.mcfunction"
-hash = "6a518684a08d5619810f84cb402c88ae0d08217abaf982195074e123f32831e2"
+hash = "e7e7c91af02aa07104ce92f757881f7d787e7a35fa5cb2bef79d94b9cf208af3"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_moonprayer.mcfunction"
-hash = "e94785e2dbfd549acd53467fb27df67f47adbedc33a279c26f840373eeba3725"
+hash = "783247ea63368ba26a59655852ee74a1d9ea4d163f6fa44863d541f5871c6f50"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_starfall.mcfunction"
-hash = "97d79bf27d3a13116a3bd618bf7877e6079f970c124ac7c7edba129ec878fbbf"
+hash = "757e08cd42e1e59e729ea506c3c7d859c05a02fe11bb9700830cb2e06cfa7b95"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_assault.mcfunction"
-hash = "d833062a7bb88b89e1e8ae65caa910a911e9c6d43cadbe5d5c12f5b565d50dea"
+hash = "5feb83f94d4ee762c380a78638e3d2e927fed873215fad3ea88accb0c0dd2d27"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_bow.mcfunction"
-hash = "77a90276c7e629c8ddecd9c29d141aa154c2b9e0c45c04b34bd477fa8ea099b4"
+hash = "97af88604b2bafb8232246039b3d10de10d29d97a512be76c2cba084aab5000a"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/ch6_thunder_marksman.mcfunction"
-hash = "dac618de572a7e66d1cb0089716500aecd494f0e19db0c5b063e1bb949a0bdc0"
+hash = "bdf86913fbdf969cdfd30ed6e32349463a778c041d7834f1244fa66ac224fe7d"
 
 [[files]]
 file = "kubejs/data/egsf/functions/forge/engraving_exchange.mcfunction"
@@ -8178,11 +8182,11 @@ hash = "a4fc595ea08718ae340a6b80c92b76bbab1e454f5e254af0e14f4f7ea60272fb"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch1/arcanist.mcfunction"
-hash = "e8d1fac1b1e6f8eda3309adb3a7a922fb44ccfdd7e3e46e5e47c3b8c6733bfef"
+hash = "d2456c85b91d9b0f05dd97e156ac08cd951867d687e468b32e9eeb2ada1cd3ea"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch1/gunner.mcfunction"
-hash = "272c9440c82e0ab543edd66cf615ed4ad47af2c458ddf29b2d87313b2ca1dffb"
+hash = "f14bbc1d1f5d6cc9f4bc6ef58e62fea63af503df7a04035483b976696164d0fd"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch1/vanguard.mcfunction"
@@ -8190,11 +8194,11 @@ hash = "ce35584c2c41e609365766f0e2075d910660b02efdabf82d49072a99bc1255d6"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch2/arcanist.mcfunction"
-hash = "6a37af0837f3a0803833e99f3fd7c7f4aec930cb1bf5b2dadea8449117444372"
+hash = "ba133d6d569c43daca3f83b8acfda613fcfac56ef276018c817988138cb9aecc"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch2/gunner.mcfunction"
-hash = "613604e9c491d2b5fce7f3ac4243d237dcaad9736020abb4015a57f5e10caa5d"
+hash = "d7231c6ba825fddda5046d790586fe02c13a4691d58cbdf28d49122de25bae4f"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch2/vanguard.mcfunction"
@@ -8202,11 +8206,11 @@ hash = "7bddd57b600c6df1be069aa838bab3bec4903ebd652adca593622eeeafa77540"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch3/arcanist.mcfunction"
-hash = "8c2ce51e4dc1173ed29587b33f419056c55ed4b8bbda2cc8d13cddffaaa27063"
+hash = "4c0862c3256f8d7406aec09d357093faf4a64e7e7d056deee52edbffba59fcfb"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch3/gunner.mcfunction"
-hash = "3f42df8106d84de071339f3faaf8f1623ee0ed4f5ff455c3cd57830ee257f777"
+hash = "2fe9bac73fd7ea900ae5d564cd4fea2d4531b81a881cb3f91f975cdf514a8c4d"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch3/vanguard.mcfunction"
@@ -8214,19 +8218,19 @@ hash = "5342ad11e5f39cafb3b99e4d762975a116f1f7818b69deaace846b5f64e874a2"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch4/arcanist_cryomancer.mcfunction"
-hash = "df92d8319b4b44adc55f0867e50dc0fb91b63b46d0ecdddd5ad1cef5377b1527"
+hash = "7005a77ff0ef061512f9ac287dd8ae26e714910d27f88b39d052dac202a5b4ee"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch4/arcanist_electromancer.mcfunction"
-hash = "1049ca618786dba06f9cae3d03f465e5951d1a82a0683630ef184cbd5cccf297"
+hash = "83846f8e872a52af332f665dc048d2a8a6622a71dec1d033846368c4baf3cb24"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch4/arcanist_pyromancer.mcfunction"
-hash = "78f6b05cab70b4453b1e1417639d5e5188efe7f23217375ac0bdc162e04b4c18"
+hash = "b170d7ef494a795edd319a91c172a079b0fb556cb8333bc61db031231184f8d2"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch4/gunner.mcfunction"
-hash = "3e78f4e653837df719963159c7e3bbb2b26d77b702e59ead025bb308bbe3e3e0"
+hash = "2165aa9799c944ee66556408e40912233ee684fda77422e5499e1d14a01e20c4"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch4/vanguard.mcfunction"
@@ -8234,19 +8238,19 @@ hash = "76f83a934eebadd513295c6b90ea3556c3583029582dcecf9b8bf8317bfb1b67"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch5/arcanist_cryomancer.mcfunction"
-hash = "6e8f5d8ce698d4ac4c19e5d58d2c7a0f4a9dab2111e6803c6db0987066475413"
+hash = "2dc1f1520334f19aa1bfeb79996f0a48af810b95b5a62f1b3d243f85a6d1ace8"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch5/arcanist_electromancer.mcfunction"
-hash = "d85432c6c303bb3f91b42a00dfbbdb30d30dbe1adb1dd8afb560a13a8a2f8380"
+hash = "4802a4804593da7a0dcec2e92b7ebcb9bec26d39b3f5eea2eccfd2c0200e359f"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch5/arcanist_pyromancer.mcfunction"
-hash = "dac37fa23409ac778c8ad8eb117ff6b989268f45708771dcf0ef7ca127bd5060"
+hash = "19aff2f629ab7cdb8d20b97fc1268238289ecf0af6e16a2aaea01a5f6e63f02e"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch5/gunner.mcfunction"
-hash = "3b4d2ffe008d9269eb27ee4c5b36b117695c29ee96bc74c3d5e023b40c9d0b74"
+hash = "6c750ab69f05d7cc268dc885ff410aaef6f895418ca62e03f6c930ea474b0890"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch5/vanguard.mcfunction"
@@ -8254,19 +8258,19 @@ hash = "4846bb9c6ebeb4fb13f4583dadfe4d1c11e647cbbce0bde808bedcb75b56223a"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch6/arcanist.mcfunction"
-hash = "9174f5a40ae9bfa1d3a1e56d227939024f6e9c41162211b9816919dc95eed83b"
+hash = "8223c82ea501f637292ad0ffcc0c0de973a7326cc04bb62b18c930255a578d22"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch6/arcanist_ice.mcfunction"
-hash = "38d2be03761e2f7f1b5bd12e8419c62bbab3446b235fcacb2873f6fc8f9374e3"
+hash = "5b532555115e61fa05869d12c414263f96608349d09c79c1a39a364fbadfffe2"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch6/arcanist_thunder.mcfunction"
-hash = "15ad286f73387d8652db861cd7286328d4a7899ec1d47a92edb03595b7c20bac"
+hash = "fe5300bab619b8ffb498666798a11e24dfa6e914a9dd83c2f73808714b9cd0ce"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch6/gunner.mcfunction"
-hash = "6ac3feffc3fa1f6e4e550cea960bc1dcfe9022b6b7e047d51d2faf8dc55dd9c5"
+hash = "a4e7d2e5d2125462618f6d422c5b1bc9e2c1dee642634fb686f5cd30d03c154d"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ch6/vanguard.mcfunction"
@@ -8310,7 +8314,7 @@ hash = "d7bfeaa705186851c6657b77d7210cca76ab8baa022e33adcdd2b520cfe50d4c"
 
 [[files]]
 file = "kubejs/data/egsf/functions/quartermaster/ration/ch2.mcfunction"
-hash = "2e58c38f8e65c72f199c2a095a638a9fd8673eb22404673a0f5dd1195271af33"
+hash = "3e54935b4f53aff3f42819fbbbabe86c6229a6eee1fc2d0a345ca41698653b56"
 
 [[files]]
 file = "kubejs/data/egsf/gateways/ch4_dead_king.json"
@@ -9218,7 +9222,7 @@ hash = "547b31c9f92aa9a7b049e2ea6998d002aac9e2a4e9737f3b2ef3b01fd595c238"
 
 [[files]]
 file = "kubejs/server_scripts/eg_forge_orders.js"
-hash = "6913799709b659103127e39e32eb9c88d1cb07aa88023b4e85f91065225d5a8a"
+hash = "e620c3b2e558bcdce89e3614008a952ac9f0517e68dacba6dc5625f6241d2bf3"
 
 [[files]]
 file = "kubejs/server_scripts/eg_frost_staff.js"
@@ -9458,7 +9462,7 @@ hash = "36c337d2b86703e6b0caa86a2096384039f1a11c4c900fcbe2e8f23483452732"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stellar_rites_list.js"
-hash = "080461c71c5347d56542df3a84dc35cc2ed606b3baae7d56f771eb4f3cc13caa"
+hash = "f37546e89bac24c0abf2d9c5558f75ba0b1711f6c3760dcec7311a9fcd7d459c"
 
 [[files]]
 file = "kubejs/server_scripts/eg_stolen_arms.js"
@@ -9530,7 +9534,7 @@ hash = "b794ae9aec735a127fab54c3a904694c9e7cbee4dfdaec2d98b55b2123133954"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_arcanist_staffs.js"
-hash = "0343dad3d38a2f9eb5f584ff29d247ef16704ffa541c211c89d8be1d81499882"
+hash = "bb54b4631f1a864f392e24473295beb5ef704f20f4006317541cd9be53bccc07"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_astral_license.js"
@@ -9578,7 +9582,7 @@ hash = "dd78e9fd67dc846ec44e244d1bd092c9536274ce9e2982a89d41ebda30b9ca78"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_corona_staff.js"
-hash = "9172080ce9b37a92716736d1a3dc65c12c10facd8eb7699946b10e75d9866889"
+hash = "20b28830197035f995b6121bd0fbf9ff212867d1372d6213f035fa14723a223d"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_dimension_gates.js"
@@ -9602,7 +9606,7 @@ hash = "9806f893246d5e8967fdcff80c0166f7a3ed4f1acb273557c67e676e6d7c8369"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_engravings.js"
-hash = "c31dc57c5e70f04744e134ffe02349f8036686776e654cb722581eb102ee1b7c"
+hash = "60b2b886d92683e02a336024163b3fac3092d34a3cb006c3c970e369b960db44"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_falling_star.js"
@@ -9610,7 +9614,7 @@ hash = "4b93b64a974bbcfc42b5fd616df9df615e0adccaa7532739d16bede654e48a69"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_frost_staff.js"
-hash = "2583e04f0073c9be5f5c4a214d1dc81bc895224523b16b548edb523eb2bc0e90"
+hash = "70b932dc732248a996915492fa25367889644aae05648b4d1d4401071176bd79"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_guild_armor_durability.js"
@@ -9694,7 +9698,7 @@ hash = "d0d60fe1f9cbfb480b40ca48a0f48ceb93d73f9e69bb373b3463d30bed666382"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_prowler_turret.js"
-hash = "4bf1a1a46cef25f022e3f6994a32037132116019c536599892af33fd0df1e9c8"
+hash = "fb4debe78f4463c11ad9288bbce1a4ab95db189d9dda6724e46ae5f3216747a5"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_rainfall.js"
@@ -9742,7 +9746,7 @@ hash = "6132109610f8e1b8a261b1d9f07ae9278e4749dfe47df23cd102792215449f96"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_soul_lantern.js"
-hash = "19844282940cd33730587550d3d328b793500e44891b8e504351ecd690cb8b82"
+hash = "a29b14d85e1f61bf8303085bee15d602a9c96d17b01fd561aa633519abeb019c"
 
 [[files]]
 file = "kubejs/startup_scripts/eg_star_codex.js"
@@ -9831,6 +9835,10 @@ hash = "ae5a46446184d0905eb74788dffa26d715dc2159dbb90e666d7110a5df87e509"
 [[files]]
 file = "kubejs/startup_scripts/eg_weapon_penalty.js"
 hash = "e885e61325666868ef6653ff980a1448ede3cb7fbdc4d449706ee1fc63abf9be"
+
+[[files]]
+file = "kubejs/startup_scripts/eg_weapon_series.js"
+hash = "10eeb5b1d2894a60bf32d713d99ba719c8c7a37e8447560a7bd5b3dddb08e835"
 
 [[files]]
 file = "mods/aaa-particles.pw.toml"
@@ -10497,11 +10505,11 @@ hash = "d1c95b2b9139759610f0b563fd88d3861e99df008b0ccc3e73c6a7228d37d945"
 
 [[files]]
 file = "patchouli_books/stellar_rites/en_us/entries/forerunner.json"
-hash = "8f3febcf41358826806a9cac805465bfbd5c0c6e8862a9b25adcb175b8a883a4"
+hash = "ef018167e03615cfa9cef6d5ba07d4983f22d5a515572c9674a0c2f8ea11bac0"
 
 [[files]]
 file = "patchouli_books/stellar_rites/en_us/entries/hushi.json"
-hash = "da8378e7ddf6d8b6ea62879f9946c54ba1cad855b9797718abfbb4284594819c"
+hash = "8d6e5148b5442fb0883b81690480a83b2a94be919d722aa6841b4e2450d76ad0"
 
 [[files]]
 file = "patchouli_books/stellar_rites/en_us/entries/joining.json"
@@ -10509,7 +10517,7 @@ hash = "710329ed88efe5b18b92635541a227baf10908c6a04dab1b5255038412d9abfb"
 
 [[files]]
 file = "patchouli_books/stellar_rites/en_us/entries/serenity.json"
-hash = "05ddc180acfc3a9137e8cd3f192e28c1ae2e873ac268e77626d9a3745a4b9e7c"
+hash = "a438c4cafe8d768875dc2d74d6c87c53693594668ecc4f287a293766f582efbc"
 
 [[files]]
 file = "patchouli_books/stellar_rites/en_us/entries/waking.json"
@@ -10525,7 +10533,7 @@ hash = "1fe8bc1723a7ed6bc570d230054d8c7fa8e19e0a2276b1439a73d78e31a67721"
 
 [[files]]
 file = "patchouli_books/stellar_rites/en_us/entries/yuheng.json"
-hash = "a5aff9b7c61271085b996553e63542effee4a89e1bbb4b535ea9f1e4fde1c8e5"
+hash = "40bd2819710ab86d61b45ebb95a290bc3650582cb1a22ab30a03eb4589fa1eb4"
 
 [[files]]
 file = "resourcepacks/toms-create-storage.pw.toml"
@@ -10966,11 +10974,11 @@ hash = "a2bdd36d4665c937bbe25eac452f0ae98deaa15285d691e9483402479a10b724"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/en_us.json"
-hash = "1ab72e81ab58568cc6a00ce2b881c964d65df4f871cbea1df502ed0b01b4ee2c"
+hash = "53c9e87fb2c4fc1f8d372d3e02f800971d0dbaa28833f70bd651084fc3889154"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/lang/zh_tw.json"
-hash = "8e85a40f7fcef6c3397bcdf6aaa3ee2638c54efa1f94a8badd2ff0106cd10579"
+hash = "bd6c3390fb4a5a7ba8df911290bbcd1f817af2f1553e2047ece6a55b97c4beb4"
 
 [[files]]
 file = "tacz/egsf_armory/assets/egsf/player_animator/falling_star.player_animation.json"

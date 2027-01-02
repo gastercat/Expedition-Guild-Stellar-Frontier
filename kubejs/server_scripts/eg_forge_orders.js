@@ -44,11 +44,11 @@ function foGun(gun) {
 // only looked at, worn counts too.
 const FO_WEAPON = { weapon: true, any: [['egsf:triform_sword', '']], count: 1, name: '變形神兵' }
 // The guns the guild hands out since 2026-12-27 first, then those it gave before: old saves still hold them.
-const FO_CH4_GUN = { any: [foGun('egsf:vigil'), foGun('tacz:m16a4')], count: 1, name: '守望（舊的 M16A4 也收）' }
-const FO_CH5_GUN = { any: [foGun('egsf:equipoise'), foGun('tacz:svd'), foGun('tacz:sks_tactical'), foGun('tacz:scar_mk20')], count: 1, name: '天衡（舊的 SVD、SKS、SCAR 也收）' }
-const FO_ASSAULT = { any: [foGun('egsf:thunder_assault')], count: 1, name: '霆鳴（換線）' }
-const FO_MARKSMAN = { any: [foGun('egsf:thunder_marksman')], count: 1, name: '天罰（換線）' }
-const FO_BOW = { any: [['iceandfire:dragonbone_bow', '{CustomModelData:1,EgGear:"thunder_bow"}']], count: 1, name: '雷弦（換線）' }
+const FO_CH4_GUN = { any: [foGun('egsf:vigil'), foGun('tacz:m16a4')], count: 1, name: '公會制式 · 步槍（舊的 M16A4 也收）' }
+const FO_CH5_GUN = { any: [foGun('egsf:equipoise'), foGun('tacz:svd'), foGun('tacz:sks_tactical'), foGun('tacz:scar_mk20')], count: 1, name: '公會制式 · 狙擊槍（舊的 SVD、SKS、SCAR 也收）' }
+const FO_ASSAULT = { any: [foGun('egsf:thunder_assault')], count: 1, name: '紫電 · 步槍（換線）' }
+const FO_MARKSMAN = { any: [foGun('egsf:thunder_marksman')], count: 1, name: '紫電 · 狙擊槍（換線）' }
+const FO_BOW = { any: [['iceandfire:dragonbone_bow', '{CustomModelData:1,EgGear:"thunder_bow"}']], count: 1, name: '紫電 · 弓（換線）' }
 
 function foOf(id, count) {
   return { any: [[id, '']], count: count, name: '' }
@@ -70,13 +70,13 @@ const FO_BONE = 'iceandfire:dragonbone'
 const FO_ORDERS = [
   { altar: 1, key: 'ch3', chapter: '第 3 章', of: 'vanguard', name: '鱗粉淬鍊', icon: ['egsf:triform_greatsword', '{EgTier:"D"}'], after: '3C00000000000001', job: 'ch3',
     tip: '把 Naga 的鱗粉抹進變形神兵的接縫，砍起來重得多。附魔、詞綴和寶石都會留著。', ways: [[FO_WEAPON, foOf('twilightforest:naga_scale', 4)]] },
-  { altar: 1, key: 'staff_ch3', chapter: '第 3 章', of: 'arcanist', name: '星律', icon: ['egsf:star_law_staff', ''], after: '3A00000000000023', run: 'ch3_star_law',
+  { altar: 1, key: 'staff_ch3', chapter: '第 3 章', of: 'arcanist', name: '星律 D', icon: ['egsf:star_law_staff', ''], after: '3A00000000000023', run: 'ch3_star_law',
     tip: '法術強度一樣 +10%，另外詠唱時間和冷卻都 -10%，連發的時候差很多。', ways: [[foOf('egsf:daystar_staff', 1), foOf('minecraft:gold_ingot', 2)]] },
-  { altar: 1, key: 'staff_ch4', chapter: '第 4 章', of: 'arcanist', name: '炎律', icon: ['egsf:fire_law_staff', ''], after: '4A00000000000023', run: 'ch4_fire_law',
+  { altar: 1, key: 'staff_ch4', chapter: '第 4 章', of: 'arcanist', name: '星律 · 炎 D★', icon: ['egsf:fire_law_staff', ''], after: '4A00000000000023', run: 'ch4_fire_law',
     tip: '火線。火系法術強度 +15%、法術強度 +5%、詠唱時間 -10%。要帶著或穿著火系法袍的胸甲，胸甲不會收走。之後兩章的法杖都從這根打上去。', ways: [[foOf('egsf:star_law_staff', 1), foOf('invmod:rift_flux', 4), foKept('irons_spellbooks:pyromancer_chestplate')]] },
-  { altar: 1, key: 'staff_ch4', chapter: '第 4 章', of: 'arcanist', name: '霜律', icon: ['egsf:ice_law_staff', ''], after: '4A00000000000023', run: 'ch4_ice_law',
+  { altar: 1, key: 'staff_ch4', chapter: '第 4 章', of: 'arcanist', name: '星律 · 霜 D★', icon: ['egsf:ice_law_staff', ''], after: '4A00000000000023', run: 'ch4_ice_law',
     tip: '冰線。冰系法術強度 +15%、法術強度 +5%、法力回復 +25%。要帶著或穿著冰系法袍的胸甲，胸甲不會收走。之後兩章的法杖都從這根打上去。', ways: [[foOf('egsf:star_law_staff', 1), foOf('invmod:rift_flux', 4), foKept('irons_spellbooks:cryomancer_chestplate')]] },
-  { altar: 1, key: 'staff_ch4', chapter: '第 4 章', of: 'arcanist', name: '雷律', icon: ['egsf:thunder_law_staff', ''], after: '4A00000000000023', run: 'ch4_thunder_law',
+  { altar: 1, key: 'staff_ch4', chapter: '第 4 章', of: 'arcanist', name: '星律 · 雷 D★', icon: ['egsf:thunder_law_staff', ''], after: '4A00000000000023', run: 'ch4_thunder_law',
     tip: '雷線。雷系法術強度 +15%、法術強度 +5%、冷卻 -10%。要帶著或穿著雷系法袍的胸甲，胸甲不會收走。之後兩章的法杖都從這根打上去。', ways: [[foOf('egsf:star_law_staff', 1), foOf('invmod:rift_flux', 4), foKept('irons_spellbooks:electromancer_chestplate')]] },
   { altar: 1, key: 'ch4', chapter: '第 4 章', of: 'vanguard', name: '裂隙灌注', icon: ['egsf:triform_twin', '{EgTier:"D"}'], after: '4D00000000000001', job: 'ch4',
     tip: '傷害往上跳一大截，還會多一種型態：晨昏，一金一紫的雙劍。', ways: [[FO_WEAPON, foOf('invmod:rift_flux', 4)]] },
@@ -84,34 +84,34 @@ const FO_ORDERS = [
     tip: '整把拆開、灌滿裂隙通量再裝回去，專門對付龍鱗。', ways: [[FO_WEAPON, foOf('invmod:rift_flux', 6)]] },
   { altar: 1, key: 'ch5_dragon', chapter: '第 5 章', of: 'vanguard', name: '燎原', icon: ['egsf:triform_chain', '{EgTier:"C"}'], after: '222D5CC7873F2922', job: 'ch5_dragon',
     tip: '龍骨串成的鎖鏈刃，砍到什麼，什麼就著火。武器升到 C 級，另外送一台變形配置台。', ways: [[FO_WEAPON, foOf(FO_BONE, 8)]] },
-  { altar: 1, key: 'ch5_dragon', chapter: '第 5 章', of: 'gunner', name: '日冕軍令 · 貫日', icon: foGun('egsf:corona_decree'), after: '222D5CC7873F2922', run: 'ch5_corona_decree',
+  { altar: 1, key: 'ch5_dragon', chapter: '第 5 章', of: 'gunner', name: '貫日 C', icon: foGun('egsf:corona_decree'), after: '222D5CC7873F2922', run: 'ch5_corona_decree',
     tip: '公會的第一把全自動步槍。每分鐘 550 發，一發 17 點、無視一半護甲，打中的東西會燒 4 秒。槍上的寶石會退回來。', ways: [[FO_CH5_GUN, foOf(FO_BONE, 8)]] },
-  { altar: 1, key: 'ch5_dragon', chapter: '第 5 章', of: 'arcanist', name: '日冕聖裁 · 焚天', icon: ['egsf:corona_judgment', ''], after: '222D5CC7873F2922', run: 'ch5_corona_judgment',
-    tip: '火線。法術強度 +12%、火系法術強度 +15%，詠唱時間和冷卻各 -10%。走別條線想換過來，先去軍需處補一根炎律。', ways: [[foOf('egsf:fire_law_staff', 1), foOf(FO_BONE, 8)]] },
-  { altar: 1, key: 'ch5_dragon', chapter: '第 5 章', of: 'arcanist', name: '凝天', icon: ['egsf:corona_ice_staff', ''], after: '222D5CC7873F2922', run: 'ch5_corona_ice',
-    tip: '冰線。法術強度 +12%、冰系法術強度 +15%，詠唱時間和冷卻各 -10%。走別條線想換過來，先去軍需處補一根霜律。', ways: [[foOf('egsf:ice_law_staff', 1), foOf(FO_BONE, 8)]] },
-  { altar: 1, key: 'ch5_dragon', chapter: '第 5 章', of: 'arcanist', name: '裂天', icon: ['egsf:corona_thunder_staff', ''], after: '222D5CC7873F2922', run: 'ch5_corona_thunder',
-    tip: '雷線。法術強度 +12%、雷系法術強度 +15%，詠唱時間和冷卻各 -10%。走別條線想換過來，先去軍需處補一根雷律。', ways: [[foOf('egsf:thunder_law_staff', 1), foOf(FO_BONE, 8)]] },
+  { altar: 1, key: 'ch5_dragon', chapter: '第 5 章', of: 'arcanist', name: '星律 · 炎 C', icon: ['egsf:corona_judgment', ''], after: '222D5CC7873F2922', run: 'ch5_corona_judgment',
+    tip: '火線。法術強度 +12%、火系法術強度 +15%，詠唱時間和冷卻各 -10%。走別條線想換過來，先去軍需處補一根星律 · 炎。', ways: [[foOf('egsf:fire_law_staff', 1), foOf(FO_BONE, 8)]] },
+  { altar: 1, key: 'ch5_dragon', chapter: '第 5 章', of: 'arcanist', name: '星律 · 霜 C', icon: ['egsf:corona_ice_staff', ''], after: '222D5CC7873F2922', run: 'ch5_corona_ice',
+    tip: '冰線。法術強度 +12%、冰系法術強度 +15%，詠唱時間和冷卻各 -10%。走別條線想換過來，先去軍需處補一根星律 · 霜。', ways: [[foOf('egsf:ice_law_staff', 1), foOf(FO_BONE, 8)]] },
+  { altar: 1, key: 'ch5_dragon', chapter: '第 5 章', of: 'arcanist', name: '星律 · 雷 C', icon: ['egsf:corona_thunder_staff', ''], after: '222D5CC7873F2922', run: 'ch5_corona_thunder',
+    tip: '雷線。法術強度 +12%、雷系法術強度 +15%，詠唱時間和冷卻各 -10%。走別條線想換過來，先去軍需處補一根星律 · 雷。', ways: [[foOf('egsf:thunder_law_staff', 1), foOf(FO_BONE, 8)]] },
   { key: 'arms_ch5', chapter: '失竊軍械', of: 'vanguard', name: '殘月', icon: ['egsf:triform_scythe', '{EgTier:"C"}'], after: '5D00000000000001', job: 'ch5_scythe',
     tip: '鐮刀。每砍中一次就留一個印記，最多五個，右鍵收割一次引爆，還會幫你回血。專門對付血厚的。', ways: [[foOf('egsf:soulfire_ember', 4)]] },
   { key: 'arms_ch5', chapter: '失竊軍械', of: 'gunner', after: '5D00000000000001', quest: '5B00000000030000' },
   { key: 'arms_ch5', chapter: '失竊軍械', of: 'arcanist', after: '5D00000000000001', quest: '5B00000000070000' },
   { altar: 1, key: 'ch6', chapter: '第 6 章', of: 'vanguard', name: '星焰', icon: ['egsf:triform_banner', '{EgTier:"C"}'], after: '6D10000000000005', job: 'ch6',
     tip: '戰旗槍。插旗後 15 格內的隊友傷害更高、受傷更少，還會慢慢回血。打好之後就刻得上前鋒的星紋。', ways: [[FO_WEAPON, foOf(FO_FIRE, 2)]] },
-  { altar: 1, key: 'ch6', chapter: '第 6 章', of: 'gunner', name: '突擊線：霆鳴', icon: foGun('egsf:thunder_assault'), after: '6D1000000000000B', run: 'ch6_thunder_assault',
-    tip: '全自動，傷害 18、射速 600、彈匣 25 發，每 8 秒放一道連鎖閃電。日冕軍令不收。從另外兩條線換過來只要 1 錠。',
+  { altar: 1, key: 'ch6', chapter: '第 6 章', of: 'gunner', name: '紫電 · 步槍 C★', icon: foGun('egsf:thunder_assault'), after: '6D1000000000000B', run: 'ch6_thunder_assault',
+    tip: '全自動，傷害 18、射速 600、彈匣 25 發，每 8 秒放一道連鎖閃電。貫日不收。從另外兩條線換過來只要 1 錠。',
     ways: [[FO_CH4_GUN, foOf(FO_THUNDER, 2)], [FO_MARKSMAN, foOf(FO_THUNDER, 1)], [FO_BOW, foOf(FO_THUNDER, 1)]] },
-  { altar: 1, key: 'ch6', chapter: '第 6 章', of: 'gunner', name: '精準線：天罰', icon: foGun('egsf:thunder_marksman'), after: '6D1000000000000B', run: 'ch6_thunder_marksman',
+  { altar: 1, key: 'ch6', chapter: '第 6 章', of: 'gunner', name: '紫電 · 狙擊槍 C★', icon: foGun('egsf:thunder_marksman'), after: '6D1000000000000B', run: 'ch6_thunder_marksman',
     tip: '半自動狙擊，一發 32 傷害、彈匣 6 發，打天上飛的傷害再 ×1.5。從另外兩條線換過來只要 1 錠。',
     ways: [[FO_CH5_GUN, foOf(FO_THUNDER, 2)], [FO_ASSAULT, foOf(FO_THUNDER, 1)], [FO_BOW, foOf(FO_THUNDER, 1)]] },
-  { altar: 1, key: 'ch6', chapter: '第 6 章', of: 'gunner', name: '弓線：雷弦', icon: FO_BOW.any[0], after: '6D1000000000000B', run: 'ch6_thunder_bow',
+  { altar: 1, key: 'ch6', chapter: '第 6 章', of: 'gunner', name: '紫電 · 弓 C★', icon: FO_BOW.any[0], after: '6D1000000000000B', run: 'ch6_thunder_bow',
     tip: '重弓，力量 IV、無限，拉滿的傷害是普通弓的 6 倍，拿著走路慢 15%。會收走背包裡第一把弓或十字弓，附魔過的先收好。換線只要 1 錠。',
     ways: [[{ any: [['minecraft:bow', ''], ['minecraft:crossbow', '']], count: 1, name: '弓或十字弓' }, foOf(FO_THUNDER, 2)], [FO_ASSAULT, foOf(FO_THUNDER, 1)], [FO_MARKSMAN, foOf(FO_THUNDER, 1)]] },
-  { altar: 1, key: 'ch6', chapter: '第 6 章', of: 'arcanist', name: '霜冠秘典 · 星殞', icon: ['egsf:starfall_staff', ''], after: '6D10000000000008', run: 'ch6_starfall',
+  { altar: 1, key: 'ch6', chapter: '第 6 章', of: 'arcanist', name: '星律 · 炎 C★', icon: ['egsf:starfall_staff', ''], after: '6D10000000000008', run: 'ch6_starfall',
     tip: '火線。法術強度 +18%、火系法術強度 +20%，詠唱和冷卻各 -12%。', ways: [[foOf('egsf:corona_judgment', 1), foOf(FO_ICE, 2)]] },
-  { altar: 1, key: 'ch6', chapter: '第 6 章', of: 'arcanist', name: '霜淵聖諭 · 凜冬', icon: ['egsf:ice_dragonsteel_staff', ''], after: '6D10000000000008', run: 'ch6_ice_staff',
+  { altar: 1, key: 'ch6', chapter: '第 6 章', of: 'arcanist', name: '星律 · 霜 C★', icon: ['egsf:ice_dragonsteel_staff', ''], after: '6D10000000000008', run: 'ch6_ice_staff',
     tip: '冰線。法術強度 +18%、冰系法術強度 +20%，詠唱和冷卻各 -12%。用法術書施法時會炸開一圈冰霜波。', ways: [[foOf('egsf:corona_ice_staff', 1), foOf(FO_ICE, 2)]] },
-  { altar: 1, key: 'ch6', chapter: '第 6 章', of: 'arcanist', name: '霜冠秘典 · 月祈', icon: ['egsf:moonprayer_staff', ''], after: '6D10000000000008', run: 'ch6_moonprayer',
+  { altar: 1, key: 'ch6', chapter: '第 6 章', of: 'arcanist', name: '星律 · 雷 C★', icon: ['egsf:moonprayer_staff', ''], after: '6D10000000000008', run: 'ch6_moonprayer',
     tip: '雷線，也顧隊友。法術強度 +18%，雷系和神聖系法術強度各 +10%，詠唱和冷卻各 -12%。', ways: [[foOf('egsf:corona_thunder_staff', 1), foOf(FO_ICE, 2)]] },
   { key: 'arms_ch6', chapter: '失竊軍械', of: 'vanguard', name: '落日', icon: ['egsf:triform_crossbow', '{EgTier:"C"}'], after: '6D10000000000015', job: 'ch6_crossbow',
     tip: '重弩，射爆裂箭。右鍵瞄準，R 換彈，不吃子彈。箭匣在軍需處換。它沒有耐久，要先變回別的型態才能修。', ways: [[foOf('egsf:prowler_feeder', 4), foOf('cataclysm:lava_power_cell', 8)]] },

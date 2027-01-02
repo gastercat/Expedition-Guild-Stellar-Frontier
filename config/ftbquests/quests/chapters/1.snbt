@@ -337,7 +337,7 @@
 					elevate_perms: true
 					icon: {Count:1,id:"tacz:modern_kinetic_gun",tag:{GunId:"egsf:setting_out"}}
 					id: "6E0000000000055D"
-					title: "銃士：啟程"
+					title: "銃士：公會制式手槍"
 					type: "command"
 				}, {
 					auto: "disabled"

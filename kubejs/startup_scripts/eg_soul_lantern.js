@@ -24,9 +24,6 @@
 // would really have lost. getEntity, getSource, getAmount, setAmount: forge
 // 47.4.10, javap.
 
-const LANTERN_NAME = '長夜守燈 · 歸魂'
-const LANTERN_FROM = [63, 120, 201]        // #3F78C9
-const LANTERN_TO = [242, 251, 255]         // #F2FBFF
 let lanternLogged = false
 
 global.EG_LANTERN = {
@@ -53,18 +50,6 @@ global.EG_LANTERN = {
   biteEvery: 10,        // ticks
   bites: 10             // it eats what the six souls would have dealt, in no fewer than this
 }
-
-function lanternName(name) {
-  const letters = name.split('')
-  return Text.of({ text: '', italic: false, extra: letters.map((letter, i) => {
-    let c = LANTERN_FROM.map((from, k) => Math.round(from + (LANTERN_TO[k] - from) * i / (letters.length - 1)))
-    return { text: letter, color: c[0] * 65536 + c[1] * 256 + c[2] }
-  }) })
-}
-
-global.EG_STAFF_NAMES = global.EG_STAFF_NAMES || {}
-const LANTERN_NAMES = [lanternName(LANTERN_NAME), lanternName('長夜守燈 · 喵魂')]
-global.EG_STAFF_NAMES[global.EG_LANTERN.id] = stack => LANTERN_NAMES[stack.nbt && stack.nbt.getBoolean('EgCat') ? 1 : 0]
 
 StartupEvents.registry('item', event => {
   event.create(global.EG_LANTERN.id, 'irons_spells_js:staff')

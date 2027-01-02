@@ -10,4 +10,4 @@ execute if score @s eg_qm_ok matches 1 run give @s lrarmor:attacker_chestplate
 execute if score @s eg_qm_ok matches 1 run give @s lrarmor:attacker_leggings
 execute if score @s eg_qm_ok matches 1 run give @s lrarmor:attacker_boots
 execute if score @s eg_qm_ok matches 1 run give @s tacz:modern_kinetic_gun{GunCurrentAmmoCount:0,GunFireMode:"SEMI",GunId:"egsf:resound"}
-execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：銃士：突擊服與 震鳴。","color":"gold"}
+execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：銃士：突擊服與公會制式霰彈槍。","color":"gold"}

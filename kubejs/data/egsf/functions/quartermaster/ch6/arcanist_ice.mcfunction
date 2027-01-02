@@ -7,4 +7,4 @@ scoreboard players set @s eg_qm_ok 0
 execute unless entity @s[tag=eg.class.arcanist] run tellraw @s {"text":"[軍需處] 這份是奧術師的配給，你現在不是奧術師。","color":"red"}
 execute if entity @s[tag=eg.class.arcanist] run function egsf:quartermaster/pay/ch6
 execute if score @s eg_qm_ok matches 1 run give @s egsf:corona_ice_staff
-execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：奧術師：凝天。","color":"gold"}
+execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：奧術師：星律 · 霜 C。","color":"gold"}

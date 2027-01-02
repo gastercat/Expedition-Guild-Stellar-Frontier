@@ -16,9 +16,6 @@
 // Models: scripts/art/build_prowler_turret.py. CustomModelData 1 to 4 are its
 // parts, only the drawing script asks for them.
 
-const TURRET_NAME = '獸鳴哨衛 · 齊鳴'
-const TURRET_FROM = [217, 162, 74]          // #D9A24A
-const TURRET_TO = [166, 107, 255]           // #A66BFF
 
 global.EG_TURRET = {
   id: 'egsf:prowler_turret',
@@ -41,17 +38,8 @@ global.EG_TURRET = {
   leash: 48             // blocks its owner can go away
 }
 
-function turretName() {
-  const letters = TURRET_NAME.split('')
-  return Text.of({ text: '', italic: false, extra: letters.map((letter, i) => {
-    let c = TURRET_FROM.map((from, k) => Math.round(from + (TURRET_TO[k] - from) * i / (letters.length - 1)))
-    return { text: letter, color: c[0] * 65536 + c[1] * 256 + c[2] }
-  }) })
-}
-
 StartupEvents.registry('item', event => {
   event.create(global.EG_TURRET.id).unstackable().rarity('epic')
-    .formattedDisplayName(turretName())
     .tooltip(Text.of({ text: '對著地面按右鍵放下，自己會射附近的怪。', color: 'aqua' }))
     .tooltip(Text.of({ text: '在旁邊施法就是裝彈，八格全亮時齊射飛彈。', color: 'aqua' }))
     .tooltip(Text.of({ text: '蹲下按右鍵收回。一個人一座。', color: 'aqua' }))

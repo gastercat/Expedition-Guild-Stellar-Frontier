@@ -9,7 +9,7 @@ execute if entity @s[tag=eg.class.gunner] run function egsf:quartermaster/kit/ch
 execute if entity @s[tag=eg.class.gunner] run give @s tacz:ammo{AmmoId:"tacz:9mm"} 60
 execute if entity @s[tag=eg.class.arcanist] run function egsf:quartermaster/kit/ch2/arcanist
 execute if entity @s[tag=eg.class.vanguard] run tellraw @s {"text":"[軍需處] 配給到手：前鋒的戰士甲，變形神兵也多了一種變法。站前面挨打的人，盔甲要先穿好。","color":"gold"}
-execute if entity @s[tag=eg.class.gunner] run tellraw @s {"text":"[軍需處] 配給到手：疾風、60 發 9mm 和偵察服。子彈打得很快，記得多做。","color":"gold"}
+execute if entity @s[tag=eg.class.gunner] run tellraw @s {"text":"[軍需處] 配給到手：公會制式衝鋒槍「疾風」、60 發 9mm 和偵察服。子彈打得很快，記得多做。","color":"gold"}
 execute if entity @s[tag=eg.class.arcanist] run tellraw @s {"text":"[軍需處] 配給到手：流浪法師袍和長者手杖。手杖要拿在主手才有效。","color":"gold"}
 # 2026-12-18（Project Maintainer 定，`11` §10）：修補包要工坊的機械手才做得出來，
 # 所以配給先附兩個鐵製修補包，維修間一蓋好就能修。三個職業都發：Ch2 的職業裝是公會裝備。

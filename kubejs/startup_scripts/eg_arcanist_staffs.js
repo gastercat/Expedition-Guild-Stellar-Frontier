@@ -38,7 +38,7 @@ const ARCANIST_WINTER = ['staff', 'crystal', 'halo', 'collar', 'shards', 'glass_
 
 // parts: in this order they are the CustomModelData, add new ones at the end.
 // id: only where it is not egsf:<name>_staff. attributes: of irons_spellbooks.
-// name: from one colour to another. Which chapter: WP_STAFF_CHAPTER in eg_weapon_penalty.js.
+// forged: what is forged or won, not handed out. Names and their colours: eg_weapon_series.js. Which chapter: WP_STAFF_CHAPTER in eg_weapon_penalty.js.
 const ARCANIST_STAFFS = {
   first_light: { rarity: 'common', damage: 2, speed: -3, attributes: { spell_power: 0.05, mana_regen: 0.10 }, parts: ['staff', 'crystal', 'glass_crystal', 'light_gleam'] },
   daystar: { rarity: 'uncommon', damage: 2, speed: -3, attributes: { spell_power: 0.10, mana_regen: 0.25 }, parts: ['shaft', 'guard', 'crystal', 'ring_a', 'ring_b', 'glass_crystal', 'light_gleam'] },
@@ -47,15 +47,15 @@ const ARCANIST_STAFFS = {
   ice_law: { rarity: 'rare', damage: 4, speed: -3, attributes: { ice_spell_power: 0.15, mana_regen: 0.25, spell_power: 0.05 }, parts: ARCANIST_LAW.concat(['glass_staff']) },
   thunder_law: { rarity: 'rare', damage: 4, speed: -3, attributes: { lightning_spell_power: 0.15, cooldown_reduction: 0.10, spell_power: 0.05 }, parts: ARCANIST_LAW },
   corona_fire: { id: 'egsf:corona_judgment', parts: ARCANIST_CORONA.concat(['crescents']) },
-  corona_ice: { rarity: 'epic', damage: 7, speed: -2.5, attributes: { spell_power: 0.12, ice_spell_power: 0.15, cast_time_reduction: 0.10, cooldown_reduction: 0.10 }, parts: ARCANIST_CORONA, name: ['凝天', [170, 240, 255], [64, 160, 240]] },
-  corona_thunder: { rarity: 'epic', damage: 7, speed: -2.5, attributes: { spell_power: 0.12, lightning_spell_power: 0.15, cast_time_reduction: 0.10, cooldown_reduction: 0.10 }, parts: ARCANIST_CORONA.concat(['crescents']), name: ['裂天', [150, 214, 255], [156, 84, 255]] },
+  corona_ice: { rarity: 'epic', damage: 7, speed: -2.5, attributes: { spell_power: 0.12, ice_spell_power: 0.15, cast_time_reduction: 0.10, cooldown_reduction: 0.10 }, parts: ARCANIST_CORONA, forged: true },
+  corona_thunder: { rarity: 'epic', damage: 7, speed: -2.5, attributes: { spell_power: 0.12, lightning_spell_power: 0.15, cast_time_reduction: 0.10, cooldown_reduction: 0.10 }, parts: ARCANIST_CORONA.concat(['crescents']), forged: true },
   winter: { id: 'egsf:ice_dragonsteel_staff', parts: ARCANIST_WINTER.concat(['glass_halo']) },
-  starfall: { rarity: 'epic', damage: 8, speed: -2.5, attributes: { spell_power: 0.18, fire_spell_power: 0.20, cast_time_reduction: 0.12, cooldown_reduction: 0.12 }, parts: ARCANIST_WINTER.concat(['glass_halo']), name: ['霜冠秘典 · 星殞', [226, 190, 255], [150, 60, 240]] },
-  moonprayer: { rarity: 'epic', damage: 8, speed: -2.5, attributes: { spell_power: 0.18, lightning_spell_power: 0.10, holy_spell_power: 0.10, cast_time_reduction: 0.12, cooldown_reduction: 0.12 }, parts: ARCANIST_WINTER, name: ['霜冠秘典 · 月祈', [255, 255, 255], [156, 186, 232]] },
+  starfall: { rarity: 'epic', damage: 8, speed: -2.5, attributes: { spell_power: 0.18, fire_spell_power: 0.20, cast_time_reduction: 0.12, cooldown_reduction: 0.12 }, parts: ARCANIST_WINTER.concat(['glass_halo']), forged: true },
+  moonprayer: { rarity: 'epic', damage: 8, speed: -2.5, attributes: { spell_power: 0.18, lightning_spell_power: 0.10, holy_spell_power: 0.10, cast_time_reduction: 0.12, cooldown_reduction: 0.12 }, parts: ARCANIST_WINTER, forged: true },
   // Ch7: the three ways of Ch6 in one (Project Maintainer, 2027-01-02). No school of its own; which of the three lights
   // is in its ring follows the spells that are cast (server_scripts/eg_yuheng.js). All three at once is for Ch10.
   // Model, with the three rings of 璇璣: scripts/art/build_yuheng_staff.py.
-  yuheng: { rarity: 'epic', damage: 9, speed: -2.5, attributes: { spell_power: 0.28, cast_time_reduction: 0.14, cooldown_reduction: 0.14 }, parts: ['staff', 'wing_r', 'wing_l', 'glow_violet', 'glow_ice', 'glow_silver', 'outer', 'middle', 'inner'], icons: ['violet', 'ice', 'silver'], name: ['玉衡', [255, 255, 255], [92, 225, 230]] }
+  yuheng: { rarity: 'epic', damage: 9, speed: -2.5, attributes: { spell_power: 0.28, cast_time_reduction: 0.14, cooldown_reduction: 0.14 }, parts: ['staff', 'wing_r', 'wing_l', 'glow_violet', 'glow_ice', 'glow_silver', 'outer', 'middle', 'inner'], icons: ['violet', 'ice', 'silver'], forged: true }
 }
 global.EG_ARCANIST_STAFFS = ARCANIST_STAFFS
 
@@ -94,20 +94,12 @@ global.EG_ARCANIST_STAFF_ITEM = name => {
   }
 }
 
-function arcanistName(name) {
-  const letters = name[0].split('')
-  return Text.of({ text: '', italic: false, extra: letters.map((letter, i) => {
-    let c = name[1].map((from, k) => Math.round(from + (name[2][k] - from) * i / (letters.length - 1)))
-    return { text: letter, color: c[0] * 65536 + c[1] * 256 + c[2] }
-  }) })
-}
-
 function arcanistStaff(event, name, staff) {
   event.create('egsf:' + name + '_staff', 'irons_spells_js:staff')
     .modelJson(global.EG_ARCANIST_STAFF_ITEM(name))
     .unstackable()
     .rarity(staff.rarity)
-    .setEnchantmentValue(staff.name ? 0 : 20)                  // the enchanting table takes the plain ones, as it took Iron's; not what is forged
+    .setEnchantmentValue(staff.forged ? 0 : 20)                  // the enchanting table takes the plain ones, as it took Iron's; not what is forged
     .setTier(tier => {
       tier.setDamage(staff.damage).setSpeed(staff.speed)
       Object.keys(staff.attributes).forEach(key => tier.addAttribute('irons_spellbooks:' + key, staff.attributes[key], 'multiply_base'))
@@ -122,9 +114,6 @@ function arcanistPart(event, name, staff) {
     overrides: staff.parts.map((part, i) => ({ predicate: { custom_model_data: i + 1 }, model: 'egsf:item/' + name + '_staff/' + part }))
   })
 }
-
-global.EG_STAFF_NAMES = global.EG_STAFF_NAMES || {}
-Object.keys(ARCANIST_STAFFS).forEach(name => { if (ARCANIST_STAFFS[name].name) global.EG_STAFF_NAMES[ARCANIST_STAFFS[name].id] = arcanistName(ARCANIST_STAFFS[name].name) })
 
 StartupEvents.registry('item', event => {
   Object.keys(ARCANIST_STAFFS).forEach(name => {

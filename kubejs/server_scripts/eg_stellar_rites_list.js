@@ -17,7 +17,8 @@
 const RT_CH6_GUNS = ['egsf:thunder_assault', 'egsf:thunder_marksman']
 const RT_HUSHI = '{EgRite:"moon",GunId:"egsf:hushi",GunFireMode:"AUTO",GunCurrentAmmoCount:0,AttachmentSCOPE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"egsf:hushi_scope",ZoomNumber:0}}}'
 // the look of it: eg_rainfall.js
-const RT_SERENITY = '{EgRite:"moon",Unbreakable:1b,customglint:{glowing:1b,layers:[{design:"customglint:textures/glint/tide.png",colors:[I;-10690074,-4673793],speed:0.3f,interpolate:1b,scale:1.0f,simultaneous:0b},{design:"customglint:textures/glint/sparkle.png",colors:[I;-1,-8704],speed:0.3f,interpolate:1b,scale:1.0f,simultaneous:0b}]}}'
+// Its name is written into it: the language pack ChineseBridge comes before the lang files of KubeJS.
+const RT_SERENITY = '{EgRite:"moon",display:{Name:\'{"text":"","italic":false,"extra":[{"text":"弧","color":"#ECF0FF"},{"text":"矢","color":"#D9DEFF"},{"text":" ","color":"#C6CCFF"},{"text":"·","color":"#B2BAFF"},{"text":" ","color":"#9FA8FF"},{"text":"弓","color":"#8C96FF"},{"text":" B","color":"#FF4D6D"}]}\'},Unbreakable:1b,customglint:{glowing:1b,layers:[{design:"customglint:textures/glint/tide.png",colors:[I;-10690074,-4673793],speed:0.3f,interpolate:1b,scale:1.0f,simultaneous:0b},{design:"customglint:textures/glint/sparkle.png",colors:[I;-1,-8704],speed:0.3f,interpolate:1b,scale:1.0f,simultaneous:0b}]}}'
 
 const RT_CODEX = '{EgStar:1b,EgCodex:1b,display:{Name:\'{"text":"星界法典","italic":false,"color":"aqua"}\'}}'
 

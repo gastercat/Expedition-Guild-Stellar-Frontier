@@ -11,4 +11,4 @@ execute if score @s eg_qm_ok matches 1 run give @s lrarmor:defender_chestplate
 execute if score @s eg_qm_ok matches 1 run give @s lrarmor:defender_leggings
 execute if score @s eg_qm_ok matches 1 run give @s lrarmor:defender_boots
 execute if score @s eg_qm_ok matches 1 run give @s tacz:modern_kinetic_gun{GunCurrentAmmoCount:0,GunFireMode:"SEMI",GunId:"egsf:equipoise",AttachmentSCOPE:{id:"tacz:attachment",Count:1b,tag:{AttachmentId:"egsf:equipoise_scope"}}}
-execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：銃士：防禦服與 天衡。","color":"gold"}
+execute if score @s eg_qm_ok matches 1 run tellraw @s {"text":"[軍需處] 補發完成：銃士：防禦服與公會制式狙擊槍。","color":"gold"}
